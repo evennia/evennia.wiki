@@ -43,6 +43,16 @@ IDmapper extension to the default manager.
 
 
 
+### SharedMemoryManager.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+
+```python
+__init__(self)
+```
+
+
+
+
 
 
 

@@ -49,7 +49,7 @@ log_typemsg(). This is for historical, back-compatible reasons.
 -------------------
 
 ### log_dep
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L137)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L138)]
 
 ```python
 log_dep(depmsg)
@@ -63,7 +63,7 @@ log_dep(depmsg)
 
 
 ### log_dep
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L137)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L138)]
 
 ```python
 log_dep(depmsg)
@@ -77,7 +77,7 @@ log_dep(depmsg)
 
 
 ### log_err
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L86)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L87)]
 
 ```python
 log_err(errmsg)
@@ -87,11 +87,11 @@ log_err(errmsg)
  > Prints/logs an error message to the server log.
 
 #### Args:
- - **errormsg** (str):  The message to be logged.
+ - **errmsg** (str):  The message to be logged.
 
 
 ### log_err
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L86)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L87)]
 
 ```python
 log_err(errmsg)
@@ -101,11 +101,11 @@ log_err(errmsg)
  > Prints/logs an error message to the server log.
 
 #### Args:
- - **errormsg** (str):  The message to be logged.
+ - **errmsg** (str):  The message to be logged.
 
 
 ### log_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L182)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L184)]
 
 ```python
 log_file(msg, filename="game.log")
@@ -115,13 +115,14 @@ log_file(msg, filename="game.log")
  > Arbitrary file logger using threads.
 
 #### Args:
+ - **msg** (str):  String to append to logfile.
  - **filename** (str, optional):  Defaults to 'game.log'. All logs
   will appear in the logs directory and log entries will start
   on new lines following datetime info.
 
 
 ### log_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L122)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L123)]
 
 ```python
 log_info(infomsg)
@@ -134,7 +135,7 @@ log_info(infomsg)
 
 
 ### log_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L122)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L123)]
 
 ```python
 log_info(infomsg)
@@ -147,7 +148,7 @@ log_info(infomsg)
 
 
 ### log_trace
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L59)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L60)]
 
 ```python
 log_trace(errmsg=None)
@@ -163,7 +164,7 @@ log_trace(errmsg=None)
 
 
 ### log_trace
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L59)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L60)]
 
 ```python
 log_trace(errmsg=None)
@@ -179,7 +180,7 @@ log_trace(errmsg=None)
 
 
 ### log_warn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L104)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L105)]
 
 ```python
 log_warn(warnmsg)
@@ -193,7 +194,7 @@ log_warn(warnmsg)
 
 
 ### log_warn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L104)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L105)]
 
 ```python
 log_warn(warnmsg)
@@ -207,7 +208,7 @@ log_warn(warnmsg)
 
 
 ### tail_log_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L211)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L214)]
 
 ```python
 tail_log_file(filename, offset, nlines, callback=None)
@@ -234,7 +235,7 @@ tail_log_file(filename, offset, nlines, callback=None)
 
 
 ### timeformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L30)]
 
 ```python
 timeformat(when=None)

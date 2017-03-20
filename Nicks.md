@@ -1,4 +1,4 @@
-[](Re-naming how to access and find other entities, without modifying them.)
+[](Re-naming-how-to-access-and-find-other-entities,-without-modifying-them.)
 
 *Nicks*, short for *Nicknames* is a system allowing an object (usually a [Player](Players)) to assign custom replacement names for other game entities. 
 

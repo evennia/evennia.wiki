@@ -126,7 +126,7 @@ necessary to easily be able to delete connections on the fly).
 
 
 ### ChannelDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)

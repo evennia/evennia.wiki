@@ -1,4 +1,4 @@
-[](This is a small single-player quest with code you can learn from.)
+[](This-is-a-small-single-player-quest-with-code-you-can-learn-from.)
 
 The *Tutorial World* is a small and functioning MUD-style game world.  It is intended to be deconstructed and used as a way to learn Evennia.  The game consists of a single-player quest and has some 20 rooms that you can explore as you seek to discover the whereabouts of a mythical weapon.
 
@@ -26,7 +26,7 @@ Some features exemplified by the tutorial world:
 
 The tutorial world consists of a few modules in `evennia/contrib/tutorial_world/` containing custom [Typeclasses](Typeclasses) for [rooms and objects](Objects) and associated [Commands](Commands).
 
-These reusable bits and pieces are then put together into a functioning game area ("world" is maybe too big a word for such a small zone) using a [batch script](Batch Processors) called `build.ev`. To install, log into the server as the superuser (user #1) and run:
+These reusable bits and pieces are then put together into a functioning game area ("world" is maybe too big a word for such a small zone) using a [batch script](Batch-Processors) called `build.ev`. To install, log into the server as the superuser (user #1) and run:
 
     @batchcommand tutorial_world.build
 

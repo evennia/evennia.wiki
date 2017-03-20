@@ -1,4 +1,4 @@
-[](A tutorial for creating commands that take time to complete (advanced). )
+[](A-tutorial-for-creating-commands-that-take-time-to-complete-(advanced).)
 
 *Note: This is an advanced tutorial, don't try it until you well understand how [Commands](Commands) work.*
 
@@ -101,7 +101,7 @@ The above version will have the echoes arrive one after another, each separated 
 
 As mentioned, a great thing about the delay introduced by `utils.delay()` is that it does not block. It just goes on in the background and you are free to play normally in the interim. In some cases this is not what you want however. Some commands should simply "block" other commands while they are running. If you are in the process of crafting a helmet you shouldn't be able to also start crafting a shield at the same time, or if you just did a huge power-swing with your weapon you should not be able to do it again immediately. 
 
-The simplest way of implementing blocking is to use the technique covered in the [Command Cooldown](Command Cooldown) tutorial. In that tutorial we implemented cooldowns by having the Command store the current time. Next time the Command was called, we compared the current time to the stored time to determine if enough time had passed for a renewed use. This is a *very* efficient, reliable and passive solution. The drawback is that there is nothing to tell the Player when enough time has passed unless they keep trying.
+The simplest way of implementing blocking is to use the technique covered in the [Command Cooldown](Command-Cooldown) tutorial. In that tutorial we implemented cooldowns by having the Command store the current time. Next time the Command was called, we compared the current time to the stored time to determine if enough time had passed for a renewed use. This is a *very* efficient, reliable and passive solution. The drawback is that there is nothing to tell the Player when enough time has passed unless they keep trying.
 
 Here is an example where we will use `utils.delay` to tell the player when the cooldown has passed:
 

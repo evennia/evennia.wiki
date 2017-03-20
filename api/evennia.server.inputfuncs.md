@@ -31,6 +31,7 @@ settings.INPUT_FUNC_MODULES.
 
 **Module functions**
 
+- [bot_data_in](evennia.server.inputfuncs#bot_data_in)
 - [browser_sessid](evennia.server.inputfuncs#browser_sessid)
 - [client_options](evennia.server.inputfuncs#client_options)
 - [default](evennia.server.inputfuncs#default)
@@ -46,6 +47,7 @@ settings.INPUT_FUNC_MODULES.
 - [text](evennia.server.inputfuncs#text)
 - [unmonitor](evennia.server.inputfuncs#unmonitor)
 - [unrepeat](evennia.server.inputfuncs#unrepeat)
+- [webclient_options](evennia.server.inputfuncs#webclient_options)
 
 -------------------
 
@@ -60,8 +62,24 @@ settings.INPUT_FUNC_MODULES.
 
 -------------------
 
+### bot_data_in
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L84)]
+
+```python
+bot_data_in(session, *args, **kwargs)
+```
+
+
+ > Text input from the IRC and RSS bots.
+ > This will trigger the execute_cmd method on the bots in-game counterpart.
+
+#### Args:
+ - **session** (Session):  The active Session to receive the input.
+ - **text** (str):  First arg is text input. Other arguments are ignored.
+
+
 ### browser_sessid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L107)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L136)]
 
 ```python
 browser_sessid(session, *args, **kwargs)
@@ -78,7 +96,7 @@ browser_sessid(session, *args, **kwargs)
 
 
 ### client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L136)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L165)]
 
 ```python
 client_options(session, *args, **kwargs)
@@ -102,12 +120,12 @@ utf-8 (bool): Supports UTF-8 or not
  - **screenheight** (int):  Screen height in lines
  - **screenwidth** (int):  Screen width in characters
  - **inputdebug** (bool):  Debug input functions
- - **nomarkup** (bool):  Strip markup
+ - **nocolor** (bool):  Strip color
  - **raw** (bool):  Turn off parsing
 
 
 ### default
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L90)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L119)]
 
 ```python
 default(session, cmdname, *args, **kwargs)
@@ -119,7 +137,7 @@ default(session, cmdname, *args, **kwargs)
 
 
 ### echo
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L83)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L112)]
 
 ```python
 echo(session, *args, **kwargs)
@@ -130,7 +148,7 @@ echo(session, *args, **kwargs)
 
 
 ### get_client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L235)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L264)]
 
 ```python
 get_client_options(session, *args, **kwargs)
@@ -141,7 +159,7 @@ get_client_options(session, *args, **kwargs)
 
 
 ### get_inputfuncs
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L242)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L271)]
 
 ```python
 get_inputfuncs(session, *args, **kwargs)
@@ -154,7 +172,7 @@ get_inputfuncs(session, *args, **kwargs)
 
 
 ### get_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L276)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L305)]
 
 ```python
 get_value(session, *args, **kwargs)
@@ -171,7 +189,7 @@ get_value(session, *args, **kwargs)
 
 
 ### client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L136)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L165)]
 
 ```python
 client_options(session, *args, **kwargs)
@@ -195,12 +213,12 @@ utf-8 (bool): Supports UTF-8 or not
  - **screenheight** (int):  Screen height in lines
  - **screenwidth** (int):  Screen width in characters
  - **inputdebug** (bool):  Debug input functions
- - **nomarkup** (bool):  Strip markup
+ - **nocolor** (bool):  Strip color
  - **raw** (bool):  Turn off parsing
 
 
 ### login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L253)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L282)]
 
 ```python
 login(session, *args, **kwargs)
@@ -216,7 +234,7 @@ login(session, *args, **kwargs)
 
 
 ### monitor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L361)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L393)]
 
 ```python
 monitor(session, *args, **kwargs)
@@ -234,7 +252,7 @@ monitor(session, *args, **kwargs)
 
 
 ### repeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L338)]
 
 ```python
 repeat(session, *args, **kwargs)
@@ -257,7 +275,7 @@ repeat(session, *args, **kwargs)
 
 
 ### client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L136)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L165)]
 
 ```python
 client_options(session, *args, **kwargs)
@@ -281,7 +299,7 @@ utf-8 (bool): Supports UTF-8 or not
  - **screenheight** (int):  Screen height in lines
  - **screenwidth** (int):  Screen width in characters
  - **inputdebug** (bool):  Debug input functions
- - **nomarkup** (bool):  Strip markup
+ - **nocolor** (bool):  Strip color
  - **raw** (bool):  Turn off parsing
 
 
@@ -297,12 +315,13 @@ text(session, *args, **kwargs)
  > string on the server.
 
 #### Args:
+ - **session** (Session):  The active Session to receive the input.
  - **text** (str):  First arg is used as text-command input. Other
   arguments are ignored.
 
 
 ### unmonitor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L386)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L418)]
 
 ```python
 unmonitor(session, *args, **kwargs)
@@ -313,7 +332,7 @@ unmonitor(session, *args, **kwargs)
 
 
 ### unrepeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L340)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L369)]
 
 ```python
 unrepeat(session, *args, **kwargs)
@@ -321,6 +340,28 @@ unrepeat(session, *args, **kwargs)
 
 
  > Wrapper for OOB use
+
+
+### webclient_options
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L442)]
+
+```python
+webclient_options(session, *args, **kwargs)
+```
+
+
+ > Handles retrieving and changing of options related to the webclient.
+
+ > If kwargs is empty (or contains just a "cmdid"), the saved options will be
+ > sent back to the session.
+ > A monitor handler will be created to inform the client of any future options
+ > that changes.
+
+ > If kwargs is not empty, the key/values stored in there will be persisted
+ > to the player object.
+
+#### Kwargs:
+  <option name>: an option to save
 
 
 

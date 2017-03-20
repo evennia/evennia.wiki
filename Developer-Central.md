@@ -1,45 +1,46 @@
-[](Main hub for all technical developer and coding information.)
+[](Main-hub-for-all-technical-developer-and-coding-information.)
 
 This page serves as a central nexus for information on using Evennia as well as developing the library itself.
 
 ### General Evennia development information
 
-- [Introduction to coding with Evennia](Coding Introduction)
+- [Introduction to coding with Evennia](Coding-Introduction)
 - [Evennia Licensing FAQ](Licensing)
 - [Contributing to Evennia](Contributing)
 - [Code Style Guide](https://github.com/evennia/evennia/blob/master/CODING_STYLE.md) (Important!)
-- [Policy for 'MUX-like' default commands](Using MUX As a Standard)
-- [Setting up a Git environment for coding](Version Control)
-- [Getting started with Travis and Github for continuous integration testing](Using Travis)
-- [Planning your own Evennia game](Game Planning)
-- [First steps coding Evennia](First Steps Coding)
+- [Policy for 'MUX-like' default commands](Using-MUX-As-a-Standard)
+- [Setting up a Git environment for coding](Version-Control)
+- [Getting started with Travis and Github for continuous integration testing](Using-Travis)
+- [Planning your own Evennia game](Game-Planning)
+- [First steps coding Evennia](First-Steps-Coding)
 - [Translating Evennia](Internationalization#translating-evennia)
 - [Evennia Quirks](Quirks) to keep in mind.
+- [Directions for configuring PyCharm with Evennia on Windows](Setting-up-PyCharm)
 
 ### Evennia API
 
-- [Directory Overview](Directory Overview)
+- [Directory Overview](Directory-Overview)
 - [evennia - the flat API](Evennia-API)
-  - [Running and Testing Python code](Execute Python Code)
+  - [Running and Testing Python code](Execute-Python-Code)
 
 #### Core components and protocols
 
-- [Server and Portal](Portal and Server)  
+- [Server and Portal](Portal-and-Server)  
   - [Sessions](Sessions)
-  - [Configuration and module plugins](Server Conf)
+  - [Configuration and module plugins](Server-Conf)
 - [The message path](Messagepath)
-  - [Client APIs](Client APIs)
+  - [Client APIs](Client-APIs)
   - [Inputfuncs](Inputfuncs)
   - [Adding new protocols (client APIs) and services](Custom-Protocols)
-- [Adding new database models](New Models)
-- [Running and writing unit tests](Unit Testing)
+- [Adding new database models](New-Models)
+- [Running and writing unit tests](Unit-Testing)
 - [Running profiling](Profiling) 
 
 #### In-game Commands
 
-- [Command System overview](Command System)
+- [Command System overview](Command-System)
 - [Commands](Commands) 
-- [Command Sets](Command Sets)
+- [Command Sets](Command-Sets)
 - [Command Auto-help](Help-System#command-auto-help-system)
 
 #### Typeclasses and related concepts
@@ -64,10 +65,10 @@ This page serves as a central nexus for information on using Evennia as well as 
 
 - [Locks](Locks)
    - [Permissions](Locks#permissions)
-- [Help System](Help System)
-- [Web](Web features)
-   - [Web tutorials](Web tutorial)
-- [General coding utilities](Coding Utils)
+- [Help System](Help-System)
+- [Web](Web-features)
+   - [Web tutorials](Web-tutorial)
+- [General coding utilities](Coding-Utils)
    - [Utils in evennia.utils.utils](evennia.utils.utils)
 - [Game time](Coding-Utils#game-time)
 - [Game Menus](EvMenu) (EvMenu)
@@ -77,12 +78,13 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [Text Form generation](https://github.com/evennia/evennia/wiki/evennia.utils.evform) (EvForm)
 - [Spawner](Spawner) (and prototypes)
 - [Inlinefuncs](TextTags#inline-functions)
-- [Asynchronous execution](Async Process)
+- [Asynchronous execution](Async-Process)
 
 ### Developer brainstorms and whitepages
 
+- [Webclient brainstorm](Webclient-brainstorm), some ideas for a future webclient gui
 - [Roadmap](Roadmap), a tentative list of future major features
-- [Change log](Evennia Devel) of big Evennia updates over time
+- [Change log](Evennia-Devel) of big Evennia updates over time
 
 
 [group]: https://groups.google.com/forum/#!forum/evennia

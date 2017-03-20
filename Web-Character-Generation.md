@@ -1,4 +1,4 @@
-[](A tutorial for making a web-based chargen app for your game.)
+[](A tutorial-for-making-a-web-based-chargen-app-for-your-game.)
 
 ## Introduction
 
@@ -27,7 +27,7 @@ Having clicked the "create" link you get to create your character (here we will 
 Back to the index page. Having entered our character application (we called our character "TestApp") you see it listed:
 
 ***
-![Having entered an application.]( https://lh6.googleusercontent.com/-HlxvkvAimj4/VWcUKjFxEiI/AAAAAAAAEZo/gLppebr05JI/w321-h194-no/webchargen_index1.gif)
+![Having entered an application.](https://lh6.googleusercontent.com/-HlxvkvAimj4/VWcUKjFxEiI/AAAAAAAAEZo/gLppebr05JI/w321-h194-no/webchargen_index1.gif)
 ***
 
 We can also view an already written character application by clicking on it - this brings us to the *detail* page:
@@ -57,7 +57,7 @@ After this, we will get into defining our *models* (the description of the datab
 
 Models are created in `mygame/web/chargen/models.py`.
 
-A [Django database model](New Models) is a Python class that describes the database storage of the data you want to manage. Any data you choose to store is stored in the same database as the game and you have access to all the game's objects here. 
+A [Django database model](New-Models) is a Python class that describes the database storage of the data you want to manage. Any data you choose to store is stored in the same database as the game and you have access to all the game's objects here. 
 
 We need to define what a character application actually is. This will differ from game to game so for this tutorial we will define a simple character sheet with the following database fields: 
 

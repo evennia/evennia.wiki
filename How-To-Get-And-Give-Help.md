@@ -1,4 +1,4 @@
-[](Summing up how to best get help or give it.)
+[](Summing-up-how-to-best-get-help-or-give-it.)
 
 ### How to *get* Help
 

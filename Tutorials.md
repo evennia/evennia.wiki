@@ -1,18 +1,18 @@
-[](Overview of all tutorial-type documentation.)
+[](Overview-of-all-tutorial-type-documentation.)
 
-Before continuing to read these tutorials (and especially before you start to code or build your game in earnest) it's strongly recommended that you read the [Evennia coding introduction](Coding Introduction) as well as the [Planning your own game](Game Planning) pages first. 
+Before continuing to read these tutorials (and especially before you start to code or build your game in earnest) it's strongly recommended that you read the [Evennia coding introduction](Coding-Introduction) as well as the [Planning your own game](Game-Planning) pages first. 
 
 Please note that it's not within the scope of our tutorials to teach you basic Python. If you are new to the language, expect to have to look up concepts you are unfamiliar with. Usually a quick internet search will give you all info you need. Furthermore, our tutorials tend to focus on implementation and concepts. As such they give only brief explanations to used Evennia features while providing ample links to the relevant detailed documentation.
 
-The main information resource for builders is the [Builder Documentation](Builder Docs). Coders should refer to the [Developer Central](Developer Central) for further information.
+The main information resource for builders is the [Builder Documentation](Builder-Docs). Coders should refer to the [Developer Central](Developer-Central) for further information.
 
 ### Building
 
 _Help with populating your game world._
 
-- [Tutorial: Building Quick-start](Building Quickstart) - helps you build your first rocks and crates using Evennia's defaults.
-- [Tutorial: Understanding Color Tags](Understanding Color Tags)- explains how you color your game's text.
-- [Introduction: The Tutorial World](Tutorial World Introduction) - this introduces the full (if small) solo-adventure game that comes with the Evennia distribution. It is useful both as an example of building and of coding. 
+- [Tutorial: Building Quick-start](Building-Quickstart) - helps you build your first rocks and crates using Evennia's defaults.
+- [Tutorial: Understanding Color Tags](Understanding-Color-Tags)- explains how you color your game's text.
+- [Introduction: The Tutorial World](Tutorial-World-Introduction) - this introduces the full (if small) solo-adventure game that comes with the Evennia distribution. It is useful both as an example of building and of coding. 
 
 ### General Development tutorials
 
@@ -21,64 +21,66 @@ _General code practices for newbie game developers._
 To use Evennia, you need basic understanding of Python [modules](http://docs.python.org/2/tutorial/modules.html), [variables](http://www.tutorialspoint.com/python/python_variable_types.htm), [conditional statements](http://docs.python.org/tutorial/controlflow.html#if-statements), [loops](http://docs.python.org/tutorial/controlflow.html#for-statements), [functions](http://docs.python.org/tutorial/controlflow.html#defining-functions), [lists, dictionaries, list comprehensions](http://docs.python.org/tutorial/datastructures.html) and [string formatting](http://docs.python.org/tutorial/introduction.html#strings). You should also have a basic understanding of [object-oriented programming](http://www.tutorialspoint.com/python/python_classes_objects.htm) and what Python [Classes](http://docs.python.org/tutorial/classes.html) are.
 
 - [Python tutorials for beginners](https://wiki.python.org/moin/BeginnersGuide/NonProgrammers) - external link with tutorials for those not familiar with coding in general or Python in particular.
-- [Tutorial: Version Control](Version Control) - use GIT to organize your code both for your own game project and for contributing to Evennia.  
+- [Tutorial: Version Control](Version-Control) - use GIT to organize your code both for your own game project and for contributing to Evennia.  
 
 ### Coding - First Step tutorials
 
 _Starting tutorials for you who are new to developing with Evennia._
 
-- [Tutorial: First Steps Coding](First Steps Coding) - learn each basic feature on their own through step-by-step instruction. 
-- [Tutorial: A small first game](Tutorial for basic MUSH like game) - learn basic features as part of building a small but working game from scratch.
-- [Tutorial: Adding new commands](Adding Command Tutorial) - focuses specifically on how to add new commands.
-- [Tutorial: Adding new objects](Adding Object Typeclass Tutorial) - focuses specifically on how to add new objects.
+- [Tutorial: First Steps Coding](https://github.com/evennia/evennia/wiki/First%20Steps%20Coding) - learn each basic feature on their own through step-by-step instruction. 
+- [Tutorial: A small first game](Tutorial-for-basic-MUSH-like-game) - learn basic features as part of building a small but working game from scratch.
+- [Tutorial: Adding new commands](Adding-Command-Tutorial) - focuses specifically on how to add new commands.
+- [Tutorial: Adding new objects](Adding-Object-Typeclass-Tutorial) - focuses specifically on how to add new objects.
 
 ### Custom objects and typeclasses
 
 _Examples of designing new objects for your game world_
 
-- [Tutorial: Rooms with Weather](Weather Tutorial)
+- [Tutorial: Rooms with Weather](Weather-Tutorial)
 - [Tutorial: Aggressive NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs)
 - [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles)
-- [Tutorial: Making an NPC shop](NPC shop Tutorial) (also advanced [EvMenu](EvMenu) usage)
+- [Tutorial: Making an NPC shop](NPC-shop-Tutorial) (also advanced [EvMenu](EvMenu) usage)
 - [Tutorial: Building a Giant Mech](http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html) (published in Imaginary Realities, note that this tutorial doesn't work directly with the latest Evennia, but the principles are the same)
-- [Tutorial: Implementing a Static In Game Map](Static In Game Map) (also [Batch Code](Batch code processor) usage)
-- [Tutorial: Implementing a Dynamic In Game Map] (Dynamic In Game Map)
+- [Tutorial: Implementing a Static In Game Map](Static-In-Game-Map) (also [Batch Code](Batch-code-processor) usage)
+- [Tutorial: Implementing a Dynamic In Game Map](Dynamic-In-Game-Map)
 
 ### Game mechanics tutorials
 
 _Creating the underlying game mechanics of game play._
 
-- [Hints: Implementing a game rule system](Implementing a game rule system)
-- [Tutorial: Implementing a Combat system](Turn based Combat System)
-- [Tutorial: Evennia for running tabletop rpgs](Evennia for roleplaying sessions)
+- [Hints: Implementing a game rule system](Implementing-a-game-rule-system)
+- [Tutorial: Implementing a Combat system](Turn-based-Combat-System)
+- [Tutorial: Evennia for running tabletop rpgs](Evennia-for-roleplaying-sessions)
 
 ### Miscellaneous system tutorials
 
 _Design various game systems and achieve particular effects._
 
-- [FAQ](Coding FAQ): A place for users to enter their own hints on achieving various goals in Evennia.
-- [Tutorial: Adding a Command prompt](Command Prompt)
+- [FAQ](Coding-FAQ): A place for users to enter their own hints on achieving various goals in Evennia.
+- [Tutorial: Adding a Command prompt](Command-Prompt)
 - [Tutorial: Creating a Zoning system](Zones)
-- [Tutorial: Letting players manually configure colour settings](Manually Configuring Colour)
+- [Tutorial: Letting players manually configure color settings](../Manually-Configuring-Color)
 - [Hints: Asking the user a question and dealing with the result](https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input)
-- [Hints: Designing commands that take time to finish](Command Duration)
-- [Hints: Adding cooldowns to commands](Command Cooldown)
-- [Tutorial: Mass and weight for objects](Mass and weight for objects)
-- [Hints: Show a different message when trying a non-existent exit](Default Exit Errors)
+- [Hints: Designing commands that take time to finish](Command-Duration)
+- [Hints: Adding cooldowns to commands](Command-Cooldown)
+- [Tutorial: Mass and weight for objects](Mass-and-weight-for-objects)
+- [Hints: Show a different message when trying a non-existent exit](Default-Exit-Errors)
 - [Tutorial: Make automatic tweets of game statistics](https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats)
+- [Tutorial: Handling virtual time in your game](Gametime-Tutorial)
 - [Tutorial: Adding unit tests to your game project](https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial)
 
 ### Web tutorials
 
 _Expanding Evennia's web presence._
 
-- [Tutorial: Website customization](Web Tutorial) - learn how to start customizing your game's web presence. 
-- [Tutorial: Build a web page displaying a game character](Web Character View Tutorial) - make a way to view your character on the web page.
+- [Tutorial: Website customization](Web-Tutorial) - learn how to start customizing your game's web presence. 
+- [Tutorial: Build a web page displaying a game character](Web-Character-View-Tutorial) - make a way to view your character on the web page.
+- [Tutorial: access your help system from your website](Help-System-Tutorial)
 - [Tutorial: Web Character Generation](https://github.com/evennia/evennia/wiki/Web-Character-Generation/) - make a web-based character application form.
 
 ### Evennia for [Engine]-Users
 
 _Hints for new users more familiar with other game engines._
 
-- [Evennia for Diku Users](Evennia for Diku Users) - read up on the differences between Diku style muds and Evennia.
-- [Evennia for MUSH Users](Evennia for MUSH Users) - an introduction to Evennia for those accustomed to MUSH-style servers.
+- [Evennia for Diku Users](Evennia-for-Diku-Users) - read up on the differences between Diku style muds and Evennia.
+- [Evennia for MUSH Users](Evennia-for-MUSH-Users) - an introduction to Evennia for those accustomed to MUSH-style servers.

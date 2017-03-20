@@ -1,9 +1,9 @@
-[](A screenshot of Evennia running.)
+[](A-screenshot-of-Evennia-running.)
 
 ![screenshot of Evennia](https://raw.githubusercontent.com/wiki/evennia/evennia/images/evennia_screenshot3.png)
 *(right-click and choose your browser's equivalent of "view image" to see it full size)*
 
-This screenshot shows a vanilla [install](Getting Started) of the just started Evennia MUD server. In the bottom window we can see the log messages from the running server. 
+This screenshot shows a vanilla [install](Getting-Started) of the just started Evennia MUD server. In the bottom window we can see the log messages from the running server. 
 
 In the top left window we see the default website of our new game displayed in a web browser. Evennia contains its own webserver to serve this page. The default site shows some brief info about the database. From here you can also reach Django's *admin interface* for editing the database online. 
 

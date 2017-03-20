@@ -74,12 +74,22 @@ Custom manager for Objects.
 
 
 
+### ObjectDBManager.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+
+```python
+__init__(self)
+```
+
+
+
+
 
 
 
 
 ### ObjectDBManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L496)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L497)]
 
 ```python
 clear_all_sessids(self)
@@ -90,7 +100,7 @@ clear_all_sessids(self)
  > db_player field set.
 
 ### ObjectDBManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L422)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L423)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
@@ -364,7 +374,7 @@ search_object(self, *args, **kwargs)
 -------------------
 
 ## ObjectManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L504)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L505)]
 
 
 
@@ -375,12 +385,22 @@ search_object(self, *args, **kwargs)
 
 
 
+### ObjectManager.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+
+```python
+__init__(self)
+```
+
+
+
+
 
 
 
 
 ### ObjectManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L496)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L497)]
 
 ```python
 clear_all_sessids(self)
@@ -391,7 +411,7 @@ clear_all_sessids(self)
  > db_player field set.
 
 ### ObjectManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L422)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L423)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \

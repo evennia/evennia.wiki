@@ -1,4 +1,4 @@
-[](Describes the path messages take through the server)
+[](Describes-the-path-messages-take-through-the-server)
 
 The main functionality of Evennia is to communicate with clients connected to it; a player enters commands or their client queries for a gui update (ingoing data). The server responds or sends data on its own as the game changes (outgoing data). It's important to understand how this flow of information works in Evennia. 
 
@@ -18,10 +18,10 @@ We'll start by tracing data from the client to the server. Here it is in short:
 
 The client sends data to Evennia in two ways. 
 
- - When first connecting, the client can send data to the server about its capabilities. This is things like "I support xterm256 but not unicode" and is mainly used when a Telnet client connects. This is called a "handshake" and will generally set some flags on the [Portal Session](Portal and Server) that are later synced to the Server Session. Since this is not something the player controls, we'll not explore this further here. 
+ - When first connecting, the client can send data to the server about its capabilities. This is things like "I support xterm256 but not unicode" and is mainly used when a Telnet client connects. This is called a "handshake" and will generally set some flags on the [Portal Session](Portal-and-Server) that are later synced to the Server Session. Since this is not something the player controls, we'll not explore this further here. 
  - The client can send an *inputcommand* to the server. Traditionally this only happens then the player enters text on the command line. But with a custom client GUI, a command could also come from the pressing of a button. Finally the client may send commands based on a timer or some trigger. 
 
-Exactly how the inputcommand looks when it travels from the client to Evennia depends on the [Protocol](Client APIs) used:
+Exactly how the inputcommand looks when it travels from the client to Evennia depends on the [Protocol](Client-APIs) used:
  - Telnet: A string. If GMCP or MSDP OOB protocols are used, this string will be formatted in a special way, but it's still a raw string. If Telnet SSL is active, the string will be encrypted. 
  - SSH: An encrypted string
  - Webclient: A JSON-serialized string.

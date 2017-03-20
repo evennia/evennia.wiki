@@ -1,4 +1,4 @@
-[](A tutorial for changing what error you get when walking in a non-existing direction.)
+[](A-tutorial-for-changing-what-error-you-get-when-walking-in-a-non-existing-direction.)
 
 Evennia allows for exits to have any name. The command "kitchen" is a valid exit name as well as "jump out the window" or "north". An exit actually consists of two parts: an [Exit Object](Objects) and an [Exit Command](Commands) stored on said exit object. The command has the same key and aliases as the object, which is why you can see the exit in the room and just write its name to traverse it.
 
@@ -16,7 +16,7 @@ Since we for our particular game *know* that west is an exit direction, it would
 
 ## Adding default error commands
 
-To solve this you need to be aware of how to [write and add new commands](Adding Command Tutorial). What you need to do is to create new commands for all directions you want to support in your game. In this example all we'll do is echo an error message, but you could certainly consider more advanced uses. You add these commands to the default command set. Here is an example of such a set of commands: 
+To solve this you need to be aware of how to [write and add new commands](Adding-Command-Tutorial). What you need to do is to create new commands for all directions you want to support in your game. In this example all we'll do is echo an error message, but you could certainly consider more advanced uses. You add these commands to the default command set. Here is an example of such a set of commands: 
 
 ```python
 # for example in a file mygame/commands/movecommands.py

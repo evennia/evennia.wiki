@@ -78,7 +78,7 @@ be out of sync with the database.
 -------------------
 
 ### dbserialize
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L596)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L605)]
 
 ```python
 dbserialize(data)
@@ -89,7 +89,7 @@ dbserialize(data)
 
 
 ### dbunserialize
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L601)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L610)]
 
 ```python
 dbunserialize(data, db_obj=None)
@@ -100,7 +100,7 @@ dbunserialize(data, db_obj=None)
 
 
 ### do_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L586)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L595)]
 
 ```python
 do_pickle(data)
@@ -111,7 +111,7 @@ do_pickle(data)
 
 
 ### do_unpickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L591)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L600)]
 
 ```python
 do_unpickle(data)
@@ -122,7 +122,7 @@ do_unpickle(data)
 
 
 ### from_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L464)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L473)]
 
 ```python
 from_pickle(data, db_obj=None)
@@ -149,7 +149,7 @@ from_pickle(data, db_obj=None)
 
 
 ### pack_dbobj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L319)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L321)]
 
 ```python
 pack_dbobj(item)
@@ -167,7 +167,7 @@ pack_dbobj(item)
 
 
 ### pack_session
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L371)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L373)]
 
 ```python
 pack_session(item)
@@ -179,17 +179,17 @@ pack_session(item)
  > can't be safely serialized).
 
 #### Args:
- - **item** (packed_session):  The fact that item is a packed Session
-  should be checked before this call.
+ - **item** (Session)):  This item must have all properties of a session
+  before entering this call.
 
 #### Returns:
- - **unpacked** (any):  Either the original input or converts the
-  internal store back to a Session. If the Session no longer
-  exists, None is returned.
+ - **packed** (tuple or None):  A session-packed tuple on the form
+  `(__packed_session__, sessid, conn_time)`. If this sessid
+  does not match a session in the Session handler, None is returned.
 
 
 ### to_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L418)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L427)]
 
 ```python
 to_pickle(data)
@@ -210,7 +210,7 @@ to_pickle(data)
 
 
 ### unpack_dbobj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L341)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L343)]
 
 ```python
 unpack_dbobj(item)
@@ -231,7 +231,7 @@ unpack_dbobj(item)
 
 
 ### unpack_session
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L392)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L401)]
 
 ```python
 unpack_session(item)

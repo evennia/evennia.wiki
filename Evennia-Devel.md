@@ -1,4 +1,4 @@
-[](Changelog over Evennia development over the years.)
+[](Changelog-of-Evennia-development-over-the-years.)
 This page serves as a changelog of the various bigger updates of Evennia over time. 
 
 ## Batchprocessor and misc updates Aug 2016

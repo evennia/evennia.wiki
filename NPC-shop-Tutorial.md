@@ -95,6 +95,8 @@ def menunode_inspect_and_buy(caller, raw_input):
     "Sets up the buy menu screen."
 
     wares = caller.location.db.storeroom.contents
+    # Don't forget, we will need to remove that pesky door again!
+    wares = [ware for ware in wares if ware.key.lower() != "door"]
     iware = int(raw_input) - 1
     ware = wares[iware]
     value = ware.db.gold_value or 1
@@ -190,7 +192,7 @@ class NPCShop(DefaultRoom):
     def at_object_creation(self):
         # we could also use add(ShopCmdSet, permanent=True)
         self.cmdset.add_default(ShopCmdSet)
-        self.db.storerroom = None
+        self.db.storeroom = None
 
 # command to build a complete shop (the Command base class 
 # should already have been imported earlier in this file)
@@ -248,7 +250,7 @@ class CmdBuildShop(Command):
         self.caller.msg("The shop %s was created!" % shop)
 ```
 
-Our typeclass is simple and so is our `buildshop` command. The command (which is for Builders only) just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. You need to add `CmdBuildShop` [to the default cmdset](Adding Command Tutorial#step-2-adding-the-command-to-a-default-cmdset) before you can use it. Once having created the shop you can now `@teleport` to it or `@open` a new exit to it. You could also easily expand the above command to automatically create exits to and from the new shop from your current location. 
+Our typeclass is simple and so is our `buildshop` command. The command (which is for Builders only) just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. You need to add `CmdBuildShop` [to the default cmdset](Adding-Command-Tutorial#step-2-adding-the-command-to-a-default-cmdset) before you can use it. Once having created the shop you can now `@teleport` to it or `@open` a new exit to it. You could also easily expand the above command to automatically create exits to and from the new shop from your current location. 
 
 To avoid customers walking in and stealing everything, we create a [Lock](Locks) on the storage door. It's a simple lock that requires the one entering to carry an object named `<shopname>-storekey`. We even create such a key object and drop it in the shop for the new shop keeper to pick up.
 

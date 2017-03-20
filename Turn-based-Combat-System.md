@@ -1,4 +1,4 @@
-[](Describes how to build a combat system from scratch)
+[](Describes-how-to-build-a-combat-system-from-scratch)
 
 This tutorial gives an example of a full, if simplified, combat system for Evennia. It was inspired by the discussions held on the [mailing list](https://groups.google.com/forum/#!msg/evennia/wnJNM2sXSfs/-dbLRrgWnYMJ).
 
@@ -10,7 +10,7 @@ Most MUDs will use some sort of combat system. There are several main variations
 - _Twitch_ - This is the traditional MUD hack&slash style combat. In a twitch system there is often no difference between your normal "move-around-and-explore mode" and the "combat mode". You enter an attack command and the system will calculate if the attack hits and how much damage was caused. Normally attack commands have some sort of timeout or notion of recovery/balance to reduce the advantage of spamming or client scripting. Whereas the simplest systems just means entering `kill <target>` over and over, more sophisticated twitch systems include anything from defensive stances to tactical positioning. 
 - _Turn-based_ - a turn based system means that the system pauses to make sure all combatants can choose their actions before continuing. In some systems, such entered actions happen immediately (like twitch-based) whereas in others the resolution happens simultaneously at the end of the turn. The disadvantage of a turn-based system is that the game must switch to a "combat mode" and one also needs to take special care of how to handle new combatants and the passage of time. The advantage is that success is not dependent on typing speed or of setting up quick client macros. This potentially allows for emoting as part of combat which is an advantage for roleplay-heavy games. 
 
-To implement a freeform combat system all you need is a dice roller and a roleplaying rulebook. See [contrib/dice.py](https://github.com/evennia/evennia/blob/master/contrib/dice.py) for an example dice roller. To implement at twitch-based system you basically need a few combat [commands](Commands), possibly ones with a [cooldown](Command Cooldown). You also need a [game rule module](Implementing a game rule system) that makes use of it. We will focus on the turn-based variety here. 
+To implement a freeform combat system all you need is a dice roller and a roleplaying rulebook. See [contrib/dice.py](https://github.com/evennia/evennia/blob/master/contrib/dice.py) for an example dice roller. To implement at twitch-based system you basically need a few combat [commands](Commands), possibly ones with a [cooldown](Command-Cooldown). You also need a [game rule module](Implementing-a-game-rule-system) that makes use of it. We will focus on the turn-based variety here. 
 
 ## Tutorial overview
 
@@ -28,8 +28,8 @@ This tutorial will implement the slightly more complex turn-based combat system.
 For creating the combat system we will need the following components:
 
 - A combat handler. This is the main mechanic of the system. This is a [Script](Scripts) object created for each combat.  It is not assigned to a specific object but is shared by the combating characters and handles all the combat information. Since Scripts are database entities it also means that the combat will not be affected by a server reload.
-- A combat [command set](Command Sets) with the relevant commands needed for combat, such as the various attack/defend options and the `flee/disengage` command to leave the combat mode.
-- A rule resolution system. The basics of making such a module is described in the [rule system tutorial](Implementing a game rule system). We will only sketch such a module here for our end-turn combat resolution.
+- A combat [command set](Command-Sets) with the relevant commands needed for combat, such as the various attack/defend options and the `flee/disengage` command to leave the combat mode.
+- A rule resolution system. The basics of making such a module is described in the [rule system tutorial](Implementing-a-game-rule-system). We will only sketch such a module here for our end-turn combat resolution.
 - An `attack` [command](Commands) for initiating the combat mode. This is added to the default command set. It will create the combat handler and add the character(s) to it. It will also assign the combat command set to the characters. 
 
 ## The combat handler
@@ -283,7 +283,7 @@ class CombatCmdSet(CmdSet):
 
 ## Rules module
 
-A general way to implement a rule module is found in the [rule system tutorial](Implementing a game rule system). Proper resolution would likely require us to change our Characters to store things like strength, weapon skills and so on. So for this example we will settle for a very simplistic rock-paper-scissors kind of setup with some randomness thrown in. We will not deal with damage here but just announce the results of each turn. In a real system the Character objects would hold stats to affect their skills, their chosen weapon affect the choices, they would be able to lose health etc.
+A general way to implement a rule module is found in the [rule system tutorial](Implementing-a-game-rule-system). Proper resolution would likely require us to change our Characters to store things like strength, weapon skills and so on. So for this example we will settle for a very simplistic rock-paper-scissors kind of setup with some randomness thrown in. We will not deal with damage here but just announce the results of each turn. In a real system the Character objects would hold stats to affect their skills, their chosen weapon affect the choices, they would be able to lose health etc.
 
 Within each turn, there are "sub-turns", each consisting of one action per character. The actions within each sub-turn happens simultaneously and only once they have all been resolved we move on to the next sub-turn (or end the full turn). 
 
@@ -314,68 +314,67 @@ def resolve_combat(combat_handler, actiondict):
     """
     flee = {} # track number of flee commands per character
     for isub in range(2):
-         # loop over sub-turns
-         messages = []
-         for subturn in (sub[isub] for sub in actiondict.values()):
-             # for each character, resolve the sub-turn
-             action, char, target = subturn
-             if target: 
-                 taction, tchar, ttarget = actiondict[target.id][isub]
-             if action == "hit":
-                 if taction == "parry" and ttarget == char:
-                    msg = "%s tries to hit %s, but %s parries the attack!" 
+        # loop over sub-turns
+        messages = []
+        for subturn in (sub[isub] for sub in actiondict.values()):
+            # for each character, resolve the sub-turn
+            action, char, target = subturn
+            if target:
+                taction, tchar, ttarget = actiondict[target.id][isub]
+            if action == "hit":
+                if taction == "parry" and ttarget == char:
+                    msg = "%s tries to hit %s, but %s parries the attack!"
                     messages.append(msg % (char, tchar, tchar))
-                 elif taction == "defend" and random < 0.5:
-                     msg = "%s defends against the attack by %s."
-                     messages.append(msg % (tchar, char))
-                 elif taction == "flee":
-                     msg = "%s stops %s from disengaging, with a hit!"
-                     flee[tchar] = -2
-                     messages.append(msg % (char, tchar))
-                 else:
-                     msg = "%s hits %s, bypassing their %s!"
-                     messages.append(msg % (char, tchar, taction))
-              elif action == "parry":
-                  if taction == "hit":
-                      msg = "%s parries the attack by %s."
-                      messages.append(msg % (char, tchar))                
-                  elif taction == "feint":
-                      msg = "%s tries to parry, but %s feints and hits!"
-                      messages.append(msg % (char, tchar))
-                  else:
-                      msg = "%s parries to no avail."
-                      messages.append(msg % char)
-              elif action == "feint":
-                  if taction == "parry":
-                      msg = "%s feints past %s's parry, landing a hit!"
-                      messages.append(msg % (char, tchar))
-                  elif taction == "hit":
-                      msg = "%s feints but is defeated by %s hit!"
-                      messages.append(msg % (char, tchar))
-                  else:
-                      msg = "%s feints to no avail."
-                      messages.append(msg % char)
-              elif action == "defend":
-                  msg = "%s defends."
-                  messages.append(msg % char)
-              elif action == "flee":
-                  if char in flee:
-                      flee[char] += 1
-                  else:
-                      flee[char] = 1
-                  msg = "%s tries to disengage (two subsequent turns needed)"
-                  messages.append(msg % char)
+                elif taction == "defend" and random < 0.5:
+                    msg = "%s defends against the attack by %s."
+                    messages.append(msg % (tchar, char))
+                elif taction == "flee":
+                    msg = "%s stops %s from disengaging, with a hit!"
+                    flee[tchar] = -2
+                    messages.append(msg % (char, tchar))
+                else:
+                    msg = "%s hits %s, bypassing their %s!"
+                    messages.append(msg % (char, tchar, taction))
+            elif action == "parry":
+                if taction == "hit":
+                    msg = "%s parries the attack by %s."
+                    messages.append(msg % (char, tchar))
+                elif taction == "feint":
+                    msg = "%s tries to parry, but %s feints and hits!"
+                    messages.append(msg % (char, tchar))
+                else:
+                    msg = "%s parries to no avail."
+                    messages.append(msg % char)
+            elif action == "feint":
+                if taction == "parry":
+                    msg = "%s feints past %s's parry, landing a hit!"
+                    messages.append(msg % (char, tchar))
+                elif taction == "hit":
+                    msg = "%s feints but is defeated by %s hit!"
+                    messages.append(msg % (char, tchar))
+                else:
+                    msg = "%s feints to no avail."
+                    messages.append(msg % char)
+            elif action == "defend":
+                msg = "%s defends."
+                messages.append(msg % char)
+            elif action == "flee":
+                if char in flee:
+                    flee[char] += 1
+                else:
+                    flee[char] = 1
+                    msg = "%s tries to disengage (two subsequent turns needed)"
+                    messages.append(msg % char)
 
-        # echo results of each subturn
-        combat_handler.msg_all("\n".join(messages))
-             
+            # echo results of each subturn
+            combat_handler.msg_all("\n".join(messages))
+
     # at the end of both sub-turns, test if anyone fled
     msg = "%s withdraws from combat."
     for (char, fleevalue) in flee.items():
         if fleevalue == 2:
             combat_handler.msg_all(msg % char)
             combat_handler.remove_character(char)
-                  
 ```
 
 To make it simple (and to save space), this example rule module actually resolves each interchange twice - first when it gets to each character and then again when handling the target. Also, since we use the combat handler's `msg_all` method here, the system will get pretty spammy. To clean it up, one could imagine tracking all the possible interactions to make sure each pair is only handled and reported once.
@@ -424,7 +423,7 @@ class CmdAttack(Command):
             target.msg("%s attacks you! You are in combat." % self.caller)       
 ```
 
-The `attack` command will not go into the combat cmdset but rather into the default cmdset. See e.g. the [Adding Command Tutorial](Adding Command Tutorial) if you are unsure about how to do this. 
+The `attack` command will not go into the combat cmdset but rather into the default cmdset. See e.g. the [Adding Command Tutorial](Adding-Command-Tutorial) if you are unsure about how to do this. 
 
 ## Expanding the example
 

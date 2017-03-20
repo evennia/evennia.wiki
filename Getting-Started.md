@@ -1,4 +1,4 @@
-[](Explains how to download, install and start Evennia for the first time.)
+[](Explains-how-to-download,-install-and-start-Evennia-for-the-first-time.)
 
 This will help you download, install and start Evennia for the first time.
 
@@ -115,6 +115,8 @@ Another issue on Ubuntu 16 (reported by one user) is an install error on install
 
 Users of Fedora (notably Fedora 24) has reported `gcc` error saying the directory `/usr/lib/rpm/redhat/redhat-hardened-cc1` is missing, despite `gcc` itself being installed. [The confirmed work-around](https://gist.github.com/yograterol/99c8e123afecc828cb8c) seems to be to install the `redhat-rpm-config` package with e.g. `sudo dnf install redhat-rpm-config`.
 
+##### Linux on Cloud9 
+If you are interested in running Evennia in the online dev environment [Cloud9](https://c9.io/), you can spin it up through their normal online setup using the Evennia Linux install instructions. The one extra thing you will have to do is update `mygame/server/conf/settings.py` and add `WEBSERVER_PORTS = [(8080, 5001)]`. This will then let you access the web server and do everything else as normal. 
 
 #### MacOSX
 
@@ -145,6 +147,9 @@ virtualenv pyenv
 ```
 
 > Note: If your computer has Python3 configured as default Python interpreter, you need to install Python2.7+ as well, and make sure `virtualenv` uses it with the `-p` flag; for example `virtualenv -p C:\Python27\python.exe pyenv`.
+
+> Note: If you run `virtualenv pyenv` and get a `'virtualenv' is not recognized as an internal or external command,
+operable program or batch file.` error, you can `mkdir pyenv` then `python -m virtualenv .` as a workaround.
 
 A new folder `pyenv` will be created in your current directory. This is where we will install all our Python packages. We need to activate this "[virtual environment](https://virtualenv.pypa.io/en/latest/)" so that Python and `pip` knows to install things here: 
 
@@ -225,7 +230,7 @@ To stop Evennia later, do:
 
      evennia stop
 
-See the [Start Stop Reload](Start Stop Reload) wiki page for more info. Use `evennia -h` to get help on more launch options. You can for example start the server in interactive mode using `evennia -i start` - it will then run as a foreground process you can stop with Ctrl-C. 
+See the [Start Stop Reload](Start-Stop-Reload) wiki page for more info. Use `evennia -h` to get help on more launch options. You can for example start the server in interactive mode using `evennia -i start` - it will then run as a foreground process you can stop with Ctrl-C. 
 
 ### Step 4: Connecting to the server
 
@@ -233,7 +238,7 @@ The Evennia server is now up and running. You should be able to login with any t
 
 If the defaults are not changed, Evennia will also start its own Twisted-based web server on port 8000. Point  your web browser to `http://localhost:8000/`. The *admin interface* allows you to edit the game database online and you can connect directly to the game by use of our web client.
 
-Welcome to Evennia! Why not try [building something](Building Quickstart) next?
+Welcome to Evennia! Why not try [building something](Building-Quickstart) next?
 
 
 ### Optional: Running under PyPy

@@ -1,8 +1,8 @@
-[](A long tutorial for building a simple MUSH in Evennia, from scratch.)
+[](A-long-tutorial-for-building-a-simple-MUSH-in-Evennia,-from-scratch.)
 
 This tutorial lets you code a small but complete and functioning MUSH-like game in Evennia. A [MUSH](http://en.wikipedia.org/wiki/MUSH) is, for our purposes, a class of roleplay-centric games focused on free form storytelling. Even if you are not interested in MUSH:es, this is still a good first game-type to try since it's not so code heavy. You will be able to use the same principles for building other types of games.  
 
-The tutorial starts from scratch. If you did the [First Steps Coding](First Steps Coding) tutorial already you should have some ideas about how to do some of the steps already. 
+The tutorial starts from scratch. If you did the [First Steps Coding](First-Steps-Coding) tutorial already you should have some ideas about how to do some of the steps already. 
 
 The following are the (very simplistic and cut-down) features we will implement (this was taken from a feature request from a MUSH user new to Evennia). A Character in this system should: 
 
@@ -63,7 +63,7 @@ Note that this again is made so as to be easy to expand to a full-fledged game. 
 What we need are the following:
 
 - One character generation [Command](Commands) to set the "Power" on the `Character`.  
-- A chargen [CmdSet](Command Sets) to hold this command. Lets call it `ChargenCmdset`.  
+- A chargen [CmdSet](Command-Sets) to hold this command. Lets call it `ChargenCmdset`.  
 - A custom `ChargenRoom` type that makes this set of commands available to players in such rooms.  
 - One such room to test things in.  
 
@@ -117,7 +117,7 @@ class CmdSetPower(Command):
 ```
 This is a pretty straightforward command. We do some error checking, then set the power on ourself. We use a `help_category` of "mush" for all our commands, just so they are easy to find and separate in the help list.
 
-Save the file. We will now add it to a new [CmdSet](Command Sets) so it can be accessed (in a full chargen system you would of course have more than one command here).
+Save the file. We will now add it to a new [CmdSet](Command-Sets) so it can be accessed (in a full chargen system you would of course have more than one command here).
 
 Open `mygame/commands/default_cmdsets.py` and import your `command.py` module at the top. We also import the default `CmdSet` class for the next step: 
 
@@ -161,7 +161,7 @@ class ChargenRoom(Room):
         "this is called only at first creation"
         self.cmdset.add(ChargenCmdset, permanent=True)
 ```
-Note how new rooms created with this typeclass will always start with `ChargenCmdset` on themselves. Don't forget the `permanent=True` keyword or you will loose the cmdset after a server reload. For more information about [Command Sets](Command Sets) and [Commands](Commands), see the respective links. 
+Note how new rooms created with this typeclass will always start with `ChargenCmdset` on themselves. Don't forget the `permanent=True` keyword or you will loose the cmdset after a server reload. For more information about [Command Sets](Command-Sets) and [Commands](Commands), see the respective links. 
 
 ### Testing chargen
 
@@ -512,5 +512,5 @@ From here on you could build a few more ChargenRooms and link that to a bigger g
 
 The simple "Power" game mechanic should be easily expandable to something more full-fledged and useful, same is true for the combat score principle. The `+attack` could be made to target a specific player (or npc) and automatically compare their relevant attributes to determine a result.
 
-To continue from here, you can take a look at the [Tutorial World](Tutorial World Introduction). For more specific ideas, see the [other tutorials and hints](Tutorials) as well 
-as the [Developer Central](Developer Central).
+To continue from here, you can take a look at the [Tutorial World](Tutorial-World-Introduction). For more specific ideas, see the [other tutorials and hints](Tutorials) as well 
+as the [Developer Central](Developer-Central).

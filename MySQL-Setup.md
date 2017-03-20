@@ -1,6 +1,7 @@
 Setting up a MySQL (or MariaDB) in Evennia/Django couldn't be simpler.
 
 ## Setting up MariaDB
+
 * Setup MariaDB or MySQL for your specific server. There are many guides for this online.
 * Create a new user with: `CREATE USER 'mush'@'localhost' IDENTIFIED BY 'somepassword';`
 * Create a new database for your game with: `CREATE DATABASE some_database;`
@@ -8,6 +9,7 @@ Setting up a MySQL (or MariaDB) in Evennia/Django couldn't be simpler.
   * And finally flush the privileges: `FLUSH PRIVILEGES;`
 
 ## Create Configuration
+
 In the server/conf/settings.py file add the following code block: (Replacing engine with your chosen engine, or leaving it as the default for mysqldb)
 
     ######################################################################
@@ -36,20 +38,12 @@ Replacing the parameters in <> with your own information.
 
 The next step is to now test your MySQL Connection and migrate your schema.
 
-This is done by typing:
-
-    evennia makemigration
-
-Followed by:
-
     evennia migrate
 
 Congratulations, you are now set up!
 
 ## Migrating from SQLLite3 to MySQL
+
 If you've been using SQLLite3 until this point and are now moving to MySQL, there are some additional steps that need to be taken.
 
 To Be Continued ...
-
-
-

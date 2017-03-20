@@ -1,4 +1,4 @@
-[](Using asynchronous techniques to avoid blocking the server (advanced).)
+[](Using-asynchronous-techniques-to-avoid-blocking-the-server-(advanced).)
 
 *This is considered an advanced topic.*
 
@@ -147,7 +147,7 @@ The `delay` function is a much simpler sibling to `run_async`. It is in fact jus
      delay(10, caller, callback=callback)
 ```
 
-This will delay the execution of the callback for 10 seconds. This function is explored much more in the [Command Duration Tutorial](Command Duration).  
+This will delay the execution of the callback for 10 seconds. This function is explored much more in the [Command Duration Tutorial](Command-Duration).  
 
 ## Assorted notes
 

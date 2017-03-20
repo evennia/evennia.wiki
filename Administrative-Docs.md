@@ -3,14 +3,15 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 ### Installation and Early Life
 
-- [Choosing an SQL Server](Choosing An SQL Server)
-- [Setting up a MySQL Server](MySQL Setup)
-- [Getting Started - Installing Evennia](Getting Started)
-- [Starting, stopping, reloading and resetting Evennia](Start Stop Reload)
+- [Choosing an SQL Server](Choosing-An-SQL-Server)
+- [Setting up a MySQL Server](MySQL-Setup)
+- [Getting Started - Installing Evennia](Getting-Started)
+- [Running Evennia in Docker Containers](Running-Evennia-in-Docker)
+- [Starting, stopping, reloading and resetting Evennia](Start-Stop-Reload)
  - [Startup scripts for remote servers](Start-Stop-Reload#optional-server-startup-script-linux-only)
-- [Keeping your game up to date](Updating Your Game)
+- [Keeping your game up to date](Updating-Your-Game)
  - [Resetting your database](https://github.com/evennia/evennia/wiki/Updating%20Your%20Game#resetting-your-database)
-- [Making your game available online](Online Setup)
+- [Making your game available online](Online-Setup)
  - [Hosting options](https://github.com/evennia/evennia/wiki/Online-Setup#hosting-options)
 - [Listing your game](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/README.md) at the online [Evennia game index](http://games.evennia.com)
 
@@ -19,23 +20,22 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Changing the Settings](Server-Conf#Settings-file) 
     - [Available Master Settings](https://github.com/evennia/evennia/blob/master/evennia/settings_default.py)
 - [Change Evennia's language](Internationalization) (internationalization)
-- [Apache webserver configuration](Apache Config) (optional)
-- [Changing text encodings used by the server](Text Encodings)
-- [The Connection Screen](Connection Screen)
-- [Guest Logins](Guest Logins)
+- [Apache webserver configuration](Apache-Config) (optional)
+- [Changing text encodings used by the server](Text-Encodings)
+- [The Connection Screen](Connection-Screen)
+- [Guest Logins](Guest-Logins)
 - [How to connect Evennia to IRC channels](IRC)
 - [How to connect Evennia to RSS feeds](RSS)
 - [How to connect Evennia to Twitter](https://github.com/evennia/evennia/wiki/How-to-connect-Evennia-to-Twitter)
 
 ### Administrating the running game
 
-- [Supported clients](Client Support Grid) (grid of known client issues)
-- [Changing Permissions](Building Permissions) of users
+- [Supported clients](Client-Support-Grid) (grid of known client issues)
+- [Changing Permissions](Building-Permissions) of users
 - [Banning](Banning) and deleting users
 
 ### Working with Evennia
 
-- [Setting up your work environment with version control](Version Control)
-- [First steps coding with Evennia](First Steps Coding)
-- [Setting up a continuous integration build environment](Continuous Integration)
-
+- [Setting up your work environment with version control](Version-Control)
+- [First steps coding with Evennia](First-Steps-Coding)
+- [Setting up a continuous integration build environment](Continuous-Integration)

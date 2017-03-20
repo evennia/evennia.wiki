@@ -88,6 +88,16 @@ game world, policy info, rules and similar.
  > A wrapper for getting database field `db_staff_only`.
 
 
+### HelpEntry.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/base.py#L359)]
+
+```python
+__init__(self, *args, **kwargs)
+```
+
+
+
+
 
 
 

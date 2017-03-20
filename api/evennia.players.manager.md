@@ -70,6 +70,16 @@ The managers for the custom Player object and permissions.
 
 
 
+### PlayerDBManager.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+
+```python
+__init__(self)
+```
+
+
+
+
 
 
 
@@ -236,6 +246,16 @@ search_player(self, *args, **kwargs)
 
 #### PlayerManager.db
  
+
+
+
+### PlayerManager.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+
+```python
+__init__(self)
+```
+
 
 
 

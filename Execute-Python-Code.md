@@ -1,4 +1,4 @@
-[](How to run snippets of Python code from inside the game, for testing and experimenting.)
+[](How-to-run-snippets-of-Python-code-from-inside-the-game,-for-testing-and-experimenting.)
 
 The `@py` command supplied with the default command set of Evennia allows you to execute Python commands directly from inside the game.  An alias to `@py` is simply "`!`". *Access to the `@py` command should be severely restricted*. This is no joke - being able to execute arbitrary Python code on the server is not something you should entrust to just anybody.
 
@@ -25,9 +25,11 @@ This is an example where we import and test one of Evennia's utilities found in 
 
 Note that we didn't get any return value, all we where told is that the code finished executing without error. This is often the case in more complex pieces of code which has no single obvious return value.  To see the output from the `time_format()` function we need to tell the system to echo it to us explicitly with `self.msg()`.
 
-    @py from ev import utils; self.msg(utils.time_format(33333))
+    @py from ev import utils; self.msg(str(utils.time_format(33333)))
     09:15
     <<< Done.
+
+> Warning: When using the `msg` function wrap our argument in `str()` to convert it into a string above. This is not strictly necessary for most types of data (Evennia will usually convert to a string behind the scenes for you). But for *lists* and *tuples* you will be confused by the output if you don't wrap them in `str()`: only the first item of the iterable will be returned. This is because doing `msg(text)` is actually just a convenience shortcut; the full argument that `msg` accepts is something called an *outputfunc* on the form `(cmdname, (args), {kwargs})` (see [the message path](https://github.com/evennia/evennia/wiki/Messagepath) for more info). Sending a list/tuple confuses Evennia to think you are sending such a structure. Converting it to a string however makes it clear it should just be displayed as-is. 
 
 If you were to use Python's standard `print`, you will see the result in your current `stdout` (your terminal by default, otherwise your log file).
 
@@ -48,7 +50,7 @@ Locating an object is best done using `self.search()`:
 
 `self.search()` is by far the most used case, but you can also search other database tables for other Evennia entities like scripts or configuration entities. To do this you can use the generic search entries found in `ev.search_*`.
 
-    @py evennnia.search_script("sys_game_time")
+    @py evennia.search_script("sys_game_time")
     <<< [<src.utils.gametime.GameTime object at 0x852be2c>]
 
 (Note that since this becomes a simple statement, we don't have to wrap it in `self.msg()` to get the output). You can also use the database model managers directly (accessible through the `objects` properties of database models or as `evennia.managers.*`). This is a bit more flexible since it gives you access to the full range of database search methods defined in each manager.

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [](A tutorial on using version control for your own sanity and safety.)
 Version control software allows you to track the changes you make to your code, as well as being able to 
 easily backtrack these changes, share your development efforts and more. Even if you are not contributing to Evennia itself, and only wish to develop your own MU* using Evennia, having a version control system in place is a good idea (and standard coding practice). For an introduction to the concept start with the Wikipedia article [here](http://en.wikipedia.org/wiki/Version_control). Note that this page deals with commands for Linux operating systems, and the steps below may vary for other systems, however where possible links will be provided for alternative instructions.
@@ -213,8 +214,7 @@ You next need to tell the Evennia developers that they should merge your brillia
 Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
 
 GitHub offers private repositories [at a cost](https://github.com/pricing). Alternatively you could host your code on [BitBucket](https://bitbucket.org/), which offers free private repositories as long as your development team is [not too big](https://bitbucket.org/plans).
-=======
-[](A tutorial on using version control for your own sanity and safety.)
+[](A-tutorial-on-using-version-control-for-your-own-sanity-and-safety.)
 
 Version control software allows you to track the changes you make to your code, as well as being able to easily backtrack these changes, share your development efforts and more. Even if you are not contributing to Evennia itself, and only wish to develop your own MU* using Evennia, having a version control system in place is a good idea (and standard coding practice). For an introduction to the concept, start with the Wikipedia article [here](http://en.wikipedia.org/wiki/Version_control). Evennia uses the version control system [Git](https://git-scm.com/) and this is what will be covered henceforth. Note that this page also deals with commands for Linux operating systems, and the steps below may vary for other systems, however where possible links will be provided for alternative instructions.
 
@@ -311,11 +311,19 @@ git checkout <file to revert>
 
 This will revert the file to the state it was in at your last `commit`, throwing away the changes you did to it since. It's a good way to make wild experiments without having to remember just what you changed. If you do ` git checkout .` you will throw away _all_ changes since the last commit. 
 
-### Saving your code online
+### Pushing your code online
 
-So far your code is only located on your private machine. A good idea is to back it up online. The easiest way to do this is to push it to your own remote repository on GitHub. Github explains how to easily create your own online repository [here](https://help.github.com/articles/create-a-repo/). 
+So far your code is only located on your private machine. A good idea is to back it up online. The easiest way to do this is to push it to your own remote repository on GitHub. 
 
-Note that GitHub's repos are, by default publicly visible by all.  Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
+1. Make sure you have your game directory setup under git version control as described above. Make sure to commit any changes. 
+2. Create a new, empty repository on Github. Github explains how [here](https://help.github.com/articles/create-a-repo/). 
+3. From your local game dir, do `git remote add origin <github URL>` where `<github URL>` is the URL to your online repo. This tells your game dir that it should be pushing to the remote online dir.
+4. `git remote -v` to verify the online dir.
+5. `git push origin master` now pushes your game dir online so you can see it on github.com.
+
+You can commit your work locally (`git commit -all -m "Make a change that ..."`) as many times as you want. When you want to push those changes to your online repo, you do `git push`. You can also `git clone <url_to_online_repo>` from your online repo to somewhere else (like your production server) and henceforth do `git pull` to update that to the latest thing you pushed. 
+
+Note that GitHub's repos are, by default publicly visible by all. Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
 
 GitHub offers private repositories [at a cost](https://github.com/pricing). Alternatively you could host your code on [BitBucket](https://bitbucket.org/), which offers free private repositories as long as your development team is [not too big](https://bitbucket.org/plans).
 

@@ -112,7 +112,7 @@ _PACKAGE = \
 
 
 _FLAT_API = """
-### search functions
+### Search functions
 
 - [evennia.search_player](evennia.players.manager#playerdbmanagersearch_player)
 - [evennia.search_object](evennia.objects.manager#objectdbmanagersearch_object)
@@ -122,7 +122,7 @@ _FLAT_API = """
 - [evennia.search_message](evennia.comms.managers#msgmanagersearch_message)
 - [evennia.search_help](evennia.help.manager#helpentrymanagersearch_help)
 
-### create functions
+### Create functions
 
 - [evennia.create_player](evennia.utils.create#create_player)
 - [evennia.create_object](evennia.utils.create#create_object)
@@ -139,14 +139,14 @@ _FLAT_API = """
 - [evennia.DefaultCharacter](evennia.objects.objects#defaultcharacter) - *base class for in-game characters ([docs](Objects#character))*
 - [evennia.DefaultRoom](evennia.objects.objects#defaultroom) - *base class for rooms ([docs](Objects#room))*
 - [evennia.DefaultExit](evennia.objects.objects#defaultexit) - *base class for exits ([docs](Objects#exit))*
-- [evennia.DefaultScript](evennia.scripts.scripts#defaultscript) - *base class for OOC-objects/timers ([docs](Scripts)*
-- [evennia.DefaultChannel](evennia.comms.comms#defaultchannel) - *base class for in-game channels ([docs](Channels)*j
+- [evennia.DefaultScript](evennia.scripts.scripts#defaultscript) - *base class for OOC-objects/timers ([docs](Scripts))*
+- [evennia.DefaultChannel](evennia.comms.comms#defaultchannel) - *base class for in-game channels ([docs](Channels))*
 
 ### Commands
 
 - [evennia.Command](evennia.commands.command#command) - *base [Command](Commands) class. See also `evennia.default_cmds.MuxCommand`*
 - [evennia.CmdSet](evennia.commands.cmdset#cmdset) - *base [Cmdset](CmdSet) class*
-- [evennia.default_cmds](Default Command Help) - *access all default command classes as properties*
+- [evennia.default_cmds](Default-Command-Help) - *access all default command classes as properties*
 - [evennia.syscmdkeys](Commands#system-commands) - *access system command keys as properties*
 - [evennia.settings](https://github.com/evennia/evennia/blob/master/evennia/settings_default.py) - *all settings (read only, modify by adding to `mygame/server/settings.py`)*
 
@@ -158,7 +158,7 @@ _FLAT_API = """
 - [evennia.ansi](evennia.utils.ansi) - *ansi coloring tools*
 - [evennia.spawn](evennia.utils.spawner#spawn) - *spawn/prototype system ([docs](Spawner))*
 - [evennia.lockfuncs](evennia.locks.lockfuncs) - *default lock functions for access control ([docs](Locks))*
-- [evennia.EvMenu](evennia.utils.evmenu#evmenu)) - *menu system ([docs](EvMenu))*
+- [evennia.EvMenu](evennia.utils.evmenu#evmenu) - *menu system ([docs](EvMenu))*
 - [evennia.EvTable](evennia.utils.evtable#evtable) - *text table creater*
 - [evennia.EvForm](evennia.utils.evform#evform) - *text form creator*
 - [evennia.EvEditor](evennia.utils.eveditor#eveditor) - *in game text line editor ([docs](EvEditor))*
@@ -177,11 +177,11 @@ _FLAT_API = """
 - [evennia.ScriptDB](evennia.scripts.models#scriptdb)
 - [evennia.ChannelDB](evennia.channels.models#channeldb)
 - [evennia.Msg](evennia.comms.models#msg)
-- managers - *contains shortcuts to all database managers*
+- evennia.managers - *contains shortcuts to all database managers*
 
 ### Contributions
 
-- [evennia.contrib](https://github.com/evennia/evennia/blob/master/evennia/contrib/) - *game-specific contributions and plugins* ([docs](https://github.com/evennia/evennia/blob/master/evennia/contrib/README.md)
+- [evennia.contrib](https://github.com/evennia/evennia/blob/master/evennia/contrib/) - *game-specific contributions and plugins* ([docs](https://github.com/evennia/evennia/blob/master/evennia/contrib/README.md))
 """
 
 _API_FRONTPAGE = \
@@ -192,7 +192,7 @@ from sources. Manual changes will be lost.*
 
 ## The 'flat' API
 
-The 'flat' API is a set of shortcuts accessible directly from the `evennia`
+The [flat API](Evennia API) is a set of shortcuts accessible directly from the `evennia`
 top-level import. They allow easy access to the most commonly used parts of Evennia in one
 flat structure. For a lot more help on usage, see the
 [Developer central](Developer Central) and the [Tutorials](Tutorials).
@@ -317,7 +317,7 @@ def clstree(module):
                     else:
                         # include but don't emphasize
                         link = "- [%s](%s#%s)"
-                    link = link % (cls.__name__, mdfilename(cfilename), cname.lower())
+                    link = link % (cls.__name__, mdfilename(cfilename.replace(" ", "-")), cname.lower())
                 else:
                     link = "- %s" % cname
                 out.append(" " * indent + link)
@@ -335,6 +335,7 @@ def getsourcepath(obj):
     """
     path = getsourcefile(obj)
     try:
+    if path:
         if not "evennia" in path:
             # this can happen with e.g.
             # inlinefunc-wrapped functions
@@ -343,16 +344,13 @@ def getsourcepath(obj):
             else:
                 path = obj.__name__
             path = path.replace(".", "/")
-    except TypeError,err:
-        print "Error getsourcepath(%s): %s" % (obj, err)
-        raise
-    pre, post = path.rsplit("evennia/", 1)
-    try:
-        lineno = "#L%s" % getsourcelines(obj)[1]
-    except IOError:
-        # no code found
-        lineno = ""
-    return "evennia/" + post + lineno
+        pre, post = path.rsplit("evennia/", 1)
+        try:
+            lineno = "#L%s" % getsourcelines(obj)[1]
+        except IOError:
+            # no code found
+            lineno = ""
+        return "evennia/" + post + lineno
 
 
 def makeiter(obj):

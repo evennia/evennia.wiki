@@ -1,8 +1,8 @@
-[](Describes the markup for adding colours and other tags to text.)
+[](Describes-the-markup-for-adding-colours-and-other-tags-to-text.)
 
 This documentation details the various text tags supported by Evennia, namely *colours*, *command links* and *inline functions*. 
 
-There is also an [Understanding Color Tags](Understanding Color Tags) tutorial which expands on the use of ANSI color tags and the pitfalls of mixing ANSI and Xterms256 color tags in the same context.
+There is also an [Understanding Color Tags](Understanding-Color-Tags) tutorial which expands on the use of ANSI color tags and the pitfalls of mixing ANSI and Xterms256 color tags in the same context.
 
 ## Coloured text
 
@@ -12,13 +12,13 @@ Color can be a very useful tool for your game. It can be used to increase readab
 
 Remember however that, with the exception of the webclient, you generally don't control the client used to connect to the game.  There is, for example, one special tag meaning "yellow". But exactly *which* hue of yellow is actually displayed on the user's screen depends on the settings of their particular mud client. They could even swap the colours around or turn them off altogether if so desired. Some clients don't even support color - text games are also played with special reading equipment by people who are blind or have otherwise diminished eyesight. 
 
-So a good rule of thumb is to use colour to enhance your game but don't *rely* on it to display critical information. If you are coding the game, you can add functionality to let users disable colours as they please, as described [here](Manually Configuring Colour). 
+So a good rule of thumb is to use colour to enhance your game but don't *rely* on it to display critical information. If you are coding the game, you can add functionality to let users disable colours as they please, as described [here](Manually-Configuring-Color). 
 
 To see which colours your client support, use the default `@color` command. This will list all available colours for ANSI and Xterm256 along with the codes you use for them. You can find a list of all the parsed `ANSI`-colour codes in `evennia/utils/ansi.py`.
 
 ### ANSI colours
 
-> Deprecation warning: ANSI-markers using `{` instead of `|` are still used in many places in the Evennia library. These are deprecated due to `{}` being commonly used as format()-markers in modern Python strings. It's recommended you use the alternate `|`-type format, which is meant to replace the `{`-one in the future. For now, both formats works in parallel and Evennia examples still use `{` almost everywhere.
+> Deprecation warning: ANSI-markers using `{` instead of `|` are no longer used in the Evennia library. These are deprecated due to `{}` being commonly used as format()-markers in modern Python strings. It's recommended you use the alternate `|`-type format, which is meant to replace the `{`-one in the future. For now, both formats works in parallel and Evennia examples may still use `{` in some places.
 
 Evennia supports the `ANSI` standard for text. This is by far the most supported MUD-color standard, available in all but the most ancient mud clients. The ANSI colours are **r**ed, **g**reen, **y**ellow, **b**lue, **m**agenta, **c**yan, **w**hite and black. They are abbreviated by their first letter except for black which is abbreviated with the letter **x**. In ANSI there are "bright" and "normal" (darker) versions of each color, adding up to a total of 16 colours to use for foreground text. There are also 8 "background" colours. These have no bright alternative in ANSI (but Evennia uses the [Xterm256](https://github.com/evennia/evennia/wiki/TextTags#xterm256-colours) extension behind the scenes to offer them anyway). 
 
@@ -92,7 +92,7 @@ The `|*` tag (inverse video) is an old ANSI standard and should usually not be u
     ```
     |*reversed text |!R now BG is red.
     ```
-For a detailed explanation of these caveats, see the [Understanding Color Tags] (Understanding Color Tags) tutorial. But most of the time you might be better off to simply avoid `|*` and mark your text manually instead. 
+For a detailed explanation of these caveats, see the [Understanding Color Tags] (Understanding-Color-Tags) tutorial. But most of the time you might be better off to simply avoid `|*` and mark your text manually instead. 
 
 ### Xterm256 Colours
 
@@ -102,9 +102,15 @@ The _Xterm256_ standard is a colour scheme that supports 256 colours for text an
     |230 This is olive green text.
     |[300 This text has a dark red background.
     |005|[054 This is dark blue text on a bright cyan background.
+    |=a This is a greyscale value, equal to black.
+    |=m This is a greyscale value, midway between white and black.
+    |=z This is a greyscale value, equal to white.
+    |[=m This is a background greyscale value.
 
 - `|###` - markup consists of three digits, each an integer from 0 to 5. The three digits describe the amount of **r**ed, **g**reen and **b**lue (RGB) components used in the colour. So `|500` means maximum red and none of the other colours - the result is a bright red. `|520` is red with a touch of green - the result is orange. As opposed to ANSI colors, Xterm256 syntax does not worry about bright/normal intensity, a brighter (lighter) color is just achieved by upping all RGB values with the same amount.
 - `|[###` - this works the same way but produces a coloured background.
+- `|=#` - markup produces the xterm256 gray scale tones, where `#` is a letter from `a` (black) to `z` (white). This offers many more nuances of gray than the normal `|###` markup (which only has four gray tones between solid black and white (`|000`, `|111`, `|222`, `|333` and `|444`)).
+- `|[=#` - this works in the same way but produces background gray scale tones.
 
 If you have a client that supports Xterm256, you can use
     
@@ -132,16 +138,17 @@ This will display as "If you go __to the north__ you will find a cottage." where
 
 > Note: Inlinefuncs are **not** activated by default. To use them you need to add `INLINEFUNC_ENABLED=True` to your settings file.
 
-Evennia has its own inline text formatting language, known as *inlinefunc*. It allows the builder to include special function calls in code that gets executed dynamically by each session that receives them. 
+Evennia has its own inline text formatting language, known as *inlinefuncs*. It allows the builder to include special function calls in code. They are executed dynamically by each session that receives them. 
 
-To add an inlinefunc, you embed it in text strings on this form: 
+To add an inlinefunc, you embed it in a text string like this: 
 
 ```
-$funcname(arg, arg, ...)
+"A normal string with $funcname(arg, arg, ...) embedded inside it."
 ```
 
-Each embedded inlinefunc will always return a string which replaces its call location in the finalized string. 
-Any number of comma-separated arguments can be given of which some may be omitted depending on the function (no keywords are supported). An argument can itself also be another `$funcname(arg, arg, ...)` call (down to any depth of nesting). Function call resolution happens as in all programming languages inside-out, with the nested calls replacing the argument with their return strings. 
+When this string is sent to a session (with the `msg()` method), these embedded inlinefuncs will be parsed. Their return value (which always is a string) replace their call location in the finalized string. The interesting thing with this is that the function called will have access to which session is seeing the string, meaning the string can end up looking different depending on who is looking. It could of course also vary depending on other factors like game time. 
+
+Any number of comma-separated arguments can be given (or none). No keywords are supported. You can also nest inlinefuncs by letting an argument itself also be another `$funcname(arg, arg, ...)` call (down to any depth of nesting). Function call resolution happens as in all programming languages inside-out, with the nested calls replacing the argument with their return strings before calling he parent. 
 
 ```
    > say  "This is $pad(a center-padded text, 30,c,-) of width 30."

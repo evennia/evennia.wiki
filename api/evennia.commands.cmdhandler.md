@@ -71,7 +71,7 @@ command line. The processing of a command works as follows:
 -------------------
 
 ### cmdhandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1394)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1435)]
 
 ```python
 cmdhandler(*args, **kwargs)
@@ -98,6 +98,15 @@ cmdhandler(*args, **kwargs)
   precendence for same-name and same-prio commands.
  - **session** (Session, optional):  Relevant if callertype is "player" - the session will help
   retrieve the correct cmdsets from puppeted objects.
+ - **cmdobj** (Command, optional):  If given a command instance, this will be executed using
+  `called_by` as the caller, `raw_string` representing its arguments and (optionally)
+  `cmdobj_key` as its input command name. No cmdset lookup will be performed but
+  all other options apply as normal. This allows for running a specific Command
+  within the command system mechanism.
+ - **cmdobj_key** (string, optional):  Used together with `cmdobj` keyword to specify
+  which cmdname should be assigned when calling the specified Command instance. This
+  is made available as `self.cmdstring` when the Command runs.
+  If not given, the command will be assumed to be called as `cmdobj.key`.
 
 #### Kwargs:
  - **kwargs** (any):  other keyword arguments will be assigned as named variables on the
@@ -112,7 +121,7 @@ default Evennia.
 
 
 ### get_and_merge_cmdsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1394)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1435)]
 
 ```python
 get_and_merge_cmdsets(*args, **kwargs)
@@ -132,6 +141,7 @@ get_and_merge_cmdsets(*args, **kwargs)
  - **obj** (Object or None):  The Object associated with caller, if any.
  - **callertype** (str):  This identifies caller as either "player", "object" or "session"
   to avoid having to do this check internally.
+ - **raw_string** (str):  The input string. This is only used for error reporting.
 
 #### Returns:
  - **cmdset** (Deferred):  This deferred fires with the merged cmdset
@@ -151,6 +161,16 @@ over same-named and same-prio commands on Player and Session).
 
 
  > Re-raised when a subsructure already reported the error
+
+
+
+### ErrorReported.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L169)]
+
+```python
+__init__(self, raw_string)
+```
+
 
 
 

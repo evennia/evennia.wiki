@@ -1,9 +1,9 @@
-[](Implementing new server protocols (advanced).)
+[](Implementing-new-server-protocols-(advanced).)
 
 *Note: This is considered an advanced topic and is mostly of interest to users planning to implement their own custom client protocol.*
 
 
-A [PortalSession](Portal-and-Server-Sessions) is the basic data object representing an external connection to the Evennia [Portal](Portal And Server) -- usually a human player running a mud client of some kind.  The way they connect (the language the player's client and Evennia use to talk to each other) is called the connection *Protocol*. The most common such protocol for MUD:s is the *Telnet* protocol. All Portal Sessions are stored and managed by the Portal's *sessionhandler*.
+A [PortalSession](Portal-and-Server-Sessions) is the basic data object representing an external connection to the Evennia [Portal](Portal-And-Server) -- usually a human player running a mud client of some kind.  The way they connect (the language the player's client and Evennia use to talk to each other) is called the connection *Protocol*. The most common such protocol for MUD:s is the *Telnet* protocol. All Portal Sessions are stored and managed by the Portal's *sessionhandler*.
 
 It's technically sometimes hard to separate the concept of *PortalSession* from the concept of *Protocol* since both depend heavily on the other.
 

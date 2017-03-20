@@ -1,4 +1,4 @@
-[](Details Evennia's position on using Softcode along with some history.)
+[](Details-Evennia's-position-on-using-Softcode-along-with-some-history.)
 <wiki:toc max_depth="3" />
 
 Softcode is a very simple programming language that was created for in-game development on TinyMUD derivatives such as MUX, PennMUSH, TinyMUSH, and RhostMUSH. The idea is that by providing a stripped down, minimalistic language for in-game use, you can allow quick and easy building and game development to happen without having to learn C/C++. There is an added benefit of not having to have to hand out shell access to all developers, and permissions can be used to alleviate many security problems.

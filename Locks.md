@@ -1,6 +1,6 @@
-[](How to check for access and define what gives access or not.)
+[](How-to-check-for-access-and-define-what-gives-access-or-not.)
 
-For most games it is a good idea to restrict what people can do. In Evennia such restrictions are applied and checked by something called *locks*. All Evennia entities ([Commands](commands), [Objects](objects), [Scripts](scripts), [Players](players), [Help System](help system), [messages](Communications#Msg) and [channels](Communications#Channels)) are accessed through locks. 
+For most games it is a good idea to restrict what people can do. In Evennia such restrictions are applied and checked by something called *locks*. All Evennia entities ([Commands](commands), [Objects](objects), [Scripts](scripts), [Players](players), [Help System](help-system), [messages](Communications#Msg) and [channels](Communications#Channels)) are accessed through locks. 
 
 A lock can be thought of as an "access rule" restricting a particular use of an Evennia entity.  Whenever another entity wants that kind of access the lock will analyze that entity in different ways to determine if access should be granted or not. Evennia implements a "lockdown" philosophy - all entities are inaccessible unless you explicitly define a lock that allows some or full access. 
 
@@ -94,7 +94,7 @@ Below are the access_types checked by the default commandset.
  - `control` - who is administrating the channel. This means the ability to delete the channel, boot listeners etc.
  - `send` - who may send to the channel.
  - `listen` - who may subscribe and listen to the channel.
-- [HelpEntry](Help System):
+- [HelpEntry](Help-System):
  - `examine` - who may view this help entry (usually everyone)
  - `edit` - who may edit this help entry.
 
@@ -210,8 +210,8 @@ Below is an example of an object without any connected player
 And one example of a puppet with a connected player:
 
 ```python
-    player.permissions = ["Players"]
-    puppet.permissions = ["Builders", "cool_guy"]
+    player.permissions.add("Players")
+    puppet.permissions.add("Builders", "cool_guy")
     obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
     
     obj2.access(puppet, "enter") # this returns False!

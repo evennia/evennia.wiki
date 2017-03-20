@@ -1,4 +1,4 @@
-[](Gets you started on using Evennia's web integration abilities.)
+[](Gets-you-started-on-using-Evennia's-web-integration-abilities.)
 
 Evennia is its own webserver and hosts a default website and browser webclient. 
 
@@ -18,7 +18,7 @@ You customize your website from your game directory. In the folder `web` you'll 
 
 Example: To override or modify `evennia/web/website/template/website/index.html` you need to add/modify `mygame/web/template_overrides/website/index.html`. 
 
-The detailed description on how to customize the website is best described in tutorial form. See the [Web Tutorial](Web Tutorial) for more information.
+The detailed description on how to customize the website is best described in tutorial form. See the [Web Tutorial](Web-Tutorial) for more information.
 
 ### Overloading Django views
 
@@ -72,7 +72,7 @@ Like was the case for the website, you override the webclient from your game dir
 
 Example: To replace/modify `evennia/web/webclient/static/webclient/js/webclient_gui.js` you need copy and modify the file at `mygame/web/static_overrides/webclient/js/webclient_gui.js`. 
 
-See the [Web Tutorial](Web Tutorial) for more on how to customize the webclient.
+See the [Web Tutorial](Web-Tutorial) for more on how to customize the webclient.
 
 ## The Django 'Admin' Page
 

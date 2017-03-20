@@ -19,8 +19,7 @@ creation of other help topics such as RP help or game-world aides.
 
 **Module functions**
 
-- [format_help_entry](evennia.commands.default.help#format_help_entry)
-- [format_help_list](evennia.commands.default.help#format_help_list)
+*No functions in this module.*
 
 -------------------
 
@@ -35,41 +34,20 @@ creation of other help topics such as RP help or game-world aides.
       - _**[CmdSetHelp](evennia.commands.default.help#cmdsethelp)**_
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [HelpEntry](evennia.help.models#helpentry)
+- newobject
+  - [EvEditor](evennia.utils.eveditor#eveditor)
 
 -------------------
 
-### format_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L25)]
-
-```python
-format_help_entry(title, help_text, aliases=None, suggested=None)
-```
-
-
- > This visually formats the help entry.
-
-
-### format_help_list
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L44)]
-
-```python
-format_help_list(hdict_cmds, hdict_db)
-```
-
-
- > Output a category-ordered list. The input are the
- > pre-loaded help files for commands and database-helpfiles
- > resectively.
-
-
+*No functions found.*
 
 -------------------
 
 ## CmdHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L64)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L26)]
 
 
- > view help or a list of topics
+ > View help or a list of topics
 
  > Usage:
   help <topic or command>
@@ -82,7 +60,7 @@ format_help_list(hdict_cmds, hdict_db)
 
 
 ### CmdHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
 
 ```python
 __init__(self, **kwargs)
@@ -98,7 +76,7 @@ __init__(self, **kwargs)
 
 
 ### CmdHelp.check_show_help
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L91)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L126)]
 
 ```python
 check_show_help(self, cmd, caller)
@@ -117,7 +95,7 @@ check_show_help(self, cmd, caller)
   executing the help command.
 
 ### CmdHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L108)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L174)]
 
 ```python
 func(self)
@@ -126,8 +104,20 @@ func(self)
 
  > Run the dynamic help entry creator.
 
+### CmdHelp.msg_help
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L52)]
+
+```python
+msg_help(self, text)
+```
+
+
+ > messages text to the caller, adding an extra oob argument to indicate
+ > that this is a help command result and could be rendered in a separate
+ > help window
+
 ### CmdHelp.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L84)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L167)]
 
 ```python
 parse(self)
@@ -136,20 +126,48 @@ parse(self)
 
  > input is a string containing the command or topic to match.
 
+### CmdHelp.should_list_cmd
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L143)]
+
+```python
+should_list_cmd(self, cmd, caller)
+```
+
+
+ > Should the specified command appear in the help table?
+
+ > This method only checks whether a specified command should
+ > appear in the table of topics/commands.  The command can be
+ > used by the caller (see the 'check_show_help' method) and
+ > the command will still be available, for instance, if a
+ > character type 'help name of the command'.  However, if
+ > you return False, the specified command will not appear in
+ > the table.  This is sometimes useful to "hide" commands in
+ > the table, but still access them through the help system.
+
+#### Args:
+ - **cmd**:  the command to be tested.
+ - **caller**:  the caller of the help system.
+
+ > Return:
+ - **True**:  the command should appear in the table.
+ - **False**:  the command shouldn't appear in the table.
+
 
 
 -------------------
 
 ## CmdSetHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L179)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L269)]
 
 
- > edit the help database
+ > Edit the help database.
 
  > Usage:
-  @help[/switches] <topic>[[;alias;alias][,category[,locks]] = <text>
+  @help[/switches] <topic>[[;alias;alias][,category[,locks]] [= <text>]
 
  > Switches:
+  edit - open a line editor to edit the topic's help text.
   replace - overwrite existing help topic.
   append - add text to the end of existing topic with a newline between.
   extend - as append, but don't add a newline.
@@ -159,6 +177,7 @@ parse(self)
   @sethelp throw = This throws something at ...
   @sethelp/append pickpocketing,Thievery = This steals ...
   @sethelp/replace pickpocketing, ,attr(is_thief) = This steals ...
+  @sethelp/edit thievery
 
  > This command manipulates the help database. A help entry can be created,
  > appended/merged to and deleted. If you don't assign a category, the
@@ -168,7 +187,7 @@ parse(self)
 
 
 ### CmdSetHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
 
 ```python
 __init__(self, **kwargs)
@@ -184,7 +203,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSetHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L208)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L300)]
 
 ```python
 func(self)

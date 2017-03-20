@@ -1,4 +1,4 @@
-[](These are used to quickly group and later retrieve game entities.)
+[](These-are-used-to-quickly-group-and-later-retrieve-game-entities.)
 
 A common task of a game designer is to organize and find groups of objects and do operations on them. A classic example is to have a weather script affect all "outside" rooms. Another would be for a player casting a magic spell that affects every location "in the dungeon", but not those "outside". Another would be to quickly find everyone joined with a particular guild or everyone currently dead. 
 
@@ -32,7 +32,7 @@ You can tag any *typeclassed* object, namely [Objects](Objects), [Players](Playe
 
      mychair.tags.all()  # returns a list of Tags
      mychair.tags.remove("furniture") 
-     mychari.tags.clear()    
+     mychair.tags.clear()    
 ```
 
 Adding a new tag will either create a new Tag or re-use an already existing one. When using `remove`, the `Tag` is not deleted but are just disconnected from the tagged object. This makes for very quick operations. The `clear` method removes (disconnects) all Tags from the object. You can also use the default `@tag` command: 

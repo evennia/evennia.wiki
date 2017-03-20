@@ -104,7 +104,7 @@ many traits with a normal *goblin*.
 -------------------
 
 ### spawn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L181)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L183)]
 
 ```python
 spawn(*prototypes, **kwargs)

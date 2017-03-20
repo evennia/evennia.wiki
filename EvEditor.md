@@ -1,4 +1,4 @@
-[](Describes the use of the Line editor)
+[](Describes-the-use-of-the-Line-editor)
 
 Evennia offers a powerful in-game line editor in `evennia.utils.eveditor.EvEditor`. This editor, mimicking the well-known VI line editor. It offers line-by-line editing, undo/redo, line deletes, search/replace, fill, dedent and more. 
 
@@ -19,6 +19,7 @@ EvEditor(caller,
  - `savefunc` (callable, optional): This is called when the user saves their buffer in the editor is called with two arguments, `caller` and `buffer`, where `buffer` is the current buffer. 
  - `quitfunc` (callable, optional): This is called when the user quits the editor. If given, all cleanup and exit messages to the user must be handled by this function. 
  - `key` (str, optional): This text will be displayed as an identifier and reminder while editing. It has no other mechanical function.
+ - `persistent` (default `False`): if set to `True`, the editor will survive a reboot.
 
 ### Example of usage
 
@@ -54,6 +55,45 @@ class CmdSetTestAttr(Command):
         eveditor.EvEditor(self.caller, 
                           loadfunc=load, savefunc=save, quitfunc=quit, 
                           key=key)            
+```
+
+### Persistent editor
+
+If you set the `persistent` keyword to `True` when creating the editor, it will remain open even when reloading the game.  In order to be persistent, an editor needs to have its callback functions (`loadfunc, `savefunc` and `quitfunc`) as top-level functions defined in the module.  Since these functions will be stored, Python will need to find them.
+
+```python
+from evennia import Command
+from evennia.utils import eveditor
+
+def load(caller):
+    "get the current value"
+    return caller.attributes.get("test")
+
+def save(caller, buffer):
+    "save the buffer"
+    caller.attributes.set("test", buffer)
+
+def quit(caller):
+    "Since we define it, we must handle messages"
+    caller.msg("Editor exited")
+
+class CmdSetTestAttr(Command):
+    """
+    Set the "test" Attribute using 
+    the line editor.
+
+    Usage:
+       settestattr
+
+    """
+    key = "settestattr"
+    def func(self):
+        "Set up the callbacks and launch the editor"
+        key = "%s/test" % self.caller
+        # launch the editor
+        eveditor.EvEditor(self.caller, 
+                          loadfunc=load, savefunc=save, quitfunc=quit, 
+                          key=key, persistent=True)            
 ```
 
 ### Line editor usage

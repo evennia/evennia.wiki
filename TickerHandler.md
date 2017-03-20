@@ -1,4 +1,4 @@
-[](Used to repeatedly 'tick' a method on an Object.)
+[](Used-to-repeatedly-'tick'-a-method-on-an-Object.)
 
 One way to implement a dynamic MUD is by using "tickers", also known as "heartbeats". A ticker is a timer that fires ("ticks") at a given interval. The tick triggers updates in various game systems. 
 
@@ -70,7 +70,7 @@ The `callable` can be on any form as long as it accepts the arguments you give t
 
 When testing, you can stop all tickers in the entire game with `tickerhandler.clear()`. You can also view the currently subscribed objects with `tickerhandler.all()`.
 
-See the [Weather Tutorial](Weather Tutorial) for an example of using the TickerHandler.
+See the [Weather Tutorial](Weather-Tutorial) for an example of using the TickerHandler.
 
 ### When *not* to use TickerHandler
 

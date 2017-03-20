@@ -1,4 +1,4 @@
-[](A non-complete list of some of the useful code utilities in src/utils.)
+[](A-non-complete-list-of-some-of-the-useful-code-utilities-in-src/utils.)
 
 Evennia comes with many utilities to help with common coding tasks. Most are accessible directly from the flat API, otherwise you can find them in the `evennia/utils/` folder.
 
@@ -78,17 +78,41 @@ Evennia tracks the current server time. You can access this time via the `evenni
 ```python
 from evennia import gametime
 
-# total running time of the server
+# all the functions below return times in seconds).
+
+# total running time of the server 
 runtime = gametime.runtime()
 # time since latest hard reboot (not including reloads)
 uptime = gametime.uptime()
-# in-game time
+# server epoch (its start time)
+server_epoch = gametime.server_epoch()
+
+# in-game epoch (this can be set by `settings.TIME_GAME_EPOCH`.
+# If not, the server epoch is used. 
+game_epoch = gametime.game_epoch()
+# in-game time passed since time started running
 gametime = gametime.gametime()
+# in-game time plus game epoch (i.e. the current in-game
+# time stamp)
+gametime = gametime.gametime(absolute=True)
+# reset the game time (back to game epoch)
+gametime.reset_gametime()
+
 ```
 
-These times are all given in seconds by default. Giving `format=True` will return a tuple with these seconds converted into years, months, days and so on. You can change how game time relates to the real-world time in your settings (see the default settings file for the variable names).
+The setting `TIME_FACTOR` determines how fast/slow in-game time runs compared to the real world. The setting `TIME_GAME_EPOCH` sets the starting game epoch (in seconds). The functions from the `gametime` module all return their times in seconds. You can convert this to whatever units of time you desire for your game. You can use the `@time` command to view the server time info. 
 
-## inherits_from()
+## utils.time_format()
+
+This function takes a number of seconds as input (e.g. from the `gametime` module above) and converts it to a nice text output in days, hours etc. It's useful when you want to show how old something is. It converts to four different styles of output using the *style* keyword: 
+
+- style 0 - `5d:45m:12s` (standard colon output)
+- style 1 - `5d` (shows only the longest time unit)
+- style 2 - `5 days, 45 minutes` (full format, ignores seconds)
+- style 3 - `5 days, 45 minutes, 12 seconds` (full format, with seconds)
+
+
+## utils.inherits_from()
 
 This useful function takes two arguments - an object to check and a parent. It returns `True` if object inherits from parent *at any distance* (as opposed to Python's in-built `is_instance()` that will only catch immediate dependence). This function also accepts as input any combination of classes, instances or python-paths-to-classes.
 
@@ -100,7 +124,7 @@ Note that Python code should usually work with [duck typing](http://en.wikipedia
         obj.msg("The bouncer stops you in the door. He says: 'No talking animals allowed.'")
 ```
 
-## delay()
+## utils.delay()
 
 This is a thin wrapper around a Twisted construct called a *deferred*.  It simply won't return until a given number of seconds have passed, at which time it will trigger a given callback with whatever argument.  This is a small and lightweight (non-persistent) alternative to a full [Scripts](Script). Contrary to a Script it can also handle sub-second timing precision (although this is not something you should normally need to worry about). 
 
@@ -109,7 +133,7 @@ This is a thin wrapper around a Twisted construct called a *deferred*.  It simpl
 
 In a text game, you are naturally doing a lot of work shuffling text back and forth. Here is a *non-complete* selection of text utilities found in `evennia/utils/utils.py` (shortcut `evennia.utils`). If nothing else it can be good to look here before starting to develop a solution of your own. 
 
-### fill()
+### utils.fill()
 
 This flood-fills a text to a given width (shuffles the words to make each line evenly wide). It also indents as needed. 
 
@@ -117,7 +141,7 @@ This flood-fills a text to a given width (shuffles the words to make each line e
      outtxt = fill(intxt, width=78, indent=4)
 ```
 
-### crop()
+### utils.crop()
 
 This function will crop a very long line, adding a suffix to show the line actually continues. This can be useful in listings when showing multiple lines would mess up things. 
 
@@ -127,7 +151,7 @@ This function will crop a very long line, adding a suffix to show the line actua
      # outtxt is now "This is a long text[...]"
 ```
 
-### dedent()
+### utils.dedent()
 
 This solves what may at first glance appear to be a trivial problem with text - removing indentations. It is used to shift entire paragraphs to the left, without disturbing any further formatting they may have. A common case for this is when using Python triple-quoted strings in code - they will retain whichever indentation they have in the code, and to make easily-readable source code one usually don't want to shift the string to the left edge.
 
@@ -145,18 +169,9 @@ This solves what may at first glance appear to be a trivial problem with text - 
 
 Normally you do the dedent in the display code (this is for example how the help system homogenizes help entries). 
 
-## time_format()
-
-This function takes a number of seconds as input and converts it to a nice text output in days, hours etc. It's useful when you want to show how old something is. It converts to four different styles of output using the *style* keyword: 
-
-- style 0 - `5d:45m:12s` (standard colon output)
-- style 1 - `5d` (shows only the longest time unit)
-- style 2 - `5 days, 45 minutes` (full format, ignores seconds)
-- style 3 - `5 days, 45 minutes, 12 seconds` (full format, with seconds)
-
 ### text conversion()
 
-Evennia supplies two utility functions for converting text to the correct encodings. `to_str()` and `to_unicode()`. The difference from Python's in-built `str()` and `unicode()` operators are that the Evennia ones makes use of the `ENCODINGS` setting and will try very hard to never raise a traceback but instead echo errors through logging. See [here](Text Encodings) for more info. 
+Evennia supplies two utility functions for converting text to the correct encodings. `to_str()` and `to_unicode()`. The difference from Python's in-built `str()` and `unicode()` operators are that the Evennia ones makes use of the `ENCODINGS` setting and will try very hard to never raise a traceback but instead echo errors through logging. See [here](Text-Encodings) for more info. 
 
 ### Making ascii tables
 

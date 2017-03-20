@@ -1,4 +1,4 @@
-[](Goes through the options for getting your game visible online and how to do it.)
+[](Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.)
 
 Evennia development can be made also without any internet connection (except to download updates). At some point however, you are likely to want to make your game visible online, either as part of making it public or to allow other developers or beta testers access to it. 
 
@@ -116,13 +116,13 @@ SSL_PORTS = [4001]
 SSL_INTERFACES = ['0.0.0.0']
 ```
 
-The `AMP_PORT` is required to work, since this is the internal port linking Evennia's [Server and Portal](Portal and Server) components together. The other ports are encrypted ports that may be useful for custom protocols but are otherwise not used. 
+The `AMP_PORT` is required to work, since this is the internal port linking Evennia's [Server and Portal](Portal-and-Server) components together. The other ports are encrypted ports that may be useful for custom protocols but are otherwise not used. 
 
 ### Lockdown mode
 
 When you test things out and check configurations you may not want players to drop in on you. Similarly, if you are doing maintenance on a live game you may want to take it offline for a while to fix eventual problems without risking people connecting. To do this, stop the server with `evennia stop` and add `LOCKDOWN_MODE = True` to your settings file. When you start the server again, your game will only be accessible from localhost.
 
-### Registering whe Evennia game directory
+### Registering with the Evennia game directory
 
 Once your game is online you should make sure to register it with the [Evennia Game Index](http://games.evennia.com/). Registering with the index will help drum up interest for your game and also shows people that Evennia is being used. It's a convenient place to reference your game from (if you don't have a fancy URL set up yet). You *don't* need to have a fully-fledged production game to go on the game index. If it's very rough just set the development status to "pre-alpha".
 
@@ -206,7 +206,7 @@ The options you probably need to look for are *shell account services*, *VPS:es*
 
 ### Installing Evennia on a remote server
 
-Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting Started) instructions normally. You only need Python and GIT pre-installed; these should both be available on any servers (if not you should be able to easily ask for them to be installed). On a VPS or Cloud service you can install them yourself as needed. 
+Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting-Started) instructions normally. You only need Python and GIT pre-installed; these should both be available on any servers (if not you should be able to easily ask for them to be installed). On a VPS or Cloud service you can install them yourself as needed. 
 
 If `virtualenv` is not available and you can't get it, you can download it (it's just a single file) from [the virtualenv pypi](https://pypi.python.org/pypi/virtualenv). Using `virtualenv` you can install everything without actually needing to have further `root` access. Ports might be an issue, so make sure you know which ports are available to use. 
 
@@ -226,6 +226,7 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 [Host1Plus][5] | VPS & Cloud | $4/month | $4-$8/month depending on length of sign-up period.
 [Scaleway][6] | Cloud | &euro;3/month / on-demand | EU based (Paris, Amsterdam). Smallest option provides 2GB RAM.
 [Prgmr][10] | VPS | $5/month | 1 month free with a year prepay. You likely want some experience with servers with this option as they don't have a lot of support.
+[Linode][11] | Cloud | $5/month / on-demand | Multiple regions. Smallest option provides 1GB RAM
 *Please help us expand this list.*
 
 [1]: http:silvren.com
@@ -238,6 +239,7 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 [8]: https://www.lowendtalk.com
 [9]: https://amazonlightsail.com
 [10]: https://prgmr.com/
+[11]: https://www.linode.com/
 
 ## SSL
 

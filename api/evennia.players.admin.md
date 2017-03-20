@@ -62,6 +62,16 @@
 
 
 
+### PlayerAttributeInline.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+
+```python
+__init__(self, parent_model, admin_site)
+```
+
+
+
+
 
 
 
@@ -83,6 +93,16 @@
 
 #### PlayerDBAdmin.urls
  
+
+
+
+### PlayerDBAdmin.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L512)]
+
+```python
+__init__(self, model, admin_site)
+```
+
 
 
 
@@ -136,6 +156,16 @@ save_model(self, request, obj, form, change)
 
 
 
+### PlayerDBChangeForm.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/auth/forms.py#L113)]
+
+```python
+__init__(self, *args, **kwargs)
+```
+
+
+
+
 
 
 
@@ -167,6 +197,19 @@ clean_username(self)
 
 #### PlayerDBCreationForm.media
  
+
+
+
+### PlayerDBCreationForm.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L270)]
+
+```python
+__init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
+    initial=None, \
+    error_class=<class 'django.forms.utils.ErrorList'>, \
+    label_suffix=None, empty_permitted=False, instance=None)
+```
+
 
 
 
@@ -204,6 +247,19 @@ clean_username(self)
 
 
 
+### PlayerForm.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L270)]
+
+```python
+__init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
+    initial=None, \
+    error_class=<class 'django.forms.utils.ErrorList'>, \
+    label_suffix=None, empty_permitted=False, instance=None)
+```
+
+
+
+
 
 
 
@@ -224,6 +280,16 @@ clean_username(self)
 
 
 
+### PlayerInline.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+
+```python
+__init__(self, parent_model, admin_site)
+```
+
+
+
+
 
 
 
@@ -241,6 +307,16 @@ clean_username(self)
 
 #### PlayerTagInline.media
  
+
+
+
+### PlayerTagInline.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+
+```python
+__init__(self, parent_model, admin_site)
+```
+
 
 
 
