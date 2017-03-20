@@ -17,7 +17,7 @@ We will find most of these things are already part of vanilla Evennia, but that 
 
 ## Starting out
 
-We will assume you start from scratch. You need Evennia installed, as per the [Getting Started](Getting Started) instructions. Initialize a new game directory with `evennia init <gamedirname>`. In this tutorial we assume your game dir is simply named `mygame`. You can use the default database and keep all other settings to default for now. Familiarize yourself with the `mygame` folder before continuing. You might want to browse the [First Steps Coding](First Steps Coding) tutorial, just to see roughly where things are modified. 
+We will assume you start from scratch. You need Evennia installed, as per the [Getting Started](Getting-Started) instructions. Initialize a new game directory with `evennia init <gamedirname>`. In this tutorial we assume your game dir is simply named `mygame`. You can use the default database and keep all other settings to default for now. Familiarize yourself with the `mygame` folder before continuing. You might want to browse the [First Steps Coding](First-Steps-Coding) tutorial, just to see roughly where things are modified. 
 
 ## The Game Master role
 
