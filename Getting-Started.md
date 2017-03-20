@@ -1,4 +1,4 @@
-[](Explains how to download, install and start Evennia for the first time.)
+[](Explains-how-to-download,-install-and-start-Evennia-for-the-first-time.)
 
 This will help you download, install and start Evennia for the first time.
 
@@ -230,7 +230,7 @@ To stop Evennia later, do:
 
      evennia stop
 
-See the [Start Stop Reload](Start Stop Reload) wiki page for more info. Use `evennia -h` to get help on more launch options. You can for example start the server in interactive mode using `evennia -i start` - it will then run as a foreground process you can stop with Ctrl-C. 
+See the [Start Stop Reload](Start-Stop-Reload) wiki page for more info. Use `evennia -h` to get help on more launch options. You can for example start the server in interactive mode using `evennia -i start` - it will then run as a foreground process you can stop with Ctrl-C. 
 
 ### Step 4: Connecting to the server
 
@@ -238,7 +238,7 @@ The Evennia server is now up and running. You should be able to login with any t
 
 If the defaults are not changed, Evennia will also start its own Twisted-based web server on port 8000. Point  your web browser to `http://localhost:8000/`. The *admin interface* allows you to edit the game database online and you can connect directly to the game by use of our web client.
 
-Welcome to Evennia! Why not try [building something](Building Quickstart) next?
+Welcome to Evennia! Why not try [building something](Building-Quickstart) next?
 
 
 ### Optional: Running under PyPy
