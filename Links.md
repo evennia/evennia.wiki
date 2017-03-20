@@ -20,8 +20,8 @@
 - [Ainneve](https://github.com/evennia/ainneve) - The Evennia example game (under development) ([forum](https://groups.google.com/forum/#!categories/evennia/ainneve)). 
 - [nextRPI](https://github.com/cluebyte/nextrpi) - A github project for making a toolbox for people to make [RPI](http://www.topmudsites.com/forums/showthread.php?t=4804)-style Evennia games.
 - [Muddery](https://github.com/muddery/muddery) - A mud framework under development, based on Evennia. It has some specific design goals for building and extending the game based on input files. 
-[](- [Avaloria](http://code.google.com/p/avaloria/)(MUD under development, using Evennia))
-[](- [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia))
+[](--[Avaloria](http://code.google.com/p/avaloria/)(MUD under development, using Evennia))
+[](--[Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia))
 - *[Language Understanding for Text games using Deep reinforcement learning](http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1)* ([PDF](http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf)) - MIT research paper using Evennia to train AIs. 
 - [Evennia-related repos on github](https://github.com/search?p=1&q=evennia)
 
