@@ -1,6 +1,6 @@
-[](Describes how to update the source from the repo and how to reset the database.)
+[](Describes-how-to-update-the-source-from-the-repo-and-how-to-reset-the-database.)
 
-Fortunately, it's extremely easy to keep your Evennia server up-to-date via GIT. If you haven't already, see the [Getting Started guide](Getting Started) and get everything running. There are many ways to get told when to update: You can subscribe to the RSS feed or manually check up on the feeds from http://www.evennia.com. 
+Fortunately, it's extremely easy to keep your Evennia server up-to-date via GIT. If you haven't already, see the [Getting Started guide](Getting-Started) and get everything running. There are many ways to get told when to update: You can subscribe to the RSS feed or manually check up on the feeds from http://www.evennia.com. 
 
 When you're wanting to apply updates, simply `cd` to your cloned `evennia` root directory and type:
 
@@ -25,7 +25,7 @@ When the database schema changes, you just go to your game folder and run
 
 ## Resetting your database
 
-Should you ever want to start over completely from scratch, there is no need to re-download Evennia or anything like that. You just need to clear your database. Once you are done, you just rebuild it from scratch as described in [step 2](Getting Started#step-2-setting-up-your-game) of the [Getting Started guide](Getting Started).
+Should you ever want to start over completely from scratch, there is no need to re-download Evennia or anything like that. You just need to clear your database. Once you are done, you just rebuild it from scratch as described in [step 2](Getting Started#step-2-setting-up-your-game) of the [Getting Started guide](Getting-Started).
 
 First stop a running server with
 
