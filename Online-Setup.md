@@ -1,4 +1,4 @@
-[](Goes through the options for getting your game visible online and how to do it.)
+[](Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.)
 
 Evennia development can be made also without any internet connection (except to download updates). At some point however, you are likely to want to make your game visible online, either as part of making it public or to allow other developers or beta testers access to it. 
 
@@ -116,7 +116,7 @@ SSL_PORTS = [4001]
 SSL_INTERFACES = ['0.0.0.0']
 ```
 
-The `AMP_PORT` is required to work, since this is the internal port linking Evennia's [Server and Portal](Portal and Server) components together. The other ports are encrypted ports that may be useful for custom protocols but are otherwise not used. 
+The `AMP_PORT` is required to work, since this is the internal port linking Evennia's [Server and Portal](Portal-and-Server) components together. The other ports are encrypted ports that may be useful for custom protocols but are otherwise not used. 
 
 ### Lockdown mode
 
