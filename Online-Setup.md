@@ -206,7 +206,7 @@ The options you probably need to look for are *shell account services*, *VPS:es*
 
 ### Installing Evennia on a remote server
 
-Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting Started) instructions normally. You only need Python and GIT pre-installed; these should both be available on any servers (if not you should be able to easily ask for them to be installed). On a VPS or Cloud service you can install them yourself as needed. 
+Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting-Started) instructions normally. You only need Python and GIT pre-installed; these should both be available on any servers (if not you should be able to easily ask for them to be installed). On a VPS or Cloud service you can install them yourself as needed. 
 
 If `virtualenv` is not available and you can't get it, you can download it (it's just a single file) from [the virtualenv pypi](https://pypi.python.org/pypi/virtualenv). Using `virtualenv` you can install everything without actually needing to have further `root` access. Ports might be an issue, so make sure you know which ports are available to use. 
 

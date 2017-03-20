@@ -506,4 +506,4 @@ get_input(caller, "Is Evennia great (Yes/No)?", yesno)
 
 ## Assorted notes
 
-The EvMenu is implemented using [Commands](Commands). When you start a new EvMenu, the user of the menu will be assigned a [CmdSet](Command Sets) with the commands they need to navigate the menu. This means that if you were to, from inside the menu, assign a new command set to the caller, *you may override the Menu Cmdset and kill the menu*. If you want to assign cmdsets to the caller as part of the menu, you should store the cmdset on `caller.ndb._menutree` and wait to actually assign it until the exit node.
+The EvMenu is implemented using [Commands](Commands). When you start a new EvMenu, the user of the menu will be assigned a [CmdSet](Command-Sets) with the commands they need to navigate the menu. This means that if you were to, from inside the menu, assign a new command set to the caller, *you may override the Menu Cmdset and kill the menu*. If you want to assign cmdsets to the caller as part of the menu, you should store the cmdset on `caller.ndb._menutree` and wait to actually assign it until the exit node.

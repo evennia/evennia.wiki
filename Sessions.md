@@ -2,7 +2,7 @@
 
 An Evennia *Session* represents one single established connection to the server. Depending on the Evennia session, it is possible for a person to connect multiple times, for example using different clients in multiple windows. Each such connection is represented by a session object. 
 
-A session object has its own [cmdset](command sets), usually the "unloggedin" cmdset. This is what is used to show the login screen and to handle commands to create a new account (or [Player](Players) in evennia lingo) read initial help and to log into the game with an existing account. 
+A session object has its own [cmdset](command-sets), usually the "unloggedin" cmdset. This is what is used to show the login screen and to handle commands to create a new account (or [Player](Players) in evennia lingo) read initial help and to log into the game with an existing account. 
 
 > Warning: A Session is not *persistent* - it is not a typeclass and has no connection to the database. The Session will go away when a user disconnects and you will lose any custom data on it if the server reloads. The `.db` handler on Sessions is there to present a uniform API, but if you were to read its doc you'll find it's actually just an alias to `.ndb`. So don't store any data on Sessions that you can't afford to lose in a reload. You have been warned.
 

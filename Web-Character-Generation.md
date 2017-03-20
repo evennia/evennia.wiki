@@ -27,7 +27,7 @@ Having clicked the "create" link you get to create your character (here we will 
 Back to the index page. Having entered our character application (we called our character "TestApp") you see it listed:
 
 ***
-![Having entered an application.]( https://lh6.googleusercontent.com/-HlxvkvAimj4/VWcUKjFxEiI/AAAAAAAAEZo/gLppebr05JI/w321-h194-no/webchargen_index1.gif)
+![Having entered an application.](https://lh6.googleusercontent.com/-HlxvkvAimj4/VWcUKjFxEiI/AAAAAAAAEZo/gLppebr05JI/w321-h194-no/webchargen_index1.gif)
 ***
 
 We can also view an already written character application by clicking on it - this brings us to the *detail* page:

@@ -74,7 +74,7 @@ See [Commands](Commands) for many more details and possibilities when defining C
 
 ## Adding the command to specific object types
 
-Adding your Command to the `CharacterCmdSet` is just one easy exapmple. The cmdset system is very generic. You can create your own cmdsets (let's say in a module `mycmdsets.py`) and add them to objects as you please (how to control their merging is described in detail in the [Command Set documentation](Command Sets)).
+Adding your Command to the `CharacterCmdSet` is just one easy exapmple. The cmdset system is very generic. You can create your own cmdsets (let's say in a module `mycmdsets.py`) and add them to objects as you please (how to control their merging is described in detail in the [Command Set documentation](Command-Sets)).
 
 ```python
     # file mygame/commands/mycmdsets.py

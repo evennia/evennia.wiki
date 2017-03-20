@@ -42,7 +42,7 @@ We will add some simple rpg attributes to our default Character. In the next sec
             return self.db.strength, self.db.agility, self.db.magic
     ```
 
-1. [Reload](Start Stop Reload) the server (you will still be connected to the game after doing this).
+1. [Reload](Start-Stop-Reload) the server (you will still be connected to the game after doing this).
 
 #### Updating yourself
 
@@ -134,7 +134,7 @@ The `@py` command used above is only available to privileged users. We want any 
         self.add(CmdAbilities())
     ```    
 
-1. [Reload](Start Stop Reload) the server (noone will be disconnected by doing this).
+1. [Reload](Start-Stop-Reload) the server (noone will be disconnected by doing this).
 
 You (and anyone else) should now be able to use `abilities` (or its alias `abi`) as part of your normal commands in-game:
 
@@ -189,9 +189,9 @@ Let's test to make a new type of object. This example is an "wise stone" object 
             return string + wisewords
     ```
  
-1. Check your code for bugs. Tracebacks will appear on your command line or log. If you have a grave Syntax Error in your code, the source file itself will fail to load which can cause issues with the entire cmdset. If so, fix your bug and [reload the server from the command line](Start Stop Reload) (noone will be disconnected by doing this).
+1. Check your code for bugs. Tracebacks will appear on your command line or log. If you have a grave Syntax Error in your code, the source file itself will fail to load which can cause issues with the entire cmdset. If so, fix your bug and [reload the server from the command line](Start-Stop-Reload) (noone will be disconnected by doing this).
 1. Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the `@create` command spits out a warning or cannot find the typeclass (it will tell you which paths it searched), re-check your code for bugs and that you gave the correct path. The `@create` command starts looking for Typeclasses in `mygame/typeclasses/`.
-1. Use `look stone` to test. You will see the default description ("You see nothing special") followed by a random message of stony wisdom. Use `@desc stone = This is a wise old stone.` to make it look nicer. See the [Builder Docs](Builder Docs) for more information.
+1. Use `look stone` to test. You will see the default description ("You see nothing special") followed by a random message of stony wisdom. Use `@desc stone = This is a wise old stone.` to make it look nicer. See the [Builder Docs](Builder-Docs) for more information.
 
 Note that `at_object_creation` is only called once, when the stone is first created. If you make changes to this method later, already existing stones will not see those changes. As with the `Character` example above you can use `@typeclass/force` to tell the stone to re-run its initialization. 
 

@@ -9,7 +9,7 @@ The game directory is created with `evennia --init <name>`. In the Evennia docum
  - `mygame/`
   - `commands/` - Overload default [Commands](Commands) or add your own Commands/[Command sets](Command-Sets) here.
   - `server`/  - The structure of this folder should not change since Evennia expects it.  
-    - [`conf/`]( https://github.com/evennia/evennia/tree/master/evennia/game_template/server) - All server configuration files sits here. The most important file is `server.conf`. 
+    - [`conf/`](https://github.com/evennia/evennia/tree/master/evennia/game_template/server) - All server configuration files sits here. The most important file is `server.conf`. 
     - `logs/` - Portal log files are stored here (Server is logging to the terminal by default)
   - `typeclasses/` - this folder contains empty templates for overloading default game entities of Evennia. Evennia will automatically use the changes in those templates for the game entities it creates. 
   - `web/` - This holds the [Web features](Web-features) of your game. 
@@ -38,7 +38,7 @@ The `bin/` directory holds OS-specific binaries that will be used when installin
      - `portal/` - Portal proxy and connection protocols.
    - [`settings_default.py`](Server-Conf#Settings-file) - Root settings of Evennia. Copy settings from here to `mygame/server/settings.py` file. 
    - [`typeclasses/`](Typeclasses) - Abstract classes for the typeclass storage and database system.
-   - [`utils/`](Coding Utils) - Various miscellaneous useful coding resources.
+   - [`utils/`](Coding-Utils) - Various miscellaneous useful coding resources.
    - [`web/`](Web-Features) - Web resources and webserver. Partly copied into game directory on initialization.
 
 All directories contain files ending in `.py`. These are Python *modules* and are the basic units of Python code. The roots of directories also have (usually empty) files named `__init__.py`. These are required by Python so as to be able to find and import modules in other directories. When you have run Evennia at least once you will find that there will also be `.pyc` files appearing, these are pre-compiled binary versions of the `.py` files to speed up execution.
