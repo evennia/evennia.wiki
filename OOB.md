@@ -1,4 +1,4 @@
-[](Out-of-band communication.)
+[](Out-of-band-communication.)
 
 *Note: This page is deprecated and will be removed*
 
