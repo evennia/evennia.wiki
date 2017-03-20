@@ -5,10 +5,10 @@ from sources. Manual changes will be lost.*
 
 ## The 'flat' API
 
-The [flat API](Evennia API) is a set of shortcuts accessible directly from the `evennia`
+The [flat API](Evennia-API) is a set of shortcuts accessible directly from the `evennia`
 top-level import. They allow easy access to the most commonly used parts of Evennia in one
 flat structure. For a lot more help on usage, see the
-[Developer central](Developer Central) and the [Tutorials](Tutorials).
+[Developer central](Developer-Central) and the [Tutorials](Tutorials).
 
 
 ### Search functions
