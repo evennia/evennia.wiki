@@ -1,8 +1,8 @@
-[](Describes the markup for adding colours and other tags to text.)
+[](Describes-the-markup-for-adding-colours-and-other-tags-to-text.)
 
 This documentation details the various text tags supported by Evennia, namely *colours*, *command links* and *inline functions*. 
 
-There is also an [Understanding Color Tags](Understanding Color Tags) tutorial which expands on the use of ANSI color tags and the pitfalls of mixing ANSI and Xterms256 color tags in the same context.
+There is also an [Understanding Color Tags](Understanding-Color-Tags) tutorial which expands on the use of ANSI color tags and the pitfalls of mixing ANSI and Xterms256 color tags in the same context.
 
 ## Coloured text
 
@@ -12,7 +12,7 @@ Color can be a very useful tool for your game. It can be used to increase readab
 
 Remember however that, with the exception of the webclient, you generally don't control the client used to connect to the game.  There is, for example, one special tag meaning "yellow". But exactly *which* hue of yellow is actually displayed on the user's screen depends on the settings of their particular mud client. They could even swap the colours around or turn them off altogether if so desired. Some clients don't even support color - text games are also played with special reading equipment by people who are blind or have otherwise diminished eyesight. 
 
-So a good rule of thumb is to use colour to enhance your game but don't *rely* on it to display critical information. If you are coding the game, you can add functionality to let users disable colours as they please, as described [here](Manually Configuring Colour). 
+So a good rule of thumb is to use colour to enhance your game but don't *rely* on it to display critical information. If you are coding the game, you can add functionality to let users disable colours as they please, as described [here](Manually-Configuring-Color). 
 
 To see which colours your client support, use the default `@color` command. This will list all available colours for ANSI and Xterm256 along with the codes you use for them. You can find a list of all the parsed `ANSI`-colour codes in `evennia/utils/ansi.py`.
 
@@ -92,7 +92,7 @@ The `|*` tag (inverse video) is an old ANSI standard and should usually not be u
     ```
     |*reversed text |!R now BG is red.
     ```
-For a detailed explanation of these caveats, see the [Understanding Color Tags] (Understanding Color Tags) tutorial. But most of the time you might be better off to simply avoid `|*` and mark your text manually instead. 
+For a detailed explanation of these caveats, see the [Understanding Color Tags] (Understanding-Color-Tags) tutorial. But most of the time you might be better off to simply avoid `|*` and mark your text manually instead. 
 
 ### Xterm256 Colours
 
