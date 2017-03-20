@@ -1,10 +1,10 @@
-[](Tutorial describing the very first steps for setting everything up before you can start to code.)
+[](Tutorial-describing-the-very-first-steps-for-setting-everything-up-before-you-can-start-to-code.)
 
 This section gives a brief step-by-step introduction on how to set up Evennia for the first time so you can modify and overload the defaults easily. You should only need to do these steps once. It also walks through you making your first few tweaks.
 
-Before continuing, make sure you have Evennia installed and running by following the [Getting Started](Getting Started) instructions. You should have initialized a new game folder with the `evennia --init foldername` command.  We will in the following assume this folder is called "mygame". 
+Before continuing, make sure you have Evennia installed and running by following the [Getting Started](Getting-Started) instructions. You should have initialized a new game folder with the `evennia --init foldername` command.  We will in the following assume this folder is called "mygame". 
 
-It might be a good idea to eye through the brief [Coding Introduction](Coding Introduction) too (especially the recommendations in the section about the evennia "flat" API will help you here and in the future). 
+It might be a good idea to eye through the brief [Coding Introduction](Coding-Introduction) too (especially the recommendations in the section about the evennia "flat" API will help you here and in the future). 
 
 To follow this tutorial you also need to know the basics of operating your computer's terminal/command line. You also need to have a text editor to edit and create source text files. There are plenty of online tutorials on how to use the terminal and plenty of good free text editors. We will assume these things are already familiar to you henceforth. 
 
@@ -69,7 +69,7 @@ This will re-run `at_object_creation` on yourself (in code you can use the `Char
 <<< (5, 4, 2)
 ```
 
-See the [Object Typeclass tutorial](Adding Object Typeclass tutorial) for more help and the [Typeclasses](Typeclasses) and [Attributes](Attributes) page for detailed documentation about Typeclasses and Attributes. 
+See the [Object Typeclass tutorial](Adding-Object-Typeclass-tutorial) for more help and the [Typeclasses](Typeclasses) and [Attributes](Attributes) page for detailed documentation about Typeclasses and Attributes. 
 
 #### Trouble Shooting: Updating yourself
 
@@ -143,7 +143,7 @@ abilities
 STR: 5, AGI: 4, MAG: 2
 ```
 
-See the [Adding a Command tutorial](Adding Command Tutorial) for more examples and the [Commands](Commands) section for detailed documentation about the Command system.
+See the [Adding a Command tutorial](Adding-Command-Tutorial) for more examples and the [Commands](Commands) section for detailed documentation about the Command system.
 
 ### Make a new type of object
 
@@ -199,4 +199,4 @@ The `at_object_creation` is a special case though. Changing most other aspects o
 
 ## Where to go from here?
 
-There are more [Tutorials](Tutorials), including one for building a [whole little MUSH-like game](Tutorial for basic MUSH like game) - that is instructive also if you have no interest in MUSHes per se. A good idea is to also get onto the [IRC chat](http://webchat.freenode.net/?channels=evennia) and the [mailing list](https://groups.google.com/forum/#!forum/evennia) to get in touch with the community and other developers. 
+There are more [Tutorials](Tutorials), including one for building a [whole little MUSH-like game](Tutorial-for-basic-MUSH-like-game) - that is instructive also if you have no interest in MUSHes per se. A good idea is to also get onto the [IRC chat](http://webchat.freenode.net/?channels=evennia) and the [mailing list](https://groups.google.com/forum/#!forum/evennia) to get in touch with the community and other developers. 
