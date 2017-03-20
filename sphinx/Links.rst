@@ -34,7 +34,7 @@ index`_ instead!*
    has some specific design goals for building and extending the game
    based on input files.
    ``_
-   ` <-%20%5BLatitude%5D(https://github.com/dbenoy/latitude)%20(MUCK%20under%20development,%20using%20Evennia)>`__
+   ` <--%5BLatitude%5D(https://github.com/dbenoy/latitude)%20(MUCK%20under%20development,%20using%20Evennia)>`__
 -  *`Language Understanding for Text games using Deep reinforcement
    learning`_* (`PDF`_) - MIT research paper using Evennia to train AIs.
 -  `Evennia-related repos on github`_
@@ -180,7 +180,7 @@ Credits
 .. _nextRPI: https://github.com/cluebyte/nextrpi
 .. _RPI: http://www.topmudsites.com/forums/showthread.php?t=4804
 .. _Muddery: https://github.com/muddery/muddery
-.. _: -%20%5BAvaloria%5D(http://code.google.com/p/avaloria/)(MUD%20under%20development,%20using%20Evennia)
+.. _: --%5BAvaloria%5D(http://code.google.com/p/avaloria/)(MUD%20under%20development,%20using%20Evennia)
 .. _Language Understanding for Text games using Deep reinforcement learning: http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1
 .. _PDF: http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf
 .. _Evennia-related repos on github: https://github.com/search?p=1&q=evennia

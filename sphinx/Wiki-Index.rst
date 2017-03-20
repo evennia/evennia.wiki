@@ -7,12 +7,12 @@ will be lost.*
 A-Z
 ---
 
-There are 118 entries in the wiki.
+There are 117 entries in the wiki.
 
 -  `Adding command tutorial`_ - First-steps-for-changing-commands.
 -  `Adding object typeclass tutorial`_ -
    Describes-adding-a-simple-typeclass.
--  `Administrative docs`_ - Administration section index.
+-  `Administrative docs`_ - Administration-section-index.
 -  `Apache config`_ -
    Optional-info-for-using-Apache-as-a-webserver-instead-of-Evennia’s-own.
 -  `Async process`_ -
@@ -60,7 +60,7 @@ There are 118 entries in the wiki.
 -  `Contributing`_ - How-to-help-out-in-the-development-of-Evennia.
 -  `Custom protocols`_ - Implementing-new-server-protocols-(advanced).
 -  `Default command help`_ -
-   Auto-generated-list-of-default-Evennia-commands
+   Auto-generated-listr-of-default-Evennia-commands
 -  `Default exit errors`_ -
    A-tutorial-for-changing-what-error-you-get-when-walking-in-a-non-existing-direction.
 -  `Developer central`_ -
@@ -128,7 +128,6 @@ There are 118 entries in the wiki.
    Describes-the-basic-Object-typeclass,-the-base-for-all-in-game-things.
 -  `Online setup`_ -
    Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.
--  `Oob`_ - Out-of-band-communication.
 -  `Players`_ -
    This-stores-passwords-and-acts-as-the-‘account’-that-controls-in-game-characters.
 -  `Portal and server`_ -
@@ -187,8 +186,8 @@ There are 118 entries in the wiki.
 -  `Version control`_ -
    A-tutorial-on-using-version-control-for-your-own-sanity-and-safety.
 -  `Weather tutorial`_ - A-tutorial-on-using-tickers-to-make-days-go-by.
--  `Web character generation`_ - A
-   tutorial-for-making-a-web-based-chargen-app-for-your-game.
+-  `Web character generation`_ -
+   A-tutorial-for-making-a-web-based-chargen-app-for-your-game.
 -  `Web character view tutorial`_ -
    Create-a-new-web-page-displaying-character-info
 -  `Web features`_ -
@@ -272,7 +271,6 @@ There are 118 entries in the wiki.
 .. _Npc shop tutorial: NPC-shop-Tutorial.html
 .. _Objects: Objects.html
 .. _Online setup: Online-Setup.html
-.. _Oob: OOB
 .. _Players: Players.html
 .. _Portal and server: Portal-And-Server.html
 .. _Profiling: Profiling.html
