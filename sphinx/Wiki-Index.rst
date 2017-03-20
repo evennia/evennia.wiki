@@ -7,190 +7,197 @@ will be lost.*
 A-Z
 ---
 
-There are 113 entries in the wiki.
+There are 118 entries in the wiki.
 
--  `Adding command tutorial`_ - First steps for changing commands.
--  `Adding object typeclass tutorial`_ - Describes adding a simple
-   typeclass.
+-  `Adding command tutorial`_ - First-steps-for-changing-commands.
+-  `Adding object typeclass tutorial`_ -
+   Describes-adding-a-simple-typeclass.
 -  `Administrative docs`_ - Administration section index.
--  `Apache config`_ - Optional info for using Apache as a webserver
-   instead of Evennia’s own.
--  `Async process`_ - Using asynchronous techniques to avoid blocking
-   the server (advanced).
--  `Attributes`_ - Used for storing arbitrary data, using for example
-   obj.db.name=value.
--  `Banning`_ - How to get rid of unwanted players.
--  `Batch code processor`_ - Running code-snippets for building by
-   reading from a text file.
--  `Batch command processor`_ - Running building game commands from a
-   text file.
--  `Batch processors`_ - Overview of the mechanism for reading build
-   instructions from text files.
--  `Builder docs`_ - Index for all pages related to building a game
-   world.
--  `Building permissions`_ - Changing player’s access and describes the
-   permission hierarchy.
--  `Building quickstart`_ - Introduces some basic commands and builds
-   some example objects.
--  `Choosing an sql server`_ - Information about the various database
-   systems which are supported.
+-  `Apache config`_ -
+   Optional-info-for-using-Apache-as-a-webserver-instead-of-Evennia’s-own.
+-  `Async process`_ -
+   Using-asynchronous-techniques-to-avoid-blocking-the-server-(advanced).
+-  `Attributes`_ -
+   Used-for-storing-arbitrary-data,-using-for-example-obj.db.name=value.
+-  `Banning`_ - How-to-get-rid-of-unwanted-players.
+-  `Batch code processor`_ -
+   Running-code-snippets-for-building-by-reading-from-a-text-file.
+-  `Batch command processor`_ -
+   Running-building-game-commands-from-a-text-file.
+-  `Batch processors`_ -
+   Overview-of-the-mechanism-for-reading-build-instructions-from-text-files.
+-  `Builder docs`_ -
+   Index-for-all-pages-related-to-building-a-game-world.
+-  `Building permissions`_ -
+   Changing-player’s-access-and-describes-the-permission-hierarchy.
+-  `Building quickstart`_ -
+   Introduces-some-basic-commands-and-builds-some-example-objects.
+-  `Choosing an sql server`_ -
+   Information-about-the-various-database-systems-which-are-supported.
 -  `Client apis`_ - A page about Client apis.
 -  `Client support grid`_ - A page about Client support grid.
 -  `Coding faq`_ - A page about Coding faq.
--  `Coding introduction`_ - Some brief points to think about when
-   starting to use the system.
--  `Coding utils`_ - A non-complete list of some of the useful code
-   utilities in src/utils.
--  `Command cooldown`_ - A tutorial for making commands that cannot be
-   repeated until after a cooldown time has passed.
--  `Command duration`_ - A tutorial for creating commands that take time
-   to complete (advanced).
--  `Command prompt`_ - A little hint for how to add a command prompt for
-   players to see.
--  `Command sets`_ - Containers for commands, merges to describe which
-   commands are avaiable at any moment.
+-  `Coding introduction`_ -
+   Some-brief-points-to-think-about-when-starting-to-use-the-system.
+-  `Coding utils`_ -
+   A-non-complete-list-of-some-of-the-useful-code-utilities-in-src/utils.
+-  `Command cooldown`_ -
+   A-tutorial-for-making-commands-that-cannot-be-repeated-until-after-a-cooldown-time-has-passed.
+-  `Command duration`_ -
+   A-tutorial-for-creating-commands-that-take-time-to-complete-(advanced).
+-  `Command prompt`_ -
+   A-little-hint-for-how-to-add-a-command-prompt-for-players-to-see.
+-  `Command sets`_ -
+   Containers-for-commands,-merges-to-describe-which-commands-are-available-at-any-moment.
 -  `Command system`_ - A page about Command system.
--  `Commands`_ - Main technical description of commands and how they
-   work.
--  `Communications`_ - How to code with Channels, Messages and other
-   systems for sending info to others.
--  `Connection screen`_ - Describes how to change the connection screen
-   you see when first logging on.
+-  `Commands`_ -
+   Main-technical-description-of-commands-and-how-they-work.
+-  `Communications`_ -
+   How-to-code-with-Channels,-Messages-and-other-systems-for-sending-info-to-others.
+-  `Connection screen`_ -
+   Describes-how-to-change-the-connection-screen-you-see-when-first-connecting.
 -  `Continuous integration`_ - A page about Continuous integration.
--  `Contributing`_ - How to help out in the development of Evennia.
--  `Custom protocols`_ - Implementing new server protocols (advanced).
--  `Default command help`_ - Auto-generated list of default Evennia
-   commands
--  `Default exit errors`_ - A tutorial for changing what error you get
-   when walking in a non-existing direction.
--  `Developer central`_ - Main hub for all technical developer and
-   coding information.
--  `Directory overview`_ - Shows where everything is in the codebase.
--  `Dynamic in game map`_ - Tutorial for making a dynamically updating
-   map
--  `Eveditor`_ - Describes the use of the Line editor
--  `Evennia api`_ - The top level evennia API module.
--  `Evennia devel`_ - Changelog over Evennia development over the years.
--  `Evennia for diku users`_ - Introduction of Evennia for users of the
-   Diku codebase
--  `Evennia for mush users`_ - Soft introduction of Evennia for MUSH
-   users
+-  `Contributing`_ - How-to-help-out-in-the-development-of-Evennia.
+-  `Custom protocols`_ - Implementing-new-server-protocols-(advanced).
+-  `Default command help`_ -
+   Auto-generated-list-of-default-Evennia-commands
+-  `Default exit errors`_ -
+   A-tutorial-for-changing-what-error-you-get-when-walking-in-a-non-existing-direction.
+-  `Developer central`_ -
+   Main-hub-for-all-technical-developer-and-coding-information.
+-  `Directory overview`_ - Shows-where-everything-is-in-the-codebase.
+-  `Dynamic in game map`_ -
+   Tutorial-for-making-a-dynamically-updating-map
+-  `Eveditor`_ - Describes-the-use-of-the-Line-editor
+-  `Evennia api`_ - The-top-level-evennia-API-module.
+-  `Evennia devel`_ - Changelog-of-Evennia-development-over-the-years.
+-  `Evennia for diku users`_ -
+   Introduction-of-Evennia-for-users-of-the-Diku-codebase
+-  `Evennia for mush users`_ -
+   Soft-introduction-of-Evennia-for-MUSH-users
 -  `Evennia for roleplaying sessions`_ - A page about Evennia for
    roleplaying sessions.
--  `Evennia introduction`_ - The first introduction to what Evennia is.
-   You should have read this already.
--  `Evmenu`_ - Describes the in-build menu creation tool
--  `Evmore`_ - Describes the pager utility
--  `Execute python code`_ - How to run snippets of Python code from
-   inside the game, for testing and experimenting.
--  `First steps coding`_ - Tutorial describing the very first steps for
-   setting everything up before you can start to code.
--  `Game planning`_ - A list of things to think about before jumping
-   into making your first game.
--  `Getting started`_ - Explains how to download, install and start
-   Evennia for the first time.
--  `Guest logins`_ - Setting up guest accounts
--  `Help system`_ - How to use and add help files to the game.
--  `Home`_ - Wiki front page.
--  `How to connect evennia to twitter`_ - Connecting your game to a
-   twitter account.
--  `How to get and give help`_ - Summing up how to best get help or give
-   it.
--  `Implementing a game rule system`_ - Tutorial giving ideas about
-   creating a game rule system
--  `Inputfuncs`_ - These handle incoming requests from the client
--  `Internationalization`_ - How to modify Evennia’s core strings to use
-   another language than English.
--  `Irc`_ - Connecting your game to an external IRC channel.
+-  `Evennia introduction`_ -
+   The-first-introduction-to-what-Evennia-is.-You-should-have-read-this-already.
+-  `Evmenu`_ - Describes-the-in-build-menu-creation-tool
+-  `Evmore`_ - Describes-the-pager-utility
+-  `Execute python code`_ -
+   How-to-run-snippets-of-Python-code-from-inside-the-game,-for-testing-and-experimenting.
+-  `First steps coding`_ -
+   Tutorial-describing-the-very-first-steps-for-setting-everything-up-before-you-can-start-to-code.
+-  `Game planning`_ -
+   A-list-of-things-to-think-about-before-jumping-into-making-your-first-game.
+-  `Gametime tutorial`_ - A-tutorial-on-using-tools-to-handle-game-time.
+-  `Getting started`_ -
+   Explains-how-to-download,-install-and-start-Evennia-for-the-first-time.
+-  `Guest logins`_ - Setting-up-guest-accounts
+-  `Help system`_ - How-to-use-and-add-help-files-to-the-game.
+-  `Help system tutorial`_ - Create-a-page-to-see-your-game-help-online
+-  `Home`_ - Wiki-front-page.
+-  `How to connect evennia to twitter`_ -
+   Connecting-your-game-to-a-twitter-account.
+-  `How to get and give help`_ -
+   Summing-up-how-to-best-get-help-or-give-it.
+-  `Implementing a game rule system`_ -
+   Tutorial-giving-ideas-about-creating-a-game-rule-system
+-  `Inputfuncs`_ - These-handle-incoming-requests-from-the-client
+-  `Internationalization`_ -
+   How-to-modify-Evennia’s-core-strings-to-use-another-language-than-English.
+-  `Irc`_ - Connecting-your-game-to-an-external-IRC-channel.
 -  `Learn python for evennia the hard way`_ - A page about Learn python
    for evennia the hard way.
--  `Licensing`_ - Tells you how free you are to use Evennia to your
-   personal whims - yes really.
--  `Links`_ - A long list of Evennia, MU\* and other game-related
-   resources.
--  `Locks`_ - How to check for access and define what gives access or
-   not.
--  `Manually configuring colour`_ - A tutorial on how to make it so
-   players can turn on and off colour in your game.
--  `Mass and weight for objects`_ - A page about Mass and weight for
-   objects.
--  `Messagepath`_ - Describes the path messages take through the server
--  `Monitorhandler`_ - A page about Monitorhandler.
+-  `Licensing`_ -
+   Tells-you-how-free-you-are-to-use-Evennia-to-your-personal-whims.-Really!
+-  `Links`_ -
+   A-long-list-of-Evennia,-MU\*-and-other-game-related-resources.
+-  `Locks`_ -
+   How-to-check-for-access-and-define-what-gives-access-or-not.
+-  `Manually configuring color`_ -
+   A-tutorial-on-how-to-make-it-so-players-can-turn-on-and-off-color-in-your-game.
+-  `Mass and weight for objects`_ -
+   A-tutorial-on-how-to-add-mass-attributes-to-objects-and-calculate-total-weight-of-object-and-its-contents.
+-  `Messagepath`_ - Describes-the-path-messages-take-through-the-server
+-  `Monitorhandler`_ -
+   An-explaination-of-the-monitor-handler-system-to-watch-for-attribute-changes-on-objects
 -  `Mysql setup`_ - A page about Mysql setup.
--  `New models`_ - Expanding the database with new models (advanced).
--  `Nicks`_ - Re-naming how to access and find other entities, without
-   modifying them.
+-  `New models`_ - Expanding-the-database-with-new-models-(advanced).
+-  `Nicks`_ -
+   Re-naming-how-to-access-and-find-other-entities,-without-modifying-them.
 -  `Npc shop tutorial`_ - A page about Npc shop tutorial.
--  `Objects`_ - Describes the basic Object typeclass - the base for all
-   in-game things.
--  `Online setup`_ - Goes through the options for getting your game
-   visible online and how to do it.
--  `Oob`_ - Out-of-band communication.
--  `Players`_ - This stores passwords and acts as the ‘account’ that
-   controls in-game characters.
--  `Portal and server`_ - The two processes that make up the running
-   Evennia server are described.
+-  `Objects`_ -
+   Describes-the-basic-Object-typeclass,-the-base-for-all-in-game-things.
+-  `Online setup`_ -
+   Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.
+-  `Oob`_ - Out-of-band-communication.
+-  `Players`_ -
+   This-stores-passwords-and-acts-as-the-‘account’-that-controls-in-game-characters.
+-  `Portal and server`_ -
+   The-two-processes-that-make-up-the-running-Evennia-server-are-described.
 -  `Profiling`_ - A page about Profiling.
 -  `Python 3`_ - A page about Python 3.
--  `Quirks`_ - Some less-than-intuitive things we know people have
-   trouble getting their heads around.
--  `Roadmap`_ - A tentative list of future Evennia milestones
--  `Rss`_ - How to connect your game to an external RSS feed.
--  `Screenshot`_ - A screenshot of Evennia running.
--  `Scripts`_ - Controls time and can store data that has no in-game
-   existence.
+-  `Quirks`_ -
+   Some-less-than-intuitive-things-we-know-people-have-trouble-getting-their-heads-around.
+-  `Roadmap`_ - A-tentative-list-of-future-Evennia-milestones
+-  `Rss`_ - How-to-connect-your-game-to-an-external-RSS-feed.
+-  `Running evennia in docker`_ - A page about Running evennia in
+   docker.
+-  `Screenshot`_ - A-screenshot-of-Evennia-running.
+-  `Scripts`_ -
+   Controls-time-and-can-store-data-that-has-no-in-game-existence.
 -  `Security`_ - A page about Security.
--  `Server conf`_ - Some things to remember when dealing with the
-   settings.py file.
--  `Sessions`_ - Summarizes the use of Sessions.
--  `Soft code`_ - Details Evennia’s position on using Softcode along
-   with some history.
--  `Spawner`_ - Describing how to create objects with the spawner.
--  `Start stop reload`_ - How to control the Server and Portal process
-   from the terminal and inside the game.
--  `Static in game map`_ - Tutorial for creating static map view
--  `Tags`_ - These are used to quickly group and later retrieve game
-   entities.
--  `Text encodings`_ - Technical discussion about how to deal with text
-   using different character sets.
--  `Texttags`_ - Describes the markup for adding colours and other tags
-   to text.
--  `Tickerhandler`_ - Used to repeatedly ‘tick’ a method on an Object.
--  `Turn based combat system`_ - Describes how to build a combat system
-   from scratch
--  `Tutorial for basic mush like game`_ - A long tutorial for building a
-   simple MUSH in Evennia, from scratch.
--  `Tutorial world introduction`_ - This is a small single-player quest
-   with code you can learn from.
--  `Tutorial: aggressive npcs`_ - A tutorial on making NPC’s do things
-   (like attack) when a character enters.
--  `Tutorial: vehicles`_ - Creating vehicles
--  `Tutorial: tweeting game stats`_ - A tutorial on tweeting game stats
-   automatically.
--  `Tutorials`_ - Overview of all tutorial-type documentation.
--  `Typeclasses`_ - The main technical description of a core concept -
-   how Typeclasses are used and work.
+-  `Server conf`_ -
+   Some-things-to-remember-when-dealing-with-the-settings.py-file.
+-  `Sessions`_ - Summarizes-the-use-of-Sessions.
+-  `Setting up pycharm`_ - A page about Setting up pycharm.
+-  `Soft code`_ -
+   Details-Evennia’s-position-on-using-Softcode-along-with-some-history.
+-  `Spawner`_ - Describing-how-to-create-objects-with-the-spawner.
+-  `Start stop reload`_ -
+   How-to-control-the-Server-and-Portal-process-from-the-terminal-and-inside-the-game.
+-  `Static in game map`_ - Tutorial-for-creating-static-map-view
+-  `Tags`_ -
+   These-are-used-to-quickly-group-and-later-retrieve-game-entities.
+-  `Text encodings`_ -
+   Technical-discussion-about-how-to-deal-with-text-using-different-character-sets.
+-  `Texttags`_ -
+   Describes-the-markup-for-adding-colours-and-other-tags-to-text.
+-  `Tickerhandler`_ - Used-to-repeatedly-‘tick’-a-method-on-an-Object.
+-  `Turn based combat system`_ -
+   Describes-how-to-build-a-combat-system-from-scratch
+-  `Tutorial for basic mush like game`_ -
+   A-long-tutorial-for-building-a-simple-MUSH-in-Evennia,-from-scratch.
+-  `Tutorial world introduction`_ -
+   This-is-a-small-single-player-quest-with-code-you-can-learn-from.
+-  `Tutorial: aggressive npcs`_ -
+   A-tutorial-on-making-NPC’s-do-things-(like-attack)-when-a-character-enters.
+-  `Tutorial: vehicles`_ - Creating-vehicles
+-  `Tutorial: tweeting game stats`_ -
+   A-tutorial-on-tweeting-game-stats-automatically.
+-  `Tutorials`_ - Overview-of-all-tutorial-type-documentation.
+-  `Typeclasses`_ -
+   The-main-technical-description-of-a-core-concept.-how-Typeclasses-are-used-and-work.
 -  `Understanding color tags`_ - A page about Understanding color tags.
--  `Unit testing`_ - Describes how to expand the code with automatic
-   testing suites.
--  `Updating your game`_ - Describes how to update the source from the
-   repo and how to reset the database.
--  `Using mux as a standard`_ - A policy discussion about how why the
-   default commands look the way they do.
+-  `Unit testing`_ -
+   Describes-how-to-expand-the-code-with-automatic-testing-suites.
+-  `Updating your game`_ -
+   Describes-how-to-update-the-source-from-the-repo-and-how-to-reset-the-database.
+-  `Using mux as a standard`_ -
+   A-policy-discussion-about-how-why-the-default-commands-look-the-way-they-do.
 -  `Using travis`_ - A page about Using travis.
--  `Version control`_ - A tutorial on using version control for your own
-   sanity and safety.
--  `Weather tutorial`_ - A tutorial on using tickers to make days go by.
--  `Web character generation`_ - A tutorial for making a web-based
-   chargen app for your game.
--  `Web character view tutorial`_ - Create a new web page displaying
-   character info
--  `Web features`_ - Gets you started on using Evennia’s web integration
-   abilities.
--  `Web tutorial`_ - Gives examples on how to customize the the web
-   interface.
+-  `Version control`_ -
+   A-tutorial-on-using-version-control-for-your-own-sanity-and-safety.
+-  `Weather tutorial`_ - A-tutorial-on-using-tickers-to-make-days-go-by.
+-  `Web character generation`_ - A
+   tutorial-for-making-a-web-based-chargen-app-for-your-game.
+-  `Web character view tutorial`_ -
+   Create-a-new-web-page-displaying-character-info
+-  `Web features`_ -
+   Gets-you-started-on-using-Evennia’s-web-integration-abilities.
+-  `Web tutorial`_ -
+   Gives-examples-on-how-to-customize-the-the-web-interface.
+-  `Webclient brainstorm`_ - A page about Webclient brainstorm.
 -  `Wiki index`_ - This very index.
--  `Zones`_ - Using Tags to implement game Zones.
+-  `Zones`_ - Using-Tags-to-implement-game-Zones.
 
 .. _Adding command tutorial: Adding-Command-Tutorial.html
 .. _Adding object typeclass tutorial: Adding-Object-Typeclass-Tutorial.html
@@ -239,9 +246,11 @@ There are 113 entries in the wiki.
 .. _Execute python code: Execute-Python-Code.html
 .. _First steps coding: First-Steps-Coding.html
 .. _Game planning: Game-Planning.html
+.. _Gametime tutorial: Gametime-Tutorial.html
 .. _Getting started: Getting-Started.html
 .. _Guest logins: Guest-Logins.html
 .. _Help system: Help-System.html
+.. _Help system tutorial: Help-System-Tutorial.html
 .. _Home: Home.html
 .. _How to connect evennia to twitter: How-to-connect-Evennia-to-Twitter.html
 .. _How to get and give help: How-To-Get-And-Give-Help.html
@@ -253,7 +262,7 @@ There are 113 entries in the wiki.
 .. _Licensing: Licensing.html
 .. _Links: Links.html
 .. _Locks: Locks.html
-.. _Manually configuring colour: Manually-Configuring-Colour.html
+.. _Manually configuring color: Manually-Configuring-Color.html
 .. _Mass and weight for objects: Mass-and-weight-for-objects.html
 .. _Messagepath: Messagepath.html
 .. _Monitorhandler: MonitorHandler.html
@@ -263,7 +272,7 @@ There are 113 entries in the wiki.
 .. _Npc shop tutorial: NPC-shop-Tutorial.html
 .. _Objects: Objects.html
 .. _Online setup: Online-Setup.html
-.. _Oob: OOB.html
+.. _Oob: OOB
 .. _Players: Players.html
 .. _Portal and server: Portal-And-Server.html
 .. _Profiling: Profiling.html
@@ -271,11 +280,13 @@ There are 113 entries in the wiki.
 .. _Quirks: Quirks.html
 .. _Roadmap: Roadmap.html
 .. _Rss: RSS.html
+.. _Running evennia in docker: Running-Evennia-in-Docker.html
 .. _Screenshot: Screenshot.html
 .. _Scripts: Scripts.html
 .. _Security: Security.html
 .. _Server conf: Server-Conf.html
 .. _Sessions: Sessions.html
+.. _Setting up pycharm: Setting-up-PyCharm.html
 .. _Soft code: Soft-Code.html
 .. _Spawner: Spawner.html
 .. _Start stop reload: Start-Stop-Reload.html
@@ -289,7 +300,7 @@ There are 113 entries in the wiki.
 .. _Tutorial world introduction: Tutorial-World-Introduction.html
 .. _`Tutorial: aggressive npcs`: Tutorial:--Aggressive-NPCs.html
 .. _`Tutorial: vehicles`: Tutorial:--Vehicles.html
-.. _`Tutorial: tweeting game stats`: Tutorial:%20Tweeting%20Game%20Stats.html
+.. _`Tutorial: tweeting game stats`: Tutorial:-Tweeting-Game-Stats.html
 .. _Tutorials: Tutorials.html
 .. _Typeclasses: Typeclasses.html
 .. _Understanding color tags: Understanding-Color-Tags.html
@@ -303,5 +314,6 @@ There are 113 entries in the wiki.
 .. _Web character view tutorial: Web-Character-View-Tutorial.html
 .. _Web features: Web-Features.html
 .. _Web tutorial: Web-Tutorial.html
+.. _Webclient brainstorm: Webclient-brainstorm.html
 .. _Wiki index: Wiki-Index.html
 .. _Zones: Zones.html

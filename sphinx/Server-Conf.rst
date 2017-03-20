@@ -89,7 +89,7 @@ Apart from the main ``settings.py`` file,
 -  ``mssp.py`` - this holds meta information about your game. It is used
    by MUD search engines (which you often have to register with) in
    order to display what kind of game you are running along with
-    statistics such as number of online players and online status.
+   statistics such as number of online players and online status.
 -  ``oobfuncs.py`` - in here you can define custom `OOB functions`_.
 -  ``portal_services_plugin.py`` - this allows for adding your own
    custom services/protocols to the Portal. It must define one
@@ -121,15 +121,15 @@ ServerConf
 ----------
 
 | There is a special database model called ``ServerConf`` that stores
-server internal data and settings such as current player count (for
-interfacing with the webserver), startup status and many other things.
-It’s rarely of use outside the server core itself but may be good to
+  server internal data and settings such as current player count (for
+  interfacing with the webserver), startup status and many other things.
+  It’s rarely of use outside the server core itself but may be good to
 | know about if you are an Evennia developer.
 
 .. _Getting Started: Getting-Started.html
 .. _evennia/settings\_default.py: https://github.com/evennia/evennia/blob/master/evennia/settings_default.py
 .. _Inline functions: TextTags#inlinefuncs
 .. _Input functions: InputFuncs
-.. _Locks: lock%20system
-.. _OOB functions: OOB.html
+.. _Locks: Locks.html
+.. _OOB functions: OOB
 .. _here: http://code.google.com/p/evennia/wiki/SessionProtocols#Adding_custom_Protocols

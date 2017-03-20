@@ -433,68 +433,67 @@ Our rock-paper-scissor setup works like this:
         """
         flee = {} # track number of flee commands per character
         for isub in range(2):
-             # loop over sub-turns
-             messages = []
-             for subturn in (sub[isub] for sub in actiondict.values()):
-                 # for each character, resolve the sub-turn
-                 action, char, target = subturn
-                 if target: 
-                     taction, tchar, ttarget = actiondict[target.id][isub]
-                 if action == "hit":
-                     if taction == "parry" and ttarget == char:
-                        msg = "%s tries to hit %s, but %s parries the attack!" 
+            # loop over sub-turns
+            messages = []
+            for subturn in (sub[isub] for sub in actiondict.values()):
+                # for each character, resolve the sub-turn
+                action, char, target = subturn
+                if target:
+                    taction, tchar, ttarget = actiondict[target.id][isub]
+                if action == "hit":
+                    if taction == "parry" and ttarget == char:
+                        msg = "%s tries to hit %s, but %s parries the attack!"
                         messages.append(msg % (char, tchar, tchar))
-                     elif taction == "defend" and random < 0.5:
-                         msg = "%s defends against the attack by %s."
-                         messages.append(msg % (tchar, char))
-                     elif taction == "flee":
-                         msg = "%s stops %s from disengaging, with a hit!"
-                         flee[tchar] = -2
-                         messages.append(msg % (char, tchar))
-                     else:
-                         msg = "%s hits %s, bypassing their %s!"
-                         messages.append(msg % (char, tchar, taction))
-                  elif action == "parry":
-                      if taction == "hit":
-                          msg = "%s parries the attack by %s."
-                          messages.append(msg % (char, tchar))                
-                      elif taction == "feint":
-                          msg = "%s tries to parry, but %s feints and hits!"
-                          messages.append(msg % (char, tchar))
-                      else:
-                          msg = "%s parries to no avail."
-                          messages.append(msg % char)
-                  elif action == "feint":
-                      if taction == "parry":
-                          msg = "%s feints past %s's parry, landing a hit!"
-                          messages.append(msg % (char, tchar))
-                      elif taction == "hit":
-                          msg = "%s feints but is defeated by %s hit!"
-                          messages.append(msg % (char, tchar))
-                      else:
-                          msg = "%s feints to no avail."
-                          messages.append(msg % char)
-                  elif action == "defend":
-                      msg = "%s defends."
-                      messages.append(msg % char)
-                  elif action == "flee":
-                      if char in flee:
-                          flee[char] += 1
-                      else:
-                          flee[char] = 1
-                      msg = "%s tries to disengage (two subsequent turns needed)"
-                      messages.append(msg % char)
+                    elif taction == "defend" and random < 0.5:
+                        msg = "%s defends against the attack by %s."
+                        messages.append(msg % (tchar, char))
+                    elif taction == "flee":
+                        msg = "%s stops %s from disengaging, with a hit!"
+                        flee[tchar] = -2
+                        messages.append(msg % (char, tchar))
+                    else:
+                        msg = "%s hits %s, bypassing their %s!"
+                        messages.append(msg % (char, tchar, taction))
+                elif action == "parry":
+                    if taction == "hit":
+                        msg = "%s parries the attack by %s."
+                        messages.append(msg % (char, tchar))
+                    elif taction == "feint":
+                        msg = "%s tries to parry, but %s feints and hits!"
+                        messages.append(msg % (char, tchar))
+                    else:
+                        msg = "%s parries to no avail."
+                        messages.append(msg % char)
+                elif action == "feint":
+                    if taction == "parry":
+                        msg = "%s feints past %s's parry, landing a hit!"
+                        messages.append(msg % (char, tchar))
+                    elif taction == "hit":
+                        msg = "%s feints but is defeated by %s hit!"
+                        messages.append(msg % (char, tchar))
+                    else:
+                        msg = "%s feints to no avail."
+                        messages.append(msg % char)
+                elif action == "defend":
+                    msg = "%s defends."
+                    messages.append(msg % char)
+                elif action == "flee":
+                    if char in flee:
+                        flee[char] += 1
+                    else:
+                        flee[char] = 1
+                        msg = "%s tries to disengage (two subsequent turns needed)"
+                        messages.append(msg % char)
 
-            # echo results of each subturn
-            combat_handler.msg_all("\n".join(messages))
-                 
+                # echo results of each subturn
+                combat_handler.msg_all("\n".join(messages))
+
         # at the end of both sub-turns, test if anyone fled
         msg = "%s withdraws from combat."
         for (char, fleevalue) in flee.items():
             if fleevalue == 2:
                 combat_handler.msg_all(msg % char)
                 combat_handler.remove_character(char)
-                      
 
 To make it simple (and to save space), this example rule module actually
 resolves each interchange twice - first when it gets to each character
@@ -558,14 +557,14 @@ Expanding the example
 ---------------------
 
 | At this point you should have a simple but flexible turn-based combat
-system. We have taken several shortcuts and simplifications in this
-example. The output to the players is likely too verbose during combat
-and too limited when it comes to informing about things surrounding it.
-Methods for changing your commands or list them, view who is in combat
-etc is likely needed - this will require play testing for each game and
-style. There is also currently no information displayed for other people
-happening to be in the same room as the combat - some less detailed
-information should probably be echoed to the room to
+  system. We have taken several shortcuts and simplifications in this
+  example. The output to the players is likely too verbose during combat
+  and too limited when it comes to informing about things surrounding
+  it. Methods for changing your commands or list them, view who is in
+  combat etc is likely needed - this will require play testing for each
+  game and style. There is also currently no information displayed for
+  other people happening to be in the same room as the combat - some
+  less detailed information should probably be echoed to the room to
 | show others what’s going on.
 
 .. _mailing list: https://groups.google.com/forum/#!msg/evennia/wnJNM2sXSfs/-dbLRrgWnYMJ

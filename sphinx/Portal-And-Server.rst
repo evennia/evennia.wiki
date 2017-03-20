@@ -19,3 +19,4 @@ communicate seamlessly.
 .. _here: Start-Stop-Reload.html
 
 .. |portal and server layout| image:: https://474a3b9f-a-62cb3a1a-s-sites.googlegroups.com/site/evenniaserver/file-cabinet/evennia_server_portal.png
+

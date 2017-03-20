@@ -1,16 +1,18 @@
 Version Control
 ===============
 
+| <<<<<<< HEAD
+| ``_
 | Version control software allows you to track the changes you make to
-your code, as well as being able to
+  your code, as well as being able to
 | easily backtrack these changes, share your development efforts and
-more. Even if you are not contributing to Evennia itself, and only wish
-to develop your own MU\* using Evennia, having a version control system
-in place is a good idea (and standard coding practice). For an
-introduction to the concept start with the Wikipedia article `here`_.
-Note that this page deals with commands for Linux operating systems, and
-the steps below may vary for other systems, however where possible links
-will be provided for alternative instructions.
+  more. Even if you are not contributing to Evennia itself, and only
+  wish to develop your own MU\* using Evennia, having a version control
+  system in place is a good idea (and standard coding practice). For an
+  introduction to the concept start with the Wikipedia article `here`_.
+  Note that this page deals with commands for Linux operating systems,
+  and the steps below may vary for other systems, however where possible
+  links will be provided for alternative instructions.
 
 For more help on using Git, please refer to the `Official Github
 documentation`_.
@@ -151,11 +153,11 @@ Making a branch for Evennia-fixes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 | If you want to contribute fixes to Evennia itself, it’s a good idea to
-keep those separate from
+  keep those separate from
 | your own game implementation. This makes it easier for Evennia
-developers to later pull in only the changes that are relevant. Get back
-to the master branch (``git checkout master``) and create a new
-“myfixes” branch:
+  developers to later pull in only the changes that are relevant. Get
+  back to the master branch (``git checkout master``) and create a new
+  “myfixes” branch:
 
 ::
 
@@ -362,10 +364,10 @@ Creating a publicly visible online clone might not be what you want for
 all parts of your development process - you may prefer a more private
 venue when sharing your revolutionary work with your team.
 
-GitHub offers private repositories `at a cost`_. Alternatively you could host your code on `BitBucket`_, which offers free private repositories as long as your development team is `not too big`_.
-===================================================================================================================================================================================================
-
-``_
+| GitHub offers private repositories `at a cost`_. Alternatively you
+  could host your code on `BitBucket`_, which offers free private
+  repositories as long as your development team is `not too big`_.
+| ` <A-tutorial-on-using-version-control-for-your-own-sanity-and-safety.>`__
 
 Version control software allows you to track the changes you make to
 your code, as well as being able to easily backtrack these changes,
@@ -535,14 +537,31 @@ way to make wild experiments without having to remember just what you
 changed. If you do ``git checkout .`` you will throw away *all* changes
 since the last commit.
 
-Saving your code online
-~~~~~~~~~~~~~~~~~~~~~~~
+Pushing your code online
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 So far your code is only located on your private machine. A good idea is
 to back it up online. The easiest way to do this is to push it to your
-own remote repository on GitHub. Github explains how to easily create
-your own online repository
-`here <https://help.github.com/articles/create-a-repo/>`__.
+own remote repository on GitHub.
+
+#. Make sure you have your game directory setup under git version
+   control as described above. Make sure to commit any changes.
+#. Create a new, empty repository on Github. Github explains how
+   `here <https://help.github.com/articles/create-a-repo/>`__.
+#. From your local game dir, do ``git remote add origin <github URL>``
+   where ``<github URL>`` is the URL to your online repo. This tells
+   your game dir that it should be pushing to the remote online dir.
+#. ``git remote -v`` to verify the online dir.
+#. ``git push origin master`` now pushes your game dir online so you can
+   see it on github.com.
+
+You can commit your work locally
+(``git commit -all -m "Make a change that ..."``) as many times as you
+want. When you want to push those changes to your online repo, you do
+``git push``. You can also ``git clone <url_to_online_repo>`` from your
+online repo to somewhere else (like your production server) and
+henceforth do ``git pull`` to update that to the latest thing you
+pushed.
 
 Note that GitHub’s repos are, by default publicly visible by all.
 Creating a publicly visible online clone might not be what you want for
@@ -877,10 +896,11 @@ some useful commands to run:
     git config --global alias.grep 'grep -Ii'
 
 | To get a further feel for GIT there is also `a good youtube talk about
-it`_ - it’s a bit long but it will help you understand the underlying
-ideas behind GIT
+  it`_ - it’s a bit long but it will help you understand the underlying
+  ideas behind GIT
 | (which in turn makes it a lot more intuitive to use).
 
+.. _: A%20tutorial%20on%20using%20version%20control%20for%20your%20own%20sanity%20and%20safety.
 .. _here: http://en.wikipedia.org/wiki/Version_control
 .. _Official Github documentation: https://help.github.com/articles/set-up-git#platform-all
 .. _Git for Windows: http://msysgit.github.io/
@@ -892,7 +912,6 @@ ideas behind GIT
 .. _at a cost: https://github.com/pricing
 .. _BitBucket: https://bitbucket.org/
 .. _not too big: https://bitbucket.org/plans
-.. _: A%20tutorial%20on%20using%20version%20control%20for%20your%20own%20sanity%20and%20safety.
 .. _Git: https://git-scm.com/
 .. _Official GitHub documentation: https://help.github.com/articles/set-up-git#platform-all
 .. _GitHub.com: https://github.com/
@@ -903,3 +922,4 @@ ideas behind GIT
 
 .. |image0| image:: https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png
 .. |image1| image:: https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png
+

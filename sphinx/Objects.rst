@@ -134,7 +134,7 @@ details.
    all contents (except Exits) to their designated ``Home`` locations.
 -  ``delete()`` - deletes this object, first calling ``clear_exits()``
    and
-    ``clear_contents()``.
+   ``clear_contents()``.
 
 The Object Typeclass defines many more *hook methods* beyond
 ``at_object_creation``. Evennia calls these hooks at various points.
@@ -228,8 +228,8 @@ The process of traversing an exit is as follows:
 #. On the Exit object, ``at_after_traverse(obj, source)`` is triggered.
 
 | If the move fails for whatever reason, the Exit will look for an
-Attribute ``err_traverse`` on itself and display this as an error
-message. If this is not found, the Exit will instead call
+  Attribute ``err_traverse`` on itself and display this as an error
+  message. If this is not found, the Exit will instead call
 | ``at_failed_traverse(obj)`` on itself.
 
 .. _Typeclassed: Typeclasses.html

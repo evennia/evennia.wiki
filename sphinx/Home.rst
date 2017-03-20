@@ -12,11 +12,13 @@ by filling in our quick `online form`_!
 There is `a lengthier introduction`_ to read. You might also want to
 read about `how to get and give help`_.
 
-+----------------------+-----------------+-------------------+------------------------+---------------------------+----------+
-| |Getting Started|    | |Admin Docs|    | |Builder Docs|    | |Developer Central|    | |tutorial|                | |API|    |
-+======================+=================+===================+========================+===========================+==========+
-| `Getting Started`_   | `Admin Docs`_   | `Builder Docs`_   | `Developer Central`_   | `Tutorials & Examples`_   | `API`_   |
-+----------------------+-----------------+-------------------+------------------------+---------------------------+----------+
++-----------+-------------+---------------+-------------+----------------+------------+
+| |Getting  | |Admin      | |Builder      | |Developer- | |tutorial|     | |API|      |
+| Started|  | Docs|       | Docs|         | Central|    |                |            |
++===========+=============+===============+=============+================+============+
+| `Getting  | `Admin      | `Builder      | `Developer  | `Tutorials &   | `API`_     |
+| Started`_ | Docs`_      | Docs`_        | Central`_   | Examples`_     |            |
++-----------+-------------+---------------+-------------+----------------+------------+
 
 -  The `Getting Started`_ page helps installing and starting Evennia for
    the first time.
@@ -36,7 +38,7 @@ read about `how to get and give help`_.
 .. _IRC: http://tinyurl.com/p22oofg
 .. _online form: http://tinyurl.com/c4tue23
 .. _a lengthier introduction: Evennia-Introduction.html
-.. _how to get and give help: how%20to%20get%20and%20give%20help
+.. _how to get and give help: how-to-get-and-give-help
 .. _Getting Started: Getting-Started.html
 .. _Admin Docs: Administrative-Docs.html
 .. _Builder Docs: Builder-Docs.html
@@ -50,7 +52,7 @@ read about `how to get and give help`_.
    :target: Administrative-Docs.html
 .. |Builder Docs| image:: https://raw.githubusercontent.com/wiki/evennia/evennia/images/toolbox3.png
    :target: Builder-Docs.html
-.. |Developer Central| image:: https://raw.githubusercontent.com/wiki/evennia/evennia/images/technical.png
+.. |Developer-Central| image:: https://raw.githubusercontent.com/wiki/evennia/evennia/images/technical.png
    :target: Developer-Central.html
 .. |tutorial| image:: https://raw.githubusercontent.com/wiki/evennia/evennia/images/living1.png
    :target: Tutorials.html

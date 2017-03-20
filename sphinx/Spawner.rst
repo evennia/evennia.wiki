@@ -160,11 +160,11 @@ they can be accessed by their variable name using the ``prototype``
 slot.
 
 | In a module the prototype dictionary can be more advanced since you
-are not limited to input on the command line. Instead of just giving
-``#dbrefs`` you could import and assign objects directly if you wanted
-to. Each value can also be a callable to allow for dynamic allocation
-and look-up. The callable takes no argument and should return the value
-to use for the slot. It will be called every time the prototype
+  are not limited to input on the command line. Instead of just giving
+  ``#dbrefs`` you could import and assign objects directly if you wanted
+  to. Each value can also be a callable to allow for dynamic allocation
+  and look-up. The callable takes no argument and should return the
+  value to use for the slot. It will be called every time the prototype
 | is used.
 
 Below is an example of a prototype module (we assume a ``Troll``
@@ -253,17 +253,25 @@ In code you access the spawner mechanism directly via the call
         new_objects = evennia.utils.spawner.spawn(*prototype)
 
 | All arguments are prototype dictionaries. The function will return a
-| matching list of created objects. Note that no ``location`` will be
-set automatically when using ``evennia.utils.spawner.spawn()``, you have
-to specify ``location`` explicitly.
+| matching list of created objects. Example:
 
-By default the spawner looks to ``settings.PROTOTYPE_MODULES`` to
-determine which parents are available to use. If you want you can
-instead use the ``prototype_modules`` keyword to give a list of modules
-to use instead. Finally, calling ``spawn(return_prototypes=True)`` will
-only return a dictionary of all the available prototypes from all
-modules (no objects will be created, this is useful for information
-purposes).
+.. code:: python
+
+        obj1, obj2 = evennia.utils.spawner.spawn({"key": "Obj1", "desc": "A test"}, 
+                                                 {"key": "Obj2", "desc": "Another test"})
+
+Note that no ``location`` will be set automatically when using
+``evennia.utils.spawner.spawn()``, you have to specify ``location``
+explicitly in the prototype dict.
+
+If the prototypes you supply are using ``parent`` keywords, the spawner
+will look to ``settings.PROTOTYPE_MODULES`` to determine which modules
+contain parents available to use. You can use the ``prototype_modules``
+keyword to change the list of available parent modules only for this
+particular call. Finally, calling ``spawn(return_prototypes=True)`` will
+return a dictionary of all the available prototypes from all available
+modules. In this case, no objects will be created or returned - this is
+meant to be used for compiling help information for an end user.
 
 .. _Objects: Objects.html
 .. _Typeclass: Typeclasses.html

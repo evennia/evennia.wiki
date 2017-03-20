@@ -103,15 +103,15 @@ Web server
     ALLOWED_HOSTS = ['*']
 
 | The web server is always configured with two ports at a time. The
-*outgoing* port (``8000`` by default) is the port external connections
-can use. If you don’t want users to have to specify the port when they
-connect, you should set this to ``80`` - this however only works if you
-are not running any other web server on the machine.
+  *outgoing* port (``8000`` by default) is the port external connections
+  can use. If you don’t want users to have to specify the port when they
+  connect, you should set this to ``80`` - this however only works if
+  you are not running any other web server on the machine.
 | The *internal* port (``5001`` by default) is used internally by
-Evennia to communicate between the Server and the Portal. It should not
-be available to the outside world. You usually only need to change the
-outgoing port unless the default internal port is clashing with some
-other program.
+  Evennia to communicate between the Server and the Portal. It should
+  not be available to the outside world. You usually only need to change
+  the outgoing port unless the default internal port is clashing with
+  some other program.
 
 Web client
 ~~~~~~~~~~
@@ -170,8 +170,8 @@ with ``evennia stop`` and add ``LOCKDOWN_MODE = True`` to your settings
 file. When you start the server again, your game will only be accessible
 from localhost.
 
-Registering whe Evennia game directory
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Registering with the Evennia game directory
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Once your game is online you should make sure to register it with the
 `Evennia Game Index`_. Registering with the index will help drum up
@@ -409,29 +409,31 @@ suggestions offered by Evennia users:
 | Hosting name \| Type \| Lowest price \| Comments
 | ——————-\|:————–:\|:——-:\|—————-
 | `silvren.com`_ \| Shell account \| Free for MU\* \| Private hobby
-provider so don’t assume backups or expect immediate support. To ask for
-an account, connect with a MUD client to iweb.localecho.net, port 4201
-and ask for “Jarin”.
+  provider so don’t assume backups or expect immediate support. To ask
+  for an account, connect with a MUD client to iweb.localecho.net, port
+  4201 and ask for “Jarin”.
 | `Digital Ocean`_ \| VPS \| $5/month \| Please consider using the
-referral link https://m.do.co/c/4044f187216f. You will get a $10 credit
-- and once you have paid $25 we will get that as a referral bonus to
-help Evennia development.
+  referral link https://m.do.co/c/4044f187216f. You will get a $10
+  credit - and once you have paid $25 we will get that as a referral
+  bonus to help Evennia development.
 | `Amazon Web services`_ \| Cloud \| ~$5/month / on-demand \| Free Tier
-first 12 months. Regions available around the globe.
+  first 12 months. Regions available around the globe.
 | `Amazon Lightsail`_ \| Cloud \| $5/month \| Free first month. AWS’s
-new “fixed cost” offering.
+  new “fixed cost” offering.
 | `Genesis MUD hosting`_ \| Shell account \| $8/month \| Dedicated MUD
-host with very limited memory offerings. Note that Evennia needs *at
-least* the “Deluxe” package (50MB RAM) and probably *a lot* higher for a
-production game, so be very careful about choosing this host for
-Evennia.
+  host with very limited memory offerings. Note that Evennia needs *at
+  least* the “Deluxe” package (50MB RAM) and probably *a lot* higher for
+  a production game, so be very careful about choosing this host for
+  Evennia.
 | `Host1Plus`_ \| VPS & Cloud \| $4/month \| $4-$8/month depending on
-length of sign-up period.
+  length of sign-up period.
 | `Scaleway`_ \| Cloud \| €3/month / on-demand \| EU based (Paris,
-Amsterdam). Smallest option provides 2GB RAM.
+  Amsterdam). Smallest option provides 2GB RAM.
 | `Prgmr`_ \| VPS \| $5/month \| 1 month free with a year prepay. You
-likely want some experience with servers with this option as they don’t
-have a lot of support.
+  likely want some experience with servers with this option as they
+  don’t have a lot of support.
+| `Linode`_ \| Cloud \| $5/month / on-demand \| Multiple regions.
+  Smallest option provides 1GB RAM
 | *Please help us expand this list.*
 
 SSL
@@ -471,7 +473,7 @@ your hosting choice. In a controlled/cPanel environment, you will most
 likely have to use DNS verification.
 
 .. _settings file: https://github.com/evennia/evennia/wiki/Server-Conf#settings-file
-.. _Server and Portal: Portal%20and%20Server
+.. _Server and Portal: Portal-and-Server
 .. _Evennia Game Index: http://games.evennia.com/
 .. _EGI client documentation: https://github.com/evennia/evennia/tree/master/evennia/contrib/egi_client
 .. _FreeDNS: http://freedns.afraid.org/
@@ -489,6 +491,7 @@ likely have to use DNS verification.
 .. _Host1Plus: https://www.host1plus.com/
 .. _Scaleway: https://www.scaleway.com/
 .. _Prgmr: https://prgmr.com/
+.. _Linode: https://www.linode.com/
 .. _Let’s Encrypt: letsencrypt.org
 .. _Let’s Encrypt - Getting Started: https://letsencrypt.org/getting-started/
 .. _CertBot Client: https://certbot.eff.org/

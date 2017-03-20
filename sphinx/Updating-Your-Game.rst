@@ -116,15 +116,15 @@ easiest to simply reset it and start over rather than to bother
 converting.
 
 | Enter *migrations*. Migrations keeps track of changes in the database
-schema and applies them automatically for you. Basically, whenever the
-schema changes we distribute small files called “migrations” with the
-source. Those tell the system exactly how to implement the change so you
-don’t have to do so manually. When a migration has been added we will
-tell you so on Evennia’s mailing lists and in commit messages -
+  schema and applies them automatically for you. Basically, whenever the
+  schema changes we distribute small files called “migrations” with the
+  source. Those tell the system exactly how to implement the change so
+  you don’t have to do so manually. When a migration has been added we
+  will tell you so on Evennia’s mailing lists and in commit messages -
 | you then just run ``evennia migrate`` to be up-to-date again.
 
 .. _Getting Started guide: Getting-Started.html
 .. _here: https://github.com/evennia/evennia/blob/master/CHANGELOG.md
 .. _mailing list: https://groups.google.com/forum/#!forum/evennia
-.. _step 2: Getting%20Started#step-2-setting-up-your-game
+.. _step 2: Getting-Started#step-2-setting-up-your-game
 .. _download the SQLite command-line shell program: https://www.sqlite.org/download.html

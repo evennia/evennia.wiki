@@ -227,5 +227,5 @@ the header of that file for installation instructions.
 
 .. _here: Batch-Processors.html
 .. _Command Set: Command-Sets.html
-.. _Batch Code Processor: batch-code%20processor
+.. _Batch Code Processor: batch-code-processor
 .. _GNU Emacs: http://en.wikipedia.org/wiki/Emacs

@@ -71,7 +71,7 @@ Twisted module status
 -  twisted.protocols.amp x
 -  https://twistedmatrix.com/trac/ticket/6833
 -  “Port twisted.protocols.amp to Python 3”
-    Nothing apparent done, though :(
+   Nothing apparent done, though :(
 -  twisted.protocols.policies /
 -  twisted.python.components /
 -  twisted.python.log /

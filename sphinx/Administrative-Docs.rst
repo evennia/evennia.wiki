@@ -10,6 +10,7 @@ Installation and Early Life
 -  `Choosing an SQL Server`_
 -  `Setting up a MySQL Server`_
 -  `Getting Started - Installing Evennia`_
+-  `Running Evennia in Docker Containers`_
 -  `Starting, stopping, reloading and resetting Evennia`_
 -  `Startup scripts for remote servers`_
 -  `Keeping your game up to date`_
@@ -51,6 +52,7 @@ Working with Evennia
 .. _Choosing an SQL Server: Choosing-An-SQL-Server.html
 .. _Setting up a MySQL Server: MySQL-Setup.html
 .. _Getting Started - Installing Evennia: Getting-Started.html
+.. _Running Evennia in Docker Containers: Running-Evennia-in-Docker.html
 .. _Starting, stopping, reloading and resetting Evennia: Start-Stop-Reload.html
 .. _Startup scripts for remote servers: Start-Stop-Reload#optional-server-startup-script-linux-only
 .. _Keeping your game up to date: Updating-Your-Game.html

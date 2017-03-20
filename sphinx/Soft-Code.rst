@@ -57,12 +57,12 @@ Problems with Softcode
 ----------------------
 
 | Softcode is excellent at what it was intended for: *simple things*. It
-is a great tool for making an interactive object, a room with ambiance,
-simple global commands, simple economies and coded systems.
+  is a great tool for making an interactive object, a room with
+  ambiance, simple global commands, simple economies and coded systems.
 | However, once you start to try to write something like a complex
-combat system or a higher end economy, you’re likely to find yourself
-buried under a mountain of functions that span multiple objects across
-your entire code.
+  combat system or a higher end economy, you’re likely to find yourself
+  buried under a mountain of functions that span multiple objects across
+  your entire code.
 
 Not to mention, softcode is not an inherently fast language. It is not
 compiled, it is parsed with each calling of a function. While MUX and

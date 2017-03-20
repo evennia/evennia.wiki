@@ -129,11 +129,11 @@ details of the connection-protocol itself. The two are also acting as
 backups of critical data such as when the server reboots.
 
 | New Player connections are listened for and handled by the Portal
-using the `protocols`_ it understands (such as telnet, ssh, webclient
-etc). When a new connection is established, a ``PortalSession`` is
-created on the Portal side. This session object looks different
-depending on which protocol is used to connect, but all still have a
-minimum set of attributes that are generic to all
+  using the `protocols`_ it understands (such as telnet, ssh, webclient
+  etc). When a new connection is established, a ``PortalSession`` is
+  created on the Portal side. This session object looks different
+  depending on which protocol is used to connect, but all still have a
+  minimum set of attributes that are generic to all
 | sessions.
 
 These common properties are piped from the Portal, through the AMP
@@ -167,16 +167,16 @@ Sessionhandlers
 ---------------
 
 | Both the Portal and Server each have a *sessionhandler* to manage the
-connections. These handlers contain all methods for relaying data across
-the AMP bridge. All types of Sessions hold a reference to their
-respective Sessionhandler (the property is called ``sessionhandler``) so
-they can relay data. See
-`protocols <https://github.com/evennia/evennia/wiki/Custom-Protocols>`__
-for more info
+  connections. These handlers contain all methods for relaying data
+  across the AMP bridge. All types of Sessions hold a reference to their
+  respective Sessionhandler (the property is called ``sessionhandler``)
+  so they can relay data. See
+  `protocols <https://github.com/evennia/evennia/wiki/Custom-Protocols>`__
+  for more info
 | on building new protocols.
 
-.. _cmdset: command%20sets
+.. _cmdset: command-sets
 .. _Player: Players.html
 .. _original: https://github.com/evennia/evennia/blob/master/src/server/serversession.py
 .. _Portal and the Server: Portal-And-Server.html
-.. _protocols: Session%20Protocols
+.. _protocols: Session-Protocols

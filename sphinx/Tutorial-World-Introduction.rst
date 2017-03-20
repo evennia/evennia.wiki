@@ -125,9 +125,9 @@ Notes
 -----
 
 | When reading and learning from the code, keep in mind that *Tutorial
-World* was created with a very specific goal: to install easily and to
-not permanently modify the rest of the server. It therefore goes to some
-length to use only temporary solutions and to clean up after
+  World* was created with a very specific goal: to install easily and to
+  not permanently modify the rest of the server. It therefore goes to
+  some length to use only temporary solutions and to clean up after
 | itself.
 
 .. _Typeclasses: Typeclasses.html
@@ -136,3 +136,4 @@ length to use only temporary solutions and to clean up after
 .. _batch script: Batch-Processors.html
 
 .. |the castle off the moor| image:: http://img05.deviantart.net/6490/i/2016/136/e/8/the_castle_off_the_moor_by_griatch_art-da2pmzu.jpg?1
+

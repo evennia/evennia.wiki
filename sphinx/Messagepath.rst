@@ -251,7 +251,7 @@ supported by the client (or it may be quietly ignored if not). “text”
 commands will be displayed in the main window while others may trigger
 changes in the GUI or play a sound etc.
 
-.. _Portal Session: Portal%20and%20Server
+.. _Portal Session: Portal-and-Server
 .. _Protocol: Client-APIs.html
 .. _Session: Session
 .. _Inputfunc: Inputfuncs.html

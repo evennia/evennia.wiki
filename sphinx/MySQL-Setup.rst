@@ -59,14 +59,6 @@ Replacing the parameters in <> with your own information.
 The next step is to now test your MySQL Connection and migrate your
 schema.
 
-This is done by typing:
-
-::
-
-    evennia makemigration
-
-Followed by:
-
 ::
 
     evennia migrate

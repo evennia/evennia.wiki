@@ -87,9 +87,9 @@ Inside a testing file, a ``unittest.TestCase`` class is used to test a
 single aspect or component in various ways. Each test case contains one
 ore more *test methods* - these define the actual tests to run. You can
 name the test methods anything you want as long as the name starts with
-“``test_``”. Your ``TestCase`` class can also have a method ``SetUp()``.
+“``test_``”. Your ``TestCase`` class can also have a method ``setUp()``.
 This is run before each test, setting up and storing whatever
-preparations the test methods need. Conversely, a ``TearDown()`` method
+preparations the test methods need. Conversely, a ``tearDown()`` method
 can optionally do cleanup after each test.
 
 To test the results, you use special methods of the ``TestCase`` class.
@@ -440,4 +440,4 @@ the bug.
 .. _own database models: New-Models.html
 .. _stackexchange answer: http://stackoverflow.com/questions/502916/django-how-to-create-a-model-dynamically-just-for-testing#503435
 .. _official Python documentation about unit testing: https://docs.python.org/2/library/unittest.html
-.. _First Steps Coding: https://github.com/evennia/evennia/wiki/First-Steps-Coding
+.. _First Steps Coding: First-Steps-Coding.html

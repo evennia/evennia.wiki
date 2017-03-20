@@ -76,7 +76,7 @@ entity:
 
          mychair.tags.all()  # returns a list of Tags
          mychair.tags.remove("furniture") 
-         mychari.tags.clear()    
+         mychair.tags.clear()    
 
 Adding a new tag will either create a new Tag or re-use an already
 existing one. When using ``remove``, the ``Tag`` is not deleted but are
@@ -143,10 +143,10 @@ category. So think hard before deciding you really need to categorize
 your Tags.
 
 | That said, tag categories can be useful if you build some game system
-that uses tags. You can then use tag categories to make sure to separate
-tags created with this system from any other tags created elsewhere. You
-can then supply custom search methods that *only* find objects tagged
-with tags of that category. An example of this
+  that uses tags. You can then use tag categories to make sure to
+  separate tags created with this system from any other tags created
+  elsewhere. You can then supply custom search methods that *only* find
+  objects tagged with tags of that category. An example of this
 | is found in the `Zone tutorial`_.
 
 .. _Attributes: Attributes.html

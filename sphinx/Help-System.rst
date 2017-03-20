@@ -85,6 +85,13 @@ the next section or you use a `cmdset`_ that has its own help
 functionality) you can explicitly set ``auto_help`` class property to
 ``False`` in your command definition.
 
+Alternatively, you can keep the advantages of *auto-help* in commands,
+but control the display of command helps. You can do so by overriding
+the command’s ``get_help()`` method. By default, this method will return
+the class docstring. You could modify it to add custom behavior: the
+text returned by this method will be displayed to the character asking
+for help in this command.
+
 Database help entries
 ---------------------
 

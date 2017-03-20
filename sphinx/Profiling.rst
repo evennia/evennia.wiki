@@ -94,11 +94,11 @@ Linux (If you are a Windows/Mac user, let us know what works).
 
 | We recommend the
 | `Runsnake`_ visualizer to see the processor usage of different
-processes in a graphical form. For more detailed listing of usage time,
-you can use `KCachegrind`_. To make KCachegrind work with Python
-profiles you also need the wrapper script `pyprof2calltree`_. You can
-get pyprof2calltree via ``pip`` whereas KCacheGrind is something you
-need to get via your package manager or their homepage.
+  processes in a graphical form. For more detailed listing of usage
+  time, you can use `KCachegrind`_. To make KCachegrind work with Python
+  profiles you also need the wrapper script `pyprof2calltree`_. You can
+  get pyprof2calltree via ``pip`` whereas KCacheGrind is something you
+  need to get via your package manager or their homepage.
 
 How to analyze and interpret profiling data is not a trivial issue and
 depends on what you are profiling for. Evennia being an asynchronous

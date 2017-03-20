@@ -151,7 +151,7 @@ repeat
 ~~~~~~
 
 -  Input:
-   ``("repeat", (), {"callback":funcname,                         "interval": secs, "stop": False})``
+   ``("repeat", (), {"callback":funcname,                     "interval": secs, "stop": False})``
 -  Output: Depends on the repeated function. Will return
    ``("text", (repeatlist),{}`` with a list of accepted names if given
    an unfamiliar callback name.
@@ -169,7 +169,7 @@ unrepeat
 ~~~~~~~~
 
 -  Input:
-   ``("unrepeat", (), ("callback":funcname,                               "interval": secs)``
+   ``("unrepeat", (), ("callback":funcname,                           "interval": secs)``
 -  Output: None
 
 This is a convenience wrapper for sending “stop” to the ``repeat``

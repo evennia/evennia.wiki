@@ -76,12 +76,12 @@ ANSI Color Tags in Evennia
 ==========================
 
     | NOTE: for ease of reading, the examples contain extra white spaces
-    after the
-    |  color tags (eg: ``|g green |b blue`` ). This is done only so that
-    it’s easier
-    |  to see the tags separated from their context; it wouldn’t be good
-    practice
-    |  in real-life coding.
+      after the
+    | color tags (eg: ``|g green |b blue`` ). This is done only so that
+      it’s easier
+    | to see the tags separated from their context; it wouldn’t be good
+      practice
+    | in real-life coding.
 
 Let’s proceed by examples. In your MUD client type:
 
@@ -244,8 +244,8 @@ not!) revert back if used again. Nor it will have any effect until the
 meant to work.
 
 | ANSI operates according to a simple states-based mechanism, and it’s
-important to understand the positive effect of resetting with the ``|n``
-tag, and not try to
+  important to understand the positive effect of resetting with the
+  ``|n`` tag, and not try to
 | push it over the limit, so to speak.
 
 .. _TextTags: TextTags.html

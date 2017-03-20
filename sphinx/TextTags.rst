@@ -41,12 +41,12 @@ ANSI colours
 ~~~~~~~~~~~~
 
     Deprecation warning: ANSI-markers using ``{`` instead of ``|`` are
-    still used in many places in the Evennia library. These are
-    deprecated due to ``{}`` being commonly used as format()-markers in
-    modern Python strings. It’s recommended you use the alternate
-    ``|``-type format, which is meant to replace the ``{``-one in the
-    future. For now, both formats works in parallel and Evennia examples
-    still use ``{`` almost everywhere.
+    no longer used in the Evennia library. These are deprecated due to
+    ``{}`` being commonly used as format()-markers in modern Python
+    strings. It’s recommended you use the alternate ``|``-type format,
+    which is meant to replace the ``{``-one in the future. For now, both
+    formats works in parallel and Evennia examples may still use ``{``
+    in some places.
 
 Evennia supports the ``ANSI`` standard for text. This is by far the most
 supported MUD-color standard, available in all but the most ancient mud
@@ -86,11 +86,11 @@ Here is an example of the tags in action:
    bright cyan background and ``|[C`` a darker cyan background.
 -  ``|!#`` is used to add foreground color without any enforced
    brightness/normal information.
-    These are normal-intensity and are thus always given as uppercase,
+   These are normal-intensity and are thus always given as uppercase,
    such as
-    ``|!R`` for red. The difference between e.g. ``|!R`` and ``|R`` is
+   ``|!R`` for red. The difference between e.g. ``|!R`` and ``|R`` is
    that
-    ``|!R`` will “inherit” the brightness setting from previously set
+   ``|!R`` will “inherit” the brightness setting from previously set
    color tags, whereas ``|R`` will always reset to the normal-intensity
    red. The ``|#`` format contains an implicit ``|h``/``|H`` tag in it:
    disabling highlighting when switching to a normal color, and enabling
@@ -200,7 +200,7 @@ normal color.
        |*reversed text |!R now BG is red.
 
    For a detailed explanation of these caveats, see the [Understanding
-   Color Tags] (Understanding Color Tags) tutorial. But most of the time
+   Color Tags] (Understanding-Color-Tags) tutorial. But most of the time
    you might be better off to simply avoid ``|*`` and mark your text
    manually instead.
 
@@ -220,6 +220,10 @@ tags with ANSI tags as you please.
     |230 This is olive green text.
     |[300 This text has a dark red background.
     |005|[054 This is dark blue text on a bright cyan background.
+    |=a This is a greyscale value, equal to black.
+    |=m This is a greyscale value, midway between white and black.
+    |=z This is a greyscale value, equal to white.
+    |[=m This is a background greyscale value.
 
 -  ``|###`` - markup consists of three digits, each an integer from 0 to
    5. The three digits describe the amount of **r**\ ed, **g**\ reen and
@@ -231,6 +235,13 @@ tags with ANSI tags as you please.
    by upping all RGB values with the same amount.
 -  ``|[###`` - this works the same way but produces a coloured
    background.
+-  ``|=#`` - markup produces the xterm256 gray scale tones, where ``#``
+   is a letter from ``a`` (black) to ``z`` (white). This offers many
+   more nuances of gray than the normal ``|###`` markup (which only has
+   four gray tones between solid black and white (``|000``, ``|111``,
+   ``|222``, ``|333`` and ``|444``)).
+-  ``|[=#`` - this works in the same way but produces background gray
+   scale tones.
 
 If you have a client that supports Xterm256, you can use
 
@@ -279,23 +290,30 @@ Inline functions
     need to add ``INLINEFUNC_ENABLED=True`` to your settings file.
 
 Evennia has its own inline text formatting language, known as
-*inlinefunc*. It allows the builder to include special function calls in
-code that gets executed dynamically by each session that receives them.
+*inlinefuncs*. It allows the builder to include special function calls
+in code. They are executed dynamically by each session that receives
+them.
 
-To add an inlinefunc, you embed it in text strings on this form:
+To add an inlinefunc, you embed it in a text string like this:
 
 ::
 
-    $funcname(arg, arg, ...)
+    "A normal string with $funcname(arg, arg, ...) embedded inside it."
 
-| Each embedded inlinefunc will always return a string which replaces
-its call location in the finalized string.
-| Any number of comma-separated arguments can be given of which some may
-be omitted depending on the function (no keywords are supported). An
-argument can itself also be another ``$funcname(arg, arg, ...)`` call
-(down to any depth of nesting). Function call resolution happens as in
-all programming languages inside-out, with the nested calls replacing
-the argument with their return strings.
+When this string is sent to a session (with the ``msg()`` method), these
+embedded inlinefuncs will be parsed. Their return value (which always is
+a string) replace their call location in the finalized string. The
+interesting thing with this is that the function called will have access
+to which session is seeing the string, meaning the string can end up
+looking different depending on who is looking. It could of course also
+vary depending on other factors like game time.
+
+Any number of comma-separated arguments can be given (or none). No
+keywords are supported. You can also nest inlinefuncs by letting an
+argument itself also be another ``$funcname(arg, arg, ...)`` call (down
+to any depth of nesting). Function call resolution happens as in all
+programming languages inside-out, with the nested calls replacing the
+argument with their return strings before calling he parent.
 
 ::
 
@@ -418,7 +436,7 @@ examples):
    the color (``n``). Example: ``$clr(b, A blue text)``
 
 .. _Understanding Color Tags: Understanding-Color-Tags.html
-.. _here: Manually-Configuring-Colour.html
+.. _here: Manually-Configuring-Color.html
 .. _Xterm256: https://github.com/evennia/evennia/wiki/TextTags#xterm256-colours
 .. _Xterm256 colours: https://github.com/evennia/evennia/wiki/TextTags#xterm256-colours
 .. _MXP: http://www.zuggsoft.com/zmud/mxp.htm

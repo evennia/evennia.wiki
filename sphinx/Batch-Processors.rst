@@ -100,8 +100,8 @@ parse your file and your fancy special characters, doesn’t mean that
 characters inside *strings*. In all other source code only ``ASCII`` set
 characters are allowed.
 
-.. _Batch Command Processor: Batch-command%20processor
-.. _Batch Code Processor: Batch-code%20processor
+.. _Batch Command Processor: Batch-command-processor
+.. _Batch Code Processor: Batch-code-processor
 .. _ASCII: http://en.wikipedia.org/wiki/Ascii
 .. _unicode: http://en.wikipedia.org/wiki/Unicode
 .. _Text Encodings: Text-Encodings.html

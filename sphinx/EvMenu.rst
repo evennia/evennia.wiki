@@ -158,8 +158,12 @@ Each function must return two variables,
 -  ``desc`` (str): This is a longer description shown to the right of
    the ``key`` in the option list. It should be given, also if no key is
    given.
--  ``goto`` (str): This is a node identifier (function name) to go to if
-   this node is selected.
+-  ``goto`` (str or callable): This is a node identifier (function name)
+   to go to if this option is selected. If a callable, this will be
+   called when the option is chosen. The callable should accept either
+   one or two arguments (``caller`` and optionally ``raw_string`` and
+   *must* return a string, the node identifier to go to next. See
+   ``exec`` below for more info on the callable.
 -  ``exec`` (str or callable, optional): When selecting this option,
    this will be executed *first*, before the ``goto`` brings the user to
    the next node. If a string, the string should point to the name of a
@@ -171,11 +175,11 @@ Each function must return two variables,
    function, it’s convenient to use a `Python lambda function`_ to wrap
    the function call, like ``lamdba caller: myfunction(caller)``. If the
    return from this node/callable is a single string (only), this will
-   replace the current ``goto`` location and thus allows for redirecting
-   the user dynamically. Note however that while using ``exec`` to
-   decide ``goto`` location is powerful, it can potentially be confusing
-   to the user (not ending up where they expected) and lead to a
-   hard-to-debug and understand menu structure.
+   replace the current ``goto`` location (or callable) and thus allows a
+   separate way for redirecting the user dynamically. Note however that
+   while using ``exec`` to decide ``goto`` location is powerful, it can
+   potentially be confusing to the user (not ending up where they
+   expected) and lead to a hard-to-debug and understand menu structure.
 
 Example: Simple branching menu
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

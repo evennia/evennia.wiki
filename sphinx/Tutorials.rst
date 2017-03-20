@@ -75,7 +75,7 @@ Custom objects and typeclasses
    Evennia, but the principles are the same)
 -  `Tutorial: Implementing a Static In Game Map`_ (also `Batch Code`_
    usage)
--  [Tutorial: Implementing a Dynamic In Game Map] (Dynamic In Game Map)
+-  `Tutorial: Implementing a Dynamic In Game Map`_
 
 Game mechanics tutorials
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -95,13 +95,14 @@ Miscellaneous system tutorials
    various goals in Evennia.
 -  `Tutorial: Adding a Command prompt`_
 -  `Tutorial: Creating a Zoning system`_
--  `Tutorial: Letting players manually configure colour settings`_
+-  `Tutorial: Letting players manually configure color settings`_
 -  `Hints: Asking the user a question and dealing with the result`_
 -  `Hints: Designing commands that take time to finish`_
 -  `Hints: Adding cooldowns to commands`_
 -  `Tutorial: Mass and weight for objects`_
 -  `Hints: Show a different message when trying a non-existent exit`_
 -  `Tutorial: Make automatic tweets of game statistics`_
+-  `Tutorial: Handling virtual time in your game`_
 -  `Tutorial: Adding unit tests to your game project`_
 
 Web tutorials
@@ -113,6 +114,7 @@ Web tutorials
    your game’s web presence.
 -  `Tutorial: Build a web page displaying a game character`_ - make a
    way to view your character on the web page.
+-  `Tutorial: access your help system from your website`_
 -  `Tutorial: Web Character Generation`_ - make a web-based character
    application form.
 
@@ -144,7 +146,7 @@ Evennia for [Engine]-Users
 .. _Classes: http://docs.python.org/tutorial/classes.html
 .. _Python tutorials for beginners: https://wiki.python.org/moin/BeginnersGuide/NonProgrammers
 .. _`Tutorial: Version Control`: Version-Control.html
-.. _`Tutorial: First Steps Coding`: First-Steps-Coding.html
+.. _`Tutorial: First Steps Coding`: https://github.com/evennia/evennia/wiki/First%20Steps%20Coding
 .. _`Tutorial: A small first game`: Tutorial-for-basic-MUSH-like-game.html
 .. _`Tutorial: Adding new commands`: Adding-Command-Tutorial.html
 .. _`Tutorial: Adding new objects`: Adding-Object-Typeclass-Tutorial.html
@@ -155,23 +157,26 @@ Evennia for [Engine]-Users
 .. _EvMenu: EvMenu.html
 .. _`Tutorial: Building a Giant Mech`: http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html
 .. _`Tutorial: Implementing a Static In Game Map`: Static-In-Game-Map.html
-.. _Batch Code: Batch%20code%20processor
+.. _Batch Code: Batch-code-processor
+.. _`Tutorial: Implementing a Dynamic In Game Map`: Dynamic-In-Game-Map.html
 .. _`Hints: Implementing a game rule system`: Implementing-a-game-rule-system.html
 .. _`Tutorial: Implementing a Combat system`: Turn-based-Combat-System.html
 .. _`Tutorial: Evennia for running tabletop rpgs`: Evennia-for-roleplaying-sessions.html
 .. _FAQ: Coding-FAQ.html
 .. _`Tutorial: Adding a Command prompt`: Command-Prompt.html
 .. _`Tutorial: Creating a Zoning system`: Zones.html
-.. _`Tutorial: Letting players manually configure colour settings`: Manually-Configuring-Colour.html
+.. _`Tutorial: Letting players manually configure color settings`: ../Manually-Configuring-Color
 .. _`Hints: Asking the user a question and dealing with the result`: https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input
 .. _`Hints: Designing commands that take time to finish`: Command-Duration.html
 .. _`Hints: Adding cooldowns to commands`: Command-Cooldown.html
 .. _`Tutorial: Mass and weight for objects`: Mass-and-weight-for-objects.html
 .. _`Hints: Show a different message when trying a non-existent exit`: Default-Exit-Errors.html
 .. _`Tutorial: Make automatic tweets of game statistics`: https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats
+.. _`Tutorial: Handling virtual time in your game`: Gametime-Tutorial.html
 .. _`Tutorial: Adding unit tests to your game project`: https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial
 .. _`Tutorial: Website customization`: Web-Tutorial.html
 .. _`Tutorial: Build a web page displaying a game character`: Web-Character-View-Tutorial.html
+.. _`Tutorial: access your help system from your website`: Help-System-Tutorial.html
 .. _`Tutorial: Web Character Generation`: https://github.com/evennia/evennia/wiki/Web-Character-Generation/
 .. _Evennia for Diku Users: Evennia-for-Diku-Users.html
 .. _Evennia for MUSH Users: Evennia-for-MUSH-Users.html

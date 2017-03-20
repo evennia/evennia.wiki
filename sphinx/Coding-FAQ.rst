@@ -1,46 +1,258 @@
 Coding FAQ
 ==========
 
-This FAQ page is for users to share their solutions to coding problems.
+*This FAQ page is for users to share their solutions to coding problems.
 Keep it brief and link to the docs if you can rather than too lengthy
 explanations. Don’t forget to check if an answer already exists before
 answering - maybe you can clarify that answer rather than to make a new
-Q&A section.
+Q&A section.*
+
+Table of Contents
+-----------------
+
+| `Removing default commands`_
+| `Preventing character from moving based on a condition`_
+| `Reference initiating object in an EvMenu command`_
+| `Adding color to default Evennia Channels`_
+| `Selectively turn off commands in a room`_
+| `Select Command based on a condition`_
+| `Automatically updating code when reloading`_
 
 Removing default commands
 -------------------------
 
-Q: How does one *remove* (not replace) e.g. the default ``get``
+**Q:** How does one *remove* (not replace) e.g. the default ``get``
 `Command`_ from the Character `Command Set`_?
 
-A: Go to ``mygame/commands/default_cmdsets.py``. Find the
+**A:** Go to ``mygame/commands/default_cmdsets.py``. Find the
 ``CharacterCmdSet`` class. It has one method named
 ``at_cmdset_creation``. At the end of that method, add the following
 line: ``self.remove(default_cmds.CmdGet())``. See the `Adding Commands
 Tutorial`_ for more info.
 
-Preventing use of exits based on a condition
---------------------------------------------
+Preventing character from moving based on a condition
+-----------------------------------------------------
 
-Q: How does one keep a character from using any exit, if they meet a
+**Q:** How does one keep a character from using any exit, if they meet a
 certain condition? (I.E. in combat, immobilized, etc.)
 
-A: Go to ``mygame/typclasses/characters.py``. Add the following code to
-the ``Character`` class:
+**A:** The ``at_before_move`` hook is called by Evennia just before
+performing any move. If it returns ``False``, the move is aborted. Let’s
+say we want to check for an `Attribute`_ ``cantmove``. Add the following
+code to the ``Character`` class:
 
 .. code:: python
 
     def at_before_move(self, destination):
+        "Called just before trying to move"
+        if self.db.cantmove: # replace with condition you want to test       
+            self.msg("Something is preventing you from moving!")
+            return False
+        return True
 
-            if self.db.cantmove: # replace with condition you want to test
-                # tell the player why they can't move
-                self.msg("Something is preventing you from moving!")
-                return False
-            return True
+Reference initiating object in an EvMenu command.
+-------------------------------------------------
 
-The ``at_before_move()`` hook is defined on the default character - if
-it returns ``False``, it keeps the player from moving.
+**Q:** An object has a Command on it starts up an EvMenu instance. How
+do I capture a reference to that object for use in the menu?
 
+**A:** When an `EvMenu`_ is started, the menu object is stored as
+``caller.ndb._menutree``. This is a good place to store menu-specific
+things since it will clean itself up when the menu closes. When
+initiating the menu, any additional keywords you give will be available
+for you as properties on this menu object:
+
+.. code:: python
+
+    class MyObjectCommand(Command):
+        # A Command stored on an object (the object is always accessible from
+        # the Command as self.obj)
+        def func(self):        
+            # add the object as the stored_obj menu property 
+            EvMenu(caller, ..., stored_obj=self.obj)
+
+Inside the menu you can now access the object through
+``caller.ndb._menutree.stored_obj``.
+
+Adding color to default Evennia Channels
+----------------------------------------
+
+**Q:** How do I add colors to the names of Evennia channels?
+
+**A:** The Channel typeclass’ ``channel_prefix`` method decides what is
+shown at the beginning of a channel send. Edit
+``mygame/typeclasses/channels.py`` (and then ``@reload``):
+
+.. code:: python
+
+    # define our custom color names
+    CHANNEL_COLORS = {'public': '|015Public|n',
+                      'newbie': '|550N|n|551e|n|552w|n|553b|n|554i|n|555e|n',
+                      'staff': '|010S|n|020t|n|030a|n|040f|n|050f|n'}
+
+    # Add to the Channel class        
+        # ...
+        def channel_prefix(self, msg, emit=False):
+            prefix_string = ""
+            if self.key in COLORS:
+                prefix_string = "[%s] " % CHANNEL_COLORS.get(self.key.lower())
+            else:
+                prefix_string = "[%s] " % self.key.capitalize()
+            return prefix_string
+
+Additional hint: To make colors easier to change from one place you
+could instead put the ``CHANNEL_COLORS`` dict in your settings file and
+import it as ``from django.conf.settings import CHANNEL_COLORS``.
+
+Selectively turn off commands in a room
+---------------------------------------
+
+**Q:** I want certain commands to turn off in a given room. They should
+still work normally for staff.
+
+**A:** This is done using a custom cmdset on a room `locked with the
+‘call’ lock type`_. Only if this lock is passed will the commands on the
+room be made available to an object inside it. Here is an example of a
+room where certain commands are disabled for non-staff:
+
+.. code:: python
+
+    # in mygame/typeclasses/rooms.py
+
+    from evennia import default_commands, CmdSet
+
+    class CmdBlocking(default_commands.MuxCommand):
+        # block commands give, get, inventory and drop
+        key = "give"
+        aliases = ["get", "inventory", "drop"]
+        def func(self):
+            self.caller("You cannot do that in this room.")
+
+    class BlockingCmdSet(CmdSet):
+        key = "blocking_cmdset"
+        # default commands have prio 0
+        priority = 1
+        def at_cmdset_creation(self):
+            self.add(CmdBlocking())  
+
+    class BlockingRoom(Room):
+        def at_object_creation(self):
+            self.cmdset.add(BlockingCmdSet, permanent=True)
+            # only share commands with players in the room that
+            # are NOT Builders or higher
+            self.locks.add("call:not perm(Builders)")
+
+After ``@reload``, make some ``BlockingRooms`` (or switch a room to it
+with ``@typeclass``). Entering one will now replace the given commands
+for anyone that does not have the ``Builders`` or higher permission.
+Note that the ‘call’ lock is special in that even the superuser will be
+affected by it (otherwise superusers would always see other player’s
+cmdsets and a game would be unplayable for superusers).
+
+Select Command based on a condition
+-----------------------------------
+
+**Q:** I want a command to be available only based on a condition. For
+example I want the “werewolf” command to only be available on a full
+moon, from midnight to three in-game time.
+
+**A:** This is easiest accomplished by putting the “werewolf” command on
+the Character as normal, but to `lock`_ it with the “cmd” type lock.
+Only if the “cmd” lock type is passed will the command be available.
+
+.. code:: python
+
+    # in mygame/commands/command.py
+
+    from evennia import Command
+
+    class CmdWerewolf(Command):
+        key = "werewolf"
+        # lock full moon, between 00:00 (midnight) and 03:00.
+        locks = "cmd:is_full_moon(0, 3)"
+        def func(self):
+            # ...
+
+Add this to the `default cmdset as usual`_. The ``is_full_moon`` `lock
+function`_ does not yet exist. We must create that:
+
+.. code:: python
+
+    # in mygame/server/conf/lockfuncs.py
+
+    def is_full_moon(accessing_obj, accessed_obj, 
+                     starthour, endhour, *args, **kwargs):
+        # calculate if the moon is full here and
+        # if current game time is between starthour and endhour
+        # return True or False
+
+After a ``@reload``, the ``werewolf`` command will be available only at
+the right time, that is when the ``is_full_moon`` lock function returns
+True.
+
+Automatically updating code when reloading
+------------------------------------------
+
+**Q:** I have a development server running Evennia. Can I have the
+server update its code-base when I reload?
+
+**A:** Having a development server that pulls updated code whenever you
+reload it can be really useful if you have limited shell access to your
+server, or want to have it done automatically. If you have your project
+in a configured Git environment, it’s a matter of automatically calling
+``git pull`` when you reload. And that’s pretty straightforward:
+
+In ``/server/conf/at_server_startstop.py``:
+
+.. code:: python
+
+    import subprocess
+
+    # ... other hooks ...
+
+    def at_server_reload_stop():
+        """
+        This is called only time the server stops before a reload.
+        """
+        print "Pulling from the game repository..."
+        process = subprocess.Popen("git pull", shell=True)
+        process.wait()
+
+That’s all. We call ``subprocess`` to execute a shell command (that code
+works on Windows and Linux, assuming the current directory is your game
+directory, which is probably the case when you run Evennia). We wait for
+the process to complete, because otherwise, Evennia would reload on
+partially-modified code, which would be problematic.
+
+Now, when you enter ``@reload`` on your development server, the game
+repository is updated from the configured remote repository (Github, for
+instance). Your development cycle could resemble something like:
+
+#. Coding on the local machine.
+#. Testing modifications.
+#. Committing once, twice or more (being sure the code is still working,
+   unittests are pretty useful here).
+#. When the time comes, login to the development server and run
+   ``@reload``.
+
+The reloading might take one or two additional seconds, since Evennia
+will pull from your remote Git repository. But it will reload on it and
+you will have your modifications ready, without needing connecting to
+your server using SSH or something similar.
+
+.. _Removing default commands: #remove-default-commands
+.. _Preventing character from moving based on a condition: #preventing-character-from-moving-based-on-a-condition
+.. _Reference initiating object in an EvMenu command: #reference-initiating-object-in-an-evmenu-command
+.. _Adding color to default Evennia Channels: #adding-color-to-default-evennia-channels
+.. _Selectively turn off commands in a room: #selectively-turn-off-commands-in-a-room
+.. _Select Command based on a condition: #select-command-based-on-a-condition
+.. _Automatically updating code when reloading: #automatically-updating-code-when-reloading
 .. _Command: Commands.html
 .. _Command Set: CmdSets
-.. _Adding Commands Tutorial: Adding%20Commands%20Tutorial
+.. _Adding Commands Tutorial: Adding-Commands-Tutorial
+.. _Attribute: Attributes.html
+.. _EvMenu: EvMenu.html
+.. _locked with the ‘call’ lock type: Locks.html
+.. _lock: Locks.html
+.. _default cmdset as usual: Adding-Command-Tutorial.html
+.. _lock function: https://github.com/evennia/evennia/wiki/Locks#lock-functions

@@ -141,4 +141,4 @@ should always happen via a Forked repository as described above.
 .. _new tutorial: https://github.com/evennia/evennia/wiki/Tutorials
 .. _Code style guidelines: https://github.com/evennia/evennia/blob/master/CODING_STYLE.md
 .. _license as Evennia: Licensing.html
-.. _unit tests: Unit%20Tests
+.. _unit tests: Unit-Tests

@@ -79,52 +79,42 @@ For each step we’ll being use the “Command Line Runner” (a fancy name
 for a shell script executor).
 
 -  Create a build step with the name: Transform Configuration
--  | For the script add:
-   |  \`\`\`\`bash
-   |  #!/bin/bash
-   |  # Replaces the game configuration with one
-   |  # appropriate for this deployment.
+-  For the script add:
 
-   | CONFIG=“%system.teamcity.build.checkoutDir%/server/conf/settings.py”
-   | MYCONF=“%system.teamcity.build.checkoutDir%/server/conf/my.cnf”
+   .. code:: bash
 
-   | sed -e ‘s/TELNET\_PORTS = [4000]/TELNET\_PORTS = [%game.ports%]/g’
-   “$CONFIG” > “$CONFIG”.tmp && mv “$CONFIG”.tmp “$CONFIG”
-   | sed -e ‘s/WEBSERVER\_PORTS = [(8000, 5001)]/WEBSERVER\_PORTS =
-   [%game.webports%]/g’ “$CONFIG” > “$CONFIG”.tmp && mv “$CONFIG”.tmp
-   “$CONFIG”
+       #!/bin/bash
+       # Replaces the game configuration with one 
+       # appropriate for this deployment.
 
-   settings.py MySQL DB configuration
-   ==================================
+       CONFIG="%system.teamcity.build.checkoutDir%/server/conf/settings.py"
+       MYCONF="%system.teamcity.build.checkoutDir%/server/conf/my.cnf"
 
-   | echo Configuring Game Database…
-   | echo “” >> “$CONFIG”
-   | echo
-   “######################################################################”
-   >> “$CONFIG”
-   | echo “# MySQL Database Configuration” >> “$CONFIG”
-   | echo
-   “######################################################################”
-   >> “$CONFIG”
+       sed -e 's/TELNET_PORTS = [4000]/TELNET_PORTS = [%game.ports%]/g' "$CONFIG" > "$CONFIG".tmp && mv "$CONFIG".tmp "$CONFIG"
+       sed -e 's/WEBSERVER_PORTS = [(8000, 5001)]/WEBSERVER_PORTS = [%game.webports%]/g' "$CONFIG" > "$CONFIG".tmp && mv "$CONFIG".tmp "$CONFIG"
 
-   | echo “DATABASES = {” >> “$CONFIG”
-   | echo " ‘default’: {" >> “$CONFIG”
-   | echo " ‘ENGINE’: ‘django.db.backends.mysql’," >> “$CONFIG”
-   | echo " ‘OPTIONS’: {" >> “$CONFIG”
-   | echo " ‘read\_default\_file’: ‘server/conf/my.cnf’," >> “$CONFIG”
-   | echo " }," >> “$CONFIG”
-   | echo " }" >> “$CONFIG”
-   | echo “}” >> “$CONFIG”
+       # settings.py MySQL DB configuration
+       echo Configuring Game Database...
+       echo "" >> "$CONFIG"
+       echo "######################################################################" >> "$CONFIG"
+       echo "# MySQL Database Configuration" >> "$CONFIG"
+       echo "######################################################################" >> "$CONFIG"
 
-   Create the My.CNF file.
-   =======================
+       echo "DATABASES = {" >> "$CONFIG"
+       echo "   'default': {" >> "$CONFIG"
+       echo "       'ENGINE': 'django.db.backends.mysql'," >> "$CONFIG"
+       echo "       'OPTIONS': {" >> "$CONFIG"
+       echo "           'read_default_file': 'server/conf/my.cnf'," >> "$CONFIG"
+       echo "       }," >> "$CONFIG"
+       echo "   }" >> "$CONFIG"
+       echo "}" >> "$CONFIG"
 
-   | echo “[client]” >> “$MYCONF”
-   | echo “database = %mysql.db%” >> “$MYCONF”
-   | echo “user = %mysql.user%” >> “$MYCONF”
-   | echo “password = %mysql.pass%” >> “$MYCONF”
-   | echo “default-character-set = utf8” >> “$MYCONF”
-   | \`\`\`\`
+       # Create the My.CNF file.
+       echo "[client]" >> "$MYCONF"
+       echo "database = %mysql.db%" >> "$MYCONF"
+       echo "user = %mysql.user%" >> "$MYCONF"
+       echo "password = %mysql.pass%" >> "$MYCONF"
+       echo "default-character-set = utf8" >> "$MYCONF"
 
 If you look at the parameters side of the page after saving this script,
 you’ll notice that some new parameters have been populated for you. This
@@ -137,48 +127,46 @@ parameters for project-specific configuration.
    Migration”
 -  If you’re using SQLLite on your game, it will be prudent to change
    working directory on this step to: %game.dir%
--  | In this script include:
-   |  \`\`\`\`bash
-   |  #!/bin/bash
-   |  # Update the DB migration
+-  In this script include:
 
-   LOGDIR=“server/logs”
+   .. code:: bash
 
-   . %pyenv.dir%/bin/activate
+       #!/bin/bash
+       # Update the DB migration
 
-   Check that the logs directory exists.
-   =====================================
+       LOGDIR="server/logs"
 
-   | if [ ! -d “$LOGDIR” ]; then
-   |  # Control will enter here if $LOGDIR doesn’t exist.
-   |  mkdir “$LOGDIR”
-   | fi
+       . %pyenv.dir%/bin/activate
 
-   | evennia makemigrations
-   | \`\`\`\`
+       # Check that the logs directory exists.
+       if [ ! -d "$LOGDIR" ]; then
+         # Control will enter here if $LOGDIR doesn't exist.
+         mkdir "$LOGDIR"
+       fi
+
+       evennia makemigrations
 
 -  Create yet another build step, this time named: “Execute Database
    Migration”:
--  | If you’re using SQLLite on your game, it will be prudent to change
+-  If you’re using SQLLite on your game, it will be prudent to change
    working directory on this step to: %game.dir%
-   |  \`\`\`\`bash
-   |  #!/bin/bash
-   |  # Apply the database migration.
 
-   LOGDIR=“server/logs”
+   .. code:: bash
 
-   . %pyenv.dir%/bin/activate
+       #!/bin/bash
+       # Apply the database migration.
 
-   Check that the logs directory exists.
-   =====================================
+       LOGDIR="server/logs"
 
-   | if [ ! -d “$LOGDIR” ]; then
-   |  # Control will enter here if $LOGDIR doesn’t exist.
-   |  mkdir “$LOGDIR”
-   | fi
+       . %pyenv.dir%/bin/activate
 
-   | evennia migrate
-   | \`\`\`\`
+       # Check that the logs directory exists.
+       if [ ! -d "$LOGDIR" ]; then
+         # Control will enter here if $LOGDIR doesn't exist.
+         mkdir "$LOGDIR"
+       fi
+
+       evennia migrate
 
 Our next build step is where we actually publish our build. Up until
 now, all work on game has been done in a ‘work’ directory on TeamCity’s
@@ -186,55 +174,51 @@ build agent. From that directory we will now copy our files to where our
 game actually exists on the local server.
 
 -  Create a new build step called “Publish Build”:
--  | If you’re using SQLLite on your game, be sure to order this step
+-  If you’re using SQLLite on your game, be sure to order this step
    ABOVE the Database Migration steps. The build order will matter!
-   |  \`\`\`\`bash
-   |  #!/bin/bash
-   |  # Publishes the build to the proper build directory.
 
-   DIRECTORY=“%game.dir%”
+   .. code:: bash
 
-   | if [ ! -d “$DIRECTORY” ]; then
-   |  # Control will enter here if $DIRECTORY doesn’t exist.
-   |  mkdir “$DIRECTORY”
-   | fi
+       #!/bin/bash
+       # Publishes the build to the proper build directory.
 
-   Copy all the files.
-   ===================
+       DIRECTORY="%game.dir%"
 
-   | cp -ruv %teamcity.build.checkoutDir%/\* “$DIRECTORY”
-   | chmod -R 775 “$DIRECTORY”
-   | \`\`\`\`
+       if [ ! -d "$DIRECTORY" ]; then
+         # Control will enter here if $DIRECTORY doesn't exist.
+         mkdir "$DIRECTORY"
+       fi
+
+       # Copy all the files.
+       cp -ruv %teamcity.build.checkoutDir%/* "$DIRECTORY"
+       chmod -R 775 "$DIRECTORY"
 
 Finally the last script will reload our game for us.
 
 -  Create a new script called “Reload Game”:
--  | The working directory on this build step will be: %game.dir%
-   |  \`\`\`\`bash
-   |  #!/bin/bash
-   |  # Apply the database migration.
+-  The working directory on this build step will be: %game.dir%
 
-   | LOGDIR=“server/logs”
-   | PIDDIR=“server/server.pid”
+   .. code:: bash
 
-   . %pyenv.dir%/bin/activate
+       #!/bin/bash
+       # Apply the database migration.
 
-   Check that the logs directory exists.
-   =====================================
+       LOGDIR="server/logs"
+       PIDDIR="server/server.pid"
 
-   | if [ ! -d “$LOGDIR” ]; then
-   |  # Control will enter here if $LOGDIR doesn’t exist.
-   |  mkdir “$LOGDIR”
-   | fi
+       . %pyenv.dir%/bin/activate
 
-   Check that the server is running.
-   =================================
+       # Check that the logs directory exists.
+       if [ ! -d "$LOGDIR" ]; then
+         # Control will enter here if $LOGDIR doesn't exist.
+         mkdir "$LOGDIR"
+       fi
 
-   | if [ -d “$PIDDIR” ]; then
-   |  # Control will enter here if the game is running.
-   |  evennia reload
-   | fi
-   | \`\`\`\`
+       # Check that the server is running.
+       if [ -d "$PIDDIR" ]; then
+         # Control will enter here if the game is running.
+         evennia reload
+       fi
 
 Now the template is ready for use! It would be useful this time to
 revisit the parameters page and set the pyenv parameter to the directory

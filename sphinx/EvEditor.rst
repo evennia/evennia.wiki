@@ -32,6 +32,8 @@ The editor is created as follows:
    be handled by this function.
 -  ``key`` (str, optional): This text will be displayed as an identifier
    and reminder while editing. It has no other mechanical function.
+-  ``persistent`` (default ``False``): if set to ``True``, the editor
+   will survive a reboot.
 
 Example of usage
 ~~~~~~~~~~~~~~~~
@@ -70,6 +72,51 @@ editor.
             eveditor.EvEditor(self.caller, 
                               loadfunc=load, savefunc=save, quitfunc=quit, 
                               key=key)            
+
+Persistent editor
+~~~~~~~~~~~~~~~~~
+
+If you set the ``persistent`` keyword to ``True`` when creating the
+editor, it will remain open even when reloading the game. In order to be
+persistent, an editor needs to have its callback functions
+(``loadfunc,``\ savefunc\ ``and``\ quitfunc\`) as top-level functions
+defined in the module. Since these functions will be stored, Python will
+need to find them.
+
+.. code:: python
+
+    from evennia import Command
+    from evennia.utils import eveditor
+
+    def load(caller):
+        "get the current value"
+        return caller.attributes.get("test")
+
+    def save(caller, buffer):
+        "save the buffer"
+        caller.attributes.set("test", buffer)
+
+    def quit(caller):
+        "Since we define it, we must handle messages"
+        caller.msg("Editor exited")
+
+    class CmdSetTestAttr(Command):
+        """
+        Set the "test" Attribute using 
+        the line editor.
+
+        Usage:
+           settestattr
+
+        """
+        key = "settestattr"
+        def func(self):
+            "Set up the callbacks and launch the editor"
+            key = "%s/test" % self.caller
+            # launch the editor
+            eveditor.EvEditor(self.caller, 
+                              loadfunc=load, savefunc=save, quitfunc=quit, 
+                              key=key, persistent=True)            
 
 Line editor usage
 ~~~~~~~~~~~~~~~~~
@@ -118,4 +165,3 @@ an excerpt of the return from the in-editor help command (``:h``).
         <l> - line numbers, or range lstart:lend, e.g. '3:7'.
         <w> - one word or several enclosed in quotes.
         <txt> - longer string, usually not needed to be enclosed in quotes.
-

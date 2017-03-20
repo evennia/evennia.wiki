@@ -142,6 +142,8 @@ the circumstances. Let’s create it now.
         "Sets up the buy menu screen."
 
         wares = caller.location.db.storeroom.contents
+        # Don't forget, we will need to remove that pesky door again!
+        wares = [ware for ware in wares if ware.key.lower() != "door"]
         iware = int(raw_input) - 1
         ware = wares[iware]
         value = ware.db.gold_value or 1
@@ -268,7 +270,7 @@ at once.
         def at_object_creation(self):
             # we could also use add(ShopCmdSet, permanent=True)
             self.cmdset.add_default(ShopCmdSet)
-            self.db.storerroom = None
+            self.db.storeroom = None
 
     # command to build a complete shop (the Command base class 
     # should already have been imported earlier in this file)
@@ -381,6 +383,6 @@ keeping it well stocked.
 .. _Command: Commands.html
 .. _CmdSet: Cmdsets
 .. _Typeclass: Typeclasses.html
-.. _to the default cmdset: Adding%20Command%20Tutorial#step-2-adding-the-command-to-a-default-cmdset
+.. _to the default cmdset: Adding-Command-Tutorial#step-2-adding-the-command-to-a-default-cmdset
 .. _Lock: Locks.html
 .. _Script: Scripts.html

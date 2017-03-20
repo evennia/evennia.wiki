@@ -98,7 +98,7 @@ or you create a new Python class inheriting from an existing typeclass.
 Here is an example of creating a new type of Object:
 
 | \`\`\`python
-|  from evennia import DefaultObject
+| from evennia import DefaultObject
 
 ::
 

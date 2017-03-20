@@ -96,5 +96,5 @@ fire-related spells for a while. Or, in the case of taking that big
 swing with the sword, this could now block all other types of attacks
 for a while before the warrior can recover.
 
-.. _here: Command%20Duration#Blocking-Commands
+.. _here: Command-Duration#Blocking-Commands
 .. _Attribute: Attributes.html

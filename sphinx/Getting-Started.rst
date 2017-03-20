@@ -205,6 +205,16 @@ despite ``gcc`` itself being installed. `The confirmed work-around`_
 seems to be to install the ``redhat-rpm-config`` package with e.g.
 ``sudo dnf install redhat-rpm-config``.
 
+Linux on Cloud9
+'''''''''''''''
+
+If you are interested in running Evennia in the online dev environment
+`Cloud9`_, you can spin it up through their normal online setup using
+the Evennia Linux install instructions. The one extra thing you will
+have to do is update ``mygame/server/conf/settings.py`` and add
+``WEBSERVER_PORTS = [(8080, 5001)]``. This will then let you access the
+web server and do everything else as normal.
+
 MacOSX
 ^^^^^^
 
@@ -268,6 +278,11 @@ install it all in a separate folder.
     interpreter, you need to install Python2.7+ as well, and make sure
     ``virtualenv`` uses it with the ``-p`` flag; for example
     ``virtualenv -p C:\Python27\python.exe pyenv``.
+
+    Note: If you run ``virtualenv pyenv`` and get a
+    ``'virtualenv' is not recognized as an internal or external command, operable program or batch file.``
+    error, you can ``mkdir pyenv`` then ``python -m virtualenv .`` as a
+    workaround.
 
 A new folder ``pyenv`` will be created in your current directory. This
 is where we will install all our Python packages. We need to activate
@@ -495,6 +510,7 @@ there was some problem and normal cPython is still being used.
 .. _PyPy: http://pypy.org
 .. _here: #optional-running-under-pypy
 .. _The confirmed work-around: https://gist.github.com/yograterol/99c8e123afecc828cb8c
+.. _Cloud9: https://c9.io/
 .. _this: http://docs.python-guide.org/en/latest/starting/install/osx/
 .. _Microsoft Visual C++ compiler for Python: http:aka.ms/vcpython27
 .. _virtual environment: https://virtualenv.pypa.io/en/latest/

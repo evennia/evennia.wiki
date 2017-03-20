@@ -34,7 +34,7 @@ index`_ instead!*
    has some specific design goals for building and extending the game
    based on input files.
    ``_
-   ` <-%20[Latitude](https://github.com/dbenoy/latitude)%20(MUCK%20under%20development,%20using%20Evennia)>`__
+   ` <-%20%5BLatitude%5D(https://github.com/dbenoy/latitude)%20(MUCK%20under%20development,%20using%20Evennia)>`__
 -  *`Language Understanding for Text games using Deep reinforcement
    learning`_* (`PDF`_) - MIT research paper using Evennia to train AIs.
 -  `Evennia-related repos on github`_
@@ -54,7 +54,7 @@ Third-party Evennia utilities and resources
    only). *Note that this is currently over a year out-of-date*.
 -  `Evennia’s docs in Chinese`_ - A translated mirror of a slightly
    older Evennia version. Announcement [here]
-   (https://groups.google.com/forum/\ #!topic/evennia/3AXS8ZTzJaA).
+   (https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA).
 -  `Evennia for MUSHers`_ - An article describing Evennia for those used
    to the MUSH way of doing things.
 -  `vim-evennia`_ - A mode for editing batch-build files (``.ev``) files
@@ -162,16 +162,15 @@ Python Info
 Credits
 ~~~~~~~
 
--  Wiki `Home`_ Icons made by [Freepik](http://www.freepik.com"
-   title=“Freepik”>Freepik) from `flaticon.com`_, licensed under
-   `Creative Commons BY 3.0`_.
+-  Wiki `Home`_ Icons made by `Freepik`_ from `flaticon.com`_, licensed
+   under `Creative Commons BY 3.0`_.
 
 .. _evennia.com: http://www.evennia.com
 .. _Evennia github page: https://github.com/evennia/evennia
 .. _Evennia forums/mailing list: http://groups.google.com/group/evennia
 .. _Evennia development blog: http://evennia.blogspot.se/
 .. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
-.. _Evennia Game Index: http://evennia-game-index.appspot.com/
+.. _Evennia Game Index: http://games.evennia.com/
 .. _Evennia game index: http://games.evennia.com
 .. _The world of Cool battles: http://wcb.battlestudio.com/
 .. _ArxMUSH: http://play.arxmush.org/
@@ -181,7 +180,7 @@ Credits
 .. _nextRPI: https://github.com/cluebyte/nextrpi
 .. _RPI: http://www.topmudsites.com/forums/showthread.php?t=4804
 .. _Muddery: https://github.com/muddery/muddery
-.. _: -%20[Avaloria](http://code.google.com/p/avaloria/)(MUD%20under%20development,%20using%20Evennia)
+.. _: -%20%5BAvaloria%5D(http://code.google.com/p/avaloria/)(MUD%20under%20development,%20using%20Evennia)
 .. _Language Understanding for Text games using Deep reinforcement learning: http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1
 .. _PDF: http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf
 .. _Evennia-related repos on github: https://github.com/search?p=1&q=evennia
@@ -235,5 +234,6 @@ Credits
 .. _Language Reference: http://docs.python.org/ref/ref.html
 .. _Python tips and tricks: http://www.siafoo.net/article/52
 .. _Home: Home.html
+.. _Freepik: http://www.freepik.com%22-title=%22Freepik%22%3EFreepik
 .. _flaticon.com: http://www.flaticon.com
 .. _Creative Commons BY 3.0: http://creativecommons.org/licenses/by/3.0

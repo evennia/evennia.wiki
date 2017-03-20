@@ -245,7 +245,7 @@ This is a module ``mygame/world/rules.py``.
         two characters based on the skillname given. 
         """
         if skillname in SKILLS:
-            SKILLS[skillname](character1, character2)
+            SKILLS[skillname](character1,-character2)
         else: 
             raise RunTimeError("Skillname %s not found." % skillname)
 

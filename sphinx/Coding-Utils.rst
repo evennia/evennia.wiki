@@ -110,21 +110,50 @@ Evennia tracks the current server time. You can access this time via the
 
     from evennia import gametime
 
-    # total running time of the server
+    # all the functions below return times in seconds).
+
+    # total running time of the server 
     runtime = gametime.runtime()
     # time since latest hard reboot (not including reloads)
     uptime = gametime.uptime()
-    # in-game time
+    # server epoch (its start time)
+    server_epoch = gametime.server_epoch()
+
+    # in-game epoch (this can be set by `settings.TIME_GAME_EPOCH`.
+    # If not, the server epoch is used. 
+    game_epoch = gametime.game_epoch()
+    # in-game time passed since time started running
     gametime = gametime.gametime()
+    # in-game time plus game epoch (i.e. the current in-game
+    # time stamp)
+    gametime = gametime.gametime(absolute=True)
+    # reset the game time (back to game epoch)
+    gametime.reset_gametime()
 
-These times are all given in seconds by default. Giving ``format=True``
-will return a tuple with these seconds converted into years, months,
-days and so on. You can change how game time relates to the real-world
-time in your settings (see the default settings file for the variable
-names).
+The setting ``TIME_FACTOR`` determines how fast/slow in-game time runs
+compared to the real world. The setting ``TIME_GAME_EPOCH`` sets the
+starting game epoch (in seconds). The functions from the ``gametime``
+module all return their times in seconds. You can convert this to
+whatever units of time you desire for your game. You can use the
+``@time`` command to view the server time info.
 
-inherits\_from()
-----------------
+utils.time\_format()
+--------------------
+
+This function takes a number of seconds as input (e.g. from the
+``gametime`` module above) and converts it to a nice text output in
+days, hours etc. It’s useful when you want to show how old something is.
+It converts to four different styles of output using the *style*
+keyword:
+
+-  style 0 - ``5d:45m:12s`` (standard colon output)
+-  style 1 - ``5d`` (shows only the longest time unit)
+-  style 2 - ``5 days, 45 minutes`` (full format, ignores seconds)
+-  style 3 - ``5 days, 45 minutes, 12 seconds`` (full format, with
+   seconds)
+
+utils.inherits\_from()
+----------------------
 
 This useful function takes two arguments - an object to check and a
 parent. It returns ``True`` if object inherits from parent *at any
@@ -146,8 +175,8 @@ allow you to check for all animals in one go:
          if (utils.inherits_from(obj, "typeclasses.objects.animals.Animal"):
             obj.msg("The bouncer stops you in the door. He says: 'No talking animals allowed.'")
 
-delay()
--------
+utils.delay()
+-------------
 
 This is a thin wrapper around a Twisted construct called a *deferred*.
 It simply won’t return until a given number of seconds have passed, at
@@ -166,8 +195,8 @@ found in ``evennia/utils/utils.py`` (shortcut ``evennia.utils``). If
 nothing else it can be good to look here before starting to develop a
 solution of your own.
 
-fill()
-~~~~~~
+utils.fill()
+~~~~~~~~~~~~
 
 This flood-fills a text to a given width (shuffles the words to make
 each line evenly wide). It also indents as needed.
@@ -176,8 +205,8 @@ each line evenly wide). It also indents as needed.
 
          outtxt = fill(intxt, width=78, indent=4)
 
-crop()
-~~~~~~
+utils.crop()
+~~~~~~~~~~~~
 
 This function will crop a very long line, adding a suffix to show the
 line actually continues. This can be useful in listings when showing
@@ -189,8 +218,8 @@ multiple lines would mess up things.
          outtxt = crop(intxt, width=19, suffix="[...]")
          # outtxt is now "This is a long text[...]"
 
-dedent()
-~~~~~~~~
+utils.dedent()
+~~~~~~~~~~~~~~
 
 This solves what may at first glance appear to be a trivial problem with
 text - removing indentations. It is used to shift entire paragraphs to
@@ -214,20 +243,6 @@ string to the left edge.
 
 Normally you do the dedent in the display code (this is for example how
 the help system homogenizes help entries).
-
-time\_format()
---------------
-
-This function takes a number of seconds as input and converts it to a
-nice text output in days, hours etc. It’s useful when you want to show
-how old something is. It converts to four different styles of output
-using the *style* keyword:
-
--  style 0 - ``5d:45m:12s`` (standard colon output)
--  style 1 - ``5d`` (shows only the longest time unit)
--  style 2 - ``5 days, 45 minutes`` (full format, ignores seconds)
--  style 3 - ``5 days, 45 minutes, 12 seconds`` (full format, with
-   seconds)
 
 text conversion()
 ~~~~~~~~~~~~~~~~~

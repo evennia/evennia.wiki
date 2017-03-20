@@ -41,13 +41,13 @@ familiarize yourself with that.
    | ↑╚∞╝↑
    | ≈↑│↑∩ The merger of two roads. To the north looms a mighty castle.
    | O─O─O To the south, the glow of a campfire can be seen. To the east
-   lie
+     lie
    | ≈↑│↑∩ the vast mountains and to the west is heard the waves of the
-   sea.
+     sea.
    | ↑▲O▲↑
 
 | Exits: north(#8), east(#9), south(#10), west(#11)
-|  \`\`\`
+| \`\`\`
 
 We will henceforth assume your game folder is name named ``mygame`` and
 that you haven’t modified the default commands. We will also not be
@@ -109,7 +109,7 @@ testing and you may want to delete and recreate things over and over.
 To overcome this, Evennia offers `batch processors`_ that work as
 input-files created out-of-game. In this tutorial we’ll be using the
 more powerful of the two available batch processors, the `Batch Code
-Procesor`_, called with the ``@batchcode`` command. This is a very
+Processor`_, called with the ``@batchcode`` command. This is a very
 powerful tool. It allows you to craft Python files to act as blueprints
 of your entire game world. These files have access to use Evennia’s
 Python API directly. Batchcode allows for easy editing and creation in
@@ -127,7 +127,7 @@ While a simple example, the map object it serves as good way to try out
 ``@batchcode``. Go to ``mygame/world`` and create a new file there named
 ``batchcode_map.py``:
 
-.. code:: Python
+.. code:: python
 
     # -*- coding: utf-8 -*-
 
@@ -184,7 +184,7 @@ campsite, a coastal beach and the crossroads which connects them. Create
 a new batchcode file for this in ``mygame/world``, named
 ``batchcode_world.py``.
 
-.. code:: Python
+.. code:: python
 
     # -*- coding: utf-8 -*-
 
@@ -284,7 +284,7 @@ characters allowing us to pick out the characters we need.
 
 ``mygame/world/map_module.py``
 
-.. code:: Python
+.. code:: python
 
     # -*- coding: utf-8 -*-
 
@@ -466,7 +466,7 @@ creating more rooms to explore. Why not add more features to your game
 by trying other tutorials: `Add weather to your world`_, `fill your
 world with NPC’s`_ or `implement a combat system`_.
 
-.. _Batch code processor: Batch%20code%20processor
+.. _Batch code processor: Batch-code-processor
 .. _Dynamic in-game map tutorial: Dynamic-In-Game-Map.html
 .. _Colors: TextTags#colored-text
 .. _shapes and sizes: http://journal.imaginary-realities.com/volume-05/issue-01/modern-interface-modern-mud/index.html
@@ -478,7 +478,7 @@ world with NPC’s`_ or `implement a combat system`_.
 .. _creating objects and rooms in-game: https://github.com/evennia/evennia/wiki/Building%20Quickstart
 .. _in-line functions: https://github.com/evennia/evennia/wiki/TextTags#new-inlinefuncs
 .. _batch processors: https://github.com/evennia/evennia/wiki/Batch-Processors
-.. _Batch Code Procesor: https://github.com/evennia/evennia/wiki/Batch-code%20processor
+.. _Batch Code Processor: https://github.com/evennia/evennia/wiki/Batch-code%20processor
 .. _superuser: Building-Permissions.html
 .. _EvTable: https://github.com/evennia/evennia/wiki/evennia.utils.evtable
 .. _Add weather to your world: https://github.com/evennia/evennia/wiki/Weather%20Tutorial

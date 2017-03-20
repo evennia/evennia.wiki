@@ -308,7 +308,7 @@ character object:
 
 Other attributes are strictly speaking optional, such as the
 ``background`` attribute on our character. It may be a good idea to
-decompose this function and create a separate *create*\ character
+decompose this function and create a separate \_create\_character
 function in order to set up your character object the player owns. But
 with the Evennia API, setting custom attributes is as easy as doing it
 in the meat of your Evennia game directory.
@@ -602,3 +602,4 @@ object. Thankfully, the Evennia API makes this easy.
 .. |Character creation.| image:: https://lh3.googleusercontent.com/-ORiOEM2R_yQ/VWcUKgy84rI/AAAAAAAAEZY/B3CBh3FHii4/w607-h60-no/webchargen_creation.gif
 .. |Having entered an application.| image:: https://lh6.googleusercontent.com/-HlxvkvAimj4/VWcUKjFxEiI/AAAAAAAAEZo/gLppebr05JI/w321-h194-no/webchargen_index1.gif
 .. |Detail view of character application.| image:: https://lh6.googleusercontent.com/-2m1UhSE7s_k/VWcUKfLRfII/AAAAAAAAEZc/UFmBOqVya4k/w267-h175-no/webchargen_detail.gif
+

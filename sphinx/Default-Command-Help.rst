@@ -4,10 +4,10 @@ Default Command Help
 *This wiki page is auto-generated. Do not modify, your changes will be
 lost.*
 
-| The full set of default Evennia commands currently contains 88
-commands in 9 source files.
+| The full set of default Evennia commands currently contains 89
+  commands in 9 source files.
 | Our policy for adding default commands is outlined `here`_. More
-information about how
+  information about how
 | commands work can be found in the documentation for `Commands`_.
 
 A-Z
@@ -40,7 +40,7 @@ A-Z
 -  `@emit`_ - admin command for emitting message to multiple objects
 -  `@examine`_ - get detailed information about an object
 -  `@find`_ - search the database for objects
--  `@help`_ - edit the help database
+-  `@help`_ - Edit the help database.
 -  `@home`_ - set an object’s home location
 -  `@ic`_ - control an object you have permission to puppet
 -  `@irc2chan`_ - link an evennia channel to an external IRC channel
@@ -90,26 +90,27 @@ A-Z
 -  `drop`_ - drop something
 -  `get`_ - pick up something
 -  `give`_ - give away something to someone
--  `help`_ - get help when in unconnected-in state
--  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp>`__
-   - view help or a list of topics
+-  `help`_ - View help or a list of topics
+-  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp>`__
+   - get help when in unconnected-in state
 -  `home`_ - move to your character’s home location
 -  `inventory`_ - view inventory
--  `look`_ - look at location or object
--  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook>`__
-   - look while out-of-character
+-  `look`_ - look while out-of-character
+-  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook>`__
+   - look at location or object
 -  `nick`_ - define a personal alias/nick
 -  `page`_ - send a private message to another player
 -  `pose`_ - strike a pose
 -  `quit`_ - quit when in unlogged-in state
 -  `say`_ - speak as your character
+-  `whisper`_ - Speak privately as your character to another
 -  `who`_ - list who is currently online
 
 Command details
 ---------------
 
 | These are generated from the auto-documentation and are ordered by
-their source file location in
+  their source file location in
 | ``evennia/commands/default/``.
 
 ``admin.py``
@@ -122,8 +123,8 @@ their source file location in
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@ban`_"
--  aliases = ['@bans'\ ]
+-  key = %22@ban"
+-  aliases = ['@bans']
 -  `locks`_ = “cmd:perm(ban) or perm(Immortals)”
 -  `help\_category`_ = “Admin”
 -  ``__doc__`` string (`auto-help`_):
@@ -167,7 +168,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@boot`_"
+-  key = %22@boot"
 -  aliases = []
 -  `locks`_ = “cmd:perm(boot) or perm(Wizards)”
 -  `help\_category`_ = “Admin”
@@ -194,7 +195,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@delplayer`_"
+-  key = %22@delplayer"
 -  aliases = []
 -  `locks`_ = “cmd:perm(delplayer) or perm(Immortals)”
 -  `help\_category`_ = “Admin”
@@ -221,7 +222,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@emit`_"
+-  key = %22@emit"
 -  aliases = ['@remit', '@pemit']
 -  `locks`_ = “cmd:perm(emit) or perm(Builders)”
 -  `help\_category`_ = “Admin”
@@ -254,8 +255,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@perm`_"
--  aliases = ['@setperm'\ ]
+-  key = %22@perm"
+-  aliases = ['@setperm']
 -  `locks`_ = “cmd:perm(perm) or perm(Immortals)”
 -  `help\_category`_ = “Admin”
 -  ``__doc__`` string (`auto-help`_):
@@ -282,7 +283,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@unban`_"
+-  key = %22@unban"
 -  aliases = []
 -  `locks`_ = “cmd:perm(unban) or perm(Immortals)”
 -  `help\_category`_ = “Admin”
@@ -307,7 +308,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@userpassword`_"
+-  key = %22@userpassword"
 -  aliases = []
 -  `locks`_ = “cmd:perm(newpassword) or perm(Wizards)”
 -  `help\_category`_ = “Admin”
@@ -329,7 +330,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@wall`_"
+-  key = %22@wall"
 -  aliases = []
 -  `locks`_ = “cmd:perm(wall) or perm(Wizards)”
 -  `help\_category`_ = “Admin”
@@ -357,8 +358,8 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@batchcode`_"
--  aliases = ['@batchcodes'\ ]
+-  key = %22@batchcode"
+-  aliases = ['@batchcodes']
 -  `locks`_ = “cmd:superuser()”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -388,7 +389,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@batchcommands`_"
+-  key = %22@batchcommands"
 -  aliases = ['@batchcmd', '@batchcommand']
 -  `locks`_ = “cmd:perm(batchcommands) or superuser()”
 -  `help\_category`_ = “Building”
@@ -421,8 +422,8 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@alias`_"
--  aliases = ['@setobjalias'\ ]
+-  key = %22@alias"
+-  aliases = ['@setobjalias']
 -  `locks`_ = “cmd:perm(setobjalias) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -450,8 +451,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@cmdsets`_"
--  aliases = ['@listcmsets'\ ]
+-  key = %22@cmdsets"
+-  aliases = ['@listcmsets']
 -  `locks`_ = “cmd:perm(listcmdsets) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -473,7 +474,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@copy`_"
+-  key = %22@copy"
 -  aliases = []
 -  `locks`_ = “cmd:perm(copy) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -501,7 +502,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@cpattr`_"
+-  key = %22@cpattr"
 -  aliases = []
 -  `locks`_ = “cmd:perm(cpattr) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -536,7 +537,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@create`_"
+-  key = %22@create"
 -  aliases = []
 -  `locks`_ = “cmd:perm(create) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -571,8 +572,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@desc`_"
--  aliases = ['@describe'\ ]
+-  key = %22@desc"
+-  aliases = ['@describe']
 -  `locks`_ = “cmd:perm(desc) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -597,7 +598,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@destroy`_"
+-  key = %22@destroy"
 -  aliases = ['@del', '@delete']
 -  `locks`_ = “cmd:perm(destroy) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -627,7 +628,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@dig`_"
+-  key = %22@dig"
 -  aliases = []
 -  `locks`_ = “cmd:perm(dig) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -663,7 +664,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@examine`_"
+-  key = %22@examine"
 -  aliases = [‘examine’, '@ex', ‘ex’, ‘exam’]
 -  `locks`_ = “cmd:perm(examine) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -694,7 +695,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@find`_"
+-  key = %22@find"
 -  aliases = [‘locate’, '@locate', ‘search’, '@search', ‘find’]
 -  `locks`_ = “cmd:perm(find) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -726,8 +727,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@home`_"
--  aliases = ['@sethome'\ ]
+-  key = %22@home"
+-  aliases = ['@sethome']
 -  `locks`_ = “cmd:perm(@home) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -753,7 +754,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@link`_"
+-  key = %22@link"
 -  aliases = []
 -  `locks`_ = “cmd:perm(link) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -786,7 +787,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@lock`_"
+-  key = %22@lock"
 -  aliases = [‘lock’, '@locks', ‘locks’]
 -  `locks`_ = “cmd: perm(locks) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -830,7 +831,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@mvattr`_"
+-  key = %22@mvattr"
 -  aliases = []
 -  `locks`_ = “cmd:perm(mvattr) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -859,8 +860,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@name`_"
--  aliases = ['@rename'\ ]
+-  key = %22@name"
+-  aliases = ['@rename']
 -  `locks`_ = “cmd:perm(rename) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -882,7 +883,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@open`_"
+-  key = %22@open"
 -  aliases = []
 -  `locks`_ = “cmd:perm(open) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -908,8 +909,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@script`_"
--  aliases = ['@addscript'\ ]
+-  key = %22@script"
+-  aliases = ['@addscript']
 -  `locks`_ = “cmd:perm(script) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -940,7 +941,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@set`_"
+-  key = %22@set"
 -  aliases = []
 -  `locks`_ = “cmd:perm(set) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -983,7 +984,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@spawn`_"
+-  key = %22@spawn"
 -  aliases = [‘spawn’]
 -  `locks`_ = “cmd:perm(spawn) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -1031,8 +1032,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@tag`_"
--  aliases = ['@tags'\ ]
+-  key = %22@tag"
+-  aliases = ['@tags']
 -  `locks`_ = “cmd:perm(tag) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -1065,8 +1066,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@tel`_"
--  aliases = ['@teleport'\ ]
+-  key = %22@tel"
+-  aliases = ['@teleport']
 -  `locks`_ = “cmd:perm(teleport) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -1104,8 +1105,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@tunnel`_"
--  aliases = ['@tun'\ ]
+-  key = %22@tunnel"
+-  aliases = ['@tun']
 -  `locks`_ = “cmd: perm(tunnel) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -1143,7 +1144,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@typeclass`_"
+-  key = %22@typeclass"
 -  aliases = ['@update', '@swap', '@type', '@parent']
 -  `locks`_ = “cmd:perm(typeclass) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -1194,7 +1195,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@unlink`_"
+-  key = %22@unlink"
 -  aliases = []
 -  `locks`_ = “cmd:perm(unlink) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -1217,7 +1218,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@wipe`_"
+-  key = %22@wipe"
 -  aliases = []
 -  `locks`_ = “cmd:perm(wipe) or perm(Builders)”
 -  `help\_category`_ = “Building”
@@ -1282,7 +1283,7 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@cboot`_"
+-  key = %22@cboot"
 -  aliases = []
 -  `locks`_ = “cmd: not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1307,7 +1308,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@ccreate`_"
+-  key = %22@ccreate"
 -  aliases = [‘channelcreate’]
 -  `locks`_ = “cmd:not pperm(channel\_banned) and pperm(Players)”
 -  `help\_category`_ = “Comms”
@@ -1329,7 +1330,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@cdesc`_"
+-  key = %22@cdesc"
 -  aliases = []
 -  `locks`_ = “cmd:not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1352,7 +1353,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@cdestroy`_"
+-  key = %22@cdestroy"
 -  aliases = []
 -  `locks`_ = “cmd: not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1374,8 +1375,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@cemit`_"
--  aliases = ['@cmsg'\ ]
+-  key = %22@cemit"
+-  aliases = ['@cmsg']
 -  `locks`_ = “cmd: not pperm(channel\_banned) and pperm(Players)”
 -  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
@@ -1402,7 +1403,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@channels`_"
+-  key = %22@channels"
 -  aliases = [‘comlist’, ‘channellist’, ‘all channels’, ‘channels’,
    '@clist', ‘chanlist’]
 -  `locks`_ = “cmd: not pperm(channel\_banned)”
@@ -1429,7 +1430,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@clock`_"
+-  key = %22@clock"
 -  aliases = []
 -  `locks`_ = “cmd:not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1452,7 +1453,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@cwho`_"
+-  key = %22@cwho"
 -  aliases = []
 -  `locks`_ = “cmd: not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1474,7 +1475,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@irc2chan`_"
+-  key = %22@irc2chan"
 -  aliases = []
 -  `locks`_ = “cmd:serversetting(IRC\_ENABLED) and pperm(Immortals)”
 -  `help\_category`_ = “Comms”
@@ -1485,7 +1486,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
         link an evennia channel to an external IRC channel
 
         Usage:
-          @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>
+          @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>[:typeclass]
           @irc2chan/delete botname|#dbid
 
         Switches:
@@ -1497,14 +1498,18 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
           /ssl        - use an SSL-encrypted connection
 
         Example:
-          @irc2chan myircchan = irc.dalnet.net 6667 myevennia-channel evennia-bot
+          @irc2chan myircchan = irc.dalnet.net 6667 #mychannel evennia-bot
+          @irc2chan public = irc.freenode.net 6667 #evgaming #evbot:players.mybot.MyBot
 
-        This creates an IRC bot that connects to a given IRC network and channel.
-        It will relay everything said in the evennia channel to the IRC channel and
-        vice versa. The bot will automatically connect at server start, so this
-        comman need only be given once. The /disconnect switch will permanently
-        delete the bot. To only temporarily deactivate it, use the  {w@services{n
-        command instead.
+        This creates an IRC bot that connects to a given IRC network and
+        channel. If a custom typeclass path is given, this will be used
+        instead of the default bot class.
+        The bot will relay everything said in the evennia channel to the
+        IRC channel and vice versa. The bot will automatically connect at
+        server start, so this command need only be given once. The
+        /disconnect switch will permanently delete the bot. To only
+        temporarily deactivate it, use the  |w@services|n command instead.
+        Provide an optional bot class path to use a custom bot.
 
 `open source (comms.py)`_
 
@@ -1513,7 +1518,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@rss2chan`_"
+-  key = %22@rss2chan"
 -  aliases = []
 -  `locks`_ = “cmd:serversetting(RSS\_ENABLED) and pperm(Immortals)”
 -  `help\_category`_ = “Comms”
@@ -1920,6 +1925,29 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 `open source (general.py)`_
 
+whisper (CmdWhisper)
+^^^^^^^^^^^^^^^^^^^^
+
+Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+
+-  key = “whisper”
+-  aliases = []
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
+-  ``__doc__`` string (`auto-help`_):
+
+::
+
+        Speak privately as your character to another
+
+        Usage:
+          whisper <player> = <message>
+
+        Talk privately to those in your current location, without
+        others being informed.
+
+`open source (general.py)`_
+
 ``help.py``
 ~~~~~~~~~~~
 
@@ -1931,20 +1959,21 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@help`_"
--  aliases = ['@sethelp'\ ]
+-  key = %22@help"
+-  aliases = ['@sethelp']
 -  `locks`_ = “cmd:perm(PlayerHelpers)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
 
-        edit the help database
+        Edit the help database.
 
         Usage:
-          @help[/switches] <topic>[[;alias;alias][,category[,locks]] = <text>
+          @help[/switches] <topic>[[;alias;alias][,category[,locks]] [= <text>]
 
         Switches:
+          edit - open a line editor to edit the topic's help text.
           replace - overwrite existing help topic.
           append - add text to the end of existing topic with a newline between.
           extend - as append, but don't add a newline.
@@ -1954,6 +1983,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           @sethelp throw = This throws something at ...
           @sethelp/append pickpocketing,Thievery = This steals ...
           @sethelp/replace pickpocketing, ,attr(is_thief) = This steals ...
+          @sethelp/edit thievery
 
         This command manipulates the help database. A help entry can be created,
         appended/merged to and deleted. If you don't assign a category, the
@@ -1968,14 +1998,14 @@ help (CmdHelp)
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = “help”
--  aliases = []
+-  aliases = [‘?’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
 
-        view help or a list of topics
+        View help or a list of topics
 
         Usage:
           help <topic or command>
@@ -1998,7 +2028,7 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@charcreate`_"
+-  key = %22@charcreate"
 -  aliases = []
 -  `locks`_ = “cmd:pperm(Players)”
 -  `help\_category`_ = “General”
@@ -2023,7 +2053,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@color`_"
+-  key = %22@color"
 -  aliases = [‘color’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2049,8 +2079,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@ic`_"
--  aliases = ['@puppet'\ ]
+-  key = %22@ic"
+-  aliases = ['@puppet']
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
@@ -2079,8 +2109,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@ooc`_"
--  aliases = ['@unpuppet'\ ]
+-  key = %22@ooc"
+-  aliases = ['@unpuppet']
 -  `locks`_ = “cmd:pperm(Players)”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
@@ -2103,8 +2133,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@option`_"
--  aliases = ['@options'\ ]
+-  key = %22@option"
+-  aliases = ['@options']
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
@@ -2131,7 +2161,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@password`_"
+-  key = %22@password"
 -  aliases = []
 -  `locks`_ = “cmd:pperm(Players)”
 -  `help\_category`_ = “General”
@@ -2153,8 +2183,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@quell`_"
--  aliases = ['@unquell'\ ]
+-  key = %22@quell"
+-  aliases = ['@unquell']
 -  `locks`_ = “cmd:pperm(Players)”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
@@ -2182,7 +2212,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@quit`_"
+-  key = %22@quit"
 -  aliases = [‘quit’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2208,7 +2238,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultSession (`SessionCmdSet`_).
 
--  key = `"@sessions`_"
+-  key = %22@sessions"
 -  aliases = []
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2282,8 +2312,8 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@about`_"
--  aliases = ['@version'\ ]
+-  key = %22@about"
+-  aliases = ['@version']
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
@@ -2304,7 +2334,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@objects`_"
+-  key = %22@objects"
 -  aliases = ['@listobjects', '@stats', '@db', '@listobjs']
 -  `locks`_ = “cmd:perm(listobjects) or perm(Builders)”
 -  `help\_category`_ = “System”
@@ -2328,7 +2358,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@py`_"
+-  key = %22@py"
 -  aliases = [‘!’]
 -  `locks`_ = “cmd:perm(py) or perm(Immortals)”
 -  `help\_category`_ = “System”
@@ -2340,13 +2370,16 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
         Usage:
           @py <cmd>
+          @py/edit
 
-        Switch:
+        Switches:
           time - output an approximate execution time for <cmd>
+          edit - open a code editor for multi-line code experimentation
 
-        Separate multiple commands by ';'.  A few variables are made
-        available for convenience in order to offer access to the system
-        (you can import more at execution time).
+        Separate multiple commands by ';' or open the editor using the
+        /edit switch.  A few variables are made available for convenience
+        in order to offer access to the system (you can import more at
+        execution time).
 
         Available variables in @py environment:
           self, me                   : caller
@@ -2357,8 +2390,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
         You can explore The evennia API from inside the game by calling
         evennia.help(), evennia.managers.help() etc.
 
-        {rNote: In the wrong hands this command is a severe security risk.
-        It should only be accessible by trusted server admins/superusers.{n
+        |rNote: In the wrong hands this command is a severe security risk.
+        It should only be accessible by trusted server admins/superusers.|n
 
 `open source (system.py)`_
 
@@ -2367,7 +2400,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@reload`_"
+-  key = %22@reload"
 -  aliases = []
 -  `locks`_ = “cmd:perm(reload) or perm(Immortals)”
 -  `help\_category`_ = “System”
@@ -2391,8 +2424,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@reset`_"
--  aliases = ['@reboot'\ ]
+-  key = %22@reset"
+-  aliases = ['@reboot']
 -  `locks`_ = “cmd:perm(reload) or perm(Immortals)”
 -  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
@@ -2423,7 +2456,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@scripts`_"
+-  key = %22@scripts"
 -  aliases = ['@listscripts', '@globalscript']
 -  `locks`_ = “cmd:perm(listscripts) or perm(Wizards)”
 -  `help\_category`_ = “System”
@@ -2457,7 +2490,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@server`_"
+-  key = %22@server"
 -  aliases = ['@serverload', '@serverprocess']
 -  `locks`_ = “cmd:perm(list) or perm(Immortals)”
 -  `help\_category`_ = “System”
@@ -2480,20 +2513,20 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Some Important statistics in the table:
 
-        {wServer load{n is an average of processor usage. It's usually
+        |wServer load|n is an average of processor usage. It's usually
         between 0 (no usage) and 1 (100% usage), but may also be
         temporarily higher if your computer has multiple CPU cores.
 
-        The {wResident/Virtual memory{n displays the total memory used by
+        The |wResident/Virtual memory|n displays the total memory used by
         the server process.
 
-        Evennia {wcaches{n all retrieved database entities when they are
+        Evennia |wcaches|n all retrieved database entities when they are
         loaded by use of the idmapper functionality. This allows Evennia
         to maintain the same instances of an entity and allowing
         non-persistent storage schemes. The total amount of cached objects
         are displayed plus a breakdown of database object types.
 
-        The {wflushmem{n switch allows to flush the object cache. Please
+        The |wflushmem|n switch allows to flush the object cache. Please
         note that due to how Python's memory management works, releasing
         caches may not show you a lower Residual/Virtual memory footprint,
         the released memory will instead be re-used by the program.
@@ -2505,8 +2538,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@service`_"
--  aliases = ['@services'\ ]
+-  key = %22@service"
+-  aliases = ['@services']
 -  `locks`_ = “cmd:perm(service) or perm(Immortals)”
 -  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
@@ -2537,7 +2570,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = `"@shutdown`_"
+-  key = %22@shutdown"
 -  aliases = []
 -  `locks`_ = “cmd:perm(shutdown) or perm(Immortals)”
 -  `help\_category`_ = “System”
@@ -2559,8 +2592,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = `"@time`_"
--  aliases = ['@uptime'\ ]
+-  key = %22@time"
+-  aliases = ['@uptime']
 -  `locks`_ = “cmd:perm(time) or perm(Players)”
 -  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
@@ -2709,7 +2742,7 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
 `open source (unloggedin.py)`_
 
-.. _here: Using%20Mux%20as%20a%20Standard
+.. _here: Using-Mux-as-a-Standard
 .. _Commands: Commands.html
 .. _@about: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-about-cmdabout
 .. _@alias: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-alias-cmdsetobjalias
@@ -2787,97 +2820,33 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _drop: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop
 .. _get: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget
 .. _give: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive
-.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp
+.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp
 .. _home: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome
 .. _inventory: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory
-.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook
+.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook
 .. _nick: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick
 .. _page: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage
 .. _pose: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose
 .. _quit: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdunconnectedquit
 .. _say: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-say-cmdsay
+.. _whisper: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-whisper-cmdwhisper
 .. _who: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-who-cmdwho
 .. _View Source: https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py
 .. _cmdset: Command-Sets.html
 .. _CharacterCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py
-.. _"@ban: mailto:"@ban
 .. _locks: Locks.html
 .. _help\_category: Help-System.html
 .. _auto-help: Help-System.html
 .. _open source (admin.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py
-.. _"@boot: mailto:"@boot
 .. _PlayerCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_player.py
-.. _"@delplayer: mailto:"@delplayer
-.. _"@emit: mailto:"@emit
-.. _"@perm: mailto:"@perm
-.. _"@unban: mailto:"@unban
-.. _"@userpassword: mailto:"@userpassword
-.. _"@wall: mailto:"@wall
-.. _"@batchcode: mailto:"@batchcode
 .. _open source (batchprocess.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py
-.. _"@batchcommands: mailto:"@batchcommands
-.. _"@alias: mailto:"@alias
 .. _open source (building.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py
-.. _"@cmdsets: mailto:"@cmdsets
-.. _"@copy: mailto:"@copy
-.. _"@cpattr: mailto:"@cpattr
-.. _"@create: mailto:"@create
-.. _"@desc: mailto:"@desc
-.. _"@destroy: mailto:"@destroy
-.. _"@dig: mailto:"@dig
-.. _"@examine: mailto:"@examine
-.. _"@find: mailto:"@find
-.. _"@home: mailto:"@home
-.. _"@link: mailto:"@link
-.. _"@lock: mailto:"@lock
-.. _"@mvattr: mailto:"@mvattr
-.. _"@name: mailto:"@name
-.. _"@open: mailto:"@open
-.. _"@script: mailto:"@script
-.. _"@set: mailto:"@set
-.. _"@spawn: mailto:"@spawn
-.. _"@tag: mailto:"@tag
-.. _"@tel: mailto:"@tel
-.. _"@tunnel: mailto:"@tunnel
-.. _"@typeclass: mailto:"@typeclass
-.. _"@unlink: mailto:"@unlink
-.. _"@wipe: mailto:"@wipe
 .. _: https://github.com/evennia/evennia/tree/master/evennia/commands/default/
-.. _"@cboot: mailto:"@cboot
 .. _open source (comms.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py
-.. _"@ccreate: mailto:"@ccreate
-.. _"@cdesc: mailto:"@cdesc
-.. _"@cdestroy: mailto:"@cdestroy
-.. _"@cemit: mailto:"@cemit
-.. _"@channels: mailto:"@channels
-.. _"@clock: mailto:"@clock
-.. _"@cwho: mailto:"@cwho
-.. _"@irc2chan: mailto:"@irc2chan
-.. _"@rss2chan: mailto:"@rss2chan
 .. _open source (general.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py
-.. _"@help: mailto:"@help
 .. _open source (help.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py
-.. _"@charcreate: mailto:"@charcreate
 .. _open source (player.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/player.py
-.. _"@color: mailto:"@color
-.. _"@ic: mailto:"@ic
-.. _"@ooc: mailto:"@ooc
-.. _"@option: mailto:"@option
-.. _"@password: mailto:"@password
-.. _"@quell: mailto:"@quell
-.. _"@quit: mailto:"@quit
 .. _SessionCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_session.py
-.. _"@sessions: mailto:"@sessions
-.. _"@about: mailto:"@about
 .. _open source (system.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py
-.. _"@objects: mailto:"@objects
-.. _"@py: mailto:"@py
-.. _"@reload: mailto:"@reload
-.. _"@reset: mailto:"@reset
-.. _"@scripts: mailto:"@scripts
-.. _"@server: mailto:"@server
-.. _"@service: mailto:"@service
-.. _"@shutdown: mailto:"@shutdown
-.. _"@time: mailto:"@time
 .. _UnloggedinCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py
 .. _open source (unloggedin.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py

@@ -19,6 +19,7 @@ General Evennia development information
 -  `First steps coding Evennia`_
 -  `Translating Evennia`_
 -  `Evennia Quirks`_ to keep in mind.
+-  `Directions for configuring PyCharm with Evennia on Windows`_
 
 Evennia API
 ~~~~~~~~~~~
@@ -91,6 +92,7 @@ Other systems
 Developer brainstorms and whitepages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+-  `Webclient brainstorm`_, some ideas for a future webclient gui
 -  `Roadmap`_, a tentative list of future major features
 -  `Change log`_ of big Evennia updates over time
 
@@ -98,17 +100,18 @@ Developer brainstorms and whitepages
 .. _Evennia Licensing FAQ: Licensing.html
 .. _Contributing to Evennia: Contributing.html
 .. _Code Style Guide: https://github.com/evennia/evennia/blob/master/CODING_STYLE.md
-.. _Policy for ‘MUX-like’ default commands: Using%20MUX%20As%20a%20Standard
+.. _Policy for ‘MUX-like’ default commands: Using-MUX-As-a-Standard
 .. _Setting up a Git environment for coding: Version-Control.html
 .. _Getting started with Travis and Github for continuous integration testing: Using-Travis.html
 .. _Planning your own Evennia game: Game-Planning.html
 .. _First steps coding Evennia: First-Steps-Coding.html
 .. _Translating Evennia: Internationalization#translating-evennia
 .. _Evennia Quirks: Quirks.html
+.. _Directions for configuring PyCharm with Evennia on Windows: Setting-up-PyCharm.html
 .. _Directory Overview: Directory-Overview.html
 .. _evennia - the flat API: Evennia-API.html
 .. _Running and Testing Python code: Execute-Python-Code.html
-.. _Server and Portal: Portal%20and%20Server
+.. _Server and Portal: Portal-and-Server
 .. _Sessions: Sessions.html
 .. _Configuration and module plugins: Server-Conf.html
 .. _The message path: Messagepath.html
@@ -140,8 +143,8 @@ Developer brainstorms and whitepages
 .. _Locks: Locks.html
 .. _Permissions: Locks#permissions
 .. _Help System: Help-System.html
-.. _Web: Web%20features
-.. _Web tutorials: Web%20tutorial
+.. _Web: Web-features
+.. _Web tutorials: Web-tutorial
 .. _General coding utilities: Coding-Utils.html
 .. _Utils in evennia.utils.utils: evennia.utils.utils
 .. _Game time: Coding-Utils#game-time
@@ -153,5 +156,6 @@ Developer brainstorms and whitepages
 .. _Spawner: Spawner.html
 .. _Inlinefuncs: TextTags#inline-functions
 .. _Asynchronous execution: Async-Process.html
+.. _Webclient brainstorm: Webclient-brainstorm.html
 .. _Roadmap: Roadmap.html
 .. _Change log: Evennia-Devel.html

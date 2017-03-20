@@ -54,8 +54,8 @@ not have the ability to pick up.
 
    .. code:: python
 
-           # end of file mygame/typeclasses/objects.py
-           from evennia import DefaultObject
+       # end of file mygame/typeclasses/objects.py
+       from evennia import DefaultObject
 
        class Heavy(DefaultObject):
           "Heavy object"

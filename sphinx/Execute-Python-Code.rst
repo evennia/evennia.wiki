@@ -49,9 +49,22 @@ system to echo it to us explicitly with ``self.msg()``.
 
 ::
 
-    @py from ev import utils; self.msg(utils.time_format(33333))
+    @py from ev import utils; self.msg(str(utils.time_format(33333)))
     09:15
     <<< Done.
+
+    Warning: When using the ``msg`` function wrap our argument in
+    ``str()`` to convert it into a string above. This is not strictly
+    necessary for most types of data (Evennia will usually convert to a
+    string behind the scenes for you). But for *lists* and *tuples* you
+    will be confused by the output if you don’t wrap them in ``str()``:
+    only the first item of the iterable will be returned. This is
+    because doing ``msg(text)`` is actually just a convenience shortcut;
+    the full argument that ``msg`` accepts is something called an
+    *outputfunc* on the form ``(cmdname, (args), {kwargs})`` (see `the
+    message path`_ for more info). Sending a list/tuple confuses Evennia
+    to think you are sending such a structure. Converting it to a string
+    however makes it clear it should just be displayed as-is.
 
 If you were to use Python’s standard ``print``, you will see the result
 in your current ``stdout`` (your terminal by default, otherwise your log
@@ -84,7 +97,7 @@ entries found in ``ev.search_*``.
 
 ::
 
-    @py evennnia.search_script("sys_game_time")
+    @py evennia.search_script("sys_game_time")
     <<< [<src.utils.gametime.GameTime object at 0x852be2c>]
 
 (Note that since this becomes a simple statement, we don’t have to wrap
@@ -146,5 +159,6 @@ See the page about the `Evennia-API`_ for more things to explore.
 .. _Object: Objects.html
 .. _flat API: evennia-API
 .. _below: https://github.com/evennia/evennia/wiki/Execute%20Python%20Code#finding-objects
+.. _the message path: https://github.com/evennia/evennia/wiki/Messagepath
 .. _iPython: http://ipython.scipy.org/moin/
 .. _Evennia-API: Evennia-API.html

@@ -39,8 +39,8 @@ page, or use the suggested commands to jump to previous pages, to the
 top or bottom of the document as well as abort the paging.
 
 The pager takes several more keyword arguments for controlling the
-message output. See the `evmore API`_ for more info.
+message output. See the `evmore-API`_ for more info.
 
 .. _Object: Objects.html
 .. _Player: Players.html
-.. _evmore API: https://github.com/evennia/evennia/wiki/evennia.utils.evmore
+.. _evmore-API: https://github.com/evennia/evennia/wiki/evennia.utils.evmore

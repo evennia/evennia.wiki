@@ -302,21 +302,21 @@ sets. Removing the latest added set will restore things back to the way
 it was before the addition.
 
 | CmdSets are non-destructively stored in a stack inside the cmdset
-handler on the object. This stack is parsed to create the “combined”
-cmdset active at the moment. CmdSets from other sources are also
-included in the merger such as those on objects in the same room (like
-buttons to press) or those introduced by state changes (such as when
-entering a menu). The cmdsets are all ordered after priority and then
-merged together in *reverse order*. That is, the higher priority will be
-merged “onto” lower-prio ones. By defining a cmdset with a
-merge-priority between that of two other sets, you will make sure it
-will be merged in between them.
+  handler on the object. This stack is parsed to create the “combined”
+  cmdset active at the moment. CmdSets from other sources are also
+  included in the merger such as those on objects in the same room (like
+  buttons to press) or those introduced by state changes (such as when
+  entering a menu). The cmdsets are all ordered after priority and then
+  merged together in *reverse order*. That is, the higher priority will
+  be merged “onto” lower-prio ones. By defining a cmdset with a
+  merge-priority between that of two other sets, you will make sure it
+  will be merged in between them.
 | The very first cmdset in this stack is called the *Default cmdset* and
-is protected from accidental deletion. Running ``obj.cmdset.delete()``
-will never delete the default set. Instead one should add new cmdsets on
-top of the default to “hide” it, as described below. Use the special
-``obj.cmdset.delete_default()`` only if you really know what you are
-doing.
+  is protected from accidental deletion. Running ``obj.cmdset.delete()``
+  will never delete the default set. Instead one should add new cmdsets
+  on top of the default to “hide” it, as described below. Use the
+  special ``obj.cmdset.delete_default()`` only if you really know what
+  you are doing.
 
 CmdSet merging is an advanced feature useful for implementing powerful
 game effects. Imagine for example a player entering a dark room. You

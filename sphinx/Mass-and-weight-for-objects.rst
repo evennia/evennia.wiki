@@ -50,11 +50,11 @@ wearing armor and carrying gold bricks, you might wonder if this
 elevator’s going to move, and how fast.
 
 | Assuming the unit is grams and the elevator itself weights 1,000
-kilograms, it would already be ``@set elevator/mass=1000000``, we’re
-``@set me/mass=85000`` and our armor is ``@set armor/mass=50000``. We’re
-each carrying 20 gold bars each ``@set gold bar/mass=12400`` then step
-into the elevator and see the following message in the elevator’s
-appearance:
+  kilograms, it would already be ``@set elevator/mass=1000000``, we’re
+  ``@set me/mass=85000`` and our armor is ``@set armor/mass=50000``.
+  We’re each carrying 20 gold bars each ``@set gold bar/mass=12400``
+  then step into the elevator and see the following message in the
+  elevator’s appearance:
 | ``Elevator weight and contents should not exceed 3 metric tons.``
 | Are we safe? Maybe not if you consider dynamic loading. But at rest:
 
@@ -104,4 +104,3 @@ Example of listing mass of items in your inventory:
                                    second and second or ""])
                 string = "|wYou are carrying:\n%s" % table
             self.caller.msg(string)
-

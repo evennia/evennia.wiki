@@ -3,7 +3,7 @@ Screenshot
 
 | |screenshot of Evennia|
 | *(right-click and choose your browser’s equivalent of “view image” to
-see it full size)*
+  see it full size)*
 
 This screenshot shows a vanilla `install`_ of the just started Evennia
 MUD server. In the bottom window we can see the log messages from the
@@ -27,3 +27,4 @@ on port 4000.
 .. _Mudlet: http://www.mudlet.org
 
 .. |screenshot of Evennia| image:: https://raw.githubusercontent.com/wiki/evennia/evennia/images/evennia_screenshot3.png
+

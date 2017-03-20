@@ -78,15 +78,15 @@ editor but it is easiest if you use a special po-file editor from the
 web (search the web for “po editor” for many free alternatives).
 
 | The concept of translating is simple, it’s just a matter of taking the
-english strings you find in the ``**.po`` file and add your language’s
-translation best you can. The ``**.po`` format (and many supporting
-editors) allow you to mark translations as “fuzzy”. This tells the
-system (and future translators) that you are unsure about the
-translation, or that you couldn’t find a translation that exactly
-matched the intention of the original text. Other translators will see
-this and might be able to improve it later.
+  english strings you find in the ``**.po`` file and add your language’s
+  translation best you can. The ``**.po`` format (and many supporting
+  editors) allow you to mark translations as “fuzzy”. This tells the
+  system (and future translators) that you are unsure about the
+  translation, or that you couldn’t find a translation that exactly
+  matched the intention of the original text. Other translators will see
+  this and might be able to improve it later.
 | Finally, you need to compile your translation into a more efficient
-form. Do so from the ``evennia`` folder
+  form. Do so from the ``evennia`` folder
 | again:
 
 ::

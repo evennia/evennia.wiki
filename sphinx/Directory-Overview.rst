@@ -14,9 +14,14 @@ if you preferred a different code structure for your game.
 -  ``mygame/``
 -  ``commands/`` - Overload default `Commands`_ or add your own
    Commands/\ `Command sets`_ here.
--  ``server/  - The structure of this folder should not change since Evennia expects it.   - [``\ conf/\ ``]( https://github.com/evennia/evennia/tree/master/evennia/game_template/server) - All server configuration files sits here. The most important file is``\ server.conf\ ``.  -``\ logs/\`
-   - Portal log files are stored here (Server is logging to the terminal
-   by default)
+-  ``server``/ - The structure of this folder should not change since
+   Evennia expects it.
+
+   -  ```conf/```_ - All server configuration files sits here. The most
+      important file is ``server.conf``.
+   -  ``logs/`` - Portal log files are stored here (Server is logging to
+      the terminal by default)
+
 -  ``typeclasses/`` - this folder contains empty templates for
    overloading default game entities of Evennia. Evennia will
    automatically use the changes in those templates for the game
@@ -43,7 +48,7 @@ your code you will access this subfolder simply by ``import evennia``.
 -  ```__init__.py```_ - The “flat API” of Evennia resides here.
 -  ```commands/```_ - The command parser and handler.
 
-   -  ``default/`` - The default commands and cmdsets.
+   -  ``default/`` - The `default commands`_ and cmdsets.
 
 -  ```comms/```_ - Systems for communicating in-game.
 -  ``contrib/`` - Optional plugins too game-specific for core Evennia.
@@ -88,10 +93,12 @@ source tree.
 
 .. _Commands: Commands.html
 .. _Command sets: Command-Sets.html
-.. _Web features: Web%20features
+.. _``conf/``: https://github.com/evennia/evennia/tree/master/evennia/game_template/server
+.. _Web features: Web-features
 .. _Getting started: Getting-Started.html
 .. _``__init__.py``: Evennia-API.html
 .. _``commands/``: Commands.html
+.. _default commands: Default-Command-Help.html
 .. _``comms/``: Communications.html
 .. _``help/``: Help-System.html
 .. _i18n: Internationalization.html

@@ -280,11 +280,11 @@ the room from your current location. You could also append aliases to
 each one name, such as ``chargen;character generation``.
 
 | So in summary, this will create a new room of type ChargenRoom and
-open an exit ``chargen`` to it and an exit back here named ``finish``.
-If you see errors at this stage, you must fix them in your code.
-``@reload``
+  open an exit ``chargen`` to it and an exit back here named ``finish``.
+  If you see errors at this stage, you must fix them in your code.
+  ``@reload``
 | between fixes. Don’t continue until the creation seems to have worked
-okay.
+  okay.
 
 ::
 
@@ -755,7 +755,7 @@ player (or npc) and automatically compare their relevant attributes to
 determine a result.
 
 | To continue from here, you can take a look at the `Tutorial World`_.
-For more specific ideas, see the `other tutorials and hints`_ as well
+  For more specific ideas, see the `other tutorials and hints`_ as well
 | as the `Developer Central`_.
 
 .. _MUSH: http://en.wikipedia.org/wiki/MUSH

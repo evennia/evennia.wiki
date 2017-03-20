@@ -840,5 +840,5 @@ works if they were not online when the message was sent.
 .. _EvTable: https://github.com/evennia/evennia/wiki/evennia.utils.evtable
 .. _some of the possible keyword arguments here: https://github.com/evennia/evennia/wiki/evennia.utils.evtable#evtable__init__
 .. _EvForm: https://github.com/evennia/evennia/wiki/evennia.utils.evform
-.. _Building tutorial: Building%20quickstart
+.. _Building tutorial: Building-quickstart
 .. _Channels: Channels

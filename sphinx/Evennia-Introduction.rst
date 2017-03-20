@@ -151,16 +151,16 @@ I know basic Python, or I am willing to learn
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 | Evennia’s source code is extensively documented and is `viewable
-online`_. We also have a comprehensive `online manual`_ with lots of
-examples. But while Python is considered a very easy programming
-language to get into, you do have a learning curve to climb if you are
-new to programming. You should probably sit down
+  online`_. We also have a comprehensive `online manual`_ with lots of
+  examples. But while Python is considered a very easy programming
+  language to get into, you do have a learning curve to climb if you are
+  new to programming. You should probably sit down
 | with a Python beginner’s `tutorial`_ (there are plenty of them on the
-web if you look around) so you at least know what you are seeing. See
-also our `link page`_ for some reading suggestions. To efficiently code
-your dream game in Evennia you don’t need to be a Python guru, but you
-do need to be able to read example code containing at least these basic
-Python features:
+  web if you look around) so you at least know what you are seeing. See
+  also our `link page`_ for some reading suggestions. To efficiently
+  code your dream game in Evennia you don’t need to be a Python guru,
+  but you do need to be able to read example code containing at least
+  these basic Python features:
 
 -  Importing and using python `modules`_
 -  Using `variables`_, `conditional statements`_, `loops`_ and
@@ -190,7 +190,7 @@ channels themselves work. Since you code your game by importing normal
 Python modules, there are few limits to what you can accomplish.
 
 If you *also* happen to know some web programming (HTML, CSS,
-Javascript) there is also a web presence (a website and an mud web
+Javascript) there is also a web presence (a website and a mud web
 client) to play around with …
 
 Where to from here?

@@ -214,6 +214,13 @@ Beyond the properties Evennia always assigns to the command at run-time
    Channel system. is used for optimization and allows the cmdhandler to
    easily disregard this command when its cmdset has its ``no_channels``
    flag set.
+-  ``msg_all_sessions`` (bool): This affects the behavior of the
+   ``Command.msg`` method. If unset (default), calling
+   ``self.msg(text)`` from the Command will always only send text to the
+   Session that actually triggered this Command. If set however,
+   ``self.msg(text)`` will send to all Sessions relevant to the object
+   this Command sits on. Just which Sessions receives the text depends
+   on the object and the server’s ``MULTISESSION_MODE``.
 
 You should also implement at least two methods, ``parse()`` and
 ``func()`` (You could also implement ``perm()``, but that’s not needed
@@ -407,17 +414,18 @@ Exits
 Exits are examples of the use of a `Dynamic Command`_.
 
 | The functionality of `Exit`_ objects in Evennia is not hard-coded in
-the engine. Instead Exits are normal `typeclassed`_ objects that
-auto-create a `CmdSet`_ on themselves when they load. This cmdset has a
-single dynamically created Command with the same properties (key,
-aliases and locks) as the Exit object itself. When entering the name of
-the exit, this dynamic exit-command is triggered and (after access
-checks) moves the Character to the exit’s destination.
+  the engine. Instead Exits are normal `typeclassed`_ objects that
+  auto-create a `CmdSet`_ on themselves when they load. This cmdset has
+  a single dynamically created Command with the same properties (key,
+  aliases and locks) as the Exit object itself. When entering the name
+  of the exit, this dynamic exit-command is triggered and (after access
+  checks) moves the Character to the exit’s destination.
 | Whereas you could customize the Exit object and its command to achieve
-completely different behaviour, you will usually be fine just using the
-appropriate ``traverse_*`` hooks on the Exit object. But if you are
-interested in really changing how things work under the hood, check out
-``evennia/objects/objects.py`` for how the ``Exit`` typeclass is set up.
+  completely different behaviour, you will usually be fine just using
+  the appropriate ``traverse_*`` hooks on the Exit object. But if you
+  are interested in really changing how things work under the hood,
+  check out ``evennia/objects/objects.py`` for how the ``Exit``
+  typeclass is set up.
 
 How commands actually work
 --------------------------
@@ -526,7 +534,7 @@ state-persistent commands. For example it can make a command operate on
 .. _lock definition: Locks.html
 .. _raw regular expression string: http://docs.python.org/library/re.html
 .. _doc string: http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring
-.. _Help System: Help%20system
+.. _Help System: Help-system
 .. _Channel: Communications.html
 .. _Exits: Commands#Exits
 .. _Dynamic Command: Commands#Dynamic_Commands

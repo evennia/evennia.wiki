@@ -358,8 +358,8 @@ And one example of a puppet with a connected player:
 
 .. code:: python
 
-        player.permissions = ["Players"]
-        puppet.permissions = ["Builders", "cool_guy"]
+        player.permissions.add("Players")
+        puppet.permissions.add("Builders", "cool_guy")
         obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
         
         obj2.access(puppet, "enter") # this returns False!
@@ -480,7 +480,7 @@ snippet:
 
 So the ``get`` command looks for a lock with the type *get* (not so
 surprising). It also looks for an `Attribute`_ on the checked object
-called *get*\ err\_msg\_ in order to return a customized error message.
+called *get\_err\_msg* in order to return a customized error message.
 Sounds good! Let’s start by setting that on the box:
 
 ::
@@ -550,7 +550,7 @@ described above.
 .. _Objects: objects
 .. _Scripts: scripts
 .. _Players: players
-.. _Help System: help%20system
+.. _Help System: help-system
 .. _messages: Communications#Msg
 .. _channels: Communications#Channels
 .. _Characters: Objects#Characters

@@ -311,7 +311,7 @@ MUSHes per se. A good idea is to also get onto the `IRC chat`_ and the
 .. _Tutorials: Tutorials.html
 .. _Reload: Start-Stop-Reload.html
 .. _Attributes: Attributes.html
-.. _Object Typeclass tutorial: Adding%20Object%20Typeclass%20tutorial
+.. _Object Typeclass tutorial: Adding-Object-Typeclass-tutorial
 .. _Typeclasses: Typeclasses.html
 .. _command: Commands.html
 .. _Adding a Command tutorial: Adding-Command-Tutorial.html
