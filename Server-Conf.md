@@ -1,4 +1,4 @@
-[](Some things to remember when dealing with the settings.py file.)
+[](Some-things-to-remember-when-dealing-with-the-settings.py-file.)
 
 Evennia runs out of the box without any changes to its settings. But there are several important ways to customize the server and expand it with your own plugins. 
 
@@ -39,7 +39,7 @@ Apart from the main `settings.py` file,
 - `connection_screens.py` - all global string variables in this module are interpreted by Evennia as a greeting screen to show when a Player first connects. If more than one string variable is present in the module a random one will be picked.
 - `inlinefuncs.py` - this is where you can define custom [Inline functions](TextTags#inlinefuncs).
 - `inputfuncs.py` - this is where you define custom [Input functions](InputFuncs) to handle data from the client.
-- `lockfuncs.py` - this is one of many possible modules to hold your own "safe" *lock functions* to make available to Evennia's [Locks](lock system).
+- `lockfuncs.py` - this is one of many possible modules to hold your own "safe" *lock functions* to make available to Evennia's [Locks](lock-system).
 - `mssp.py` - this holds meta information about your game. It is used by MUD search engines (which you often have to register with) in order to display what kind of game you are running along with
     statistics such as number of online players and online status.
 - `oobfuncs.py` - in here you can define custom [OOB functions](OOB).
