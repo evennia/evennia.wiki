@@ -1,6 +1,6 @@
-[](A tutorial on how to make it so players can turn on and off color in your game.)
+[](A-tutorial-on-how-to-make-it-so-players-can-turn-on-and-off-color-in-your-game.)
 
-This is a small tutorial for customizing your character objects, using the example of letting users turn on and off ANSI color parsing.
+This is a small tutorial for customizing your character objects, using the example of letting users turn on and off ANSI color parsing as an example.  `@options NOCOLOR=True` will now do what this tutorial shows, but the tutorial subject can be applied to other toggles you may want, as well.
 
 In the Building guide's [Colors](../TextTags#colored-text) page you can learn how to add color to your game by using special markup. Colors enhance the gaming experience, but not all users want color. Examples would be users working from clients that don't support color, or people with various seeing disabilities that rely on screen readers to play your game. Also, whereas Evennia normally automatically detects if a client supports color, it may get it wrong. Being able to turn it on manually if you know it **should** work could be a nice feature. 
 
