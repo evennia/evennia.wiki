@@ -1,3 +1,5 @@
+[](A-tutorial-on-how-to-add-mass-attributes-to-objects-and-calculate-total-weight-of-object-and-its-contents.)
+
 An easy addition to add dynamic variety to your world objects is to give them some mass.  Why mass and not weight? Weight varies in setting; for example things on the Moon weigh 1/6 as much.  On Earth's surface and in most environments, no relative weight factor is needed.
 
 In most settings, mass can be used as weight to spring a pressure plate trap or a floor giving way, determine a character's burden weight for travel speed...   The total mass of an object can contribute to the force of a weapon swing, or a speeding meteor to give it a potential striking force.
