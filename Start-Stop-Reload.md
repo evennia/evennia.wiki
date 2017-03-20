@@ -1,6 +1,6 @@
-[](How to control the Server and Portal process from the terminal and inside the game.)
+[](How-to-control-the-Server-and-Portal-process-from-the-terminal-and-inside-the-game.)
 
-You control Evennia from your game folder (we refer to it as `mygame/` here), using the `evennia` program. If the `evennia` program is not available on the command line you must first install Evennia as described in the [Getting Started](Getting Started) page. 
+You control Evennia from your game folder (we refer to it as `mygame/` here), using the `evennia` program. If the `evennia` program is not available on the command line you must first install Evennia as described in the [Getting Started](Getting-Started) page. 
 
 A common reason for not seeing the `evennia` command is to forget to (re)start the virtual environment (in a folder called `pyenv` if you followed the Getting Started page). You need to do this every time you start a new terminal/console and should see `(pyenv)` at the beginning of the line. The virtualenv allows to install all Python dependencies without needing root or disturbing the global packages in the repo (which are often older). 
 
@@ -20,7 +20,7 @@ to give you a menu with options.
 
 ## Starting Evennia
 
-Evennia consists of two components, the Evennia [Server and Portal](Portal And Server).  Briefly, the  *Server* is what is running the mud. It handles all game-specific things but doesn't care exactly how players connect, only that they have. The *Portal* is a gateway to which players connect. It knows everything about telnet, ssh, webclient protocols etc but very little about the game. Both are required for a functioning mud.
+Evennia consists of two components, the Evennia [Server and Portal](Portal-And-Server).  Briefly, the  *Server* is what is running the mud. It handles all game-specific things but doesn't care exactly how players connect, only that they have. The *Portal* is a gateway to which players connect. It knows everything about telnet, ssh, webclient protocols etc but very little about the game. Both are required for a functioning mud.
 
      evennia start
 
@@ -124,7 +124,7 @@ If you start Evennia on a remote server and then disconnect you will likely find
 
 Enter [Gnu Screen](https://en.wikipedia.org/wiki/GNU_Screen). Screen is a standard Linux/Unix program for managing terminal sessions. If you control the server you can install it (on Debian derivatives) with `apt-get install screen`. Most remote server solutions will offer screen by default or you should easily be able to request it to be installed. When you are running under Screen, logging off will not kill the terminal but just *disconnect* from it - it (and the runner) will keep running happily without you. You can later "attach" to it again and continue where you were.
 
-Evennia supplies a bash script for managing the server under Screen. It assumes you installed Evennia according to the [Getting Started](Getting Started) instructions and have it running already. The script is found in the evennia repository's top level, as `bin/unix/evennia-screen.sh`. This is how you use it: 
+Evennia supplies a bash script for managing the server under Screen. It assumes you installed Evennia according to the [Getting Started](Getting-Started) instructions and have it running already. The script is found in the evennia repository's top level, as `bin/unix/evennia-screen.sh`. This is how you use it: 
 
 1. Copy `evennia-screen.sh` to some place in `mygame`, for example `mygame/server` (but it could really go anywhere). 
 2. Open the copied file in a text editor and change the variables `GAMENAME`, `VIRTUALENV` and `GAMEDIR` to fit your game setup. You should use absolute paths.
