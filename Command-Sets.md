@@ -1,4 +1,4 @@
-[](Containers for commands, merges to describe which commands are avaiable at any moment.)
+[](Containers-for-commands,-merges-to-describe-which-commands-are-available-at-any-moment.)
 
 Command Sets are intimately linked with [Commands](Commands) and you should be familiar with Commands before reading this page. The two pages were split for ease of reading.
 
@@ -10,7 +10,7 @@ When a player enters a command, cmdsets from the Player, Character, its location
 
 An example would be a `Window` object that has a cmdset with two commands in it: `look through window` and `open window`. The command set would be visible to players in the room with the window, allowing them to use those commands only there. You could imagine all sorts of clever uses of this, like a `Television` object which had multiple commands for looking at it, switching channels and so on. The tutorial world coming with Evennia showcases a dark room that replaces certain critical commands with its on versions because the Character cannot see. 
 
-If you want a quick start into defining your first commands and use them with command sets, you can head over to the [Adding Command Tutorial](Adding Command Tutorial) which steps through things without the explanations. 
+If you want a quick start into defining your first commands and use them with command sets, you can head over to the [Adding Command Tutorial](Adding-Command-Tutorial) which steps through things without the explanations. 
 
 ## Defining Command Sets
 
@@ -83,7 +83,7 @@ or you could add the cmdset as the *default* cmdset:
 
 An object can only have one "default" cmdset (but can also have none). This is meant as a safe fall-back even if all other cmdsets fail or are removed. It is always persistent and will not be affected by `cmdset.delete()`. To remove a default cmdset you must explicitly call `cmdset.remove_default()`.
 
-Command sets are often added to an object in its `at_object_creation` method. For more examples of adding commands, read the [Step by step tutorial](Adding Command Tutorial). Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
+Command sets are often added to an object in its `at_object_creation` method. For more examples of adding commands, read the [Step by step tutorial](Adding-Command-Tutorial). Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
 
 > Important: Commands are identified uniquely by key *or* alias (see [Commands](Commands)). If any overlap exists, two commands are considered identical. Adding a Command to a command set that already has an identical command will *replace* the previous command. This is very important in order to easily overload default Evennia commands with your own, but you need be aware of this or you may accidentally "hide" your own command in your command set because you add a new one that happen to have a matching alias. 
 
