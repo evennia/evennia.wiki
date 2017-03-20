@@ -1,9 +1,9 @@
 [](Wiki-front-page.)
 # Evennia Documentation
 
-This is the manual of [Evennia](http://www.evennia.com), the open source Python MU* creation system. You can [Search][search] the documentation as well as browse all pages alphabetically in the [Index](Wiki Index). If you have trouble with unclear documentation, please let us know on our [mailing list][group], over [IRC][chat] or by filling in our quick [online form][form]!
+This is the manual of [Evennia](http://www.evennia.com), the open source Python MU* creation system. You can [Search][search] the documentation as well as browse all pages alphabetically in the [Index](Wiki-Index). If you have trouble with unclear documentation, please let us know on our [mailing list][group], over [IRC][chat] or by filling in our quick [online form][form]!
 
-There is [a lengthier introduction](Evennia-Introduction) to read. You might also want to read about [how to get and give help](how to get and give help). 
+There is [a lengthier introduction](Evennia-Introduction) to read. You might also want to read about [how to get and give help](how-to-get-and-give-help). 
 
 | [![Getting Started][icon_new]](Getting-Started)| [![Admin Docs][icon_admin]](Administrative-Docs) | [![Builder Docs][icon_builder]](Builder-Docs) | [![Developer-Central][icon_devel]](Developer-Central) | [![tutorial][icon_tutorial]](Tutorials) | [![API][icon_API]](evennia) |
 |-----------------|----------------------|--------------------------|----------------------|----------------------------|--------------------|
