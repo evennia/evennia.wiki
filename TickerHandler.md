@@ -53,7 +53,7 @@ Tickers are identified and stored by making a key of the callable itself, the ti
 Since the arguments are not included in the ticker's identification, the `idstring` must be used to have a specific callback triggered multiple times on the same interval but with different arguments:
 
 ```python
-    tickerhandler.add(10, obj.update, 1, 2, 3, idstring="ticker1")
+    tickerhandler.add(10, obj.update, "ticker1", True, 1, 2, 3)
     tickerhandler.add(10, obj.update, "ticker2", True, 4, 5)
 ```
 
