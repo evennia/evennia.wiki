@@ -38,20 +38,20 @@ You define a new command by assigning a few class-global properties on your inhe
 In Evennia there are three types of objects that may call the command.  It is important to be aware of this since this will also assign appropriate `caller`, `session`, `sessid` and `player` properties on the command body at runtime. Most often the calling type is `Session`. 
 
 * A [Session](Sessions). This is by far the most common case when a user is entering a command in their client.
- * `caller` - this is set to the puppeted [Object](Objects) if such an object exists. If no puppet is found, `caller` is set equal to `player`. Only if a Player is not found either (such as before being logged in) will this be set to the Session object itself. 
- * `session` - a reference to the [Session](Sessions) object itself. 
- * `sessid` - `sessid.id`, a unique integer identifier of the session.
- * `player` - the [Player](Players) object connected to this Session. None if not logged in. 
+    * `caller` - this is set to the puppeted [Object](Objects) if such an object exists. If no puppet is found, `caller` is set equal to `player`. Only if a Player is not found either (such as before being logged in) will this be set to the Session object itself. 
+    * `session` - a reference to the [Session](Sessions) object itself. 
+    * `sessid` - `sessid.id`, a unique integer identifier of the session.
+    * `player` - the [Player](Players) object connected to this Session. None if not logged in. 
 * A [Player](Players). This only happens if `player.execute_cmd()` was used. No Session information can be obtained in this case. 
- * `caller` - this is set to the puppeted Object if such an object can be determined (without Session info this can only be determined in `MULTISESSION_MODE=0` or `1`). If no puppet is found, this is equal to `player`.
- * `session` - `None`
- * `sessid` - `None`
- * `player` - Set to the Player object.
+    * `caller` - this is set to the puppeted Object if such an object can be determined (without Session info this can only be determined in `MULTISESSION_MODE=0` or `1`). If no puppet is found, this is equal to `player`.
+    * `session` - `None`
+    * `sessid` - `None`
+    * `player` - Set to the Player object.
 * An [Object](Objects). This only happens if `object.execute_cmd()` was used (for example by an NPC). 
- * `caller` - This is set to the calling Object in question.
- * `session` - `None`
- * `sessid` - `None`
- * `player` - `None`
+    * `caller` - This is set to the calling Object in question.
+    * `session` - `None`
+    * `sessid` - `None`
+    * `player` - `None`
 
 ### Properties assigned to the command instance at run-time
 
