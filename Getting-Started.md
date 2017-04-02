@@ -4,8 +4,6 @@ This will help you download, install and start Evennia for the first time.
 
 > Note: You don't need to make anything visible to the 'net in order to run and test out Evennia. Apart from installing and updating you don't even need to have an internet connection. Of course you'll probably want to put your game online once it matures enough, but until then it works fine to develop and play around completely in the sanctity and isolation of your local machine.
 
-<wiki:toc max_depth="2" />
-
 
 ### Quick start
 
