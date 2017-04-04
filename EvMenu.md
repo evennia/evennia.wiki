@@ -5,7 +5,7 @@ The `EvMenu` utility class is located in [evennia/utils/evmenu.py](https://githu
 ```
 The guard looks at you suspiciously.
 "No one is supposed to be in here ..." 
-he  says, a hand on his weapon.
+he says, a hand on his weapon.
 _______________________________________________
  1. Try to bribe him [Cha + 10 gold]
  2. Convince him you work here [Int]
