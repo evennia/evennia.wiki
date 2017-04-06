@@ -2,7 +2,7 @@ Evennia leverages [Django](https://docs.djangoproject.com) which is a web develo
 
 We assume you have installed and set up Evennia to run. A webserver and website comes out of the box. You can get to that by entering `http://localhost:8000` in your web browser - you should see a welcome page with some game statistics and a link to the web client. Let us add a new page that you can get to by going to `http://localhost:8000/story`.
 
-## Create the view
+### Create the view
 
 A django "view" is a normal Python function that django calls to render the HTML page you will see in the web browser. Here we will just have it spit back the raw html, but Django can do all sorts of cool stuff with the page in the view, like adding dynamic content or change it on the fly. Open `mygame/web` folder and add a new module there named `story.py` (you could also put it in its own folder if you wanted to be neat. Don't forget to add an empty `__init__.py` file if you do, to tell Python you can import from the new folder). Here's how it looks:
 
@@ -36,7 +36,7 @@ This is not a HTML tutorial, so we'll go simple:
 </html>
 ```
  
-## The URL
+### The URL
 
 When you enter the address `http://localhost:8000/story` in your web browser, Django will parse that field to figure out which page you want to go to. You tell it which patterns are relevant in the file [mygame/web/urls.py](https://github.com/evennia/evennia/blob/master/evennia/game_template/web/urls.py). Open it now. 
 
