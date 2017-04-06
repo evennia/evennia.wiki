@@ -41,6 +41,34 @@ For more information on Dockerfile directives, see the [Dockerfile Reference](ht
 
 For more information on volumes and Docker containers, see the Docker site's [Manage data in containers](https://docs.docker.com/engine/tutorials/dockervolumes/) page.
 
+### What if I Don't Want "LATEST"?
+
+We have configured our automatic image builds to build and tag an image for any commit with github tags starting with "v". 
+However, due to the cycle time between releases in the Evennia project, individual developers may not want to use either one of the tagged images or the image tagged **LATEST**.
+
+If this is the case, it is possible to create your a custom evennia base docker image based on any arbitrary commit, as long as that commit is from some time after the Dockerfile was added to the repository. The steps for this would be:
+
+1. Use git tools to checkout the commit that you want to base your image upon. (In the example below, we're checking out commit a8oc3d5b.)
+```
+git checkout -b my-stable-branch a8oc3d5b 
+```
+2. Change your working directory to the `evennia` directory containing the Dockerfile.
+3. Use the `docker build` command to build the image based off of the currently checked out commit. The example below assumes your docker account is **mydhacct**.
+```
+docker build -t mydhacct/evennia .
+```
+4. Now you have a base evennia docker image built off of a specific commit. To use this image to build your game, you would modify **FROM** directive in the **Dockerfile** for your game directory to be:
+```
+FROM mydhacct/evennia:latest
+``` 
+Note: From this point, you can also use the `docker tag` command to set a specific tag on your image and/or upload it into Docker Hub under your account.
+
+5. At this point, build your game using the same `docker build` command as usual. Change your working directory to be your game directory and run
+```
+docker build -t mydhacct/mygame .
+```
+
+
 ### Additional Creature Comforts
 
 The Docker ecosystem includes a tool called `docker-compose`, which can orchestrate complex multi-container applications, or in our case, store the default port and terminal parameters that we want specified every time we run our container. A sample `docker-compose.yml` file to run a containerized Evennia game in development might look like this:
