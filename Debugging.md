@@ -232,11 +232,13 @@ If you already know `pdb` and just need the relevant information, here it is:
 2. To set a breaking point at this line and run the debugger, use the following line:
    ```import sys, pdb;dbg = pdb.Pdb(stdout=sys.__stdout__);dbg.set_trace()```
 
+Here are the main `pdb` commands you will need:
+
 | Pdb command | To do what |
 | ----------- | ---------- |
 | list (or l) | List the lines around the point of execution. |
 | print (or p) | Display one or several variables. |
-| ! | Run Python code (using a `!` is often optional). |
+| `!` | Run Python code (using a `!` is often optional). |
 | continue (or c) | Continue execution and terminate the debugger for this time. |
 | next (or n) | Execute the current line and goes to the next one. |
 | step (or s) | Step inside of a function or method to examine it. |
