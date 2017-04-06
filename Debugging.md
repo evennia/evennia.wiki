@@ -241,3 +241,4 @@ If you already know `pdb` and just need the relevant information, here it is:
 | next (or n) | Execute the current line and goes to the next one. |
 | step (or s) | Step inside of a function or method to examine it. |
 | <RETURN> | Repeat the last command (don't type `n` repeatedly, just type it once and then press <RETURN> to repeat it). |
+|-------------|------------|
