@@ -40,7 +40,7 @@ This is not a HTML tutorial, so we'll go simple:
 
 When you enter the address `http://localhost:8000/story` in your web browser, Django will parse that field to figure out which page you want to go to. You tell it which patterns are relevant in the file [mygame/web/urls.py](https://github.com/evennia/evennia/blob/master/evennia/game_template/web/urls.py). Open it now. 
 
-Django looks for the variable `urlpatterns` in this file. You want to add your new pattern to the `custom_patterns` list we have prepared. Here's how it could look:
+Django looks for the variable `urlpatterns` in this file. You want to add your new pattern to the `custom_patterns` list we have prepared - that is then merged with the default `urlpatterns`. Here's how it could look:
 
 ```python
 from web import story
