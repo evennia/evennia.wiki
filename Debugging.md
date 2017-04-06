@@ -242,4 +242,4 @@ Here are the main `pdb` commands you will need:
 | continue (or c) | Continue execution and terminate the debugger for this time. |
 | next (or n) | Execute the current line and goes to the next one. |
 | step (or s) | Step inside of a function or method to examine it. |
-| <RETURN> | Repeat the last command (don't type `n` repeatedly, just type it once and then press <RETURN> to repeat it). |
+| `<RETURN>` | Repeat the last command (don't type `n` repeatedly, just type it once and then press `<RETURN>` to repeat it). |
