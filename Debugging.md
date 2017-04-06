@@ -233,7 +233,7 @@ If you already know `pdb` and just need the relevant information, here it is:
    ```import sys, pdb;dbg = pdb.Pdb(stdout=sys.__stdout__);dbg.set_trace()```
 
 | Pdb command | To do what |
-|-------------|------------|
+| ----------- | ---------- |
 | list (or l) | List the lines around the point of execution. |
 | print (or p) | Display one or several variables. |
 | ! | Run Python code (using a `!` is often optional). |
@@ -241,4 +241,3 @@ If you already know `pdb` and just need the relevant information, here it is:
 | next (or n) | Execute the current line and goes to the next one. |
 | step (or s) | Step inside of a function or method to examine it. |
 | <RETURN> | Repeat the last command (don't type `n` repeatedly, just type it once and then press <RETURN> to repeat it). |
-|-------------|------------|
