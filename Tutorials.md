@@ -73,6 +73,7 @@ _Design various game systems and achieve particular effects._
 
 _Expanding Evennia's web presence._
 
+- [Tutorial: Add a new web page](Add-simple-web-page-tutorial) - simple example to see how Django pages hang together.
 - [Tutorial: Website customization](Web-Tutorial) - learn how to start customizing your game's web presence. 
 - [Tutorial: Build a web page displaying a game character](Web-Character-View-Tutorial) - make a way to view your character on the web page.
 - [Tutorial: access your help system from your website](Help-System-Tutorial)
