@@ -18,7 +18,7 @@ def storypage(request):
     return HttpResponse(html)
 ```
 
-What the view does is that it loads a template (an HTML file we have not created yet), render it and return it as an HTTP response. Simple as it can be. 
+What the view does is that it loads a template (an HTML file we have not created yet), renders it and return it as an HTTP response. Simple as it can be. 
 
 ### The HTML page
 
