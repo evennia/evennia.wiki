@@ -42,8 +42,8 @@ The next step is to now test your MySQL Connection and migrate your schema.
 
 Congratulations, you are now set up!
 
-## Migrating from SQLLite3 to MySQL
+## Migrating from SQLite3 to MySQL
 
-If you've been using SQLLite3 until this point and are now moving to MySQL, there are some additional steps that need to be taken.
+If you've been using SQLite3 until this point and are now moving to MySQL, there are some additional steps that need to be taken.
 
 To Be Continued ...
