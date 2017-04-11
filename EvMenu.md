@@ -85,6 +85,8 @@ Each function must return two variables,
 Below is an example of a simple branching menu node leading to different other nodes depending on choice: 
 
 ```python
+# in mygame/world/mychargen.py
+
 def define_character(caller):
     text = \
     """
@@ -96,6 +98,11 @@ def define_character(caller):
                {"desc": "Change the description",
                 "goto": "set_description"})
     return text, options
+
+# in for example a chargen command (you would probably
+# not start with this node though)
+EvTable(caller, "world.mychargen", startnode="define_character")
+
 ```
 
 This will result in the following node display: 
@@ -108,11 +115,11 @@ _________________________
 2: Change the description
 ```
 
-Note that since we didn't specify the "name" key, EvMenu will let the user enter numbers instead.
+Note that since we didn't specify the "name" key, EvMenu will let the user enter numbers instead. In the following examples we will not include the `EvMenu` call but just show nodes running inside the menu.
 
 ### Example: Set caller properties
 
-Here is an example of using the `exec` option
+Here is an example of using the `exec` option:
 
 ```python
 def background_1(caller):
@@ -172,13 +179,38 @@ This will display as
 
 ```
 Enter your character's name or <return> to abort.
+
+> Gandalf
+
+You set your name to Gandalf.
 ```
 
 Entering anything at all (even just pressing the return key) will link us back to the `chargen_select` node (not shown). But before doing that, the `exec` option key will fire with the `_set_name` helper function. This analyses the input we just got and returns error messages directly to the caller. Also note that we start `_set_name` with a `_`. This means it will not be identified as a node in its own right if loading this module into EvMenu. 
 
+### Example: Dynamic goto
+
+```python
+# functions starting with '_' are not identified by the menu as nodes
+_is_in_mage_guild(caller):    
+    if caller.tags.get('mage', category="guild_member"):
+        return "mage_guild_welcome"
+    else:
+        return "mage_guild_blocked"
+
+def enter_guild:
+    text = 'You say to the mage guard:'
+    options ({'desc': 'I need to get in there.',
+              'goto': _is_in_mage_guild},
+             {'desc': 'Never mind',
+              'goto': 'end_conversation'})
+    return text, options
+```
+
+The `enter_guild` node will give you a choice of what to say to the guard. If you try to enter, you will end up in different nodes depending on (in this example) if you have the right [Tag](Tags) set on yourself or not. Note that since we don't include any 'key's in the option dictionary, you will just get to pick between numbers. 
+
 ### Example: Branching with dynamic exec
 
-Here's an example of deciding the next node dynamically. Note that using this excessively may make your menu code hard to read and debug.
+You can also use the `exec` to decide which node to go to next. If the `exec` call returns a string it will override the current `goto`. This is mainly useful for special cases or as a way to report errors from the `exec` call, you should otherwise use a callback on the `goto` for this as shown previously.
 
 ```python
 # functions starting with '_' are not identified by the menu as nodes.
@@ -198,6 +230,38 @@ def start(caller):
              
 ```
 Choosing to create a new character in this menu node will normally send you to the `chargen` node ... *Unless* the `newbie` Attribute is set on the caller, at which point they will instead be directed to the `newbie_chargen` node that maybe shows more help info or a simplified interface.
+
+### Example: Storing data between nodes
+
+A convenient way to store data is to store it on the `caller.ndb._menutree` which you can reach from every node. The advantage of doing this is that the `_menutree` NAttribute will be deleted automatically when you exit the menu. 
+
+```python
+def node_1(caller):
+    text = 'Enter your name:'
+    options = ({'key': '_default',
+                'goto': 'node2'},)
+    return text, options
+
+def node2(caller, raw_string):
+    # raw_string is the input given at node_1
+    caller.ndb._menunode.entered_name = raw_string
+    text = You entered %s. Are you sure about this?"
+    options = ({'key': ('Yes','y'),
+                'goto': 'node3'},
+               {'key': ('No', 'n'),
+                'goto': 'node1'})
+    return text, options
+
+def node3(caller):
+    name = caller.ndb._menunode.entered_name
+    # do stuff with the name here, like storing
+    # it and continue asking questions etc.
+
+```
+
+Above we ask for the name in the first node, then store that result in the second node so we can get to it again in the third node (and in other nodes henceforth). 
+
+> One point to remember though is that using `.ndb` is not persistent across `@reloads`. If you are using a persistent menu (using EvMenu(..., persistent=True)` you should use `caller.db` to store in-menu data like this as well. You must then yourself make sure to clean it when the user exits the menu.
 
 ### Example: Repeating the same node
 
