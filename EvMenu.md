@@ -245,7 +245,7 @@ def node_1(caller):
 def node2(caller, raw_string):
     # raw_string is the input given at node_1
     caller.ndb._menunode.entered_name = raw_string
-    text = You entered %s. Are you sure about this?"
+    text = "You entered %s. Are you sure about this?"
     options = ({'key': ('Yes','y'),
                 'goto': 'node3'},
                {'key': ('No', 'n'),
@@ -255,7 +255,7 @@ def node2(caller, raw_string):
 def node3(caller):
     name = caller.ndb._menunode.entered_name
     # do stuff with the name here, like storing
-    # it and continue asking questions etc.
+    # it permanently, continue asking questions etc.
 
 ```
 
