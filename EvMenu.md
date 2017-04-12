@@ -101,7 +101,7 @@ def define_character(caller):
 
 # in for example a chargen command (you would probably
 # not start with this node though)
-EvTable(caller, "world.mychargen", startnode="define_character")
+EvMenu(caller, "world.mychargen", startnode="define_character")
 
 ```
 
