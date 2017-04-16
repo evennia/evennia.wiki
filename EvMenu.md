@@ -50,9 +50,10 @@ EvMenu(caller, menu_data,
  - `node_formatter` (callable) - this formats the entire node, possibly after first being processed by the other formatters. Commonly used to put a frame around the node and similar. 
  - `input_parser` (callable) - this is parsing the input from the user in respect to the node currently active and to respond correctly. Changing this can change the entire functionality of EvMenu. It's not usually needed to modify. 
  - `persistent` (bool) - if `True`, the menu will survive a reload (so the user will not be kicked out by the reload - make sure they can exit on their own!) 
- - All other keyword arguments will be available as initial data for the nodes. They will be available in all nodes as properties on `caller.ndb._menutree` (see below).
+ - All other keyword arguments will be available as initial data for the nodes. They will be available in all nodes as properties on `caller.ndb._menutree` (see below). These will also survive a `@reload` if the menu is `persistent`.
 
-You don't need to store the EvMenu instance anywhere - the very act of initializing it will store it as `caller.ndb._menutree` on the `caller`. This object will be deleted automatically when the menu is exited and you can also use it to store your own temporary variables for access throughout the menu. 
+You don't need to store the EvMenu instance anywhere - the very act of initializing it will store it as `caller.ndb._menutree` on the `caller`. This object will be deleted automatically when the menu is exited and you can also use it to store your own temporary variables for access throughout the menu. Currently though, temporary variables you store on a persistent `_menutree` as it runs will *not* survive a `@reload`, only those you set as part of the original `EvMenu` call. 
+
 
 ## The Menu nodes
 
