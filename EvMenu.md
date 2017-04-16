@@ -70,12 +70,12 @@ def menunodename2(caller, raw_string):
     # code
     return text, options  
 ```
-### Args - a node's input parameters
+### Input arguments to the node
 
  - `caller` (Object or Player): The object using the menu - usually a Character but could also be a Session or Player depending on where the menu is used. 
  - `raw_string` (str): If this is given, it will be set to the exact text the user entered on the *previous* node (that is, the command entered to get to this node). On the starting-node of the menu, this will be an empty string. 
 
-### Return - each node's return values
+### Return values from the node
 
 Each function must return two variables:
 
