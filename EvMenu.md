@@ -1,5 +1,7 @@
 [](Describes-the-in-build-menu-creation-tool)
 
+## Introduction
+
 The `EvMenu` utility class is located in [evennia/utils/evmenu.py](https://github.com/evennia/evennia/blob/master/evennia/utils/evmenu.py). It allows for easily adding interactive menus to the game; for example to implement Character creation, building commands or similar. Below is an example of offering NPC conversation choices: 
 
 ```
@@ -68,9 +70,12 @@ def menunodename2(caller, raw_string):
     # code
     return text, options  
 ```
+### Args - a node's input parameters
 
  - `caller` (Object or Player): The object using the menu - usually a Character but could also be a Session or Player depending on where the menu is used. 
  - `raw_string` (str): If this is given, it will be set to the exact text the user entered on the *previous* node (that is, the command entered to get to this node). On the starting-node of the menu, this will be an empty string. 
+
+### Return - each node's return values
 
 Each function must return two variables:
 
@@ -80,6 +85,17 @@ Each function must return two variables:
   - `desc` (str): This is a longer description shown to the right of the `key` in the option list. It should be given, also if no key is given. 
   - `goto` (str or callable): This is a node identifier (function name) to go to if this option is selected. If a callable, this will be called when the option is chosen. The callable should accept either one or two arguments (`caller` and optionally `raw_string` and *must* return a string, the node identifier to go to next. See `exec` below for more info on the callable.
   - `exec` (str or callable, optional): When selecting this option, this will be executed *first*, before the `goto` brings the user to the next node. If a string, the string should point to the name of a valid menu node. If a *callable*, this should accept either one or two arguments (`caller` and optionally `raw_string`), same as a menu node. Note again that this should be a *callable*, not an actual function call - a function call would always run as part of loading the option dict, which is not what you want. To call an external function, it's convenient to use a [Python lambda function](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) to wrap the function call, like `lamdba caller: myfunction(caller)`. If the return from this node/callable is a single string (only), this will replace the current `goto` location (or callable) and thus allows a separate way for redirecting the user dynamically. Note however that while using `exec` to decide `goto` location is powerful, it can potentially be confusing to the user (not ending up where they expected) and lead to a hard-to-debug and understand menu structure.
+
+## Examples:
+- **[Simple branching menu](#example-simple-branching-menu)** - choose from options
+- **[Set caller properties](#example-set-caller-properties)** - a menu that changes things
+- **[Getting arbitrary input](#example-get-arbitrary-input)** - entering text
+- **[Dynamic goto](#example-dynamic-goto)** - jumping to different nodes based on response
+- **[Branching with dynamic exec](#example-branching-with-dynamic-exec)** - jumping to different nodes based on code
+- **[Storing data between nodes](#example-storing-data-between-nodes)** - keeping states and information while in the menu
+- **[Repeating the same node](#example-repeating-the-same-node)** - validating within the node before moving to the next
+- **[Full Menu](#example-full-menu):** a complete example
+- **[Yes/No prompt](#example-yesno-prompt)** - entering text with limited possible responses
 
 ### Example: Simple branching menu
 
