@@ -244,7 +244,7 @@ def node_1(caller):
 
 def node2(caller, raw_string):
     # raw_string is the input given at node_1
-    caller.ndb._menunode.entered_name = raw_string
+    caller.ndb._menutree.entered_name = raw_string
     text = "You entered %s. Are you sure about this?"
     options = ({'key': ('Yes','y'),
                 'goto': 'node3'},
@@ -253,7 +253,7 @@ def node2(caller, raw_string):
     return text, options
 
 def node3(caller):
-    name = caller.ndb._menunode.entered_name
+    name = caller.ndb._menutree.entered_name
     # do stuff with the name here, like storing
     # it permanently, continue asking questions etc.
 
@@ -261,7 +261,7 @@ def node3(caller):
 
 Above we ask for the name in the first node, then store that result in the second node so we can get to it again in the third node (and in other nodes henceforth). 
 
-> One point to remember though is that using `.ndb` is not persistent across `@reloads`. If you are using a persistent menu (using EvMenu(..., persistent=True)` you should use `caller.db` to store in-menu data like this as well. You must then yourself make sure to clean it when the user exits the menu.
+> One point to remember though is that storage on `caller.ndb._menutree` is not persistent across `@reloads`. If you are using a persistent menu (using EvMenu(..., persistent=True)` you should use `caller.db` to store in-menu data like this as well. You must then yourself make sure to clean it when the user exits the menu.
 
 ### Example: Repeating the same node
 
