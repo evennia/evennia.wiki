@@ -95,7 +95,7 @@ Each function must return two variables:
 - **[Storing data between nodes](#example-storing-data-between-nodes)** - keeping states and information while in the menu
 - **[Repeating the same node](#example-repeating-the-same-node)** - validating within the node before moving to the next
 - **[Full Menu](#example-full-menu):** a complete example
-- **[Yes/No prompt](#example-yesno-prompt)** - entering text with limited possible responses
+- **[Yes/No prompt](#example-yesno-prompt)** - entering text with limited possible responses (this is *not* using EvMenu but the conceptually similar yet technically unrelated `get_input` helper function accessed as `evennia.utils.evmenu.get_input`).
 
 ### Example: Simple branching menu
 
