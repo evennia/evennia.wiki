@@ -1,4 +1,4 @@
-[](Auto-generated-listr-of-default-Evennia-commands)
+[](Auto-generated-list-of-default-Evennia-commands)
 
 *This wiki page is auto-generated. Do not modify, your changes will be lost.*
 
