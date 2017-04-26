@@ -9,6 +9,7 @@
 [Selectively turn off commands in a room](#selectively-turn-off-commands-in-a-room)  
 [Select Command based on a condition](#select-command-based-on-a-condition)  
 [Automatically updating code when reloading](#automatically-updating-code-when-reloading)  
+[Changing all exit messages](#changing-all-exit-messages)  
 
 
 ## Removing default commands
@@ -167,3 +168,76 @@ Now, when you enter `@reload` on your development server, the game repository is
 4. When the time comes, login to the development server and run `@reload`.
 
 The reloading might take one or two additional seconds, since Evennia will pull from your remote Git repository.  But it will reload on it and you will have your modifications ready, without needing connecting to your server using SSH or something similar.
+
+## Changing all exit messages
+**Q:** How can I change the default exit messages to something like "XXX leaves east" or "XXX arrives from the west"?
+
+**A:** the default exit messages are stored in two hooks, namely `announce_move_from` and `announce_move_to`, on the `Character` typeclass (if what you want to change is the message other characters will see when a character exits).
+
+These two hooks provide some useful features to easily update the message to be displayed.  They take both the default message and mapping as argument.  You can easily call the parent hook with these information:
+
+* The message represents the string of characters sent to characters in the room when a character leaves.
+* The mapping is a dictionary containing additional mappings (you will probably not need it for simple customization).
+
+It is advisable to look in the [code of both hooks](https://github.com/evennia/evennia/tree/master/evennia/objects/objects.py), and read the hooks' documentation.  The explanations on how to quickly update the message are shown below:
+
+```python
+# In typeclasses/characters.py
+"""
+Characters
+
+"""
+from evennia import DefaultCharacter
+
+class Character(DefaultCharacter):
+    """
+    The default character class.
+
+    ...
+    """
+
+    def announce_move_from(self, destination, msg=None, mapping=None):
+        """
+        Called if the move is to be announced. This is
+        called while we are still standing in the old
+        location.
+
+        Args:
+            destination (Object): The place we are going to.
+            msg (str, optional): a replacement message.
+            mapping (dict, optional): additional mapping objects.
+
+        You can override this method and call its parent with a
+        message to simply change the default message.  In the string,
+        you can use the following as mappings (between braces):
+            object: the object which is moving.
+            exit: the exit from which the object is moving (if found).
+            origin: the location of the object before the move.
+            destination: the location of the object after moving.
+
+        """
+        super(Character, self).announce_move_from(destination, msg="{object} leaves {exit}.")
+
+    def announce_move_to(self, source_location, msg=None, mapping=None):
+        """
+        Called after the move if the move was not quiet. At this point
+        we are standing in the new location.
+
+        Args:
+            source_location (Object): The place we came from
+            msg (str, optional): the replacement message if location.
+            mapping (dict, optional): additional mapping objects.
+
+        You can override this method and call its parent with a
+        message to simply change the default message.  In the string,
+        you can use the following as mappings (between braces):
+            object: the object which is moving.
+            exit: the exit from which the object is moving (if found).
+            origin: the location of the object before the move.
+            destination: the location of the object after moving.
+
+        """
+        super(Character, self).announce_move_to(source_location, msg="{object} arrives from the {exit}.")
+```
+
+We override both hooks, but call the parent hook to display a different message.  If you read the provided docstrings, you will better understand why and how we use mappings (information between braces).  You can provide additional mappings as well, if you want to set a verb to move, for instance, or other, extra information.
