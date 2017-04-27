@@ -42,7 +42,11 @@
 - [notimetoplay post](http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/) about Evennia
 - [Evennia subreddit](http://www.reddit.com/r/Evennia/) (not much there yet though)
 
-### General mud/game development ideas and discussions
+### Other useful mud development resources
+
+- [ROM area reader](https://github.com/ctoth/area_reader) - Parser for converting ROM area files to Python objects.
+
+### General MUD forums and discussions 
 
 - [Imaginary Realities](http://journal.imaginary-realities.com/) - An e-magazine on game and MUD design that has several articles about Evennia. There is also an [archive of older issues](http://disinterest.org/resource/imaginary-realities/) from 1998-2001 that are still very relevant. 
 - [MuSoapbox](http://www.musoapbox.net/) - Very active Mu* game community mainly focused on MUSH-type gaming.
