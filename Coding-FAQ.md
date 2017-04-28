@@ -247,9 +247,9 @@ We override both hooks, but call the parent hook to display a different message.
 
 Parsing with the "to" delimiter in addition to "=" is a quick and easy change.
 
-If the Give command Usage
+If the Give command's usage
 >     give <inventory obj> = <target>
-seems unnatural or inflexible to you, adding an additional step to your command to parse is simple to add:
+seems unnatural or inflexible to you, this additional parsing step to your command is simple to add:
 
 ```python
     def parse(self):
@@ -259,4 +259,4 @@ seems unnatural or inflexible to you, adding an additional step to your command 
             self.lhs, self.rhs = self.args.split(" to ", 2)
 ```
 
-Place this below the class variables in your `CmdGive` class (or similar, and be sure to edit `super` appropriately), and above the `def func` function section of your command. to *add* the parsing feature to split on " to ".  This technique can be applied to other commands, such as CmdTeleport
+Place this below the class variables in your `CmdGive` class (or similar, and be sure to edit `super` appropriately), and above the `def func` function section of your command. to *add* the parsing feature to split on " to ".  This technique can be applied to other commands, such as `CmdTeleport`.
