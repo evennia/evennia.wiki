@@ -1,7 +1,7 @@
 *This FAQ page is for users to share their solutions to coding problems. Keep it brief and link to the docs if you can rather than too lengthy explanations. Don't forget to check if an answer already exists before answering - maybe you can clarify that answer rather than to make a new Q&A section.*
 
 
-## Table of Contents  
+## Table of Contents
 [Removing default commands](#remove-default-commands)  
 [Preventing character from moving based on a condition](#preventing-character-from-moving-based-on-a-condition)  
 [Reference initiating object in an EvMenu command](#reference-initiating-object-in-an-evmenu-command)  
@@ -10,6 +10,7 @@
 [Select Command based on a condition](#select-command-based-on-a-condition)  
 [Automatically updating code when reloading](#automatically-updating-code-when-reloading)  
 [Changing all exit messages](#changing-all-exit-messages)  
+[Add parsing with the "to" delimiter](#add-parsing-with-the-to-delimiter)
 
 
 ## Removing default commands
@@ -241,3 +242,21 @@ class Character(DefaultCharacter):
 ```
 
 We override both hooks, but call the parent hook to display a different message.  If you read the provided docstrings, you will better understand why and how we use mappings (information between braces).  You can provide additional mappings as well, if you want to set a verb to move, for instance, or other, extra information.
+
+## Add parsing with the "to" delimiter
+
+Parsing with the "to" delimiter in addition to "=" is a quick and easy change.
+
+If the Give command Usage
+>     give <inventory obj> = <target>
+seems unnatural or inflexible to you, adding an additional step to your command to parse is simple to add:
+
+```python
+    def parse(self):
+        """Implement an addition parse"""
+        super(CmdGive, self).parse()
+        if " to " in self.args:
+            self.lhs, self.rhs = self.args.split(" to ", 2)
+```
+
+Place this below the class variables in your `CmdGive` class (or similar, and be sure to edit `super` appropriately), and above the `def func` function section of your command. to *add* the parsing feature to split on " to ".  This technique can be applied to other commands, such as CmdTeleport
