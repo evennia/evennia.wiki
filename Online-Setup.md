@@ -241,6 +241,10 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 [10]: https://prgmr.com/
 [11]: https://www.linode.com/
 
+## Cloud9
+
+If you are interested in running Evennia in the online dev environment [Cloud9](https://c9.io/), you can spin it up through their normal online setup using the Evennia Linux install instructions. The one extra thing you will have to do is update `mygame/server/conf/settings.py` and add `WEBSERVER_PORTS = [(8080, 5001)]`. This will then let you access the web server and do everything else as normal. 
+
 ## SSL
 
 SSL can be very useful for web clients. It will protect the credentials and gameplay of your users over a web client if they are in a public place, and your websocket can also be switched to WSS for the same benefit. SSL certificates used to cost money on a yearly basis, but there is now a program that issues them for free with assisted setup to make the entire process less painful.
