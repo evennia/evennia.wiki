@@ -227,11 +227,11 @@ If you have issues with installing or starting Evennia for the first time, check
 
 ### Mac troubleshooting
 
-- Some mac users have reported not being able to connect to `localhost` (i.e. your own computer). If so, try to connect to `172.0.0.1` instead, which is the same thing. Use port 4000 from mud clients and port 8000 from the web browser as usual.
+- Some mac users have reported not being able to connect to `localhost` (i.e. your own computer). If so, try to connect to `127.0.0.1` instead, which is the same thing. Use port 4000 from mud clients and port 8000 from the web browser as usual.
 
 ### Windows troubleshooting
 
-- If your MUD client cannot connect to `localhost:4000`, try the equivalent `172.0.0.1:4000` instead. Some MUD clients on Windows does not appear to understand the alias `localhost`.
+- If your MUD client cannot connect to `localhost:4000`, try the equivalent `127.0.0.1:4000` instead. Some MUD clients on Windows does not appear to understand the alias `localhost`.
 - If you run `virtualenv pyenv` and get a `'virtualenv' is not recognized as an internal or external command,
 operable program or batch file.` error, you can `mkdir pyenv` then `python -m virtualenv .` as a workaround.
 - If you are using an older version of Twisted than 16.x or if you are using an older version of Evennia with the latest version of Twisted you may get an error at startup. The error is due to the Twisted executable changing names on Windows from `twistd.py` to `twistd.exe`. If you don't want to reinstall evennia anew you can instead edit `evennia\evennia\server\twistd.bat`. This is a file containing a single line of text. Change the single occurrence of `twistd.py` to instead read `twistd.exe`. Save. Evennia should now start correctly. 
