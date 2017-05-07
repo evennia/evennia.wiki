@@ -69,6 +69,12 @@ _Design various game systems and achieve particular effects._
 - [Tutorial: Handling virtual time in your game](Gametime-Tutorial)
 - [Tutorial: Adding unit tests to your game project](https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial)
 
+### Contrib
+
+This section contains tutorials linked with contribs.  These contribs can be used in your game, but you'll need to install them explicitly.  They add common features that can earn you time in implementation.
+
+- [Event system: dialogues with characters](Dialogues-in-events).
+
 ### Web tutorials
 
 _Expanding Evennia's web presence._
