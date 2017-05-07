@@ -1,4 +1,4 @@
-[](Adding dialogues using the event system)
+[](Adding-dialogues-using-the-event-system)
 
 This tutorial will walk you through the steps to create several dialogues with characters, using the [event system](https://github.com/evennia/evennia/blob/master/evennia/contrib/events/README.md).  This tutorial assumes the event system is installed in your game.  If it isn't the case, you can follow the installation steps given in [the documentation of the event system](https://github.com/evennia/evennia/blob/master/evennia/contrib/events/README.md), and come back on this tutorial once the system is installed.  **You do not need to read** the entire documentation, it's a good reference, but not the easiest way to learn about it.  Hence these tutorials.
 
