@@ -26,7 +26,7 @@ For the impatient. If you have trouble with a step, you should jump on to the mo
 8. `cd mygame`
 9. `evennia migrate`
 10. `evennia start` (make sure to make a  superuser when asked)
-Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000` (or `127.0.0.1:4000` if your OS does not recognize `localhost`).
+Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000` (use `127.0.0.1` if your OS does not recognize `localhost`).
 
 ## Requirements
 
@@ -100,7 +100,7 @@ evennia migrate   # (make sure to create a superuser when asked. Email is option
 evennia start
 ```
 
-Your game should now be running! Open a web browser at `http://localhost:8000` or point a telnet client to `localhost:4000` and log in with the user you created. 
+Your game should now be running! Open a web browser at `http://localhost:8000` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
 
 ## Mac install
 
@@ -150,7 +150,7 @@ evennia migrate   (make sure to create a superuser when asked. Email is optional
 evennia start
 ```
 
-Your game should now be running! Open a web browser at `http://localhost:8000` or point a telnet client to `localhost:4000` and log in with the user you created. 
+Your game should now be running! Open a web browser at `http://localhost:8000` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
 
 ## Windows install
 
@@ -200,23 +200,22 @@ evennia migrate   (make sure to create a superuser when asked. Email is optional
 evennia start
 ```
 
-Your game should now be running! Open a web browser at `http://localhost:8000` or point a telnet client to `localhost:4000` and log in with the user you created. 
-
+Your game should now be running! Open a web browser at `http://localhost:8000` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
 
 ## Where to next
 
 Welcome to Evennia! Your new game is, once you logged in, fully functioning but empty. To get started, follow the instructions in the `Limbo` room to create [Evennia's tutorial world](Tutorial-World-Introduction) - it's a small solo quest to explore.
 
-Once you get back to `Limbo` (if you get stuck in the tutorial game you can do `@tel #2` to get to `limbo`), a good idea is to learn how to [start, stop and reload](Start-Stop-Reload) the Evennia server. After that, why not experiment with [creating some new items and build some new rooms](https://github.com/evennia/evennia/wiki/Building-Quickstart) out from Limbo. 
+Once you get back to `Limbo` (if you get stuck in the tutorial quest you can do `@tel #2` to jump to Limbo), a good idea is to learn how to [start, stop and reload](Start-Stop-Reload) the Evennia server. After that, why not experiment with [creating some new items and build some new rooms](https://github.com/evennia/evennia/wiki/Building-Quickstart) out from Limbo. 
 
-From here on, you could move on to do one of our [introductory tutorial](Tutorials) or simply dive headlong into Evennia's comprehensive [manual](https://github.com/evennia/evennia/wiki) itself. If you have any questions, you can always ask in [the developer chat](http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb) `#evennia` on `irc.freenode.net` or by posting to the [Evennia forums](https://groups.google.com/forum/#%21forum/evennia). Finally, if you are itching to help out or support Evennia (awesome!) have an issue to report or a feature to request, [see here](how-to-get-and-give-help).
+From here on, you could move on to do one of our [introductory tutorials](Tutorials) or simply dive headlong into Evennia's comprehensive [manual](https://github.com/evennia/evennia/wiki). If you have any questions, you can always ask in [the developer chat](http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb) `#evennia` on `irc.freenode.net` or by posting to the [Evennia forums](https://groups.google.com/forum/#%21forum/evennia). Finally, if you are itching to help out or support Evennia (awesome!) have an issue to report or a feature to request, [see here](how-to-get-and-give-help).
 
 Enjoy your stay!
 
 
 ## Troubleshooting
 
-If you have issues with installing or starting Evennia for the first time, check the section for your operating system below. If you have an issue not covered here, considering [please report it](https://github.com/evennia/evennia/issues) so it could be fixed or a workaround found!
+If you have issues with installing or starting Evennia for the first time, check the section for your operating system below. If you have an issue not covered here, [please report it](https://github.com/evennia/evennia/issues) so it can be fixed or a workaround found!
 
 ### Linux troubleshooting
 
@@ -228,7 +227,7 @@ If you have issues with installing or starting Evennia for the first time, check
 
 ### Mac troubleshooting
 
-There are no Mac-specific install issues reported at this time.
+- Some mac users have reported not being able to connect to `localhost` (i.e. your own computer). If so, try to connect to `172.0.0.1` instead, which is the same thing. Use port 4000 from mud clients and port 8000 from the web browser as usual.
 
 ### Windows troubleshooting
 
