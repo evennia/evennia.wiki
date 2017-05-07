@@ -9,12 +9,12 @@ This quickstart assumes you have [gotten Evennia started](Getting-Started). You 
 From the game's input line, enter the following:
 
 ```
-@py print("Hello World!)"
+@py print("Hello World!")
 ```
 
 The `@py` command allows you as a superuser to run raw Python from in-game (`!` is an alias). The `print` is the basic way to output text in Python. The quotes `" ... "` means you inputing a *string* (i.e. text). You could also have used single-quotes `' ... '`, Python accepts both. 
 
- You won't see any return in Evennia though, instead you will just see:
+You won't see any return in Evennia though, instead you will just see:
 
 ```
 >>> print('Hello world!)'
@@ -38,15 +38,20 @@ To show the greeting in-game, try the following instead:
 This will return
 
 ```
+>>> self.msg("Hello World")
 Hello world!
 None
 ```
 
-Ignore the `None` for now, the point is the text appeared in-game. The `self` represents "us", the ones calling the `@py` command. The `self` is *not* standard Python! It is only available because that's how the `@py` command is designed (It is very convenient though). The `self` thingie is an *Object*. Objects are fundamental in Python. The `self` object not only represents the Character we play in the game, it also contains a lot of useful resources for doing things with that Object. One such resource is `msg`. `msg` works like `print` except it sends the text to the object it is attached to in-game instead of to the console log. 
+The first line is just `@py` echoing your input (we won't include that henceforth). Also ignore the last `None` for now. The point is the text appeared in-game. The `self` represents "us", the ones calling the `@py` command. The `self` thingie is an *Object*. Objects are fundamental in Python. The `self` object not only represents the Character we play in the game, it also contains a lot of useful resources for doing things with that Object. One such resource is `msg`. `msg` works like `print` except it sends the text to the object it is attached to in-game instead of to the console log. 
 
 You access an Object's resources by using the period `.`. So `self.msg` accesses the `msg` resource and then we call it like we did print, with our "Hello World!" greeting. 
 
 > Note: `print(...)` is referred to as a *function*, while a function like `msg(...)` which sits on an object is called a *method*. 
+
+### More things in @py
+
+It's important to remember that `self` is *not* standard Python! It is only available because that's how the `@py` command is designed (It is very convenient though). 
 
 ### Greeting the room
 
