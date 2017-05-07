@@ -152,7 +152,7 @@ evennia start
 
 Your game should now be running! Open a web browser at `http://localhost:8000` or point a telnet client to `localhost:4000` and log in with the user you created. 
 
-If this does not work, there's a slim risk of localhost not working. This problem has appeared on mac, but might occur on other platforms as well. Try connecting with a telnet client to 127.0.0.1:4000 / webclient url 127.0.0.1:8000 and see if that works.
+If this does not work, there's a slim risk of localhost not working. This problem has appeared on mac, but might occur on other platforms as well. Try connecting with a telnet client to `127.0.0.1:4000` / webclient url `127.0.0.1:8000` and see if that works.
 
 ## Windows install
 
