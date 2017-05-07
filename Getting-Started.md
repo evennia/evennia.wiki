@@ -104,7 +104,7 @@ Your game should now be running! Open a web browser at `http://localhost:8000` o
 
 ## Mac install
 
-The Evennia server is a terminal program. Open the terminal e.g. from *Applications->Utilities->Terminal*. [Here is an introduction to the Mac terminal](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) if you are unsure how it works. If you run into any issues during the installation, please check out[Mac troubleshooting](mac-troubleshooting).
+The Evennia server is a terminal program. Open the terminal e.g. from *Applications->Utilities->Terminal*. [Here is an introduction to the Mac terminal](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) if you are unsure how it works. If you run into any issues during the installation, please check out [Mac troubleshooting](mac-troubleshooting).
 
 * Python should already be installed. ([This](http://docs.python-guide.org/en/latest/starting/install/osx/) discusses how you may upgrade it). Remember that uou need Python2.7.x, not Python3+!  
 * GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or via MacPorts [as described here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
