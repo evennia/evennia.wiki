@@ -75,7 +75,7 @@ mygame
  /typeclasses
    /characters.py
 ```
-This represents the first part of the python path - `typeclasses.characters`. The last bit, `.Character` is the actual class name inside the `characters.py` module. Open that file in a text editor and you will see something like this: 
+This represents the first part of the python path - `typeclasses.characters` (the `.py` file ending is never included in the python path). The last bit, `.Character` is the actual class name inside the `characters.py` module. Open that file in a text editor and you will see something like this: 
 
 ```python
 """
@@ -91,6 +91,8 @@ class Character(DefaultCharacter):
     pass
 """
 ```
+
+While we have so far only been entering single lines of Python in `@py`, this is an example of full, multi-line Python code. 
 
 
 
