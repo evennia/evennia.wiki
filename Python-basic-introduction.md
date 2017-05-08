@@ -89,7 +89,6 @@ class Character(DefaultCharacter):
     (Documentation string for class)
     """
     pass
-"""
 ```
 
 While we have so far only been entering single lines of Python in `@py`, this is an example of full, multi-line Python code. 
