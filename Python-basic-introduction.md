@@ -4,21 +4,25 @@ This a quick guide to the basics of Python for use with Evennia. It is by necess
 
 This quickstart assumes you have [gotten Evennia started](Getting-Started). You should make sure that you are able to see the output from the server in your console. Log into the game either with a mud client on `localhost:4000` or by pointing a web browser to `localhost:8000/webclient`. Log in as your superuser (the user you created during install). 
 
+Below, lines starting with a single `>` means command input.
+
 ### Hello world
 
 From the game's input line, enter the following:
 
-```
-@py print("Hello World!")
+```python
+> @py print("Hello World!")
 ```
 
-The `@py` command allows you as a superuser to run raw Python from in-game (`!` is an alias). The `print` is the basic way to output text in Python. The quotes `" ... "` means you inputing a *string* (i.e. text). You could also have used single-quotes `' ... '`, Python accepts both. 
+The `@py` (or `!` which is an alias) command allows you as a superuser to run raw Python from in-game. The `print(...)` *function* is the basic, in-built way to output text in Python. The quotes `" ... "` means you inputing a *string* (i.e. text). You could also have used single-quotes `' ... '`, Python accepts both. 
+
+> Note: In Python 2 (which is what Evennia currently supports), `print` is sort of special and you can actually skip the parenthesis and just write `print "Hello world!"`. It's a good idea to get used to `print(...)` though, that's the only way to print in later Python versions.
 
 You won't see any return in Evennia though, instead you will just see:
 
 ```
 >>> print('Hello world!)'
-  Done (use self.msg() if you want to catch output)
+Done (use self.msg() if you want to catch output)
 ```
 
 In Evennia, `print` does not print in-game. Instead it prints to the console you ran Evennia from. If you look at that window you will see
@@ -31,27 +35,68 @@ That is, your 'Hello world!' message appears along with the time stamp in the se
 
 To show the greeting in-game, try the following instead:
 
-```
-@py self.msg("Hello world!")
-```
-
-This will return
-
-```
->>> self.msg("Hello World")
-Hello world!
-None
+```python
+> @py self.msg("Hello world!")
+    >>> self.msg("Hello World") 
+    Hello world!  
+    None
 ```
 
-The first line is just `@py` echoing your input (we won't include that henceforth). Also ignore the last `None` for now. The point is the text appeared in-game. The `self` represents "us", the ones calling the `@py` command. The `self` thingie is an *Object*. Objects are fundamental in Python. The `self` object not only represents the Character we play in the game, it also contains a lot of useful resources for doing things with that Object. One such resource is `msg`. `msg` works like `print` except it sends the text to the object it is attached to in-game instead of to the console log. 
+The first return line is just `@py` echoing your input (we won't include that henceforth). Also ignore the last `None` for now. The `self` represents "us", the ones calling the `@py` command. The `self` variable is an example of an *Object instance*. Objects are fundamental in Python and Evennia. The `self` object not only represents the Character we play in the game, it also contains a lot of useful resources for doing things with that Object. One such resource is `msg`. `msg` works like `print` except it sends the text to the object it is attached to in-game instead of to the console log. 
 
-You access an Object's resources by using the period `.`. So `self.msg` accesses the `msg` resource and then we call it like we did print, with our "Hello World!" greeting. 
+You access an Object's resources by using the full-stop character `.`. So `self.msg` accesses the `msg` resource and then we call it like we did print, with our "Hello World!" greeting in parentheses. 
 
-> Note: `print(...)` is referred to as a *function*, while a function like `msg(...)` which sits on an object is called a *method*. 
+> Note: something like `print(...)` we refer to as a *function*, while `msg(...)` which sits on an object is called a *method*. 
 
-### More things in @py
+You can try printing other things. Also try to include `|r` at the start of your string to make the output red in-game.
 
-It's important to remember that `self` is *not* standard Python! It is only available because that's how the `@py` command is designed (It is very convenient though). 
+### More about ourselves
+
+```python
+> @py self
+    MyCharacter
+```
+
+You will see your own Character's name of course. 
+
+```python
+> @py type(self)
+    <class 'typeclasses.characters.Character'>
+```
+ 
+The `type` function is another in-built function in Python. It tells us that we are of the *class* `typeclasses.characters.Character`. A class is like a factory or blueprint. The actual Python code describing an object is in its class - you then create an *instance* of this class and make that instance unique and individual. Our in-game persona is represented by an instance named `MyCharacter`. 
+
+The name 'typeclasses.characters.Character' is not an arbitrary name. It exactly describes where to find the python code describing this class. Python treats source code files on your hard drive (also known as *modules*) as well as folders (known as *packages*) as objects that you access with the `.` operator. It starts looking at a place that Evennia has set up for you - namely the root of your own game directory. 
+
+Open and look at your game folder (named `mygame` if you exactly followed the Getting Started instructions) in a file editor or in a new terminal/console. Locate the file `mygame/typeclasses/characters.py`
+
+```
+mygame
+ /typeclasses
+   /characters.py
+```
+This represents the first part of the python path - `typeclasses.characters`. The last bit, `.Character` is the actual class name inside the `characters.py` module. Open that file in a text editor and you will see something like this: 
+
+```python
+"""
+(Documentation string for module)
+"""
+
+from evennia import DefaultCharacter
+
+class Character(DefaultCharacter):
+    """
+    (Documentation string for class)
+    """
+    pass
+"""
+```
+
+
+
+It's important to remember that `self` is *not* standard Python! It is only available because that's how the `@py` command is designed (It is very convenient though). The
+
+
 
 ### Greeting the room
 
