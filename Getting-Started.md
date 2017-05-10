@@ -9,6 +9,7 @@ This will help you download, install and start Evennia for the first time.
 - [Linux Install](#linux-install)
 - [Mac Install](#mac-install)
 - [Windows Install](#windows-install)
+- [Running in Docker](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker)
 - [Where to go next](#where-to-next)
 - [Troubleshooting](#troubleshooting)
 
