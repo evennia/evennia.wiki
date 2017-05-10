@@ -176,8 +176,9 @@ virtualenv -p C:\Python27\python.exe pyenv
 Using a virtualenv is a standard Python practice. A new folder `pyenv` will appear. This folder will hold a self-contained setup of Python packages without interfering with default Python packages on your system. Activate the virtual environment by running the script:
 
 ```
+# If you are using a standard command prompt, you can use the following
 .\pyenv\scripts\activate
-or
+# If you are using a PS Shell, Git Bash, or other, you can use the following
 pyenv/scripts/activate.bat
 ```
 
