@@ -173,10 +173,12 @@ virtualenv pyenv
 virtualenv -p C:\Python27\python.exe pyenv
 
 ```
-Using a virtualenv is a standard Python practice. A new folder `pyenv` will appear. This folder will hold a self-contained setup of Python packages without interfering with default Python packages on your system. Activate the virtual environment:
+Using a virtualenv is a standard Python practice. A new folder `pyenv` will appear. This folder will hold a self-contained setup of Python packages without interfering with default Python packages on your system. Activate the virtual environment by running the script:
 
 ```
-source pyenv/bin/activate
+.\pyenv\scripts\activate
+or
+pyenv/scripts/activate.bat
 ```
 
 The text `(pyenv)` should appear next to your prompt to show the virtual environment is active. You need to activate the virtualenv like this *every time* you start a new terminal to get access to the Evennia install. Next we fetch Evennia itself:
