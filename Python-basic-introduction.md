@@ -8,13 +8,13 @@ Below, lines starting with a single `>` means command input.
 
 ### Hello world
 
-From the game's input line, enter the following:
+The `@py` (or `!` which is an alias) command allows you as a superuser to run raw Python from in-game. From the game's input line, enter the following:
 
 ```python
 > @py print("Hello World!")
 ```
 
-The `@py` (or `!` which is an alias) command allows you as a superuser to run raw Python from in-game. The `print(...)` *function* is the basic, in-built way to output text in Python. The quotes `" ... "` means you inputing a *string* (i.e. text). You could also have used single-quotes `' ... '`, Python accepts both. 
+The `print(...)` *function* is the basic, in-built way to output text in Python. The quotes `"..."` means you are inputing a *string* (i.e. text). You could also have used single-quotes `'...'`, Python accepts both. 
 
 > Note: In Python 2 (which is what Evennia currently supports), `print` is sort of special and you can actually skip the parenthesis and just write `print "Hello world!"`. It's a good idea to get used to `print(...)` though, that's the only way to print in later Python versions.
 
@@ -25,46 +25,52 @@ You won't see any return in Evennia though, instead you will just see:
 Done (use self.msg() if you want to catch output)
 ```
 
-In Evennia, `print` does not print in-game. Instead it prints to the console you ran Evennia from. If you look at that window you will see
+The first return line (with `>>>`) is just `@py` echoing your input (we won't include that henceforth) and the last line just says the `@py` command finished. Where is our hello word? In Evennia, `print` does not print in-game. Instead it prints to the console you ran Evennia from. If you look at that window you will find it next to the log time stamp: 
 
 ```
 2017-05-07T20:20:16+0000 [stdout#info] Hello world!
 ```
-
-That is, your 'Hello world!' message appears along with the time stamp in the server log. It is important to look at the console output when working in Evennia - many errors will only appear with full details here. You may sometimes have to scroll up in the history if you miss it.
+As a game dev it is important to look at the console output when working in Evennia - many errors will only appear with full details here. You may sometimes have to scroll up in the history if you miss it.
 
 To show the greeting in-game, try the following instead:
 
 ```python
-> @py self.msg("Hello world!")
-    >>> self.msg("Hello World") 
+> @py me.msg("Hello world!")    
     Hello world!  
     None
 ```
 
-The first return line is just `@py` echoing your input (we won't include that henceforth). Also ignore the last `None` for now. The `self` represents "us", the ones calling the `@py` command. The `self` variable is an example of an *Object instance*. Objects are fundamental in Python and Evennia. The `self` object not only represents the Character we play in the game, it also contains a lot of useful resources for doing things with that Object. One such resource is `msg`. `msg` works like `print` except it sends the text to the object it is attached to in-game instead of to the console log. 
+Ignore the last `None` for now. The `me` is something uniquely available in the `@py` command. It represents "us", the ones calling the `@py` command. The `me` is an example of an *Object instance*. Objects are fundamental in Python and Evennia. The `me` object not only represents the Character we play in the game, it also contains a lot of useful resources for doing things with that Object. One such resource is `msg`. `msg` works like `print` except it sends the text to the object it is attached to in-game instead of to the console log. 
 
 You access an Object's resources by using the full-stop character `.`. So `self.msg` accesses the `msg` resource and then we call it like we did print, with our "Hello World!" greeting in parentheses. 
 
 > Note: something like `print(...)` we refer to as a *function*, while `msg(...)` which sits on an object is called a *method*. 
 
-You can try printing other things. Also try to include `|r` at the start of your string to make the output red in-game.
+You can try printing other things. Also try to include `|r` at the start of your string to make the output red in-game. Use `@color` to learn more color tags.
 
 ### More about ourselves
 
+Let's say we named our Character "Christine" when we logged in. Let's examine ourselves a bit.
+
 ```python
-> @py self
-    MyCharacter
+> @py me
+    Christine
+> @py me.key
+    Christine
 ```
 
-You will see your own Character's name of course. 
+These returns look the same at first glance.
 
 ```python
-> @py type(self)
+> @py type(me)
     <class 'typeclasses.characters.Character'>
+> @py type(me.key)
+    <type unicode>
 ```
  
-The `type` function is another in-built function in Python. It tells us that we are of the *class* `typeclasses.characters.Character`. A class is like a factory or blueprint. The actual Python code describing an object is in its class - you then create an *instance* of this class and make that instance unique and individual. Our in-game persona is represented by an instance named `MyCharacter`. 
+The `type` function is, like `print`, another in-built function in Python. It tells us that we (`me`) are of the *class* `typeclasses.characters.Character`. Meanwhile `me.key` is a *property* on us, a [unicode](https://sv.wikipedia.org/wiki/Unicode) object (that is, a string).
+
+A class is like a factory or blueprint. The actual Python code describing an object is in its class - you then create an *instance* of this class and make that instance unique and individual. Our in-game persona is represented by an instance named `MyCharacter`. 
 
 The name 'typeclasses.characters.Character' is not an arbitrary name. It exactly describes where to find the python code describing this class. Python treats source code files on your hard drive (also known as *modules*) as well as folders (known as *packages*) as objects that you access with the `.` operator. It starts looking at a place that Evennia has set up for you - namely the root of your own game directory. 
 
