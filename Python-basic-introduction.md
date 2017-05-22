@@ -25,11 +25,12 @@ You won't see any return in Evennia though, instead you will just see:
 Done (use self.msg() if you want to catch output)
 ```
 
-The first return line (with `>>>`) is just `@py` echoing your input (we won't include that henceforth) and the last line just says the `@py` command finished. Where is our hello word? In Evennia, `print` does not print in-game. Instead it prints to the console you ran Evennia from. If you look at that window you will find it next to the log time stamp: 
+The first return line (with `>>>`) is just `@py` echoing what you input (we won't include that in the examples henceforth) and the last line just says the `@py` command finished. Where is our hello world? In Evennia, `print` does not print in-game. Instead it prints to the console you ran Evennia from. If you look at that window you will find it next to the log time stamp: 
 
 ```
 2017-05-07T20:20:16+0000 [stdout#info] Hello world!
 ```
+
 As a game dev it is important to look at the console output when working in Evennia - many errors will only appear with full details here. You may sometimes have to scroll up in the history if you miss it.
 
 To show the greeting in-game, try the following instead:
@@ -40,13 +41,19 @@ To show the greeting in-game, try the following instead:
     None
 ```
 
-Ignore the last `None` for now. The `me` is something uniquely available in the `@py` command. It represents "us", the ones calling the `@py` command. The `me` is an example of an *Object instance*. Objects are fundamental in Python and Evennia. The `me` object not only represents the Character we play in the game, it also contains a lot of useful resources for doing things with that Object. One such resource is `msg`. `msg` works like `print` except it sends the text to the object it is attached to in-game instead of to the console log. 
+Ignore the last `None` for now. The `me` is something uniquely available in the `@py` command (also `self` works). It represents "us", the ones calling the `@py` command. The `me` is an example of an *Object instance*. Objects are fundamental in Python and Evennia. The `me` object not only represents the character we play in the game, it also contains a lot of useful resources for doing things with that Object. One such resource is `msg`. `msg` works like `print` except it sends the text to the object it is attached to instead of to the console log.
 
 You access an Object's resources by using the full-stop character `.`. So `self.msg` accesses the `msg` resource and then we call it like we did print, with our "Hello World!" greeting in parentheses. 
 
-> Note: something like `print(...)` we refer to as a *function*, while `msg(...)` which sits on an object is called a *method*. 
+> Important: something like `print(...)` we refer to as a *function*, while `msg(...)` which sits on an object is called a *method*. 
 
 You can try printing other things. Also try to include `|r` at the start of your string to make the output red in-game. Use `@color` to learn more color tags.
+
+### Importing modules
+
+It is very important to understand how to *import* new resources into your game. A python *module* is a text file with a name ending in `.py`. Keep your game running, then open a text editor of your choice. If your game folder is called `mygame`, create a new text file `test.py` in the subfolder `mygame/world`.
+
+
 
 ### More about ourselves
 
@@ -68,11 +75,11 @@ These returns look the same at first glance.
     <type unicode>
 ```
  
-The `type` function is, like `print`, another in-built function in Python. It tells us that we (`me`) are of the *class* `typeclasses.characters.Character`. Meanwhile `me.key` is a *property* on us, a [unicode](https://sv.wikipedia.org/wiki/Unicode) object (that is, a string).
+The `type` function is, like `print`, another in-built function in Python. It tells us that we (`me`) are of the *class* `typeclasses.characters.Character`. Meanwhile `me.key` is a *property* on us, a [unicode](https://sv.wikipedia.org/wiki/Unicode) object (that is, a string). It holds the name of this object.
 
 A class is like a factory or blueprint. The actual Python code describing an object is in its class - you then create an *instance* of this class and make that instance unique and individual. Our in-game persona is represented by an instance named `MyCharacter`. 
 
-The name 'typeclasses.characters.Character' is not an arbitrary name. It exactly describes where to find the python code describing this class. Python treats source code files on your hard drive (also known as *modules*) as well as folders (known as *packages*) as objects that you access with the `.` operator. It starts looking at a place that Evennia has set up for you - namely the root of your own game directory. 
+The name 'typeclasses.characters.Character' is not an arbitrary name. It exactly describes where to find the python code describing this class. Python treats source code files on your hard drive (known as *modules*) as well as folders (known as *packages*) as objects that you access with the `.` operator. It starts looking at a place that Evennia has set up for you - namely the root of your own game directory. 
 
 Open and look at your game folder (named `mygame` if you exactly followed the Getting Started instructions) in a file editor or in a new terminal/console. Locate the file `mygame/typeclasses/characters.py`
 
@@ -97,7 +104,9 @@ class Character(DefaultCharacter):
     pass
 ```
 
-While we have so far only been entering single lines of Python in `@py`, this is an example of full, multi-line Python code. 
+While we have so far only been entering single lines of Python in `@py`, this is an example of full, multi-line Python code. Those triple-quoted strings are used for strings that have line breaks in them. When they appear on their own like this, at the top of a python module, class or similar they are called *doc strings*. Doc strings are used for producing online help. By contrast, a line starting with `#` is a *comment* that is ignored completely by Python. 
+
+
 
 
 
