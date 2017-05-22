@@ -51,8 +51,19 @@ You can try printing other things. Also try to include `|r` at the start of your
 
 ### Importing modules
 
-It is very important to understand how to *import* new resources into your game. A python *module* is a text file with a name ending in `.py`. Keep your game running, then open a text editor of your choice. If your game folder is called `mygame`, create a new text file `test.py` in the subfolder `mygame/world`.
+Keep your game running, then open a text editor of your choice. If your game folder is called `mygame`, create a new text file `test.py` in the subfolder `mygame/world`. For now, only add one line to this file: 
 
+```python
+print("Hello World!")
+```
+
+Now, in-game we want to access this module. Try this: 
+
+```python
+> @py import game.test
+```
+
+Since `print` doesn't print in-game you need to look in the log window. You'll find our greeting appeared. What we did was that we *imported* our new python module. When the module is imported, it is also executed printing out hello.
 
 
 ### More about ourselves
