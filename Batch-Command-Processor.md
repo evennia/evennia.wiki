@@ -76,7 +76,9 @@ To test this, run `@batchcommand` on the file:
 
     > @batchcommand contrib.tutorial_examples.batch_cmds
 
-A button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. *Note that if you interact with the button, you might find that its description changes, loosing your custom-set description above. This is just the way this particular object works.*
+A button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. 
+
+> Note that if you interact with the button, you might find that its description changes, loosing your custom-set description above. This is just the way this particular object works.
 
 ## Interactive mode
 
