@@ -102,6 +102,18 @@ gametime.reset_gametime()
 
 The setting `TIME_FACTOR` determines how fast/slow in-game time runs compared to the real world. The setting `TIME_GAME_EPOCH` sets the starting game epoch (in seconds). The functions from the `gametime` module all return their times in seconds. You can convert this to whatever units of time you desire for your game. You can use the `@time` command to view the server time info. 
 
+You can also *schedule* things to happen at specific in-game times using the [gametime.schedule](https://github.com/evennia/evennia/wiki/evennia.utils.gametime#schedule) function: 
+
+```python
+import evennia
+
+def church_clock:
+    limbo = evennia.search_object(key="Limbo")
+    limbo.msg_contents("The church clock chimes two.")
+
+gametime.schedule(church_clock, hour=2)
+```
+
 ## utils.time_format()
 
 This function takes a number of seconds as input (e.g. from the `gametime` module above) and converts it to a nice text output in days, hours etc. It's useful when you want to show how old something is. It converts to four different styles of output using the *style* keyword: 
