@@ -12,7 +12,7 @@ You can of course still build completely online should you want to - this is cer
 - The batch files might come in useful should you ever decide to distribute all or part of your world to others.
 
 
-There are two batch processors, the Batch-*command* processor and the Batch-*code* processor. The first one is the simpler of the two. It doesn't require from you any programming knowledge - you basically just list game commands in a text file. The code-processor on the other hand is much more powerful but also more complex - it lets you use Evennia's API to code your world in full-fledged Python code. 
+There are two batch processors, the Batch-*command* processor and the Batch-*code* processor. The first one is the simpler of the two. It doesn't require any programming knowledge - you basically just list in-game commands in a text file. The code-processor on the other hand is much more powerful but also more complex - it lets you use Evennia's API to code your world in full-fledged Python code. 
 
 - The [Batch Command Processor](Batch-command-processor)
 - The [Batch Code Processor](Batch-code-processor)
