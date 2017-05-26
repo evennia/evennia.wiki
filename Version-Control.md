@@ -100,7 +100,7 @@ This will revert the file to the state it was in at your last `commit`, throwing
 So far your code is only located on your private machine. A good idea is to back it up online. The easiest way to do this is to push it to your own remote repository on GitHub. 
 
 1. Make sure you have your game directory setup under git version control as described above. Make sure to commit any changes. 
-2. Create a new, empty repository on Github. Github explains how [here](https://help.github.com/articles/create-a-repo/). 
+2. Create a new, empty repository on Github. Github explains how [here](https://help.github.com/articles/create-a-repo/) (but make sure you do *not* Initialize the repository with a README or else you'll create two unrelated histories). 
 3. From your local game dir, do `git remote add origin <github URL>` where `<github URL>` is the URL to your online repo. This tells your game dir that it should be pushing to the remote online dir.
 4. `git remote -v` to verify the online dir.
 5. `git push origin master` now pushes your game dir online so you can see it on github.com.
