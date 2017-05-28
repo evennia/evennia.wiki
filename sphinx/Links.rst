@@ -65,8 +65,14 @@ Third-party Evennia utilities and resources
 -  `notimetoplay post`_ about Evennia
 -  `Evennia subreddit`_ (not much there yet though)
 
-General mud/game development ideas and discussions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Other useful mud development resources
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-  `ROM area reader`_ - Parser for converting ROM area files to Python
+   objects.
+
+General MUD forums and discussions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Imaginary Realities`_ - An e-magazine on game and MUD design that
    has several articles about Evennia. There is also an `archive of
@@ -198,6 +204,7 @@ Credits
 .. _Evennia on PyPi: https://pypi.python.org/pypi/Evennia-MUD-Server/
 .. _notimetoplay post: http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/
 .. _Evennia subreddit: http://www.reddit.com/r/Evennia/
+.. _ROM area reader: https://github.com/ctoth/area_reader
 .. _Imaginary Realities: http://journal.imaginary-realities.com/
 .. _archive of older issues: http://disinterest.org/resource/imaginary-realities/
 .. _MuSoapbox: http://www.musoapbox.net/

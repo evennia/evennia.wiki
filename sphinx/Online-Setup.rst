@@ -436,6 +436,16 @@ suggestions offered by Evennia users:
   Smallest option provides 1GB RAM
 | *Please help us expand this list.*
 
+Cloud9
+------
+
+If you are interested in running Evennia in the online dev environment
+`Cloud9`_, you can spin it up through their normal online setup using
+the Evennia Linux install instructions. The one extra thing you will
+have to do is update ``mygame/server/conf/settings.py`` and add
+``WEBSERVER_PORTS = [(8080, 5001)]``. This will then let you access the
+web server and do everything else as normal.
+
 SSL
 ---
 
@@ -492,6 +502,7 @@ likely have to use DNS verification.
 .. _Scaleway: https://www.scaleway.com/
 .. _Prgmr: https://prgmr.com/
 .. _Linode: https://www.linode.com/
+.. _Cloud9: https://c9.io/
 .. _Let’s Encrypt: letsencrypt.org
 .. _Let’s Encrypt - Getting Started: https://letsencrypt.org/getting-started/
 .. _CertBot Client: https://certbot.eff.org/

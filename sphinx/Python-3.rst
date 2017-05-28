@@ -1,8 +1,9 @@
 Python 3
 ========
 
-    *Note: Evennia supports Python 2.7+ at this time. This page gathers
-    various development information relevant to server developers.*
+    *Note: Evennia only supports Python 2.7+ at this time. This page
+    gathers various development information relevant to server
+    developers.*
 
 Django can work with Python 2 and 3 already, though changes may be
 required to how the Evennia code uses it. Twisted has much Python 3
@@ -46,16 +47,15 @@ Twisted module status
 -  twisted.application.internet /
 -  twisted.application.service /
 -  twisted.conch x (not used directly)
--  https://twistedmatrix.com/trac/ticket/5102
--  https://twistedmatrix.com/trac/ticket/4993
--  5 years old, no recent activity
+-  ~\ https://twistedmatrix.com/trac/ticket/5102\ ~ /
+-  ~\ https://twistedmatrix.com/trac/ticket/4993\ ~ /
 -  twisted.conch.insults.insults x
 -  twisted.conch.interfaces x
 -  twisted.conch.manhole x
 -  twisted.conch.manhole\_ssh x
 -  twisted.conch.ssh.common x
 -  twisted.conch.ssh.keys x
--  https://twistedmatrix.com/trac/ticket/7998
+-  ~\ https://twistedmatrix.com/trac/ticket/7998\ ~ /
 -  “twisted.conch.ssh.keys should be ported to Python 3”
 -  twisted.conch.ssh.userauth x
 -  twisted.conch.telnet x
@@ -69,9 +69,8 @@ Twisted module status
 -  twisted.internet.task /
 -  twisted.internet.threads /
 -  twisted.protocols.amp x
--  https://twistedmatrix.com/trac/ticket/6833
+-  ~\ https://twistedmatrix.com/trac/ticket/6833\ ~ /
 -  “Port twisted.protocols.amp to Python 3”
-   Nothing apparent done, though :(
 -  twisted.protocols.policies /
 -  twisted.python.components /
 -  twisted.python.log /
@@ -84,7 +83,7 @@ Twisted module status
 -  twisted.web.static /
 -  twisted.web.proxy /
 -  twisted.web.wsgi x
--  https://twistedmatrix.com/trac/ticket/7993
+-  ~\ https://twistedmatrix.com/trac/ticket/7993\ ~ /
 -  “‘twisted.web.wsgi’ should be ported to Python 3”
 -  Seems to be making good progress
 -  twisted.words.protocols.irc x

@@ -90,14 +90,14 @@ A-Z
 -  `drop`_ - drop something
 -  `get`_ - pick up something
 -  `give`_ - give away something to someone
--  `help`_ - View help or a list of topics
--  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp>`__
-   - get help when in unconnected-in state
+-  `help`_ - get help when in unconnected-in state
+-  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp>`__
+   - View help or a list of topics
 -  `home`_ - move to your character’s home location
 -  `inventory`_ - view inventory
--  `look`_ - look while out-of-character
--  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook>`__
-   - look at location or object
+-  `look`_ - look at location or object
+-  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook>`__
+   - look while out-of-character
 -  `nick`_ - define a personal alias/nick
 -  `page`_ - send a private message to another player
 -  `pose`_ - strike a pose
@@ -1093,7 +1093,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
                    switch is set, <target location> is ignored.
                    Note that the only way to retrieve
                    an object from a None location is by direct #dbref
-                   reference.
+                   reference. A puppeted object cannot be moved to None.
 
         Teleports an object somewhere. If no object is given, you yourself
         is teleported to the target location.
@@ -2820,10 +2820,10 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _drop: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop
 .. _get: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget
 .. _give: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive
-.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp
+.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp
 .. _home: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome
 .. _inventory: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory
-.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook
+.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook
 .. _nick: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick
 .. _page: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage
 .. _pose: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose

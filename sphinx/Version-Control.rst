@@ -547,7 +547,9 @@ own remote repository on GitHub.
 #. Make sure you have your game directory setup under git version
    control as described above. Make sure to commit any changes.
 #. Create a new, empty repository on Github. Github explains how
-   `here <https://help.github.com/articles/create-a-repo/>`__.
+   `here <https://help.github.com/articles/create-a-repo/>`__ (do *not*
+   “Initialize the repository with a README” or else you’ll create
+   unrelated histories).
 #. From your local game dir, do ``git remote add origin <github URL>``
    where ``<github URL>`` is the URL to your online repo. This tells
    your game dir that it should be pushing to the remote online dir.

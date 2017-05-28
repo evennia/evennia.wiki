@@ -10,11 +10,11 @@ session.
 Evennia already moves away from much of this by shifting the main coding
 work to external Python modules. But also building would be helped if
 one could do some or all of it externally. Enter Evennia’s *batch
-command processors* (there are two of them). The processors allows you,
-as a game admin, to build your game completely offline in normal text
-files (*batch files*) that the processors understands. Then, when you
-are ready, you use the processors to read it all into Evennia (and into
-the database) in one go.
+processors* (there are two of them). The processors allows you, as a
+game admin, to build your game completely offline in normal text files
+(*batch files*) that the processors understands. Then, when you are
+ready, you use the processors to read it all into Evennia (and into the
+database) in one go.
 
 You can of course still build completely online should you want to -
 this is certainly the easiest way to go when learning and for small
@@ -39,10 +39,10 @@ batch-processors are many:
 
 There are two batch processors, the Batch-\ *command* processor and the
 Batch-\ *code* processor. The first one is the simpler of the two. It
-doesn’t require from you any programming knowledge - you basically just
-list game commands in a text file. The code-processor on the other hand
-is much more powerful but also more complex - it lets you use Evennia’s
-API to code your world in full-fledged Python code.
+doesn’t require any programming knowledge - you basically just list
+in-game commands in a text file. The code-processor on the other hand is
+much more powerful but also more complex - it lets you use Evennia’s API
+to code your world in full-fledged Python code.
 
 -  The `Batch Command Processor`_
 -  The `Batch Code Processor`_

@@ -1,6 +1,9 @@
 EvMenu
 ======
 
+Introduction
+------------
+
 The ``EvMenu`` utility class is located in `evennia/utils/evmenu.py`_.
 It allows for easily adding interactive menus to the game; for example
 to implement Character creation, building commands or similar. Below is
@@ -10,7 +13,7 @@ an example of offering NPC conversation choices:
 
     The guard looks at you suspiciously.
     "No one is supposed to be in here ..." 
-    he  says, a hand on his weapon.
+    he says, a hand on his weapon.
     _______________________________________________
      1. Try to bribe him [Cha + 10 gold]
      2. Convince him you work here [Int]
@@ -61,7 +64,7 @@ Initializing the menu is done using a call to the
    different positions depending on circumstance and thus possibly
    re-use menu entries.
 -  ``cmdset_mergetype`` (str): This is usually one of “Replace” or
-   “Union” (see `CmdSets`_. The first means that the menu us exclusive -
+   “Union” (see `CmdSets`_. The first means that the menu is exclusive -
    the user has no access to any other commands while in the menu. The
    Union mergetype means the menu co-exists with previous commands (and
    may overload them, so be careful as to what to name your menu entries
@@ -98,13 +101,16 @@ Initializing the menu is done using a call to the
    can exit on their own!)
 -  All other keyword arguments will be available as initial data for the
    nodes. They will be available in all nodes as properties on
-   ``caller.ndb._menutree`` (see below).
+   ``caller.ndb._menutree`` (see below). These will also survive a
+   ``@reload`` if the menu is ``persistent``.
 
 You don’t need to store the EvMenu instance anywhere - the very act of
 initializing it will store it as ``caller.ndb._menutree`` on the
 ``caller``. This object will be deleted automatically when the menu is
 exited and you can also use it to store your own temporary variables for
-access throughout the menu.
+access throughout the menu. Currently though, temporary variables you
+store on a persistent ``_menutree`` as it runs will *not* survive a
+``@reload``, only those you set as part of the original ``EvMenu`` call.
 
 The Menu nodes
 --------------
@@ -123,6 +129,9 @@ node must have one of the following possible signatures:
         # code
         return text, options  
 
+Input arguments to the node
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 -  ``caller`` (Object or Player): The object using the menu - usually a
    Character but could also be a Session or Player depending on where
    the menu is used.
@@ -131,7 +140,10 @@ node must have one of the following possible signatures:
    entered to get to this node). On the starting-node of the menu, this
    will be an empty string.
 
-Each function must return two variables,
+Return values from the node
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Each function must return two variables:
 
 -  ``text`` (str or tuple): This text will be displayed when the user
    reaches this node. If this is a tuple, then the first element of the
@@ -144,17 +156,21 @@ Each function must return two variables,
    the returned ``options`` is ``None`` (or the empty dict), the whole
    Menu is exited immediately after the node has been executed. The
    ``option`` dictionary has the following possible keys:
--  ``key`` (str or tuple, optional): This text will be shown as the the
-   option’s “name” and the user can enter this key to select that
-   option. If this is given as a tuple, the first entry in the tuple
-   will act as the displayed key and the others as aliases to that
-   entry. Make sure all aliases are unique to that option! If no ``key``
-   is given, the option will automatically get keyed by its number in
-   the option list ``1..N``. If the key (or one of its aliases) is set
-   to ``"_default"``, this option will be used if no other option
-   matches. The ``_default`` key is excellent for catching free input
-   that you then can get to via the ``raw_string`` argument to the next
-   node! There can only be one ``_default`` per set of options.
+-  
+
+   -  ``key`` (str or tuple, optional): This text will be shown as the
+      the option’s “name” and the user can enter this key to select that
+      option. If this is given as a tuple, the first entry in the tuple
+      will act as the displayed key and the others as aliases to that
+      entry. Make sure all aliases are unique to that option! If no
+      ``key`` is given, the option will automatically get keyed by its
+      number in the option list ``1..N``. If the key (or one of its
+      aliases) is set to ``"_default"``, this option will be used if no
+      other option matches. The ``_default`` key is excellent for
+      catching free input that you then can get to via the
+      ``raw_string`` argument to the next node! There can only be one
+      ``_default`` per set of options.
+
 -  ``desc`` (str): This is a longer description shown to the right of
    the ``key`` in the option list. It should be given, also if no key is
    given.
@@ -181,6 +197,25 @@ Each function must return two variables,
    potentially be confusing to the user (not ending up where they
    expected) and lead to a hard-to-debug and understand menu structure.
 
+Examples:
+---------
+
+-  **`Simple branching menu`_** - choose from options
+-  **`Set caller properties`_** - a menu that changes things
+-  **`Getting arbitrary input`_** - entering text
+-  **`Dynamic goto`_** - jumping to different nodes based on response
+-  **`Branching with dynamic exec`_** - jumping to different nodes based
+   on code
+-  **`Storing data between nodes`_** - keeping states and information
+   while in the menu
+-  **`Repeating the same node`_** - validating within the node before
+   moving to the next
+-  **`Full Menu`_:** a complete example
+-  **`Yes/No prompt`_** - entering text with limited possible responses
+   (this is *not* using EvMenu but the conceptually similar yet
+   technically unrelated ``get_input`` helper function accessed as
+   ``evennia.utils.evmenu.get_input``).
+
 Example: Simple branching menu
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -188,6 +223,8 @@ Below is an example of a simple branching menu node leading to different
 other nodes depending on choice:
 
 .. code:: python
+
+    # in mygame/world/mychargen.py
 
     def define_character(caller):
         text = \
@@ -201,6 +238,10 @@ other nodes depending on choice:
                     "goto": "set_description"})
         return text, options
 
+    # in for example a chargen command (you would probably
+    # not start with this node though)
+    EvMenu(caller, "world.mychargen", startnode="define_character")
+
 This will result in the following node display:
 
 ::
@@ -212,12 +253,13 @@ This will result in the following node display:
     2: Change the description
 
 Note that since we didn’t specify the “name” key, EvMenu will let the
-user enter numbers instead.
+user enter numbers instead. In the following examples we will not
+include the ``EvMenu`` call but just show nodes running inside the menu.
 
 Example: Set caller properties
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Here is an example of using the ``exec`` option
+Here is an example of using the ``exec`` option:
 
 .. code:: python
 
@@ -286,6 +328,10 @@ This will display as
 
     Enter your character's name or <return> to abort.
 
+    > Gandalf
+
+    You set your name to Gandalf.
+
 Entering anything at all (even just pressing the return key) will link
 us back to the ``chargen_select`` node (not shown). But before doing
 that, the ``exec`` option key will fire with the ``_set_name`` helper
@@ -294,11 +340,40 @@ directly to the caller. Also note that we start ``_set_name`` with a
 ``_``. This means it will not be identified as a node in its own right
 if loading this module into EvMenu.
 
+Example: Dynamic goto
+~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: python
+
+    # functions starting with '_' are not identified by the menu as nodes
+    _is_in_mage_guild(caller):    
+        if caller.tags.get('mage', category="guild_member"):
+            return "mage_guild_welcome"
+        else:
+            return "mage_guild_blocked"
+
+    def enter_guild:
+        text = 'You say to the mage guard:'
+        options ({'desc': 'I need to get in there.',
+                  'goto': _is_in_mage_guild},
+                 {'desc': 'Never mind',
+                  'goto': 'end_conversation'})
+        return text, options
+
+The ``enter_guild`` node will give you a choice of what to say to the
+guard. If you try to enter, you will end up in different nodes depending
+on (in this example) if you have the right `Tag`_ set on yourself or
+not. Note that since we don’t include any ’key’s in the option
+dictionary, you will just get to pick between numbers.
+
 Example: Branching with dynamic exec
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Here’s an example of deciding the next node dynamically. Note that using
-this excessively may make your menu code hard to read and debug.
+You can also use the ``exec`` to decide which node to go to next. If the
+``exec`` call returns a string it will override the current ``goto``.
+This is mainly useful for special cases or as a way to report errors
+from the ``exec`` call, you should otherwise use a callback on the
+``goto`` for this as shown previously.
 
 .. code:: python
 
@@ -323,6 +398,48 @@ you to the ``chargen`` node … *Unless* the ``newbie`` Attribute is set
 on the caller, at which point they will instead be directed to the
 ``newbie_chargen`` node that maybe shows more help info or a simplified
 interface.
+
+Example: Storing data between nodes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A convenient way to store data is to store it on the
+``caller.ndb._menutree`` which you can reach from every node. The
+advantage of doing this is that the ``_menutree`` NAttribute will be
+deleted automatically when you exit the menu.
+
+.. code:: python
+
+    def node_1(caller):
+        text = 'Enter your name:'
+        options = ({'key': '_default',
+                    'goto': 'node2'},)
+        return text, options
+
+    def node2(caller, raw_string):
+        # raw_string is the input given at node_1
+        caller.ndb._menutree.entered_name = raw_string
+        text = "You entered %s. Are you sure about this?"
+        options = ({'key': ('Yes','y'),
+                    'goto': 'node3'},
+                   {'key': ('No', 'n'),
+                    'goto': 'node1'})
+        return text, options
+
+    def node3(caller):
+        name = caller.ndb._menutree.entered_name
+        # do stuff with the name here, like storing
+        # it permanently, continue asking questions etc.
+
+Above we ask for the name in the first node, then store that result in
+the second node so we can get to it again in the third node (and in
+other nodes henceforth).
+
+    One point to remember though is that storage on
+    ``caller.ndb._menutree`` is not persistent across ``@reloads``. If
+    you are using a persistent menu (using EvMenu(…,
+    persistent=True)\ ``you should use``\ caller.db\` to store in-menu
+    data like this as well. You must then yourself make sure to clean it
+    when the user exits the menu.
 
 Example: Repeating the same node
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -651,11 +768,11 @@ the prompt until you pass whatever check you want.
 
     Note: You *cannot* link consecutive questions by putting a new
     ``get_input`` call inside the callback If you want that you should
-    use an EvMenu instead (see the `Repeating the same node`_ example
-    above). Otherwise you can either peek at the implementation of
-    ``get_input`` and implement your own mechanism (it’s just using
-    cmdset nesting) or you can look at `this extension suggested on the
-    mailing list`_.
+    use an EvMenu instead (see the `Repeating the same
+    node <EvMenu#example-repeating-the-same-node>`__ example above).
+    Otherwise you can either peek at the implementation of ``get_input``
+    and implement your own mechanism (it’s just using cmdset nesting) or
+    you can look at `this extension suggested on the mailing list`_.
 
 Example: Yes/No prompt
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -695,8 +812,17 @@ wait to actually assign it until the exit node.
 .. _CmdSet: CmdSet
 .. _CmdSets: CmdSets
 .. _Python lambda function: https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions
+.. _Simple branching menu: #example-simple-branching-menu
+.. _Set caller properties: #example-set-caller-properties
+.. _Getting arbitrary input: #example-get-arbitrary-input
+.. _Dynamic goto: #example-dynamic-goto
+.. _Branching with dynamic exec: #example-branching-with-dynamic-exec
+.. _Storing data between nodes: #example-storing-data-between-nodes
+.. _Repeating the same node: #example-repeating-the-same-node
+.. _Full Menu: #example-full-menu
+.. _Yes/No prompt: #example-yesno-prompt
+.. _Tag: Tags.html
 .. _is much more limited: https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions
 .. _NPC shop tutorial: NPC-shop-Tutorial.html
-.. _Repeating the same node: EvMenu#example-repeating-the-same-node
 .. _this extension suggested on the mailing list: https://groups.google.com/forum/#!category-topic/evennia/evennia-questions/16pi0SfMO5U
 .. _Commands: Commands.html

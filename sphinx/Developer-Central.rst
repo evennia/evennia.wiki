@@ -41,6 +41,7 @@ Core components and protocols
 -  `Adding new database models`_
 -  `Running and writing unit tests`_
 -  `Running profiling`_
+-  `Debugging your code`_
 
 In-game Commands
 ^^^^^^^^^^^^^^^^
@@ -121,6 +122,7 @@ Developer brainstorms and whitepages
 .. _Adding new database models: New-Models.html
 .. _Running and writing unit tests: Unit-Testing.html
 .. _Running profiling: Profiling.html
+.. _Debugging your code: Debugging.html
 .. _Command System overview: Command-System.html
 .. _Commands: Commands.html
 .. _Command Sets: Command-Sets.html

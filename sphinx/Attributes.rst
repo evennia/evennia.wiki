@@ -183,7 +183,7 @@ situations though.
    speed. Our default database even runs completely in RAM if possible,
    alleviating much of the need to write to disk during heavy loads.
 -  A more valid reason for using non-persistent data is if you *want* to
-   loose your state when logging off. Maybe you are storing throw-away
+   lose your state when logging off. Maybe you are storing throw-away
    data that are re-initialized at server startup. Maybe you are
    implementing some caching of your own. Or maybe you are testing a
    buggy `Script`_ that does potentially harmful stuff to your character

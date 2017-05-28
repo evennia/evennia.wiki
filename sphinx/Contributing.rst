@@ -88,8 +88,8 @@ should always happen via a Forked repository as described above.
    directory structure.
 -  If your code is intended *primarily* as an example or shows a
    concept/principle rather than a working system, it is probably not
-   suitable for ``contrib/``. You should are instead welcome to use it
-   as part of a `new tutorial`_!
+   suitable for ``contrib/``. You are instead welcome to use it as part
+   of a `new tutorial`_!
 -  The code should ideally be contained within a single Python module.
    But if the contribution is large this may not be practical and it
    should instead be grouped in its own subdirectory (not as loose

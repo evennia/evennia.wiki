@@ -67,7 +67,7 @@ it - this brings us to the *detail* page:
 Installing an App
 -----------------
 
-Assuming your game is named “mygame”, navigate to your ``mygame/web/``
+Assuming your game is named “mygame”, navigate to your ``mygame/``
 directory, and type:
 
 ::
@@ -75,8 +75,12 @@ directory, and type:
     evennia startapp chargen
 
 This will initialize a new Django app we choose to call “chargen”. It is
-directory containing some basic starting things Django needs. Next,
-navigate to ``mygame/server/conf/settings.py`` and add or edit the
+directory containing some basic starting things Django needs. You will
+need to move this directory: for the time being, it is in your
+``mygame`` directory. Better to move it in your ``mygame/web``
+directory, so you have ``mygame/web/chargen`` in the end.
+
+Next, navigate to ``mygame/server/conf/settings.py`` and add or edit the
 following line to make Evennia (and Django) aware of our new app:
 
 ::
@@ -128,17 +132,17 @@ Our ``models.py`` file should look something like this:
 
 .. code:: python
 
-        # in mygame/web/chargen/models.py
+    # in mygame/web/chargen/models.py
 
-        from django.db import models
+    from django.db import models
 
-        class CharApp(models.Model):
-            app_id = models.AutoField(primary_key=True)
-            char_name = models.CharField(max_length=80, verbose_name='Character Name')
-            date_applied = models.DateTimeField(verbose_name='Date Applied')
-            background = models.TextField(verbose_name='Background')
-            player_id = models.IntegerField(default=1, verbose_name='Player ID')
-            submitted = models.BooleanField(default=False)
+    class CharApp(models.Model):
+        app_id = models.AutoField(primary_key=True)
+        char_name = models.CharField(max_length=80, verbose_name='Character Name')
+        date_applied = models.DateTimeField(verbose_name='Date Applied')
+        background = models.TextField(verbose_name='Background')
+        player_id = models.IntegerField(default=1, verbose_name='Player ID')
+        submitted = models.BooleanField(default=False)
 
 You should consider how you are going to link your application to your
 player. For this tutorial, we are using the player\_id attribute on our
@@ -181,18 +185,18 @@ let’s
 
 .. code:: python
 
-        # file mygame/web/chargen.views.py
+    # file mygame/web/chargen.views.py
 
-        from .models import CharApp
+    from .models import CharApp
 
-        def index(request):
-            current_user = request.user # current user logged in
-            p_id = current_user.id # the player id
-            # submitted Characters by this player
-            sub_apps = CharApp.objects.filter(player_id=p_id, submitted=True)
-            context = {'sub_apps': sub_apps}
-            # make the variables in 'context' available to the web page template
-            return render(request, 'chargen/index.html', context)
+    def index(request):
+        current_user = request.user # current user logged in
+        p_id = current_user.id # the player id
+        # submitted Characters by this player
+        sub_apps = CharApp.objects.filter(player_id=p_id, submitted=True)
+        context = {'sub_apps': sub_apps}
+        # make the variables in 'context' available to the web page template
+        return render(request, 'chargen/index.html', context)
 
 *Detail* view
 ~~~~~~~~~~~~~
@@ -210,17 +214,17 @@ application.
 
 .. code:: python
 
-        # file mygame/web/chargen.views.py
+    # file mygame/web/chargen.views.py
 
-        def detail(request, app_id):
-            app = CharApp.objects.get(app_id=app_id)
-            name = app.char_name
-            background = app.background
-            submitted = app.submitted
-            p_id = request.user.id
-            context = {'name': name, 'background': background, 
-                'p_id': p_id, 'submitted': submitted}
-            return render(request, 'chargen/detail.html', context)`
+    def detail(request, app_id):
+        app = CharApp.objects.get(app_id=app_id)
+        name = app.char_name
+        background = app.background
+        submitted = app.submitted
+        p_id = request.user.id
+        context = {'name': name, 'background': background, 
+            'p_id': p_id, 'submitted': submitted}
+        return render(request, 'chargen/detail.html', context)
 
 *Creating* view
 ---------------
@@ -236,58 +240,62 @@ looking for the Character’s name and background. This form we create in
 
 .. code:: python
 
-        # file mygame/web/chargen/forms.py
+    # file mygame/web/chargen/forms.py
 
-        from django import forms
+    from django import forms
 
-        class AppForm(forms.Form):
-            name = forms.CharField(label='Character Name', max_length=80)
-            background = forms.CharField(label='Background')
+    class AppForm(forms.Form):
+        name = forms.CharField(label='Character Name', max_length=80)
+        background = forms.CharField(label='Background')
 
 Now we make use of this form in our view.
 
 .. code:: python
 
-        # file mygame/web/chargen/views.py
+    # file mygame/web/chargen/views.py
 
-        from web.chargen.forms import AppForm
+    from web.chargen.models import CharApp
+    from web.chargen.forms import AppForm
+    from django.http import HttpResponseRedirect
+    from datetime import datetime
+    from evennia.objects.models import ObjectDB
+    from django.conf import settings
+    from evennia.utils import create
 
-        def creating(request):
-            user = request.user
-            if request.method == 'POST':         
-                form = AppForm(request.POST) # we define AppForm below
-                # get get data from form
-                if form.is_valid():
-                    # clean all input data
-                    name = form.cleaned_data['name']
-                    background = form.cleaned_data['background']
-                    applied_date = datetime.now()
-                    submitted = True
-                    if 'save' in request.POST:
-                        submitted = False
-                    app = CharApp(char_name=name, background=background, 
-                    date_applied=applied_date, player_id=user.id, 
-                    submitted=submitted)
-                    app.save()
-                    if submitted:
-                        # Create the actual character object
-                        typeclass = settings.BASE_CHARACTER_TYPECLASS
-                        home = ObjectDB.objects.get_id(settings.GUEST_HOME)
-                        # turn the permissionhandler to a string
-                        perms = str(user.permissions)  
-                        # create the character
-                        char = create.create_object(typeclass=typeclass, key=name, 
-                            home=home, permissions=perms)
-                        user.db._playable_characters.append(char)
-                        # add the right locks for the character so the player can
-                        #  puppet it
-                        char.locks.add("puppet:id(%i) or pid(%i) or perm(Immortals) "
-                            "or pperm(Immortals)" % (char.id, user.id))
-                        char.db.background = background # set the character background
-                    return HttpResponseRedirect('/chargen')
-            else:
-                form = AppForm()
-            return render(request, 'chargen/create.html', {'form': form})
+    def creating(request):
+        user = request.user
+        if request.method == 'POST':
+            form = AppForm(request.POST)
+            if form.is_valid():
+                name = form.cleaned_data['name']
+                background = form.cleaned_data['background']
+                applied_date = datetime.now()
+                submitted = True
+                if 'save' in request.POST:
+                    submitted = False
+                app = CharApp(char_name=name, background=background, 
+                date_applied=applied_date, player_id=user.id, 
+                submitted=submitted)
+                app.save()
+                if submitted:
+                    # Create the actual character object
+                    typeclass = settings.BASE_CHARACTER_TYPECLASS
+                    home = ObjectDB.objects.get_id(settings.GUEST_HOME)
+                    # turn the permissionhandler to a string
+                    perms = str(user.permissions)  
+                    # create the character
+                    char = create.create_object(typeclass=typeclass, key=name, 
+                        home=home, permissions=perms)
+                    user.db._playable_characters.append(char)
+                    # add the right locks for the character so the player can
+                    #  puppet it
+                    char.locks.add("puppet:id(%i) or pid(%i) or perm(Immortals) "
+                        "or pperm(Immortals)" % (char.id, user.id))
+                    char.db.background = background # set the character background
+                return HttpResponseRedirect('/chargen')
+        else:
+            form = AppForm()
+        return render(request, 'chargen/create.html', {'form': form})
 
     Note also that we basically create the character using the Evennia
     API, and we grab the proper permissions from the ``PlayerDB`` object
@@ -318,69 +326,69 @@ this:
 
 .. code:: python
 
-        # file mygame/web/chargen/views.py
+    # file mygame/web/chargen/views.py
        
-        from django.shortcuts import render
-        from web.chargen.models import CharApp
-        from web.chargen.forms import AppForm
-        from django.http import HttpResponseRedirect
-        from datetime import datetime
-        from evennia.objects.models import ObjectDB
-        from django.conf import settings
-        from evennia.utils import create
+    from django.shortcuts import render
+    from web.chargen.models import CharApp
+    from web.chargen.forms import AppForm
+    from django.http import HttpResponseRedirect
+    from datetime import datetime
+    from evennia.objects.models import ObjectDB
+    from django.conf import settings
+    from evennia.utils import create
 
-        def index(request):
-            current_user = request.user # current user logged in
-            p_id = current_user.id # the player id
-            # submitted apps under this player
-            sub_apps = CharApp.objects.filter(player_id=p_id, submitted=True)
-            context = {'sub_apps': sub_apps}
-            return render(request, 'chargen/index.html', context)
+    def index(request):
+        current_user = request.user # current user logged in
+        p_id = current_user.id # the player id
+        # submitted apps under this player
+        sub_apps = CharApp.objects.filter(player_id=p_id, submitted=True)
+        context = {'sub_apps': sub_apps}
+        return render(request, 'chargen/index.html', context)
 
-        def detail(request, app_id):
-            app = CharApp.objects.get(app_id=app_id)
-            name = app.char_name
-            background = app.background
-            submitted = app.submitted
-            p_id = request.user.id
-            context = {'name': name, 'background': background, 
-                'p_id': p_id, 'submitted': submitted}
-            return render(request, 'chargen/detail.html', context)`
+    def detail(request, app_id):
+        app = CharApp.objects.get(app_id=app_id)
+        name = app.char_name
+        background = app.background
+        submitted = app.submitted
+        p_id = request.user.id
+        context = {'name': name, 'background': background, 
+            'p_id': p_id, 'submitted': submitted}
+        return render(request, 'chargen/detail.html', context)
 
-        def creating(request):
-            user = request.user
-            if request.method == 'POST':
-                form = AppForm(request.POST)
-                if form.is_valid():
-                    name = form.cleaned_data['name']
-                    background = form.cleaned_data['background']
-                    applied_date = datetime.now()
-                    submitted = True
-                    if 'save' in request.POST:
-                        submitted = False
-                    app = CharApp(char_name=name, background=background, 
-                    date_applied=applied_date, player_id=user.id, 
-                    submitted=submitted)
-                    app.save()
-                    if submitted:
-                        # Create the actual character object
-                        typeclass = settings.BASE_CHARACTER_TYPECLASS
-                        home = ObjectDB.objects.get_id(settings.GUEST_HOME)
-                        # turn the permissionhandler to a string
-                        perms = str(user.permissions)  
-                        # create the character
-                        char = create.create_object(typeclass=typeclass, key=name, 
-                            home=home, permissions=perms)
-                        user.db._playable_characters.append(char)
-                        # add the right locks for the character so the player can
-                        #  puppet it
-                        char.locks.add("puppet:id(%i) or pid(%i) or perm(Immortals) "
-                            "or pperm(Immortals)" % (char.id, user.id))
-                        char.db.background = background # set the character background
-                    return HttpResponseRedirect('/chargen')
-            else:
-                form = AppForm()
-            return render(request, 'chargen/create.html', {'form': form})
+    def creating(request):
+        user = request.user
+        if request.method == 'POST':
+            form = AppForm(request.POST)
+            if form.is_valid():
+                name = form.cleaned_data['name']
+                background = form.cleaned_data['background']
+                applied_date = datetime.now()
+                submitted = True
+                if 'save' in request.POST:
+                    submitted = False
+                app = CharApp(char_name=name, background=background, 
+                date_applied=applied_date, player_id=user.id, 
+                submitted=submitted)
+                app.save()
+                if submitted:
+                    # Create the actual character object
+                    typeclass = settings.BASE_CHARACTER_TYPECLASS
+                    home = ObjectDB.objects.get_id(settings.GUEST_HOME)
+                    # turn the permissionhandler to a string
+                    perms = str(user.permissions)  
+                    # create the character
+                    char = create.create_object(typeclass=typeclass, key=name, 
+                        home=home, permissions=perms)
+                    user.db._playable_characters.append(char)
+                    # add the right locks for the character so the player can
+                    #  puppet it
+                    char.locks.add("puppet:id(%i) or pid(%i) or perm(Immortals) "
+                        "or pperm(Immortals)" % (char.id, user.id))
+                    char.db.background = background # set the character background
+                return HttpResponseRedirect('/chargen')
+        else:
+            form = AppForm()
+        return render(request, 'chargen/create.html', {'form': form})
 
 Checkpoint:
 ~~~~~~~~~~~
@@ -400,19 +408,19 @@ views. These patterns are created in ``mygame/web/chargen/urls.py``.
 
 .. code:: python
 
-        # file mygame/web/chargen/urls.py
+    # file mygame/web/chargen/urls.py
 
-        from django.conf.urls import url
-        from web.chargen import views
+    from django.conf.urls import url
+    from web.chargen import views
 
-        urlpatterns = [
-            # ex: /chargen/
-            url(r'^$', views.index, name='index'),
-            # ex: /chargen/5/
-            url(r'^(?P<app_id>[0-9]+)/$', views.detail, name='detail'),
-            # ex: /chargen/create
-            url(r'^create/$', views.creating, name='creating'),
-        ]
+    urlpatterns = [
+        # ex: /chargen/
+        url(r'^$', views.index, name='index'),
+        # ex: /chargen/5/
+        url(r'^(?P<app_id>[0-9]+)/$', views.detail, name='detail'),
+        # ex: /chargen/create
+        url(r'^create/$', views.creating, name='creating'),
+    ]
 
 You could change the format as you desire. To make it more secure, you
 could remove app\_id from the “detail” url, and instead just fetch the
@@ -426,11 +434,24 @@ to include:
 
 .. code:: python
 
-        # in file mygame/web/urls.py
+    # in file mygame/web/urls.py
 
-        patterns = [
-            url(r'^chargen/', include('web.chargen.urls')),
-        ]
+    from django.conf.urls import url, include
+
+    # default evennia patterns
+    from evennia.web.urls import urlpatterns
+
+    # eventual custom patterns
+    custom_patterns = [
+        # url(r'/desired/url/', view, name='example'),
+    ]
+
+    # this is required by Django.
+    urlpatterns += [
+        url(r'^chargen/', include('web.chargen.urls')),
+    ]
+
+    urlpatterns = custom_patterns + urlpatterns
 
 Checkpoint:
 ~~~~~~~~~~~
@@ -467,25 +488,25 @@ these templates make use of.
 
 .. code:: html
 
-        <!-- file mygame/web/chargen/templates/chargen/index.html-->
-     
-        {% extends "base.html" %}
-        {% block content %}
-        {% if user.is_authenticated %}
-            <h1>Character Generation</h1>
-            {% if sub_apps %}
-                <ul>
-                {% for sub_app in sub_apps %}
-                    <li><a href="/chargen/{{ sub_app.app_id }}/">{{ sub_app.char_name }}</a></li>
-                {% endfor %}
-                </ul>
-            {% else %}
-                <p>You haven't submitted any character applications.</p>
-            {% endif %}
-          {% else %}
-            <p>Please <a href="{% url 'login'%}">login</a>first.<a/></p>
+    <!-- file mygame/web/chargen/templates/chargen/index.html-->
+
+    {% extends "base.html" %}
+    {% block content %}
+    {% if user.is_authenticated %}
+        <h1>Character Generation</h1>
+        {% if sub_apps %}
+            <ul>
+            {% for sub_app in sub_apps %}
+                <li><a href="/chargen/{{ sub_app.app_id }}/">{{ sub_app.char_name }}</a></li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>You haven't submitted any character applications.</p>
         {% endif %}
-        {% endblock %}
+      {% else %}
+        <p>Please <a href="{% url 'login'%}">login</a>first.<a/></p>
+    {% endif %}
+    {% endblock %}
 
 detail.html
 ~~~~~~~~~~~
@@ -499,24 +520,24 @@ and submit them later.
 
 .. code:: html
 
-        <!-- file mygame/web/chargen/templates/chargen/detail.html-->
+    <!-- file mygame/web/chargen/templates/chargen/detail.html-->
 
-        {% extends "base.html" %}
-        {% block content %}
-        <h1>Character Information</h1>
-        {% if user.is_authenticated %}
-            {% if user.id == p_id %}
-                <h2>{{name}}</h2>
-                <h2>Background</h2>
-                <p>{{background}}</p>
-                <p>Submitted: {{submitted}}</p>
-            {% else %}
-                <p>You didn't submit this character.</p>
-            {% endif %}
+    {% extends "base.html" %}
+    {% block content %}
+    <h1>Character Information</h1>
+    {% if user.is_authenticated %}
+        {% if user.id == p_id %}
+            <h2>{{name}}</h2>
+            <h2>Background</h2>
+            <p>{{background}}</p>
+            <p>Submitted: {{submitted}}</p>
         {% else %}
-        <p>You aren't logged in.</p>
+            <p>You didn't submit this character.</p>
         {% endif %}
-        {% endblock %}
+    {% else %}
+    <p>You aren't logged in.</p>
+    {% endif %}
+    {% endblock %}
 
 create.html
 ~~~~~~~~~~~
@@ -531,21 +552,21 @@ documentation elsewhere on the web for GET vs. POST.
 
 .. code:: html
 
-        <!-- file mygame/web/chargen/templates/chargen/create.html-->
+    <!-- file mygame/web/chargen/templates/chargen/create.html-->
 
-        {% extends "base.html" %}
-        {% block content %}
-        <h1>Character Creation</h1>
-        {% if user.is_authenticated %}
-        <form action="/chargen/create/" method="post">
-            {% csrf_token %}
-            {{ form }}
-            <input type="submit" name="submit" value="Submit"/>
-        </form>
-        {% else %}
-        <p>You aren't logged in.</p>
-        {% endif %}
-        {% endblock %}
+    {% extends "base.html" %}
+    {% block content %}
+    <h1>Character Creation</h1>
+    {% if user.is_authenticated %}
+    <form action="/chargen/create/" method="post">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" name="submit" value="Submit"/>
+    </form>
+    {% else %}
+    <p>You aren't logged in.</p>
+    {% endif %}
+    {% endblock %}
 
 Checkpoint:
 ~~~~~~~~~~~
@@ -591,12 +612,131 @@ you’d like to approach your own web generation. The main difficulties
 are in setting the appropriate settings on your newly created character
 object. Thankfully, the Evennia API makes this easy.
 
+Adding a no CAPCHA reCAPCHA on your character generation
+--------------------------------------------------------
+
+As sad as it is, if your server is open to the web, bots might come to
+visit and take advantage of your open form to create hundreds,
+thousands, millions of characters if you give them the opportunity. This
+section shows you how to use the `No CAPCHA reCAPCHA`_ designed by
+Google. Not only is it easy to use, it is user-friendly… for humans. A
+simple checkbox to check, except if Google has some suspicion, in which
+case you will have a more difficult test with an image and the usual
+text inside. It’s worth pointing out that, as long as Google doesn’t
+suspect you of being a robot, this is quite useful, not only for common
+users, but to screen-reader users, to which reading inside of an image
+is pretty difficult, if not impossible. And to top it all, it will be so
+easy to add in your website.
+
+Step 1: Obtain a SiteKey and secret from Google
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The first thing is to ask Google for a way to safely authenticate your
+website to their service. To do it, we need to create a site key and a
+secret. Go to https://www.google.com/recaptcha/admin to create such a
+site key. It’s quite easy when you have a Google account.
+
+When you have created your site key, save it safely. Also copy your
+secret key as well. You should find both information on the web page.
+Both would contain a lot of letters and figures.
+
+Step 2: installing and configuring the dedicated Django app
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Since Evennia runs on Django, the easiest way to add our CAPCHA and
+perform the proper check is to install the dedicated Django app. Quite
+easy:
+
+::
+
+    pip install django-nocaptcha-recaptcha
+
+And add it to the installed apps in your settings. In your
+``mygame/server/conf/settings.py``, you might have something like this:
+
+.. code:: python
+
+    # ...
+    INSTALLED_APPS += (
+        'web.chargen',
+        'nocaptcha_recaptcha',
+    )
+
+Don’t close the setting file just yet. We have to add in the site key
+and secret key. You can add them below:
+
+.. code:: python
+
+    # NoReCAPCHA site key
+    NORECAPTCHA_SITE_KEY = "PASTE YOUR SITE KEY HERE"
+    # NoReCAPCHA secret key
+    NORECAPTCHA_SECRET_KEY = "PUT YOUR SECRET KEY HERE"
+
+Step 3: Adding the CAPCHA to our form
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Finally we have to add the CAPCHA to our form. It will be pretty easy
+too. First, open your ``web/chargen/forms.py`` file. We’re going to add
+a new field, but hopefully, all the hard work has been done for us.
+Update at your convenience, You might end up with something like this:
+
+.. code:: python
+
+    from django import forms
+    from nocaptcha_recaptcha.fields import NoReCaptchaField
+
+    class AppForm(forms.Form):
+        name = forms.CharField(label='Character Name', max_length=80)
+        background = forms.CharField(label='Background')
+        captcha = NoReCaptchaField()
+
+As you see, we added a line of import (line 2) and a field in our form.
+
+And lastly, we need to update our HTML file to add in the Google
+library. You can open ``web/chargen/templates/chargen/create.html``.
+There’s only one line to add:
+
+.. code:: html
+
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+And you should put it at the bottom of the page. Just before the closing
+body would be good, but for the time being, the base page doesn’t
+provide a footer block, so we’ll put it in the content block. Note that
+it’s not the best place, but it will work. In the end, your
+``web/chargen/templates/chargen/create.html`` file should look like
+this:
+
+.. code:: html
+
+    {% extends "base.html" %}
+    {% block content %}
+    <h1>Character Creation</h1>
+    {% if user.is_authenticated %}
+    <form action="/chargen/create/" method="post">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" name="submit" value="Submit"/>
+    </form>
+    {% else %}
+    <p>You aren't logged in.</p>
+    {% endif %}
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    {% endblock %}
+
+Reload and open `http://localhost:8000/chargen/create`_ and you should
+see your beautiful CAPCHA just before the “submit” button. Try not to
+check the checkbox to see what happens. And do the same while checking
+the checkbox!
+
 .. _Web Character View tutorial: https://github.com/evennia/evennia/wiki/Web-Character-View-Tutorial
 .. _Django tutorial: https://docs.djangoproject.com/en/1.8/intro/
 .. _Django database model: New-Models.html
 .. _permissions: https://github.com/evennia/evennia/wiki/Locks#permissions
 .. _locks: Locks.html
 .. _typeclass: Typeclasses.html
+.. _No CAPCHA reCAPCHA: https://www.google.com/recaptcha/intro/invisible.html
+.. _`http://localhost:8000/chargen/create`: http://localhost:5001/chargen/create/
 
 .. |Index page, with no character application yet done.| image:: https://lh3.googleusercontent.com/-57KuSWHXQ_M/VWcULN152tI/AAAAAAAAEZg/kINTmVlHf6M/w425-h189-no/webchargen_index2.gif
 .. |Character creation.| image:: https://lh3.googleusercontent.com/-ORiOEM2R_yQ/VWcUKgy84rI/AAAAAAAAEZY/B3CBh3FHii4/w607-h60-no/webchargen_creation.gif

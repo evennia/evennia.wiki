@@ -122,10 +122,11 @@ To test this, run ``@batchcommand`` on the file:
     > @batchcommand contrib.tutorial_examples.batch_cmds
 
 A button will be created, described and dropped in Limbo. All commands
-will be executed by the user calling the command. *Note that if you
-interact with the button, you might find that its description changes,
-loosing your custom-set description above. This is just the way this
-particular object works.*
+will be executed by the user calling the command.
+
+    Note that if you interact with the button, you might find that its
+    description changes, loosing your custom-set description above. This
+    is just the way this particular object works.
 
 Interactive mode
 ----------------
@@ -190,7 +191,7 @@ the right places in order.
 This also means there are several pitfalls when designing and adding
 certain types of objects. Here are some examples:
 
--  *Rooms that changes your `Command Set`_*: Imagine that you build a
+-  *Rooms that change your `Command Set`_*: Imagine that you build a
    ‘dark’ room, which severely limits the cmdsets of those entering it
    (maybe you have to find the light switch to proceed). In your batch
    script you would create this room, then teleport to it - and promptly

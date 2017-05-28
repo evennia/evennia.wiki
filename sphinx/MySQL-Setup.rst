@@ -13,7 +13,7 @@ Setting up MariaDB
 -  Create a new database for your game with:
    ``CREATE DATABASE some_database;``
 -  Give your new user full write access to that DB.
-   ``GRANT ALL PRIVILEGES ON some_database TO 'mush'@'localhost';``
+   ``GRANT ALL PRIVILEGES ON some_database.* TO 'mush'@'localhost';``
 -  And finally flush the privileges: ``FLUSH PRIVILEGES;``
 
 Create Configuration
@@ -65,10 +65,10 @@ schema.
 
 Congratulations, you are now set up!
 
-Migrating from SQLLite3 to MySQL
---------------------------------
+Migrating from SQLite3 to MySQL
+-------------------------------
 
-If you’ve been using SQLLite3 until this point and are now moving to
+If you’ve been using SQLite3 until this point and are now moving to
 MySQL, there are some additional steps that need to be taken.
 
 To Be Continued …

@@ -86,8 +86,17 @@ times on the same interval but with different arguments:
 
 .. code:: python
 
-        tickerhandler.add(10, obj.update, 1, 2, 3, idstring="ticker1")
-        tickerhandler.add(10, obj.update, 4, 5, idstring="ticker2")
+        tickerhandler.add(10, obj.update, "ticker1", True, 1, 2, 3)
+        tickerhandler.add(10, obj.update, "ticker2", True, 4, 5)
+
+    Note that, when we want to send arguments to our callback within a
+    ticker handler, we need to specify ``idstring`` and ``persistent``
+    before, unless we call our arguments as keywords, which would often
+    be more readable:
+
+.. code:: python
+
+        tickerhandler.add(10, obj.update, caller=self, value=118)
 
 If you add a ticker with exactly the same combination of callback,
 interval and idstring, it will overload the existing ticker. This

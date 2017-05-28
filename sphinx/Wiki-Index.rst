@@ -7,8 +7,10 @@ will be lost.*
 A-Z
 ---
 
-There are 117 entries in the wiki.
+There are 121 entries in the wiki.
 
+-  `Add a simple new web page`_ -
+   Simple-tutorial-for-getting-going-with-the-web-components-of-evennia
 -  `Adding command tutorial`_ - First-steps-for-changing-commands.
 -  `Adding object typeclass tutorial`_ -
    Describes-adding-a-simple-typeclass.
@@ -59,12 +61,14 @@ There are 117 entries in the wiki.
 -  `Continuous integration`_ - A page about Continuous integration.
 -  `Contributing`_ - How-to-help-out-in-the-development-of-Evennia.
 -  `Custom protocols`_ - Implementing-new-server-protocols-(advanced).
+-  `Debugging`_ - Debugging-code-with-pdb
 -  `Default command help`_ -
-   Auto-generated-listr-of-default-Evennia-commands
+   Auto-generated-list-of-default-Evennia-commands
 -  `Default exit errors`_ -
    A-tutorial-for-changing-what-error-you-get-when-walking-in-a-non-existing-direction.
 -  `Developer central`_ -
    Main-hub-for-all-technical-developer-and-coding-information.
+-  `Dialogues in events`_ - Adding-dialogues-using-the-event-system
 -  `Directory overview`_ - Shows-where-everything-is-in-the-codebase.
 -  `Dynamic in game map`_ -
    Tutorial-for-making-a-dynamically-updating-map
@@ -134,6 +138,8 @@ There are 117 entries in the wiki.
    The-two-processes-that-make-up-the-running-Evennia-server-are-described.
 -  `Profiling`_ - A page about Profiling.
 -  `Python 3`_ - A page about Python 3.
+-  `Python basic introduction`_ - A page about Python basic
+   introduction.
 -  `Quirks`_ -
    Some-less-than-intuitive-things-we-know-people-have-trouble-getting-their-heads-around.
 -  `Roadmap`_ - A-tentative-list-of-future-Evennia-milestones
@@ -198,6 +204,7 @@ There are 117 entries in the wiki.
 -  `Wiki index`_ - This very index.
 -  `Zones`_ - Using-Tags-to-implement-game-Zones.
 
+.. _Add a simple new web page: Add-a-simple-new-web-page.html
 .. _Adding command tutorial: Adding-Command-Tutorial.html
 .. _Adding object typeclass tutorial: Adding-Object-Typeclass-Tutorial.html
 .. _Administrative docs: Administrative-Docs.html
@@ -228,9 +235,11 @@ There are 117 entries in the wiki.
 .. _Continuous integration: Continuous-Integration.html
 .. _Contributing: Contributing.html
 .. _Custom protocols: Custom-Protocols.html
+.. _Debugging: Debugging.html
 .. _Default command help: Default-Command-Help.html
 .. _Default exit errors: Default-Exit-Errors.html
 .. _Developer central: Developer-Central.html
+.. _Dialogues in events: Dialogues-in-events.html
 .. _Directory overview: Directory-Overview.html
 .. _Dynamic in game map: Dynamic-In-Game-Map.html
 .. _Eveditor: EvEditor.html
@@ -275,6 +284,7 @@ There are 117 entries in the wiki.
 .. _Portal and server: Portal-And-Server.html
 .. _Profiling: Profiling.html
 .. _Python 3: Python-3.html
+.. _Python basic introduction: Python-basic-introduction.html
 .. _Quirks: Quirks.html
 .. _Roadmap: Roadmap.html
 .. _Rss: RSS.html

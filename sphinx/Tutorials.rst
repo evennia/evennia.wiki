@@ -105,11 +105,22 @@ Miscellaneous system tutorials
 -  `Tutorial: Handling virtual time in your game`_
 -  `Tutorial: Adding unit tests to your game project`_
 
+Contrib
+~~~~~~~
+
+This section contains tutorials linked with contribs. These contribs can
+be used in your game, but you’ll need to install them explicitly. They
+add common features that can earn you time in implementation.
+
+-  `Event system: dialogues with characters`_.
+
 Web tutorials
 ~~~~~~~~~~~~~
 
 *Expanding Evennia’s web presence.*
 
+-  `Tutorial: Add a new web page`_ - simple example to see how Django
+   pages hang together.
 -  `Tutorial: Website customization`_ - learn how to start customizing
    your game’s web presence.
 -  `Tutorial: Build a web page displaying a game character`_ - make a
@@ -165,7 +176,7 @@ Evennia for [Engine]-Users
 .. _FAQ: Coding-FAQ.html
 .. _`Tutorial: Adding a Command prompt`: Command-Prompt.html
 .. _`Tutorial: Creating a Zoning system`: Zones.html
-.. _`Tutorial: Letting players manually configure color settings`: ../Manually-Configuring-Color
+.. _`Tutorial: Letting players manually configure color settings`: Tutorials/manually-configuring-color
 .. _`Hints: Asking the user a question and dealing with the result`: https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input
 .. _`Hints: Designing commands that take time to finish`: Command-Duration.html
 .. _`Hints: Adding cooldowns to commands`: Command-Cooldown.html
@@ -174,6 +185,8 @@ Evennia for [Engine]-Users
 .. _`Tutorial: Make automatic tweets of game statistics`: https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats
 .. _`Tutorial: Handling virtual time in your game`: Gametime-Tutorial.html
 .. _`Tutorial: Adding unit tests to your game project`: https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial
+.. _`Event system: dialogues with characters`: Dialogues-in-events.html
+.. _`Tutorial: Add a new web page`: Add-simple-web-page-tutorial
 .. _`Tutorial: Website customization`: Web-Tutorial.html
 .. _`Tutorial: Build a web page displaying a game character`: Web-Character-View-Tutorial.html
 .. _`Tutorial: access your help system from your website`: Help-System-Tutorial.html

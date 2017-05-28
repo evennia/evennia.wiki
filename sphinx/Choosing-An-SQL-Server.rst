@@ -10,21 +10,22 @@ page.
 SQLite3
 -------
 
-This is the default database used, and for the vast majority of Evennia
-installs it will probably be what you want. It’s definitely recommended
-for most of your development. No server process is needed, the
-administrative overhead is tiny, as is resource consumption. The
-database will appear as a simple file (``mygame/server/evennia.db3``)
-and since we run SQLite as an in-memory process without any socket
-overhead, it might well be faster than Postgres/MySQL unless your
-database is huge.
+This is the default database used out of the box. SQLite stores the
+database in a single file (``mygame/server/evennia.db3``). This means
+it’s very easy to reset this database - just delete (or move) that
+``evennia.db3`` file and run ``evennia migrate`` again! No server
+process is needed and the administrative overhead and resource
+consumption is tiny. It is also very fast since it’s run in-memory. For
+the vast majority of Evennia installs it will probably be all that’s
+ever needed.
 
-The drawback with SQLite3 is that it does not work very well with
-multiple concurrent threads or processes. This has to do with
-file-locking clashes of the database file. So for a production server
-making heavy use of process- or threadpools (or when using a third-party
-webserver like Apache), a more full-featured database may be the better
-choice.
+SQLite will generally be much faster than MySQL/PostGreSQL but it might
+not scale as well for huge databases. Its main drawback is otherwise
+that it does not work very well with multiple concurrent threads or
+processes. This has to do with file-locking clashes of the database
+file. So for a production server making heavy use of process- or
+threadpools (or when using a third-party webserver like Apache), a more
+full-featured database may be the better choice.
 
 Postgres
 --------
@@ -34,8 +35,23 @@ SQLite for normal usage, it will scale better than SQLite, especially if
 your game has an very large database and/or extensive web presence
 through a separate server process.
 
+Apart from the postgres server and -client for your OS, one must also
+``pip install psycopg2`` to allow Postgresql to interface with Python.
+`Here is a tutorial for configuring postgreSQL with Django`_ (and thus
+Evennia) on Linux.
+
 MySQL
 -----
+
+MySQL behaves similarly to PosgreSQL. Apart from the MySQL server and
+-client, one must also do ``pip install mysql-python`` to allow MySQL to
+communicate with Python. `Here is a tutorial for setting up MySQL with
+Django`_ (and thus Evennia) on Linux.
+
+    There is an open-source alternative to MySQL named MariaDB. While
+    this is supposed to work the same way as MySQL, There is currently
+    (May 2017) `an apparent issue with it`_. Any help with
+    verifying/resolving this is welcome!
 
 Older versions of MySQL had some peculiarities, so check out Django’s
 `Notes about supported Databases`_ to make sure you use the correct
@@ -62,8 +78,8 @@ This will drop you into the command line client for your respective
 database. If you don’t have it you may need to install it separately;
 see the `django dbshell documentation`_ for more information.
 
-    NOTE: Under Windows OS, in order to access SQLite dbshell you need
-    to `download the SQLite command-line shell program`_. It’s a single
+    NOTE: Under Windows, in order to access SQLite dbshell you need to
+    `download the SQLite command-line shell program`_. It’s a single
     executable file (sqlite3.exe) that you should place in the root of
     either your MUD folder or Evennia’s (it’s the same, in both cases
     Django will find it).
@@ -76,6 +92,9 @@ see the `django dbshell documentation`_ for more information.
 
 .. _Django: http://djangoproject.com
 .. _Notes about supported Databases: http://docs.djangoproject.com/en/dev/ref/databases/#ref-databases
+.. _Here is a tutorial for configuring postgreSQL with Django: https://www.digitalocean.com/community/tutorials/how-to-use-postgresql-with-your-django-application-on-ubuntu-14-04
+.. _Here is a tutorial for setting up MySQL with Django: https://www.digitalocean.com/community/tutorials/how-to-use-mysql-or-mariadb-with-your-django-application-on-ubuntu-14-04
+.. _an apparent issue with it: https://github.com/evennia/evennia/issues/1184
 .. _MS SQL: http://code.google.com/p/django-mssql/
 .. _django dbshell documentation: https://docs.djangoproject.com/en/1.8/ref/django-admin/#dbshell
 .. _download the SQLite command-line shell program: https://www.sqlite.org/download.html

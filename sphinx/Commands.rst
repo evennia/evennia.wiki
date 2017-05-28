@@ -85,30 +85,35 @@ is ``Session``.
 
 -  A `Session`_. This is by far the most common case when a user is
    entering a command in their client.
--  ``caller`` - this is set to the puppeted `Object`_ if such an object
-   exists. If no puppet is found, ``caller`` is set equal to ``player``.
-   Only if a Player is not found either (such as before being logged in)
-   will this be set to the Session object itself.
--  ``session`` - a reference to the `Session`_ object itself.
--  ``sessid`` - ``sessid.id``, a unique integer identifier of the
-   session.
--  ``player`` - the `Player`_ object connected to this Session. None if
-   not logged in.
+
+   -  ``caller`` - this is set to the puppeted `Object`_ if such an
+      object exists. If no puppet is found, ``caller`` is set equal to
+      ``player``. Only if a Player is not found either (such as before
+      being logged in) will this be set to the Session object itself.
+   -  ``session`` - a reference to the `Session`_ object itself.
+   -  ``sessid`` - ``sessid.id``, a unique integer identifier of the
+      session.
+   -  ``player`` - the `Player`_ object connected to this Session. None
+      if not logged in.
+
 -  A `Player`_. This only happens if ``player.execute_cmd()`` was used.
    No Session information can be obtained in this case.
--  ``caller`` - this is set to the puppeted Object if such an object can
-   be determined (without Session info this can only be determined in
-   ``MULTISESSION_MODE=0`` or ``1``). If no puppet is found, this is
-   equal to ``player``.
--  ``session`` - ``None``
--  ``sessid`` - ``None``
--  ``player`` - Set to the Player object.
+
+   -  ``caller`` - this is set to the puppeted Object if such an object
+      can be determined (without Session info this can only be
+      determined in ``MULTISESSION_MODE=0`` or ``1``). If no puppet is
+      found, this is equal to ``player``.
+   -  ``session`` - ``None``
+   -  ``sessid`` - ``None``
+   -  ``player`` - Set to the Player object.
+
 -  An `Object`_. This only happens if ``object.execute_cmd()`` was used
    (for example by an NPC).
--  ``caller`` - This is set to the calling Object in question.
--  ``session`` - ``None``
--  ``sessid`` - ``None``
--  ``player`` - ``None``
+
+   -  ``caller`` - This is set to the calling Object in question.
+   -  ``session`` - ``None``
+   -  ``sessid`` - ``None``
+   -  ``player`` - ``None``
 
 Properties assigned to the command instance at run-time
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -137,6 +137,19 @@ module all return their times in seconds. You can convert this to
 whatever units of time you desire for your game. You can use the
 ``@time`` command to view the server time info.
 
+You can also *schedule* things to happen at specific in-game times using
+the `gametime.schedule`_ function:
+
+.. code:: python
+
+    import evennia
+
+    def church_clock:
+        limbo = evennia.search_object(key="Limbo")
+        limbo.msg_contents("The church clock chimes two.")
+
+    gametime.schedule(church_clock, hour=2)
+
 utils.time\_format()
 --------------------
 
@@ -270,6 +283,7 @@ PrettyTable cannot handle ANSI colour. PrettyTable can be found in
 ``evennia/utils/prettytable/``. See its homepage above for instructions.
 
 .. _threads: https://en.wikipedia.org/wiki/Thread_%28computing%29
+.. _gametime.schedule: https://github.com/evennia/evennia/wiki/evennia.utils.gametime#schedule
 .. _duck typing: http://en.wikipedia.org/wiki/Duck_typing
 .. _Typeclass: Typeclasses.html
 .. _Scripts: Script
