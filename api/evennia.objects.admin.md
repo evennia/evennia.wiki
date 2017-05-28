@@ -110,7 +110,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 -------------------
 
 ## ObjectDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L70)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L77)]
 
 
  > Describes the admin page for Objects.
@@ -140,7 +140,7 @@ __init__(self, model, admin_site)
 
 
 ### ObjectDBAdmin.get_fieldsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L106)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L113)]
 
 ```python
 get_fieldsets(self, request, obj=None)
@@ -154,7 +154,7 @@ get_fieldsets(self, request, obj=None)
  - **obj** (ObjectDB, optional):  Database object.
 
 ### ObjectDBAdmin.get_form
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L118)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L125)]
 
 ```python
 get_form(self, request, obj=None, **kwargs)
@@ -168,7 +168,7 @@ get_form(self, request, obj=None, **kwargs)
  - **obj** (Object, optional):  Database object.
 
 ### ObjectDBAdmin.response_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L157)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L164)]
 
 ```python
 response_add(self, request, obj, post_url_continue=None)
@@ -178,7 +178,7 @@ response_add(self, request, obj, post_url_continue=None)
 
 
 ### ObjectDBAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L136)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L143)]
 
 ```python
 save_model(self, request, obj, form, change)
@@ -198,7 +198,7 @@ save_model(self, request, obj, form, change)
 -------------------
 
 ## ObjectEditForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L61)]
 
 
  > Form used for editing. Extends the create one with more fields

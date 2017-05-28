@@ -3,7 +3,7 @@
 **Navigation**
 
 - [[Home]]
-- [[Search|https://www.google.com/cse/publicurl?cx=010440404980795145992:6ztkvqc46je]] / [[Index|Wiki Index]]
+- [[Search|https://cse.google.com:443/cse/publicurl?cx=010440404980795145992:h6xl9txbq3i]] / [[Index|Wiki Index]]
 - [[Evennia Introduction]]
 - [[Get and Give Help|How To Get And Give Help]]
 

@@ -81,7 +81,7 @@ __init__(self, obj)
 
 
 ### ContentsHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L85)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L84)]
 
 ```python
 add(self, obj)
@@ -94,7 +94,7 @@ add(self, obj)
  - **obj** (Object):  object to add
 
 ### ContentsHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L105)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L104)]
 
 ```python
 clear(self)
@@ -104,7 +104,7 @@ clear(self)
  > Clear the contents cache and re-initialize
 
 ### ContentsHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L57)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L56)]
 
 ```python
 get(self, exclude=None)
@@ -130,7 +130,7 @@ init(self)
  > Re-initialize the content cache
 
 ### ContentsHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L95)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L94)]
 
 ```python
 remove(self, obj)
@@ -306,7 +306,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### ObjectDB.at_db_location_postsave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L289)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L290)]
 
 ```python
 at_db_location_postsave(self, new)

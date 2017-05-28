@@ -5,7 +5,7 @@ Setting up a MySQL (or MariaDB) in Evennia/Django couldn't be simpler.
 * Setup MariaDB or MySQL for your specific server. There are many guides for this online.
 * Create a new user with: `CREATE USER 'mush'@'localhost' IDENTIFIED BY 'somepassword';`
 * Create a new database for your game with: `CREATE DATABASE some_database;`
-* Give your new user full write access to that DB. `GRANT ALL PRIVILEGES ON some_database TO 'mush'@'localhost';`
+* Give your new user full write access to that DB. `GRANT ALL PRIVILEGES ON some_database.* TO 'mush'@'localhost';`
   * And finally flush the privileges: `FLUSH PRIVILEGES;`
 
 ## Create Configuration
@@ -42,8 +42,8 @@ The next step is to now test your MySQL Connection and migrate your schema.
 
 Congratulations, you are now set up!
 
-## Migrating from SQLLite3 to MySQL
+## Migrating from SQLite3 to MySQL
 
-If you've been using SQLLite3 until this point and are now moving to MySQL, there are some additional steps that need to be taken.
+If you've been using SQLite3 until this point and are now moving to MySQL, there are some additional steps that need to be taken.
 
 To Be Continued ...
