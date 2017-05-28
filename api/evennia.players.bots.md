@@ -38,7 +38,7 @@ Player that are  controlled by the server.
 -------------------
 
 ## Bot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L86)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L88)]
 
 
  > A Bot will start itself when the server starts (it will generally
@@ -184,7 +184,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Bot.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L130)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L132)]
 
 ```python
 at_server_shutdown(self)
@@ -195,7 +195,7 @@ at_server_shutdown(self)
  > a reset.
 
 ### Bot.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L96)]
 
 ```python
 basetype_setup(self)
@@ -205,7 +205,7 @@ basetype_setup(self)
  > This sets up the basic properties for the bot.
 
 ### Bot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L123)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L125)]
 
 ```python
 execute_cmd(self, raw_string, session=None)
@@ -215,7 +215,7 @@ execute_cmd(self, raw_string, session=None)
  > Incoming protocol -> Evennia
 
 ### Bot.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L116)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L118)]
 
 ```python
 msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
@@ -225,7 +225,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
  > Evennia -> outgoing protocol
 
 ### Bot.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L109)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L111)]
 
 ```python
 start(self, **kwargs)
@@ -440,7 +440,7 @@ at_start(self)
 -------------------
 
 ## IRCBot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L144)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L146)]
 
 
  > Bot for handling IRC connections.
@@ -584,7 +584,7 @@ __init__(self, *args, **kwargs)
 
 
 ### IRCBot.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L130)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L132)]
 
 ```python
 at_server_shutdown(self)
@@ -595,7 +595,7 @@ at_server_shutdown(self)
  > a reset.
 
 ### IRCBot.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L96)]
 
 ```python
 basetype_setup(self)
@@ -605,7 +605,7 @@ basetype_setup(self)
  > This sets up the basic properties for the bot.
 
 ### IRCBot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L272)]
 
 ```python
 execute_cmd(self, session=None, txt=None, **kwargs)
@@ -631,7 +631,7 @@ execute_cmd(self, session=None, txt=None, **kwargs)
   `self._ping_callers` which will contain all callers waiting for the ping return.
 
 ### IRCBot.get_nicklist
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L207)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L209)]
 
 ```python
 get_nicklist(self, caller)
@@ -651,7 +651,7 @@ returns (it is a custom OOB inputfunc option). The callback will not
 survive a reload (which should be fine, it's very quick).
 
 ### IRCBot.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L250)]
 
 ```python
 msg(self, text=None, **kwargs)
@@ -669,7 +669,7 @@ msg(self, text=None, **kwargs)
   - from_obj (list): list of objects this text.
 
 ### IRCBot.ping
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L229)]
 
 ```python
 ping(self, caller)
@@ -682,7 +682,7 @@ ping(self, caller)
  - **caller** (Object or Player):  The requester of the ping.
 
 ### IRCBot.reconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L240)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L242)]
 
 ```python
 reconnect(self)
@@ -693,7 +693,7 @@ reconnect(self)
  > having to destroy/recreate the bot "player".
 
 ### IRCBot.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L149)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L151)]
 
 ```python
 start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
@@ -717,7 +717,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 -------------------
 
 ## RSSBot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L353)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L356)]
 
 
  > An RSS relayer. The RSS protocol itself runs a ticker to update
@@ -862,7 +862,7 @@ __init__(self, *args, **kwargs)
 
 
 ### RSSBot.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L130)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L132)]
 
 ```python
 at_server_shutdown(self)
@@ -873,7 +873,7 @@ at_server_shutdown(self)
  > a reset.
 
 ### RSSBot.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L96)]
 
 ```python
 basetype_setup(self)
@@ -883,7 +883,7 @@ basetype_setup(self)
  > This sets up the basic properties for the bot.
 
 ### RSSBot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L399)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L402)]
 
 ```python
 execute_cmd(self, txt=None, session=None, **kwargs)
@@ -896,12 +896,12 @@ execute_cmd(self, txt=None, session=None, **kwargs)
 #### Args:
  - **session** (Session, optional):  Session responsible for this
   command.
- - **text** (str, optional):   Command string.
+ - **txt** (str, optional):   Command string.
  - **kwargs** (dict, optional):  Additional Information passed from bot.
   Not used by the RSSbot by default.
 
 ### RSSBot.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L116)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L118)]
 
 ```python
 msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
@@ -911,7 +911,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
  > Evennia -> outgoing protocol
 
 ### RSSBot.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L359)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L362)]
 
 ```python
 start(self, ev_channel=None, rss_url=None, rss_rate=None)
@@ -923,7 +923,7 @@ start(self, ev_channel=None, rss_url=None, rss_rate=None)
 #### Args:
  - **ev_channel** (str):  Key of the Evennia channel to connect to.
  - **rss_url** (str):  Full URL to the RSS feed to subscribe to.
- - **rss_update_rate** (int):  How often for the feedreader to update.
+ - **rss_rate** (int):  How often for the feedreader to update.
 
 #### Raises:
  - **RuntimeError**:  If `ev_channel` does not exist.

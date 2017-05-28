@@ -550,7 +550,7 @@ format_output(self, obj, avail_cmdset)
  > returns a string.
 
 ### CmdExamine.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2026)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2030)]
 
 ```python
 func(self)
@@ -585,7 +585,7 @@ parse(self)
 -------------------
 
 ## CmdFind
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2097)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2101)]
 
 
  > search the database for objects
@@ -624,7 +624,7 @@ __init__(self, **kwargs)
 
 
 ### CmdFind.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2122)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2126)]
 
 ```python
 func(self)
@@ -1000,7 +1000,7 @@ parse(self)
 -------------------
 
 ## CmdScript
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2327)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2333)]
 
 
  > attach a script to an object
@@ -1039,7 +1039,7 @@ __init__(self, **kwargs)
 
 
 ### CmdScript.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2352)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2358)]
 
 ```python
 func(self)
@@ -1297,7 +1297,7 @@ func(self)
 -------------------
 
 ## CmdSpawn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2553)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2559)]
 
 
  > spawn objects from prototype
@@ -1352,7 +1352,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSpawn.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2594)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2600)]
 
 ```python
 func(self)
@@ -1366,7 +1366,7 @@ func(self)
 -------------------
 
 ## CmdTag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2426)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2432)]
 
 
  > handles the tags of an object
@@ -1407,7 +1407,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTag.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2454)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2460)]
 
 ```python
 func(self)
@@ -1421,7 +1421,7 @@ func(self)
 -------------------
 
 ## CmdTeleport
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2223)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2227)]
 
 
  > teleport object to another location
@@ -1443,7 +1443,7 @@ func(self)
   switch is set, <target location> is ignored.
   Note that the only way to retrieve
   an object from a None location is by direct #dbref
-  reference.
+  reference. A puppeted object cannot be moved to None.
 
  > Teleports an object somewhere. If no object is given, you yourself
  > is teleported to the target location.     
@@ -1467,7 +1467,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTeleport.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2253)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2257)]
 
 ```python
 func(self)

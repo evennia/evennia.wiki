@@ -58,7 +58,7 @@ necessary to easily be able to delete connections on the fly).
 -------------------
 
 ## ChannelDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L551)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L569)]
 
 
  > This is the basis of a comm channel, only implementing
@@ -366,7 +366,7 @@ all(self)
   may be a mix of Players and Objects!
 
 ### SubscriptionHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L541)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L559)]
 
 ```python
 clear(self)
@@ -393,6 +393,19 @@ has(self, entity)
 #### Returns:
  - **subscriber** (Player, Object or None):  The given
   subscriber.
+
+### SubscriptionHandler.online
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L541)]
+
+```python
+online(self)
+```
+
+
+ > Get all online players from our cache
+#### Returns:
+ - **subscribers** (list):  Subscribers who are online or
+  are puppeted by an online player.
 
 ### SubscriptionHandler.remove
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L505)]

@@ -4,8 +4,9 @@
 
 ## A-Z
 
-There are 117 entries in the wiki.
+There are 121 entries in the wiki.
 
+- [Add a simple new web page](Add-a-simple-new-web-page) - Simple-tutorial-for-getting-going-with-the-web-components-of-evennia
 - [Adding command tutorial](Adding-Command-Tutorial) - First-steps-for-changing-commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes-adding-a-simple-typeclass.
 - [Administrative docs](Administrative-Docs) - Administration-section-index.
@@ -36,9 +37,11 @@ There are 117 entries in the wiki.
 - [Continuous integration](Continuous-Integration) - A page about Continuous integration.
 - [Contributing](Contributing) - How-to-help-out-in-the-development-of-Evennia.
 - [Custom protocols](Custom-Protocols) - Implementing-new-server-protocols-(advanced).
-- [Default command help](Default-Command-Help) - Auto-generated-listr-of-default-Evennia-commands
+- [Debugging](Debugging) - Debugging-code-with-pdb
+- [Default command help](Default-Command-Help) - Auto-generated-list-of-default-Evennia-commands
 - [Default exit errors](Default-Exit-Errors) - A-tutorial-for-changing-what-error-you-get-when-walking-in-a-non-existing-direction.
 - [Developer central](Developer-Central) - Main-hub-for-all-technical-developer-and-coding-information.
+- [Dialogues in events](Dialogues-in-events) - Adding-dialogues-using-the-event-system
 - [Directory overview](Directory-Overview) - Shows-where-everything-is-in-the-codebase.
 - [Dynamic in game map](Dynamic-In-Game-Map) - Tutorial-for-making-a-dynamically-updating-map
 - [Eveditor](EvEditor) - Describes-the-use-of-the-Line-editor
@@ -83,6 +86,7 @@ There are 117 entries in the wiki.
 - [Portal and server](Portal-And-Server) - The-two-processes-that-make-up-the-running-Evennia-server-are-described.
 - [Profiling](Profiling) - A page about Profiling.
 - [Python 3](Python-3) - A page about Python 3.
+- [Python basic introduction](Python-basic-introduction) - A page about Python basic introduction.
 - [Quirks](Quirks) - Some-less-than-intuitive-things-we-know-people-have-trouble-getting-their-heads-around.
 - [Roadmap](Roadmap) - A-tentative-list-of-future-Evennia-milestones
 - [Rss](RSS) - How-to-connect-your-game-to-an-external-RSS-feed.

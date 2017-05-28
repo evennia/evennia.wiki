@@ -58,7 +58,7 @@ Models covered:
 -------------------
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L313)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L307)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -77,7 +77,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
  - **key** (str):  This must be unique.
 
 #### Kwargs:
- - **aliases** (list):  List of alternative (likely shorter) keynames.
+ - **aliases** (list of str):  List of alternative (likely shorter) keynames.
  - **desc** (str):  A description of the channel, for use in listings.
  - **locks** (str):  Lockstring.
  - **keep_log** (bool):  Log channel throughput.
@@ -89,7 +89,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L313)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L307)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -108,7 +108,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
  - **key** (str):  This must be unique.
 
 #### Kwargs:
- - **aliases** (list):  List of alternative (likely shorter) keynames.
+ - **aliases** (list of str):  List of alternative (likely shorter) keynames.
  - **desc** (str):  A description of the channel, for use in listings.
  - **locks** (str):  Lockstring.
  - **keep_log** (bool):  Log channel throughput.
@@ -120,7 +120,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L217)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L212)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None, \
@@ -139,13 +139,14 @@ create_help_entry(key, entrytext, category="General", locks=None, \
  - **entrytext** (str):  The body of te help entry
  - **category** (str, optional):  The help category of the entry.
  - **locks** (str, optional):  A lockstring to restrict access.
+ - **aliases** (list of str):  List of alternative (likely shorter) keynames.
 
 #### Returns:
  - **help** (HelpEntry):  A newly created help entry.
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L260)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -214,7 +215,7 @@ ObjectDB.DoesNotExist: If trying to create an Object with
 
 
 ### create_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L366)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L359)]
 
 ```python
 create_player(key, email, password, typeclass=None, is_superuser=False, \
@@ -228,7 +229,7 @@ create_player(key, email, password, typeclass=None, is_superuser=False, \
  - **key** (str):  The player's name. This should be unique.
  - **email** (str):  Email on valid addr@addr.domain form. This is
   technically required but if set to `None`, an email of
-  `dummy@dummy.com` will be used as a placeholder.
+  `dummy@example.com` will be used as a placeholder.
  - **password** (str):  Password in cleartext.
 
 #### Kwargs:
@@ -249,7 +250,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L132)]
 
 ```python
 create_script(typeclass=None, key=None, obj=None, player=None, locks=None, \
@@ -293,7 +294,7 @@ create_script(typeclass=None, key=None, obj=None, player=None, locks=None, \
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L217)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L212)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None, \
@@ -312,13 +313,14 @@ create_help_entry(key, entrytext, category="General", locks=None, \
  - **entrytext** (str):  The body of te help entry
  - **category** (str, optional):  The help category of the entry.
  - **locks** (str, optional):  A lockstring to restrict access.
+ - **aliases** (list of str):  List of alternative (likely shorter) keynames.
 
 #### Returns:
  - **help** (HelpEntry):  A newly created help entry.
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L260)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -387,7 +389,7 @@ ObjectDB.DoesNotExist: If trying to create an Object with
 
 
 ### create_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L366)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L359)]
 
 ```python
 create_player(key, email, password, typeclass=None, is_superuser=False, \
@@ -401,7 +403,7 @@ create_player(key, email, password, typeclass=None, is_superuser=False, \
  - **key** (str):  The player's name. This should be unique.
  - **email** (str):  Email on valid addr@addr.domain form. This is
   technically required but if set to `None`, an email of
-  `dummy@dummy.com` will be used as a placeholder.
+  `dummy@example.com` will be used as a placeholder.
  - **password** (str):  Password in cleartext.
 
 #### Kwargs:
@@ -422,7 +424,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L132)]
 
 ```python
 create_script(typeclass=None, key=None, obj=None, player=None, locks=None, \
