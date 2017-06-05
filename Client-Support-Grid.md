@@ -29,7 +29,7 @@ Name                   | Version  | Comments
 [Gnome-MUD][18](Unix)  | 0.11.2 | Telnet handshake errors. First (only) attempt at logging in fails.
 [Spyrit][19]           | 0.4 | No MXP, OOB support.
 [JamochaMUD][20]       | 5.2 | Does not support ANSI within MXP text.
-[DuckClient][21](Chrome)| 3.8 | *UNTESTED*
+[DuckClient][21](Chrome)| 4.2 | No MXP support. Displays Telnet Go-Ahead and WILL SUPPRESS-GO-AHEAD as ù character.
 [KildClient][22]       | 2.11.1 | No known issues.
 
 [1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
