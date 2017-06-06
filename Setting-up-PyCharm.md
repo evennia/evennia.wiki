@@ -2,7 +2,7 @@
 
 Install Evennia on your local machine IAW [[Getting Started]].
 
-> If you're new to PyCharm, loading your project is as easy as selecting the Open option when PyCharm starts, and browsing to your project's folder.
+> If you're new to PyCharm, loading your project is as easy as selecting the Open option when PyCharm starts, and browsing to your game's folder.
 
 If you want to be able to examine evennia's code or the scripts inside your virtualenv, you'll need to add them:
 1. Go to File > Open...
