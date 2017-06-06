@@ -1,9 +1,10 @@
 # Directions for setting up PyCharm with Evennia on Windows
 
-1. Install Evennia on your local machine IAW [[Getting Started]].
-1. If you're new to PyCharm, loading your project is as easy as selecting the Open option when PyCharm starts, and browsing to your project's folder.
+Install Evennia on your local machine IAW [[Getting Started]].
 
-If you want to be able to examine evennia's code or the scripts inside your virtualenv, you'll need to add them.
+> If you're new to PyCharm, loading your project is as easy as selecting the Open option when PyCharm starts, and browsing to your project's folder.
+
+If you want to be able to examine evennia's code or the scripts inside your virtualenv, you'll need to add them:
 1. Go to File > Open...
 1. Select the folder (i.e. the evennia root)
 1. Select "Open in current window" and "Add to currently opened projects"
