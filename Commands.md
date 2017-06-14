@@ -94,56 +94,138 @@ Finally, you should always make an informative [doc string](http://www.python.or
 Below is how you define a simple alternative "`smile`" command:
 
 ```python
-    from evennia import Command
+from evennia import Command
     
-    class CmdSmile(Command):
-        """
-        A smile command
+class CmdSmile(Command):
+    """
+    A smile command
     
-        Usage: 
-          smile [at] [<someone>]
-          grin [at] [<someone>] 
+    Usage: 
+      smile [at] [<someone>]
+      grin [at] [<someone>] 
+
+    Smiles to someone in your vicinity or to the room
+    in general.
     
-        Smiles to someone in your vicinity or to the room
-        in general.
-    
-        (This initial string (the __doc__ string)
-        is also used to auto-generate the help 
-        for this command)
-        """ 
+    (This initial string (the __doc__ string)
+    is also used to auto-generate the help 
+    for this command)
+    """ 
       
-        key = "smile"
-        aliases = ["smile at", "grin", "grin at"] 
-        locks = "cmd:all()"
-        help_category = "General"
-      
-        def parse(self):
-            "Very trivial parser" 
-            self.target = self.args.strip() 
-    
-        def func(self):
-            "This actually does things"
-            caller = self.caller
-            if not self.target or self.target == "here":
-                string = "%s smiles." % caller.name
-                caller.location.msg_contents(string, exclude=caller)
-                caller.msg("You smile.")
-            else:
-                target = caller.search(self.target)
-                if not target: 
-                    # caller.search handles error messages
-                    return
-                string = "%s smiles to you." % caller.name
-                target.msg(string)
-                string = "You smile to %s." % target.name
-                caller.msg(string)
-                string = "%s smiles to %s." % (caller.name, target.name)           
-                caller.location.msg_contents(string, exclude=[caller,target])
+    key = "smile"
+    aliases = ["smile at", "grin", "grin at"] 
+    locks = "cmd:all()"
+    help_category = "General"
+
+    def parse(self):
+        "Very trivial parser" 
+        self.target = self.args.strip() 
+
+    def func(self):
+        "This actually does things"
+        caller = self.caller
+        if not self.target or self.target == "here":
+            string = "%s smiles." % caller.name
+            caller.location.msg_contents(string, exclude=caller)
+            caller.msg("You smile.")
+        else:
+            target = caller.search(self.target)
+            if not target: 
+                # caller.search handles error messages
+                return
+            string = "%s smiles to you." % caller.name
+            target.msg(string)
+            string = "You smile to %s." % target.name
+            caller.msg(string)
+            string = "%s smiles to %s." % (caller.name, target.name)           
+            caller.location.msg_contents(string, exclude=[caller,target])
 ```
 
 The power of having commands as classes and to separate `parse()` and `func()` lies in the ability to inherit functionality without having to parse every command individually. For example, as mentioned the default commands all inherit from `MuxCommand`. `MuxCommand` implements its own version of `parse()` that understands all the specifics of MUX-like commands. Almost none of the default commands thus need to implement `parse()` at all, but can assume the incoming string is already split up and parsed in suitable ways by its parent.
 
 Before you can actually use the command in your game, you must now store it within a *command set*. See the [Command Sets](Command-Sets) page. 
+
+## Pauses in commands
+
+A common usage in your commands is to create some delay, waiting for a few seconds before going on.  Evennia running asynchronously, you cannot use `time.sleep()` in your commands.  If you do, the entire game will be frozen for everyone, which isn't often great.  Fortunately, Evennia offers a really quick syntax for making pauses in commands.
+
+In your `func()` method, you can use the `yield` keyword.  This is a Python keyword that will freeze the current execution of your command and wait for more before processing.  Evennia handles this keyword in the command's `func()` method (it won't work anywhere else).
+
+Here's an example of a command using a small pause of five seconds between messages:
+
+```python
+from evennia import Command
+    
+class CmdWait(Command):
+    """
+    A dummy command to show how to wait
+    
+    Usage: 
+      wait
+
+    """ 
+      
+    key = "wait"
+    locks = "cmd:all()"
+    help_category = "General"
+
+    def func(self):
+        """Command execution."""
+        caller = self.caller
+        caller.msg("You begin to wait... just be patient...")
+        yield 5
+        caller.msg("That was some waiting in a command.")
+```
+
+The important line is the `yield 5`.  It will tell Evennia to just stop here and continue to the next line after 5 seconds have passed.  If you add and enter this command, you will see the first message, then nothing will happen during five seconds (you can enter other commands in the mean time if you want), and then you'll see the next message.  You can have a command pausing several times if you want.
+
+> Important note: using the `yield` keyword in your command's `func()` method will not save anything.  If the server reloads when your command is "pausing", it will not resume afterward.  Be careful that you are not freezing the character or player in a way that will not be cleared on reload.
+
+## Asking for user input
+
+The `yield` keyword can also be used to ask for user input.  Again, remember you can't use `raw_input` in your command, for it would freeze Evennia, including all the other connected users.  There's another quick trick for doing this.  It could be used to ask a confirmation in a command.
+
+This time, the `yield` syntax will look a bit different:
+
+```python
+answer = yield("Your question")
+```
+
+Here's a very simple example:
+
+```python
+class CmdConfirm(Command):
+
+    """
+    A dummy command to show confirmation.
+
+    Usage:
+        confirm
+
+    """
+
+    key = "confirm"
+
+    def func(self):
+        answer = yield("Are you sure you want to go on?")
+        if answer == "yes":
+            self.msg("Processing...")
+            # ...
+        else:
+            self.msg("Stop processing.")
+```
+
+This time, when the user enters the 'confirm' command, she will be asked if she wants to go on.  If she enters 'yes' (lowercase), the message "Processing..." will be displayed.  If the user has enters anything else, the message "Stop processing." will be displayed.
+
+It can be worth channging the test a bit to be less restrictive.  Allow uppercase letter YES to work, or a simple "y".
+
+```python
+        answer = yield("Are you sure you want to go on?")
+        if answer.strip().lower() in ("yes", "y"):
+            # ...
+```
+
+> Important note: again, the `yield` keyword does not store anything in the database.  If the user is asked for some information, and the game reloads, the user will have to re-enter the command.  It is not a good idea to use `yield` for important or complex choices, an [EvMenu](https://github.com/evennia/evennia/wiki/EvMenu) might be more appropriate in this case.
 
 ## System commands
 
