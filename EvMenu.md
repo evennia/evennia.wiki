@@ -521,11 +521,10 @@ This describes two ways for asking for simple questions from the user. Using Pyt
 
 ### The `yield` way
 
-In the `func` method of your Commands (only) you can use Python's in-build `yield` command to request input in a similar way to `raw_input`. The syntax is a little special: 
+In the `func` method of your Commands (only) you can use Python's in-build `yield` command to request input in a similar way to `raw_input`. It looks like this: 
+
 ```python
-
-result = yield "Please enter your answer"
-
+result = yield("Please enter your answer:")
 ```
 
 This will send "Please enter your answer" to the Command's `self.caller` and then pause at that point. All other players at the server will be unaffected. Once caller enteres a reply, the code execution will continue and you can do stuff with the `result`. Here is an example:
@@ -535,9 +534,9 @@ from evennia import Command
 class CmdTestInput(Command):
     key = "test"
     def func(self):
-        result = yield "Please enter something:"
+        result = yield("Please enter something:")
         self.caller.msg("You entered %s" % result)
-        result2 = yield "Now enter something else:"
+        result2 = yield("Now enter something else:")
         self.caller.msg("You now entered %s." % result2)
 ```
 
