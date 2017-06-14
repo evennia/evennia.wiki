@@ -519,7 +519,7 @@ Unless you are dealing with a relatively simple dynamic menu, defining menus wit
 
 This describes two ways for asking for simple questions from the user. Using Python's `raw_input` will *not* work in Evennia. `raw_input` will *block* the entire server for *everyone* until that one player has entered their text, which is not what you want.  
 
-### The `yield` way.
+### The `yield` way
 
 In the `func` method of your Commands (only) you can use Python's in-build `yield` command to request input in a similar way to `raw_input`. The syntax is a little special: 
 ```python
@@ -543,9 +543,9 @@ class CmdTestInput(Command):
 
 Using `yield` is simple and intuitive, but it will only access input from `self.caller` and you cannot abort or time out the pause until the player has responded. Under the hood, it is actually just a wrapper calling `get_input` described in the following section. 
 
-### `get_input`
+### The `get_input` way
 
-The evmenu module offers a helper function named `get_input`. This is wrapped by the `yield` statement which is often easier and more intuitive to read. But `get_input` offers more flexibility and power if you need it. While in the same module as `EvMenu`, `get_input` is technically unrelated to it. The `get_input` allows you to ask and receive simple one-line input from the user without launching the full power of a menu to do so. To use, call `get_input` like this: 
+The evmenu module offers a helper function named `get_input`. This is wrapped by the `yield` statement which is often easier and more intuitive to use. But `get_input` offers more flexibility and power if you need it. While in the same module as `EvMenu`, `get_input` is technically unrelated to it. The `get_input` allows you to ask and receive simple one-line input from the user without launching the full power of a menu to do so. To use, call `get_input` like this: 
 
 ```python
 get_input(caller, prompt, callback)
