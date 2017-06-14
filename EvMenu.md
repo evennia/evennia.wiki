@@ -1,4 +1,4 @@
-[](Describes-the-in-build-menu-creation-tool)
+[](Describes-the-built-in-menu-creation-tool)
 
 ## Introduction
 
@@ -521,7 +521,7 @@ This describes two ways for asking for simple questions from the user. Using Pyt
 
 ### The `yield` way
 
-In the `func` method of your Commands (only) you can use Python's in-build `yield` command to request input in a similar way to `raw_input`. It looks like this: 
+In the `func` method of your Commands (only) you can use Python's built-in `yield` command to request input in a similar way to `raw_input`. It looks like this: 
 
 ```python
 result = yield("Please enter your answer:")
