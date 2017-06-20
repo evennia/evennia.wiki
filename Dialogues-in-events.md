@@ -1,5 +1,7 @@
 [](Adding-dialogues-using-the-in-game-Python-system)
 
+- Next tutorial: [adding a voice-operator elevator with events](A-voice-operated-elevator-using-events).
+
 This tutorial will walk you through the steps to create several dialogues with characters, using the [in-game Python system](https://github.com/evennia/evennia/blob/master/evennia/contrib/ingame_python/README.md).  This tutorial assumes the in-game Python system is installed in your game.  If it isn't, you can follow the installation steps given in [the documentation on in-game Python](https://github.com/evennia/evennia/blob/master/evennia/contrib/ingame_python/README.md), and come back on this tutorial once the system is installed.  **You do not need to read** the entire documentation, it's a good reference, but not the easiest way to learn about it.  Hence these tutorials.
 
 The in-game Python system allows to run code on individual objects in some situations.  You don't have to modify the source code to add these features, past the installation.  The entire system makes it easy to add specific features to some objects, but not all.  This is why it can be very useful to create a dialogue system taking advantage of the in-game Python system.
@@ -172,3 +174,5 @@ Notice here that the first lines of dialogue are spoken to the entire room, but 
 - **A:** It's possible but not so easy to do.  Usually, event grouping is set in code, and depends on different games.  However, if it is for some infrequent occurrences, it's easy to do using [chained events](https://github.com/evennia/evennia/blob/master/evennia/contrib/ingame_python/README.md#chained-events).
 - **Q:** is it possible to deploy callbacks on all characters sharing the same prototype?
 - **A:** not out of the box.  This depends on individual settings in code.  One can imagine that all characters of some type would share some events, but this is game-specific.  Rooms of the same zone could share the same events as well.  It is possible to do but requires modification of the source code.
+
+- Next tutorial: [adding a voice-operator elevator with events](A-voice-operated-elevator-using-events).
