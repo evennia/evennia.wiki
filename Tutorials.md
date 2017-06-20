@@ -73,7 +73,7 @@ _Design various game systems and achieve particular effects._
 
 This section contains tutorials linked with contribs.  These contribs can be used in your game, but you'll need to install them explicitly.  They add common features that can earn you time in implementation.
 
-- [Event system: dialogues with characters](Dialogues-in-events).
+- [In-game Python: dialogues with characters](Dialogues-in-events).
 
 ### Web tutorials
 
