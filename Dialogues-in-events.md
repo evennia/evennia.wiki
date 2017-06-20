@@ -1,14 +1,14 @@
-[](Adding-dialogues-using-the-event-system)
+[](Adding-dialogues-using-the-in-game-Python-system)
 
-This tutorial will walk you through the steps to create several dialogues with characters, using the [event system](https://github.com/evennia/evennia/blob/master/evennia/contrib/events/README.md).  This tutorial assumes the event system is installed in your game.  If it isn't the case, you can follow the installation steps given in [the documentation of the event system](https://github.com/evennia/evennia/blob/master/evennia/contrib/events/README.md), and come back on this tutorial once the system is installed.  **You do not need to read** the entire documentation, it's a good reference, but not the easiest way to learn about it.  Hence these tutorials.
+This tutorial will walk you through the steps to create several dialogues with characters, using the [in-game Python system](https://github.com/evennia/evennia/blob/master/evennia/contrib/ingame_python/README.md).  This tutorial assumes the in-game Python system is installed in your game.  If it isn't, you can follow the installation steps given in [the documentation on in-game Python](https://github.com/evennia/evennia/blob/master/evennia/contrib/ingame_python/README.md), and come back on this tutorial once the system is installed.  **You do not need to read** the entire documentation, it's a good reference, but not the easiest way to learn about it.  Hence these tutorials.
 
-The event system allows to run code on individual objects in some situations.  You don't have to modify the source code to add these features, past the installation.  The entire system makes it easy to add specific features to some objects, but not all.  This is why it can be very useful to create a dialogue system taking advantage of the event system.
+The in-game Python system allows to run code on individual objects in some situations.  You don't have to modify the source code to add these features, past the installation.  The entire system makes it easy to add specific features to some objects, but not all.  This is why it can be very useful to create a dialogue system taking advantage of the in-game Python system.
 
 > What will we try to do?
 
 In this tutorial, we are going to create a basic dialogue to have several characters automatically respond to specific messages said by others.
 
-# A first example with a first character
+## A first example with a first character
 
 Let's create a character to begin with.
 
@@ -16,7 +16,7 @@ Let's create a character to begin with.
 
 This will create a merchant in the room where you currently are.  It doesn't have anything, like a description, you can decorate it a bit if you like.
 
-As said above, the event system consists in linking objects with arbitrary code.  This code will be executed in some circumstances.  Here, the circumstance is "when someone says something in the same room", and might be more specific like "when someone says hello".  We'll decide what code to run (we'll actually type the code in-game).  Using the vocabulary of the event system, we'll create a callback: a callback is just a set of lines of code that will run under some conditions.
+As said above, the in-game Python system consists in linking objects with arbitrary code.  This code will be executed in some circumstances.  Here, the circumstance is "when someone says something in the same room", and might be more specific like "when someone says hello".  We'll decide what code to run (we'll actually type the code in-game).  Using the vocabulary of the in-game Python system, we'll create a callback: a callback is just a set of lines of code that will run under some conditions.
 
 You can have an overview of every "conditions" in which callbacks can be created using the `@call` command (short for `@callback`).  You need to give it an object as argument.  Here for instance, we could do:
 
@@ -68,7 +68,7 @@ That's some list of information.  What's most important to us now is:
 
 - The "say" event is called whenever someone else speaks in the room.
 - We can set callbacks to fire when specific keywords are present in the phrase by putting them as additional parameters.  Here we have set this parameter to "hello".  We can have several keywords separated by a comma (we'll see this in more details later).
-- We have three default variables we can use in this callback: `speaker` which contains the character who speaks, `character` which contains the character who's modified by the event system (here, or merchant), and `message` which contains the spoken phrase.
+- We have three default variables we can use in this callback: `speaker` which contains the character who speaks, `character` which contains the character who's modified by the in-game Python system (here, or merchant), and `message` which contains the spoken phrase.
 
 This concept of variables is important.  If it makes things more simple to you, think of them as parameters in a function: they can be used inside of the function body because they have been set when the function was called.
 
@@ -100,15 +100,15 @@ If you say something that doesn't contain "hello", our callback won't execute.
 **In summary**:
 
 1. When we say something in the room, using the "say" command, the "say" event of all characters (except us) is called.
-2. The event system looks at what we have said, and checks whether one of our callbacks in the "say" event contains a keyword that we have spoken.
+2. The in-game Python system looks at what we have said, and checks whether one of our callbacks in the "say" event contains a keyword that we have spoken.
 3. If so, call it, defining the event variables as we have seen.
-4. The callback is then executed as normal Python code.  Here we have called the `msg_contents` method on the character's location (probably a room) to display a message to the entire room.  We have also used mapping to easily display the character's name.  This is not specific to the event system.  If you feel overwhelmed by the code we've used, just shorten it and use something more simple, for instance:
+4. The callback is then executed as normal Python code.  Here we have called the `msg_contents` method on the character's location (probably a room) to display a message to the entire room.  We have also used mapping to easily display the character's name.  This is not specific to the in-game Python system.  If you feel overwhelmed by the code we've used, just shorten it and use something more simple, for instance:
 
 ```python
 speaker.msg("You have said something to me.")
 ```
 
-# The same callback for several keywords
+## The same callback for several keywords
 
 It's easy to create a callback that will be triggered if the sentence contains one of several keywords.
 
@@ -129,7 +129,7 @@ a merchant(#3) says: 'Ho well, trade's fine as long as roads are safe.'
 
 We can set several keywords when adding the callback.  We just need to separate them with commas.
 
-# A longer callback
+## A longer callback
 
 So far, we have only set one line in our callbacks.  Which is useful, but we often need more.  For an entire dialogue, you might want to do a bit more than that.
 
@@ -164,11 +164,11 @@ Notice here that the first lines of dialogue are spoken to the entire room, but 
 - The callbacks are in pure Python, so you can write conditions or loops.
 - You can add in "pauses" between some instructions using chained events.  This tutorial won't describe how to do that however.  You already have a lot to play with.
 
-# Tutorial F.A.Q.
+## Tutorial F.A.Q.
 
 - **Q:** can I create several characters who would answer to specific dialogue?
-- **A:** of course.  Te event system is so powerful because you can set unique code for various objects.  You can have several characters answering to different things.  You can even have different characters in the room answering to greetings.  All callbacks will be executed one after another.
+- **A:** of course.  Te in-game Python system is so powerful because you can set unique code for various objects.  You can have several characters answering to different things.  You can even have different characters in the room answering to greetings.  All callbacks will be executed one after another.
 - **Q:** can I have two characters answering to the same dialogue in exactly the same way?
-- **A:** It's possible but not so easy to do.  Usually, event grouping is set in code, and depends on different games.  However, if it is for some infrequent occurrences, it's easy to do using [chained events](https://github.com/evennia/evennia/blob/master/evennia/contrib/events/README.md#chained-events).
+- **A:** It's possible but not so easy to do.  Usually, event grouping is set in code, and depends on different games.  However, if it is for some infrequent occurrences, it's easy to do using [chained events](https://github.com/evennia/evennia/blob/master/evennia/contrib/ingame_python/README.md#chained-events).
 - **Q:** is it possible to deploy callbacks on all characters sharing the same prototype?
 - **A:** not out of the box.  This depends on individual settings in code.  One can imagine that all characters of some type would share some events, but this is game-specific.  Rooms of the same zone could share the same events as well.  It is possible to do but requires modification of the source code.
