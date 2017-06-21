@@ -320,5 +320,7 @@ Again, you can force our beggar to move and see the message we have just set.  T
 - **A:** no, you can call it right away.  Just leave the third parameter of `call_event` out (it will default to 0, meaning the chained event will be called right away).  This will not create a task.
 - **Q:** can I have chained events calling themselves?
 - **A:** you can.  There's no limitation.  Just be careful, a callback that calls itself, particularly without delay, might be a good recipe for an infinite loop.  However, in some cases, it is useful to have chained events calling themselves, to do the same repeated action every X seconds for instance.
+- **Q:** what if I need several elevators, do I need to copy/paste these callbacks each time?
+- **A:** not advisable.  There are definitely better ways to handle this situation.  One of them is to consider adding the code in the source itself.  Another possibility is to call chained events with the expected behavior, which makes porting code very easy.  This side of chained events will be shown in the next tutorial.
 
 - Previous tutorial: [Adding dialogues in events](Dialogues-in-events)
