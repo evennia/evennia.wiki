@@ -31,7 +31,7 @@ Evennia should now be running and you can connect to it by pointing a web browse
 
 ## Requirements
 
-Any system with Python support should work.
+Any system with Python support should work.We'll describe how to install everything in the following sections.
 - Linux/Unix
 - Windows (2000, XP, Vista, Win7, Win8, Win10)
 - Mac OSX (>=10.5 recommended)
