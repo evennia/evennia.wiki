@@ -93,7 +93,7 @@ A new folder `evennia` will appear containing the Evennia library. If install fa
 evennia --init mygame
 ```
 
-You can [configure Evennia](Server-Conf#settings-file) extensively, for example for using a [different database](Choosing-An-SQL-Server). For now we'll just stick to the defaults though.
+You can [configure Evennia](Server-Conf#settings-file) extensively, for example to use a [different database](Choosing-An-SQL-Server). For now we'll just stick to the defaults though.
 
 ```
 cd mygame
@@ -143,11 +143,11 @@ If install failed with any issues, see [Mac Troubleshooting](#mac-troubleshootin
 evennia --init mygame
 ```
 
-You can [configure Evennia](Server-Conf#settings-file) extensively, for example to use a [different database](Choosing-An-SQL-Server). We'll use the defaults here.
+You can [configure Evennia](Server-Conf#settings-file) extensively, for example to use a [different database](Choosing-An-SQL-Server). We'll go with the defaults here.
 
 ```
 cd mygame
-evennia migrate   (make sure to create a superuser when asked. Email is optional.)
+evennia migrate  # (make sure to create a superuser when asked. Email is optional.)
 evennia start
 ```
 
@@ -196,11 +196,11 @@ If everything went well, Evennia is installed. If the install failed with any is
 evennia --init mygame
 ```
 
-You can [configure Evennia](Server-Conf#settings-file) extensively, for example for using a [different database](Choosing-An-SQL-Server). We'll use the defaults here.
+You can [configure Evennia](Server-Conf#settings-file) extensively, for example to use a [different database](Choosing-An-SQL-Server). We'll go with the defaults here.
 
 ```
 cd mygame
-evennia migrate   (make sure to create a superuser when asked. Email is optional.)
+evennia migrate  # (make sure to create a superuser when asked. Email is optional.)
 evennia start
 ```
 
