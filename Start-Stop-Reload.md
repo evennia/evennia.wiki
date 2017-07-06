@@ -158,7 +158,7 @@ Evennia supplies a bash script for use with the common System V init system (if 
 
 To use the script, do the following: 
 
-1. Copy `bin/unix/evennia-screen.sh` to a temporary place so you can edit it without modifying the original. 
+1. Copy `bin/unix/evennia-screen-initd.sh` to a temporary place so you can edit it without modifying the original. 
 2. Edit the script and change the lines for `SCRIPTPATH` and `USER` to match your setup. `SCRIPTPATH` is the absolute path to your working `evennia-screen.sh` script from the previous section. The `USER` must have access to launching Evennia. It's commonly your own user name but you might also consider creating a separate low-privilege account only for Evennia. *Obs: Never put `USER` to "root", Evennia should never be run as root!*. 
 
 If you have root access on the server, you then do the following, otherwise you need to ask a server admin to them for you:
