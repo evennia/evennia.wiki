@@ -58,7 +58,6 @@ Beyond those properties assigned to all typeclassed objects (see [Typeclasses](T
 - `obj` - an alias for `character`.
 - `name` - an alias for `user.username`
 - `sessions` - an instance of `SessionHandler` managing all connected Sessions (physical connections) this object listens to.  In older versions of Evennia, this was a list.  The so-called session-id (used in many places) is found as a property `sessid` on each Session instance.
-* `SessionHandler` can be found at evennia/server/SessionHandler.py
 - `is_superuser` (bool: True/False) - if this player is a superuser.
 
 Special handlers:
