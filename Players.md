@@ -57,7 +57,7 @@ Beyond those properties assigned to all typeclassed objects (see [Typeclasses](T
 - `user` - a unique link to a `User` Django object, representing the logged-in user.
 - `obj` - an alias for `character`.
 - `name` - an alias for `user.username`
-- `sessions` - an instance of `SessionHandler` managing all connected Sessions (physical connections) this object listens to.  In older versions of Evennia, this was a list.  The so-called session-id (used in many places) is found as a property `sessid` on each Session instance.
+- `sessions` - an instance of [ObjectSessionHandler](https://github.com/evennia/evennia/wiki/evennia.objects.objects#objectsessionhandler) managing all connected Sessions (physical connections) this object listens to (Note: In older versions of Evennia, this was a list). The so-called `session-id` (used in many places) is found as a property `sessid` on each Session instance.
 - `is_superuser` (bool: True/False) - if this player is a superuser.
 
 Special handlers:
