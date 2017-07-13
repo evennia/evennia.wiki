@@ -11,23 +11,30 @@ A django "view" is a normal Python function that django calls to render the HTML
 ```python
 # in mygame/web/story.py
 
-from django.template.loader import get_template
-from django.http import HttpResponse
+from django.shortcuts import render
 
 def storypage(request):
-    template = get_template("story.html")
-    html = template.render()
-    return HttpResponse(html)
+    return render(request, "story.html")
 ```
-
-What the view does is that it loads a template (an HTML file we have not created yet), renders it and return it as an HTTP response. Simple as it can be. 
+This view takes advantage of a shortcut provided to use by Django, _render_. This shortcut gives the template some information from the request, for instance, the game name, and then renders it.
 
 ### The HTML page
 
 We need to find a place where Evennia (and Django) looks for html files (called *templates* in Django parlance). You can specify such places in your settings (see the `TEMPLATES` variable in `default_settings.py` for more info), but here we'll use an existing one. Go to `mygame/template/overrides/website/` and create a page `story.html` there. 
 
 This is not a HTML tutorial, so we'll go simple:
+```html
+{% extends "base.html" %}
+{% block content %}
+    <h1>A story about a tree</h1>
+    <p>
+        This is a story about a tree, a classic tale ...
+    </p>
+{% endblock %}
+```
+Since we've used the _render_ shortcut, Django will allow us to extend our base styles easily.
 
+If you'd rather not take advantage of Evennia's base styles, you can do something like this instead:
 ```html
 <html>
   <body>
@@ -37,6 +44,7 @@ This is not a HTML tutorial, so we'll go simple:
   </body>
 </html>
 ```
+
  
 ### The URL
 
