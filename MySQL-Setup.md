@@ -30,11 +30,11 @@ This describes setting up MySQL (or MariaDB, the OSS clone of MySQL) in Evennia/
 
 ~~To satisfy that last requirement, we will create a new file in server/conf. Name this file db.cnf, and inside of it supply the following text:~~
 
-~~    [client]~~
-~~    database = <Your Database>~~
-~~    user = <Your MySQL User>~~
-~~    password = <Your MySQL User's Password>~~
-~~    default-character-set = utf8~~
+~~[client]~~
+~~database = <Your Database>~~
+~~user = <Your MySQL User>~~
+~~password = <Your MySQL User's Password>~~
+~~default-character-set = utf8~~
 
 __What is above is detailed here because it is detailed in the Django documentation, but a bug we recently found in Django itself makes this method obsolete.__
 
