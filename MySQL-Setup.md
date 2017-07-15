@@ -24,15 +24,13 @@ What you want to put in is the following:
     DATABASES = {
        'default': {
            'ENGINE': 'django.db.backends.mysql',
-           'NAME': 'schemaName',
-           'USER': 'userName',
-           'PASSWORD': 'userPassword',
-           'HOST': 'localhost',  # Or an IP Address that your DB is hosted on
-           'PORT': '3306',
+           'NAME': 'schemaName', # or your particular database or schema name
+           'USER': 'userName', # or your particular user name
+           'PASSWORD': 'userPassword', # or your particular user password
+           'HOST': 'localhost',  # or an IP Address that your DB is hosted on
+           'PORT': '3306', # Or your particular MySQL Port
        }
     }
-
-Replacing the parameters in <> with your own information.
 
 The next step is to now test your MySQL Connection and migrate your schema.
 
