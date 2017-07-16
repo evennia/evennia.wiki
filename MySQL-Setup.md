@@ -8,9 +8,9 @@ This describes setting up MySQL (or MariaDB, the OSS clone of MySQL) in Evennia/
 * Create a new user with: `CREATE USER 'mush'@'localhost' IDENTIFIED BY 'somepassword';`
 * Create a new database for your game with: `CREATE DATABASE my_game_database_name;`
 * Give your new user full write access to that DB: `GRANT ALL PRIVILEGES ON my_game_database_name.* TO 'mush'@'localhost';`
-  * And finally flush the privileges: `FLUSH PRIVILEGES;`
+* And finally flush the privileges: `FLUSH PRIVILEGES;`
 
-## Create Configuration
+## Add configuration to Evennia
 
 In the server/conf/settings.py (or secret_settings.py if you don't want your db info passed around on git repositories, since secret_settings.py is slipped into .gitignore by Evennia's thoughtful development team for you) file add the following code block: (Replacing engine with your chosen engine, or leaving it as the default for mysqldb)
 
