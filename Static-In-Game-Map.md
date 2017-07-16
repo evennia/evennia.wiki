@@ -16,14 +16,14 @@ To simplify development and error-checking we'll break down the work into bite-s
 4. **Map code** - This will link the map to the location so our output looks something like this:
 
     ```
-crossroads(#3)
-↑╚∞╝↑
-≈↑│↑∩  The merger of two roads. To the north looms a mighty castle.
-O─O─O  To the south, the glow of a campfire can be seen. To the east lie
-≈↑│↑∩  the vast mountains and to the west is heard the waves of the sea.
-↑▲O▲↑
-
-Exits: north(#8), east(#9), south(#10), west(#11)
+    crossroads(#3)
+    ↑╚∞╝↑
+    ≈↑│↑∩  The merger of two roads. To the north looms a mighty castle.
+    O─O─O  To the south, the glow of a campfire can be seen. To the east lie
+    ≈↑│↑∩  the vast mountains and to the west is heard the waves of the sea.
+    ↑▲O▲↑
+    
+    Exits: north(#8), east(#9), south(#10), west(#11)
     ```
 
 We will henceforth assume your game folder is name named `mygame` and that you haven't modified the default commands. We will also not be using [Colors](TextTags#colored-text) for our map since they don't show in the documentation wiki.
