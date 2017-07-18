@@ -84,10 +84,15 @@ The text `(pyenv)` should appear next to your prompt to show the virtual environ
 
 ```
 git clone https://github.com/evennia/evennia.git
+```
+A new folder `evennia` will appear containing the Evennia library.
+
+Next, install Evennia into your pyenv:
+```
 pip install -e evennia
 ```
+If install failed with any issues, see [Linux Troubleshooting](#linux-troubleshooting).
 
-A new folder `evennia` will appear containing the Evennia library. If install failed with any issues, see [Linux Troubleshooting](#linux-troubleshooting).
 Next we'll start our new game, here called "mygame", which will create yet another new folder where you will be creating your new game:
 
 ```
@@ -149,10 +154,16 @@ The text `(pyenv)` should appear next to your prompt to show the virtual environ
 
 ```
 git clone https://github.com/evennia/evennia.git
+```
+This will create a new folder 'evennia', with the Evennia source.
+
+Next, install Evennia to your pyenv:
+```
 pip install -e evennia
 ```
+If install failed with any issues, see [Mac Troubleshooting](#mac-troubleshooting). 
 
-If install failed with any issues, see [Mac Troubleshooting](#mac-troubleshooting). Next we'll start our new game. We'll call it "mygame" here. This creates a new folder where you will be creating your new game:
+Next we'll start our new game. We'll call it "mygame" here. This creates a new folder where you will be creating your new game:
 
 ```
 evennia --init mygame
@@ -215,6 +226,11 @@ The text `(pyenv)` should appear next to your prompt to show the virtual environ
 
 ```
 git clone https://github.com/evennia/evennia.git
+```
+This will create a new folder 'evennia' containing the Evennia library.
+
+Next, install Evennia to your pyenv:
+```
 pip install -e evennia
 ```
 
