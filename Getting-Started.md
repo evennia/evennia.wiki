@@ -104,8 +104,7 @@ Your final folder structure should look like this:
 ./muddev
     pyenv/
     evennia/
-    mygame/
-        your_game_here
+    mygame/        
 ```
 When you wish to work on your game, don't forget to run
 ```
@@ -175,7 +174,6 @@ Your final folder structure should look like this:
     pyenv/
     evennia/
     mygame/
-        your_game_here
 ```
 When you wish to work on your game, don't forget to run
 ```
@@ -245,8 +243,7 @@ Your final folder structure should look like this:
 path\to\muddev
     pyenv\
     evennia\
-    mygame\
-        your_game_here
+    mygame\        
 ```
 When you wish to work on your game, don't forget to run
 ```
