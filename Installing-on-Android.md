@@ -1,11 +1,4 @@
-# Prerequisites and Warnings
-There is no guarantee this tutorial won't cause your device harm - You will be installing an app from the Play Store, and of course, these apps are vetted, but you will be running a full server on your phone. In some unknown way, Evennia may be vulnerable, or one of the libraries Evennia uses may have a flaw that allows an attacker access to your files.
-
-Having said that, this is very unlikely and applies on any platform as well.
-This tutorial does not require a rooted device - the app we will be using installs a "full" version of linux.
-
-***
-## First Steps
+# First Steps
 The first thing to do is install a terminal emulator that allows a "full" version of linux to be run.
 Android actually is essentially running on top of linux, and with a rooted phone, you may be able to skip this step.
 
