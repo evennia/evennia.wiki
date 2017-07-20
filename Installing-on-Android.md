@@ -115,8 +115,14 @@ $ cd ~/projects/mud_dev && source pyenv/bin/activate
 
 You may wish to look at the [Linux Instructions](https://github.com/evennia/evennia/wiki/Getting-Started#linux-install) for more.
 
+## Caveats
+
+- Android's os module doesn't support certain functions - in particular getloadavg. Thusly, running the command @server in-game will throw an exception. So far, there is no fix for this problem.
+- As you might expect, performance is not amazing.
+- Android is fairly aggressive about memory handling, and you may find that your server process is killed if your phone is heavily taxed. Termux seems to keep a notification up to discourage this.
+
 ## Troubleshooting
-There are no known problems with this process - As time goes by and errors are reported, this section will be added to.
+As time goes by and errors are reported, this section will be added to.
 
 Some steps to try anyway:
 * Make sure your packages are up-to-date, try running `pkg update && pkg upgrade -y`
