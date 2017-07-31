@@ -263,6 +263,7 @@ Place this below the class variables in your `CmdGive` class (or similar, and be
 
 ## Store last used session IP address
 If a user has already logged out of an Evennia "player" account and staff needs to ban that site (instead of the user) with `@ban/ip`, staff would normally have to review the console/log.  To handle it in-game, one approach is to write the IP from the last session onto the "player" account object.
+`typeclasses/players.py`
 ```python
     def at_post_login(self):
         super(Player, self).at_post_login()
