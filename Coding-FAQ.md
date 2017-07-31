@@ -11,7 +11,7 @@
 [Automatically updating code when reloading](#automatically-updating-code-when-reloading)  
 [Changing all exit messages](#changing-all-exit-messages)  
 [Add parsing with the "to" delimiter](#add-parsing-with-the-to-delimiter)
-
+[Store last used session IP address](#store-last-used-session-ip-address)
 
 ## Removing default commands
 **Q:** How does one *remove* (not replace) e.g. the default `get` [Command](Commands) from the Character [Command Set](CmdSets)?
@@ -261,7 +261,7 @@ seems unnatural or inflexible to you, this additional parsing step to your comma
 
 Place this below the class variables in your `CmdGive` class (or similar, and be sure to edit `super` appropriately), and above the `def func` function section of your command. to *add* the parsing feature to split on " to ".  This technique can be applied to other commands, such as `CmdTeleport`.
 
-## Save last used session IP address on "player" account object at disconnect
+## Store last used session IP address
 If a user has already logged out of an Evennia "player" account and staff needs to ban that site (instead of the user) with `@ban/ip`, staff would normally have to review the console/log.  To handle it in-game, one approach is to write the IP from the last session onto the "player" account object.
 ```python
     def at_disconnect(self):
@@ -276,8 +276,9 @@ Adding timestamp for logout time and appending to a list to keep the last N logi
         do_not_exceed = 24  # Keep the last dozen entries
         if not self.db.lastsite:
            self.db.lastsite = []
-        self.db.lastsite = self.db.lastsite.insert(0, (self.sessions.all()[-1].address, int(time.time()))
-        if len(self.db.lastsite) > max_entries:
+        self.db.lastsite = self.db.lastsite.insert(0, (self.sessions.all()[-1].address,
+                                                      int(time.time())))
+        if len(self.db.lastsite) > do_not_exceed:
             self.db.lastsite.pop()
 ```
 This only stores the data. You may want to interface the `@ban` command or make a menu-driven viewer for staff to browse the list and display how long ago the login occurred.
