@@ -275,7 +275,7 @@ Adding timestamp for login time and appending to a list to keep the last N login
     def at_post_login(self):
         super(Player, self).at_post_login()
         do_not_exceed = 24  # Keep the last dozen entries
-        session = self.sessions.all()[-1]
+        session = self.sessions.all()[-1]  # Most recent session
         if not self.db.lastsite:
            self.db.lastsite = []
         self.db.lastsite = self.db.lastsite.insert(0, (session.address,
