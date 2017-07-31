@@ -10,7 +10,7 @@
 [Select Command based on a condition](#select-command-based-on-a-condition)  
 [Automatically updating code when reloading](#automatically-updating-code-when-reloading)  
 [Changing all exit messages](#changing-all-exit-messages)  
-[Add parsing with the "to" delimiter](#add-parsing-with-the-to-delimiter)
+[Add parsing with the "to" delimiter](#add-parsing-with-the-to-delimiter)  
 [Store last used session IP address](#store-last-used-session-ip-address)
 
 ## Removing default commands
