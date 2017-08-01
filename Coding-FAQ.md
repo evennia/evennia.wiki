@@ -271,11 +271,11 @@ If a user has already logged out of an Evennia "player" account and staff needs 
 ```
 Adding timestamp for login time and appending to a list to keep the last N login IP addresses and timestamps is possible, also.  Additionally, if you don't want the list to grow beyond a `do_not_exceed` length, conditionally pop a value after you've added it, if the length has grown too long.
 
-**NOTE:** You'll need to add `import time` to generate the logout timestamp.
+**NOTE:** You'll need to add `import time` to generate the login timestamp.
 ```python
     def at_post_login(self):
         super(Player, self).at_post_login()
-        do_not_exceed = 24  # Keep the last dozen entries
+        do_not_exceed = 24  # Keep the last two dozen entries
         session = self.sessions.all()[-1]  # Most recent session
         if not self.db.lastsite:
            self.db.lastsite = []
