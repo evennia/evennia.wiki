@@ -2,11 +2,30 @@
 
 An Evennia *Session* represents one single established connection to the server. Depending on the Evennia session, it is possible for a person to connect multiple times, for example using different clients in multiple windows. Each such connection is represented by a session object. 
 
-A session object has its own [cmdset](command-sets), usually the "unloggedin" cmdset. This is what is used to show the login screen and to handle commands to create a new account (or [Player](Players) in evennia lingo) read initial help and to log into the game with an existing account. 
+A session object has its own [cmdset](command-sets), usually the "unloggedin" cmdset. This is what is used to show the login screen and to handle commands to create a new account (or [Player](Players) in evennia lingo) read initial help and to log into the game with an existing account. A session object can either be "logged in" or not.  Logged in means that the user has authenticated. When this happens the session is associated with a Player object (which is what holds account-centric stuff). The player can then in turn puppet any number of objects/characters. 
 
-> Warning: A Session is not *persistent* - it is not a typeclass and has no connection to the database. The Session will go away when a user disconnects and you will lose any custom data on it if the server reloads. The `.db` handler on Sessions is there to present a uniform API (so you can assume `.db` exists even if you don't know if you receive an Object or a Session), but this is just an alias to `.ndb`. So don't store any data on Sessions that you can't afford to lose in a reload. You have been warned.
+> Warning: A Session is not *persistent* - it is not a [Typeclass](Typeclasses) and has no connection to the database. The Session will go away when a user disconnects and you will lose any custom data on it if the server reloads. The `.db` handler on Sessions is there to present a uniform API (so you can assume `.db` exists even if you don't know if you receive an Object or a Session), but this is just an alias to `.ndb`. So don't store any data on Sessions that you can't afford to lose in a reload. You have been warned.
 
-A session object can either be "logged in" or not. Logged in means that the user has authenticated. When this happens the session is associated with a Player object (which is what holds account-centric stuff). The player can then in turn puppet any number of objects/characters. 
+## Properties on Sessions
+
+Here are some important properties available on (Server-)Sessions
+
+- `sessid` - The unique session-id. This is an integer starting from 1.
+- `address` - The connected client's address. Different protocols give different information here.
+- `logged_in` - `True` if the user authenticated to this session.
+- `player` - The [Player](Players) this Session is attached to. If not logged in yet, this is `None`. 
+- `puppet` - The [Character/Object](Objects) currently puppeted by this Player/Session combo. If not logged in or in OOC mode, this is `None`. 
+- `ndb` - The [Non-persistent Attribute](Attributes) handler.
+- `db` - As noted above, Sessions don't have regular Attributes. This is an alias to `ndb`.
+- `cmdset` - The Session's [CmdSetHandler](Command-Sets)
+
+Session statistics are mainly used internally by Evennia.
+
+- `conn_time` - How long this Session has been connected
+- `cmd_last` - Last active time stamp. This will be reset by sending `idle` keepalives.
+- `cmd_last_visible` - last active time stamp. This ignores `idle` keepalives and representes the last time this session was truly visibly active.
+- `cmd_total` - Total number of Commands passed through this Session.
+
 
 ## Multisession mode
 
