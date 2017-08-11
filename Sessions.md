@@ -15,7 +15,7 @@ The number of sessions possible to connect to a given player at the same time an
 * `MULTISESSION_MODE=0`: One session per player. When connecting with a new session the old one is disconneted. This is the default mode and emulates many classic mud code bases.
 * `MULTISESSION_MODE=1`: Many sessions per player, input from each session is treated identically. This means that you could use any number of different clients to input something and all would see the same result back.
 * `MULTISESSION_MODE=2`: Many sessions per player, one character per session. This is the multi-playing mode where each session may, through one player account, individually puppet its own object/character without affecting what happens in other sessions. 
-* `MULTIPLAYER_MODE=3`: Many sessions per player *and* character. This is the full multi-puppeting mode, where multiple sessions may not only connect to the player account but multiple sessions may also puppet a single character at the same time. Tt is a multi-session version of mode 1. This allows multiplaying of many characters from any number of clients at once. 
+* `MULTISESSION_MODE=3`: Many sessions per player *and* character. This is the full multi-puppeting mode, where multiple sessions may not only connect to the player account but multiple sessions may also puppet a single character at the same time. Tt is a multi-session version of mode 1. This allows multiplaying of many characters from any number of clients at once. 
 
 ## Returning data to the session
 
