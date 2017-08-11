@@ -4,7 +4,7 @@ An Evennia *Session* represents one single established connection to the server.
 
 A session object has its own [cmdset](command-sets), usually the "unloggedin" cmdset. This is what is used to show the login screen and to handle commands to create a new account (or [Player](Players) in evennia lingo) read initial help and to log into the game with an existing account. 
 
-> Warning: A Session is not *persistent* - it is not a typeclass and has no connection to the database. The Session will go away when a user disconnects and you will lose any custom data on it if the server reloads. The `.db` handler on Sessions is there to present a uniform API, but if you were to read its doc you'll find it's actually just an alias to `.ndb`. So don't store any data on Sessions that you can't afford to lose in a reload. You have been warned.
+> Warning: A Session is not *persistent* - it is not a typeclass and has no connection to the database. The Session will go away when a user disconnects and you will lose any custom data on it if the server reloads. The `.db` handler on Sessions is there to present a uniform API (so you can assume `.db` exists even if the object you receive is a Session), but this is just an alias to `.ndb`. So don't store any data on Sessions that you can't afford to lose in a reload. You have been warned.
 
 A session object can either be "logged in" or not. Logged in means that the user has authenticated. When this happens the session is associated with a Player object (which is what holds account-centric stuff). The player can then in turn puppet any number of objects/characters. 
 
@@ -15,7 +15,7 @@ The number of sessions possible to connect to a given player at the same time an
 * `MULTISESSION_MODE=0`: One session per player. When connecting with a new session the old one is disconneted. This is the default mode and emulates many classic mud code bases.
 * `MULTISESSION_MODE=1`: Many sessions per player, input from each session is treated identically. This means that you could use any number of different clients to input something and all would see the same result back.
 * `MULTISESSION_MODE=2`: Many sessions per player, one character per session. This is the multi-playing mode where each session may, through one player account, individually puppet its own object/character without affecting what happens in other sessions. 
-* `MULTISESSION_MODE=3`: Many sessions per player *and* character. This is the full multi-puppeting mode, where multiple sessions may not only connect to the player account but multiple sessions may also puppet a single character at the same time. Tt is a multi-session version of mode 1. This allows multiplaying of many characters from any number of clients at once. 
+* `MULTISESSION_MODE=3`: Many sessions per player *and* character. This is the full multi-puppeting mode, where multiple sessions may not only connect to the player account but multiple sessions may also puppet a single character at the same time. It is a multi-session version of mode 1. This allows multiplaying of many characters from any number of clients at once. 
 
 ## Returning data to the session
 
