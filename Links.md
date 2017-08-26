@@ -29,6 +29,7 @@
 
 *Let us know if you don't find your project here!*
 
+- [Discord Evennia channel](https://discord.gg/NecFePw] - This is a Discord channel with a bridge to the official Evennia IRC channel.
 - [Paxboards](https://github.com/aurorachain/paxboards) - Evennia bulletin board system (parallel telnet/web)
 - [EvCast video series](https://www.youtube.com/playlist?list=PLyYMNttpc-SX1hvaqlUNmcxrhmM64pQXl) - Tutorial videos explaining installing Evennia, basic Python etc. 
 - [Evennia-docker](https://github.com/gtaylor/evennia-docker) - Evennia in a [Docker container](https://www.docker.com/) for quick install and deployment in just a few commands.
