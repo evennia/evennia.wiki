@@ -68,6 +68,7 @@
 - [Lost Garden](http://www.lostgarden.com/) - A game development blog with long and interesting articles (not MUD-specific)
 - [What Games Are](http://whatgamesare.com/) - A blog about general game design (not MUD-specific)
 - [The Alexandrian](http://thealexandrian.net/) - A blog about tabletop roleplaying and board games, but with lots of general discussion about rule systems and game balance that could be applicable also for MUDs.
+- [Raph Koster's laws of game design](https://www.raphkoster.com/games/laws-of-online-world-design/the-laws-of-online-world-design/) - thought-provoking guidelines and things to think about when designing a virtual multiplayer world (Raph is known for *Ultima Online* among other things).
 
 ### Literature
 
