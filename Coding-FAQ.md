@@ -155,11 +155,10 @@ def at_server_reload_stop():
     This is called only time the server stops before a reload.
     """
     print "Pulling from the game repository..."
-    process = subprocess.Popen(["git", "pull"], shell=False)
-    process.wait()
+    process = subprocess.call(["git", "pull"], shell=False)
 ```
 
-That's all.  We call `subprocess` to execute a shell command (that code works on Windows and Linux, assuming the current directory is your game directory, which is probably the case when you run Evennia).  We wait for the process to complete, because otherwise, Evennia would reload on partially-modified code, which would be problematic.
+That's all.  We call `subprocess` to execute a shell command (that code works on Windows and Linux, assuming the current directory is your game directory, which is probably the case when you run Evennia).  `call` waits for the process to complete, because otherwise, Evennia would reload on partially-modified code, which would be problematic.
 
 Now, when you enter `@reload` on your development server, the game repository is updated from the configured remote repository (Github, for instance).  Your development cycle could resemble something like:
 
