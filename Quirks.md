@@ -50,10 +50,12 @@ A common confusing error for new developers is finding that one or more objects 
 
 ### Known upstream bugs
 
-There is currently (Autumn 2016) a bug in the `zope.interface` installer on some Linux Ubuntu distributions (notably Ubuntu 16.04 LTS). Zope is a dependency of Twisted. The error manifests in the server not starting with an error that `zope.interface` is not found even though `pip list` shows it's installed. The reason is a missing empty `__init__.py` file at the root of the zope package. If the virtualenv is named "pyenv" as suggested in the [Getting Started](Getting-Started) instructions, use the following command to fix it: 
+- There is currently (Autumn 2017) a bug in the `zope.interface` installer on some Linux Ubuntu distributions (notably Ubuntu 16.04 LTS). Zope is a dependency of Twisted. The error manifests in the server not starting with an error that `zope.interface` is not found even though `pip list` shows it's installed. The reason is a missing empty `__init__.py` file at the root of the zope package. If the virtualenv is named "pyenv" as suggested in the [Getting Started](Getting-Started) instructions, use the following command to fix it: 
 
-```shell
-touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py
-```
+    ```shell
+    touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py
+    ```
 
-This will create the missing file and things should henceforth work correctly.
+    This will create the missing file and things should henceforth work correctly.
+
+- There is an issue with Python3-style syntax and older Python2 versions. If you run into errors like `SyntaxError: unqualified exec is not allowed in function 'call' it contains a nested function with free variables (scripts.py, line 448)` when running e.g. the In-Game-Python contrib, you need to update to the latest Python version (`2.7.13` at the time of writing).
