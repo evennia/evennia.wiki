@@ -15,7 +15,7 @@
 *If your game is online, please consider adding it to the [Evennia game index](http://games.evennia.com) instead!*
 
 
-- [Encarnia](https://github.com/whitehorse-io/encarnia) - An open-source game dir for Evennia with things like races, combat etc. [Summary here](https://www.reddit.com/r/MUD/comments/6z6s3j/encarnia_an_evennia_python_mud_code_base_with/).
+- [Encarnia sources](https://github.com/whitehorse-io/encarnia) - An open-source game dir for Evennia with things like races, combat etc. [Summary here](https://www.reddit.com/r/MUD/comments/6z6s3j/encarnia_an_evennia_python_mud_code_base_with/).
 - [The world of Cool battles](http://wcb.battlestudio.com/) - Open to try out! A fun combat-arena oriented Evennia game, code also available on github.
 - [ArxMUSH](http://play.arxmush.org/) - A comprehensive and large MUSH done in Evennia
 - [Nalvia](http://nalvia.net) - Open to try out! Telnet to `game.nalvia.net`, port `8000` (no webclient at this time)
