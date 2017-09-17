@@ -81,7 +81,7 @@ commands work can be found in the documentation for [Commands](Commands).
 - [allcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-allcom-cmdallcom) - perform admin operations on all channels
 - [command](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-command-objmanipcommand) - This is a parent class for some of the defining objmanip commands
 - [connect](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-connect-cmdunconnectedconnect) - connect to the game
-- [create](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdunconnectedcreate) - create a new account account
+- [create](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdunconnectedcreate) - create a new player account
 - [delcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-delcom-cmddelcom) - remove a channel alias and/or unsubscribe from channel
 - [drop](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop) - drop something
 - [get](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget) - pick up something
@@ -2568,13 +2568,13 @@ Belongs to the [cmdset](Command-Sets) DefaultUnloggedin ([UnloggedinCmdSet](http
 - `__doc__` string ([auto-help](Help-System)):
 
 ```
-    create a new account account
+    create a new player account
 
     Usage (at login screen):
       create <accountname> <password>
       create "account name" "pass word"
 
-    This creates a new account account.
+    This creates a new player account.
 
     If you have spaces in your name, enclose it in double quotes.
 ```
