@@ -36,12 +36,12 @@ Apart from the main `settings.py` file,
 
 - `at_initial_setup.py` - this allows you to add a custom startup method to be called (only) the very first time Evennia starts (at the same time as user #1 and Limbo is created). It can be made to start your own global scripts or set up other system/world-related things your game needs to have running from the start.
 - `at_server_startstop.py` - this module contains two functions that Evennia will call every time the Server starts and stops respectively - this includes stopping due to reloading and resetting as well as shutting down completely. It's a useful place to put custom startup code for handlers and other things that must run in your game but which has no database persistence.
-- `connection_screens.py` - all global string variables in this module are interpreted by Evennia as a greeting screen to show when a Player first connects. If more than one string variable is present in the module a random one will be picked.
+- `connection_screens.py` - all global string variables in this module are interpreted by Evennia as a greeting screen to show when an Account first connects. If more than one string variable is present in the module a random one will be picked.
 - `inlinefuncs.py` - this is where you can define custom [Inline functions](TextTags#inlinefuncs).
 - `inputfuncs.py` - this is where you define custom [Input functions](InputFuncs) to handle data from the client.
 - `lockfuncs.py` - this is one of many possible modules to hold your own "safe" *lock functions* to make available to Evennia's [Locks](Locks).
 - `mssp.py` - this holds meta information about your game. It is used by MUD search engines (which you often have to register with) in order to display what kind of game you are running along with
-    statistics such as number of online players and online status.
+    statistics such as number of online accounts and online status.
 - `oobfuncs.py` - in here you can define custom [OOB functions](OOB).
 - `portal_services_plugin.py` - this allows for adding your own custom services/protocols to the Portal. It must define one particular function that will be called by Evennia at startup. There can be any number of service plugin modules, all will be imported and used if defined. More info can be found [here](http://code.google.com/p/evennia/wiki/SessionProtocols#Adding_custom_Protocols).
 - `server_services_plugin.py` - this is equivalent to the previous one, but used for adding new services to the Server instead. More info can be found [here](http://code.google.com/p/evennia/wiki/SessionProtocols#Adding_custom_Protocols).
@@ -53,5 +53,5 @@ Some other Evennia systems can be customized by plugin modules but has no explic
 
 ## ServerConf
 
-There is a special database model called `ServerConf` that stores server internal data and settings such as current player count (for interfacing with the webserver), startup status and many other things.  It's rarely of use outside the server core itself but may be good to
+There is a special database model called `ServerConf` that stores server internal data and settings such as current account count (for interfacing with the webserver), startup status and many other things.  It's rarely of use outside the server core itself but may be good to
 know about if you are an Evennia developer. 

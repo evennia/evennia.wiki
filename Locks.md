@@ -1,6 +1,6 @@
 [](How-to-check-for-access-and-define-what-gives-access-or-not.)
 
-For most games it is a good idea to restrict what people can do. In Evennia such restrictions are applied and checked by something called *locks*. All Evennia entities ([Commands](commands), [Objects](objects), [Scripts](scripts), [Players](players), [Help System](help-system), [messages](Communications#Msg) and [channels](Communications#Channels)) are accessed through locks. 
+For most games it is a good idea to restrict what people can do. In Evennia such restrictions are applied and checked by something called *locks*. All Evennia entities ([Commands](commands), [Objects](objects), [Scripts](scripts), [Accounts](accounts), [Help System](help-system), [messages](Communications#Msg) and [channels](Communications#Channels)) are accessed through locks. 
 
 A lock can be thought of as an "access rule" restricting a particular use of an Evennia entity.  Whenever another entity wants that kind of access the lock will analyze that entity in different ways to determine if access should be granted or not. Evennia implements a "lockdown" philosophy - all entities are inaccessible unless you explicitly define a lock that allows some or full access. 
 
@@ -81,12 +81,12 @@ Below are the access_types checked by the default commandset.
 - [Exits](Objects#Exits): 
  - Same as for Objects 
  - `traverse` - who may pass the exit.
-- [Players](Players):
- - `examine` - who may examine the player's properties.
- - `delete` - who may delete the player.
- - `edit` - who may edit the player's attributes and properties.
- - `msg` - who may send messages to the player.
- - `boot` - who may boot the player.
+- [Accounts](Accounts):
+ - `examine` - who may examine the account's properties.
+ - `delete` - who may delete the account.
+ - `edit` - who may edit the account's attributes and properties.
+ - `msg` - who may send messages to the account.
+ - `boot` - who may boot the account.
 - [Attributes](Attributes): (only checked by `obj.secure_attr`)
  - `attrread` - see/access attribute
  - `attredit` - change/delete attribute
@@ -120,7 +120,7 @@ A lock function must always accept at least two arguments - the *accessing objec
 
 - `true()/all()` - give access to everyone
 - `false()/none()/superuser()` - give access to none. Superusers bypass the check entirely and are thus the only ones who will pass this check.
-- `perm(perm)` - this tries to match a given `permission` property, on a Player firsthand, on a Character second. See [below](Locks#Permissions).
+- `perm(perm)` - this tries to match a given `permission` property, on an Account firsthand, on a Character second. See [below](Locks#Permissions).
 - `perm_above(perm)` - like `perm` but requires a "higher" permission level than the one given.
 - `id(num)/dbref(num)` - checks so the access_object has a certain dbref/id.
 - `attr(attrname)` - checks if a certain [Attribute](Attributes) exists on accessing_object.
@@ -129,7 +129,7 @@ A lock function must always accept at least two arguments - the *accessing objec
 - `attr_ge, attr_lt, attr_le, attr_ne` - corresponding for `>=`, `<`, `<=` and `!=`.
 - `holds(objid)` - checks so the accessing objects contains an object of given name or dbref.
 - `inside()` - checks so the accessing object is inside the accessed object (the inverse of `holds()`).
-- `pperm(perm)`, `pid(num)/pdbref(num)` - same as `perm`, `id/dbref` but always looks for permissions and dbrefs of *Players*, not on Characters.
+- `pperm(perm)`, `pid(num)/pdbref(num)` - same as `perm`, `id/dbref` but always looks for permissions and dbrefs of *Accounts*, not on Characters.
 - `serversetting(settingname, value)` - Only returns True if Evennia has a given setting or a setting set to a given value. 
 
 ## Checking simple strings
@@ -147,11 +147,11 @@ Note here that the `access_type` can be left to a dummy value since this method 
 
 ## Default locks
 
-Evennia sets up a few basic locks on all new objects and players (if we didn't, noone would have any access to anything from the start).  This is all defined in the root [Typeclasses](Typeclasses) of the respective entity, in the hook method `basetype_setup()` (which you usually don't want to edit unless you want to change how basic stuff like rooms and exits store their internal variables). This is called once, before `at_object_creation`, so just put them in the latter method on your child object to change the default. Also creation commands like `@create` changes the locks of objects you create - for example it sets the `control` lock_type so as to allow you, its creator, to control and delete the object.
+Evennia sets up a few basic locks on all new objects and accounts (if we didn't, noone would have any access to anything from the start).  This is all defined in the root [Typeclasses](Typeclasses) of the respective entity, in the hook method `basetype_setup()` (which you usually don't want to edit unless you want to change how basic stuff like rooms and exits store their internal variables). This is called once, before `at_object_creation`, so just put them in the latter method on your child object to change the default. Also creation commands like `@create` changes the locks of objects you create - for example it sets the `control` lock_type so as to allow you, its creator, to control and delete the object.
 
 # Permissions
 
-A *permission* is simply a list of text strings stored  in the handler `permissions` on `Objects` and `Players`. Permissions can be used as a convenient way to structure access levels and hierarchies. It is set by the `@perm` command. Permissions are especially handled by the `perm()` and `pperm()` lock functions listed above. 
+A *permission* is simply a list of text strings stored  in the handler `permissions` on `Objects` and `Accounts`. Permissions can be used as a convenient way to structure access levels and hierarchies. It is set by the `@perm` command. Permissions are especially handled by the `perm()` and `pperm()` lock functions listed above. 
 
 Let's say we have a `red_key` object. We also have red chests that we want to unlock with this key. 
 
@@ -175,44 +175,44 @@ Finally we need to actually check this lock somehow. Let's say the chest has an 
         return 
 ```
 
-All new players are given a default set of permissions defined by `settings.PERMISSION_PLAYER_DEFAULT`.
+All new accounts are given a default set of permissions defined by `settings.PERMISSION_ACCOUNT_DEFAULT`.
 
 Selected permission strings can be organized in a *permission hierarchy* by editing the tuple `settings.PERMISSION_HIERARCHY`.  Evennia's default permission hierarchy is as follows:
 
      Immortals        # like superuser but affected by locks
-     Wizards          # can administrate players
+     Wizards          # can administrate accounts
      Builders         # can edit the world
-     PlayerHelpers    # can edit help files
-     Players          # can chat and send tells (default level)
+     AccountHelpers    # can edit help files
+     Accounts          # can chat and send tells (default level)
 
 The main use of this is that if you use the lock function `perm()` mentioned above, a lock check for a particular permission in the hierarchy will *also* grant access to those with *higher* hierarchy access. So if you have the permission "Wizards" you will also pass a lock defined as `perm(Builders)` or any of those levels below "Wizards". 
 
-When doing an access check from an [Object](Objects) or Character, the `perm()` lock function will always first use the permissions of any Player connected to that Object before checking for permissions on the Object. In the case of hierarchical permissions (Wizards, Builders etc), the Player permission will always be used (this stops a Player from escalating their permission by puppeting a high-level Character).  If the permission looked for is not in the hierarchy, an exact match is required, first on the Player and if not found there (or if no Player is connected), then on the Object itself. 
+When doing an access check from an [Object](Objects) or Character, the `perm()` lock function will always first use the permissions of any Account connected to that Object before checking for permissions on the Object. In the case of hierarchical permissions (Wizards, Builders etc), the Account permission will always be used (this stops an Account from escalating their permission by puppeting a high-level Character).  If the permission looked for is not in the hierarchy, an exact match is required, first on the Account and if not found there (or if no Account is connected), then on the Object itself. 
 
-Here is how you use `@perm` to give a player more permissions: 
+Here is how you use `@perm` to give an account more permissions: 
 
-     @perm/player Tommy = Builders
-     @perm/player/del Tommy = Builders # remove it again
+     @perm/account Tommy = Builders
+     @perm/account/del Tommy = Builders # remove it again
 
-Note the use of the `/player` switch. It means you assign the permission to the [Players](Player) Tommy instead of any [Character](Objects) that also happens to be named "Tommy". 
+Note the use of the `/account` switch. It means you assign the permission to the [Accounts](Account) Tommy instead of any [Character](Objects) that also happens to be named "Tommy". 
 
-Putting permissions on the *Player* guarantees that they are kept, *regardless* of which Character they are currently puppeting. This is especially important to remember when assigning permissions from the *hierarchy tree* - as mentioned above, a Player's permissions will overrule that of its character. So to be sure to avoid confusion you should generally put hierarchy permissions on the Player, not on their Characters (but see also [quelling](Locks#Quelling)).
+Putting permissions on the *Account* guarantees that they are kept, *regardless* of which Character they are currently puppeting. This is especially important to remember when assigning permissions from the *hierarchy tree* - as mentioned above, an Account's permissions will overrule that of its character. So to be sure to avoid confusion you should generally put hierarchy permissions on the Account, not on their Characters (but see also [quelling](Locks#Quelling)).
 
-Below is an example of an object without any connected player
+Below is an example of an object without any connected account
 
 ```python
     obj1.permissions = ["Builders", "cool_guy"]
-    obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
+    obj2.locks.add("enter:perm_above(Accounts) and perm(cool_guy)")
     
     obj2.access(obj1, "enter") # this returns True!
 ```
 
-And one example of a puppet with a connected player:
+And one example of a puppet with a connected account:
 
 ```python
-    player.permissions.add("Players")
+    account.permissions.add("Accounts")
     puppet.permissions.add("Builders", "cool_guy")
-    obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
+    obj2.locks.add("enter:perm_above(Accounts) and perm(cool_guy)")
     
     obj2.access(puppet, "enter") # this returns False!
 ```
@@ -223,7 +223,7 @@ There is normally only one *superuser* account and that is the one first created
 
 ## Quelling
 
-The `@quell` command can be used to enforce the `perm()` lockfunc to ignore permissions on the Player and instead use the permissions on the Character only. This can be used e.g. by staff to test out things with a lower permission level. Return to the normal operation with `@unquell`.  Note that quelling will use the smallest of any hierarchical permission on the Player or Character, so one cannot escalate one's Player permission by quelling to a high-permission Character. Also the superuser can quell their powers this way, making them affectable by locks.
+The `@quell` command can be used to enforce the `perm()` lockfunc to ignore permissions on the Account and instead use the permissions on the Character only. This can be used e.g. by staff to test out things with a lower permission level. Return to the normal operation with `@unquell`.  Note that quelling will use the smallest of any hierarchical permission on the Account or Character, so one cannot escalate one's Account permission by quelling to a high-permission Character. Also the superuser can quell their powers this way, making them affectable by locks.
 
 ## More Lock definition examples
 
@@ -237,11 +237,11 @@ This could be called by the `open` command on a "door" object. The check is pass
 
     cmd: perm(Builders)
 
-Evennia's command handler looks for a lock of type `cmd` to determine if a user is allowed to even call upon a particular command or not.  When you define a command, this is the kind of lock you must set. See the default command set for lots of examples. If a character/player don't pass the `cmd` lock type the command will not even appear in their `help` list.
+Evennia's command handler looks for a lock of type `cmd` to determine if a user is allowed to even call upon a particular command or not.  When you define a command, this is the kind of lock you must set. See the default command set for lots of examples. If a character/account don't pass the `cmd` lock type the command will not even appear in their `help` list.
 
     cmd: not perm(no_tell)
 
-"Permissions" can also be used to block users or implement highly specific bans. The above example would be be added as a lock string to the `tell` command. This will allow everyone *not* having the "permission" `no_tell` to use the `tell` command. You could easily give a player the "permission" `no_tell` to disable their use of this particular command henceforth. 
+"Permissions" can also be used to block users or implement highly specific bans. The above example would be be added as a lock string to the `tell` command. This will allow everyone *not* having the "permission" `no_tell` to use the `tell` command. You could easily give an account the "permission" `no_tell` to disable their use of this particular command henceforth. 
 
 
 ```python

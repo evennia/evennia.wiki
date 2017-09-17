@@ -2,7 +2,7 @@
 
 *Typeclasses* form the core of Evennia data storage. It allows Evennia to represent any number of different game entities as Python classes, without having to modify the database schema for every new type. 
 
-In Evennia the most important game entities, [Players](Players), [Objects](Objects), [Scripts](Scripts) and [Channels](Communications#Channels) are all Python classes inheriting, at varying distance, from `evennia.typeclasses.models.TypedObject`.  In the documentation we refer to these objects as being "typeclassed" or even "being a typeclass". 
+In Evennia the most important game entities, [Accounts](Accounts), [Objects](Objects), [Scripts](Scripts) and [Channels](Communications#Channels) are all Python classes inheriting, at varying distance, from `evennia.typeclasses.models.TypedObject`.  In the documentation we refer to these objects as being "typeclassed" or even "being a typeclass". 
 
 This is how the inheritance looks for the typeclasses in Evennia:
 
@@ -10,14 +10,14 @@ This is how the inheritance looks for the typeclasses in Evennia:
                   TypedObject
       _________________|_________________________________
      |                 |                 |               |
-1: PlayerDB        ObjectDB           ScriptDB         ChannelDB   
+1: AccountDB        ObjectDB           ScriptDB         ChannelDB   
      |                 |                 |               |
-2: DefaultPlayer   DefaultObject      DefaultScript    DefaultChannel
+2: DefaultAccount   DefaultObject      DefaultScript    DefaultChannel
      |              DefaultCharacter     |               |
      |              DefaultRoom          |               |
      |              DefaultExit          |               |
      |                 |                 |               |
-3: Player          Object              Script           Channel
+3: Account          Object              Script           Channel
                    Character
                    Room
                    Exit                       
@@ -89,7 +89,7 @@ chair = create_object(Furniture, key="Chair")
 chair = create_object("furniture.Furniture", key="Chair")
 ```
 
-The `create_object` (`create_player`, `create_script` etc) takes the typeclass as its first argument; this can both be the actual class or the python path to the typeclass as found under your game directory. So if your `Furniture` typeclass sits in `mygame/typeclasses/furniture.py`, you could point to it as `typeclasses.furniture.Furniture`. Since Evennia will itself look in `mygame/typeclasses`, you can shorten this even further to just `furniture.Furniture`. The create-functions take a lot of extra keywords allowing you to set things like [Attributes](Attributes) and [Tags](Tags) all in one go. These keywords don't use the `db_*` prefix. This will also automatically save the new instance to the database, so you don't need to call `save()` explicitly. 
+The `create_object` (`create_account`, `create_script` etc) takes the typeclass as its first argument; this can both be the actual class or the python path to the typeclass as found under your game directory. So if your `Furniture` typeclass sits in `mygame/typeclasses/furniture.py`, you could point to it as `typeclasses.furniture.Furniture`. Since Evennia will itself look in `mygame/typeclasses`, you can shorten this even further to just `furniture.Furniture`. The create-functions take a lot of extra keywords allowing you to set things like [Attributes](Attributes) and [Tags](Tags) all in one go. These keywords don't use the `db_*` prefix. This will also automatically save the new instance to the database, so you don't need to call `save()` explicitly. 
 
 ### About typeclass properties
 
@@ -136,11 +136,11 @@ etc.
  - `ndb` (NotDataBase) - a shortcut property to the Non-peristent AttributeHandler. Allows `obj.ndb.attrname = value`
 
  
-Each of the typeclassed entities then extend this list with their own properties. Go to the respective pages for [Objects](Objects), [Scripts](Scripts), [Players](Players) and [Channels](Comms) for more info. It's also recommended that you explore the available entities using [Evennia's flat API](Evennia-API) to explore which properties and methods they have available.
+Each of the typeclassed entities then extend this list with their own properties. Go to the respective pages for [Objects](Objects), [Scripts](Scripts), [Accounts](Accounts) and [Channels](Comms) for more info. It's also recommended that you explore the available entities using [Evennia's flat API](Evennia-API) to explore which properties and methods they have available.
 
 ### Overloading hooks
 
-The way to customize typeclasses is usually to overload *hook methods* on them. Hooks are methods that Evennia call in various situations. An example is the `at_object_creation` hook on `Objects`, which is only called once, the very first time this object is saved to the database.  Other examples are the `at_login` hook of Players and the `at_repeat` hook of Scripts. 
+The way to customize typeclasses is usually to overload *hook methods* on them. Hooks are methods that Evennia call in various situations. An example is the `at_object_creation` hook on `Objects`, which is only called once, the very first time this object is saved to the database.  Other examples are the `at_login` hook of Accounts and the `at_repeat` hook of Scripts. 
 
 ### Querying for typeclasses
 
@@ -228,7 +228,7 @@ The arguments to this method are described [in the API docs here](https://github
 
 *This is considered an advanced section.*
 
-Technically, typeclasses are [Django proxy models](https://docs.djangoproject.com/en/1.7/topics/db/models/#proxy-models).  The only database models that are "real" in the typeclass system (that is, are represented by actual tables in the database) are `PlayerDB`, `ObjectDB`, `ScriptDB` and `ChannelDB` (there are also [Attributes](Attributes) and [Tags](Tags) but they are not typeclasses themselves). All the subclasses of them are "proxies", extending them with Python code without actually modifying the database layout.
+Technically, typeclasses are [Django proxy models](https://docs.djangoproject.com/en/1.7/topics/db/models/#proxy-models).  The only database models that are "real" in the typeclass system (that is, are represented by actual tables in the database) are `AccountDB`, `ObjectDB`, `ScriptDB` and `ChannelDB` (there are also [Attributes](Attributes) and [Tags](Tags) but they are not typeclasses themselves). All the subclasses of them are "proxies", extending them with Python code without actually modifying the database layout.
 
 Evennia modifies Django's proxy model in various ways to allow them to work without any boiler plate (for example you don't need to set the Django "proxy" property in the model `Meta` subclass, Evennia handles this for you using metaclasses). Evennia also makes sure you can query subclasses as well as patches django to allow multiple inheritance from the same base class. 
 

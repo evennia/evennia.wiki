@@ -38,8 +38,8 @@ For this exercise, we've copy-and-pasted from the pallet of special characters u
 
 ```
 ≈≈↑↑↑↑↑∩∩
-≈≈↑╔═╗↑∩∩   Places the player can visit are indicated by "O".
-≈≈↑║O║↑∩∩   Up the top is a castle visitable by the player.
+≈≈↑╔═╗↑∩∩   Places the account can visit are indicated by "O".
+≈≈↑║O║↑∩∩   Up the top is a castle visitable by the account.
 ≈≈↑╚∞╝↑∩∩   To the right is a cottage and to the left the beach.
 ≈≈≈↑│↑∩∩∩   And down the bottom is a camp site with tents.
 ≈≈O─O─O⌂∩   In the center is the starting location, a crossroads
@@ -48,11 +48,11 @@ For this exercise, we've copy-and-pasted from the pallet of special characters u
 ≈≈↑↑▲↑↑∩∩
 ≈≈↑↑↑↑↑∩∩
 ```
-There are many considerations when making a game map depending on the play style and requirements you intend to implement. Here we will display a 5x5 character map of the area surrounding the player. This means making sure to account for 2 characters around every visitable location. Good planning at this stage can solve many problems before they happen.
+There are many considerations when making a game map depending on the play style and requirements you intend to implement. Here we will display a 5x5 character map of the area surrounding the account. This means making sure to account for 2 characters around every visitable location. Good planning at this stage can solve many problems before they happen.
 
 ## Creating a Map Object
 
-In this section we will try to create an actual "map" object that a player can pick up and look at. 
+In this section we will try to create an actual "map" object that an account can pick up and look at. 
 
 Evennia offers a range of [default commands](Default-Command-Help) for [creating objects and rooms in-game](https://github.com/evennia/evennia/wiki/Building%20Quickstart). While readily accessible, these commands are made to do very specific, restricted things and will thus not offer as much flexibility to experiment (for an advanced exception see [in-line functions](https://github.com/evennia/evennia/wiki/TextTags#new-inlinefuncs)). Additionally, entering long descriptions and properties over and over in the game client can become tedious; especially when testing and you may want to delete and recreate things over and over. 
 

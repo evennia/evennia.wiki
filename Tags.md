@@ -22,13 +22,13 @@ There are also two special properties. These should usually not need to be chang
 
 ## Using Tags
 
-You can tag any *typeclassed* object, namely [Objects](Objects), [Players](Players), [Scripts](Scripts) and [Channels](Comms). General tags are added by the *Taghandler*.  The tag handler is accessed as a property `tags` on the relevant entity: 
+You can tag any *typeclassed* object, namely [Objects](Objects), [Accounts](Accounts), [Scripts](Scripts) and [Channels](Comms). General tags are added by the *Taghandler*.  The tag handler is accessed as a property `tags` on the relevant entity: 
 
 ```python
      mychair.tags.add("furniture")
      myroom.tags.add("dungeon#01")
      myscript.tags.add("weather", category="climate")
-     myplayer.tags.add("guestaccount")
+     myaccount.tags.add("guestaccount")
 
      mychair.tags.all()  # returns a list of Tags
      mychair.tags.remove("furniture") 
@@ -52,8 +52,8 @@ A main use of Tag is to use it to search for tagged database entities. You can r
      weather = evennia.search_tag_script("weather")
      climates = evennia.search_tag_script(category="climate")
 
-     # search for players
-     players = evennia.search_tag_player("guestaccount")          
+     # search for accounts
+     accounts = evennia.search_tag_account("guestaccount")          
 ```
 
 There is also an in-game command that deals with assigning and using ([Object-](Objects)) tags:

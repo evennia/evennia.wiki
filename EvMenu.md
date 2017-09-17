@@ -40,7 +40,7 @@ EvMenu(caller, menu_data,
 
 ```
 
- - `caller` (Object or Player): is a reference to the object using the menu. This object will get a new [CmdSet](CmdSet) assigned to it, for handling the menu. 
+ - `caller` (Object or Account): is a reference to the object using the menu. This object will get a new [CmdSet](CmdSet) assigned to it, for handling the menu. 
  - `menu_data` (str, module or dict): is a python path to a module with menu-node functions or the module itself. Alternatively you can give a Python dictionary `{"nodename":function, ...}`. How these node-functions should look is described in the next section.  
  - `startnode` (str): is the name of the menu-node to start the menu at. Changing this means that you can jump into a menu tree at different positions depending on circumstance and thus possibly re-use menu entries.
  - `cmdset_mergetype` (str): This is usually one of "Replace" or "Union" (see [CmdSets](CmdSets). The first means that the menu is exclusive - the user has no access to any other commands while in the menu. The Union mergetype means the menu co-exists with previous commands (and may overload them, so be careful as to what to name your menu entries in this case). 
@@ -72,7 +72,7 @@ def menunodename2(caller, raw_string):
 ```
 ### Input arguments to the node
 
- - `caller` (Object or Player): The object using the menu - usually a Character but could also be a Session or Player depending on where the menu is used. 
+ - `caller` (Object or Account): The object using the menu - usually a Character but could also be a Session or Account depending on where the menu is used. 
  - `raw_string` (str): If this is given, it will be set to the exact text the user entered on the *previous* node (that is, the command entered to get to this node). On the starting-node of the menu, this will be an empty string. 
 
 ### Return values from the node
@@ -563,10 +563,10 @@ def callback(caller, prompt, user_input):
     This is a callback you define yourself.
 
     Args:
-        caller (Player or Object): The one being asked 
+        caller (Account or Object): The one being asked 
           for input
         prompt (str): A copy of the current prompt
-        user_input (str): The input from the player.
+        user_input (str): The input from the account.
 
     Returns:
         repeat (bool): If not set or False, exit the 

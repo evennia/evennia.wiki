@@ -39,7 +39,7 @@ This will start Evennia as a foreground process. You can then stop it completely
 
 ## Reloading
 
-The act of *reloading* means the *Server* program is shut down and then restarted again. With the default commands you initiate a reload with the `@reload` command from inside the game. Everyone will get a message and the game will be briefly paused for all players as the server reboots. Since they are connected to the *Portal*, their connections are not lost.
+The act of *reloading* means the *Server* program is shut down and then restarted again. With the default commands you initiate a reload with the `@reload` command from inside the game. Everyone will get a message and the game will be briefly paused for all accounts as the server reboots. Since they are connected to the *Portal*, their connections are not lost.
 
 Reloading is as close to a "warm reboot" you can get. It reinitializes all code of Evennia, but doesn't kill "persistent" scripts. It also calls `at_server_reload()` hooks on all objects so you can save eventual temporary properties you want. 
 
@@ -53,7 +53,7 @@ This is very useful if you are testing new functionality and introduce some crit
 
 ## Resetting
 
-*Resetting* is the equivalent of a "cold reboot" of the Server component - it will restart but will behave as if it was fully shut down. You initiate a reset using the `@reset` command from inside the game. As opposed to a "real" shutdown, no players will be disconnected during a reset. A reset will however purge all non-persistent scripts and will call `at_server_shutdown()` hooks. It can be a good way to clean unsafe scripts during development, for example. 
+*Resetting* is the equivalent of a "cold reboot" of the Server component - it will restart but will behave as if it was fully shut down. You initiate a reset using the `@reset` command from inside the game. As opposed to a "real" shutdown, no accounts will be disconnected during a reset. A reset will however purge all non-persistent scripts and will call `at_server_shutdown()` hooks. It can be a good way to clean unsafe scripts during development, for example. 
 
 A reset is equivalent to
 
@@ -62,13 +62,13 @@ A reset is equivalent to
 
 ## Shutting down
 
-A full shutdown closes Evennia completely, both Server and Portal. All players will be booted and systems saved and turned off cleanly. From inside the game you initiate a shutdown with the `@shutdown` command. 
+A full shutdown closes Evennia completely, both Server and Portal. All accounts will be booted and systems saved and turned off cleanly. From inside the game you initiate a shutdown with the `@shutdown` command. 
 
 From command line you do 
 
      evennia stop
 
-You will see messages of both Server and Portal closing down. All players will see the shutdown message and then be disconnected. The same effect happens if you press `Ctrl+C` while the server runs in interactive mode. 
+You will see messages of both Server and Portal closing down. All accounts will see the shutdown message and then be disconnected. The same effect happens if you press `Ctrl+C` while the server runs in interactive mode. 
 
 > If you run Windows you will be asked "Terminate batch job (Y/N)?" multiple times in a row. This is an annoying practice of Windows console that can't be turned off. Instead of entering `Y` over and over you can press `Ctrl+C` once to bypass the questions. There are supposedly third-party replacements for the Windows Console that allows to turn this off, report your findings!
 

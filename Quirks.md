@@ -4,15 +4,15 @@ This is a list of various quirks or common stumbling blocks that people often as
 
 ### Forgetting to use @reload to see changes to your typeclasses
 
-Firstly: Reloading the server is a safe and usually quick operation which will *not* disconnect any players.
+Firstly: Reloading the server is a safe and usually quick operation which will *not* disconnect any accounts.
 
 New users tend to forget this step. When editing source code (such as when tweaking typeclasses and commands or adding new commands to command sets) you need to either use the in-game `@reload` command or, from the command line do `python evennia.py reload` before you see your changes. 
 
-### Web admin to create new Player
+### Web admin to create new Account
 
-If you use the default login system and are trying to use the Web admin to create a new Player account, you need to consider which `MULTIPLAYER_MODE` you are in. If you are in `MULTIPLAYER_MODE` `0` or `1`, the login system expects each Player to also have a Character object named the same as the Player - there is no character creation screen by default. If using the normal mud login screen, a Character with the same name is automatically created and connected to your Player. From the web interface you must do this manually. 
+If you use the default login system and are trying to use the Web admin to create a new Account account, you need to consider which `MULTIACCOUNT_MODE` you are in. If you are in `MULTIACCOUNT_MODE` `0` or `1`, the login system expects each Account to also have a Character object named the same as the Account - there is no character creation screen by default. If using the normal mud login screen, a Character with the same name is automatically created and connected to your Account. From the web interface you must do this manually. 
 
-So, when creating the Player, make sure to also create the Character *from the same form* as you create the Player from. This should set everything up for you. Otherwise you need to manually set the "player" property on the Character and the "character" property on the Player to point to each other. You must also set the lockstring of the Character to allow the Player to "puppet" this particular character.
+So, when creating the Account, make sure to also create the Character *from the same form* as you create the Account from. This should set everything up for you. Otherwise you need to manually set the "account" property on the Character and the "character" property on the Account to point to each other. You must also set the lockstring of the Character to allow the Account to "puppet" this particular character.
 
 ### Mutable attributes and their connection to the database
 

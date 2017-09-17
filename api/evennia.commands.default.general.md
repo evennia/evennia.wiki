@@ -361,7 +361,7 @@ func(self)
  > Usage:
   look
   look <obj>
-  look *<player>
+  look *<account>
 
  > Observes your location or objects in your vicinity.
 
@@ -412,7 +412,7 @@ func(self)
  > Switches:
   inputline - replace on the inputline (default)
   object    - replace on object-lookup
-  player    - replace on player-lookup
+  account    - replace on account-lookup
   delete    - remove nick by name or by index given by /list
   clearall  - clear all nicks
   list      - show all defined aliases (also "nicks" works)
@@ -583,7 +583,7 @@ func(self)
  > Speak privately as your character to another
 
  > Usage:
-  whisper <player> = <message>
+  whisper <account> = <message>
 
  > Talk privately to those in your current location, without
  > others being informed.

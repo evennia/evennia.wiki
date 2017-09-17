@@ -6,7 +6,7 @@ A *Command Set* (often referred to as a CmdSet or cmdset) is the basic unit for 
 
 When storing a CmdSet on an object, will you make the commands in that command set available to the object. An example is the default command set stored on new Characters. This command set contains all the useful commands, from `look` and `inventory` to `@dig` and `@reload` ([permissions](Locks#Permissions) then limit which players may use them, but that's a separate topic).
 
-When a player enters a command, cmdsets from the Player, Character, its location and elsewhere are pulled together into a *merge stack*. This stack is merged together in a specific order to create a single "merged" cmdset, representing the pool of commands available at that very moment.
+When an account enters a command, cmdsets from the Account, Character, its location and elsewhere are pulled together into a *merge stack*. This stack is merged together in a specific order to create a single "merged" cmdset, representing the pool of commands available at that very moment.
 
 An example would be a `Window` object that has a cmdset with two commands in it: `look through window` and `open window`. The command set would be visible to players in the room with the window, allowing them to use those commands only there. You could imagine all sorts of clever uses of this, like a `Television` object which had multiple commands for looking at it, switching channels and so on. The tutorial world coming with Evennia showcases a dark room that replaces certain critical commands with its on versions because the Character cannot see. 
 
@@ -95,7 +95,7 @@ There are a few extra flags one can set on CmdSets in order to modify how they w
 - `priority` (int) - This defines the merge order of the merge stack - cmdsets will merge in rising order of priority with the highest priority set merging last. During a merger, the commands from the set with the higher priority will have precedence (just what happens depends on the [merge type](#adding-and-merging-command-sets)). If priority is identical, the order in the merge stack determines preference. The priority value must be greater or equal to `-100`. Most in-game sets should usually have priorities between `0` and `100`. Evennia default sets have priorities as follows (these can be changed if you want a different distribution): 
     - EmptySet: `-101` (should be lower than all other sets)
     - SessionCmdSet: `-20`
-    - PlayerCmdSet: `-10`
+    - AccountCmdSet: `-10`
     - CharacterCmdSet: `0`
     - ExitCmdSet: ` 101` (generally should always be available)
     - ChannelCmdSet: `101` (should usually always be available) - since exits never accept arguments, there is no collision between exits named the same as a channel even though the commands "collide".
@@ -104,7 +104,7 @@ There are a few extra flags one can set on CmdSets in order to modify how they w
     - `None` (default): No duplicates are allowed and the cmdset being merged "onto" the old one will take precedence. The result will be unique commands. *However*, the system will assume this value to be `True` for cmdsets on Objects, to avoid dangerous clashes. This is usually the safe bet.
     - `False`: Like `None` except the system will not auto-assume any value for cmdsets defined on Objects.
     - `True`: Same-named, same-prio commands will merge into the same cmdset.  This will lead to a multimatch error (the user will get a list of possibilities in order to specify which command they meant). This is is useful e.g. for on-object cmdsets (example: There is a `red button` and a `green button` in the room. Both have a `press button` command, in cmdsets with the same priority. This flag makes sure that just writing `press button` will force the Player to define just which object's command was intended).
-- `no_objs` this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from objects around the player (nor from rooms or inventory) when building the merged set. Exit commands will still be included. This option can have three values:
+- `no_objs` this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from objects around the account (nor from rooms or inventory) when building the merged set. Exit commands will still be included. This option can have three values:
     - `None` (default): Passthrough of any value set explicitly earlier in the merge stack. If never set explicitly, this acts as `False`. 
     - `True`/`False`: Explicitly turn on/off. If two sets with explicit `no_objs` are merged, priority determines what is used. 
 - `no_exits` - this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from exits. This flag can have three values:
@@ -121,13 +121,13 @@ When a user issues a command, it is matched against the [merged](#adding-and-mer
 The currently valid command sets are collected from the following sources:
 
 - The cmdsets stored on the currently active [Session](Sessions). Default is the empty `SessionCmdSet` with merge priority `-20`.
-- The cmdsets defined on the [Player](Players). Default is the PlayerCmdSet with merge priority `-10`. 
-- All cmdsets on the Character/Object (assuming the Player is currently puppeting such a Character/Object). Merge priority `0`.
+- The cmdsets defined on the [Account](Accounts). Default is the AccountCmdSet with merge priority `-10`. 
+- All cmdsets on the Character/Object (assuming the Account is currently puppeting such a Character/Object). Merge priority `0`.
 - The cmdsets of all objects carried by the puppeted Character (checks the `call` lock). Will not be included if `no_objs` option is active in the merge stack.
 - The cmdsets of the Character's current location (checks the `call` lock). Will not be included if `no_objs` option is active in the merge stack. 
 - The cmdsets of objects in the current location (checks the `call` lock). Will not be included if `no_objs` option is active in the merge stack. 
 - The cmdsets of Exits in the location. Merge priority `+101`. Will not be included if `no_exits` *or* `no_objs` option is active in the merge stack.
-- The [channel](Communications) cmdset containing commands for posting to all channels the player or character is currently connected to. Merge priority `+101`. Will not be included if `no_channels` option is active in the merge stack.
+- The [channel](Communications) cmdset containing commands for posting to all channels the account or character is currently connected to. Merge priority `+101`. Will not be included if `no_channels` option is active in the merge stack.
 
 Note that an object does not *have* to share its commands with its surroundings. A Character's cmdsets should not be shared for example, or all other Characters would get multi-match errors just by being in the same room. The ability of an object to share its cmdsets is managed by its `call` [lock](Locks). For example, [Character objects](Objects) defaults to `call:false()` so that any cmdsets on them can only be accessed by themselves, not by other objects around them. Another example might be to lock an object with `call:inside()` to only make their commands available to objects inside them, or `cmd:holds()` to make their commands available only if they are held.
 

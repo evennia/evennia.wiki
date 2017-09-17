@@ -89,9 +89,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -118,10 +118,10 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L604)]
 
 
- > The bridge room implements an unsafe bridge. It also enters the player into
+ > The bridge room implements an unsafe bridge. It also enters the account into
  > a state where they get new commands so as to try to cross the bridge.
 
-We want this to result in the player getting a special set of
+We want this to result in the account getting a special set of
 commands related to crossing the bridge. The result is that it
 will take several steps to cross it, despite it being represented
 by only a single room.
@@ -194,9 +194,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### BridgeRoom.has_player
+#### BridgeRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### BridgeRoom.home
@@ -205,7 +205,7 @@ Also available as the `contents` property.
 
 #### BridgeRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### BridgeRoom.key
  
@@ -234,9 +234,9 @@ Also available as the `contents` property.
  
 
 
-#### BridgeRoom.player
+#### BridgeRoom.account
  
- > A wrapper for getting database field `db_player`.
+ > A wrapper for getting database field `db_account`.
 
 #### BridgeRoom.sessid
  
@@ -305,7 +305,7 @@ at_object_leave(self, character, target_location)
 ```
 
 
- > This is triggered when the player leaves the bridge room.
+ > This is triggered when the account leaves the bridge room.
 
 ### BridgeRoom.at_object_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L657)]
@@ -315,7 +315,7 @@ at_object_receive(self, character, source_location)
 ```
 
 
- > This hook is called by the engine whenever the player is moved
+ > This hook is called by the engine whenever the account is moved
  > into this room.
 
 ### BridgeRoom.return_detail
@@ -676,7 +676,7 @@ func(self)
  > Usage:
   look <obj>
   look <room detail>
-  look *<player>
+  look *<account>
 
  > Observes your location, details at your location or objects
  > in your vicinity.
@@ -829,7 +829,7 @@ func(self)
 
 
  > Groups the commands of the dark room together.  We also import the
- > default say command here so that players can still talk in the
+ > default say command here so that accounts can still talk in the
  > darkness.
 
  > We give the cmdset the mergetype "Replace" to make sure it
@@ -849,9 +849,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -944,9 +944,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### DarkRoom.has_player
+#### DarkRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### DarkRoom.home
@@ -955,7 +955,7 @@ Also available as the `contents` property.
 
 #### DarkRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### DarkRoom.key
  
@@ -984,9 +984,9 @@ Also available as the `contents` property.
  
 
 
-#### DarkRoom.player
+#### DarkRoom.account
  
- > A wrapper for getting database field `db_player`.
+ > A wrapper for getting database field `db_account`.
 
 #### DarkRoom.sessid
  
@@ -1195,9 +1195,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### IntroRoom.has_player
+#### IntroRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### IntroRoom.home
@@ -1206,7 +1206,7 @@ Also available as the `contents` property.
 
 #### IntroRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### IntroRoom.key
  
@@ -1235,9 +1235,9 @@ Also available as the `contents` property.
  
 
 
-#### IntroRoom.player
+#### IntroRoom.account
  
- > A wrapper for getting database field `db_player`.
+ > A wrapper for getting database field `db_account`.
 
 #### IntroRoom.sessid
  
@@ -1408,9 +1408,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### OutroRoom.has_player
+#### OutroRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### OutroRoom.home
@@ -1419,7 +1419,7 @@ Also available as the `contents` property.
 
 #### OutroRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### OutroRoom.key
  
@@ -1448,9 +1448,9 @@ Also available as the `contents` property.
  
 
 
-#### OutroRoom.player
+#### OutroRoom.account
  
- > A wrapper for getting database field `db_player`.
+ > A wrapper for getting database field `db_account`.
 
 #### OutroRoom.sessid
  
@@ -1626,9 +1626,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### TeleportRoom.has_player
+#### TeleportRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### TeleportRoom.home
@@ -1637,7 +1637,7 @@ Also available as the `contents` property.
 
 #### TeleportRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### TeleportRoom.key
  
@@ -1666,9 +1666,9 @@ Also available as the `contents` property.
  
 
 
-#### TeleportRoom.player
+#### TeleportRoom.account
  
- > A wrapper for getting database field `db_player`.
+ > A wrapper for getting database field `db_account`.
 
 #### TeleportRoom.sessid
  
@@ -1737,7 +1737,7 @@ at_object_receive(self, character, source_location)
 ```
 
 
- > This hook is called by the engine whenever the player is moved into
+ > This hook is called by the engine whenever the account is moved into
  > this room.
 
 ### TeleportRoom.return_detail
@@ -1838,9 +1838,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### TutorialRoom.has_player
+#### TutorialRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### TutorialRoom.home
@@ -1849,7 +1849,7 @@ Also available as the `contents` property.
 
 #### TutorialRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### TutorialRoom.key
  
@@ -1878,9 +1878,9 @@ Also available as the `contents` property.
  
 
 
-#### TutorialRoom.player
+#### TutorialRoom.account
  
- > A wrapper for getting database field `db_player`.
+ > A wrapper for getting database field `db_account`.
 
 #### TutorialRoom.sessid
  
@@ -2015,9 +2015,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -2105,9 +2105,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### WeatherRoom.has_player
+#### WeatherRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### WeatherRoom.home
@@ -2116,7 +2116,7 @@ Also available as the `contents` property.
 
 #### WeatherRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### WeatherRoom.key
  
@@ -2145,9 +2145,9 @@ Also available as the `contents` property.
  
 
 
-#### WeatherRoom.player
+#### WeatherRoom.account
  
- > A wrapper for getting database field `db_player`.
+ > A wrapper for getting database field `db_account`.
 
 #### WeatherRoom.sessid
  

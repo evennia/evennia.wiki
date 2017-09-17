@@ -35,7 +35,7 @@ Apart from the in-game build commands (`@create` etc), you can also build all of
      helpentry = evennia.create_help_entry("Emoting", "Emoting means that ...")
      msg = evennia.create_message(senderobj, [receiverobj], "Hello ...")
      channel = evennia.create_channel("news")
-     player = evennia.create_player("Henry", "henry@test.com", "H@passwd")
+     account = evennia.create_account("Henry", "henry@test.com", "H@passwd")
 
 ```
 

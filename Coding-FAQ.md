@@ -261,11 +261,11 @@ seems unnatural or inflexible to you, this additional parsing step to your comma
 Place this below the class variables in your `CmdGive` class (or similar, and be sure to edit `super` appropriately), and above the `def func` function section of your command. to *add* the parsing feature to split on " to ".  This technique can be applied to other commands, such as `CmdTeleport`.
 
 ## Store last used session IP address
-If a user has already logged out of an Evennia "player" account and staff needs to ban that site (instead of the user) with `@ban/ip`, staff would normally have to review the console/log.  To handle it in-game, one approach is to write the IP from the last session onto the "player" account object.
-`typeclasses/players.py`
+If a user has already logged out of an Evennia "account" account and staff needs to ban that site (instead of the user) with `@ban/ip`, staff would normally have to review the console/log.  To handle it in-game, one approach is to write the IP from the last session onto the "account" account object.
+`typeclasses/accounts.py`
 ```python
     def at_post_login(self):
-        super(Player, self).at_post_login()
+        super(Account, self).at_post_login()
         self.db.lastsite = self.sessions.all()[-1].address
 ```
 Adding timestamp for login time and appending to a list to keep the last N login IP addresses and timestamps is possible, also.  Additionally, if you don't want the list to grow beyond a `do_not_exceed` length, conditionally pop a value after you've added it, if the length has grown too long.
@@ -273,7 +273,7 @@ Adding timestamp for login time and appending to a list to keep the last N login
 **NOTE:** You'll need to add `import time` to generate the login timestamp.
 ```python
     def at_post_login(self):
-        super(Player, self).at_post_login()
+        super(Account, self).at_post_login()
         do_not_exceed = 24  # Keep the last two dozen entries
         session = self.sessions.all()[-1]  # Most recent session
         if not self.db.lastsite:

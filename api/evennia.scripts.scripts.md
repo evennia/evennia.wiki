@@ -116,13 +116,13 @@ ability to run timers.
 #### DefaultScript.obj
  
  > Property wrapper that homogenizes access to either the
- > db_player or db_obj field, using the same object property
+ > db_account or db_obj field, using the same object property
  > name.
 
 #### DefaultScript.object
  
  > Property wrapper that homogenizes access to either the
- > db_player or db_obj field, using the same object property
+ > db_account or db_obj field, using the same object property
  > name.
 
 #### DefaultScript.persistent
@@ -133,9 +133,9 @@ ability to run timers.
  
 
 
-#### DefaultScript.player
+#### DefaultScript.account
  
- > A wrapper for getting database field `db_player`.
+ > A wrapper for getting database field `db_account`.
 
 #### DefaultScript.repeats
  
@@ -508,13 +508,13 @@ unpause(self, manual_unpause=True)
 #### DoNothing.obj
  
  > Property wrapper that homogenizes access to either the
- > db_player or db_obj field, using the same object property
+ > db_account or db_obj field, using the same object property
  > name.
 
 #### DoNothing.object
  
  > Property wrapper that homogenizes access to either the
- > db_player or db_obj field, using the same object property
+ > db_account or db_obj field, using the same object property
  > name.
 
 #### DoNothing.persistent
@@ -525,9 +525,9 @@ unpause(self, manual_unpause=True)
  
 
 
-#### DoNothing.player
+#### DoNothing.account
  
- > A wrapper for getting database field `db_player`.
+ > A wrapper for getting database field `db_account`.
 
 #### DoNothing.repeats
  
@@ -1000,13 +1000,13 @@ steps if we want.
 #### ScriptBase.obj
  
  > Property wrapper that homogenizes access to either the
- > db_player or db_obj field, using the same object property
+ > db_account or db_obj field, using the same object property
  > name.
 
 #### ScriptBase.object
  
  > Property wrapper that homogenizes access to either the
- > db_player or db_obj field, using the same object property
+ > db_account or db_obj field, using the same object property
  > name.
 
 #### ScriptBase.persistent
@@ -1017,9 +1017,9 @@ steps if we want.
  
 
 
-#### ScriptBase.player
+#### ScriptBase.account
  
- > A wrapper for getting database field `db_player`.
+ > A wrapper for getting database field `db_account`.
 
 #### ScriptBase.repeats
  
@@ -1144,13 +1144,13 @@ __init__(self, *args, **kwargs)
 #### Store.obj
  
  > Property wrapper that homogenizes access to either the
- > db_player or db_obj field, using the same object property
+ > db_account or db_obj field, using the same object property
  > name.
 
 #### Store.object
  
  > Property wrapper that homogenizes access to either the
- > db_player or db_obj field, using the same object property
+ > db_account or db_obj field, using the same object property
  > name.
 
 #### Store.persistent
@@ -1161,9 +1161,9 @@ __init__(self, *args, **kwargs)
  
 
 
-#### Store.player
+#### Store.account
  
- > A wrapper for getting database field `db_player`.
+ > A wrapper for getting database field `db_account`.
 
 #### Store.repeats
  

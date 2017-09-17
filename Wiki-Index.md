@@ -13,7 +13,7 @@ There are 121 entries in the wiki.
 - [Apache config](Apache-Config) - Optional-info-for-using-Apache-as-a-webserver-instead-of-Evennia's-own.
 - [Async process](Async-Process) - Using-asynchronous-techniques-to-avoid-blocking-the-server-(advanced).
 - [Attributes](Attributes) - Used-for-storing-arbitrary-data,-using-for-example-obj.db.name=value.
-- [Banning](Banning) - How-to-get-rid-of-unwanted-players.
+- [Banning](Banning) - How-to-get-rid-of-unwanted-accounts.
 - [Batch code processor](Batch-Code-Processor) - Running-code-snippets-for-building-by-reading-from-a-text-file.
 - [Batch command processor](Batch-Command-Processor) - Running-building-game-commands-from-a-text-file.
 - [Batch processors](Batch-Processors) - Overview-of-the-mechanism-for-reading-build-instructions-from-text-files.
@@ -72,7 +72,7 @@ There are 121 entries in the wiki.
 - [Licensing](Licensing) - Tells-you-how-free-you-are-to-use-Evennia-to-your-personal-whims.-Really!
 - [Links](Links) - A-long-list-of-Evennia,-MU*-and-other-game-related-resources.
 - [Locks](Locks) - How-to-check-for-access-and-define-what-gives-access-or-not.
-- [Manually configuring color](Manually-Configuring-Color) - A-tutorial-on-how-to-make-it-so-players-can-turn-on-and-off-color-in-your-game.
+- [Manually configuring color](Manually-Configuring-Color) - A-tutorial-on-how-to-make-it-so-accounts-can-turn-on-and-off-color-in-your-game.
 - [Mass and weight for objects](Mass-and-weight-for-objects) - A-tutorial-on-how-to-add-mass-attributes-to-objects-and-calculate-total-weight-of-object-and-its-contents.
 - [Messagepath](Messagepath) - Describes-the-path-messages-take-through-the-server
 - [Monitorhandler](MonitorHandler) - An-explaination-of-the-monitor-handler-system-to-watch-for-attribute-changes-on-objects
@@ -82,7 +82,7 @@ There are 121 entries in the wiki.
 - [Npc shop tutorial](NPC-shop-Tutorial) - A page about Npc shop tutorial.
 - [Objects](Objects) - Describes-the-basic-Object-typeclass,-the-base-for-all-in-game-things.
 - [Online setup](Online-Setup) - Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.
-- [Players](Players) - This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.
+- [Accounts](Accounts) - This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.
 - [Portal and server](Portal-And-Server) - The-two-processes-that-make-up-the-running-Evennia-server-are-described.
 - [Profiling](Profiling) - A page about Profiling.
 - [Python 3](Python-3) - A page about Python 3.

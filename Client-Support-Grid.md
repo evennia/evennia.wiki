@@ -64,7 +64,7 @@ Name                   | Version  | Comments
 * [Mukluk][17](Andr)
 
 #### Workarounds
-* Set the command in game to `@option NOPKEEPALIVE=off` for the session, or use the `/save` parameter to disable it for that Evennia player permanently.
+* Set the command in game to `@option NOPKEEPALIVE=off` for the session, or use the `/save` parameter to disable it for that Evennian account permanently.
 * Client-side: Set a gag-type trigger on the NOP character to make it invisible to the client.
 
 

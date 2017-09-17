@@ -6,7 +6,7 @@ Griatch 2013 -
 
 This folder contains helper scripts for manipulating and creating wiki pages. 
 
-1. Checkout master branch 
+1. Checkout master branch, pull 
 2. create_index.py        - (run from pylib dir). Creates the
                             Wiki-Index.md page from the wiki sources. 
 3. update_default_cmds.py - (run from Evennia shell). Creates the

@@ -27,9 +27,9 @@
   - HTTPConnectionPool
   - Headers
 - AbstractUser
-  - [PlayerDB](evennia.players.models#playerdb)
+  - [AccountDB](evennia.accounts.models#accountdb)
 - [TypedObject](evennia.typeclasses.models#typedobject)
-  - [PlayerDB](evennia.players.models#playerdb)
+  - [AccountDB](evennia.accounts.models#accountdb)
 - Factory
   - _HTTP11ClientFactory
     - _**[QuietHTTP11ClientFactory](evennia.contrib.egi_client.client#quiethttp11clientfactory)**_

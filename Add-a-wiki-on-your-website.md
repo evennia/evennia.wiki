@@ -81,13 +81,13 @@ It's time to run the new migrations.  The wiki app adds a few tables in our data
 
     evennia migrate
 
-And that's it, you can start the server.  If you go to http://localhost:8000/wiki , you should see the wiki.  Use your player's username and password to connect to it.  That's how simple it is.
+And that's it, you can start the server.  If you go to http://localhost:8000/wiki , you should see the wiki.  Use your account's username and password to connect to it.  That's how simple it is.
 
 ## Customizing privileges
 
 A wiki can be a great collaborative tool, but who can see it?  Who can modify it?  Django-wiki comes with a privilege system centered around four values per wiki page.  The owner of an article can always read and write in it (which is somewhat logical).  The group of the article defines who can read and who can write, if the user seeing the page belongs to this group.  The topic of groups in wiki pages will not be discussed here.  A last setting determines which other user (that is, these who aren't in the groups, and aren't the article's owner) can read and write.  Each article has these four settings (group read, group write, other read, other write).  Depending on your purpose, it might not be a good default choice, particularly if you have to remind every builder to keep the pages private.  Fortunately, Django-wiki gives us additional settings to customize who can read, and who can write, a specific article.
 
-These settings must be placed, as usual, in your `server/conf/settings.py` file.  They take a function as argument, said function (or callback) will be called with the article and the user.  Remember, a Django user, for us, is a player.  So we could check lockstrings on them if needed.  Here is a default setting to restrict the wiki: only builders can read it and write it.  The superuser has some additional privileges.
+These settings must be placed, as usual, in your `server/conf/settings.py` file.  They take a function as argument, said function (or callback) will be called with the article and the user.  Remember, a Django user, for us, is an account.  So we could check lockstrings on them if needed.  Here is a default setting to restrict the wiki: only builders can read it and write it.  The superuser has some additional privileges.
 
 ```python
 # In server/conf/settings.py

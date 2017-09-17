@@ -32,7 +32,7 @@ The `bin/` directory holds OS-specific binaries that will be used when installin
    - `locale/` - Language files ([i18n](Internationalization)).
    - [`locks/`](Locks) - Lock system for restricting access to in-game entities.
    - [`objects/`](Objects) - In-game entities (all types of items and Characters).
-   - [`players/`](Players) - Out-of-game Session-controlled entities (players, bots etc)
+   - [`accounts/`](Accounts) - Out-of-game Session-controlled entities (accounts, bots etc)
    - [`scripts/`](Scripts) - Out-of-game entities equivalence to Objects, also with timer support. 
    - [`server/`](Portal-and-Server) - Core server code and Session handling. 
      - `portal/` - Portal proxy and connection protocols.
