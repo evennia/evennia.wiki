@@ -50,7 +50,7 @@ Custom manager for ServerConfig objects.
 
 
 ### ServerConfigManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -64,7 +64,7 @@ __init__(self)
 
 
 ### ServerConfigManager.conf
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L19)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L20)]
 
 ```python
 conf(self, key=None, value=None, delete=False, default=None)

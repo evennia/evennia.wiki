@@ -32,7 +32,6 @@ settings.INPUT_FUNC_MODULES.
 **Module functions**
 
 - [bot_data_in](evennia.server.inputfuncs#bot_data_in)
-- [browser_sessid](evennia.server.inputfuncs#browser_sessid)
 - [client_options](evennia.server.inputfuncs#client_options)
 - [default](evennia.server.inputfuncs#default)
 - [echo](evennia.server.inputfuncs#echo)
@@ -54,16 +53,16 @@ settings.INPUT_FUNC_MODULES.
  **Module classes** (classes defined in this module are _**bold**_)
 
 - AbstractUser
-  - [PlayerDB](evennia.players.models#playerdb)
+  - [AccountDB](evennia.accounts.models#accountdb)
 - SessionBase
   - SessionStore
 - [TypedObject](evennia.typeclasses.models#typedobject)
-  - [PlayerDB](evennia.players.models#playerdb)
+  - [AccountDB](evennia.accounts.models#accountdb)
 
 -------------------
 
 ### bot_data_in
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L84)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L88)]
 
 ```python
 bot_data_in(session, *args, **kwargs)
@@ -78,25 +77,8 @@ bot_data_in(session, *args, **kwargs)
  - **text** (str):  First arg is text input. Other arguments are ignored.
 
 
-### browser_sessid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L136)]
-
-```python
-browser_sessid(session, *args, **kwargs)
-```
-
-
- > This is a utility function for the webclient (only) to communicate its
- > current browser session hash. This is important in order to link
- > the browser session to the evennia session. Only the very first
- > storage request will be accepted, the following ones will be ignored.
-
-#### Args:
- - **browserid** (str):  Browser session hash
-
-
 ### client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L140)]
 
 ```python
 client_options(session, *args, **kwargs)
@@ -125,7 +107,7 @@ utf-8 (bool): Supports UTF-8 or not
 
 
 ### default
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L119)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L123)]
 
 ```python
 default(session, cmdname, *args, **kwargs)
@@ -137,7 +119,7 @@ default(session, cmdname, *args, **kwargs)
 
 
 ### echo
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L112)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L116)]
 
 ```python
 echo(session, *args, **kwargs)
@@ -148,7 +130,7 @@ echo(session, *args, **kwargs)
 
 
 ### get_client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L264)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L243)]
 
 ```python
 get_client_options(session, *args, **kwargs)
@@ -159,7 +141,7 @@ get_client_options(session, *args, **kwargs)
 
 
 ### get_inputfuncs
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L271)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L250)]
 
 ```python
 get_inputfuncs(session, *args, **kwargs)
@@ -172,7 +154,7 @@ get_inputfuncs(session, *args, **kwargs)
 
 
 ### get_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L305)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L286)]
 
 ```python
 get_value(session, *args, **kwargs)
@@ -180,7 +162,7 @@ get_value(session, *args, **kwargs)
 
 
  > Return the value of a given attribute or db_property on the
- > session's current player or character.
+ > session's current account or character.
 
 #### Kwargs:
  - **name** (str):  Name of info value to return. Only names
@@ -189,7 +171,7 @@ get_value(session, *args, **kwargs)
 
 
 ### client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L140)]
 
 ```python
 client_options(session, *args, **kwargs)
@@ -218,7 +200,7 @@ utf-8 (bool): Supports UTF-8 or not
 
 
 ### login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L282)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L261)]
 
 ```python
 login(session, *args, **kwargs)
@@ -229,12 +211,12 @@ login(session, *args, **kwargs)
  > in. This will also automatically throttle too quick attempts.
 
 #### Kwargs:
- - **name** (str):  Player name
+ - **name** (str):  Account name
  - **password** (str):  Plain-text password
 
 
 ### monitor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L393)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L373)]
 
 ```python
 monitor(session, *args, **kwargs)
@@ -252,7 +234,7 @@ monitor(session, *args, **kwargs)
 
 
 ### repeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L338)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L319)]
 
 ```python
 repeat(session, *args, **kwargs)
@@ -275,7 +257,7 @@ repeat(session, *args, **kwargs)
 
 
 ### client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L140)]
 
 ```python
 client_options(session, *args, **kwargs)
@@ -304,7 +286,7 @@ utf-8 (bool): Supports UTF-8 or not
 
 
 ### text
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L45)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L49)]
 
 ```python
 text(session, *args, **kwargs)
@@ -321,7 +303,7 @@ text(session, *args, **kwargs)
 
 
 ### unmonitor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L418)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L398)]
 
 ```python
 unmonitor(session, *args, **kwargs)
@@ -332,7 +314,7 @@ unmonitor(session, *args, **kwargs)
 
 
 ### unrepeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L369)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L349)]
 
 ```python
 unrepeat(session, *args, **kwargs)
@@ -343,7 +325,7 @@ unrepeat(session, *args, **kwargs)
 
 
 ### webclient_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L442)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L422)]
 
 ```python
 webclient_options(session, *args, **kwargs)
@@ -358,7 +340,7 @@ webclient_options(session, *args, **kwargs)
  > that changes.
 
  > If kwargs is not empty, the key/values stored in there will be persisted
- > to the player object.
+ > to the account object.
 
 #### Kwargs:
   <option name>: an option to save

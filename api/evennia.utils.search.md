@@ -19,11 +19,11 @@ the database model and call its 'objects' property.
 Also remember that all commands in this file return lists (also if
 there is only one match) unless noted otherwise.
 
-Example: To reach the search method 'get_object_with_player'
+Example: To reach the search method 'get_object_with_account'
          in evennia/objects/managers.py:
 
 > from evennia.objects.models import ObjectDB
-> match = Object.objects.get_object_with_player(...)
+> match = Object.objects.get_object_with_account(...)
 
 -------------------
 
@@ -35,12 +35,12 @@ Example: To reach the search method 'get_object_with_player'
 
 **Module functions**
 
+- [search_account_attribute](evennia.utils.search#search_account_attribute)
+- [search_account_tag](evennia.utils.search#search_account_tag)
 - [search_channel_attribute](evennia.utils.search#search_channel_attribute)
 - [search_channel_tag](evennia.utils.search#search_channel_tag)
 - [search_object_attribute](evennia.utils.search#search_object_attribute)
 - [search_object_by_tag](evennia.utils.search#search_object_by_tag)
-- [search_player_attribute](evennia.utils.search#search_player_attribute)
-- [search_player_tag](evennia.utils.search#search_player_tag)
 - [search_script_attribute](evennia.utils.search#search_script_attribute)
 - [search_script_tag](evennia.utils.search#search_script_tag)
 - [search_tag](evennia.utils.search#search_tag)
@@ -50,20 +50,54 @@ Example: To reach the search method 'get_object_with_player'
  **Module classes** (classes defined in this module are _**bold**_)
 
 - AbstractUser
-  - [PlayerDB](evennia.players.models#playerdb)
+  - [AccountDB](evennia.accounts.models#accountdb)
 - Model
   - ContentType
   - [Tag](evennia.typeclasses.tags#tag)
 - [TypedObject](evennia.typeclasses.models#typedobject)
+  - [AccountDB](evennia.accounts.models#accountdb)
   - [ChannelDB](evennia.comms.models#channeldb)
   - [ObjectDB](evennia.objects.models#objectdb)
-  - [PlayerDB](evennia.players.models#playerdb)
   - [ScriptDB](evennia.scripts.models#scriptdb)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [Msg](evennia.comms.models#msg)
   - [HelpEntry](evennia.help.models#helpentry)
 
 -------------------
+
+### search_account_attribute
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L204)]
+
+```python
+search_account_attribute(key=None, category=None, value=None, \
+    strvalue=None)
+```
+
+
+
+
+
+### search_account_tag
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L252)]
+
+```python
+search_account_tag(key=None, category=None)
+```
+
+
+ > Find account based on tag or category.
+
+#### Args:
+ - **key** (str, optional):  The tag key to search for.
+ - **category** (str, optional):  The category of tag
+  to search for. If not set, uncategorized
+  tags will be searched.
+
+#### Returns:
+ - **matches** (list):  List of Accounts with tags matching
+  the search criteria, or an empty list if no
+  matches were found.
+
 
 ### search_channel_attribute
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L212)]
@@ -78,7 +112,7 @@ search_channel_attribute(key=None, category=None, value=None, \
 
 
 ### search_channel_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L287)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L290)]
 
 ```python
 search_channel_tag(key=None, category=None)
@@ -112,7 +146,7 @@ search_object_attribute(key=None, category=None, value=None, \
 
 
 ### search_object_by_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L229)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L230)]
 
 ```python
 search_object_by_tag(key=None, category=None)
@@ -133,40 +167,6 @@ search_object_by_tag(key=None, category=None)
   matches were found.
 
 
-### search_player_attribute
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L204)]
-
-```python
-search_player_attribute(key=None, category=None, value=None, \
-    strvalue=None)
-```
-
-
-
-
-
-### search_player_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L249)]
-
-```python
-search_player_tag(key=None, category=None)
-```
-
-
- > Find player based on tag or category.
-
-#### Args:
- - **key** (str, optional):  The tag key to search for.
- - **category** (str, optional):  The category of tag
-  to search for. If not set, uncategorized
-  tags will be searched.
-
-#### Returns:
- - **matches** (list):  List of Players with tags matching
-  the search criteria, or an empty list if no
-  matches were found.
-
-
 ### search_script_attribute
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L208)]
 
@@ -180,7 +180,7 @@ search_script_attribute(key=None, category=None, value=None, \
 
 
 ### search_script_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L268)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L271)]
 
 ```python
 search_script_tag(key=None, category=None)
@@ -202,7 +202,7 @@ search_script_tag(key=None, category=None)
 
 
 ### search_object_by_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L229)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L230)]
 
 ```python
 search_object_by_tag(key=None, category=None)

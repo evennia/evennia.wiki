@@ -13,7 +13,7 @@ creation of other help topics such as RP help or game-world aides.
 
 **Module global variables**
 
-*No variables found.*
+- **HELP_MORE**
 
 -------------------
 
@@ -44,7 +44,7 @@ creation of other help topics such as RP help or game-world aides.
 -------------------
 
 ## CmdHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L26)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L27)]
 
 
  > View help or a list of topics
@@ -76,7 +76,7 @@ __init__(self, **kwargs)
 
 
 ### CmdHelp.check_show_help
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L126)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L133)]
 
 ```python
 check_show_help(self, cmd, caller)
@@ -86,16 +86,16 @@ check_show_help(self, cmd, caller)
  > Helper method. If this return True, the given cmd
  > auto-help will be viewable in the help listing.
  > Override this to easily select what is shown to
- > the player. Note that only commands available
+ > the account. Note that only commands available
  > in the caller's merged cmdset are available.
 
 #### Args:
  - **cmd** (Command):  Command class from the merged cmdset
- - **caller** (Character, Player or Session):  The current caller
+ - **caller** (Character, Account or Session):  The current caller
   executing the help command.
 
 ### CmdHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L181)]
 
 ```python
 func(self)
@@ -105,7 +105,7 @@ func(self)
  > Run the dynamic help entry creator.
 
 ### CmdHelp.msg_help
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L52)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L59)]
 
 ```python
 msg_help(self, text)
@@ -117,7 +117,7 @@ msg_help(self, text)
  > help window
 
 ### CmdHelp.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L174)]
 
 ```python
 parse(self)
@@ -127,7 +127,7 @@ parse(self)
  > input is a string containing the command or topic to match.
 
 ### CmdHelp.should_list_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L150)]
 
 ```python
 should_list_cmd(self, cmd, caller)
@@ -158,7 +158,7 @@ should_list_cmd(self, cmd, caller)
 -------------------
 
 ## CmdSetHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L269)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L283)]
 
 
  > Edit the help database.
@@ -203,7 +203,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSetHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L300)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L313)]
 
 ```python
 func(self)

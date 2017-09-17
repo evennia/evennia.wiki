@@ -103,7 +103,7 @@ call the handler's `save()` and `restore()` methods when the server reboots.
 -------------------
 
 ## Ticker
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L88)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L89)]
 
 
  > Represents a repeatedly running task that calls

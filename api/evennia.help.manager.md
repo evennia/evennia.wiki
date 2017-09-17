@@ -56,7 +56,7 @@ Custom manager for HelpEntry objects.
 
 
 ### HelpEntryManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -70,7 +70,7 @@ __init__(self)
 
 
 ### HelpEntryManager.all_to_category
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L117)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L118)]
 
 ```python
 all_to_category(self, default_category)
@@ -86,7 +86,7 @@ all_to_category(self, default_category)
  - **default_category** (str):  Category to move entries to.
 
 ### HelpEntryManager.find_apropos
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L54)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L55)]
 
 ```python
 find_apropos(self, topicstr)
@@ -103,7 +103,7 @@ find_apropos(self, topicstr)
  - **matches** (HelpEntries):  Query results.
 
 ### HelpEntryManager.find_topicmatch
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L27)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L28)]
 
 ```python
 find_topicmatch(self, topicstr, exact=False)
@@ -123,7 +123,7 @@ find_topicmatch(self, topicstr, exact=False)
  - **matches** (HelpEntries):  Query results.
 
 ### HelpEntryManager.find_topics_with_category
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L82)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L83)]
 
 ```python
 find_topics_with_category(self, help_category)
@@ -139,7 +139,7 @@ find_topics_with_category(self, help_category)
  - **matches** (HelpEntries):  Query results.
 
 ### HelpEntryManager.find_topicsuggestions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L68)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L69)]
 
 ```python
 find_topicsuggestions(self, topicstr)
@@ -156,7 +156,7 @@ find_topicsuggestions(self, topicstr)
  - **matches** (Helpentries):  Query results.
 
 ### HelpEntryManager.get_all_categories
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L105)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L106)]
 
 ```python
 get_all_categories(self)
@@ -171,7 +171,7 @@ get_all_categories(self)
   topics.
 
 ### HelpEntryManager.get_all_topics
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L95)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L96)]
 
 ```python
 get_all_topics(self)
@@ -184,7 +184,7 @@ get_all_topics(self)
  - **all** (HelpEntries):  All topics.
 
 ### HelpEntryManager.search_help
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L135)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L136)]
 
 ```python
 search_help(self, ostring, help_category=None)

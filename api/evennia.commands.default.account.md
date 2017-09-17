@@ -1,23 +1,23 @@
 
-**Source:** [evennia/commands/default/player.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L0) | **[^up](evennia.commands.default)**
+**Source:** [evennia/commands/default/account.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L0) | **[^up](evennia.commands.default)**
 
 -------------------
 
-Player (OOC) commands. These are stored on the Player object
-and self.caller is thus always a Player, not an Object/Character.
+Account (OOC) commands. These are stored on the Account object
+and self.caller is thus always an Account, not an Object/Character.
 
-These commands go in the PlayerCmdset and are accessible also
+These commands go in the AccountCmdset and are accessible also
 when puppeting a Character (although with lower priority)
 
-These commands use the player_caller property which tells the command
+These commands use the account_caller property which tells the command
 parent (MuxCommand, usually) to setup caller correctly. They use
-self.player to make sure to always use the player object rather than
+self.account to make sure to always use the account object rather than
 self.caller (which change depending on the level you are calling from)
 The property self.character can be used to access the character when
 these commands are triggered with a connected character (such as the
 case of the @ooc command), it is None if we are OOC.
 
-Note that under MULTISESSION_MODE > 2, Player commands should use
+Note that under MULTISESSION_MODE > 2, Account commands should use
 self.msg() and similar methods to reroute returns to the correct
 method. Otherwise all text will be returned to all connected sessions.
 
@@ -41,19 +41,19 @@ method. Otherwise all text will be returned to all connected sessions.
   - newrange
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
-    - _**[CmdCharCreate](evennia.commands.default.player#cmdcharcreate)**_
-    - _**[CmdCharDelete](evennia.commands.default.player#cmdchardelete)**_
-    - _**[CmdColorTest](evennia.commands.default.player#cmdcolortest)**_
-    - _**[CmdIC](evennia.commands.default.player#cmdic)**_
-    - _**[CmdOption](evennia.commands.default.player#cmdoption)**_
-    - _**[CmdPassword](evennia.commands.default.player#cmdpassword)**_
-    - _**[CmdQuell](evennia.commands.default.player#cmdquell)**_
-    - _**[CmdQuit](evennia.commands.default.player#cmdquit)**_
-    - _**[CmdSessions](evennia.commands.default.player#cmdsessions)**_
-    - _**[CmdWho](evennia.commands.default.player#cmdwho)**_
-    - _**[MuxPlayerLookCommand](evennia.commands.default.player#muxplayerlookcommand)**_
-      - _**[CmdOOC](evennia.commands.default.player#cmdooc)**_
-      - _**[CmdOOCLook](evennia.commands.default.player#cmdooclook)**_
+    - _**[CmdCharCreate](evennia.commands.default.account#cmdcharcreate)**_
+    - _**[CmdCharDelete](evennia.commands.default.account#cmdchardelete)**_
+    - _**[CmdColorTest](evennia.commands.default.account#cmdcolortest)**_
+    - _**[CmdIC](evennia.commands.default.account#cmdic)**_
+    - _**[CmdOption](evennia.commands.default.account#cmdoption)**_
+    - _**[CmdPassword](evennia.commands.default.account#cmdpassword)**_
+    - _**[CmdQuell](evennia.commands.default.account#cmdquell)**_
+    - _**[CmdQuit](evennia.commands.default.account#cmdquit)**_
+    - _**[CmdSessions](evennia.commands.default.account#cmdsessions)**_
+    - _**[CmdWho](evennia.commands.default.account#cmdwho)**_
+    - _**[MuxAccountLookCommand](evennia.commands.default.account#muxaccountlookcommand)**_
+      - _**[CmdOOC](evennia.commands.default.account#cmdooc)**_
+      - _**[CmdOOCLook](evennia.commands.default.account#cmdooclook)**_
 
 -------------------
 
@@ -62,7 +62,7 @@ method. Otherwise all text will be returned to all connected sessions.
 -------------------
 
 ## CmdCharCreate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L111)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L111)]
 
 
  > create a new character
@@ -94,7 +94,7 @@ __init__(self, **kwargs)
 
 
 ### CmdCharCreate.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L130)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L130)]
 
 ```python
 func(self)
@@ -108,7 +108,7 @@ func(self)
 -------------------
 
 ## CmdCharDelete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L176)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L176)]
 
 
  > delete a character - this cannot be undone!
@@ -137,7 +137,7 @@ __init__(self, **kwargs)
 
 
 ### CmdCharDelete.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L189)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L189)]
 
 ```python
 func(self)
@@ -151,7 +151,7 @@ func(self)
 -------------------
 
 ## CmdColorTest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L674)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L676)]
 
 
  > testing which colors your client support
@@ -184,7 +184,7 @@ __init__(self, **kwargs)
 
 
 ### CmdColorTest.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L711)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L720)]
 
 ```python
 func(self)
@@ -194,7 +194,7 @@ func(self)
  > Show color tables
 
 ### CmdColorTest.table_format
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L695)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L704)]
 
 ```python
 table_format(self, table)
@@ -209,7 +209,7 @@ table_format(self, table)
 -------------------
 
 ## CmdIC
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L227)]
 
 
  > control an object you have permission to puppet
@@ -220,12 +220,12 @@ table_format(self, table)
  > Go in-character (IC) as a given Character.
 
  > This will attempt to "become" a different object assuming you have
- > the right to do so. Note that it's the PLAYER character that puppets
+ > the right to do so. Note that it's the ACCOUNT character that puppets
  > characters/objects and which needs to have the correct permission!
 
  > You cannot become an object that is already controlled by another
- > player. In principle <character> can be any in-game object as long
- > as you the player have access right to puppet it.
+ > account. In principle <character> can be any in-game object as long
+ > as you the account have access right to puppet it.
 
 
 
@@ -246,7 +246,7 @@ __init__(self, **kwargs)
 
 
 ### CmdIC.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L254)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L254)]
 
 ```python
 func(self)
@@ -260,7 +260,7 @@ func(self)
 -------------------
 
 ## CmdOOC
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L288)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L288)]
 
 
  > stop puppeting and go ooc
@@ -291,7 +291,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOOC.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L308)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L308)]
 
 ```python
 func(self)
@@ -301,7 +301,7 @@ func(self)
  > Implement function
 
 ### CmdOOC.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L46)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L46)]
 
 ```python
 parse(self)
@@ -315,7 +315,7 @@ parse(self)
 -------------------
 
 ## CmdOOCLook
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L76)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L76)]
 
 
  > look while out-of-character
@@ -344,7 +344,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOOCLook.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L99)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L99)]
 
 ```python
 func(self)
@@ -354,7 +354,7 @@ func(self)
  > implement the ooc look command
 
 ### CmdOOCLook.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L46)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L46)]
 
 ```python
 parse(self)
@@ -368,7 +368,7 @@ parse(self)
 -------------------
 
 ## CmdOption
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L451)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L451)]
 
 
  > Set an account option
@@ -403,7 +403,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOption.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L475)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L475)]
 
 ```python
 func(self)
@@ -417,7 +417,7 @@ func(self)
 -------------------
 
 ## CmdPassword
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L600)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L601)]
 
 
  > change your password
@@ -446,7 +446,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPassword.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L615)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L616)]
 
 ```python
 func(self)
@@ -460,20 +460,20 @@ func(self)
 -------------------
 
 ## CmdQuell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L776)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L787)]
 
 
- > use character's permissions instead of player's
+ > use character's permissions instead of account's
 
  > Usage:
   quell
   unquell
 
- > Normally the permission level of the Player is used when puppeting a
+ > Normally the permission level of the Account is used when puppeting a
  > Character/Object to determine access. This command will switch the lock
  > system to make use of the puppeted Object's permissions instead. This is
  > useful mainly for testing.
- > Hierarchical permission quelling only work downwards, thus a Player cannot
+ > Hierarchical permission quelling only work downwards, thus an Account cannot
  > use a higher-permission Character to escalate their permission level.
  > Use the unquell command to revert back to normal operation.
 
@@ -496,7 +496,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuell.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L812)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L823)]
 
 ```python
 func(self)
@@ -510,7 +510,7 @@ func(self)
 -------------------
 
 ## CmdQuit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L634)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L635)]
 
 
  > quit the game
@@ -543,7 +543,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuit.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L654)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L654)]
 
 ```python
 func(self)
@@ -557,7 +557,7 @@ func(self)
 -------------------
 
 ## CmdSessions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L338)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L338)]
 
 
  > check your connected session(s)
@@ -586,7 +586,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSessions.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L355)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L355)]
 
 ```python
 func(self)
@@ -600,7 +600,7 @@ func(self)
 -------------------
 
 ## CmdWho
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L373)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L373)]
 
 
  > list who is currently online
@@ -631,21 +631,21 @@ __init__(self, **kwargs)
 
 
 ### CmdWho.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L392)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L392)]
 
 ```python
 func(self)
 ```
 
 
- > Get all connected players by polling session.
+ > Get all connected accounts by polling session.
 
 
 
 -------------------
 
-## MuxPlayerLookCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L39)]
+## MuxAccountLookCommand
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L39)]
 
 
  > Custom parent (only) parsing for OOC looking, sets a "playable"
@@ -653,7 +653,7 @@ func(self)
 
 
 
-### MuxPlayerLookCommand.`__init__`
+### MuxAccountLookCommand.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
 
 ```python
@@ -669,8 +669,8 @@ __init__(self, **kwargs)
 
 
 
-### MuxPlayerLookCommand.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L46)]
+### MuxAccountLookCommand.parse
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L46)]
 
 ```python
 parse(self)

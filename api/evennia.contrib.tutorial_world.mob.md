@@ -38,7 +38,7 @@ object based on that mobile class.
 -------------------
 
 ## CmdMobOnOff
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L16)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L17)]
 
 
  > Activates/deactivates Mob
@@ -71,7 +71,7 @@ __init__(self, **kwargs)
 
 
 ### CmdMobOnOff.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L33)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L34)]
 
 ```python
 func(self)
@@ -86,7 +86,7 @@ func(self)
 -------------------
 
 ## Mob
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L57)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L60)]
 
 
  > This is a state-machine AI mobile. It has several states which are
@@ -123,6 +123,10 @@ field 'home' - the home location should set to someplace inside
   the patrolling area. The mob will use this if it should
   happen to roam into a room with no exits.
 
+
+#### Mob.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### Mob.cmdset_storage
  
@@ -178,9 +182,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### Mob.has_player
+#### Mob.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### Mob.home
@@ -189,7 +193,7 @@ Also available as the `contents` property.
 
 #### Mob.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### Mob.key
  
@@ -218,10 +222,6 @@ Also available as the `contents` property.
  
 
 
-#### Mob.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### Mob.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -232,7 +232,7 @@ Also available as the `contents` property.
 
 
 ### Mob.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -272,7 +272,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Mob.at_hit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L385)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L388)]
 
 ```python
 at_hit(self, weapon, attacker, damage)
@@ -283,7 +283,7 @@ at_hit(self, weapon, attacker, damage)
  > and start attacking if not already doing so.
 
 ### Mob.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L98)]
 
 ```python
 at_init(self)
@@ -294,7 +294,7 @@ at_init(self)
  > the AI state.
 
 ### Mob.at_new_arrival
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L414)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L417)]
 
 ```python
 at_new_arrival(self, new_character)
@@ -308,7 +308,7 @@ at_new_arrival(self, new_character)
  > right away, also when patrolling on a very slow ticker.
 
 ### Mob.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L105)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L109)]
 
 ```python
 at_object_creation(self)
@@ -319,7 +319,7 @@ at_object_creation(self)
  > We set up the base properties and flags here.
 
 ### Mob.do_attack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L349)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L353)]
 
 ```python
 do_attack(self, *args, **kwargs)
@@ -331,7 +331,7 @@ do_attack(self, *args, **kwargs)
  > in the room.
 
 ### Mob.do_hunting
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L317)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L321)]
 
 ```python
 do_hunting(self, *args, **kwargs)
@@ -343,7 +343,7 @@ do_hunting(self, *args, **kwargs)
  > attack if possible.
 
 ### Mob.do_patrol
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L289)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L293)]
 
 ```python
 do_patrol(self, *args, **kwargs)
@@ -352,12 +352,12 @@ do_patrol(self, *args, **kwargs)
 
  > Called repeatedly during patrolling mode.  In this mode, the
  > mob scans its surroundings and randomly chooses a viable exit.
- > One should lock exits with the traverse:has_player() lock in
+ > One should lock exits with the traverse:has_account() lock in
  > order to block the mob from moving outside its area while
- > allowing player-controlled characters to move normally.
+ > allowing account-controlled characters to move normally.
 
 ### Mob.set_alive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L212)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L216)]
 
 ```python
 set_alive(self, *args, **kwargs)
@@ -368,7 +368,7 @@ set_alive(self, *args, **kwargs)
  > resurrects it from the dead state.
 
 ### Mob.set_dead
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L231)]
 
 ```python
 set_dead(self)
@@ -380,7 +380,7 @@ set_dead(self)
  > It also starts a ticker for when it will return.
 
 ### Mob.start_attacking
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L277)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L281)]
 
 ```python
 start_attacking(self)
@@ -390,7 +390,7 @@ start_attacking(self)
  > Start the attacking state
 
 ### Mob.start_hunting
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L269)]
 
 ```python
 start_hunting(self)
@@ -400,7 +400,7 @@ start_hunting(self)
  > Start the hunting state
 
 ### Mob.start_idle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L242)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L246)]
 
 ```python
 start_idle(self)
@@ -411,7 +411,7 @@ start_idle(self)
  > the ticker and do nothing more.
 
 ### Mob.start_patrolling
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L249)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L253)]
 
 ```python
 start_patrolling(self)
@@ -427,7 +427,7 @@ start_patrolling(self)
 -------------------
 
 ## MobCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L50)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L51)]
 
 
  > Holds the admin command controlling the mob
@@ -445,9 +445,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -457,7 +457,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### MobCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L54)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L56)]
 
 ```python
 at_cmdset_creation(self)

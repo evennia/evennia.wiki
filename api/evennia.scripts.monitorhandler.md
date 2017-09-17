@@ -44,7 +44,7 @@ functionality:
 -------------------
 
 ## MonitorHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L26)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L27)]
 
 
  > This is a resource singleton that allows for registering
@@ -53,7 +53,7 @@ functionality:
 
 
 ### MonitorHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L31)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L33)]
 
 ```python
 __init__(self)
@@ -67,7 +67,7 @@ __init__(self)
 
 
 ### MonitorHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L107)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L110)]
 
 ```python
 add(self, obj, fieldname, callback, idstring="", persistent=False, **kwargs)
@@ -97,7 +97,7 @@ add(self, obj, fieldname, callback, idstring="", persistent=False, **kwargs)
   all kwargs must be possible to pickle!
 
 ### MonitorHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L173)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L175)]
 
 ```python
 all(self)
@@ -106,8 +106,11 @@ all(self)
 
  > List all monitors.
 
+#### Returns:
+ - **monitors** (list):  The handled monitors.
+
 ### MonitorHandler.at_update
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L91)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L93)]
 
 ```python
 at_update(self, obj, fieldname)
@@ -117,7 +120,7 @@ at_update(self, obj, fieldname)
  > Called by the field as it saves.
 
 ### MonitorHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L169)]
 
 ```python
 clear(self)
@@ -127,7 +130,7 @@ clear(self)
  > Delete all monitors.
 
 ### MonitorHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L155)]
 
 ```python
 remove(self, obj, fieldname, idstring="")
@@ -137,7 +140,7 @@ remove(self, obj, fieldname, idstring="")
  > Remove a monitor.
 
 ### MonitorHandler.restore
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L57)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L59)]
 
 ```python
 restore(self, server_reload=True)
@@ -153,7 +156,7 @@ restore(self, server_reload=True)
   non-persistent tickers must be killed.
 
 ### MonitorHandler.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L38)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L40)]
 
 ```python
 save(self)

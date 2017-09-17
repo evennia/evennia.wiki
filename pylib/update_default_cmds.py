@@ -14,7 +14,7 @@ from os.path import sep
 
 __all__ = ("run_update")
 
-from evennia.commands.default import cmdset_character, cmdset_player, cmdset_unloggedin, cmdset_session
+from evennia.commands.default import cmdset_character, cmdset_account, cmdset_unloggedin, cmdset_session
 from evennia.utils.utils import all_from_module, mod_import
 
 
@@ -118,7 +118,7 @@ def get_cmdset_contents():
     """
     sets = [(cmdset_character.CharacterCmdSet(), "cmdset_character.py"),
             (cmdset_unloggedin.UnloggedinCmdSet(), "cmdset_unloggedin.py"),
-            (cmdset_player.PlayerCmdSet(), "cmdset_player.py"),
+            (cmdset_account.AccountCmdSet(), "cmdset_account.py"),
             (cmdset_session.SessionCmdSet(), "cmdset_session.py")]
 
     setdict = collections.defaultdict(list)

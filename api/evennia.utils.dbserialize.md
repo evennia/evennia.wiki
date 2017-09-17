@@ -78,7 +78,7 @@ be out of sync with the database.
 -------------------
 
 ### dbserialize
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L605)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L646)]
 
 ```python
 dbserialize(data)
@@ -89,7 +89,7 @@ dbserialize(data)
 
 
 ### dbunserialize
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L610)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L651)]
 
 ```python
 dbunserialize(data, db_obj=None)
@@ -100,7 +100,7 @@ dbunserialize(data, db_obj=None)
 
 
 ### do_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L595)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L636)]
 
 ```python
 do_pickle(data)
@@ -111,7 +111,7 @@ do_pickle(data)
 
 
 ### do_unpickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L600)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L641)]
 
 ```python
 do_unpickle(data)
@@ -122,7 +122,7 @@ do_unpickle(data)
 
 
 ### from_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L473)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L514)]
 
 ```python
 from_pickle(data, db_obj=None)
@@ -149,7 +149,7 @@ from_pickle(data, db_obj=None)
 
 
 ### pack_dbobj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L321)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L358)]
 
 ```python
 pack_dbobj(item)
@@ -167,7 +167,7 @@ pack_dbobj(item)
 
 
 ### pack_session
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L373)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L414)]
 
 ```python
 pack_session(item)
@@ -175,7 +175,7 @@ pack_session(item)
 
 
  > Handle the safe serializion of Sessions objects (these contain
- > hidden references to database objects (players, puppets) so they
+ > hidden references to database objects (accounts, puppets) so they
  > can't be safely serialized).
 
 #### Args:
@@ -189,7 +189,7 @@ pack_session(item)
 
 
 ### to_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L427)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L468)]
 
 ```python
 to_pickle(data)
@@ -210,7 +210,7 @@ to_pickle(data)
 
 
 ### unpack_dbobj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L343)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L380)]
 
 ```python
 unpack_dbobj(item)
@@ -231,7 +231,7 @@ unpack_dbobj(item)
 
 
 ### unpack_session
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L401)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L442)]
 
 ```python
 unpack_session(item)

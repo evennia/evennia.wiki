@@ -55,7 +55,7 @@
 
 
 ### EvenniaGameIndexClient.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L27)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L28)]
 
 ```python
 __init__(self, on_bad_request=None)
@@ -70,7 +70,7 @@ __init__(self, on_bad_request=None)
 
 
 ### EvenniaGameIndexClient.handle_egd_response
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L119)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L120)]
 
 ```python
 handle_egd_response(self, response)
@@ -80,7 +80,7 @@ handle_egd_response(self, response)
 
 
 ### EvenniaGameIndexClient.send_game_details
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1435)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1520)]
 
 ```python
 send_game_details(*args, **kwargs)
@@ -95,7 +95,7 @@ send_game_details(*args, **kwargs)
 -------------------
 
 ## QuietHTTP11ClientFactory
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L169)]
 
 
  > Silences the obnoxious factory start/stop messages in the default client.
@@ -103,7 +103,7 @@ send_game_details(*args, **kwargs)
 
 
 ### QuietHTTP11ClientFactory.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/web/client.py#L1134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/web/client.py#L1142)]
 
 ```python
 __init__(self, quiescentCallback)
@@ -121,7 +121,7 @@ __init__(self, quiescentCallback)
 -------------------
 
 ## SimpleResponseReceiver
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L130)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L131)]
 
 
  > Used for pulling the response body out of an HTTP response.
@@ -129,7 +129,7 @@ __init__(self, quiescentCallback)
 
 
 ### SimpleResponseReceiver.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L136)]
 
 ```python
 __init__(self, status_code, d)
@@ -143,7 +143,7 @@ __init__(self, status_code, d)
 
 
 ### SimpleResponseReceiver.connectionLost
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L142)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L144)]
 
 ```python
 connectionLost(self, reason=[Failure instance: Traceback (failure with no frames): <class 'twisted.internet.error.ConnectionDone'>: Connection was closed cleanly.
@@ -154,7 +154,7 @@ connectionLost(self, reason=[Failure instance: Traceback (failure with no frames
 
 
 ### SimpleResponseReceiver.dataReceived
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L139)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L141)]
 
 ```python
 dataReceived(self, data)
@@ -168,7 +168,7 @@ dataReceived(self, data)
 -------------------
 
 ## StringProducer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L146)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L148)]
 
 
  > Used for feeding a request body to the tx HTTP client.
@@ -176,7 +176,7 @@ dataReceived(self, data)
 
 
 ### StringProducer.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L154)]
 
 ```python
 __init__(self, body)
@@ -190,7 +190,7 @@ __init__(self, body)
 
 
 ### StringProducer.pauseProducing
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L160)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L162)]
 
 ```python
 pauseProducing(self)
@@ -200,7 +200,7 @@ pauseProducing(self)
 
 
 ### StringProducer.startProducing
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L156)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L158)]
 
 ```python
 startProducing(self, consumer)
@@ -210,7 +210,7 @@ startProducing(self, consumer)
 
 
 ### StringProducer.stopProducing
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L163)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L165)]
 
 ```python
 stopProducing(self)

@@ -1,5 +1,5 @@
 
-**Source:** [evennia/players/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L0) | **[^up](evennia.players)**
+**Source:** [evennia/accounts/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L0) | **[^up](evennia.accounts)**
 
 -------------------
 
@@ -25,24 +25,24 @@
   - newobject
 - ModelAdmin
   - UserAdmin
-    - _**[PlayerDBAdmin](evennia.players.admin#playerdbadmin)**_
+    - _**[AccountDBAdmin](evennia.accounts.admin#accountdbadmin)**_
 - StackedInline
-  - _**[PlayerInline](evennia.players.admin#playerinline)**_
+  - _**[AccountInline](evennia.accounts.admin#accountinline)**_
 - TabularInline
   - [AttributeInline](evennia.typeclasses.admin#attributeinline)
-    - _**[PlayerAttributeInline](evennia.players.admin#playerattributeinline)**_
+    - _**[AccountAttributeInline](evennia.accounts.admin#accountattributeinline)**_
   - [TagInline](evennia.typeclasses.admin#taginline)
-    - _**[PlayerTagInline](evennia.players.admin#playertaginline)**_
+    - _**[AccountTagInline](evennia.accounts.admin#accounttaginline)**_
 - AbstractUser
-  - [PlayerDB](evennia.players.models#playerdb)
+  - [AccountDB](evennia.accounts.models#accountdb)
 - ModelForm
   - UserChangeForm
-    - _**[PlayerDBChangeForm](evennia.players.admin#playerdbchangeform)**_
+    - _**[AccountDBChangeForm](evennia.accounts.admin#accountdbchangeform)**_
   - UserCreationForm
-    - _**[PlayerDBCreationForm](evennia.players.admin#playerdbcreationform)**_
-  - _**[PlayerForm](evennia.players.admin#playerform)**_
+    - _**[AccountDBCreationForm](evennia.accounts.admin#accountdbcreationform)**_
+  - _**[AccountForm](evennia.accounts.admin#accountform)**_
 - [TypedObject](evennia.typeclasses.models#typedobject)
-  - [PlayerDB](evennia.players.models#playerdb)
+  - [AccountDB](evennia.accounts.models#accountdb)
 
 -------------------
 
@@ -50,20 +50,20 @@
 
 -------------------
 
-## PlayerAttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L179)]
+## AccountAttributeInline
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L179)]
 
 
- > Inline Player Attributes.
+ > Inline Account Attributes.
 
 
-#### PlayerAttributeInline.media
+#### AccountAttributeInline.media
  
 
 
 
-### PlayerAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+### AccountAttributeInline.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -80,24 +80,24 @@ __init__(self, parent_model, admin_site)
 
 -------------------
 
-## PlayerDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L188)]
+## AccountDBAdmin
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L188)]
 
 
- > This is the main creation screen for Users/players
+ > This is the main creation screen for Users/accounts
 
 
-#### PlayerDBAdmin.media
+#### AccountDBAdmin.media
  
 
 
-#### PlayerDBAdmin.urls
+#### AccountDBAdmin.urls
  
 
 
 
-### PlayerDBAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L512)]
+### AccountDBAdmin.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L522)]
 
 ```python
 __init__(self, model, admin_site)
@@ -110,8 +110,8 @@ __init__(self, model, admin_site)
 
 
 
-### PlayerDBAdmin.response_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L248)]
+### AccountDBAdmin.response_add
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L248)]
 
 ```python
 response_add(self, request, obj, post_url_continue=None)
@@ -120,8 +120,8 @@ response_add(self, request, obj, post_url_continue=None)
 
 
 
-### PlayerDBAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L230)]
+### AccountDBAdmin.save_model
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L230)]
 
 ```python
 save_model(self, request, obj, form, change)
@@ -140,24 +140,24 @@ save_model(self, request, obj, form, change)
 
 -------------------
 
-## PlayerDBChangeForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L18)]
+## AccountDBChangeForm
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L18)]
 
 
- > Modify the playerdb class.
+ > Modify the accountdb class.
 
 
-#### PlayerDBChangeForm.errors
+#### AccountDBChangeForm.errors
  
  > Returns an ErrorDict for the data provided for the form
 
-#### PlayerDBChangeForm.media
+#### AccountDBChangeForm.media
  
 
 
 
-### PlayerDBChangeForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/auth/forms.py#L113)]
+### AccountDBChangeForm.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/auth/forms.py#L132)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -170,8 +170,8 @@ __init__(self, *args, **kwargs)
 
 
 
-### PlayerDBChangeForm.clean_username
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L39)]
+### AccountDBChangeForm.clean_username
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L39)]
 
 ```python
 clean_username(self)
@@ -184,30 +184,27 @@ clean_username(self)
 
 -------------------
 
-## PlayerDBCreationForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L53)]
+## AccountDBCreationForm
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L53)]
 
 
- > Create a new PlayerDB instance.
+ > Create a new AccountDB instance.
 
 
-#### PlayerDBCreationForm.errors
+#### AccountDBCreationForm.errors
  
  > Returns an ErrorDict for the data provided for the form
 
-#### PlayerDBCreationForm.media
+#### AccountDBCreationForm.media
  
 
 
 
-### PlayerDBCreationForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L270)]
+### AccountDBCreationForm.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/auth/forms.py#L92)]
 
 ```python
-__init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
-    initial=None, \
-    error_class=<class 'django.forms.utils.ErrorList'>, \
-    label_suffix=None, empty_permitted=False, instance=None)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -217,8 +214,8 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 
-### PlayerDBCreationForm.clean_username
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L74)]
+### AccountDBCreationForm.clean_username
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L74)]
 
 ```python
 clean_username(self)
@@ -231,30 +228,31 @@ clean_username(self)
 
 -------------------
 
-## PlayerForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L85)]
+## AccountForm
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L85)]
 
 
- > Defines how to display Players
+ > Defines how to display Accounts
 
 
-#### PlayerForm.errors
+#### AccountForm.errors
  
  > Returns an ErrorDict for the data provided for the form
 
-#### PlayerForm.media
+#### AccountForm.media
  
 
 
 
-### PlayerForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L270)]
+### AccountForm.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L285)]
 
 ```python
 __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
     initial=None, \
     error_class=<class 'django.forms.utils.ErrorList'>, \
-    label_suffix=None, empty_permitted=False, instance=None)
+    label_suffix=None, empty_permitted=False, instance=None, \
+    use_required_attribute=None)
 ```
 
 
@@ -268,20 +266,20 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 -------------------
 
-## PlayerInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L147)]
+## AccountInline
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L147)]
 
 
- > Inline creation of Player
+ > Inline creation of Account
 
 
-#### PlayerInline.media
+#### AccountInline.media
  
 
 
 
-### PlayerInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+### AccountInline.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -298,20 +296,20 @@ __init__(self, parent_model, admin_site)
 
 -------------------
 
-## PlayerTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L170)]
+## AccountTagInline
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L170)]
 
 
- > Inline Player Tags.
+ > Inline Account Tags.
 
 
-#### PlayerTagInline.media
+#### AccountTagInline.media
  
 
 
 
-### PlayerTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+### AccountTagInline.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
 
 ```python
 __init__(self, parent_model, admin_site)

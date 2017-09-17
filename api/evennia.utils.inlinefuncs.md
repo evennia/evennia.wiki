@@ -139,7 +139,7 @@ crop(*args, **kwargs)
 
 
 ### initialize_nick_templates
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L400)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L404)]
 
 ```python
 initialize_nick_templates(in_template, out_template)
@@ -188,7 +188,7 @@ pad(*args, **kwargs)
 
 
 ### parse_inlinefunc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L250)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L253)]
 
 ```python
 parse_inlinefunc(string, strip=False, **kwargs)
@@ -208,7 +208,7 @@ parse_inlinefunc(string, strip=False, **kwargs)
 
 
 ### parse_nick_template
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L437)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L441)]
 
 ```python
 parse_nick_template(string, template_regex, outtemplate)
@@ -230,7 +230,7 @@ parse_nick_template(string, template_regex, outtemplate)
 -------------------
 
 ## InlinefuncError
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L247)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L249)]
 
 
 
@@ -246,7 +246,7 @@ parse_nick_template(string, template_regex, outtemplate)
 -------------------
 
 ## NickTemplateInvalid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L396)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L400)]
 
 
 
@@ -262,7 +262,7 @@ parse_nick_template(string, template_regex, outtemplate)
 -------------------
 
 ## ParseStack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L208)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L209)]
 
 
  > Custom stack that always concatenates strings together when the
@@ -281,7 +281,7 @@ parse_nick_template(string, template_regex, outtemplate)
 
 
 ### ParseStack.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L224)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L226)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -295,7 +295,7 @@ __init__(self, *args, **kwargs)
 
 
 ### ParseStack.append
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L231)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L233)]
 
 ```python
 append(self, item)

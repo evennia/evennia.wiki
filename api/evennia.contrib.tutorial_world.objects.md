@@ -73,12 +73,16 @@ WeaponRack
 -------------------
 
 ## Climbable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L184)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L187)]
 
 
  > A climbable object. All that is special about it is that it has
  > the "climb" command available on it.
 
+
+#### Climbable.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### Climbable.cmdset_storage
  
@@ -134,9 +138,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### Climbable.has_player
+#### Climbable.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### Climbable.home
@@ -145,7 +149,7 @@ Also available as the `contents` property.
 
 #### Climbable.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### Climbable.key
  
@@ -174,10 +178,6 @@ Also available as the `contents` property.
  
 
 
-#### Climbable.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### Climbable.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -188,7 +188,7 @@ Also available as the `contents` property.
 
 
 ### Climbable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -228,7 +228,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Climbable.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L190)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L193)]
 
 ```python
 at_object_creation(self)
@@ -252,7 +252,7 @@ reset(self)
 -------------------
 
 ## CmdAttack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L744)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L749)]
 
 
  > Attack the enemy. Commands:
@@ -285,7 +285,7 @@ __init__(self, **kwargs)
 
 
 ### CmdAttack.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L767)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L772)]
 
 ```python
 func(self)
@@ -299,7 +299,7 @@ func(self)
 -------------------
 
 ## CmdClimb
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L144)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L146)]
 
 
  > Climb an object
@@ -328,7 +328,7 @@ __init__(self, **kwargs)
 
 
 ### CmdClimb.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L157)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L159)]
 
 ```python
 func(self)
@@ -342,7 +342,7 @@ func(self)
 -------------------
 
 ## CmdGetWeapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L993)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1000)]
 
 
  > Usage:
@@ -369,7 +369,7 @@ __init__(self, **kwargs)
 
 
 ### CmdGetWeapon.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1005)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1012)]
 
 ```python
 func(self)
@@ -384,7 +384,7 @@ func(self)
 -------------------
 
 ## CmdLight
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L266)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L269)]
 
 
  > Creates light where there was none. Something to burn.
@@ -408,7 +408,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLight.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L276)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L279)]
 
 ```python
 func(self)
@@ -423,7 +423,7 @@ func(self)
 -------------------
 
 ## CmdPressButton
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L534)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L538)]
 
 
  > Presses a button.
@@ -447,7 +447,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPressButton.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L547)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L551)]
 
 ```python
 func(self)
@@ -503,7 +503,7 @@ func(self)
 -------------------
 
 ## CmdSetClimbable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L177)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L179)]
 
 
  > Climbing cmdset
@@ -521,9 +521,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -533,7 +533,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetClimbable.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L179)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L182)]
 
 ```python
 at_cmdset_creation(self)
@@ -547,7 +547,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetCrumblingWall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L567)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L571)]
 
 
  > Group the commands for crumblingWall
@@ -565,9 +565,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -577,7 +577,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetCrumblingWall.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L572)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L576)]
 
 ```python
 at_cmdset_creation(self)
@@ -591,7 +591,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetLight
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L289)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L292)]
 
 
  > CmdSet for the lightsource commands
@@ -609,9 +609,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -621,7 +621,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetLight.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L295)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L298)]
 
 ```python
 at_cmdset_creation(self)
@@ -653,9 +653,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -665,7 +665,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetReadable.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L109)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L110)]
 
 ```python
 at_cmdset_creation(self)
@@ -679,7 +679,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetWeapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L839)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L844)]
 
 
  > Holds the attack command.
@@ -697,9 +697,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -709,7 +709,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetWeapon.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L841)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L847)]
 
 ```python
 at_cmdset_creation(self)
@@ -723,7 +723,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetWeaponRack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1013)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1020)]
 
 
  > The cmdset for the rack.
@@ -741,9 +741,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -753,7 +753,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetWeaponRack.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1019)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1026)]
 
 ```python
 at_cmdset_creation(self)
@@ -767,7 +767,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdShiftRoot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L404)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L408)]
 
 
  > Shifts roots around.
@@ -797,7 +797,7 @@ __init__(self, **kwargs)
 
 
 ### CmdShiftRoot.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L429)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L433)]
 
 ```python
 func(self)
@@ -809,7 +809,7 @@ func(self)
   yellow/green - horizontal roots
 
 ### CmdShiftRoot.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L423)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L427)]
 
 ```python
 parse(self)
@@ -823,7 +823,7 @@ parse(self)
 -------------------
 
 ## CrumblingWall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L578)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L582)]
 
 
  > This is a custom Exit.
@@ -831,13 +831,17 @@ parse(self)
  > The CrumblingWall can be examined in various ways, but only if a
  > lit light source is in the room. The traversal itself is blocked
  > by a traverse: lock on the exit that only allows passage if a
- > certain attribute is set on the trying player.
+ > certain attribute is set on the trying account.
 
  > Important attribute
 destination - this property must be set to make this a valid exit
   whenever the button is pushed (this hides it as an exit
   until it actually is)
 
+
+#### CrumblingWall.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### CrumblingWall.cmdset_storage
  
@@ -893,9 +897,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### CrumblingWall.has_player
+#### CrumblingWall.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### CrumblingWall.home
@@ -904,7 +908,7 @@ Also available as the `contents` property.
 
 #### CrumblingWall.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### CrumblingWall.key
  
@@ -933,10 +937,6 @@ Also available as the `contents` property.
  
 
 
-#### CrumblingWall.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### CrumblingWall.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -947,7 +947,7 @@ Also available as the `contents` property.
 
 
 ### CrumblingWall.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -987,7 +987,7 @@ __init__(self, *args, **kwargs)
 
 
 ### CrumblingWall.at_after_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L694)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L699)]
 
 ```python
 at_after_traverse(self, traverser, source_location)
@@ -998,17 +998,17 @@ at_after_traverse(self, traverser, source_location)
  > the puzzle.
 
 ### CrumblingWall.at_failed_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L703)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L708)]
 
 ```python
 at_failed_traverse(self, traverser)
 ```
 
 
- > This is called if the player fails to pass the Exit.
+ > This is called if the account fails to pass the Exit.
 
 ### CrumblingWall.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L592)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L597)]
 
 ```python
 at_init(self)
@@ -1018,7 +1018,7 @@ at_init(self)
  > Called when object is recalled from cache.
 
 ### CrumblingWall.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L598)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L603)]
 
 ```python
 at_object_creation(self)
@@ -1028,7 +1028,7 @@ at_object_creation(self)
  > called when the object is first created.
 
 ### CrumblingWall.open_wall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L628)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L633)]
 
 ```python
 open_wall(self)
@@ -1040,7 +1040,7 @@ open_wall(self)
  > itself.
 
 ### CrumblingWall.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L707)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L712)]
 
 ```python
 reset(self)
@@ -1051,7 +1051,7 @@ reset(self)
  > traversed the Exit.
 
 ### CrumblingWall.return_appearance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L664)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L669)]
 
 ```python
 return_appearance(self, caller)
@@ -1066,13 +1066,17 @@ return_appearance(self, caller)
 -------------------
 
 ## LightSource
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L300)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L303)]
 
 
  > This implements a light source object.
 
  > When burned out, the object will be deleted.
 
+
+#### LightSource.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### LightSource.cmdset_storage
  
@@ -1128,9 +1132,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### LightSource.has_player
+#### LightSource.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### LightSource.home
@@ -1139,7 +1143,7 @@ Also available as the `contents` property.
 
 #### LightSource.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### LightSource.key
  
@@ -1168,10 +1172,6 @@ Also available as the `contents` property.
  
 
 
-#### LightSource.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### LightSource.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -1182,7 +1182,7 @@ Also available as the `contents` property.
 
 
 ### LightSource.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1222,7 +1222,7 @@ __init__(self, *args, **kwargs)
 
 
 ### LightSource.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L306)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L310)]
 
 ```python
 at_init(self)
@@ -1236,7 +1236,7 @@ at_init(self)
  > non-persistent delay() method.
 
 ### LightSource.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L317)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L321)]
 
 ```python
 at_object_creation(self)
@@ -1246,7 +1246,7 @@ at_object_creation(self)
  > Called when object is first created.
 
 ### LightSource.light
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L350)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L354)]
 
 ```python
 light(self)
@@ -1270,7 +1270,7 @@ reset(self)
 -------------------
 
 ## Obelisk
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L207)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L210)]
 
 
  > This object changes its description randomly, and which is shown
@@ -1282,6 +1282,10 @@ reset(self)
   picked randomly when this object is looked at and its index
   in the list is used as a key for to solve the puzzle.
 
+
+#### Obelisk.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### Obelisk.cmdset_storage
  
@@ -1337,9 +1341,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### Obelisk.has_player
+#### Obelisk.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### Obelisk.home
@@ -1348,7 +1352,7 @@ Also available as the `contents` property.
 
 #### Obelisk.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### Obelisk.key
  
@@ -1377,10 +1381,6 @@ Also available as the `contents` property.
  
 
 
-#### Obelisk.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### Obelisk.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -1391,7 +1391,7 @@ Also available as the `contents` property.
 
 
 ### Obelisk.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1431,7 +1431,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Obelisk.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L220)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L223)]
 
 ```python
 at_object_creation(self)
@@ -1451,7 +1451,7 @@ reset(self)
  > Resets the object, whatever that may mean.
 
 ### Obelisk.return_appearance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L228)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L231)]
 
 ```python
 return_appearance(self, caller)
@@ -1466,11 +1466,15 @@ return_appearance(self, caller)
 -------------------
 
 ## Readable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L116)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L117)]
 
 
  > This simple object defines some attributes and
 
+
+#### Readable.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### Readable.cmdset_storage
  
@@ -1526,9 +1530,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### Readable.has_player
+#### Readable.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### Readable.home
@@ -1537,7 +1541,7 @@ Also available as the `contents` property.
 
 #### Readable.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### Readable.key
  
@@ -1566,10 +1570,6 @@ Also available as the `contents` property.
  
 
 
-#### Readable.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### Readable.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -1580,7 +1580,7 @@ Also available as the `contents` property.
 
 
 ### Readable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1620,7 +1620,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Readable.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L120)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L122)]
 
 ```python
 at_object_creation(self)
@@ -1650,6 +1650,10 @@ reset(self)
 
  > This is the baseclass for all objects in the tutorial.
 
+
+#### TutorialObject.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### TutorialObject.cmdset_storage
  
@@ -1705,9 +1709,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### TutorialObject.has_player
+#### TutorialObject.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### TutorialObject.home
@@ -1716,7 +1720,7 @@ Also available as the `contents` property.
 
 #### TutorialObject.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### TutorialObject.key
  
@@ -1745,10 +1749,6 @@ Also available as the `contents` property.
  
 
 
-#### TutorialObject.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### TutorialObject.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -1759,7 +1759,7 @@ Also available as the `contents` property.
 
 
 ### TutorialObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1823,7 +1823,7 @@ reset(self)
 -------------------
 
 ## Weapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L846)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L852)]
 
 
  > This defines a bladed weapon.
@@ -1834,6 +1834,10 @@ reset(self)
   damage - base damage given (modified by hit success and
   type of attack) (0-10)
 
+
+#### Weapon.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### Weapon.cmdset_storage
  
@@ -1889,9 +1893,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### Weapon.has_player
+#### Weapon.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### Weapon.home
@@ -1900,7 +1904,7 @@ Also available as the `contents` property.
 
 #### Weapon.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### Weapon.key
  
@@ -1929,10 +1933,6 @@ Also available as the `contents` property.
  
 
 
-#### Weapon.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### Weapon.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -1943,7 +1943,7 @@ Also available as the `contents` property.
 
 
 ### Weapon.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1983,7 +1983,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Weapon.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L857)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L864)]
 
 ```python
 at_object_creation(self)
@@ -1993,7 +1993,7 @@ at_object_creation(self)
  > Called at first creation of the object
 
 ### Weapon.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L866)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L873)]
 
 ```python
 reset(self)
@@ -2008,7 +2008,7 @@ reset(self)
 -------------------
 
 ## WeaponRack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1024)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1031)]
 
 
  > This object represents a weapon store. When people use the
@@ -2020,10 +2020,14 @@ reset(self)
  > Attributes to set on this object:
  - **available_weapons**:  list of prototype-keys from
   WEAPON_PROTOTYPES, the weapons available in this rack.
-no_more_weapons_msg - error message to return to players
+no_more_weapons_msg - error message to return to accounts
   who already got one weapon from the rack and tries to
   grab another one.
 
+
+#### WeaponRack.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### WeaponRack.cmdset_storage
  
@@ -2079,9 +2083,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### WeaponRack.has_player
+#### WeaponRack.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### WeaponRack.home
@@ -2090,7 +2094,7 @@ Also available as the `contents` property.
 
 #### WeaponRack.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### WeaponRack.key
  
@@ -2119,10 +2123,6 @@ Also available as the `contents` property.
  
 
 
-#### WeaponRack.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### WeaponRack.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -2133,7 +2133,7 @@ Also available as the `contents` property.
 
 
 ### WeaponRack.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -2173,7 +2173,7 @@ __init__(self, *args, **kwargs)
 
 
 ### WeaponRack.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1040)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1048)]
 
 ```python
 at_object_creation(self)
@@ -2183,7 +2183,7 @@ at_object_creation(self)
  > called at creation
 
 ### WeaponRack.produce_weapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1053)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1061)]
 
 ```python
 produce_weapon(self, caller)

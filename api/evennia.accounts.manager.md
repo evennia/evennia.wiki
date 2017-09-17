@@ -1,9 +1,9 @@
 
-**Source:** [evennia/players/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L0) | **[^up](evennia.players)**
+**Source:** [evennia/accounts/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L0) | **[^up](evennia.accounts)**
 
 -------------------
 
-The managers for the custom Player object and permissions.
+The managers for the custom Account object and permissions.
 
 -------------------
 
@@ -23,14 +23,14 @@ The managers for the custom Player object and permissions.
 
 - BaseUserManager
   - UserManager
-    - _**[PlayerDBManager](evennia.players.manager#playerdbmanager)**_
-      - _**[PlayerManager](evennia.players.manager#playermanager)**_
+    - _**[AccountDBManager](evennia.accounts.manager#accountdbmanager)**_
+      - _**[AccountManager](evennia.accounts.manager#accountmanager)**_
 - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
   - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
-    - _**[PlayerDBManager](evennia.players.manager#playerdbmanager)**_
-      - _**[PlayerManager](evennia.players.manager#playermanager)**_
+    - _**[AccountDBManager](evennia.accounts.manager#accountdbmanager)**_
+      - _**[AccountManager](evennia.accounts.manager#accountmanager)**_
     - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
-      - _**[PlayerManager](evennia.players.manager#playermanager)**_
+      - _**[AccountManager](evennia.accounts.manager#accountmanager)**_
 
 -------------------
 
@@ -38,12 +38,12 @@ The managers for the custom Player object and permissions.
 
 -------------------
 
-## PlayerDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L19)]
+## AccountDBManager
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L16)]
 
 
- > This PlayerManager implements methods for searching
- > and manipulating Players directly from the database.
+ > This AccountManager implements methods for searching
+ > and manipulating Accounts directly from the database.
 
  > Evennia-specific search methods (will return Characters if
  > possible or a Typeclass/list of Typeclassed objects, whereas
@@ -54,24 +54,24 @@ The managers for the custom Player object and permissions.
  > get_dbref_range
  > object_totals
  > typeclass_search
- > num_total_players
- > get_connected_players
- > get_recently_created_players
- > get_recently_connected_players
- > get_player_from_email
- > get_player_from_uid
- > get_player_from_name
- > player_search (equivalent to evennia.search_player)
+ > num_total_accounts
+ > get_connected_accounts
+ > get_recently_created_accounts
+ > get_recently_connected_accounts
+ > get_account_from_email
+ > get_account_from_uid
+ > get_account_from_name
+ > account_search (equivalent to evennia.search_account)
  > #swap_character
 
 
-#### PlayerDBManager.db
+#### AccountDBManager.db
  
 
 
 
-### PlayerDBManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+### AccountDBManager.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -84,124 +84,144 @@ __init__(self)
 
 
 
-### PlayerDBManager.get_connected_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+### AccountDBManager.search_account
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L143)]
 
 ```python
-get_connected_players(self, *args, **kwargs)
+search_account(self, ostring, exact=True, typeclass=None)
 ```
 
 
- > Get all currently connected players.
+ > Searches for a particular account by name or
+ > database id.
 
-#### Returns:
- - **count** (list):  Player objects with currently
-  connected sessions.
+#### Args:
+ - **ostring** (str or int):  A key string or database id.
+ - **exact** (bool, optional):  Only valid for string matches. If
+  `True`, requires exact (non-case-sensitive) match,
+  otherwise also match also keys containing the `ostring`
+  (non-case-sensitive fuzzy match).
+ - **typeclass** (str or Typeclass, optional):  Limit the search only to
+  accounts of this typeclass.
 
-### PlayerDBManager.get_player_from_email
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
+### AccountDBManager.get_account_from_email
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L97)]
 
 ```python
-get_player_from_email(self, *args, **kwargs)
+get_account_from_email(self, uemail)
 ```
 
 
- > Search player by
- > Returns a player object based on email address.
+ > Search account by
+ > Returns an account object based on email address.
 
 #### Args:
  - **uemail** (str):  An email address to search for.
 
 #### Returns:
- - **player** (Player):  A found player, if found.
+ - **account** (Account):  A found account, if found.
 
-### PlayerDBManager.get_player_from_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
+### AccountDBManager.get_account_from_name
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L127)]
 
 ```python
-get_player_from_name(self, *args, **kwargs)
+get_account_from_name(self, uname)
 ```
 
 
- > Get player object based on name.
+ > Get account object based on name.
 
 #### Args:
- - **uname** (str):  The Player name to search for.
+ - **uname** (str):  The Account name to search for.
 
 #### Returns:
- - **player** (Player):  The found player.
+ - **account** (Account):  The found account.
 
-### PlayerDBManager.get_player_from_uid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
+### AccountDBManager.get_account_from_uid
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L111)]
 
 ```python
-get_player_from_uid(self, *args, **kwargs)
+get_account_from_uid(self, uid)
 ```
 
 
- > Get a player by id.
+ > Get an account by id.
 
 #### Args:
- - **uid** (int):  Player database id.
+ - **uid** (int):  Account database id.
 
 #### Returns:
- - **player** (Player):  The result.
+ - **account** (Account):  The result.
 
-### PlayerDBManager.get_recently_connected_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+### AccountDBManager.get_connected_accounts
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L52)]
 
 ```python
-get_recently_connected_players(self, *args, **kwargs)
+get_connected_accounts(self)
 ```
 
 
- > Get players recently connected to the game.
+ > Get all currently connected accounts.
+
+#### Returns:
+ - **count** (list):  Account objects with currently
+  connected sessions.
+
+### AccountDBManager.get_recently_connected_accounts
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L79)]
+
+```python
+get_recently_connected_accounts(self, days=7)
+```
+
+
+ > Get accounts recently connected to the game.
 
 #### Args:
  - **days** (int, optional):  Number of days backwards to check
 
 #### Returns:
- - **players** (list):  The Players connected to the game in the
+ - **accounts** (list):  The Accounts connected to the game in the
   last `days` interval.
 
-### PlayerDBManager.get_recently_created_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+### AccountDBManager.get_recently_created_accounts
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L63)]
 
 ```python
-get_recently_created_players(self, *args, **kwargs)
+get_recently_created_accounts(self, days=7)
 ```
 
 
- > Get players recently created.
+ > Get accounts recently created.
 
 #### Args:
  - **days** (int, optional):  How many days in the past "recently" means.
 
 #### Returns:
- - **players** (list):  The Players created the last `days` interval.
+ - **accounts** (list):  The Accounts created the last `days` interval.
 
-### PlayerDBManager.num_total_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L44)]
+### AccountDBManager.num_total_accounts
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L42)]
 
 ```python
-num_total_players(self)
+num_total_accounts(self)
 ```
 
 
- > Get total number of players.
+ > Get total number of accounts.
 
 #### Returns:
- - **count** (int):  The total number of registered players.
+ - **count** (int):  The total number of registered accounts.
 
-### PlayerDBManager.search_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+### AccountDBManager.search_account
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L143)]
 
 ```python
-search_player(self, *args, **kwargs)
+search_account(self, ostring, exact=True, typeclass=None)
 ```
 
 
- > Searches for a particular player by name or
+ > Searches for a particular account by name or
  > database id.
 
 #### Args:
@@ -211,46 +231,26 @@ search_player(self, *args, **kwargs)
   otherwise also match also keys containing the `ostring`
   (non-case-sensitive fuzzy match).
  - **typeclass** (str or Typeclass, optional):  Limit the search only to
-  players of this typeclass.
-
-### PlayerDBManager.search_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
-
-```python
-search_player(self, *args, **kwargs)
-```
-
-
- > Searches for a particular player by name or
- > database id.
-
-#### Args:
- - **ostring** (str or int):  A key string or database id.
- - **exact** (bool, optional):  Only valid for string matches. If
-  `True`, requires exact (non-case-sensitive) match,
-  otherwise also match also keys containing the `ostring`
-  (non-case-sensitive fuzzy match).
- - **typeclass** (str or Typeclass, optional):  Limit the search only to
-  players of this typeclass.
+  accounts of this typeclass.
 
 
 
 -------------------
 
-## PlayerManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L188)]
+## AccountManager
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L180)]
 
 
 
 
 
-#### PlayerManager.db
+#### AccountManager.db
  
 
 
 
-### PlayerManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+### AccountManager.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -263,124 +263,144 @@ __init__(self)
 
 
 
-### PlayerManager.get_connected_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+### AccountManager.search_account
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L143)]
 
 ```python
-get_connected_players(self, *args, **kwargs)
+search_account(self, ostring, exact=True, typeclass=None)
 ```
 
 
- > Get all currently connected players.
+ > Searches for a particular account by name or
+ > database id.
 
-#### Returns:
- - **count** (list):  Player objects with currently
-  connected sessions.
+#### Args:
+ - **ostring** (str or int):  A key string or database id.
+ - **exact** (bool, optional):  Only valid for string matches. If
+  `True`, requires exact (non-case-sensitive) match,
+  otherwise also match also keys containing the `ostring`
+  (non-case-sensitive fuzzy match).
+ - **typeclass** (str or Typeclass, optional):  Limit the search only to
+  accounts of this typeclass.
 
-### PlayerManager.get_player_from_email
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
+### AccountManager.get_account_from_email
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L97)]
 
 ```python
-get_player_from_email(self, *args, **kwargs)
+get_account_from_email(self, uemail)
 ```
 
 
- > Search player by
- > Returns a player object based on email address.
+ > Search account by
+ > Returns an account object based on email address.
 
 #### Args:
  - **uemail** (str):  An email address to search for.
 
 #### Returns:
- - **player** (Player):  A found player, if found.
+ - **account** (Account):  A found account, if found.
 
-### PlayerManager.get_player_from_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
+### AccountManager.get_account_from_name
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L127)]
 
 ```python
-get_player_from_name(self, *args, **kwargs)
+get_account_from_name(self, uname)
 ```
 
 
- > Get player object based on name.
+ > Get account object based on name.
 
 #### Args:
- - **uname** (str):  The Player name to search for.
+ - **uname** (str):  The Account name to search for.
 
 #### Returns:
- - **player** (Player):  The found player.
+ - **account** (Account):  The found account.
 
-### PlayerManager.get_player_from_uid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
+### AccountManager.get_account_from_uid
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L111)]
 
 ```python
-get_player_from_uid(self, *args, **kwargs)
+get_account_from_uid(self, uid)
 ```
 
 
- > Get a player by id.
+ > Get an account by id.
 
 #### Args:
- - **uid** (int):  Player database id.
+ - **uid** (int):  Account database id.
 
 #### Returns:
- - **player** (Player):  The result.
+ - **account** (Account):  The result.
 
-### PlayerManager.get_recently_connected_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+### AccountManager.get_connected_accounts
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L52)]
 
 ```python
-get_recently_connected_players(self, *args, **kwargs)
+get_connected_accounts(self)
 ```
 
 
- > Get players recently connected to the game.
+ > Get all currently connected accounts.
+
+#### Returns:
+ - **count** (list):  Account objects with currently
+  connected sessions.
+
+### AccountManager.get_recently_connected_accounts
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L79)]
+
+```python
+get_recently_connected_accounts(self, days=7)
+```
+
+
+ > Get accounts recently connected to the game.
 
 #### Args:
  - **days** (int, optional):  Number of days backwards to check
 
 #### Returns:
- - **players** (list):  The Players connected to the game in the
+ - **accounts** (list):  The Accounts connected to the game in the
   last `days` interval.
 
-### PlayerManager.get_recently_created_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+### AccountManager.get_recently_created_accounts
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L63)]
 
 ```python
-get_recently_created_players(self, *args, **kwargs)
+get_recently_created_accounts(self, days=7)
 ```
 
 
- > Get players recently created.
+ > Get accounts recently created.
 
 #### Args:
  - **days** (int, optional):  How many days in the past "recently" means.
 
 #### Returns:
- - **players** (list):  The Players created the last `days` interval.
+ - **accounts** (list):  The Accounts created the last `days` interval.
 
-### PlayerManager.num_total_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L44)]
+### AccountManager.num_total_accounts
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L42)]
 
 ```python
-num_total_players(self)
+num_total_accounts(self)
 ```
 
 
- > Get total number of players.
+ > Get total number of accounts.
 
 #### Returns:
- - **count** (int):  The total number of registered players.
+ - **count** (int):  The total number of registered accounts.
 
-### PlayerManager.search_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+### AccountManager.search_account
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L143)]
 
 ```python
-search_player(self, *args, **kwargs)
+search_account(self, ostring, exact=True, typeclass=None)
 ```
 
 
- > Searches for a particular player by name or
+ > Searches for a particular account by name or
  > database id.
 
 #### Args:
@@ -390,27 +410,7 @@ search_player(self, *args, **kwargs)
   otherwise also match also keys containing the `ostring`
   (non-case-sensitive fuzzy match).
  - **typeclass** (str or Typeclass, optional):  Limit the search only to
-  players of this typeclass.
-
-### PlayerManager.search_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
-
-```python
-search_player(self, *args, **kwargs)
-```
-
-
- > Searches for a particular player by name or
- > database id.
-
-#### Args:
- - **ostring** (str or int):  A key string or database id.
- - **exact** (bool, optional):  Only valid for string matches. If
-  `True`, requires exact (non-case-sensitive) match,
-  otherwise also match also keys containing the `ostring`
-  (non-case-sensitive fuzzy match).
- - **typeclass** (str or Typeclass, optional):  Limit the search only to
-  players of this typeclass.
+  accounts of this typeclass.
 
 
 

@@ -21,10 +21,9 @@ There are two similar but separate stores of sessions:
 
 - **CMD_LOGINSTART**
 - **SSHUTD**
-- **PCONN**
+- **SDISCONNALL**
 - **PSYNC**
 - **PDISCONNALL**
-- **SDISCONNALL**
 - **PCONNSYNC**
 - **SSYNC**
 - **PDISCONN**
@@ -34,6 +33,7 @@ There are two similar but separate stores of sessions:
 - **SDISCONN**
 - **modname**
 - **DUMMYSESSION**
+- **PCONN**
 - **SESSION_HANDLER**
 
 -------------------
@@ -56,7 +56,7 @@ There are two similar but separate stores of sessions:
 -------------------
 
 ### delayed_import
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L75)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L79)]
 
 ```python
 delayed_import()
@@ -70,7 +70,7 @@ delayed_import()
 -------------------
 
 ## DummySession
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L42)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L43)]
 
 
 
@@ -86,7 +86,7 @@ delayed_import()
 -------------------
 
 ## ServerSessionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L244)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L253)]
 
 
  > This object holds the stack of sessions active in the game at
@@ -95,13 +95,13 @@ delayed_import()
  > A session register with the handler in two steps, first by
  > registering itself with the connect() method. This indicates an
  > non-authenticated session. Whenever the session is authenticated
- > the session together with the related player is sent to the login()
+ > the session together with the related account is sent to the login()
  > method.
 
 
 
 ### ServerSessionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L259)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L268)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -114,22 +114,37 @@ __init__(self, *args, **kwargs)
 
 
 
-### ServerSessionHandler.all_connected_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L590)]
+### ServerSessionHandler.account_count
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L588)]
 
 ```python
-all_connected_players(self)
+account_count(self)
 ```
 
 
- > Get a unique list of connected and logged-in Players.
+ > Get the number of connected accounts (not sessions since a
+ > account may have more than one session depending on settings).
+ > Only logged-in accounts are counted here.
 
 #### Returns:
- - **players** (list):  All conected Players (which may be fewer than the
+ - **naccount** (int):  Number of connected accounts
+
+### ServerSessionHandler.all_connected_accounts
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L600)]
+
+```python
+all_connected_accounts(self)
+```
+
+
+ > Get a unique list of connected and logged-in Accounts.
+
+#### Returns:
+ - **accounts** (list):  All conected Accounts (which may be fewer than the
   amount of Sessions due to multi-playing).
 
 ### ServerSessionHandler.all_sessions_portal_sync
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L508)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L518)]
 
 ```python
 all_sessions_portal_sync(self)
@@ -140,7 +155,7 @@ all_sessions_portal_sync(self)
  > to the portal. Returns a deferred!
 
 ### ServerSessionHandler.announce_all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L676)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L686)]
 
 ```python
 announce_all(self, message)
@@ -153,7 +168,7 @@ announce_all(self, message)
  - **message** (str):  Message to send.
 
 ### ServerSessionHandler.call_inputfuncs
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L727)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L737)]
 
 ```python
 call_inputfuncs(self, session, **kwargs)
@@ -174,7 +189,7 @@ call_inputfuncs(self, session, **kwargs)
   the form `{"commandname": ((args), {kwargs}),...}`
 
 ### ServerSessionHandler.clean_senddata
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L157)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L161)]
 
 ```python
 clean_senddata(self, session, kwargs)
@@ -202,7 +217,7 @@ kwargs (dict) Each keyword represents a
   applied.
 
 ### ServerSessionHandler.data_in
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L715)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L725)]
 
 ```python
 data_in(self, session, **kwargs)
@@ -216,7 +231,7 @@ data_in(self, session, **kwargs)
  > (possibly processed) data.
 
 ### ServerSessionHandler.data_out
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L687)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L697)]
 
 ```python
 data_out(self, session, **kwargs)
@@ -234,7 +249,7 @@ The outdata will be scrubbed for sending across
 the wire here.
 
 ### ServerSessionHandler.disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L474)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L483)]
 
 ```python
 disconnect(self, session, reason="", sync_portal=True)
@@ -252,7 +267,7 @@ disconnect(self, session, reason="", sync_portal=True)
   called by self.portal_disconnect().
 
 ### ServerSessionHandler.disconnect_all_sessions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L531)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L541)]
 
 ```python
 disconnect_all_sessions(self, reason="You have been disconnected.")
@@ -265,7 +280,7 @@ disconnect_all_sessions(self, reason="You have been disconnected.")
  - **reason** (str, optional):  The reason for the disconnection.
 
 ### ServerSessionHandler.disconnect_duplicate_sessions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L547)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L557)]
 
 ```python
 disconnect_duplicate_sessions(self, curr_session, \
@@ -280,7 +295,7 @@ disconnect_duplicate_sessions(self, curr_session, \
  - **reason** (str, optional):  A motivation for disconnecting.
 
 ### ServerSessionHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L114)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L118)]
 
 ```python
 get(self, key, default=None)
@@ -290,7 +305,7 @@ get(self, key, default=None)
  > Clean out None-sessions automatically.
 
 ### ServerSessionHandler.get_all_sync_data
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L146)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L150)]
 
 ```python
 get_all_sync_data(self)
@@ -304,7 +319,7 @@ get_all_sync_data(self)
  - **syncdata** (dict):  A dict of sync data.
 
 ### ServerSessionHandler.get_inputfuncs
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L706)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L716)]
 
 ```python
 get_inputfuncs(self)
@@ -317,7 +332,7 @@ get_inputfuncs(self)
  - **inputfuncs** (dict):  A dict of {key:inputfunc,...}
 
 ### ServerSessionHandler.get_sessions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L129)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L133)]
 
 ```python
 get_sessions(self, include_unloggedin=False)
@@ -334,42 +349,27 @@ get_sessions(self, include_unloggedin=False)
  - **sessions** (list):  A list of `Session` objects.
 
 ### ServerSessionHandler.login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L423)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L431)]
 
 ```python
-login(self, session, player, force=False, testmode=False)
+login(self, session, account, force=False, testmode=False)
 ```
 
 
- > Log in the previously unloggedin session and the player we by
+ > Log in the previously unloggedin session and the account we by
  > now should know is connected to it. After this point we assume
  > the session to be logged in one way or another.
 
 #### Args:
  - **session** (Session):  The Session to authenticate.
- - **player** (Player):  The Player identified as associated with this Session.
+ - **account** (Account):  The Account identified as associated with this Session.
  - **force** (bool):  Login also if the session thinks it's already logged in
   (this can happen for auto-authenticating protocols)
  - **testmode** (bool, optional):  This is used by unittesting for
   faking login without any AMP being actually active.
 
-### ServerSessionHandler.player_count
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L578)]
-
-```python
-player_count(self)
-```
-
-
- > Get the number of connected players (not sessions since a
- > player may have more than one session depending on settings).
- > Only logged-in players are counted here.
-
-#### Returns:
- - **nplayer** (int):  Number of connected players
-
 ### ServerSessionHandler.portal_connect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L268)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L277)]
 
 ```python
 portal_connect(self, portalsessiondata)
@@ -385,7 +385,7 @@ portal_connect(self, portalsessiondata)
   synced.
 
 ### ServerSessionHandler.portal_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L361)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L369)]
 
 ```python
 portal_disconnect(self, session)
@@ -399,7 +399,7 @@ portal_disconnect(self, session)
  - **session** (Session):  The Session to disconnect
 
 ### ServerSessionHandler.portal_disconnect_all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L374)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L382)]
 
 ```python
 portal_disconnect_all(self)
@@ -410,7 +410,7 @@ portal_disconnect_all(self)
  > Sessions should die. The Portal should not be informed.
 
 ### ServerSessionHandler.portal_session_sync
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L306)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L315)]
 
 ```python
 portal_session_sync(self, portalsessiondata)
@@ -426,7 +426,7 @@ portal_session_sync(self, portalsessiondata)
   synced.
 
 ### ServerSessionHandler.portal_sessions_sync
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L327)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L336)]
 
 ```python
 portal_sessions_sync(self, portalsessionsdata)
@@ -442,7 +442,7 @@ portal_sessions_sync(self, portalsessionsdata)
   the properties in it which should be synced.
 
 ### ServerSessionHandler.portal_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L415)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L423)]
 
 ```python
 portal_shutdown(self)
@@ -451,26 +451,26 @@ portal_shutdown(self)
 
  > Called by server when shutting down the portal.
 
-### ServerSessionHandler.session_from_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L617)]
+### ServerSessionHandler.session_from_account
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L627)]
 
 ```python
-session_from_player(self, player, sessid)
+session_from_account(self, account, sessid)
 ```
 
 
- > Given a player and a session id, return the actual session
+ > Given an account and a session id, return the actual session
  > object.
 
 #### Args:
- - **player** (Player):  The Player to get the Session from.
+ - **account** (Account):  The Account to get the Session from.
  - **sessid** (int or list):  Session id(s).
 
 #### Returns:
  - **sessions** (Session or list):  Session(s) found.
 
 ### ServerSessionHandler.session_from_sessid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L601)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L611)]
 
 ```python
 session_from_sessid(self, sessid)
@@ -487,7 +487,7 @@ session_from_sessid(self, sessid)
   is a list if input was a list.
 
 ### ServerSessionHandler.session_portal_sync
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L519)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L529)]
 
 ```python
 session_portal_sync(self, session)
@@ -497,8 +497,24 @@ session_portal_sync(self, session)
  > This is called by the server when it wants to sync a single session
  > with the Portal for whatever reason. Returns a deferred!
 
+### ServerSessionHandler.sessions_from_account
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L644)]
+
+```python
+sessions_from_account(self, account)
+```
+
+
+ > Given an account, return all matching sessions.
+
+#### Args:
+ - **account** (Account):  Account to get sessions from.
+
+#### Returns:
+ - **sessions** (list):  All Sessions associated with this account.
+
 ### ServerSessionHandler.sessions_from_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L648)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L658)]
 
 ```python
 sessions_from_puppet(self, puppet)
@@ -515,7 +531,7 @@ sessions_from_puppet(self, puppet)
   more than one Session (MULTISESSION_MODE > 1).
 
 ### ServerSessionHandler.sessions_from_csessid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L664)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L674)]
 
 ```python
 sessions_from_csessid(self, csessid)
@@ -528,24 +544,8 @@ sessions_from_csessid(self, csessid)
  > Args
  - **csessid** (str):  The session hash
 
-### ServerSessionHandler.sessions_from_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L634)]
-
-```python
-sessions_from_player(self, player)
-```
-
-
- > Given a player, return all matching sessions.
-
-#### Args:
- - **player** (Player):  Player to get sessions from.
-
-#### Returns:
- - **sessions** (list):  All Sessions associated with this player.
-
 ### ServerSessionHandler.sessions_from_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L648)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L658)]
 
 ```python
 sessions_from_puppet(self, puppet)
@@ -562,7 +562,7 @@ sessions_from_puppet(self, puppet)
   more than one Session (MULTISESSION_MODE > 1).
 
 ### ServerSessionHandler.start_bot_session
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L389)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L397)]
 
 ```python
 start_bot_session(self, protocol_path, configdict)
@@ -584,13 +584,13 @@ start_bot_session("evennia.server.portal.irc.IRCClient",
   "network:"irc.freenode.net", "port": 6667})
 
 #### Notes:
-The new session will use the supplied player-bot uid to
+The new session will use the supplied account-bot uid to
 initiate an already logged-in connection. The Portal will
 treat this as a normal connection and henceforth so will
 the Server.
 
 ### ServerSessionHandler.validate_sessions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L565)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L575)]
 
 ```python
 validate_sessions(self)
@@ -605,7 +605,7 @@ validate_sessions(self)
 -------------------
 
 ## SessionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L102)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L106)]
 
 
  > This handler holds a stack of sessions.
@@ -617,7 +617,7 @@ validate_sessions(self)
 
 
 ### SessionHandler.clean_senddata
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L157)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L161)]
 
 ```python
 clean_senddata(self, session, kwargs)
@@ -645,7 +645,7 @@ kwargs (dict) Each keyword represents a
   applied.
 
 ### SessionHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L114)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L118)]
 
 ```python
 get(self, key, default=None)
@@ -655,7 +655,7 @@ get(self, key, default=None)
  > Clean out None-sessions automatically.
 
 ### SessionHandler.get_all_sync_data
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L146)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L150)]
 
 ```python
 get_all_sync_data(self)
@@ -669,7 +669,7 @@ get_all_sync_data(self)
  - **syncdata** (dict):  A dict of sync data.
 
 ### SessionHandler.get_sessions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L129)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L133)]
 
 ```python
 get_sessions(self, include_unloggedin=False)

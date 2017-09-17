@@ -215,6 +215,10 @@ uptime()
  > Gametime-sensitive script.
 
 
+#### TimeScript.account
+ 
+ > A wrapper for getting database field `db_account`.
+
 #### TimeScript.date_created
  
  > A wrapper for getting database field `db_date_created`.
@@ -274,13 +278,13 @@ uptime()
 #### TimeScript.obj
  
  > Property wrapper that homogenizes access to either the
- > db_player or db_obj field, using the same object property
+ > db_account or db_obj field, using the same object property
  > name.
 
 #### TimeScript.object
  
  > Property wrapper that homogenizes access to either the
- > db_player or db_obj field, using the same object property
+ > db_account or db_obj field, using the same object property
  > name.
 
 #### TimeScript.persistent
@@ -290,10 +294,6 @@ uptime()
 #### TimeScript.pk
  
 
-
-#### TimeScript.player
- 
- > A wrapper for getting database field `db_player`.
 
 #### TimeScript.repeats
  
@@ -309,7 +309,7 @@ uptime()
 
 
 ### TimeScript.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)

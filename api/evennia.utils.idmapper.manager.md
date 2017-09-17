@@ -32,7 +32,7 @@ IDmapper extension to the default manager.
 -------------------
 
 ## SharedMemoryManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L6)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L7)]
 
 
 
@@ -44,7 +44,7 @@ IDmapper extension to the default manager.
 
 
 ### SharedMemoryManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -58,7 +58,7 @@ __init__(self)
 
 
 ### SharedMemoryManager.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L15)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L16)]
 
 ```python
 get(self, *args, **kwargs)

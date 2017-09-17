@@ -46,8 +46,8 @@ for easy handling.
     - _**[CmdPage](evennia.commands.default.comms#cmdpage)**_
     - _**[CmdRSS2Chan](evennia.commands.default.comms#cmdrss2chan)**_
 - [TypedObject](evennia.typeclasses.models#typedobject)
-  - [ChannelDB](evennia.comms.models#channeldb)
   - [AccountDB](evennia.accounts.models#accountdb)
+  - [ChannelDB](evennia.comms.models#channeldb)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [Msg](evennia.comms.models#msg)
 - Exception

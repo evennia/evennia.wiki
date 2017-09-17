@@ -33,5 +33,5 @@ functionality.
   - [evennia.utils.batchprocessors](evennia.utils.batchprocessors)
   - [evennia.utils.ansi](evennia.utils.ansi)
     - [evennia.utils.utils](evennia.utils.utils)
-      - [evennia.utils.logger](evennia.utils.logger)
+    - [evennia.utils.logger](evennia.utils.logger)
 

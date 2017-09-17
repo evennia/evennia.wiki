@@ -5,8 +5,8 @@
 
 This module ties together all the commands default Character objects have
 available (i.e. IC commands). Note that some commands, such as
-communication-commands are instead put on the player level, in the
-Player cmdset. Player commands remain available also to Characters.
+communication-commands are instead put on the account level, in the
+Account cmdset. Account commands remain available also to Characters.
 
 -------------------
 
@@ -35,7 +35,7 @@ Player cmdset. Player commands remain available also to Characters.
 -------------------
 
 ## CharacterCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L12)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L13)]
 
 
  > Implements the default command set.
@@ -53,9 +53,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -65,7 +65,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CharacterCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L19)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L20)]
 
 ```python
 at_cmdset_creation(self)

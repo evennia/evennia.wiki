@@ -52,7 +52,7 @@ Also adds `cache_size()` for monitoring the size of the cache.
 -------------------
 
 ### cache_size
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L552)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L572)]
 
 ```python
 cache_size(mb=True)
@@ -73,7 +73,7 @@ cache_size(mb=True)
 
 
 ### conditional_flush
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L485)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L504)]
 
 ```python
 conditional_flush(max_rmem, force=False)
@@ -95,7 +95,7 @@ conditional_flush(max_rmem, force=False)
 
 
 ### flush_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L434)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L445)]
 
 ```python
 flush_cache(**kwargs)
@@ -110,7 +110,7 @@ flush_cache(**kwargs)
 
 
 ### flush_cached_instance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L461)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L474)]
 
 ```python
 flush_cached_instance(sender, instance, **kwargs)
@@ -121,7 +121,7 @@ flush_cached_instance(sender, instance, **kwargs)
 
 
 ### update_cached_instance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L473)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L488)]
 
 ```python
 update_cached_instance(sender, instance, **kwargs)
@@ -135,7 +135,7 @@ update_cached_instance(sender, instance, **kwargs)
 -------------------
 
 ## SharedMemoryModel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L209)]
 
 
  > Base class for idmapped objects. Inherit from `this`.
@@ -147,7 +147,7 @@ update_cached_instance(sender, instance, **kwargs)
 
 
 ### SharedMemoryModel.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/base.py#L359)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/base.py#L472)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -161,7 +161,7 @@ __init__(self, *args, **kwargs)
 
 
 ### SharedMemoryModel.at_idmapper_flush
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L326)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L337)]
 
 ```python
 at_idmapper_flush(self)
@@ -177,7 +177,7 @@ at_idmapper_flush(self)
   the flushing on its own.
 
 ### SharedMemoryModel.cache_instance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L251)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L262)]
 
 ```python
 cache_instance(cls, instance, new=False)
@@ -193,7 +193,7 @@ cache_instance(cls, instance, new=False)
   db save).
 
 ### SharedMemoryModel.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L349)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L360)]
 
 ```python
 delete(self, *args, **kwargs)
@@ -203,7 +203,7 @@ delete(self, *args, **kwargs)
  > Delete the object, clearing cache.
 
 ### SharedMemoryModel.flush_cached_instance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L298)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L309)]
 
 ```python
 flush_cached_instance(cls, instance, force=True)
@@ -216,7 +216,7 @@ flush_cached_instance(cls, instance, force=True)
  > dead objects.
 
 ### SharedMemoryModel.flush_from_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L338)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L349)]
 
 ```python
 flush_from_cache(self, force=False)
@@ -227,7 +227,7 @@ flush_from_cache(self, force=False)
  > `force` to override the result of at_idmapper_flush() for the object.
 
 ### SharedMemoryModel.flush_instance_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L310)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L321)]
 
 ```python
 flush_instance_cache(cls, force=False)
@@ -238,7 +238,7 @@ flush_instance_cache(cls, force=False)
  > keyword to remove all objects, safe or not.
 
 ### SharedMemoryModel.get_all_cached_instances
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L286)]
 
 ```python
 get_all_cached_instances(cls)
@@ -248,7 +248,7 @@ get_all_cached_instances(cls)
  > Return the objects so far cached by idmapper for this class.
 
 ### SharedMemoryModel.get_cached_instance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L240)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L251)]
 
 ```python
 get_cached_instance(cls, id)
@@ -261,7 +261,7 @@ get_cached_instance(cls, id)
  > done even when instance caching is disabled.
 
 ### SharedMemoryModel.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L358)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L369)]
 
 ```python
 save(self, *args, **kwargs)
@@ -281,7 +281,7 @@ save(self, *args, **kwargs)
 -------------------
 
 ## SharedMemoryModelBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L45)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L49)]
 
 
 
@@ -297,7 +297,7 @@ save(self, *args, **kwargs)
 -------------------
 
 ## WeakSharedMemoryModel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L425)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L436)]
 
 
  > Uses a WeakValue dictionary for caching instead of a regular one
@@ -309,7 +309,7 @@ save(self, *args, **kwargs)
 
 
 ### WeakSharedMemoryModel.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/base.py#L359)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/base.py#L472)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -323,7 +323,7 @@ __init__(self, *args, **kwargs)
 
 
 ### WeakSharedMemoryModel.at_idmapper_flush
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L326)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L337)]
 
 ```python
 at_idmapper_flush(self)
@@ -339,7 +339,7 @@ at_idmapper_flush(self)
   the flushing on its own.
 
 ### WeakSharedMemoryModel.cache_instance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L251)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L262)]
 
 ```python
 cache_instance(cls, instance, new=False)
@@ -355,7 +355,7 @@ cache_instance(cls, instance, new=False)
   db save).
 
 ### WeakSharedMemoryModel.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L349)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L360)]
 
 ```python
 delete(self, *args, **kwargs)
@@ -365,7 +365,7 @@ delete(self, *args, **kwargs)
  > Delete the object, clearing cache.
 
 ### WeakSharedMemoryModel.flush_cached_instance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L298)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L309)]
 
 ```python
 flush_cached_instance(cls, instance, force=True)
@@ -378,7 +378,7 @@ flush_cached_instance(cls, instance, force=True)
  > dead objects.
 
 ### WeakSharedMemoryModel.flush_from_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L338)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L349)]
 
 ```python
 flush_from_cache(self, force=False)
@@ -389,7 +389,7 @@ flush_from_cache(self, force=False)
  > `force` to override the result of at_idmapper_flush() for the object.
 
 ### WeakSharedMemoryModel.flush_instance_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L310)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L321)]
 
 ```python
 flush_instance_cache(cls, force=False)
@@ -400,7 +400,7 @@ flush_instance_cache(cls, force=False)
  > keyword to remove all objects, safe or not.
 
 ### WeakSharedMemoryModel.get_all_cached_instances
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L286)]
 
 ```python
 get_all_cached_instances(cls)
@@ -410,7 +410,7 @@ get_all_cached_instances(cls)
  > Return the objects so far cached by idmapper for this class.
 
 ### WeakSharedMemoryModel.get_cached_instance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L240)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L251)]
 
 ```python
 get_cached_instance(cls, id)
@@ -423,7 +423,7 @@ get_cached_instance(cls, id)
  > done even when instance caching is disabled.
 
 ### WeakSharedMemoryModel.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L358)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L369)]
 
 ```python
 save(self, *args, **kwargs)
@@ -443,7 +443,7 @@ save(self, *args, **kwargs)
 -------------------
 
 ## WeakSharedMemoryModelBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L415)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L426)]
 
 
  > Uses a WeakValue dictionary for caching instead of a regular one.

@@ -28,6 +28,8 @@ respective handlers.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- dict (_builtin_)
+  - defaultdict
 - object (_builtin_)
   - newobject
     - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
@@ -43,7 +45,7 @@ respective handlers.
 -------------------
 
 ## AliasHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L366)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L407)]
 
 
  > A handler for the Alias Tag type.
@@ -51,7 +53,7 @@ respective handlers.
 
 
 ### AliasHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L86)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L88)]
 
 ```python
 __init__(self, obj)
@@ -70,7 +72,7 @@ __init__(self, obj)
 
 
 ### AliasHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L232)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L234)]
 
 ```python
 add(self, tag=None, category=None, data=None)
@@ -85,7 +87,7 @@ add(self, tag=None, category=None, data=None)
  - **category** (str, optional):  Category of Tag. `None` is the default category.
  - **data** (str, optional):  Info text about the tag(s) added.
   This can not be used to store object-unique info but only
-  eventual info about the text itself.
+  eventual info about the tag itself.
 
 #### Notes:
 If the tag + category combination matches an already
@@ -93,7 +95,7 @@ existing Tag object, this will be re-used and no new Tag
 will be created.
 
 ### AliasHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L336)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L347)]
 
 ```python
 all(self, return_key_and_category=False)
@@ -111,8 +113,28 @@ all(self, return_key_and_category=False)
   a list of tuples `[(key, category), ...]` if
   `return_key_and_category` is set.
 
+### AliasHandler.batch_add
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L370)]
+
+```python
+batch_add(self, *args)
+```
+
+
+ > Batch-add tags from a list of tuples.
+
+#### Args:
+ - **tuples** (tuple or str):  Any number of `tagstr` keys, `(keystr, category)` or
+  `(keystr, category, data)` tuples.
+
+#### Notes:
+This will generate a mimimal number of self.add calls,
+based on the number of categories involved (including
+`None`) (data is not unique and may be overwritten by the content
+of a latter tuple with the same category).
+
 ### AliasHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L318)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L327)]
 
 ```python
 clear(self, category=None)
@@ -127,10 +149,11 @@ clear(self, category=None)
   category.
 
 ### AliasHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L266)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L270)]
 
 ```python
-get(self, key=None, default=None, category=None, return_tagobj=False)
+get(self, key=None, default=None, category=None, return_tagobj=False, \
+    return_list=False)
 ```
 
 
@@ -144,14 +167,17 @@ get(self, key=None, default=None, category=None, return_tagobj=False)
   category.
  - **return_tagobj** (bool, optional):  Return the Tag object itself
   instead of a string representation of the Tag.
+ - **return_list** (bool, optional):  Always return a list, regardless
+  of number of matches.
 
 #### Returns:
- - **tags** (str, TagObject or list):  The matches, either string
+ - **tags** (list):  The matches, either string
   representations of the tags or the Tag objects themselves
-  depending on `return_tagobj`.
+  depending on `return_tagobj`. If 'default' is set, this
+  will be a list with the default value as its only element.
 
 ### AliasHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L292)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L301)]
 
 ```python
 remove(self, key, category=None)
@@ -167,7 +193,7 @@ remove(self, key, category=None)
   category.
 
 ### AliasHandler.reset_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L224)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L226)]
 
 ```python
 reset_cache(self)
@@ -181,7 +207,7 @@ reset_cache(self)
 -------------------
 
 ## PermissionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L374)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L415)]
 
 
  > A handler for the Permission Tag type.
@@ -189,7 +215,7 @@ reset_cache(self)
 
 
 ### PermissionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L86)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L88)]
 
 ```python
 __init__(self, obj)
@@ -208,7 +234,7 @@ __init__(self, obj)
 
 
 ### PermissionHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L232)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L234)]
 
 ```python
 add(self, tag=None, category=None, data=None)
@@ -223,7 +249,7 @@ add(self, tag=None, category=None, data=None)
  - **category** (str, optional):  Category of Tag. `None` is the default category.
  - **data** (str, optional):  Info text about the tag(s) added.
   This can not be used to store object-unique info but only
-  eventual info about the text itself.
+  eventual info about the tag itself.
 
 #### Notes:
 If the tag + category combination matches an already
@@ -231,7 +257,7 @@ existing Tag object, this will be re-used and no new Tag
 will be created.
 
 ### PermissionHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L336)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L347)]
 
 ```python
 all(self, return_key_and_category=False)
@@ -249,8 +275,28 @@ all(self, return_key_and_category=False)
   a list of tuples `[(key, category), ...]` if
   `return_key_and_category` is set.
 
+### PermissionHandler.batch_add
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L370)]
+
+```python
+batch_add(self, *args)
+```
+
+
+ > Batch-add tags from a list of tuples.
+
+#### Args:
+ - **tuples** (tuple or str):  Any number of `tagstr` keys, `(keystr, category)` or
+  `(keystr, category, data)` tuples.
+
+#### Notes:
+This will generate a mimimal number of self.add calls,
+based on the number of categories involved (including
+`None`) (data is not unique and may be overwritten by the content
+of a latter tuple with the same category).
+
 ### PermissionHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L318)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L327)]
 
 ```python
 clear(self, category=None)
@@ -265,10 +311,11 @@ clear(self, category=None)
   category.
 
 ### PermissionHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L266)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L270)]
 
 ```python
-get(self, key=None, default=None, category=None, return_tagobj=False)
+get(self, key=None, default=None, category=None, return_tagobj=False, \
+    return_list=False)
 ```
 
 
@@ -282,14 +329,17 @@ get(self, key=None, default=None, category=None, return_tagobj=False)
   category.
  - **return_tagobj** (bool, optional):  Return the Tag object itself
   instead of a string representation of the Tag.
+ - **return_list** (bool, optional):  Always return a list, regardless
+  of number of matches.
 
 #### Returns:
- - **tags** (str, TagObject or list):  The matches, either string
+ - **tags** (list):  The matches, either string
   representations of the tags or the Tag objects themselves
-  depending on `return_tagobj`.
+  depending on `return_tagobj`. If 'default' is set, this
+  will be a list with the default value as its only element.
 
 ### PermissionHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L292)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L301)]
 
 ```python
 remove(self, key, category=None)
@@ -305,7 +355,7 @@ remove(self, key, category=None)
   category.
 
 ### PermissionHandler.reset_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L224)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L226)]
 
 ```python
 reset_cache(self)
@@ -319,7 +369,7 @@ reset_cache(self)
 -------------------
 
 ## Tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L27)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L29)]
 
 
  > Tags are quick markers for objects in-game. An typeobject can have
@@ -349,7 +399,7 @@ reset_cache(self)
 
 
 ### Tag.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/base.py#L359)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/base.py#L472)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -367,7 +417,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## TagHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L78)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L80)]
 
 
  > Generic tag-handler. Accessed via TypedObject.tags.
@@ -375,7 +425,7 @@ __init__(self, *args, **kwargs)
 
 
 ### TagHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L86)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L88)]
 
 ```python
 __init__(self, obj)
@@ -394,7 +444,7 @@ __init__(self, obj)
 
 
 ### TagHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L232)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L234)]
 
 ```python
 add(self, tag=None, category=None, data=None)
@@ -409,7 +459,7 @@ add(self, tag=None, category=None, data=None)
  - **category** (str, optional):  Category of Tag. `None` is the default category.
  - **data** (str, optional):  Info text about the tag(s) added.
   This can not be used to store object-unique info but only
-  eventual info about the text itself.
+  eventual info about the tag itself.
 
 #### Notes:
 If the tag + category combination matches an already
@@ -417,7 +467,7 @@ existing Tag object, this will be re-used and no new Tag
 will be created.
 
 ### TagHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L336)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L347)]
 
 ```python
 all(self, return_key_and_category=False)
@@ -435,8 +485,28 @@ all(self, return_key_and_category=False)
   a list of tuples `[(key, category), ...]` if
   `return_key_and_category` is set.
 
+### TagHandler.batch_add
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L370)]
+
+```python
+batch_add(self, *args)
+```
+
+
+ > Batch-add tags from a list of tuples.
+
+#### Args:
+ - **tuples** (tuple or str):  Any number of `tagstr` keys, `(keystr, category)` or
+  `(keystr, category, data)` tuples.
+
+#### Notes:
+This will generate a mimimal number of self.add calls,
+based on the number of categories involved (including
+`None`) (data is not unique and may be overwritten by the content
+of a latter tuple with the same category).
+
 ### TagHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L318)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L327)]
 
 ```python
 clear(self, category=None)
@@ -451,10 +521,11 @@ clear(self, category=None)
   category.
 
 ### TagHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L266)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L270)]
 
 ```python
-get(self, key=None, default=None, category=None, return_tagobj=False)
+get(self, key=None, default=None, category=None, return_tagobj=False, \
+    return_list=False)
 ```
 
 
@@ -468,14 +539,17 @@ get(self, key=None, default=None, category=None, return_tagobj=False)
   category.
  - **return_tagobj** (bool, optional):  Return the Tag object itself
   instead of a string representation of the Tag.
+ - **return_list** (bool, optional):  Always return a list, regardless
+  of number of matches.
 
 #### Returns:
- - **tags** (str, TagObject or list):  The matches, either string
+ - **tags** (list):  The matches, either string
   representations of the tags or the Tag objects themselves
-  depending on `return_tagobj`.
+  depending on `return_tagobj`. If 'default' is set, this
+  will be a list with the default value as its only element.
 
 ### TagHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L292)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L301)]
 
 ```python
 remove(self, key, category=None)
@@ -491,7 +565,7 @@ remove(self, key, category=None)
   category.
 
 ### TagHandler.reset_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L224)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L226)]
 
 ```python
 reset_cache(self)
