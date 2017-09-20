@@ -4,9 +4,12 @@
 
 ## A-Z
 
-There are 121 entries in the wiki.
+There are 126 entries in the wiki.
 
+- [A voice operated elevator using events](A-voice-operated-elevator-using-events) - Adding-an-elevator-using-the-in-game-Python-system
+- [Accounts](Accounts) - This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.
 - [Add a simple new web page](Add-a-simple-new-web-page) - Simple-tutorial-for-getting-going-with-the-web-components-of-evennia
+- [Add a wiki on your website](Add-a-wiki-on-your-website) - Add-a-wiki-on-your-website-through-Django-wiki
 - [Adding command tutorial](Adding-Command-Tutorial) - First-steps-for-changing-commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes-adding-a-simple-typeclass.
 - [Administrative docs](Administrative-Docs) - Administration-section-index.
@@ -17,8 +20,10 @@ There are 121 entries in the wiki.
 - [Batch code processor](Batch-Code-Processor) - Running-code-snippets-for-building-by-reading-from-a-text-file.
 - [Batch command processor](Batch-Command-Processor) - Running-building-game-commands-from-a-text-file.
 - [Batch processors](Batch-Processors) - Overview-of-the-mechanism-for-reading-build-instructions-from-text-files.
+- [Bootstrap components and utilities](Bootstrap-Components-and-Utilities) - A page about Bootstrap components and utilities.
+- [Bootstrap, evennia, and you](Bootstrap,-Evennia,-and-You) - A page about Bootstrap, evennia, and you.
 - [Builder docs](Builder-Docs) - Index-for-all-pages-related-to-building-a-game-world.
-- [Building permissions](Building-Permissions) - Changing-player's-access-and-describes-the-permission-hierarchy.
+- [Building permissions](Building-Permissions) - Changing-account's-access-and-describes-the-permission-hierarchy.
 - [Building quickstart](Building-Quickstart) - Introduces-some-basic-commands-and-builds-some-example-objects.
 - [Choosing an sql server](Choosing-An-SQL-Server) - Information-about-the-various-database-systems-which-are-supported.
 - [Client apis](Client-APIs) - A page about Client apis.
@@ -38,10 +43,10 @@ There are 121 entries in the wiki.
 - [Contributing](Contributing) - How-to-help-out-in-the-development-of-Evennia.
 - [Custom protocols](Custom-Protocols) - Implementing-new-server-protocols-(advanced).
 - [Debugging](Debugging) - Debugging-code-with-pdb
-- [Default command help](Default-Command-Help) - Auto-generated-list-of-default-Evennia-commands
+- [Default command help](Default-Command-Help) - Auto-generated-listr-of-default-Evennia-commands
 - [Default exit errors](Default-Exit-Errors) - A-tutorial-for-changing-what-error-you-get-when-walking-in-a-non-existing-direction.
 - [Developer central](Developer-Central) - Main-hub-for-all-technical-developer-and-coding-information.
-- [Dialogues in events](Dialogues-in-events) - Adding-dialogues-using-the-event-system
+- [Dialogues in events](Dialogues-in-events) - Adding-dialogues-using-the-in-game-Python-system
 - [Directory overview](Directory-Overview) - Shows-where-everything-is-in-the-codebase.
 - [Dynamic in game map](Dynamic-In-Game-Map) - Tutorial-for-making-a-dynamically-updating-map
 - [Eveditor](EvEditor) - Describes-the-use-of-the-Line-editor
@@ -51,7 +56,7 @@ There are 121 entries in the wiki.
 - [Evennia for mush users](Evennia-for-MUSH-Users) - Soft-introduction-of-Evennia-for-MUSH-users
 - [Evennia for roleplaying sessions](Evennia-for-roleplaying-sessions) - A page about Evennia for roleplaying sessions.
 - [Evennia introduction](Evennia-Introduction) - The-first-introduction-to-what-Evennia-is.-You-should-have-read-this-already.
-- [Evmenu](EvMenu) - Describes-the-in-build-menu-creation-tool
+- [Evmenu](EvMenu) - Describes-the-built-in-menu-creation-tool
 - [Evmore](EvMore) - Describes-the-pager-utility
 - [Execute python code](Execute-Python-Code) - How-to-run-snippets-of-Python-code-from-inside-the-game,-for-testing-and-experimenting.
 - [First steps coding](First-Steps-Coding) - Tutorial-describing-the-very-first-steps-for-setting-everything-up-before-you-can-start-to-code.
@@ -66,6 +71,7 @@ There are 121 entries in the wiki.
 - [How to get and give help](How-To-Get-And-Give-Help) - Summing-up-how-to-best-get-help-or-give-it.
 - [Implementing a game rule system](Implementing-a-game-rule-system) - Tutorial-giving-ideas-about-creating-a-game-rule-system
 - [Inputfuncs](Inputfuncs) - These-handle-incoming-requests-from-the-client
+- [Installing on android](Installing-on-Android) - Describes-how-to-install-Evennia-on-an-Android-phone
 - [Internationalization](Internationalization) - How-to-modify-Evennia's-core-strings-to-use-another-language-than-English.
 - [Irc](IRC) - Connecting-your-game-to-an-external-IRC-channel.
 - [Learn python for evennia the hard way](Learn-Python-for-Evennia-The-Hard-Way) - A page about Learn python for evennia the hard way.
@@ -82,7 +88,6 @@ There are 121 entries in the wiki.
 - [Npc shop tutorial](NPC-shop-Tutorial) - A page about Npc shop tutorial.
 - [Objects](Objects) - Describes-the-basic-Object-typeclass,-the-base-for-all-in-game-things.
 - [Online setup](Online-Setup) - Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.
-- [Players](Players) - This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.
 - [Portal and server](Portal-And-Server) - The-two-processes-that-make-up-the-running-Evennia-server-are-described.
 - [Profiling](Profiling) - A page about Profiling.
 - [Python 3](Python-3) - A page about Python 3.

@@ -57,7 +57,7 @@ The prototype dictionary allows the following (optional) keys and corresponding 
  - `location` - this should be a `#dbref`. If not specified, the object will be created in the same location as the one calling `@spawn`. Can be None if created OOC. Note that if you use the spawner functionality in code (see below), no `location` will be set by default.
  - `home` - a valid `#dbref`. Defaults to `location` or `settings.DEFAULT_HOME` if location does not exist. 
  - `destination` - a valid `#dbref`. Only used by exits.
- - `permissions` - string or list of permission strings, like `["Players", "may_use_red_door"]`
+ - `permissions` - string or list of permission strings, like `["Accounts", "may_use_red_door"]`
  - `locks` - a [lock-string](Locks).
  - `aliases` - string or list of strings for use as aliases
  - `tags` - string or list of strings for use as [Tags](Tags). These will have no set tag category.

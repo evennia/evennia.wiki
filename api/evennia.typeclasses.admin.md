@@ -44,7 +44,7 @@
 -------------------
 
 ## AttributeForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L142)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L143)]
 
 
  > This form overrides the base behavior of the ModelForm that would be used for a Attribute-through-model.
@@ -65,7 +65,7 @@
 
 
 ### AttributeForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L160)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L161)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -82,7 +82,7 @@ __init__(self, *args, **kwargs)
 
 
 ### AttributeForm.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L195)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L196)]
 
 ```python
 save(self, commit=True)
@@ -99,7 +99,7 @@ save(self, commit=True)
 -------------------
 
 ## AttributeFormSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L215)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L216)]
 
 
  > Attribute version of TagFormSet, as above.
@@ -129,10 +129,6 @@ save(self, commit=True)
  
  > Return a list of all the initial forms in this formset.
 
-#### AttributeFormSet.management_form
- 
- > Returns the ManagementForm instance for this FormSet.
-
 #### AttributeFormSet.media
  
 
@@ -144,7 +140,7 @@ save(self, commit=True)
 
 
 ### AttributeFormSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L859)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L877)]
 
 ```python
 __init__(self, data=None, files=None, instance=None, save_as_new=False, \
@@ -159,7 +155,7 @@ __init__(self, data=None, files=None, instance=None, save_as_new=False, \
 
 
 ### AttributeFormSet.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L220)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L221)]
 
 ```python
 save(self, commit=True)
@@ -173,14 +169,14 @@ save(self, commit=True)
 -------------------
 
 ## AttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L250)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L251)]
 
 
  > A handler for inline Attributes. This class should be subclassed in the admin of your models,
  > and the 'model' and 'related_field' class attributes must be set. model should be the
  > through model (ObjectDB_db_tag', for example), while related field should be the name
  > of the field on that through model which points to the model being used: 'objectdb',
- > 'msg', 'playerdb', etc.
+ > 'msg', 'accountdb', etc.
 
 
 #### AttributeInline.media
@@ -189,7 +185,7 @@ save(self, commit=True)
 
 
 ### AttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -203,7 +199,7 @@ __init__(self, parent_model, admin_site)
 
 
 ### AttributeInline.get_formset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L267)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L268)]
 
 ```python
 get_formset(self, request, obj=None, **kwargs)
@@ -236,7 +232,7 @@ get_formset(self, request, obj=None, **kwargs)
 
 
 ### TagAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L512)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L522)]
 
 ```python
 __init__(self, model, admin_site)
@@ -345,10 +341,6 @@ save(self, commit=True)
  
  > Return a list of all the initial forms in this formset.
 
-#### TagFormSet.management_form
- 
- > Returns the ManagementForm instance for this FormSet.
-
 #### TagFormSet.media
  
 
@@ -360,7 +352,7 @@ save(self, commit=True)
 
 
 ### TagFormSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L859)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L877)]
 
 ```python
 __init__(self, data=None, files=None, instance=None, save_as_new=False, \
@@ -375,7 +367,7 @@ __init__(self, data=None, files=None, instance=None, save_as_new=False, \
 
 
 ### TagFormSet.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L86)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L87)]
 
 ```python
 save(self, commit=True)
@@ -389,14 +381,14 @@ save(self, commit=True)
 -------------------
 
 ## TagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L110)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L111)]
 
 
  > A handler for inline Tags. This class should be subclassed in the admin of your models,
  > and the 'model' and 'related_field' class attributes must be set. model should be the
  > through model (ObjectDB_db_tag', for example), while related field should be the name
  > of the field on that through model which points to the model being used: 'objectdb',
- > 'msg', 'playerdb', etc.
+ > 'msg', 'accountdb', etc.
 
 
 #### TagInline.media
@@ -405,7 +397,7 @@ save(self, commit=True)
 
 
 ### TagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -419,7 +411,7 @@ __init__(self, parent_model, admin_site)
 
 
 ### TagInline.get_formset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L127)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L128)]
 
 ```python
 get_formset(self, request, obj=None, **kwargs)

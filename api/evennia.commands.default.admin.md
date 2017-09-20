@@ -27,7 +27,7 @@ Admin commands
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
     - _**[CmdBan](evennia.commands.default.admin#cmdban)**_
     - _**[CmdBoot](evennia.commands.default.admin#cmdboot)**_
-    - _**[CmdDelPlayer](evennia.commands.default.admin#cmddelplayer)**_
+    - _**[CmdDelAccount](evennia.commands.default.admin#cmddelaccount)**_
     - _**[CmdEmit](evennia.commands.default.admin#cmdemit)**_
     - _**[CmdNewPassword](evennia.commands.default.admin#cmdnewpassword)**_
     - _**[CmdPerm](evennia.commands.default.admin#cmdperm)**_
@@ -57,7 +57,7 @@ list_bans(banlist)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L119)]
 
 
- > ban a player from the server
+ > ban an account from the server
 
  > Usage:
   @ban [<name or ip> [: reason]]
@@ -67,8 +67,8 @@ list_bans(banlist)
  > This command bans a user from accessing the game. Supply an optional
  > reason to be able to later remember why the ban was put in place.
 
- > It is often preferable to ban a player from the server than to
- > delete a player with @delplayer. If banned by name, that player
+ > It is often preferable to ban an account from the server than to
+ > delete an account with @delaccount. If banned by name, that account
  > account can no longer be logged into.
 
  > IP (Internet Protocol) address banning allows blocking all access
@@ -132,16 +132,16 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L23)]
 
 
- > kick a player from the server.
+ > kick an account from the server.
 
  > Usage
-  @boot[/switches] <player obj> [: reason]
+  @boot[/switches] <account obj> [: reason]
 
  > Switches:
-  quiet - Silently boot without informing player
+  quiet - Silently boot without informing account
   sid - boot by session id instead of name or dbref
 
- > Boot a player object from the server. If a reason is
+ > Boot an account object from the server. If a reason is
  > supplied it will be echoed to the user unless /quiet is set.
 
 
@@ -176,17 +176,17 @@ func(self)
 
 -------------------
 
-## CmdDelPlayer
+## CmdDelAccount
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L252)]
 
 
- > delete a player from the server
+ > delete an account from the server
 
  > Usage:
-  @delplayer[/switch] <name> [: reason]
+  @delaccount[/switch] <name> [: reason]
 
  > Switch:
-  delobj - also delete the player's currently
+  delobj - also delete the account's currently
   assigned in-game object.
 
  > Completely deletes a user from the server database,
@@ -194,7 +194,7 @@ func(self)
 
 
 
-### CmdDelPlayer.`__init__`
+### CmdDelAccount.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
 
 ```python
@@ -210,7 +210,7 @@ __init__(self, **kwargs)
 
 
 
-### CmdDelPlayer.func
+### CmdDelAccount.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L271)]
 
 ```python
@@ -237,14 +237,14 @@ func(self)
 
  > Switches:
   room : limit emits to rooms only (default)
-  players : limit emits to players only
+  accounts : limit emits to accounts only
   contents : send to the contents of matched objects too
 
  > Emits a message to the selected objects or to
  > your immediate surroundings. If the object is a room,
  > send to its contents. @remit and @pemit are just
  > limited forms of @emit, for sending to rooms and
- > to players respectively.
+ > to accounts respectively.
 
 
 
@@ -282,12 +282,12 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L401)]
 
 
- > change the password of a player
+ > change the password of an account
 
  > Usage:
   @userpassword <user obj> = <new password>
 
- > Set a player's password.
+ > Set an account's password.
 
 
 
@@ -325,18 +325,18 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L436)]
 
 
- > set the permissions of a player/object
+ > set the permissions of an account/object
 
  > Usage:
   @perm[/switch] <object> [= <permission>[,<permission>,...]]
-  @perm[/switch] *<player> [= <permission>[,<permission>,...]]
+  @perm[/switch] *<account> [= <permission>[,<permission>,...]]
 
  > Switches:
-  del : delete the given permission from <object> or <player>.
-  player : set permission on a player (same as adding * to name)
+  del : delete the given permission from <object> or <account>.
+  account : set permission on an account (same as adding * to name)
 
  > This command sets/clears individual permission strings on an object
- > or player. If no permission is given, list all permissions on <object>.
+ > or account. If no permission is given, list all permissions on <object>.
 
 
 
@@ -374,12 +374,12 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L207)]
 
 
- > remove a ban from a player
+ > remove a ban from an account
 
  > Usage:
   @unban <banid>
 
- > This will clear a player name/ip ban previously set with the @ban
+ > This will clear an account name/ip ban previously set with the @ban
  > command.  Use this command without an argument to view a numbered
  > list of bans. Use the numbers in this list to select which one to
  > unban.
@@ -425,7 +425,7 @@ func(self)
  > Usage:
   @wall <message>
 
- > Announces a message to all connected players.
+ > Announces a message to all connected accounts.
 
 
 

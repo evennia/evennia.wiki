@@ -9,7 +9,7 @@ Evennia comes with a few very basic classes of in-game entities:
 
 When you create a new Evennia game (with for example `evennia --init mygame`) Evennia will automatically create empty child classes `Object`, `Character`, `Room` and `Exit` respectively. They are found `mygame/typeclasses/objects.py`, `mygame/typeclasses/rooms.py` etc. 
 
-> Technically these are all [Typeclassed](Typeclasses), which can be ignored for now. In `mygame/typeclasses` are also base typeclasses for out-of-character things, notably [Channels](Communications), [Players](Players) and [Scripts](Scripts). We don't cover those in this tutorial.
+> Technically these are all [Typeclassed](Typeclasses), which can be ignored for now. In `mygame/typeclasses` are also base typeclasses for out-of-character things, notably [Channels](Communications), [Accounts](Accounts) and [Scripts](Scripts). We don't cover those in this tutorial.
 
 For your own game you will most likely want to expand on these very simple beginnings. It's normal to want your Characters to have various attributes, for example. Maybe Rooms should hold extra information or even *all* Objects in your game should have properties not included in basic Evennia. 
 

@@ -37,7 +37,7 @@ added to all game objects. You access it through the property
 -------------------
 
 ## ScriptHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L16)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L17)]
 
 
  > Implements the handler.  This sits on each game object.
@@ -45,7 +45,7 @@ added to all game objects. You access it through the property
 
 
 ### ScriptHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L21)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L23)]
 
 ```python
 __init__(self, obj)
@@ -63,7 +63,7 @@ __init__(self, obj)
 
 
 ### ScriptHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L58)]
 
 ```python
 add(self, scriptclass, key=None, autostart=True)
@@ -81,7 +81,7 @@ add(self, scriptclass, key=None, autostart=True)
  - **autostart** (bool, optional):  Start the script upon adding it.
 
 ### ScriptHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L132)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L134)]
 
 ```python
 all(self)
@@ -91,7 +91,7 @@ all(self)
  > Get all scripts stored in this handler.
 
 ### ScriptHandler.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L112)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L114)]
 
 ```python
 delete(self, key=None)
@@ -106,7 +106,7 @@ delete(self, key=None)
   If no key is given, delete *all* scripts on the object!
 
 ### ScriptHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L99)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L101)]
 
 ```python
 get(self, key)
@@ -122,7 +122,7 @@ get(self, key)
  - **scripts** (list):  The found scripts matching `key`.
 
 ### ScriptHandler.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L82)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L84)]
 
 ```python
 start(self, key)
@@ -138,7 +138,7 @@ start(self, key)
  - **nr_started** (int):  The number of started scripts found.
 
 ### ScriptHandler.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L112)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L114)]
 
 ```python
 delete(self, key=None)
@@ -153,7 +153,7 @@ delete(self, key=None)
   If no key is given, delete *all* scripts on the object!
 
 ### ScriptHandler.validate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L139)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L141)]
 
 ```python
 validate(self, init_mode=False)

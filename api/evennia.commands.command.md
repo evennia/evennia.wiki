@@ -29,6 +29,8 @@ All commands in Evennia inherit from the 'Command' class in this module.
   - _**[CommandMeta](evennia.commands.command#commandmeta)**_
 - Sequence
   - newrange
+- Exception
+  - _**[InterruptCommand](evennia.commands.command#interruptcommand)**_
 - newobject
   - [LockHandler](evennia.locks.lockhandler#lockhandler)
   - [lazy_property](evennia.utils.utils#lazy_property)
@@ -161,7 +163,7 @@ execute_cmd(self, raw_string, session=None, obj=None, **kwargs)
 #### Args:
  - **raw_string** (str):  Execute this string as a command input.
  - **session** (Session, optional):  If not given, the current command's Session will be used.
- - **obj** (Object or Player, optional):  Object or Player on which to call the execute_cmd.
+ - **obj** (Object or Account, optional):  Object or Account on which to call the execute_cmd.
   If not given, self.caller will be used.
 
 #### Kwargs:
@@ -222,7 +224,7 @@ get_help(self, caller, cmdset)
  > commands the caller can use.
 
 #### Args:
- - **caller** (Object or Player):  the caller asking for help on the command.
+ - **caller** (Object or Account):  the caller asking for help on the command.
  - **cmdset** (CmdSet):  the command set (if you need additional commands).
 
 #### Returns:
@@ -255,7 +257,7 @@ msg(self, text=None, to_obj=None, from_obj=None, session=None, **kwargs)
 
 
  > This is a shortcut instead of calling msg() directly on an
- > object - it will detect if caller is an Object or a Player and
+ > object - it will detect if caller is an Object or an Account and
  > also appends self.session automatically if self.msg_all_sessions is False.
 
 #### Args:
@@ -341,6 +343,22 @@ caches are properly updated as well.
 __init__(cls, *args, **kwargs)
 ```
 
+
+
+
+
+
+
+
+
+
+-------------------
+
+## InterruptCommand
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L456)]
+
+
+ > Cleanly interrupt a command.
 
 
 

@@ -17,7 +17,7 @@ command line. The processing of a command works as follows:
    - object cmdsets: all objects at caller's location are scanned for non-empty
      cmdsets. This includes cmdsets on exits.
    - caller: the caller is searched for its own currently active cmdset.
-   - player: lastly the cmdsets defined on caller.player are added.
+   - account: lastly the cmdsets defined on caller.account are added.
 3. The collected cmdsets are merged together to a combined, current cmdset.
 4. If the input string is empty -> check for CMD_NOINPUT command in
    current cmdset or fallback to error message. Exit.
@@ -67,11 +67,12 @@ command line. The processing of a command works as follows:
   - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
   - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
   - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
+  - [InterruptCommand](evennia.commands.command#interruptcommand)
 
 -------------------
 
 ### cmdhandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1435)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1520)]
 
 ```python
 cmdhandler(*args, **kwargs)
@@ -81,22 +82,22 @@ cmdhandler(*args, **kwargs)
  > This is the main mechanism that handles any string sent to the engine.
 
 #### Args:
- - **called_by** (Session, Player or Object):  Object from which this
+ - **called_by** (Session, Account or Object):  Object from which this
   command was called. which this was called from.  What this is
   depends on the game state.
  - **raw_string** (str):  The command string as given on the command line.
  - **_testing** (bool, optional):  Used for debug purposes and decides if we
   should actually execute the command or not. If True, the
   command instance will be returned.
- - **callertype** (str, optional):  One of "session", "player" or
+ - **callertype** (str, optional):  One of "session", "account" or
   "object". These are treated in decending order, so when the
   Session is the caller, it will merge its own cmdset into
-  cmdsets from both Player and eventual puppeted Object (and
-  cmdsets in its room etc). A Player will only include its own
+  cmdsets from both Account and eventual puppeted Object (and
+  cmdsets in its room etc). An Account will only include its own
   cmdset and the Objects and so on. Merge order is the same
   order, so that Object cmdsets are merged in last, giving them
   precendence for same-name and same-prio commands.
- - **session** (Session, optional):  Relevant if callertype is "player" - the session will help
+ - **session** (Session, optional):  Relevant if callertype is "account" - the session will help
   retrieve the correct cmdsets from puppeted objects.
  - **cmdobj** (Command, optional):  If given a command instance, this will be executed using
   `called_by` as the caller, `raw_string` representing its arguments and (optionally)
@@ -121,7 +122,7 @@ default Evennia.
 
 
 ### get_and_merge_cmdsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1435)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1520)]
 
 ```python
 get_and_merge_cmdsets(*args, **kwargs)
@@ -131,15 +132,15 @@ get_and_merge_cmdsets(*args, **kwargs)
  > Gather all relevant cmdsets and merge them.
 
 #### Args:
- - **caller** (Session, Player or Object):  The entity executing the command. Which
+ - **caller** (Session, Account or Object):  The entity executing the command. Which
   type of object this is depends on the current game state; for example
   when the user is not logged in, this will be a Session, when being OOC
-  it will be a Player and when puppeting an object this will (often) be
+  it will be an Account and when puppeting an object this will (often) be
   a Character Object. In the end it depends on where the cmdset is stored.
  - **session** (Session or None):  The Session associated with caller, if any.
- - **player** (Player or None):  The calling Player associated with caller, if any.
+ - **account** (Account or None):  The calling Account associated with caller, if any.
  - **obj** (Object or None):  The Object associated with caller, if any.
- - **callertype** (str):  This identifies caller as either "player", "object" or "session"
+ - **callertype** (str):  This identifies caller as either "account", "object" or "session"
   to avoid having to do this check internally.
  - **raw_string** (str):  The input string. This is only used for error reporting.
 
@@ -150,14 +151,14 @@ result once merger finishes.
 #### Notes:
 The cdmsets are merged in order or generality, so that the
 Object's cmdset is merged last (and will thus take precedence
-over same-named and same-prio commands on Player and Session).
+over same-named and same-prio commands on Account and Session).
 
 
 
 -------------------
 
 ## ErrorReported
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L244)]
 
 
  > Re-raised when a subsructure already reported the error
@@ -165,7 +166,7 @@ over same-named and same-prio commands on Player and Session).
 
 
 ### ErrorReported.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L247)]
 
 ```python
 __init__(self, raw_string)
@@ -183,7 +184,7 @@ __init__(self, raw_string)
 -------------------
 
 ## ExecSystemCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L160)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L235)]
 
 
  > Run a system command
@@ -191,7 +192,7 @@ __init__(self, raw_string)
 
 
 ### ExecSystemCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L162)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L238)]
 
 ```python
 __init__(self, syscmd, sysarg)
@@ -209,7 +210,7 @@ __init__(self, syscmd, sysarg)
 -------------------
 
 ## NoCmdSets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L156)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L230)]
 
 
  > No cmdsets found. Critical error.

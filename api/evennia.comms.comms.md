@@ -109,7 +109,7 @@ Base typeclass for in-game Channels.
 
 
 ### DefaultChannel.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -149,11 +149,11 @@ __init__(self, *args, **kwargs)
 
 
 ### DefaultChannel.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L181)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L196)]
 
 ```python
 access(self, accessing_obj, access_type="listen", default=False, \
-    no_superuser_bypass=False)
+    no_superuser_bypass=False, **kwargs)
 ```
 
 
@@ -165,6 +165,8 @@ access(self, accessing_obj, access_type="listen", default=False, \
  - **default** (bool, optional):  What to return if no lock of access_type was found
  - **no_superuser_bypass** (bool, optional):  Turns off superuser
   lock bypass. Be careful with this one.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 #### Returns:
  - **return** (bool):  Result of lock check.
@@ -192,7 +194,7 @@ at_first_save(self)
  > the hooks called by this method.
 
 ### DefaultChannel.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L521)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L564)]
 
 ```python
 at_init(self)
@@ -206,10 +208,10 @@ at_init(self)
  > each server restart or reload.
 
 ### DefaultChannel.channel_prefix
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L337)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L359)]
 
 ```python
-channel_prefix(self, msg=None, emit=False)
+channel_prefix(self, msg=None, emit=False, **kwargs)
 ```
 
 
@@ -219,30 +221,34 @@ channel_prefix(self, msg=None, emit=False)
  - **msg** (str, optional):  Prefix text
  - **emit** (bool, optional):  Switches to emit mode, which usually
   means to not prefix the channel's info.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 #### Returns:
  - **prefix** (str):  The created channel prefix.
 
 ### DefaultChannel.connect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L128)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L139)]
 
 ```python
-connect(self, subscriber)
+connect(self, subscriber, **kwargs)
 ```
 
 
  > Connect the user to this channel. This checks access.
 
 #### Args:
- - **subscriber** (Player or Object):  the entity to subscribe
+ - **subscriber** (Account or Object):  the entity to subscribe
   to this channel.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 #### Returns:
  - **success** (bool):  Whether or not the addition was
   successful.
 
 ### DefaultChannel.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L199)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L216)]
 
 ```python
 delete(self)
@@ -252,28 +258,30 @@ delete(self)
  > Deletes channel while also cleaning up channelhandler.
 
 ### DefaultChannel.disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L156)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L169)]
 
 ```python
-disconnect(self, subscriber)
+disconnect(self, subscriber, **kwargs)
 ```
 
 
  > Disconnect entity from this channel.
 
 #### Args:
- - **subscriber** (Player of Object):  the
+ - **subscriber** (Account of Object):  the
   entity to disconnect.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 #### Returns:
  - **success** (bool):  Whether or not the removal was
   successful.
 
 ### DefaultChannel.distribute_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L233)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L252)]
 
 ```python
-distribute_message(self, msgobj, online=False)
+distribute_message(self, msgobj, online=False, **kwargs)
 ```
 
 
@@ -283,36 +291,41 @@ distribute_message(self, msgobj, online=False)
 #### Args:
  - **msgobj** (Msg or TempMsg):  Message to distribute.
  - **online** (bool):  Only send to receivers who are actually online
+ - **** (not currently used): 
+**kwargs (dict): Arbitrary, optional arguments for users
+overriding the call (unused by default).
 
 #### Notes:
 This is also where logging happens, if enabled.
 
 ### DefaultChannel.format_external
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L403)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L430)]
 
 ```python
-format_external(self, msgobj, senders, emit=False)
+format_external(self, msgobj, senders, emit=False, **kwargs)
 ```
 
 
  > Hook method. Used for formatting external messages. This is
  > needed as a separate operation because the senders of external
- > messages may not be in-game objects/players, and so cannot
+ > messages may not be in-game objects/accounts, and so cannot
  > have things like custom user preferences.
 
 #### Args:
  - **msgobj** (Msg or TempMsg):  The message to send.
  - **senders** (list):  Strings, one per sender.
  - **emit** (bool, optional):  A sender-agnostic message or not.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 #### Returns:
  - **transformed** (str):  A formatted string.
 
 ### DefaultChannel.format_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L424)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L453)]
 
 ```python
-format_message(self, msgobj, emit=False)
+format_message(self, msgobj, emit=False, **kwargs)
 ```
 
 
@@ -321,15 +334,17 @@ format_message(self, msgobj, emit=False)
 #### Args:
  - **msgobj** (Msg or TempMsg):  The message object to send.
  - **emit** (bool, optional):  The message is agnostic of senders.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 #### Returns:
  - **transformed** (str):  The formatted message.
 
 ### DefaultChannel.format_senders
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L353)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L376)]
 
 ```python
-format_senders(self, senders=None)
+format_senders(self, senders=None, **kwargs)
 ```
 
 
@@ -337,6 +352,8 @@ format_senders(self, senders=None)
 
 #### Args:
  - **senders** (list):  Sender object names.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 #### Returns:
  - **formatted_list** (str):  The list of names formatted appropriately.
@@ -344,7 +361,7 @@ format_senders(self, senders=None)
 #### Notes:
 This function exists separately so that external sources
 can use it to format source names in the same manner as
-normal object/player names.
+normal object/account names.
 
 ### DefaultChannel.has_connection
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L63)]
@@ -354,26 +371,26 @@ has_connection(self, subscriber)
 ```
 
 
- > Checks so this player is actually listening
+ > Checks so this account is actually listening
  > to this channel.
 
 #### Args:
- - **subscriber** (Player or Object):  Entity to check.
+ - **subscriber** (Account or Object):  Entity to check.
 
 #### Returns:
  - **has_sub** (bool):  Whether the subscriber is subscribing to
   this channel or not.
 
 #### Notes:
-This will first try Player subscribers and only try Object
-  if the Player fails.
+This will first try Account subscribers and only try Object
+  if the Account fails.
 
 ### DefaultChannel.message_transform
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L210)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L227)]
 
 ```python
 message_transform(self, msgobj, emit=False, prefix=True, \
-    sender_strings=None, external=False)
+    sender_strings=None, external=False, **kwargs)
 ```
 
 
@@ -386,9 +403,11 @@ message_transform(self, msgobj, emit=False, prefix=True, \
  - **prefix** (bool, optional):  Prefix `msg` with a text given by `self.channel_prefix`.
  - **sender_strings** (list, optional):  Used by bots etc, one string per external sender.
  - **external** (bool, optional):  If this is an external sender or not.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 ### DefaultChannel.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L266)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L288)]
 
 ```python
 msg(self, msgobj, header=None, senders=None, sender_strings=None, \
@@ -396,7 +415,7 @@ msg(self, msgobj, header=None, senders=None, sender_strings=None, \
 ```
 
 
- > Send the given message to all players connected to channel. Note that
+ > Send the given message to all accounts connected to channel. Note that
  > no permission-checking is done here; it is assumed to have been
  > done before calling this method. The optional keywords are not used if
  > persistent is False.
@@ -408,10 +427,10 @@ msg(self, msgobj, header=None, senders=None, sender_strings=None, \
   (if persistent=False) or it will be used together with `header`
   and `senders` keywords to create a Msg instance on the fly.
  - **header** (str, optional):  A header for building the message.
- - **senders** (Object, Player or list, optional):  Optional if persistent=False, used
+ - **senders** (Object, Account or list, optional):  Optional if persistent=False, used
   to build senders for the message.
  - **sender_strings** (list, optional):  Name strings of senders. Used for external
-  connections where the sender is not a player or object.
+  connections where the sender is not an account or object.
   When this is defined, external will be assumed.
  - **keep_log** (bool or None, optional):  This allows to temporarily change the logging status of
   this channel message. If `None`, the Channel's `keep_log` Attribute will
@@ -419,8 +438,8 @@ msg(self, msgobj, header=None, senders=None, sender_strings=None, \
   message only (note that for unlogged channels, a `True` value here will
   create a new log file only for this message).
 online (bool, optional) - If this is set true, only messages people who are
-  online. Otherwise, messages all players connected. This can
-  make things faster, but may not trigger listeners on players
+  online. Otherwise, messages all accounts connected. This can
+  make things faster, but may not trigger listeners on accounts
   that are offline.
 emit (bool, optional) - Signals to the message formatter that this message is
   not to be directly associated with a name.
@@ -435,7 +454,7 @@ emit (bool, optional) - Signals to the message formatter that this message is
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L102)]
 
 ```python
-mute(self, subscriber)
+mute(self, subscriber, **kwargs)
 ```
 
 
@@ -443,11 +462,16 @@ mute(self, subscriber)
  > A muted subscriber will no longer see channel messages,
  > but may use channel commands.
 
+#### Args:
+ - **subscriber** (Object or Account):  Subscriber to mute.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
+
 ### DefaultChannel.pose_transform
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L373)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L398)]
 
 ```python
-pose_transform(self, msgobj, sender_string)
+pose_transform(self, msgobj, sender_string, **kwargs)
 ```
 
 
@@ -457,6 +481,8 @@ pose_transform(self, msgobj, sender_string)
 #### Args:
  - **msgobj** (Msg or TempMsg):  The message to analyze for a pose.
  - **sender_string** (str):  The name of the sender/poser.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 #### Returns:
  - **string** (str):  A message that combines the `sender_string`
@@ -465,36 +491,40 @@ pose_transform(self, msgobj, sender_string)
   hook).
 
 ### DefaultChannel.post_join_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L462)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L495)]
 
 ```python
-post_join_channel(self, joiner)
+post_join_channel(self, joiner, **kwargs)
 ```
 
 
- > Hook method. Runs right after an object or player joins a channel.
+ > Hook method. Runs right after an object or account joins a channel.
 
 #### Args:
  - **joiner** (object):  The joining object.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 ### DefaultChannel.post_leave_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L486)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L523)]
 
 ```python
-post_leave_channel(self, leaver)
+post_leave_channel(self, leaver, **kwargs)
 ```
 
 
- > Hook method. Runs right after an object or player leaves a channel.
+ > Hook method. Runs right after an object or account leaves a channel.
 
 #### Args:
  - **leaver** (object):  The leaving object.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 ### DefaultChannel.post_send_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L511)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L552)]
 
 ```python
-post_send_message(self, msg)
+post_send_message(self, msg, **kwargs)
 ```
 
 
@@ -502,12 +532,14 @@ post_send_message(self, msg)
 
 #### Args:
  - **msg** (Msg or TempMsg):  Message sent.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 ### DefaultChannel.pre_join_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L448)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L479)]
 
 ```python
-pre_join_channel(self, joiner)
+pre_join_channel(self, joiner, **kwargs)
 ```
 
 
@@ -516,15 +548,17 @@ pre_join_channel(self, joiner)
 
 #### Args:
  - **joiner** (object):  The joining object.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 #### Returns:
  - **should_join** (bool):  If `False`, channel joining is aborted.
 
 ### DefaultChannel.pre_leave_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L472)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L507)]
 
 ```python
-pre_leave_channel(self, leaver)
+pre_leave_channel(self, leaver, **kwargs)
 ```
 
 
@@ -533,15 +567,17 @@ pre_leave_channel(self, leaver)
 
 #### Args:
  - **leaver** (object):  The leaving object.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 #### Returns:
  - **should_leave** (bool):  If `False`, channel parting is aborted.
 
 ### DefaultChannel.pre_send_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L496)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L535)]
 
 ```python
-pre_send_message(self, msg)
+pre_send_message(self, msg, **kwargs)
 ```
 
 
@@ -551,12 +587,14 @@ pre_send_message(self, msg)
 
 #### Args:
  - **msg** (Msg or TempMsg):  Message to send.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 #### Returns:
  - **result** (Msg, TempMsg or bool):  If False, abort send.
 
 ### DefaultChannel.tempmsg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L323)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L345)]
 
 ```python
 tempmsg(self, message, header=None, senders=None)
@@ -571,16 +609,20 @@ tempmsg(self, message, header=None, senders=None)
  - **senders** (Object or list, optional):  Senders of message to send.
 
 ### DefaultChannel.unmute
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L115)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L121)]
 
 ```python
-unmute(self, subscriber)
+unmute(self, subscriber, **kwargs)
 ```
 
 
- > Removes an entity to the list of muted subscribers.
- > A muted subscriber will no longer see channel messages,
+ > Removes an entity to the list of muted subscribers.  A muted subscriber will no longer see channel messages,
  > but may use channel commands.
+
+#### Args:
+ - **subscriber** (Object or Account):  The subscriber to unmute.
+**kwargs (dict): Arbitrary, optional arguments for users
+  overriding the call (unused by default).
 
 
 

@@ -1,16 +1,22 @@
-Setting up a MySQL (or MariaDB) in Evennia/Django couldn't be simpler.
+This describes setting up MySQL (or MariaDB, the OSS clone of MySQL) in Evennia/Django.
 
-## Setting up MariaDB
+## Setting up
 
-* Setup MariaDB or MySQL for your specific server. There are many guides for this online.
+* Install and setup MariaDB or MySQL for your specific server. There are many guides for this online. You also need the respective clients, so you can setup the database itself.
+* You will need a Python interface for the database. `pip` packages like `mysqlclient` or `MySQL-python` should work.
+* Start the database client. You may have to give your user or root password depending on how you installed.
 * Create a new user with: `CREATE USER 'mush'@'localhost' IDENTIFIED BY 'somepassword';`
-* Create a new database for your game with: `CREATE DATABASE some_database;`
-* Give your new user full write access to that DB. `GRANT ALL PRIVILEGES ON some_database.* TO 'mush'@'localhost';`
-  * And finally flush the privileges: `FLUSH PRIVILEGES;`
+* Create a new database for your game with: `CREATE DATABASE my_game_database_name;`
+* Give your new user full write access to that DB: `GRANT ALL PRIVILEGES ON my_game_database_name.* TO 'mush'@'localhost';`
+* And finally flush the privileges: `FLUSH PRIVILEGES;`
 
-## Create Configuration
+## Add configuration to Evennia
 
-In the server/conf/settings.py file add the following code block: (Replacing engine with your chosen engine, or leaving it as the default for mysqldb)
+In the server/conf/settings.py (or secret_settings.py if you don't want your db info passed around on git repositories, since secret_settings.py is slipped into .gitignore by Evennia's thoughtful development team for you) file add the following code block: (Replacing engine with your chosen engine, or leaving it as the default for mysqldb)
+
+_**NOTE:**  No matter what you read in django documentation, do NOT use OPTIONS: read_default_file with db.cnf or any other external conf-formatted file.  You absolutely, positively, need to put these configuration settings directly into a .py file in Python language format or django will break and migrations will not work correctly.  See [issue #1184](https://git.io/vQdiN)_
+
+What you want to put in is the following:
 
     ######################################################################
     # MySQL Database Configuration
@@ -18,23 +24,13 @@ In the server/conf/settings.py file add the following code block: (Replacing eng
     DATABASES = {
        'default': {
            'ENGINE': 'django.db.backends.mysql',
-           'OPTIONS': {
-               'read_default_file': 'server/conf/db.cnf',
-           },
+           'NAME': 'schemaName', # or your particular database or schema name
+           'USER': 'userName', # or your particular user name
+           'PASSWORD': 'userPassword', # or your particular user password
+           'HOST': 'localhost',  # or an IP Address that your DB is hosted on
+           'PORT': '3306', # Or your particular MySQL Port
        }
     }
-
-This part of the configuration tells Evennia that you will be using your own database, the engine that you're using, and where the configuration file exists that contains the connection information for your MySQL server.
-
-To satisfy that last requirement, we will create a new file in server/conf. Name this file db.cnf, and inside of it supply the following text:
-
-    [client]
-    database = <Your Database>
-    user = <Your MySQL User>
-    password = <Your MySQL User's Password>
-    default-character-set = utf8
-
-Replacing the parameters in <> with your own information.
 
 The next step is to now test your MySQL Connection and migrate your schema.
 

@@ -88,7 +88,7 @@ Next let's trace the passage from server to client.
 All outgoing messages start in the `msg` method. This is accessible from three places: 
 
  - `Object.msg`
- - `Player.msg`
+ - `Account.msg`
  - `Session.msg`
 
 The call sign of the `msg` method looks like this: 

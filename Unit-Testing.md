@@ -73,7 +73,7 @@ You might also want to read the [documentation for the unittest module](http://d
 
 ### Using the EvenniaTest class
 
-Evennia offers a custom TestCase, the `evennia.utils.test_resources.EvenniaTest` class. This class initiates a range of useful properties on themselves for testing Evennia systems. Examples are `.player` and `.session` representing a mock connected Player and its Session and `.char1` and `char2` representing Characters complete with a location in the test database. These are all useful when testing Evennia system requiring any of the default Evennia typeclasses as inputs. See the full definition of the `EvenniaTest` class in [evennia/utils/test_resources.py](https://github.com/evennia/evennia/blob/master/evennia/utils/test_resources.py).
+Evennia offers a custom TestCase, the `evennia.utils.test_resources.EvenniaTest` class. This class initiates a range of useful properties on themselves for testing Evennia systems. Examples are `.account` and `.session` representing a mock connected Account and its Session and `.char1` and `char2` representing Characters complete with a location in the test database. These are all useful when testing Evennia system requiring any of the default Evennia typeclasses as inputs. See the full definition of the `EvenniaTest` class in [evennia/utils/test_resources.py](https://github.com/evennia/evennia/blob/master/evennia/utils/test_resources.py).
 
 ```python
 # in a test module
@@ -172,7 +172,7 @@ If you have never used unit testing (with Python or another language), you might
 
 Evennia's test runner can be used to launch tests in your game directory (let's call it 'mygame'). Evennia's test runner does a few useful things beyond the normal Python unittest module:
 
-* It creates and sets up an empty database, with some useful objects (players, characters and rooms, among others).
+* It creates and sets up an empty database, with some useful objects (accounts, characters and rooms, among others).
 * It provides simple ways to test commands, which can be somewhat tricky at times, if not tested properly.
 
 Therefore, you should use the command-line to execute the test runner, while specifying your own game directories (not the one containing evennia).  Go to your game directory (referred as 'mygame' in this section) and execute the test runner:

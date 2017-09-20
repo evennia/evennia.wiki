@@ -27,8 +27,8 @@ Once you installed Evennia yourself it comes with its own tutorial - this shows 
 - Scripts are used to offer asynchronous/timed execution abilities. Scripts can also be persistent. There are easy mechanisms to thread particularly long-running processes and built-in ways to start "tickers" for games that wants them.
 - In-game communication channels are modular and can be modified to any functionality, including mailing systems and full logging of all messages.
 - Server can be fully rebooted/reloaded without users disconnecting.
-- A Player can freely connect/disconnect from game-objects, offering an easy way to implement multi-character systems and puppeting.
-- Each Player can optionally control multiple Characters/Objects at the same time using the same login information.
+- An Account can freely connect/disconnect from game-objects, offering an easy way to implement multi-character systems and puppeting.
+- Each Account can optionally control multiple Characters/Objects at the same time using the same login information.
 - Spawning of individual objects via a prototypes-like system.
 - Tagging can be used to implement zones and object groupings.
 - All source code is extensively documented.
@@ -37,7 +37,7 @@ Once you installed Evennia yourself it comes with its own tutorial - this shows 
 ### Default content
 
 - Basic classes for Objects, Characters, Rooms and Exits
-- Basic login system, using the Player's login name as their in-game Character's name for simplicity
+- Basic login system, using the Account's login name as their in-game Character's name for simplicity
 - "MUX-like" command set with administration, building, puppeting, channels and social commands
 - In-game Tutorial
 - Contributions folder with working, but optional, code such as alternative login, menus, character generation and more

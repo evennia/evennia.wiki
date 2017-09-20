@@ -1,20 +1,20 @@
 
-**Source:** [evennia/players/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L0) | **[^up](evennia.players)**
+**Source:** [evennia/accounts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/accounts/models.py#L0) | **[^up](evennia.accounts)**
 
 -------------------
 
-Player
+Account
 
-The player class is an extension of the default Django user class,
+The account class is an extension of the default Django user class,
 and is customized for the needs of Evennia.
 
-We use the Player to store a more mud-friendly style of permission
+We use the Account to store a more mud-friendly style of permission
 system as well as to allow the admin more flexibility by storing
-attributes on the Player.  Within the game we should normally use the
-Player manager's methods to create users so that permissions are set
+attributes on the Account.  Within the game we should normally use the
+Account manager's methods to create users so that permissions are set
 correctly.
 
-To make the Player model more flexible for your own game, it can also
+To make the Account model more flexible for your own game, it can also
 persistently store attributes of its own. This is ideal for extra
 account info and OOC account configuration variables etc.
 
@@ -38,17 +38,17 @@ account info and OOC account configuration variables etc.
   - newobject
 - AbstractBaseUser
   - AbstractUser
-    - _**[PlayerDB](evennia.players.models#playerdb)**_
+    - _**[AccountDB](evennia.accounts.models#accountdb)**_
 - PermissionsMixin
   - AbstractUser
-    - _**[PlayerDB](evennia.players.models#playerdb)**_
+    - _**[AccountDB](evennia.accounts.models#accountdb)**_
 - UserManager
-  - [PlayerDBManager](evennia.players.manager#playerdbmanager)
+  - [AccountDBManager](evennia.accounts.manager#accountdbmanager)
 - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
-  - [PlayerDBManager](evennia.players.manager#playerdbmanager)
+  - [AccountDBManager](evennia.accounts.manager#accountdbmanager)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [TypedObject](evennia.typeclasses.models#typedobject)
-    - _**[PlayerDB](evennia.players.models#playerdb)**_
+    - _**[AccountDB](evennia.accounts.models#accountdb)**_
 
 -------------------
 
@@ -56,8 +56,8 @@ account info and OOC account configuration variables etc.
 
 -------------------
 
-## PlayerDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L49)]
+## AccountDB
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/models.py#L49)]
 
 
  > This is a special model using Django's 'profile' functionality
@@ -78,24 +78,24 @@ account info and OOC account configuration variables etc.
   - db - persistent attribute storage
   - ndb - non-persistent attribute storage
 
- > The PlayerDB adds the following properties:
+ > The AccountDB adds the following properties:
 
-  - is_connected - If any Session is currently connected to this Player
+  - is_connected - If any Session is currently connected to this Account
   - name - alias for user.username
-  - sessions - sessions connected to this player
-  - is_superuser - bool if this player is a superuser
-  - is_bot - bool if this player is a bot and not a real player
+  - sessions - sessions connected to this account
+  - is_superuser - bool if this account is a superuser
+  - is_bot - bool if this account is a bot and not a real account
 
 
-#### PlayerDB.cmdset_storage
+#### AccountDB.cmdset_storage
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
-#### PlayerDB.date_created
+#### AccountDB.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### PlayerDB.db
+#### AccountDB.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -107,57 +107,67 @@ account info and OOC account configuration variables etc.
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### PlayerDB.dbid
+#### AccountDB.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### PlayerDB.dbref
+#### AccountDB.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### PlayerDB.is_bot
+#### AccountDB.is_anonymous
+ 
+ > Always return False. This is a way of comparing User objects to
+ > anonymous users.
+
+#### AccountDB.is_authenticated
+ 
+ > Always return True. This is a way to tell if the user has been
+ > authenticated in templates.
+
+#### AccountDB.is_bot
  
  > A wrapper for getting database field `db_is_bot`.
 
-#### PlayerDB.is_connected
+#### AccountDB.is_connected
  
  > A wrapper for getting database field `db_is_connected`.
 
-#### PlayerDB.key
+#### AccountDB.key
  
 
 
-#### PlayerDB.lock_storage
+#### AccountDB.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### PlayerDB.name
+#### AccountDB.name
  
 
 
-#### PlayerDB.ndb
+#### AccountDB.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### PlayerDB.pk
+#### AccountDB.pk
  
 
 
-#### PlayerDB.typeclass_path
+#### AccountDB.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
-#### PlayerDB.uid
+#### AccountDB.uid
  
  > Getter. Retrieves the user id
 
 
-### PlayerDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+### AccountDB.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)

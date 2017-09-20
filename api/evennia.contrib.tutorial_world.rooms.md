@@ -71,7 +71,7 @@ in a separate module (e.g. if they could have been re-used elsewhere.)
 -------------------
 
 ## BridgeCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L577)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L580)]
 
 
  > This groups the bridge commands. We will store it on the room.
@@ -89,9 +89,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -101,7 +101,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### BridgeCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L582)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L585)]
 
 ```python
 at_cmdset_creation(self)
@@ -115,13 +115,13 @@ at_cmdset_creation(self)
 -------------------
 
 ## BridgeRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L604)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L607)]
 
 
  > The bridge room implements an unsafe bridge. It also enters the player into
  > a state where they get new commands so as to try to cross the bridge.
 
-We want this to result in the player getting a special set of
+We want this to result in the account getting a special set of
 commands related to crossing the bridge. The result is that it
 will take several steps to cross it, despite it being represented
 by only a single room.
@@ -139,6 +139,10 @@ We also has self.db.fall_exit, which points to a gathering
 location to end up if we happen to fall off the bridge (used by
 the CmdLookBridge command).
 
+
+#### BridgeRoom.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### BridgeRoom.cmdset_storage
  
@@ -194,9 +198,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### BridgeRoom.has_player
+#### BridgeRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### BridgeRoom.home
@@ -205,7 +209,7 @@ Also available as the `contents` property.
 
 #### BridgeRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### BridgeRoom.key
  
@@ -234,10 +238,6 @@ Also available as the `contents` property.
  
 
 
-#### BridgeRoom.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### BridgeRoom.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -248,7 +248,7 @@ Also available as the `contents` property.
 
 
 ### BridgeRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -288,7 +288,7 @@ __init__(self, *args, **kwargs)
 
 
 ### BridgeRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L628)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L632)]
 
 ```python
 at_object_creation(self)
@@ -298,7 +298,7 @@ at_object_creation(self)
  > Setups the room
 
 ### BridgeRoom.at_object_leave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L681)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L685)]
 
 ```python
 at_object_leave(self, character, target_location)
@@ -308,7 +308,7 @@ at_object_leave(self, character, target_location)
  > This is triggered when the player leaves the bridge room.
 
 ### BridgeRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L657)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L661)]
 
 ```python
 at_object_receive(self, character, source_location)
@@ -319,7 +319,7 @@ at_object_receive(self, character, source_location)
  > into this room.
 
 ### BridgeRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
 
 ```python
 return_detail(self, detailkey)
@@ -334,7 +334,7 @@ return_detail(self, detailkey)
   case-insensitive.
 
 ### BridgeRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L255)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
 
 ```python
 set_detail(self, detailkey, description)
@@ -351,7 +351,7 @@ set_detail(self, detailkey, description)
   at the given detailkey.
 
 ### BridgeRoom.update_weather
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L648)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L652)]
 
 ```python
 update_weather(self, *args, **kwargs)
@@ -366,7 +366,7 @@ update_weather(self, *args, **kwargs)
 -------------------
 
 ## CmdBridgeHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L560)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L563)]
 
 
  > Overwritten help command while on the bridge.
@@ -390,7 +390,7 @@ __init__(self, **kwargs)
 
 
 ### CmdBridgeHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L569)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L572)]
 
 ```python
 func(self)
@@ -404,7 +404,7 @@ func(self)
 -------------------
 
 ## CmdDarkHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L760)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L764)]
 
 
  > Help command for the dark state.
@@ -428,7 +428,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDarkHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L768)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L772)]
 
 ```python
 func(self)
@@ -442,7 +442,7 @@ func(self)
 -------------------
 
 ## CmdDarkNoMatch
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L777)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L781)]
 
 
  > This is a system command. Commands with special keys are used to
@@ -470,7 +470,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDarkNoMatch.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L788)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L792)]
 
 ```python
 func(self)
@@ -484,7 +484,7 @@ func(self)
 -------------------
 
 ## CmdEast
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L401)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L404)]
 
 
  > Go eastwards across the bridge.
@@ -519,7 +519,7 @@ __init__(self, **kwargs)
 
 
 ### CmdEast.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L422)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L425)]
 
 ```python
 func(self)
@@ -533,7 +533,7 @@ func(self)
 -------------------
 
 ## CmdLookBridge
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L515)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L518)]
 
 
  > looks around at the bridge.
@@ -562,7 +562,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLookBridge.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L529)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L532)]
 
 ```python
 func(self)
@@ -576,7 +576,7 @@ func(self)
 -------------------
 
 ## CmdLookDark
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L722)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L726)]
 
 
  > Look around in darkness
@@ -606,7 +606,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLookDark.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L737)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L741)]
 
 ```python
 func(self)
@@ -676,7 +676,7 @@ func(self)
  > Usage:
   look <obj>
   look <room detail>
-  look *<player>
+  look *<account>
 
  > Observes your location, details at your location or objects
  > in your vicinity.
@@ -776,7 +776,7 @@ func(self)
 -------------------
 
 ## CmdWest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L445)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L448)]
 
 
  > Go westwards across the bridge.
@@ -811,7 +811,7 @@ __init__(self, **kwargs)
 
 
 ### CmdWest.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L466)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L469)]
 
 ```python
 func(self)
@@ -825,7 +825,7 @@ func(self)
 -------------------
 
 ## DarkCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L793)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L797)]
 
 
  > Groups the commands of the dark room together.  We also import the
@@ -849,9 +849,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -861,7 +861,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### DarkCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L807)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L811)]
 
 ```python
 at_cmdset_creation(self)
@@ -875,7 +875,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## DarkRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L816)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L820)]
 
 
  > A dark room. This tries to start the DarkState script on all
@@ -889,6 +889,10 @@ at_cmdset_creation(self)
  > we also make sure to heal characters ending up here, since they
  > may have been beaten up by the ghostly apparition at this point.
 
+
+#### DarkRoom.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### DarkRoom.cmdset_storage
  
@@ -944,9 +948,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### DarkRoom.has_player
+#### DarkRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### DarkRoom.home
@@ -955,7 +959,7 @@ Also available as the `contents` property.
 
 #### DarkRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### DarkRoom.key
  
@@ -984,10 +988,6 @@ Also available as the `contents` property.
  
 
 
-#### DarkRoom.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### DarkRoom.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -998,7 +998,7 @@ Also available as the `contents` property.
 
 
 ### DarkRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1038,7 +1038,7 @@ __init__(self, *args, **kwargs)
 
 
 ### DarkRoom.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L840)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L845)]
 
 ```python
 at_init(self)
@@ -1048,7 +1048,7 @@ at_init(self)
  > Called when room is first recached (such as after a reload)
 
 ### DarkRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L830)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L835)]
 
 ```python
 at_object_creation(self)
@@ -1058,7 +1058,7 @@ at_object_creation(self)
  > Called when object is first created.
 
 ### DarkRoom.at_object_leave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L904)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L909)]
 
 ```python
 at_object_leave(self, obj, target_location)
@@ -1070,7 +1070,7 @@ at_object_leave(self, obj, target_location)
  > teleported away.
 
 ### DarkRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L894)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L899)]
 
 ```python
 at_object_receive(self, obj, source_location)
@@ -1080,7 +1080,7 @@ at_object_receive(self, obj, source_location)
  > Called when an object enters the room.
 
 ### DarkRoom.check_light_state
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L865)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L870)]
 
 ```python
 check_light_state(self, exclude=None)
@@ -1096,7 +1096,7 @@ check_light_state(self, exclude=None)
  - **exclude** (Object):  An object to not include in the light check.
 
 ### DarkRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
 
 ```python
 return_detail(self, detailkey)
@@ -1111,7 +1111,7 @@ return_detail(self, detailkey)
   case-insensitive.
 
 ### DarkRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L255)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
 
 ```python
 set_detail(self, detailkey, description)
@@ -1132,7 +1132,7 @@ set_detail(self, detailkey, description)
 -------------------
 
 ## IntroRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L351)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L353)]
 
 
  > Intro room
@@ -1140,6 +1140,10 @@ set_detail(self, detailkey, description)
  > properties to customize:
 char_health - integer > 0 (default 20)
 
+
+#### IntroRoom.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### IntroRoom.cmdset_storage
  
@@ -1195,9 +1199,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### IntroRoom.has_player
+#### IntroRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### IntroRoom.home
@@ -1206,7 +1210,7 @@ Also available as the `contents` property.
 
 #### IntroRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### IntroRoom.key
  
@@ -1235,10 +1239,6 @@ Also available as the `contents` property.
  
 
 
-#### IntroRoom.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### IntroRoom.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -1249,7 +1249,7 @@ Also available as the `contents` property.
 
 
 ### IntroRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1289,7 +1289,7 @@ __init__(self, *args, **kwargs)
 
 
 ### IntroRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L358)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L361)]
 
 ```python
 at_object_creation(self)
@@ -1299,7 +1299,7 @@ at_object_creation(self)
  > Called when the room is first created.
 
 ### IntroRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L367)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L370)]
 
 ```python
 at_object_receive(self, character, source_location)
@@ -1309,7 +1309,7 @@ at_object_receive(self, character, source_location)
  > Assign properties on characters
 
 ### IntroRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
 
 ```python
 return_detail(self, detailkey)
@@ -1324,7 +1324,7 @@ return_detail(self, detailkey)
   case-insensitive.
 
 ### IntroRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L255)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
 
 ```python
 set_detail(self, detailkey, description)
@@ -1345,7 +1345,7 @@ set_detail(self, detailkey, description)
 -------------------
 
 ## OutroRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1000)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1006)]
 
 
  > Outro room.
@@ -1353,6 +1353,10 @@ set_detail(self, detailkey, description)
  > Called when exiting the tutorial, cleans the
  > character of tutorial-related attributes.
 
+
+#### OutroRoom.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### OutroRoom.cmdset_storage
  
@@ -1408,9 +1412,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### OutroRoom.has_player
+#### OutroRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### OutroRoom.home
@@ -1419,7 +1423,7 @@ Also available as the `contents` property.
 
 #### OutroRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### OutroRoom.key
  
@@ -1448,10 +1452,6 @@ Also available as the `contents` property.
  
 
 
-#### OutroRoom.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### OutroRoom.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -1462,7 +1462,7 @@ Also available as the `contents` property.
 
 
 ### OutroRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1502,7 +1502,7 @@ __init__(self, *args, **kwargs)
 
 
 ### OutroRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1009)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1015)]
 
 ```python
 at_object_creation(self)
@@ -1512,7 +1512,7 @@ at_object_creation(self)
  > Called when the room is first created.
 
 ### OutroRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1019)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1025)]
 
 ```python
 at_object_receive(self, character, source_location)
@@ -1522,7 +1522,7 @@ at_object_receive(self, character, source_location)
  > Do cleanup.
 
 ### OutroRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
 
 ```python
 return_detail(self, detailkey)
@@ -1537,7 +1537,7 @@ return_detail(self, detailkey)
   case-insensitive.
 
 ### OutroRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L255)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
 
 ```python
 set_detail(self, detailkey, description)
@@ -1558,7 +1558,7 @@ set_detail(self, detailkey, description)
 -------------------
 
 ## TeleportRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L932)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L937)]
 
 
  > Teleporter - puzzle room.
@@ -1571,6 +1571,10 @@ set_detail(self, detailkey, description)
   failure_teleport_to - where to teleport to in case of failure
   failure_teleport_msg - message to echo while teleporting to failure
 
+
+#### TeleportRoom.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### TeleportRoom.cmdset_storage
  
@@ -1626,9 +1630,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### TeleportRoom.has_player
+#### TeleportRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### TeleportRoom.home
@@ -1637,7 +1641,7 @@ Also available as the `contents` property.
 
 #### TeleportRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### TeleportRoom.key
  
@@ -1666,10 +1670,6 @@ Also available as the `contents` property.
  
 
 
-#### TeleportRoom.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### TeleportRoom.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -1680,7 +1680,7 @@ Also available as the `contents` property.
 
 
 ### TeleportRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1720,7 +1720,7 @@ __init__(self, *args, **kwargs)
 
 
 ### TeleportRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L945)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L951)]
 
 ```python
 at_object_creation(self)
@@ -1730,7 +1730,7 @@ at_object_creation(self)
  > Called at first creation
 
 ### TeleportRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L958)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L964)]
 
 ```python
 at_object_receive(self, character, source_location)
@@ -1741,7 +1741,7 @@ at_object_receive(self, character, source_location)
  > this room.
 
 ### TeleportRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
 
 ```python
 return_detail(self, detailkey)
@@ -1756,7 +1756,7 @@ return_detail(self, detailkey)
   case-insensitive.
 
 ### TeleportRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L255)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
 
 ```python
 set_detail(self, detailkey, description)
@@ -1783,6 +1783,10 @@ set_detail(self, detailkey, description)
  > This is the base room type for all rooms in the tutorial world.
  > It defines a cmdset on itself for reading tutorial info about the location.
 
+
+#### TutorialRoom.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### TutorialRoom.cmdset_storage
  
@@ -1838,9 +1842,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### TutorialRoom.has_player
+#### TutorialRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### TutorialRoom.home
@@ -1849,7 +1853,7 @@ Also available as the `contents` property.
 
 #### TutorialRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### TutorialRoom.key
  
@@ -1878,10 +1882,6 @@ Also available as the `contents` property.
  
 
 
-#### TutorialRoom.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### TutorialRoom.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -1892,7 +1892,7 @@ Also available as the `contents` property.
 
 
 ### TutorialRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1932,7 +1932,7 @@ __init__(self, *args, **kwargs)
 
 
 ### TutorialRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L218)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L219)]
 
 ```python
 at_object_creation(self)
@@ -1942,7 +1942,7 @@ at_object_creation(self)
  > Called when room is first created
 
 ### TutorialRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L223)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L224)]
 
 ```python
 at_object_receive(self, new_arrival, source_location)
@@ -1959,7 +1959,7 @@ at_object_receive(self, new_arrival, source_location)
  - **source_location** (Object):  the previous location of new_arrival.
 
 ### TutorialRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
 
 ```python
 return_detail(self, detailkey)
@@ -1974,7 +1974,7 @@ return_detail(self, detailkey)
   case-insensitive.
 
 ### TutorialRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L255)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
 
 ```python
 set_detail(self, detailkey, description)
@@ -2015,9 +2015,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -2041,7 +2041,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## WeatherRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L294)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L295)]
 
 
  > This should probably better be called a rainy room...
@@ -2050,6 +2050,10 @@ at_cmdset_creation(self)
  > the effects of weather will show in the room. Outdoor rooms should
  > inherit from this.
 
+
+#### WeatherRoom.account
+ 
+ > A wrapper for getting database field `db_account`.
 
 #### WeatherRoom.cmdset_storage
  
@@ -2105,9 +2109,9 @@ Also available as the `contents` property.
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### WeatherRoom.has_player
+#### WeatherRoom.has_account
  
- > Convenience property for checking if an active player is
+ > Convenience property for checking if an active account is
  > currently connected to this object.
 
 #### WeatherRoom.home
@@ -2116,7 +2120,7 @@ Also available as the `contents` property.
 
 #### WeatherRoom.is_superuser
  
- > Check if user has a player, and if so, if it is a superuser.
+ > Check if user has an account, and if so, if it is a superuser.
 
 #### WeatherRoom.key
  
@@ -2145,10 +2149,6 @@ Also available as the `contents` property.
  
 
 
-#### WeatherRoom.player
- 
- > A wrapper for getting database field `db_player`.
-
 #### WeatherRoom.sessid
  
  > A wrapper for getting database field `db_sessid`.
@@ -2159,7 +2159,7 @@ Also available as the `contents` property.
 
 
 ### WeatherRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -2199,7 +2199,7 @@ __init__(self, *args, **kwargs)
 
 
 ### WeatherRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L303)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L305)]
 
 ```python
 at_object_creation(self)
@@ -2214,7 +2214,7 @@ at_object_creation(self)
  > simple things like this though.
 
 ### WeatherRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L223)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L224)]
 
 ```python
 at_object_receive(self, new_arrival, source_location)
@@ -2231,7 +2231,7 @@ at_object_receive(self, new_arrival, source_location)
  - **source_location** (Object):  the previous location of new_arrival.
 
 ### WeatherRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
 
 ```python
 return_detail(self, detailkey)
@@ -2246,7 +2246,7 @@ return_detail(self, detailkey)
   case-insensitive.
 
 ### WeatherRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L255)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
 
 ```python
 set_detail(self, detailkey, description)
@@ -2263,7 +2263,7 @@ set_detail(self, detailkey, description)
   at the given detailkey.
 
 ### WeatherRoom.update_weather
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L322)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L324)]
 
 ```python
 update_weather(self, *args, **kwargs)

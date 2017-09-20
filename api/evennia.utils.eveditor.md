@@ -504,9 +504,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -548,9 +548,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.

@@ -55,14 +55,15 @@ these to create custom managers.
       - [AliasHandler](evennia.typeclasses.tags#aliashandler)
       - [PermissionHandler](evennia.typeclasses.tags#permissionhandler)
     - [lazy_property](evennia.utils.utils#lazy_property)
+- type (_builtin_)
+  - ModelBase
+    - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
+      - _**[TypeclassBase](evennia.typeclasses.models#typeclassbase)**_
 - Model
   - [Tag](evennia.typeclasses.tags#tag)
   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
     - [Attribute](evennia.typeclasses.attributes#attribute)
     - _**[TypedObject](evennia.typeclasses.models#typedobject)**_
-- ModelBase
-  - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
-    - _**[TypeclassBase](evennia.typeclasses.models#typeclassbase)**_
 - Exception
   - ObjectDoesNotExist
 
@@ -73,7 +74,7 @@ these to create custom managers.
 -------------------
 
 ## DbHolder
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L109)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L105)]
 
 
  > Holder for allowing property access of attributes
@@ -85,7 +86,7 @@ these to create custom managers.
 
 
 ### DbHolder.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L111)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L108)]
 
 ```python
 __init__(self, obj, name, manager_name="attributes")
@@ -99,7 +100,7 @@ __init__(self, obj, name, manager_name="attributes")
 
 
 ### DbHolder.get_all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L128)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L125)]
 
 ```python
 get_all(self)
@@ -131,7 +132,7 @@ get_all(self)
 -------------------
 
 ## TypedObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L137)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L134)]
 
 
  > Abstract Django model.
@@ -205,7 +206,7 @@ get_all(self)
 
 
 ### TypedObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -257,7 +258,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L532)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L526)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -281,7 +282,7 @@ access(self, accessing_obj, access_type="read", default=False, \
   use it to feed to its hook methods.
 
 ### TypedObject.at_idmapper_flush
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L379)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L374)]
 
 ```python
 at_idmapper_flush(self)
@@ -305,7 +306,7 @@ If Django were to change this name internally, we need to
 update here (unlikely, but marking just in case).
 
 ### TypedObject.at_rename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L727)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L721)]
 
 ```python
 at_rename(self, oldname, newname)
@@ -319,7 +320,7 @@ at_rename(self, oldname, newname)
  - **newname** (str):  The new name for the instance.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L553)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L547)]
 
 ```python
 check_permstring(self, permstring)
@@ -336,7 +337,7 @@ check_permstring(self, permstring)
  - **result** (bool):  If the permstring is passed or not.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L596)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L590)]
 
 ```python
 delete(self)
@@ -346,7 +347,7 @@ delete(self)
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L678)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L672)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -356,7 +357,7 @@ get_display_name(self, looker, **kwargs)
  > Displays the name of the object in a viewer-aware manner.
 
 #### Args:
- - **looker** (TypedObject):  The object or player that is looking
+ - **looker** (TypedObject):  The object or account that is looking
   at/getting inforamtion for this object.
 
 #### Returns:
@@ -372,7 +373,7 @@ searching, and is expected to produce something useful for
 builders.
 
 ### TypedObject.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L703)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L697)]
 
 ```python
 get_extra_info(self, looker, **kwargs)
@@ -388,7 +389,7 @@ get_extra_info(self, looker, **kwargs)
  > not in your normal inventory listing.
 
 #### Args:
- - **looker** (TypedObject):  The object or player that is looking
+ - **looker** (TypedObject):  The object or account that is looking
   at/getting information for this object.
 
 #### Returns:
@@ -396,7 +397,7 @@ get_extra_info(self, looker, **kwargs)
   conventionally with a leading space.
 
 ### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L418)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L413)]
 
 ```python
 is_typeclass(self, typeclass, exact=True)
@@ -421,7 +422,7 @@ is_typeclass(self, typeclass, exact=True)
   typeclass.
 
 ### TypedObject.set_class_from_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L191)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
 
 ```python
 set_class_from_typeclass(self, typeclass_path=None)
@@ -431,7 +432,7 @@ set_class_from_typeclass(self, typeclass_path=None)
 
 
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L451)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L446)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \
@@ -441,15 +442,15 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, \
 
  > This performs an in-situ swap of the typeclass. This means
  > that in-game, this object will suddenly be something else.
- > Player will not be affected. To 'move' a player to a different
+ > Account will not be affected. To 'move' an account to a different
  > object entirely (while retaining this object's type), use
- > self.player.swap_object().
+ > self.account.swap_object().
 
  > Note that this might be an error prone operation if the
  > old/new typeclass was heavily customized - your code
  > might expect one and not the other, so be careful to
  > bug test your code if using this feature! Often its easiest
- > to create a new object and just swap the player over to
+ > to create a new object and just swap the account over to
  > that one instead.
 
 #### Args:

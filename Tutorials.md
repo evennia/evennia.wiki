@@ -73,16 +73,18 @@ _Design various game systems and achieve particular effects._
 
 This section contains tutorials linked with contribs.  These contribs can be used in your game, but you'll need to install them explicitly.  They add common features that can earn you time in implementation.
 
-- [Event system: dialogues with characters](Dialogues-in-events).
+- [In-game Python: dialogues with characters](Dialogues-in-events).
+- [In-game Python: a voice-operated elevator](A-voice-operated-elevator-using-events).
 
 ### Web tutorials
 
 _Expanding Evennia's web presence._
 
-- [Tutorial: Add a new web page](Add-simple-web-page-tutorial) - simple example to see how Django pages hang together.
+- [Tutorial: Add a new web page](Add-a-simple-new-web-page) - simple example to see how Django pages hang together.
 - [Tutorial: Website customization](Web-Tutorial) - learn how to start customizing your game's web presence. 
 - [Tutorial: Build a web page displaying a game character](Web-Character-View-Tutorial) - make a way to view your character on the web page.
 - [Tutorial: access your help system from your website](Help-System-Tutorial)
+- [Tutorial: add a wiki on your website](Add-a-wiki-on-your-website)
 - [Tutorial: Web Character Generation](https://github.com/evennia/evennia/wiki/Web-Character-Generation/) - make a web-based character application form.
 
 ### Evennia for [Engine]-Users

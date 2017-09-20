@@ -8,7 +8,7 @@ So here's how to allow those users to remove color. It basically means you imple
 
 1. Define your own default character typeclass, inheriting from Evennia's default.
 1. Set an attribute on the character to control markup on/off.
-1. Set your custom character class to be the default for new players.
+1. Set your custom character class to be the default for new accounts.
 1. Overload the `msg()` method on the typeclass and change how it uses markup.
 1. Create a custom command to allow users to change their setting.
 

@@ -40,7 +40,7 @@ This defines how to edit help entries in Admin.
 -------------------
 
 ## HelpEntryAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L28)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L29)]
 
 
  > Sets up the admin manaager for help entries
@@ -56,7 +56,7 @@ This defines how to edit help entries in Admin.
 
 
 ### HelpEntryAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L512)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L522)]
 
 ```python
 __init__(self, model, admin_site)
@@ -90,13 +90,14 @@ __init__(self, model, admin_site)
 
 
 ### HelpEntryForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L285)]
 
 ```python
 __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
     initial=None, \
     error_class=<class 'django.forms.utils.ErrorList'>, \
-    label_suffix=None, empty_permitted=False, instance=None)
+    label_suffix=None, empty_permitted=False, instance=None, \
+    use_required_attribute=None)
 ```
 
 
@@ -111,7 +112,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 -------------------
 
 ## HelpTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L11)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L12)]
 
 
 
@@ -123,7 +124,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 ### HelpTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
 
 ```python
 __init__(self, parent_model, admin_site)

@@ -24,7 +24,6 @@ General Character commands usually available to all characters
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
     - _**[CmdAccess](evennia.commands.default.general#cmdaccess)**_
-    - _**[CmdDesc](evennia.commands.default.general#cmddesc)**_
     - _**[CmdDrop](evennia.commands.default.general#cmddrop)**_
     - _**[CmdGet](evennia.commands.default.general#cmdget)**_
     - _**[CmdGive](evennia.commands.default.general#cmdgive)**_
@@ -34,6 +33,7 @@ General Character commands usually available to all characters
     - _**[CmdNick](evennia.commands.default.general#cmdnick)**_
     - _**[CmdPose](evennia.commands.default.general#cmdpose)**_
     - _**[CmdSay](evennia.commands.default.general#cmdsay)**_
+    - _**[CmdSetDesc](evennia.commands.default.general#cmdsetdesc)**_
     - _**[CmdWhisper](evennia.commands.default.general#cmdwhisper)**_
 - ValueError
   - [NickTemplateInvalid](evennia.typeclasses.attributes#nicktemplateinvalid)
@@ -45,7 +45,7 @@ General Character commands usually available to all characters
 -------------------
 
 ## CmdAccess
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L510)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L507)]
 
 
  > show your current game access
@@ -75,7 +75,7 @@ __init__(self, **kwargs)
 
 
 ### CmdAccess.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L525)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L522)]
 
 ```python
 func(self)
@@ -83,51 +83,6 @@ func(self)
 
 
  > Load the permission groups
-
-
-
--------------------
-
-## CmdDesc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L361)]
-
-
- > describe yourself
-
- > Usage:
-  desc <description>
-
- > Add a description to yourself. This
- > will be visible to people when they
- > look at you.
-
-
-
-### CmdDesc.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
-
-```python
-__init__(self, **kwargs)
-```
-
-
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
-
-
-
-
-
-### CmdDesc.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L376)]
-
-```python
-func(self)
-```
-
-
- > add the description
 
 
 
@@ -361,7 +316,7 @@ func(self)
  > Usage:
   look
   look <obj>
-  look *<player>
+  look *<account>
 
  > Observes your location or objects in your vicinity.
 
@@ -412,7 +367,7 @@ func(self)
  > Switches:
   inputline - replace on the inputline (default)
   object    - replace on object-lookup
-  player    - replace on player-lookup
+  account    - replace on account-lookup
   delete    - remove nick by name or by index given by /list
   clearall  - clear all nicks
   list      - show all defined aliases (also "nicks" works)
@@ -470,7 +425,7 @@ func(self)
 -------------------
 
 ## CmdPose
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L466)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L463)]
 
 
  > strike a pose
@@ -506,7 +461,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPose.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L499)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L496)]
 
 ```python
 func(self)
@@ -516,7 +471,7 @@ func(self)
  > Hook function
 
 ### CmdPose.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L486)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L483)]
 
 ```python
 parse(self)
@@ -576,8 +531,53 @@ func(self)
 
 -------------------
 
+## CmdSetDesc
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L361)]
+
+
+ > describe yourself
+
+ > Usage:
+  setdesc <description>
+
+ > Add a description to yourself. This
+ > will be visible to people when they
+ > look at you.
+
+
+
+### CmdSetDesc.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+
+```python
+__init__(self, **kwargs)
+```
+
+
+ > The lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
+
+
+
+### CmdSetDesc.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L376)]
+
+```python
+func(self)
+```
+
+
+ > add the description
+
+
+
+-------------------
+
 ## CmdWhisper
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L424)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L423)]
 
 
  > Speak privately as your character to another
@@ -607,7 +607,7 @@ __init__(self, **kwargs)
 
 
 ### CmdWhisper.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L438)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L437)]
 
 ```python
 func(self)

@@ -13,7 +13,7 @@ Here is a simple 'Hello World!' command:
     @set me=HELLO_WORLD.C:$hello:@pemit %#=Hello World!
 ```
 
-Pasting this into a MUX/MUSH and typing 'hello' will theoretically yield 'Hello World!', assuming certain flags are not set on your player object.
+Pasting this into a MUX/MUSH and typing 'hello' will theoretically yield 'Hello World!', assuming certain flags are not set on your account object.
 
 Setting attributes is done via `@set`. Softcode also allows the use of the ampersand (`&`) symbol. This shorter version looks like this:
 
@@ -116,7 +116,7 @@ Softcode is great in that it allows a mid to large sized staff all work on the s
 
 Evennia shuns in-game softcode for on-disk Python modules. Python is a popular, mature and professional programming language. You code it using the conveniences of modern text editors. Evennia developers have access to the entire library of Python modules out there in the wild - not to mention the vast online help resources available. Python code is not bound to one-line functions on objects but complex systems may be organized neatly into real source code modules, sub-modules, or even broken out into entire Python packages as desired.
 
-So what is *not* included in Evennia is a MUX/MOO-like online player coding system.  Advanced coding in Evennia is primarily intended to be done outside the game, in full-fledged Python modules. Advanced building is best handled by extending Evennia's command system with your own sophisticated building commands. We feel that with a small development team you are better off using a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
+So what is *not* included in Evennia is a MUX/MOO-like online account coding system.  Advanced coding in Evennia is primarily intended to be done outside the game, in full-fledged Python modules. Advanced building is best handled by extending Evennia's command system with your own sophisticated building commands. We feel that with a small development team you are better off using a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
 
 ## Your Solution
 

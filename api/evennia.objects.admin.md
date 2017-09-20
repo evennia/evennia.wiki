@@ -55,7 +55,7 @@
 
 
 ### ObjectAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -89,13 +89,14 @@ __init__(self, parent_model, admin_site)
 
 
 ### ObjectCreateForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L285)]
 
 ```python
 __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
     initial=None, \
     error_class=<class 'django.forms.utils.ErrorList'>, \
-    label_suffix=None, empty_permitted=False, instance=None)
+    label_suffix=None, empty_permitted=False, instance=None, \
+    use_required_attribute=None)
 ```
 
 
@@ -126,7 +127,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 ### ObjectDBAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L512)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L522)]
 
 ```python
 __init__(self, model, admin_site)
@@ -214,13 +215,14 @@ save_model(self, request, obj, form, change)
 
 
 ### ObjectEditForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L285)]
 
 ```python
 __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
     initial=None, \
     error_class=<class 'django.forms.utils.ErrorList'>, \
-    label_suffix=None, empty_permitted=False, instance=None)
+    label_suffix=None, empty_permitted=False, instance=None, \
+    use_required_attribute=None)
 ```
 
 
@@ -247,7 +249,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 ### ObjectTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
 
 ```python
 __init__(self, parent_model, admin_site)

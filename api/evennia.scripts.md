@@ -4,7 +4,7 @@
 -------------------
 
 This sub-package holds the Scripts system. Scripts are database
-entities that can store data both in connection to Objects and Players
+entities that can store data both in connection to Objects and Accounts
 or globally. They may also have a timer-component to execute various
 timed effects.
 
@@ -14,6 +14,7 @@ timed effects.
 
 - [evennia.scripts](evennia.scripts)
   - [evennia.scripts.tickerhandler](evennia.scripts.tickerhandler)
+  - [evennia.scripts.taskhandler](evennia.scripts.taskhandler)
   - [evennia.scripts.scripts](evennia.scripts.scripts)
   - [evennia.scripts.scripthandler](evennia.scripts.scripthandler)
   - [evennia.scripts.monitorhandler](evennia.scripts.monitorhandler)

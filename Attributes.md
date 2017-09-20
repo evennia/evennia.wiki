@@ -2,7 +2,7 @@
 
 When performing actions in Evennia it is often important that you store data for later. If you write a menu system, you have to keep track of the current location in the menu tree so that the player can give correct subsequent commands. If you are writing a combat system, you might have a combattant's next roll get easier dependent on if their opponent failed. Your characters will probably need to store roleplaying-attributes like strength and agility. And so on.
 
-[Typeclassed](Typeclasses) game entities ([Players](Players), [Objects](Objects), [Scripts](Scripts) and [Channels](Communications)) always have *Attributes* associated with them.  Attributes are used to store any type of data 'on' such entities. This is different from storing data in properties already defined on entities (such as `key` or `location`) - these have very specific names and require very specific types of data (for example you couldn't assign a python *list* to the `key` property no matter how hard you tried).  `Attributes` come into play when you want to assign arbitrary data to arbitrary names.
+[Typeclassed](Typeclasses) game entities ([Accounts](Accounts), [Objects](Objects), [Scripts](Scripts) and [Channels](Communications)) always have *Attributes* associated with them.  Attributes are used to store any type of data 'on' such entities. This is different from storing data in properties already defined on entities (such as `key` or `location`) - these have very specific names and require very specific types of data (for example you couldn't assign a python *list* to the `key` property no matter how hard you tried).  `Attributes` come into play when you want to assign arbitrary data to arbitrary names.
 
 ## The .db and .ndb shortcuts
 
@@ -137,7 +137,7 @@ This means storing objects in a collection of some kind and are examples of *ite
 * [Lists](https://docs.python.org/2/tutorial/datastructures.html#more-on-lists), like `[1,2,"test", <dbobj>]`.
 * [Dicts](https://docs.python.org/2/tutorial/datastructures.html#dictionaries), like `{1:2, "test":<dbobj>]`.
 * [Sets](https://docs.python.org/2/tutorial/datastructures.html#sets), like `{1,2,"test",<dbobj>}`.
-* [collections.OrdereredDict](https://docs.python.org/2/library/collections.html#collections.OrderedDict), like `OrderendDict((1,2), ("test", <dbobj>))`.
+* [collections.OrderedDict](https://docs.python.org/2/library/collections.html#collections.OrderedDict), like `OrderedDict((1,2), ("test", <dbobj>))`.
 * [collections.Deque](https://docs.python.org/2/library/collections.html#collections.deque), like `deque((1,2,"test",<dbobj>))`.
 * *Nestings* of any combinations of the above, like lists in dicts or an OrderedDict of tuples, each containing dicts, etc. 
 * All other iterables (i.e. entities with the `__iter__` method) will be converted to a *list*. Since you can use any combination of the above iterables, this is generally not much of a limitation.

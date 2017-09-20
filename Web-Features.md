@@ -4,7 +4,7 @@ Evennia is its own webserver and hosts a default website and browser webclient.
 
 ## Web site 
 
-The Evennia website is a Django application that ties in with the MUD database. Since the website shares this database you could, for example, tell website visitors how many players are logged into the game at the moment, how long the server has been up and any other database information you may want. During development you can access the website by pointing your browser to `http://localhost:8000`. 
+The Evennia website is a Django application that ties in with the MUD database. Since the website shares this database you could, for example, tell website visitors how many accounts are logged into the game at the moment, how long the server has been up and any other database information you may want. During development you can access the website by pointing your browser to `http://localhost:8000`. 
 
 > You may also want to set `DEBUG = True` in your settings file for debugging the website. You will then see proper tracebacks in the browser rather than just error codes. Note however that this will *leak memory a lot* (it stores everything all the time) and is *not to be used in production*. It's recommended to only use `DEBUG` for active web development and to turn it off otherwise.
 

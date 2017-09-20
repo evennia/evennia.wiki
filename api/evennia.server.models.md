@@ -66,7 +66,7 @@ manager's conf() method.
 
 
 ### ServerConfig.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/base.py#L359)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/base.py#L472)]
 
 ```python
 __init__(self, *args, **kwargs)

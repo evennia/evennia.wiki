@@ -1,4 +1,4 @@
-[](Describes-the-in-build-menu-creation-tool)
+[](Describes-the-built-in-menu-creation-tool)
 
 ## Introduction
 
@@ -40,7 +40,7 @@ EvMenu(caller, menu_data,
 
 ```
 
- - `caller` (Object or Player): is a reference to the object using the menu. This object will get a new [CmdSet](CmdSet) assigned to it, for handling the menu. 
+ - `caller` (Object or Account): is a reference to the object using the menu. This object will get a new [CmdSet](CmdSet) assigned to it, for handling the menu. 
  - `menu_data` (str, module or dict): is a python path to a module with menu-node functions or the module itself. Alternatively you can give a Python dictionary `{"nodename":function, ...}`. How these node-functions should look is described in the next section.  
  - `startnode` (str): is the name of the menu-node to start the menu at. Changing this means that you can jump into a menu tree at different positions depending on circumstance and thus possibly re-use menu entries.
  - `cmdset_mergetype` (str): This is usually one of "Replace" or "Union" (see [CmdSets](CmdSets). The first means that the menu is exclusive - the user has no access to any other commands while in the menu. The Union mergetype means the menu co-exists with previous commands (and may overload them, so be careful as to what to name your menu entries in this case). 
@@ -72,7 +72,7 @@ def menunodename2(caller, raw_string):
 ```
 ### Input arguments to the node
 
- - `caller` (Object or Player): The object using the menu - usually a Character but could also be a Session or Player depending on where the menu is used. 
+ - `caller` (Object or Account): The object using the menu - usually a Character but could also be a Session or Account depending on where the menu is used. 
  - `raw_string` (str): If this is given, it will be set to the exact text the user entered on the *previous* node (that is, the command entered to get to this node). On the starting-node of the menu, this will be an empty string. 
 
 ### Return values from the node
@@ -517,7 +517,34 @@ Unless you are dealing with a relatively simple dynamic menu, defining menus wit
 
 ## Ask for simple input 
 
-The evmenu module also offers a helper function named `get_input`. It's technically unrelated to EvMenu itself but is here since it offers stateful input in a similar way. The `get_input` allows you to ask and receive simple one-line input from the user without launching the full power of a menu to do so. To use, call `get_input` like this: 
+This describes two ways for asking for simple questions from the user. Using Python's `raw_input` will *not* work in Evennia. `raw_input` will *block* the entire server for *everyone* until that one player has entered their text, which is not what you want.  
+
+### The `yield` way
+
+In the `func` method of your Commands (only) you can use Python's built-in `yield` command to request input in a similar way to `raw_input`. It looks like this: 
+
+```python
+result = yield("Please enter your answer:")
+```
+
+This will send "Please enter your answer" to the Command's `self.caller` and then pause at that point. All other players at the server will be unaffected. Once caller enteres a reply, the code execution will continue and you can do stuff with the `result`. Here is an example:
+
+```python
+from evennia import Command
+class CmdTestInput(Command):
+    key = "test"
+    def func(self):
+        result = yield("Please enter something:")
+        self.caller.msg("You entered %s" % result)
+        result2 = yield("Now enter something else:")
+        self.caller.msg("You now entered %s." % result2)
+```
+
+Using `yield` is simple and intuitive, but it will only access input from `self.caller` and you cannot abort or time out the pause until the player has responded. Under the hood, it is actually just a wrapper calling `get_input` described in the following section. 
+
+### The `get_input` way
+
+The evmenu module offers a helper function named `get_input`. This is wrapped by the `yield` statement which is often easier and more intuitive to use. But `get_input` offers more flexibility and power if you need it. While in the same module as `EvMenu`, `get_input` is technically unrelated to it. The `get_input` allows you to ask and receive simple one-line input from the user without launching the full power of a menu to do so. To use, call `get_input` like this: 
 
 ```python
 get_input(caller, prompt, callback)
@@ -536,10 +563,10 @@ def callback(caller, prompt, user_input):
     This is a callback you define yourself.
 
     Args:
-        caller (Player or Object): The one being asked 
+        caller (Account or Object): The one being asked 
           for input
         prompt (str): A copy of the current prompt
-        user_input (str): The input from the player.
+        user_input (str): The input from the account.
 
     Returns:
         repeat (bool): If not set or False, exit the 
@@ -564,7 +591,7 @@ Normally, the `get_input` function quits after any input, but as seen in the exa
 
 > Note: You *cannot* link consecutive questions by putting a new `get_input` call inside the callback If you want that you should use an EvMenu instead (see the [Repeating the same node](EvMenu#example-repeating-the-same-node) example above). Otherwise you can either peek at the implementation of `get_input` and implement your own mechanism (it's just using cmdset nesting) or you can look at [this extension suggested on the mailing list](https://groups.google.com/forum/#!category-topic/evennia/evennia-questions/16pi0SfMO5U).
 
-### Example: Yes/No prompt
+#### Example: Yes/No prompt
 
 Below is an example of a Yes/No prompt using the `get_input` function:
 

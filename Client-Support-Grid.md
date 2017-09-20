@@ -21,7 +21,7 @@ Name                   | Version  | Comments
 [SimpleMU][10](Win)    | full | *UNTESTED*. Discontinued. NAWS reports pixel size.
 [Atlantis][11](Mac)    | 0.9.9.4 | No known issues.
 [GMUD][12]             | 0.0.1 | Can't handle any telnet handshakes
-[BeipMU][13](Win)      | 3.0.250 | No MXP/UTF-8 support
+[BeipMU][13](Win)      | 3.0.255 | No MXP/UTF-8 support. Best to enable "MUD prompt handling", disable "Handle HTML tags".
 [MudRammer][14](IOS)   | 1.8.7 | Bad Telnet Protocol compliance: displays spurious characters.
 [MUDMaster][15](IOS)   | 1.3.1 | *UNTESTED* 
 [BlowTorch][16](Andr)  | 1.1.3 | *Telnet NOP displays as spurious character.
@@ -29,7 +29,7 @@ Name                   | Version  | Comments
 [Gnome-MUD][18](Unix)  | 0.11.2 | Telnet handshake errors. First (only) attempt at logging in fails.
 [Spyrit][19]           | 0.4 | No MXP, OOB support.
 [JamochaMUD][20]       | 5.2 | Does not support ANSI within MXP text.
-[DuckClient][21](Chrome)| 3.8 | *UNTESTED*
+[DuckClient][21](Chrome)| 4.2 | No MXP support. Displays Telnet Go-Ahead and WILL SUPPRESS-GO-AHEAD as ù character.
 [KildClient][22]       | 2.11.1 | No known issues.
 
 [1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
@@ -64,7 +64,7 @@ Name                   | Version  | Comments
 * [Mukluk][17](Andr)
 
 #### Workarounds
-* Set the command in game to `@option NOPKEEPALIVE=off` for the session, or use the `/save` parameter to disable it for that Evennia player permanently.
+* Set the command in game to `@option NOPKEEPALIVE=off` for the session, or use the `/save` parameter to disable it for that Evennian account permanently.
 * Client-side: Set a gag-type trigger on the NOP character to make it invisible to the client.
 
 

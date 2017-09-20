@@ -22,12 +22,12 @@ System commands
  **Module classes** (classes defined in this module are _**bold**_)
 
 - AbstractUser
-  - [PlayerDB](evennia.players.models#playerdb)
+  - [AccountDB](evennia.accounts.models#accountdb)
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
     - _**[CmdAbout](evennia.commands.default.system#cmdabout)**_
+    - _**[CmdAccounts](evennia.commands.default.system#cmdaccounts)**_
     - _**[CmdObjects](evennia.commands.default.system#cmdobjects)**_
-    - _**[CmdPlayers](evennia.commands.default.system#cmdplayers)**_
     - _**[CmdPy](evennia.commands.default.system#cmdpy)**_
     - _**[CmdReload](evennia.commands.default.system#cmdreload)**_
     - _**[CmdReset](evennia.commands.default.system#cmdreset)**_
@@ -38,8 +38,8 @@ System commands
     - _**[CmdTickers](evennia.commands.default.system#cmdtickers)**_
     - _**[CmdTime](evennia.commands.default.system#cmdtime)**_
 - [TypedObject](evennia.typeclasses.models#typedobject)
+  - [AccountDB](evennia.accounts.models#accountdb)
   - [ObjectDB](evennia.objects.models#objectdb)
-  - [PlayerDB](evennia.players.models#playerdb)
   - [ScriptDB](evennia.scripts.models#scriptdb)
 - newobject
   - [EvEditor](evennia.utils.eveditor#eveditor)
@@ -104,6 +104,51 @@ func(self)
 
 -------------------
 
+## CmdAccounts
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L458)]
+
+
+ > list all registered accounts
+
+ > Usage:
+  @accounts [nr]
+
+ > Lists statistics about the Accounts registered with the game.
+ > It will list the <nr> amount of latest registered accounts
+ > If not given, <nr> defaults to 10.
+
+
+
+### CmdAccounts.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+
+```python
+__init__(self, **kwargs)
+```
+
+
+ > The lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
+
+
+
+### CmdAccounts.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L474)]
+
+```python
+func(self)
+```
+
+
+ > List the accounts
+
+
+
+-------------------
+
 ## CmdObjects
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L399)]
 
@@ -144,51 +189,6 @@ func(self)
 
 
  > Implement the command
-
-
-
--------------------
-
-## CmdPlayers
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L458)]
-
-
- > list all registered players
-
- > Usage:
-  @players [nr]
-
- > Lists statistics about the Players registered with the game.
- > It will list the <nr> amount of latest registered players
- > If not given, <nr> defaults to 10.
-
-
-
-### CmdPlayers.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
-
-```python
-__init__(self, **kwargs)
-```
-
-
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
-
-
-
-
-
-### CmdPlayers.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L474)]
-
-```python
-func(self)
-```
-
-
- > List the players
 
 
 

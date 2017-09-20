@@ -10,6 +10,8 @@ Being [the Python debugger](https://docs.python.org/2/library/pdb.html) availabl
    ```evennia start -i```
 2. Choose a breaking point: if you have an error in your code, you'll need to decide at which point you want to start "debugging" and see what happens.  You don't want to watch every single line being executed starting with Evennia's start, not very often anyway.
 
+> DO NOT INSTALL pdb.  It is part of the Python standard library, and as such, you don't need to run `pip` or anything.  To be sure it's there, you can open your Python terminal and type `import pdb`.
+
 ## A simple line to begin debugging
 
 When you get an error and a nice, clean traceback, that will give you some information regarding where the error occurs.  If not, the error itself could help.  You know, for instance, that you have added a command but whenever it runs, it crashes.  Put the following line to start debugging just before the part that, in your opinion, generates an error:

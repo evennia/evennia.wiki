@@ -35,35 +35,35 @@ You define a new command by assigning a few class-global properties on your inhe
 
 ### Who is calling the command?
 
-In Evennia there are three types of objects that may call the command.  It is important to be aware of this since this will also assign appropriate `caller`, `session`, `sessid` and `player` properties on the command body at runtime. Most often the calling type is `Session`. 
+In Evennia there are three types of objects that may call the command.  It is important to be aware of this since this will also assign appropriate `caller`, `session`, `sessid` and `account` properties on the command body at runtime. Most often the calling type is `Session`. 
 
 * A [Session](Sessions). This is by far the most common case when a user is entering a command in their client.
-    * `caller` - this is set to the puppeted [Object](Objects) if such an object exists. If no puppet is found, `caller` is set equal to `player`. Only if a Player is not found either (such as before being logged in) will this be set to the Session object itself. 
+    * `caller` - this is set to the puppeted [Object](Objects) if such an object exists. If no puppet is found, `caller` is set equal to `account`. Only if an Account is not found either (such as before being logged in) will this be set to the Session object itself. 
     * `session` - a reference to the [Session](Sessions) object itself. 
     * `sessid` - `sessid.id`, a unique integer identifier of the session.
-    * `player` - the [Player](Players) object connected to this Session. None if not logged in. 
-* A [Player](Players). This only happens if `player.execute_cmd()` was used. No Session information can be obtained in this case. 
-    * `caller` - this is set to the puppeted Object if such an object can be determined (without Session info this can only be determined in `MULTISESSION_MODE=0` or `1`). If no puppet is found, this is equal to `player`.
+    * `account` - the [Account](Accounts) object connected to this Session. None if not logged in. 
+* A [Account](Accounts). This only happens if `account.execute_cmd()` was used. No Session information can be obtained in this case. 
+    * `caller` - this is set to the puppeted Object if such an object can be determined (without Session info this can only be determined in `MULTISESSION_MODE=0` or `1`). If no puppet is found, this is equal to `account`.
     * `session` - `None`
     * `sessid` - `None`
-    * `player` - Set to the Player object.
+    * `account` - Set to the Account object.
 * An [Object](Objects). This only happens if `object.execute_cmd()` was used (for example by an NPC). 
     * `caller` - This is set to the calling Object in question.
     * `session` - `None`
     * `sessid` - `None`
-    * `player` - `None`
+    * `account` - `None`
 
 ### Properties assigned to the command instance at run-time
 
-Let's say player *Bob* with a character *BigGuy* enters the command *look at sword*. After the system having successfully identified this as the "look" command and determined that BigGuy really has access to a command named `look`, it chugs the `look` command class out of storage and either loads an existing Command instance from cache or creates one. After some more checks it then assigns it the following properties:
+Let's say account *Bob* with a character *BigGuy* enters the command *look at sword*. After the system having successfully identified this as the "look" command and determined that BigGuy really has access to a command named `look`, it chugs the `look` command class out of storage and either loads an existing Command instance from cache or creates one. After some more checks it then assigns it the following properties:
 
 - `caller` - The character BigGuy, in this example. This is a reference to the object executing the command. The value of this depends on what type of object is calling the command; see the previous section. 
 - `session` - the [Session](Sessions) Bob uses to connect to the game and control BigGuy (see also previous section). 
 - `sessid` - the unique id of `self.session`, for quick lookup.
-- `player` - the [Player](Players) Bob (see previous section). 
+- `account` - the [Account](Accounts) Bob (see previous section). 
 - `cmdstring` - the matched key for the command. This would be *look* in our example.
 - `args` - this is the rest of the string, except the command name. So if the string entered was *look at sword*, `args` would be " *at sword*". Note the space kept - Evennia would correctly interpret `lookat sword` too. This is useful for things like `/switches` that should not use space. In the `MuxCommand` class used for default commands, this space is stripped. Also see the `arg_regex` property if you want to enforce a space to make `lookat sword` give a command-not-found error.  
-- `obj` - the game [Object](Objects) on which this command is defined.  This need not be the caller, but since `look` is a common (default) command, this is probably defined directly on *BigGuy* - so `obj` will point to BigGuy.  Otherwise `obj` could be a Player or any interactive object with commands defined on it, like in the example of the "check time" command defined on a "Clock" object.
+- `obj` - the game [Object](Objects) on which this command is defined.  This need not be the caller, but since `look` is a common (default) command, this is probably defined directly on *BigGuy* - so `obj` will point to BigGuy.  Otherwise `obj` could be an Account or any interactive object with commands defined on it, like in the example of the "check time" command defined on a "Clock" object.
 - `cmdset` - this is a reference to the merged CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [auto-help system](Help-System#command-auto-help-system) (*Advanced note: the merged cmdset need NOT be the same as `BigGuy.cmdset`.  The merged set can be a combination of the cmdsets from other objects in the room, for example*).
 - `raw_string` - this is the raw input coming from the user, without stripping any surrounding whitespace. The only thing that is stripped is the ending newline marker.
  
@@ -94,75 +94,157 @@ Finally, you should always make an informative [doc string](http://www.python.or
 Below is how you define a simple alternative "`smile`" command:
 
 ```python
-    from evennia import Command
+from evennia import Command
     
-    class CmdSmile(Command):
-        """
-        A smile command
+class CmdSmile(Command):
+    """
+    A smile command
     
-        Usage: 
-          smile [at] [<someone>]
-          grin [at] [<someone>] 
+    Usage: 
+      smile [at] [<someone>]
+      grin [at] [<someone>] 
+
+    Smiles to someone in your vicinity or to the room
+    in general.
     
-        Smiles to someone in your vicinity or to the room
-        in general.
-    
-        (This initial string (the __doc__ string)
-        is also used to auto-generate the help 
-        for this command)
-        """ 
+    (This initial string (the __doc__ string)
+    is also used to auto-generate the help 
+    for this command)
+    """ 
       
-        key = "smile"
-        aliases = ["smile at", "grin", "grin at"] 
-        locks = "cmd:all()"
-        help_category = "General"
-      
-        def parse(self):
-            "Very trivial parser" 
-            self.target = self.args.strip() 
-    
-        def func(self):
-            "This actually does things"
-            caller = self.caller
-            if not self.target or self.target == "here":
-                string = "%s smiles." % caller.name
-                caller.location.msg_contents(string, exclude=caller)
-                caller.msg("You smile.")
-            else:
-                target = caller.search(self.target)
-                if not target: 
-                    # caller.search handles error messages
-                    return
-                string = "%s smiles to you." % caller.name
-                target.msg(string)
-                string = "You smile to %s." % target.name
-                caller.msg(string)
-                string = "%s smiles to %s." % (caller.name, target.name)           
-                caller.location.msg_contents(string, exclude=[caller,target])
+    key = "smile"
+    aliases = ["smile at", "grin", "grin at"] 
+    locks = "cmd:all()"
+    help_category = "General"
+
+    def parse(self):
+        "Very trivial parser" 
+        self.target = self.args.strip() 
+
+    def func(self):
+        "This actually does things"
+        caller = self.caller
+        if not self.target or self.target == "here":
+            string = "%s smiles." % caller.name
+            caller.location.msg_contents(string, exclude=caller)
+            caller.msg("You smile.")
+        else:
+            target = caller.search(self.target)
+            if not target: 
+                # caller.search handles error messages
+                return
+            string = "%s smiles to you." % caller.name
+            target.msg(string)
+            string = "You smile to %s." % target.name
+            caller.msg(string)
+            string = "%s smiles to %s." % (caller.name, target.name)           
+            caller.location.msg_contents(string, exclude=[caller,target])
 ```
 
 The power of having commands as classes and to separate `parse()` and `func()` lies in the ability to inherit functionality without having to parse every command individually. For example, as mentioned the default commands all inherit from `MuxCommand`. `MuxCommand` implements its own version of `parse()` that understands all the specifics of MUX-like commands. Almost none of the default commands thus need to implement `parse()` at all, but can assume the incoming string is already split up and parsed in suitable ways by its parent.
 
 Before you can actually use the command in your game, you must now store it within a *command set*. See the [Command Sets](Command-Sets) page. 
 
+## Pauses in commands
+
+A common usage in your commands is to create some delay, waiting for a few seconds before going on.  Evennia running asynchronously, you cannot use `time.sleep()` in your commands.  If you do, the entire game will be frozen for everyone, which isn't often great.  Fortunately, Evennia offers a really quick syntax for making pauses in commands.
+
+In your `func()` method, you can use the `yield` keyword.  This is a Python keyword that will freeze the current execution of your command and wait for more before processing.  Evennia handles this keyword in the command's `func()` method (it won't work anywhere else).
+
+Here's an example of a command using a small pause of five seconds between messages:
+
+```python
+from evennia import Command
+    
+class CmdWait(Command):
+    """
+    A dummy command to show how to wait
+    
+    Usage: 
+      wait
+
+    """ 
+      
+    key = "wait"
+    locks = "cmd:all()"
+    help_category = "General"
+
+    def func(self):
+        """Command execution."""
+        caller = self.caller
+        caller.msg("You begin to wait... just be patient...")
+        yield 5
+        caller.msg("That was some waiting in a command.")
+```
+
+The important line is the `yield 5`.  It will tell Evennia to just stop here and continue to the next line after 5 seconds have passed.  If you add and enter this command, you will see the first message, then nothing will happen during five seconds (you can enter other commands in the mean time if you want), and then you'll see the next message.  You can have a command pausing several times if you want.
+
+> Important note: using the `yield` keyword in your command's `func()` method will not save anything.  If the server reloads when your command is "pausing", it will not resume afterward.  Be careful that you are not freezing the character or account in a way that will not be cleared on reload.
+
+## Asking for user input
+
+The `yield` keyword can also be used to ask for user input.  Again, remember you can't use `raw_input` in your command, for it would freeze Evennia, including all the other connected users.  There's another quick trick for doing this.  It could be used to ask a confirmation in a command.
+
+This time, the `yield` syntax will look a bit different:
+
+```python
+answer = yield("Your question")
+```
+
+Here's a very simple example:
+
+```python
+class CmdConfirm(Command):
+
+    """
+    A dummy command to show confirmation.
+
+    Usage:
+        confirm
+
+    """
+
+    key = "confirm"
+
+    def func(self):
+        answer = yield("Are you sure you want to go on?")
+        if answer == "yes":
+            self.msg("Processing...")
+            # ...
+        else:
+            self.msg("Stop processing.")
+```
+
+This time, when the user enters the 'confirm' command, she will be asked if she wants to go on.  If she enters 'yes' (lowercase), the message "Processing..." will be displayed.  If the user has enters anything else, the message "Stop processing." will be displayed.
+
+It can be worth channging the test a bit to be less restrictive.  Allow uppercase letter YES to work, or a simple "y".
+
+```python
+        answer = yield("Are you sure you want to go on?")
+        if answer.strip().lower() in ("yes", "y"):
+            # ...
+```
+
+> Important note: again, the `yield` keyword does not store anything in the database.  If the user is asked for some information, and the game reloads, the user will have to re-enter the command.  It is not a good idea to use `yield` for important or complex choices, an [EvMenu](https://github.com/evennia/evennia/wiki/EvMenu) might be more appropriate in this case.
+
 ## System commands
 
 *Note: This is an advanced topic. Skip it if this is your first time learning about commands.*
 
-There are several command-situations that are exceptional in the eyes of the server. What happens if the player enters an empty string? What if the 'command' given is infact the name of a channel the user wants to send a message to? Or if there are multiple command possibilities?  
+There are several command-situations that are exceptional in the eyes of the server. What happens if the account enters an empty string? What if the 'command' given is infact the name of a channel the user wants to send a message to? Or if there are multiple command possibilities?  
 
 Such 'special cases' are handled by what's called  *system commands*.  A system command is defined in the same way as other commands, except that their name (key) must be set to one reserved by the engine (the names are defined at the top of `evennia/commands/cmdhandler.py`). You can find (unused) implementations of the system commands in `evennia/commands/default/system_commands.py`. Since these are not (by default) included in any `CmdSet` they are not actually used, they are just there for show. When the special situation occurs, Evennia will look through all valid `CmdSet`s for your custom system command. Only after that will it resort to its own, hard-coded implementation. 
 
 Here are the exceptional situations that triggers system commands. You can find the command keys they use as properties on `evennia.syscmdkeys`:
 
-- No input (`syscmdkeys.CMD_NOINPUT`) - the player just pressed return without any input. Default is to do nothing, but it can be useful to do something here for certain implementations such as line editors that interpret non-commands as text input (an empty line in the editing buffer).
+- No input (`syscmdkeys.CMD_NOINPUT`) - the account just pressed return without any input. Default is to do nothing, but it can be useful to do something here for certain implementations such as line editors that interpret non-commands as text input (an empty line in the editing buffer).
 - Command not found (`syscmdkeys.CMD_NOMATCH`) - No matching command was found. Default is to display the "Huh?" error message.
 - Several matching commands where found (`syscmdkeys.CMD_MULTIMATCH`) - Default is to show a list of matches.
 - User is not allowed to execute the command (`syscmdkeys.CMD_NOPERM`) - Default is to display the "Huh?" error message.
 - Channel (`syscmdkeys.CMD_CHANNEL`) - This is a [Channel](Communications) name of a channel you are subscribing to - Default is to relay the command's argument to that channel. Such commands are created by the Comm system on the fly depending on your subscriptions.
 - New session connection (`syscmdkeys.CMD_LOGINSTART`). This command name should be put in the `settings.CMDSET_UNLOGGEDIN`. Whenever a new connection is established, this command is always called on the server (default is to show the login screen).
 
-Below is an example of redefining what happens when the player doesn't provide any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
+Below is an example of redefining what happens when the account doesn't provide any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
 
 ```python
     from evennia import syscmdkeys, Command
@@ -211,12 +293,12 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
 
 1. A user enters a string of text and presses enter.
  - The user's Session determines the text is not some protocol-specific control sequence or OOB command, but sends it on to the command handler. 
- - Evennia's *command handler*  analyzes the Session and grabs eventual references to Player and eventual puppeted Characters (these will be stored on the command object later). The *caller* property is set appropriately. 
+ - Evennia's *command handler*  analyzes the Session and grabs eventual references to Account and eventual puppeted Characters (these will be stored on the command object later). The *caller* property is set appropriately. 
  - If input is an empty string, resend command as `CMD_NOINPUT`. If no such command is found in cmdset, ignore.
  - If command.key matches `settings.IDLE_COMMAND`, update timers but don't do anything more.
 1. The command handler gathers the CmdSets available to *caller* at this time:
  - The caller's own currently active CmdSet.
- - CmdSets defined on the current player, if caller is a puppeted object.
+ - CmdSets defined on the current account, if caller is a puppeted object.
  - CmdSets defined on the Session itself.
  - The active CmdSets of eventual objects in the same location (if any). This includes commands on [Exits](Objects#Exits).
  - Sets of dynamically created *System commands* representing available [Communications](Channels).

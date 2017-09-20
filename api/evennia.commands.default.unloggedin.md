@@ -17,8 +17,8 @@ Commands that are available from the connect screen.
 
 **Module functions**
 
-- [create_guest_player](evennia.commands.default.unloggedin#create_guest_player)
-- [create_normal_player](evennia.commands.default.unloggedin#create_normal_player)
+- [create_guest_account](evennia.commands.default.unloggedin#create_guest_account)
+- [create_normal_account](evennia.commands.default.unloggedin#create_normal_account)
 
 -------------------
 
@@ -27,7 +27,7 @@ Commands that are available from the connect screen.
 - dict (_builtin_)
   - defaultdict
 - AbstractUser
-  - [PlayerDB](evennia.players.models#playerdb)
+  - [AccountDB](evennia.accounts.models#accountdb)
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
     - _**[CmdUnconnectedConnect](evennia.commands.default.unloggedin#cmdunconnectedconnect)**_
@@ -38,50 +38,50 @@ Commands that are available from the connect screen.
     - _**[CmdUnconnectedQuit](evennia.commands.default.unloggedin#cmdunconnectedquit)**_
     - _**[CmdUnconnectedScreenreader](evennia.commands.default.unloggedin#cmdunconnectedscreenreader)**_
 - [TypedObject](evennia.typeclasses.models#typedobject)
+  - [AccountDB](evennia.accounts.models#accountdb)
   - [ChannelDB](evennia.comms.models#channeldb)
   - [ObjectDB](evennia.objects.models#objectdb)
-  - [PlayerDB](evennia.players.models#playerdb)
 - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
   - [ServerConfig](evennia.server.models#serverconfig)
 
 -------------------
 
-### create_guest_player
+### create_guest_account
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L80)]
 
 ```python
-create_guest_player(session)
+create_guest_account(session)
 ```
 
 
- > Creates a guest player/character for this session, if one is available.
+ > Creates a guest account/character for this session, if one is available.
 
 #### Args:
- - **session** (Session):  the session which will use the guest player/character.
+ - **session** (Session):  the session which will use the guest account/character.
 
 #### Returns:
- - **GUEST_ENABLED** (boolean), player (Player): 
+ - **GUEST_ENABLED** (boolean), account (Account): 
   the boolean is whether guest accounts are enabled at all.
-  the Player which was created from an available guest name.
+  the Account which was created from an available guest name.
 
 
-### create_normal_player
+### create_normal_account
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L137)]
 
 ```python
-create_normal_player(session, name, password)
+create_normal_account(session, name, password)
 ```
 
 
- > Creates a player with the given name and password.
+ > Creates an account with the given name and password.
 
 #### Args:
- - **session** (Session):  the session which is requesting to create a player.
- - **name** (str):  the name that the player wants to use for login.
- - **password** (str):  the password desired by this player, for login.
+ - **session** (Session):  the session which is requesting to create an account.
+ - **name** (str):  the name that the account wants to use for login.
+ - **password** (str):  the password desired by this account, for login.
 
 #### Returns:
- - **player** (Player):  the player which was created from the name and password.
+ - **account** (Account):  the account which was created from the name and password.
 
 
 
@@ -94,8 +94,8 @@ create_normal_player(session, name, password)
  > connect to the game
 
  > Usage (at login screen):
-  connect playername password
-  connect "player name" "pass word"
+  connect accountname password
+  connect "account name" "pass word"
 
  > Use the create command to first create an account before logging in.
 
@@ -131,7 +131,7 @@ func(self)
  > have a unique position in that their func() receives
  > a session object instead of a source_object like all
  > other types of logged-in commands (this is because
- > there is no object yet before the player has logged in)
+ > there is no object yet before the account has logged in)
 
 
 
@@ -141,13 +141,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L241)]
 
 
- > create a new player account
+ > create a new account account
 
  > Usage (at login screen):
-  create <playername> <password>
-  create "player name" "pass word"
+  create <accountname> <password>
+  create "account name" "pass word"
 
- > This creates a new player account.
+ > This creates a new account account.
 
  > If you have spaces in your name, enclose it in double quotes.
 
@@ -339,7 +339,7 @@ func(self)
   quit
 
  > We maintain a different version of the quit command
- > here for unconnected players for the sake of simplicity. The logged in
+ > here for unconnected accounts for the sake of simplicity. The logged in
  > version is a bit more complicated.
 
 

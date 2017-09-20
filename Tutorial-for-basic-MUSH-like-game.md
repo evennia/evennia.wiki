@@ -17,13 +17,13 @@ In this tutorial we will assume you are starting from an empty database without 
 
 ## Server Settings
 
-To emulate a MUSH, the default `MULTISESSION_MODE=0` is enough (one unique session per player/character). This is the default so you don't need to change anything. You will still be able to puppet/unpuppet objects you have permission to, but there is no character selection out of the box in this mode.
+To emulate a MUSH, the default `MULTISESSION_MODE=0` is enough (one unique session per account/character). This is the default so you don't need to change anything. You will still be able to puppet/unpuppet objects you have permission to, but there is no character selection out of the box in this mode.
 
 We will assume our game folder is called `mygame` henceforth.  You should be fine with the default SQLite3 database. 
 
 ## Creating the Character
 
-First thing is to choose how our Character class works. We don't need to define a special NPC object -- an NPC is after all just a Character without a Player currently controlling them. 
+First thing is to choose how our Character class works. We don't need to define a special NPC object -- an NPC is after all just a Character without an Account currently controlling them. 
 
 Make your changes in the `mygame/typeclasses/characters.py` file:
 
@@ -42,7 +42,7 @@ class Character(DefaultCharacter):
         self.db.combat_score = 1
 ```
 
-We defined two new [Attributes](Attributes) `power` and `combat_score` and set them to default values. Make sure to `@reload` the server if you had it already running (you need to reload every time you update your python code, don't worry, no players will be disconnected by the reload). 
+We defined two new [Attributes](Attributes) `power` and `combat_score` and set them to default values. Make sure to `@reload` the server if you had it already running (you need to reload every time you update your python code, don't worry, no accounts will be disconnected by the reload). 
 
 Note that only *new* characters will see your new Attributes (since the `at_object_creation` hook is called when the object is first created, existing Characters won't have it).  To update yourself, run 
 
@@ -56,9 +56,9 @@ Under the "Persistent attributes" heading you should now find the new Attributes
 
 ## Character Generation
 
-We assume in this example that Players first connect into a "character generation area". Evennia also supports full OOC menu-driven character generation, but for this example, a simple start room is enough. When in this room (or rooms) we allow character generation commands. In fact, character generation commands will *only* be available in such rooms. 
+We assume in this example that Accounts first connect into a "character generation area". Evennia also supports full OOC menu-driven character generation, but for this example, a simple start room is enough. When in this room (or rooms) we allow character generation commands. In fact, character generation commands will *only* be available in such rooms. 
 
-Note that this again is made so as to be easy to expand to a full-fledged game. With our simple example, we could simply set an `is_in_chargen` flag on the player and have the `+setpower` command check it. Using this method however will make it easy to add more functionality later. 
+Note that this again is made so as to be easy to expand to a full-fledged game. With our simple example, we could simply set an `is_in_chargen` flag on the account and have the `+setpower` command check it. Using this method however will make it easy to add more functionality later. 
 
 What we need are the following:
 
@@ -439,7 +439,7 @@ class CmdEditNPC(Command):
                           npc.attributes.get(self.propname, default="N/A")))
 ```
 
-This command example shows off the use of more advanced parsing but otherwise it's mostly error checking. It searches for the given npc in the same room, and checks so the caller actually has permission to "edit" it before continuing. A player without the proper permission won't even be able to view the properties on the given NPC. It's up to each game if this is the way it should be.
+This command example shows off the use of more advanced parsing but otherwise it's mostly error checking. It searches for the given npc in the same room, and checks so the caller actually has permission to "edit" it before continuing. An account without the proper permission won't even be able to view the properties on the given NPC. It's up to each game if this is the way it should be.
 
 Add this to the default command set like before and you should be able to try it out. 
 
@@ -502,7 +502,7 @@ Note that if you give an erroneous command, you will not see any error message, 
 npc.execute_cmd(self.cmdname, sessid=self.caller.sessid)
 ```
 
-Another thing to remember is however that this is a very simplistic way to control NPCs. Evennia supports full puppeting very easily. A Player (assuming the "puppet" permission was set correctly) could simply do `@ic mynpc` and be able to play the game "as" that NPC. This is in fact just what happens when a Player takes control of their normal Character as well. 
+Another thing to remember is however that this is a very simplistic way to control NPCs. Evennia supports full puppeting very easily. An Account (assuming the "puppet" permission was set correctly) could simply do `@ic mynpc` and be able to play the game "as" that NPC. This is in fact just what happens when an Account takes control of their normal Character as well. 
 
 ## Concluding remarks
 

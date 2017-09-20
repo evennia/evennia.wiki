@@ -51,7 +51,7 @@ This page serves as a central nexus for information on using Evennia as well as 
   - [Characters](Objects#characters)
   - [Rooms](Objects#rooms)
   - [Exits](Objects#exits)
-- [Players](Players)
+- [Accounts](Accounts)
 - [Communications](Communications)
   - [Channels](Communications#channels)
 - [Scripts](Scripts)

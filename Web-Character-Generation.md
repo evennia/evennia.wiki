@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This tutorial will create a simple web-based interface for generating a new in-game Character. Players will need to have first logged into the website (with their `PlayerDB` account). Once finishing character generation the Character will be created immediately and the Players can then log into the game and play immediately (the Character will not require staff approval or anything like that). This guide does not go over how to create a PlayerDB on the website with the right permissions to transfer to their web-created characters.
+This tutorial will create a simple web-based interface for generating a new in-game Character. Accounts will need to have first logged into the website (with their `AccountDB` account). Once finishing character generation the Character will be created immediately and the Accounts can then log into the game and play immediately (the Character will not require staff approval or anything like that). This guide does not go over how to create an AccountDB on the website with the right permissions to transfer to their web-created characters.
 
 It is probably most useful to set `MULTISESSION_MODE = 2` or `3` (which gives you a character-selection screen when you log into the game later). Other modes can be used with some adaptation to auto-puppet the new Character.
 
@@ -68,7 +68,7 @@ We need to define what a character application actually is. This will differ fro
 * `char_name` (CharField): The new character's name.
 * `date_applied` (DateTimeField): Date that this application was received.
 * `background` (TextField): Character story background.
-* `player_id` (IntegerField): Which player ID does this application belong to? This is a PlayerID from the PlayerDB object.
+* `account_id` (IntegerField): Which account ID does this application belong to? This is an AccountID from the AccountDB object.
 * `submitted` (BooleanField): `True`/`False` depending on if the application has been submitted yet.
 
 > Note: In a full-fledged game, you’d likely want them to be able to select races, skills, attributes and so on.
@@ -85,11 +85,11 @@ class CharApp(models.Model):
     char_name = models.CharField(max_length=80, verbose_name='Character Name')
     date_applied = models.DateTimeField(verbose_name='Date Applied')
     background = models.TextField(verbose_name='Background')
-    player_id = models.IntegerField(default=1, verbose_name='Player ID')
+    account_id = models.IntegerField(default=1, verbose_name='Account ID')
     submitted = models.BooleanField(default=False)
 ```
 
-You should consider how you are going to link your application to your player. For this tutorial, we are using the player_id attribute on our character application model in order to keep track of which characters are owned by which players. Since the player id is a primary key in Evennia, it is a good candidate, as you will never have two of the same IDs in Evennia. You can feel free to use anything else, but for the purposes of this guide, we are going to use player ID to join the character applications with the proper player.
+You should consider how you are going to link your application to your account. For this tutorial, we are using the account_id attribute on our character application model in order to keep track of which characters are owned by which accounts. Since the account id is a primary key in Evennia, it is a good candidate, as you will never have two of the same IDs in Evennia. You can feel free to use anything else, but for the purposes of this guide, we are going to use account ID to join the character applications with the proper account.
 
 ### Checkpoint:
 
@@ -116,9 +116,9 @@ from .models import CharApp
 
 def index(request):
     current_user = request.user # current user logged in
-    p_id = current_user.id # the player id
-    # submitted Characters by this player
-    sub_apps = CharApp.objects.filter(player_id=p_id, submitted=True)
+    p_id = current_user.id # the account id
+    # submitted Characters by this account
+    sub_apps = CharApp.objects.filter(account_id=p_id, submitted=True)
     context = {'sub_apps': sub_apps}
     # make the variables in 'context' available to the web page template
     return render(request, 'chargen/index.html', context)
@@ -131,7 +131,7 @@ Our detail page will have pertinent character application information our users 
 * Character name
 * Character background
 
-We will use the player ID again just to double-check that whoever tries to check our character page is actually the player who owns the application.
+We will use the account ID again just to double-check that whoever tries to check our character page is actually the account who owns the application.
 
 ```python
 # file mygame/web/chargen.views.py
@@ -188,7 +188,7 @@ def creating(request):
             if 'save' in request.POST:
                 submitted = False
             app = CharApp(char_name=name, background=background, 
-            date_applied=applied_date, player_id=user.id, 
+            date_applied=applied_date, account_id=user.id, 
             submitted=submitted)
             app.save()
             if submitted:
@@ -201,7 +201,7 @@ def creating(request):
                 char = create.create_object(typeclass=typeclass, key=name, 
                     home=home, permissions=perms)
                 user.db._playable_characters.append(char)
-                # add the right locks for the character so the player can
+                # add the right locks for the character so the account can
                 #  puppet it
                 char.locks.add("puppet:id(%i) or pid(%i) or perm(Immortals) "
                     "or pperm(Immortals)" % (char.id, user.id))
@@ -212,17 +212,17 @@ def creating(request):
     return render(request, 'chargen/create.html', {'form': form})
 ```
 
-> Note also that we basically create the character using the Evennia API, and we grab the proper permissions from the `PlayerDB` object and copy them to the character object. We take the user permissions attribute and turn that list of strings into a string object in order for the create_object function to properly process the permissions.
+> Note also that we basically create the character using the Evennia API, and we grab the proper permissions from the `AccountDB` object and copy them to the character object. We take the user permissions attribute and turn that list of strings into a string object in order for the create_object function to properly process the permissions.
 
 Most importantly, the following attributes must be set on the created character object:
 
-* Evennia [permissions](https://github.com/evennia/evennia/wiki/Locks#permissions) (copied from the `PlayerDB`).
-* The right `puppet` [locks](Locks) so the Player can actually play as this Character later.
+* Evennia [permissions](https://github.com/evennia/evennia/wiki/Locks#permissions) (copied from the `AccountDB`).
+* The right `puppet` [locks](Locks) so the Account can actually play as this Character later.
 * The relevant Character [typeclass](Typeclasses)
 * Character name (key)
 * The Character's home room location (`#2` by default)
 
-Other attributes are strictly speaking optional, such as the `background` attribute on our character. It may be a good idea to decompose this function and create a separate _create_character function in order to set up your character object the player owns. But with the Evennia API, setting custom attributes is as easy as doing it in the meat of your Evennia game directory.
+Other attributes are strictly speaking optional, such as the `background` attribute on our character. It may be a good idea to decompose this function and create a separate _create_character function in order to set up your character object the account owns. But with the Evennia API, setting custom attributes is as easy as doing it in the meat of your Evennia game directory.
 
 After all of this, our `views.py` file should look like something like this:
 
@@ -240,9 +240,9 @@ from evennia.utils import create
 
 def index(request):
     current_user = request.user # current user logged in
-    p_id = current_user.id # the player id
-    # submitted apps under this player
-    sub_apps = CharApp.objects.filter(player_id=p_id, submitted=True)
+    p_id = current_user.id # the account id
+    # submitted apps under this account
+    sub_apps = CharApp.objects.filter(account_id=p_id, submitted=True)
     context = {'sub_apps': sub_apps}
     return render(request, 'chargen/index.html', context)
 
@@ -268,7 +268,7 @@ def creating(request):
             if 'save' in request.POST:
                 submitted = False
             app = CharApp(char_name=name, background=background, 
-            date_applied=applied_date, player_id=user.id, 
+            date_applied=applied_date, account_id=user.id, 
             submitted=submitted)
             app.save()
             if submitted:
@@ -281,7 +281,7 @@ def creating(request):
                 char = create.create_object(typeclass=typeclass, key=name, 
                     home=home, permissions=perms)
                 user.db._playable_characters.append(char)
-                # add the right locks for the character so the player can
+                # add the right locks for the character so the account can
                 #  puppet it
                 char.locks.add("puppet:id(%i) or pid(%i) or perm(Immortals) "
                     "or pperm(Immortals)" % (char.id, user.id))
@@ -318,7 +318,7 @@ urlpatterns = [
 ]
 ```
 
-You could change the format as you desire. To make it more secure, you could remove app_id from the "detail" url, and instead just fetch the player’s applications using a unifying field like player_id to find all the character application objects to display.
+You could change the format as you desire. To make it more secure, you could remove app_id from the "detail" url, and instead just fetch the account’s applications using a unifying field like account_id to find all the character application objects to display.
 
 We must also update the main `mygame/web/urls.py` file (that is, one level up from our chargen app), so the main website knows where our app's views are located. Find the `patterns` variable, and change it to include:
 
@@ -358,7 +358,7 @@ These files will all go into the `/mygame/web/chargen/templates/chargen/` direct
 
 ### index.html
 
-This HTML template should hold a list of all the applications the player currently has active. For this demonstration, we will only list the applications that the player has submitted. You could easily adjust this to include saved applications, or other types of applications if you have different kinds.
+This HTML template should hold a list of all the applications the account currently has active. For this demonstration, we will only list the applications that the account has submitted. You could easily adjust this to include saved applications, or other types of applications if you have different kinds.
 
 Please refer back to `views.py` to see where we define the variables these templates make use of.
 
@@ -386,7 +386,7 @@ Please refer back to `views.py` to see where we define the variables these templ
 
 ### detail.html
 
-This page should show a detailed character sheet of their application. This will only show their name and character background. You will likely want to extend this to show many more fields for your game. In a full-fledged character generation, you may want to extend the boolean attribute of submitted to allow players to save character applications and submit them later.
+This page should show a detailed character sheet of their application. This will only show their name and character background. You will likely want to extend this to show many more fields for your game. In a full-fledged character generation, you may want to extend the boolean attribute of submitted to allow accounts to save character applications and submit them later.
 
 ```html
 <!-- file mygame/web/chargen/templates/chargen/detail.html-->
@@ -458,7 +458,7 @@ evennia migrate
 
 This will create and update the models. If you see any errors at this stage, read the traceback carefully, it should be relatively easy to figure out where the error is. 
 
-Login to the website (you need to have previously registered a Player account with the game to do this). Next you navigate to `http://yourwebsite.com/chargen` (if you are running locally this will be something like `http://localhost:8000/chargen` and you will see your new app in action. 
+Login to the website (you need to have previously registered an Player account with the game to do this). Next you navigate to `http://yourwebsite.com/chargen` (if you are running locally this will be something like `http://localhost:8000/chargen` and you will see your new app in action. 
 
 This should hopefully give you a good starting point in figuring out how you’d like to approach your own web generation. The main difficulties are in setting the appropriate settings on your newly created character object. Thankfully, the Evennia API makes this easy.
 

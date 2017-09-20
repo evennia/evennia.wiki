@@ -32,7 +32,7 @@ This module stores session-level commands.
 -------------------
 
 ## SessionCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_session.py#L7)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_session.py#L8)]
 
 
  > Sets up the unlogged cmdset.
@@ -50,9 +50,9 @@ __init__(self, cmdsetobj=None, key=None)
  > Creates a new CmdSet instance.
 
 #### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+ - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
   to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
+  is often a character but may also be a regular object, Account
   or Session.
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
@@ -62,7 +62,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### SessionCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_session.py#L14)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_session.py#L15)]
 
 ```python
 at_cmdset_creation(self)

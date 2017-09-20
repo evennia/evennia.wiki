@@ -13,7 +13,7 @@ flat structure. For a lot more help on usage, see the
 
 ### Search functions
 
-- [evennia.search_player](evennia.players.manager#playerdbmanagersearch_player)
+- [evennia.search_account](evennia.players.manager#playerdbmanagersearch_player)
 - [evennia.search_object](evennia.objects.manager#objectdbmanagersearch_object)
 - [evennia.search_object_by_tag](evennia.utils.search#search_object_by_tag)
 - [evennia.search_script](evennia.scripts.manager#scriptdbmanagersearch_script)
@@ -23,7 +23,7 @@ flat structure. For a lot more help on usage, see the
 
 ### Create functions
 
-- [evennia.create_player](evennia.utils.create#create_player)
+- [evennia.create_account](evennia.utils.create#create_player)
 - [evennia.create_object](evennia.utils.create#create_object)
 - [evennia.create_script](evennia.utils.create#create_script)
 - [evennia.create_channel](evennia.utils.create#create_channel)
@@ -32,8 +32,8 @@ flat structure. For a lot more help on usage, see the
 
 ### Typeclasses
 
-- [evennia.DefaultPlayer](evennia.players.players#defaultplayer) - *player account class ([docs](Players))*
-- [evennia.DefaultGuest](evennia.players.players#defaultguest) - *guest account class*
+- [evennia.Defaultaccount](evennia.players.players#defaultplayer) - *player account class ([docs](Players))*
+- [evennia.DefaultGuest](evennia.accounts.players#defaultguest) - *guest account class*
 - [evennia.DefaultObject](evennia.objects.objects#defaultobject) - *base class for all objects ([docs](Objects))*
 - [evennia.DefaultCharacter](evennia.objects.objects#defaultcharacter) - *base class for in-game characters ([docs](Objects#character))*
 - [evennia.DefaultRoom](evennia.objects.objects#defaultroom) - *base class for rooms ([docs](Objects#room))*
@@ -72,7 +72,7 @@ flat structure. For a lot more help on usage, see the
 ### Database core models (for more advanced lookups)
 
 - [evennia.ObjectDB](evennia.objects.models#objectdb)
-- [evennia.PlayerDB](evennia.players.models#playerdb)
+- [evennia.accountDB](evennia.players.models#playerdb)
 - [evennia.ScriptDB](evennia.scripts.models#scriptdb)
 - [evennia.ChannelDB](evennia.channels.models#channeldb)
 - [evennia.Msg](evennia.comms.models#msg)
@@ -95,16 +95,17 @@ want to look up a specific thing.
   - [evennia.objects.models](evennia.objects.models)
   - [evennia.objects.manager](evennia.objects.manager)
   - [evennia.objects.admin](evennia.objects.admin)
- - [evennia.players](evennia.players)
-- [evennia.players](evennia.players)
-  - [evennia.players.players](evennia.players.players)
-  - [evennia.players.models](evennia.players.models)
-  - [evennia.players.manager](evennia.players.manager)
-  - [evennia.players.bots](evennia.players.bots)
-  - [evennia.players.admin](evennia.players.admin)
+ - [evennia.accounts](evennia.accounts)
+- [evennia.accounts](evennia.accounts)
+  - [evennia.accounts.models](evennia.accounts.models)
+  - [evennia.accounts.manager](evennia.accounts.manager)
+  - [evennia.accounts.bots](evennia.accounts.bots)
+  - [evennia.accounts.admin](evennia.accounts.admin)
+  - [evennia.accounts.accounts](evennia.accounts.accounts)
  - [evennia.scripts](evennia.scripts)
 - [evennia.scripts](evennia.scripts)
   - [evennia.scripts.tickerhandler](evennia.scripts.tickerhandler)
+  - [evennia.scripts.taskhandler](evennia.scripts.taskhandler)
   - [evennia.scripts.scripts](evennia.scripts.scripts)
   - [evennia.scripts.scripthandler](evennia.scripts.scripthandler)
   - [evennia.scripts.monitorhandler](evennia.scripts.monitorhandler)
@@ -123,7 +124,6 @@ want to look up a specific thing.
   - [evennia.commands.default](evennia.commands.default)
     - [evennia.commands.default.unloggedin](evennia.commands.default.unloggedin)
     - [evennia.commands.default.system](evennia.commands.default.system)
-    - [evennia.commands.default.player](evennia.commands.default.player)
     - [evennia.commands.default.muxcommand](evennia.commands.default.muxcommand)
     - [evennia.commands.default.help](evennia.commands.default.help)
     - [evennia.commands.default.general](evennia.commands.default.general)
@@ -131,16 +131,16 @@ want to look up a specific thing.
     - [evennia.commands.default.cmdset_unloggedin](evennia.commands.default.cmdset_unloggedin)
       - [evennia.commands.default.unloggedin](evennia.commands.default.unloggedin)
     - [evennia.commands.default.cmdset_session](evennia.commands.default.cmdset_session)
-    - [evennia.commands.default.cmdset_player](evennia.commands.default.cmdset_player)
-      - [evennia.commands.default.player](evennia.commands.default.player)
-      - [evennia.commands.default.comms](evennia.commands.default.comms)
     - [evennia.commands.default.cmdset_character](evennia.commands.default.cmdset_character)
+      - [evennia.commands.default.general](evennia.commands.default.general)
+    - [evennia.commands.default.cmdset_account](evennia.commands.default.cmdset_account)
       - [evennia.commands.default.system](evennia.commands.default.system)
       - [evennia.commands.default.help](evennia.commands.default.help)
-      - [evennia.commands.default.general](evennia.commands.default.general)
+      - [evennia.commands.default.comms](evennia.commands.default.comms)
     - [evennia.commands.default.building](evennia.commands.default.building)
     - [evennia.commands.default.batchprocess](evennia.commands.default.batchprocess)
     - [evennia.commands.default.admin](evennia.commands.default.admin)
+    - [evennia.commands.default.account](evennia.commands.default.account)
   - [evennia.commands.command](evennia.commands.command)
   - [evennia.commands.cmdsethandler](evennia.commands.cmdsethandler)
   - [evennia.commands.cmdset](evennia.commands.cmdset)
@@ -150,7 +150,6 @@ want to look up a specific thing.
 - [evennia.commands.default](evennia.commands.default)
   - [evennia.commands.default.unloggedin](evennia.commands.default.unloggedin)
   - [evennia.commands.default.system](evennia.commands.default.system)
-  - [evennia.commands.default.player](evennia.commands.default.player)
   - [evennia.commands.default.muxcommand](evennia.commands.default.muxcommand)
   - [evennia.commands.default.help](evennia.commands.default.help)
   - [evennia.commands.default.general](evennia.commands.default.general)
@@ -158,16 +157,16 @@ want to look up a specific thing.
   - [evennia.commands.default.cmdset_unloggedin](evennia.commands.default.cmdset_unloggedin)
     - [evennia.commands.default.unloggedin](evennia.commands.default.unloggedin)
   - [evennia.commands.default.cmdset_session](evennia.commands.default.cmdset_session)
-  - [evennia.commands.default.cmdset_player](evennia.commands.default.cmdset_player)
-    - [evennia.commands.default.player](evennia.commands.default.player)
-    - [evennia.commands.default.comms](evennia.commands.default.comms)
   - [evennia.commands.default.cmdset_character](evennia.commands.default.cmdset_character)
+    - [evennia.commands.default.general](evennia.commands.default.general)
+  - [evennia.commands.default.cmdset_account](evennia.commands.default.cmdset_account)
     - [evennia.commands.default.system](evennia.commands.default.system)
     - [evennia.commands.default.help](evennia.commands.default.help)
-    - [evennia.commands.default.general](evennia.commands.default.general)
+    - [evennia.commands.default.comms](evennia.commands.default.comms)
   - [evennia.commands.default.building](evennia.commands.default.building)
   - [evennia.commands.default.batchprocess](evennia.commands.default.batchprocess)
   - [evennia.commands.default.admin](evennia.commands.default.admin)
+  - [evennia.commands.default.account](evennia.commands.default.account)
  - [evennia.help](evennia.help)
 - [evennia.help](evennia.help)
   - [evennia.help.models](evennia.help.models)
@@ -200,7 +199,7 @@ want to look up a specific thing.
   - [evennia.utils.batchprocessors](evennia.utils.batchprocessors)
   - [evennia.utils.ansi](evennia.utils.ansi)
     - [evennia.utils.utils](evennia.utils.utils)
-      - [evennia.utils.logger](evennia.utils.logger)
+    - [evennia.utils.logger](evennia.utils.logger)
  - [evennia.utils.evmore](evennia.utils.evmore)
 - [evennia.utils.evmore](evennia.utils.evmore)
  - [evennia.utils.evmenu](evennia.utils.evmenu)
@@ -238,7 +237,6 @@ want to look up a specific thing.
   - [evennia.typeclasses.signals](evennia.typeclasses.signals)
   - [evennia.typeclasses.models](evennia.typeclasses.models)
   - [evennia.typeclasses.managers](evennia.typeclasses.managers)
-  - [evennia.typeclasses.django_new_patch](evennia.typeclasses.django_new_patch)
   - [evennia.typeclasses.attributes](evennia.typeclasses.attributes)
   - [evennia.typeclasses.admin](evennia.typeclasses.admin)
  - [evennia.contrib](evennia.contrib)

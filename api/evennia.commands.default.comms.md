@@ -6,8 +6,8 @@
 Comsystem command module.
 
 Comm commands are OOC commands and intended to be made available to
-the Player at all times (they go into the PlayerCmdSet). So we
-make sure to homogenize self.caller to always be the player object
+the Account at all times (they go into the AccountCmdSet). So we
+make sure to homogenize self.caller to always be the account object
 for easy handling.
 
 -------------------
@@ -27,7 +27,7 @@ for easy handling.
  **Module classes** (classes defined in this module are _**bold**_)
 
 - AbstractUser
-  - [PlayerDB](evennia.players.models#playerdb)
+  - [AccountDB](evennia.accounts.models#accountdb)
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
     - _**[CmdAddCom](evennia.commands.default.comms#cmdaddcom)**_
@@ -46,8 +46,8 @@ for easy handling.
     - _**[CmdPage](evennia.commands.default.comms#cmdpage)**_
     - _**[CmdRSS2Chan](evennia.commands.default.comms#cmdrss2chan)**_
 - [TypedObject](evennia.typeclasses.models#typedobject)
+  - [AccountDB](evennia.accounts.models#accountdb)
   - [ChannelDB](evennia.comms.models#channeldb)
-  - [PlayerDB](evennia.players.models#playerdb)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [Msg](evennia.comms.models#msg)
 - Exception
@@ -167,15 +167,15 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L373)]
 
 
- > kick a player from a channel you control
+ > kick an account from a channel you control
 
  > Usage:
-  @cboot[/quiet] <channel> = <player> [:reason]
+  @cboot[/quiet] <channel> = <account> [:reason]
 
  > Switches:
   quiet - don't notify the channel
 
- > Kicks a player or object from a channel you control.
+ > Kicks an account or object from a channel you control.
 
 
 
@@ -589,7 +589,7 @@ func(self)
 
 #### Example:
   @irc2chan myircchan = irc.dalnet.net 6667 #mychannel evennia-bot
-  @irc2chan public = irc.freenode.net 6667 #evgaming #evbot:players.mybot.MyBot
+  @irc2chan public = irc.freenode.net 6667 #evgaming #evbot:accounts.mybot.MyBot
 
  > This creates an IRC bot that connects to a given IRC network and
  > channel. If a custom typeclass path is given, this will be used
@@ -688,10 +688,10 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L667)]
 
 
- > send a private message to another player
+ > send a private message to another account
 
  > Usage:
-  page[/switches] [<player>,<player>,... = <message>]
+  page[/switches] [<account>,<account>,... = <message>]
   tell        ''
   page <number>
 

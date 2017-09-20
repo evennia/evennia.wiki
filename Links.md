@@ -14,8 +14,10 @@
 
 *If your game is online, please consider adding it to the [Evennia game index](http://games.evennia.com) instead!*
 
+
+- [Encarnia sources](https://github.com/whitehorse-io/encarnia) - An open-source game dir for Evennia with things like races, combat etc. [Summary here](https://www.reddit.com/r/MUD/comments/6z6s3j/encarnia_an_evennia_python_mud_code_base_with/).
 - [The world of Cool battles](http://wcb.battlestudio.com/) - Open to try out! A fun combat-arena oriented Evennia game, code also available on github.
-- [ArxMUSH](http://play.arxmush.org/) - A comprehensive MUSH done in Evennia, in beta-testing
+- [ArxMUSH](http://play.arxmush.org/) - A comprehensive and large MUSH done in Evennia
 - [Nalvia](http://nalvia.net) - Open to try out! Telnet to `game.nalvia.net`, port `8000` (no webclient at this time)
 - [Ainneve](https://github.com/evennia/ainneve) - The Evennia example game (under development) ([forum](https://groups.google.com/forum/#!categories/evennia/ainneve)). 
 - [nextRPI](https://github.com/cluebyte/nextrpi) - A github project for making a toolbox for people to make [RPI](http://www.topmudsites.com/forums/showthread.php?t=4804)-style Evennia games.
@@ -29,11 +31,13 @@
 
 *Let us know if you don't find your project here!*
 
+- [Discord Evennia channel](https://discord.gg/NecFePw) - This is a Discord channel with a bridge to the official Evennia IRC channel.
+- [Paxboards](https://github.com/aurorachain/paxboards) - Evennia bulletin board system (parallel telnet/web)
 - [EvCast video series](https://www.youtube.com/playlist?list=PLyYMNttpc-SX1hvaqlUNmcxrhmM64pQXl) - Tutorial videos explaining installing Evennia, basic Python etc. 
 - [Evennia-docker](https://github.com/gtaylor/evennia-docker) - Evennia in a [Docker container](https://www.docker.com/) for quick install and deployment in just a few commands.
-- [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) - An independently maintained 'portable' version of Evennia. It is created semi-regularly from the latest sources and ships with all dependencies pre-installed in a zip file (Windows only). _Note that this is currently over a year out-of-date_.
 - [Evennia's docs in Chinese](http://www.evenniacn.com/) - A translated mirror of a slightly older Evennia version. Announcement [here]
 (https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA).
+- [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) - An independently maintained 'portable' version of Evennia. It is created semi-regularly from the latest sources and ships with all dependencies pre-installed in a zip file (Windows only). _Warning: this is currently over two years out-of-date_.
 - [Evennia for MUSHers](http://musoapbox.net/topic/1150/evennia-for-mushers) - An article describing Evennia for those used to the MUSH way of doing things.
 - [vim-evennia](https://github.com/amfl/vim-evennia) - A mode for editing batch-build files (`.ev`) files in the [vim](http://www.vim.org/) text editor (Emacs users can use [evennia-mode.el](https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el)). 
 - [Evennia on Open Hub](https://www.openhub.net/p/6906)
@@ -41,6 +45,7 @@
 - [Evennia on PyPi](https://pypi.python.org/pypi/Evennia-MUD-Server/)
 - [notimetoplay post](http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/) about Evennia
 - [Evennia subreddit](http://www.reddit.com/r/Evennia/) (not much there yet though)
+
 
 ### Other useful mud development resources
 
@@ -65,6 +70,7 @@
 - [Lost Garden](http://www.lostgarden.com/) - A game development blog with long and interesting articles (not MUD-specific)
 - [What Games Are](http://whatgamesare.com/) - A blog about general game design (not MUD-specific)
 - [The Alexandrian](http://thealexandrian.net/) - A blog about tabletop roleplaying and board games, but with lots of general discussion about rule systems and game balance that could be applicable also for MUDs.
+- [Raph Koster's laws of game design](https://www.raphkoster.com/games/laws-of-online-world-design/the-laws-of-online-world-design/) - thought-provoking guidelines and things to think about when designing a virtual multiplayer world (Raph is known for *Ultima Online* among other things).
 
 ### Literature
 

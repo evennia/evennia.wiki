@@ -213,7 +213,7 @@ Another example, making use of the Session:
 def charactername(*args, **kwargs):
     """
     Inserts the character name of whomever sees the string
-    (so everyone will see their own name). Uses the player
+    (so everyone will see their own name). Uses the account
     name for OOC communications. 
 
     Example:
@@ -224,7 +224,7 @@ def charactername(*args, **kwargs):
     if session.puppet:
         return kwargs["session"].puppet.key
     else:
-        return session.player.key
+        return session.account.key
 ```
 
 Evennia itself offers the following default inline functions (mostly as examples):
