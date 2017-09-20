@@ -20,7 +20,7 @@ Code-wise, Evennia handles locks through what is usually called `locks` on all r
      myobj.locks.add(<lockstring>)
 ```
 
-One can call `locks.check()` to perform a lock check, but to hide the underlying implementation all objects also have a convenience function called `access`. This should preferably be used. In the example below, `accessing_obj` is the object requesting the 'delete' access whereas `obj` is the object that might get deleted. This is how it would (and do) look from inside the `@delete` command: 
+One can call `locks.check()` to perform a lock check, but to hide the underlying implementation all objects also have a convenience function called `access`. This should preferably be used. In the example below, `accessing_obj` is the object requesting the 'delete' access whereas `obj` is the object that might get deleted. This is how it would look (and does look) from inside the `@delete` command: 
 
 ```python
      if not obj.access(accessing_obj, 'delete'):
