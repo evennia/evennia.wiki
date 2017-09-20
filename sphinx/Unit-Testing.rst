@@ -130,8 +130,8 @@ Using the EvenniaTest class
 Evennia offers a custom TestCase, the
 ``evennia.utils.test_resources.EvenniaTest`` class. This class initiates
 a range of useful properties on themselves for testing Evennia systems.
-Examples are ``.player`` and ``.session`` representing a mock connected
-Player and its Session and ``.char1`` and ``char2`` representing
+Examples are ``.account`` and ``.session`` representing a mock connected
+Account and its Session and ``.char1`` and ``char2`` representing
 Characters complete with a location in the test database. These are all
 useful when testing Evennia system requiring any of the default Evennia
 typeclasses as inputs. See the full definition of the ``EvenniaTest``
@@ -277,7 +277,7 @@ Evennia’s test runner can be used to launch tests in your game directory
 beyond the normal Python unittest module:
 
 -  It creates and sets up an empty database, with some useful objects
-   (players, characters and rooms, among others).
+   (accounts, characters and rooms, among others).
 -  It provides simple ways to test commands, which can be somewhat
    tricky at times, if not tested properly.
 

@@ -36,18 +36,16 @@ familiarize yourself with that.
 #. **Map code** - This will link the map to the location so our output
    looks something like this:
 
-   | \`\`\`
-   | crossroads(#3)
-   | ↑╚∞╝↑
-   | ≈↑│↑∩ The merger of two roads. To the north looms a mighty castle.
-   | O─O─O To the south, the glow of a campfire can be seen. To the east
-     lie
-   | ≈↑│↑∩ the vast mountains and to the west is heard the waves of the
-     sea.
-   | ↑▲O▲↑
+   ::
 
-| Exits: north(#8), east(#9), south(#10), west(#11)
-| \`\`\`
+       crossroads(#3)
+       ↑╚∞╝↑
+       ≈↑│↑∩  The merger of two roads. To the north looms a mighty castle.
+       O─O─O  To the south, the glow of a campfire can be seen. To the east lie
+       ≈↑│↑∩  the vast mountains and to the west is heard the waves of the sea.
+       ↑▲O▲↑
+
+       Exits: north(#8), east(#9), south(#10), west(#11)
 
 We will henceforth assume your game folder is name named ``mygame`` and
 that you haven’t modified the default commands. We will also not be
@@ -75,8 +73,8 @@ pleasing and easy to understood landscape:
 ::
 
     ≈≈↑↑↑↑↑∩∩
-    ≈≈↑╔═╗↑∩∩   Places the player can visit are indicated by "O".
-    ≈≈↑║O║↑∩∩   Up the top is a castle visitable by the player.
+    ≈≈↑╔═╗↑∩∩   Places the account can visit are indicated by "O".
+    ≈≈↑║O║↑∩∩   Up the top is a castle visitable by the account.
     ≈≈↑╚∞╝↑∩∩   To the right is a cottage and to the left the beach.
     ≈≈≈↑│↑∩∩∩   And down the bottom is a camp site with tents.
     ≈≈O─O─O⌂∩   In the center is the starting location, a crossroads
@@ -87,7 +85,7 @@ pleasing and easy to understood landscape:
 
 There are many considerations when making a game map depending on the
 play style and requirements you intend to implement. Here we will
-display a 5x5 character map of the area surrounding the player. This
+display a 5x5 character map of the area surrounding the account. This
 means making sure to account for 2 characters around every visitable
 location. Good planning at this stage can solve many problems before
 they happen.
@@ -95,8 +93,8 @@ they happen.
 Creating a Map Object
 ---------------------
 
-In this section we will try to create an actual “map” object that a
-player can pick up and look at.
+In this section we will try to create an actual “map” object that an
+account can pick up and look at.
 
 Evennia offers a range of `default commands`_ for `creating objects and
 rooms in-game`_. While readily accessible, these commands are made to do

@@ -28,7 +28,7 @@ combination), and next time they try to log in with this name the server
 will not let them!
 
 You can also give a reason so you remember later why this was a good
-thing (the banned player will never see this)
+thing (the banned account will never see this)
 
 ::
 
@@ -39,7 +39,7 @@ deleting the player account outright:
 
 ::
 
-     @delplayer YouSuck
+     @delaccount YouSuck
 
 Generally banning the name is the easier and safer way to stop the use
 of an account – if you change your mind you can always remove the block
@@ -54,16 +54,16 @@ YouSuckMore and be back at it. One way to make things harder for them is
 to tell the server to not allow connections from their particular IP
 address.
 
-First, when the offending player is online, check which IP address they
+First, when the offending account is online, check which IP address they
 use. This you can do with the ``who`` command, which will show you
 something like this:
 
 ::
 
-     Player Name     On for     Idle     Room     Cmds     Host          
+     Account Name     On for     Idle     Room     Cmds     Host          
      YouSuck         01:12      2m       22       212      237.333.0.223 
 
-The “Host” bit is the IP address from which the player is connecting.
+The “Host” bit is the IP address from which the account is connecting.
 Use this to define the ban instead of the name:
 
 ::

@@ -59,7 +59,7 @@ Typeclasses and related concepts
 -  `Characters`_
 -  `Rooms`_
 -  `Exits`_
--  `Players`_
+-  `Accounts`_
 -  `Communications`_
 -  `Channels`_
 -  `Scripts`_
@@ -132,7 +132,7 @@ Developer brainstorms and whitepages
 .. _Characters: Objects#characters
 .. _Rooms: Objects#rooms
 .. _Exits: Objects#exits
-.. _Players: Players.html
+.. _Accounts: Accounts.html
 .. _Communications: Communications.html
 .. _Channels: Communications#channels
 .. _Scripts: Scripts.html

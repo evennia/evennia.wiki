@@ -257,16 +257,17 @@ Evennia uses ``SharedMemoryModel``, which levies something called
 *idmapper*. The idmapper caches model instances so that we will always
 get the *same* instance back after the first lookup of a given object.
 Using idmapper, the above example would work fine and you could retrieve
-your ``cracked`` property at any time until you rebooted.
+your ``cracked`` property at any time - until you rebooted when all
+non-persistent data goes.
 
 Using the idmapper is both more intuitive and more efficient *per
 object*; it leads to a lot less reading from disk. The drawback is that
 this system tends to be more memory hungry *overall*. So if you know
-that you’ll *never* need to add new properties to running instances, or
+that you’ll *never* need to add new properties to running instances or
 know that you will create new objects all the time yet rarely access
-them again (like for a log system), the ``SharedMemoryModel`` you are
-probably better off making “plain” models rather than using
-``SharedMemoryModel`` and its idmapper.
+them again (like for a log system), you are probably better off making
+“plain” Django models rather than using ``SharedMemoryModel`` and its
+idmapper.
 
 To use the idmapper and the field-wrapper functionality you just have to
 have your model classes inherit from

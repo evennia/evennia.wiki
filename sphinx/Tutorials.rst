@@ -112,7 +112,8 @@ This section contains tutorials linked with contribs. These contribs can
 be used in your game, but you’ll need to install them explicitly. They
 add common features that can earn you time in implementation.
 
--  `Event system: dialogues with characters`_.
+-  `In-game Python: dialogues with characters`_.
+-  `In-game Python: a voice-operated elevator`_.
 
 Web tutorials
 ~~~~~~~~~~~~~
@@ -126,6 +127,7 @@ Web tutorials
 -  `Tutorial: Build a web page displaying a game character`_ - make a
    way to view your character on the web page.
 -  `Tutorial: access your help system from your website`_
+-  `Tutorial: add a wiki on your website`_
 -  `Tutorial: Web Character Generation`_ - make a web-based character
    application form.
 
@@ -185,11 +187,13 @@ Evennia for [Engine]-Users
 .. _`Tutorial: Make automatic tweets of game statistics`: https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats
 .. _`Tutorial: Handling virtual time in your game`: Gametime-Tutorial.html
 .. _`Tutorial: Adding unit tests to your game project`: https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial
-.. _`Event system: dialogues with characters`: Dialogues-in-events.html
-.. _`Tutorial: Add a new web page`: Add-simple-web-page-tutorial
+.. _`In-game Python: dialogues with characters`: Dialogues-in-events.html
+.. _`In-game Python: a voice-operated elevator`: A-voice-operated-elevator-using-events.html
+.. _`Tutorial: Add a new web page`: Add-a-simple-new-web-page.html
 .. _`Tutorial: Website customization`: Web-Tutorial.html
 .. _`Tutorial: Build a web page displaying a game character`: Web-Character-View-Tutorial.html
 .. _`Tutorial: access your help system from your website`: Help-System-Tutorial.html
+.. _`Tutorial: add a wiki on your website`: Add-a-wiki-on-your-website.html
 .. _`Tutorial: Web Character Generation`: https://github.com/evennia/evennia/wiki/Web-Character-Generation/
 .. _Evennia for Diku Users: Evennia-for-Diku-Users.html
 .. _Evennia for MUSH Users: Evennia-for-MUSH-Users.html

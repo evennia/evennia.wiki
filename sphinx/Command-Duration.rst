@@ -1,8 +1,9 @@
 Command Duration
 ================
 
-*Note: This is an advanced tutorial, don’t try it until you well
-understand how `Commands`_ work.*
+| Before reading this tutorial, if you haven’t done so already, you
+  might want to read `the documentation on commands`_ to
+| get even a basic understanding of how commands work in Evennia.
 
 In some types of games a command should not start and finish
 immediately. Loading a crossbow might take a bit of time to do - time
@@ -11,39 +12,89 @@ will not be immediate either. For some types of games the very act of
 moving or changing pose all comes with a certain time associated with
 it.
 
+The simple way to pause commands with yield
+-------------------------------------------
+
+Evennia allows a shortcut in syntax to create simple pauses in commands.
+This syntax uses the ``yield`` keyword. The ``yield`` keyword is used in
+Python to create generators, although you don’t need to know what
+generators are to use this syntax. A short example will probably make it
+clear:
+
+.. code:: python
+
+    class CmdTest(Command):
+
+        """
+        A test command just to test waiting.
+
+        Usage:
+            test
+
+        """
+
+        key = "test"
+        locks = "cmd:all()"
+
+        def func(self):
+            self.msg("Before ten seconds...")
+            yield 10
+            self.msg("Afterwards.")
+
+The important line is the ``yield 10``. It tells Evennia to “pause” the
+command and to wait for 10 seconds to execute the rest. If you add this
+command and run it, you’ll see the first message, then, after a pause of
+ten seconds, the next message. You can use ``yield`` several times in
+your command.
+
+This syntax will not “freeze” all commands. While the command is
+“pausing”, you can execute other commands (or even call the same command
+again). And other players aren’t frozen either.
+
+    Note: this will not save anything in the database. If you reload the
+    game while a command is “paused”, it will not resume after the
+    server has reloaded.
+
+The more advanced way with utils.delay
+--------------------------------------
+
+The ``yield`` syntax is easy to read, easy to understand, easy to use.
+But it’s not that flexible if you want more advanced options. Learning
+to use alternatives might be much worth it in the end.
+
 Below is a simple command example for adding a duration for a command to
 finish.
 
 .. code:: python
 
-        from evennia import default_cmds, utils
+    from evennia import default_cmds, utils
         
-        class CmdEcho(default_cmds.MuxCommand):
+    class CmdEcho(default_cmds.MuxCommand):
+        """
+        wait for an echo
+        
+        Usage: 
+          echo <string>
+        
+        Calls and waits for an echo
+        """
+        key = "echo"
+        locks = "cmd:all()"
+        
+        def func(self):
             """
-            wait for an echo
-        
-            Usage: 
-              echo <string>
-        
-            Calls and waits for an echo
+             This is called at the initial shout.            
             """
-            key = "echo"
-            locks = "cmd:all()"
+            self.caller.msg("You shout '%s' and wait for an echo ..." % self.args)
+            # this waits non-blocking for 10 seconds, then calls self.echo
+            utils.delay(10, callback=self.echo) # call echo after 10 seconds
         
-            def func(self):
-                """
-                 This is called at the initial shout.            
-                """
-                self.caller.msg("You shout '%s' and wait for an echo ..." % self.args)
-                # this waits non-blocking for 10 seconds, then calls self.echo
-                utils.delay(10, callback=self.echo) # call echo after 10 seconds
-        
-            def echo(self):
-                "Called after 10 seconds."
-                shout = self.args
-                string = "You hear an echo: %s ... %s ... %s"
-                string = string % (shout.upper(), shout.capitalize(), shout.lower())
-                self.caller.msg(string)
+        def echo(self):
+            "Called after 10 seconds."
+            shout = self.args
+            string = "You hear an echo: %s ... %s ... %s"
+            string = string % (shout.upper(), shout.capitalize(), shout.lower())
+            self.caller.msg(string)
 
 Import this new echo command into the default command set and reload the
 server. You will find that it will take 10 seconds before you see your
@@ -52,7 +103,7 @@ effect; you can issue other commands in the interim and the game will go
 on as usual. The echo will come back to you in its own time.
 
 About utils.delay()
--------------------
+~~~~~~~~~~~~~~~~~~~
 
 ``utils.delay(delay, callback=None, *args, **kwargs)`` is a useful
 function. It will wait ``delay`` seconds, then call a function you give
@@ -79,44 +130,43 @@ systems. You can also link such calls together as seen below:
 
 .. code:: python
 
-        from evennia import default_cmds, utils
+    from evennia import default_cmds, utils
         
-        class CmdEcho(default_cmds.MuxCommand):
-            """
-            waits for an echo
+    class CmdEcho(default_cmds.MuxCommand):
+        """
+        waits for an echo
         
-            Usage: 
-              echo <string>
+        Usage: 
+          echo <string>
         
-            Calls and waits for an echo
-            """
-            key = "echo"
-            locks = "cmd:all()"
+        Calls and waits for an echo
+        """
+        key = "echo"
+        locks = "cmd:all()"
         
-            def func(self):
-                "This sets off a chain of delayed calls"
-                   
-                self.caller.msg("You shout '%s', waiting for an echo ..." % self.args)
+        def func(self):
+            "This sets off a chain of delayed calls"
+            self.caller.msg("You shout '%s', waiting for an echo ..." % self.args)
 
-                # wait 2 seconds before calling self.echo1
-                utils.delay(2, callback=self.echo1)
+            # wait 2 seconds before calling self.echo1
+            utils.delay(2, callback=self.echo1)
         
-            # callback chain, started above
-            def echo1(self):
-                "First echo"
-                self.caller.msg("... %s" % self.args.upper())
-                # wait 2 seconds for the next one
-                utils.delay(2, callback=self.echo2)
+        # callback chain, started above
+        def echo1(self):
+            "First echo"
+            self.caller.msg("... %s" % self.args.upper())
+            # wait 2 seconds for the next one
+            utils.delay(2, callback=self.echo2)
 
-            def echo2(self):
-                "Second echo"
-                self.caller.msg("... %s" % self.args.capitalize())
-                # wait another 2 seconds
-                utils.delay(2, callback=self.echo3)
+        def echo2(self):
+            "Second echo"
+            self.caller.msg("... %s" % self.args.capitalize())
+            # wait another 2 seconds
+            utils.delay(2, callback=self.echo3)
 
-            def echo3(self):
-                "Last echo"
-                self.caller.msg("... %s ..." % self.args.lower())
+        def echo3(self):
+            "Last echo"
+            self.caller.msg("... %s ..." % self.args.lower())
 
 The above version will have the echoes arrive one after another, each
 separated by a two second delay.
@@ -131,7 +181,7 @@ separated by a two second delay.
 Blocking commands
 -----------------
 
-As mentioned, a great thing about the delay introduced by
+As mentioned, a great thing about the delay introduced by ``yield`` or
 ``utils.delay()`` is that it does not block. It just goes on in the
 background and you are free to play normally in the interim. In some
 cases this is not what you want however. Some commands should simply
@@ -154,44 +204,43 @@ when the cooldown has passed:
 
 .. code:: python
 
-        from evennia import utils, default_cmds
+    from evennia import utils, default_cmds
         
-        class CmdBigSwing(default_cmds.MuxCommand):
-            """
-            swing your weapon in a big way
-        
-            Usage:
-              swing <target>
-        
-            Makes a mighty swing. Doing so will make you vulnerable
-            to counter-attacks before you can recover. 
-            """
-            key = "bigswing"
-            locks = "cmd:all()"
-        
-            def func(self):
-                "Makes the swing" 
-                   
-                if self.caller.ndb.off_balance:
-                    # we are still off-balance.
-                    self.caller.msg("You are off balance and need time to recover!")
-                    return      
-          
-                # [attack/hit code goes here ...]
-                
-                self.caller.msg("You swing big! You are off balance now.")   
+    class CmdBigSwing(default_cmds.MuxCommand):
+        """
+        swing your weapon in a big way
 
-                # set the off-balance flag
-                self.caller.ndb.off_balance = True
-                
-                # wait 8 seconds before we can recover. During this time 
-                # we won't be able to swing again due to the check at the top.        
-                utils.delay(8, callback=self.recover)
+        Usage:
+          swing <target>
         
-            def recover(self):
-                "This will be called after 8 secs"
-                del self.caller.ndb.off_balance            
-                self.caller.msg("You regain your balance.")
+        Makes a mighty swing. Doing so will make you vulnerable
+        to counter-attacks before you can recover. 
+        """
+        key = "bigswing"
+        locks = "cmd:all()"
+        
+        def func(self):
+            "Makes the swing" 
+
+            if self.caller.ndb.off_balance:
+                # we are still off-balance.
+                self.caller.msg("You are off balance and need time to recover!")
+                return      
+          
+            # [attack/hit code goes here ...]
+            self.caller.msg("You swing big! You are off balance now.")   
+
+            # set the off-balance flag
+            self.caller.ndb.off_balance = True
+                
+            # wait 8 seconds before we can recover. During this time 
+            # we won't be able to swing again due to the check at the top.        
+            utils.delay(8, callback=self.recover)
+        
+        def recover(self):
+            "This will be called after 8 secs"
+            del self.caller.ndb.off_balance            
+            self.caller.msg("You regain your balance.")
 
 Note how, after the cooldown, the user will get a message telling them
 they are now ready for another swing.
@@ -216,92 +265,94 @@ can be aborted by starting a fight:
 
 .. code:: python
 
-        from evennia import utils, default_cmds
+    from evennia import utils, default_cmds
         
-        class CmdCraftArmour(default_cmds.MuxCommand):
-            """
-            Craft armour
+    class CmdCraftArmour(default_cmds.MuxCommand):
+        """
+        Craft armour
         
-            Usage:
-               craft <name of armour>
+        Usage:
+           craft <name of armour>
         
-            This will craft a suit of armour, assuming you
-            have all the components and tools. Doing some
-            other action (such as attacking someone) will 
-            abort the crafting process. 
-            """
-            key = "craft"
-            locks = "cmd:all()"
+        This will craft a suit of armour, assuming you
+        have all the components and tools. Doing some
+        other action (such as attacking someone) will 
+        abort the crafting process. 
+        """
+        key = "craft"
+        locks = "cmd:all()"
         
-            def func(self):
-                "starts crafting"
-        
-                if self.caller.ndb.is_crafting:
-                    self.caller.msg("You are already crafting!")
-                    return 
-                if self._is_fighting():
-                    self.caller.msg("You can't start to craft "
-                                    "in the middle of a fight!")
-                    return
-                
-                # [Crafting code, checking of components, skills etc]          
+        def func(self):
+            "starts crafting"
 
-                # Start crafting
-                self.caller.ndb.is_crafting = True
-                self.caller.msg("You start crafting ...")
-                utils.delay(60, callback=self.step1)
-        
-            def _is_fighting(self):
-                "checks if we are in a fight."
-                if self.caller.ndb.is_fighting:                
-                    del self.caller.ndb.is_crafting 
-                    return True
-          
-            def step1(self):
-                "first step of armour construction"
-                if self._is_fighting(): 
-                    return
-                self.msg("You create the first part of the armour.")
-                utils.delay(60, callback=self.step2)
-            def step2(self):
-                "second step of armour construction"
-                if self._is_fighting(): 
-                    return
-                self.msg("You create the second part of the armour.")            
-                utils.delay(60, callback=step3)
-            def step3(self):
-                "last step of armour construction"
-                if self._is_fighting():
-                    return          
-        
-                # [code for creating the armour object etc]
+            if self.caller.ndb.is_crafting:
+                self.caller.msg("You are already crafting!")
+                return 
+            if self._is_fighting():
+                self.caller.msg("You can't start to craft "
+                                "in the middle of a fight!")
+                return
                 
-                del self.caller.ndb.is_crafting
-                self.msg("You finalize your armour.")
+            # [Crafting code, checking of components, skills etc]          
+
+            # Start crafting
+            self.caller.ndb.is_crafting = True
+            self.caller.msg("You start crafting ...")
+            utils.delay(60, callback=self.step1)
+        
+        def _is_fighting(self):
+            "checks if we are in a fight."
+            if self.caller.ndb.is_fighting:                
+                del self.caller.ndb.is_crafting 
+                return True
+          
+        def step1(self):
+            "first step of armour construction"
+            if self._is_fighting(): 
+                return
+            self.msg("You create the first part of the armour.")
+            utils.delay(60, callback=self.step2)
+
+        def step2(self):
+            "second step of armour construction"
+            if self._is_fighting(): 
+                return
+            self.msg("You create the second part of the armour.")            
+            utils.delay(60, callback=step3)
+
+        def step3(self):
+            "last step of armour construction"
+            if self._is_fighting():
+                return          
+        
+            # [code for creating the armour object etc]
+
+            del self.caller.ndb.is_crafting
+            self.msg("You finalize your armour.")
         
         
-        # example of a command that aborts crafting
+    # example of a command that aborts crafting
         
-        class CmdAttack(default_cmds.MuxCommand):
-            """
-            attack someone
+    class CmdAttack(default_cmds.MuxCommand):
+        """
+        attack someone
         
-            Usage:
-                attack <target>
+        Usage:
+            attack <target>
         
-            Try to cause harm to someone. This will abort
-            eventual crafting you may be currently doing. 
-            """
-            key = "attack"
-            aliases = ["hit", "stab"]
-            locks = "cmd:all()"
+        Try to cause harm to someone. This will abort
+        eventual crafting you may be currently doing. 
+        """
+        key = "attack"
+        aliases = ["hit", "stab"]
+        locks = "cmd:all()"
         
-            def func(self):
-                "Implements the command"
+        def func(self):
+            "Implements the command"
+
+            self.caller.ndb.is_fighting = True
         
-                self.caller.ndb.is_fighting = True
-        
-                # [...]
+            # [...]
 
 The above code creates a delayed crafting command that will gradually
 create the armour. If the ``attack`` command is issued during this
@@ -317,7 +368,7 @@ Twisted one might imagine using more advanced features such as
 callback/errback chains to more efficiently handle various command
 states and conditions.
 
-.. _Commands: Commands.html
+.. _the documentation on commands: Commands.html
 .. _see the Python documentation here: https://docs.python.org/2/tutorial/controlflow.html#arbitrary-argument-lists
 .. _Deferred: http://twistedmatrix.com/documents/11.0.0/core/howto/defer.html
 .. _Command Cooldown: Command-Cooldown.html

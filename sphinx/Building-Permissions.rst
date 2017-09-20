@@ -37,7 +37,7 @@ following hierarchy (spelled exactly like this):
    example. They also cannot execute arbitrary Python code on the
    console or import files from the hard drive.
 #. **Builders** - have all the build commands, but cannot affect other
-   players or mess with the server.
+   accounts or mess with the server.
 #. **PlayerHelpers** are almost like a normal *Player*, but they can
    also add help files to the database.
 #. **Players** is the default group that new players end up in. A new
@@ -52,12 +52,12 @@ use the ``@perm`` command. This is an *Immortal*-level command, but it
 could in principle be made lower-access since it only allows assignments
 equal or lower to your current level (so you cannot use it to escalate
 your own permission level). So, assuming you yourself have *Immortal*
-access (or is superuser), you assign a new player “Tommy” to your core
+access (or is superuser), you assign a new account “Tommy” to your core
 staff with the command
 
 ::
 
-    @perm/player Tommy = Immortals
+    @perm/account Tommy = Immortals
 
 or
 
@@ -66,8 +66,8 @@ or
     @perm *Tommy = Immortals
 
 We use a switch or the ``*name`` format to make sure to put the
-permission on the *Player* and not on any eventual *Character* that may
-also be named “Tommy”. This is usually what you want since the Player
+permission on the *Account* and not on any eventual *Character* that may
+also be named “Tommy”. This is usually what you want since the Account
 will then remain an Immortal regardless of which Character they are
 currently controlling. To limit permission to a per-Character level you
 should instead use *quelling* (see below). Also remember that the access
@@ -80,9 +80,9 @@ Quelling your permissions
 
 When developing it can be useful to check just how things would look had
 your permission-level been lower. For this you can use *quelling*.
-Normally, when you puppet a Character you are using your Player-level
-permission. So even if your Character only has *Players* level
-permissions, your *Immortals*-level Player will take precedence. With
+Normally, when you puppet a Character you are using your Account-level
+permission. So even if your Character only has *Accounts* level
+permissions, your *Immortals*-level Account will take precedence. With
 the ``@quell`` command you can change so that the Character’s permission
 takes precedence instead:
 
@@ -94,8 +94,8 @@ This will allow you to test out the game using the current Character’s
 permission level. A developer or builder can thus in principle maintain
 several test characters, all using different permission levels. Note
 that you cannot escalate your permissions this way; If the Character
-happens to have a *higher* permission level than the Player, the
-*Player’s* (lower) permission will still be used.
+happens to have a *higher* permission level than the Account, the
+*Account’s* (lower) permission will still be used.
 
 .. _here: Locks.html
 .. _lock function: Locks.html

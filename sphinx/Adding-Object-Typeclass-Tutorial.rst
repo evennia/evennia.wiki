@@ -19,7 +19,7 @@ They are found ``mygame/typeclasses/objects.py``,
 
     Technically these are all `Typeclassed`_, which can be ignored for
     now. In ``mygame/typeclasses`` are also base typeclasses for
-    out-of-character things, notably `Channels`_, `Players`_ and
+    out-of-character things, notably `Channels`_, `Accounts`_ and
     `Scripts`_. We don’t cover those in this tutorial.
 
 For your own game you will most likely want to expand on these very
@@ -135,7 +135,7 @@ loop over the objects you need:
 
 .. _Typeclassed: Typeclasses.html
 .. _Channels: Communications.html
-.. _Players: Players.html
+.. _Accounts: Accounts.html
 .. _Scripts: Scripts.html
 .. _Locks: locks
 .. _Attribute: Attributes.html

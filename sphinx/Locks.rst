@@ -4,7 +4,7 @@ Locks
 For most games it is a good idea to restrict what people can do. In
 Evennia such restrictions are applied and checked by something called
 *locks*. All Evennia entities (`Commands`_, `Objects`_, `Scripts`_,
-`Players`_, `Help System`_, `messages`_ and `channels`_) are accessed
+`Accounts`_, `Help System`_, `messages`_ and `channels`_) are accessed
 through locks.
 
 A lock can be thought of as an “access rule” restricting a particular
@@ -48,8 +48,8 @@ One can call ``locks.check()`` to perform a lock check, but to hide the
 underlying implementation all objects also have a convenience function
 called ``access``. This should preferably be used. In the example below,
 ``accessing_obj`` is the object requesting the ‘delete’ access whereas
-``obj`` is the object that might get deleted. This is how it would (and
-do) look from inside the ``@delete`` command:
+``obj`` is the object that might get deleted. This is how it would look
+(and does look) from inside the ``@delete`` command:
 
 .. code:: python
 
@@ -134,12 +134,12 @@ Below are the access\_types checked by the default commandset.
 -  `Exits`_:
 -  Same as for Objects
 -  ``traverse`` - who may pass the exit.
--  `Players <Players.html>`__:
--  ``examine`` - who may examine the player’s properties.
--  ``delete`` - who may delete the player.
--  ``edit`` - who may edit the player’s attributes and properties.
--  ``msg`` - who may send messages to the player.
--  ``boot`` - who may boot the player.
+-  `Accounts <Accounts.html>`__:
+-  ``examine`` - who may examine the account’s properties.
+-  ``delete`` - who may delete the account.
+-  ``edit`` - who may edit the account’s attributes and properties.
+-  ``msg`` - who may send messages to the account.
+-  ``boot`` - who may boot the account.
 -  `Attributes`_: (only checked by ``obj.secure_attr``)
 -  ``attrread`` - see/access attribute
 -  ``attredit`` - change/delete attribute
@@ -195,7 +195,7 @@ default lockfuncs (see ``src/locks/lockfuncs.py`` for more):
    bypass the check entirely and are thus the only ones who will pass
    this check.
 -  ``perm(perm)`` - this tries to match a given ``permission`` property,
-   on a Player firsthand, on a Character second. See `below`_.
+   on an Account firsthand, on a Character second. See `below`_.
 -  ``perm_above(perm)`` - like ``perm`` but requires a “higher”
    permission level than the one given.
 -  ``id(num)/dbref(num)`` - checks so the access\_object has a certain
@@ -214,7 +214,7 @@ default lockfuncs (see ``src/locks/lockfuncs.py`` for more):
    object (the inverse of ``holds()``).
 -  ``pperm(perm)``, ``pid(num)/pdbref(num)`` - same as ``perm``,
    ``id/dbref`` but always looks for permissions and dbrefs of
-   *Players*, not on Characters.
+   *Accounts*, not on Characters.
 -  ``serversetting(settingname, value)`` - Only returns True if Evennia
    has a given setting or a setting set to a given value.
 
@@ -240,7 +240,7 @@ this method does not actually do a Lock lookup.
 Default locks
 -------------
 
-Evennia sets up a few basic locks on all new objects and players (if we
+Evennia sets up a few basic locks on all new objects and accounts (if we
 didn’t, noone would have any access to anything from the start). This is
 all defined in the root `Typeclasses`_ of the respective entity, in the
 hook method ``basetype_setup()`` (which you usually don’t want to edit
@@ -256,7 +256,7 @@ Permissions
 ===========
 
 A *permission* is simply a list of text strings stored in the handler
-``permissions`` on ``Objects`` and ``Players``. Permissions can be used
+``permissions`` on ``Objects`` and ``Accounts``. Permissions can be used
 as a convenient way to structure access levels and hierarchies. It is
 set by the ``@perm`` command. Permissions are especially handled by the
 ``perm()`` and ``pperm()`` lock functions listed above.
@@ -294,8 +294,8 @@ key has the correct permission:
             self.caller.msg("The key does not fit!")
             return 
 
-All new players are given a default set of permissions defined by
-``settings.PERMISSION_PLAYER_DEFAULT``.
+All new accounts are given a default set of permissions defined by
+``settings.PERMISSION_ACCOUNT_DEFAULT``.
 
 Selected permission strings can be organized in a *permission hierarchy*
 by editing the tuple ``settings.PERMISSION_HIERARCHY``. Evennia’s
@@ -304,10 +304,10 @@ default permission hierarchy is as follows:
 ::
 
      Immortals        # like superuser but affected by locks
-     Wizards          # can administrate players
+     Wizards          # can administrate accounts
      Builders         # can edit the world
-     PlayerHelpers    # can edit help files
-     Players          # can chat and send tells (default level)
+     AccountHelpers    # can edit help files
+     Accounts          # can chat and send tells (default level)
 
 The main use of this is that if you use the lock function ``perm()``
 mentioned above, a lock check for a particular permission in the
@@ -318,49 +318,49 @@ lock defined as ``perm(Builders)`` or any of those levels below
 
 When doing an access check from an `Object`_ or Character, the
 ``perm()`` lock function will always first use the permissions of any
-Player connected to that Object before checking for permissions on the
+Account connected to that Object before checking for permissions on the
 Object. In the case of hierarchical permissions (Wizards, Builders etc),
-the Player permission will always be used (this stops a Player from
+the Account permission will always be used (this stops an Account from
 escalating their permission by puppeting a high-level Character). If the
 permission looked for is not in the hierarchy, an exact match is
-required, first on the Player and if not found there (or if no Player is
-connected), then on the Object itself.
+required, first on the Account and if not found there (or if no Account
+is connected), then on the Object itself.
 
-Here is how you use ``@perm`` to give a player more permissions:
+Here is how you use ``@perm`` to give an account more permissions:
 
 ::
 
-     @perm/player Tommy = Builders
-     @perm/player/del Tommy = Builders # remove it again
+     @perm/account Tommy = Builders
+     @perm/account/del Tommy = Builders # remove it again
 
-Note the use of the ``/player`` switch. It means you assign the
-permission to the `Players <Player>`__ Tommy instead of any `Character`_
-that also happens to be named “Tommy”.
+Note the use of the ``/account`` switch. It means you assign the
+permission to the `Accounts <Account>`__ Tommy instead of any
+`Character`_ that also happens to be named “Tommy”.
 
-Putting permissions on the *Player* guarantees that they are kept,
+Putting permissions on the *Account* guarantees that they are kept,
 *regardless* of which Character they are currently puppeting. This is
 especially important to remember when assigning permissions from the
-*hierarchy tree* - as mentioned above, a Player’s permissions will
+*hierarchy tree* - as mentioned above, an Account’s permissions will
 overrule that of its character. So to be sure to avoid confusion you
-should generally put hierarchy permissions on the Player, not on their
+should generally put hierarchy permissions on the Account, not on their
 Characters (but see also `quelling`_).
 
-Below is an example of an object without any connected player
+Below is an example of an object without any connected account
 
 .. code:: python
 
         obj1.permissions = ["Builders", "cool_guy"]
-        obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
+        obj2.locks.add("enter:perm_above(Accounts) and perm(cool_guy)")
         
         obj2.access(obj1, "enter") # this returns True!
 
-And one example of a puppet with a connected player:
+And one example of a puppet with a connected account:
 
 .. code:: python
 
-        player.permissions.add("Players")
+        account.permissions.add("Accounts")
         puppet.permissions.add("Builders", "cool_guy")
-        obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
+        obj2.locks.add("enter:perm_above(Accounts) and perm(cool_guy)")
         
         obj2.access(puppet, "enter") # this returns False!
 
@@ -381,12 +381,12 @@ Quelling
 --------
 
 The ``@quell`` command can be used to enforce the ``perm()`` lockfunc to
-ignore permissions on the Player and instead use the permissions on the
+ignore permissions on the Account and instead use the permissions on the
 Character only. This can be used e.g. by staff to test out things with a
 lower permission level. Return to the normal operation with
 ``@unquell``. Note that quelling will use the smallest of any
-hierarchical permission on the Player or Character, so one cannot
-escalate one’s Player permission by quelling to a high-permission
+hierarchical permission on the Account or Character, so one cannot
+escalate one’s Account permission by quelling to a high-permission
 Character. Also the superuser can quell their powers this way, making
 them affectable by locks.
 
@@ -417,7 +417,7 @@ inventory.
 Evennia’s command handler looks for a lock of type ``cmd`` to determine
 if a user is allowed to even call upon a particular command or not. When
 you define a command, this is the kind of lock you must set. See the
-default command set for lots of examples. If a character/player don’t
+default command set for lots of examples. If a character/account don’t
 pass the ``cmd`` lock type the command will not even appear in their
 ``help`` list.
 
@@ -429,8 +429,8 @@ pass the ``cmd`` lock type the command will not even appear in their
 specific bans. The above example would be be added as a lock string to
 the ``tell`` command. This will allow everyone *not* having the
 “permission” ``no_tell`` to use the ``tell`` command. You could easily
-give a player the “permission” ``no_tell`` to disable their use of this
-particular command henceforth.
+give an account the “permission” ``no_tell`` to disable their use of
+this particular command henceforth.
 
 .. code:: python
 
@@ -549,7 +549,7 @@ described above.
 .. _Commands: commands
 .. _Objects: objects
 .. _Scripts: scripts
-.. _Players: players
+.. _Accounts: accounts
 .. _Help System: help-system
 .. _messages: Communications#Msg
 .. _channels: Communications#Channels

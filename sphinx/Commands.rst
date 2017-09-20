@@ -79,7 +79,7 @@ Who is calling the command?
 
 In Evennia there are three types of objects that may call the command.
 It is important to be aware of this since this will also assign
-appropriate ``caller``, ``session``, ``sessid`` and ``player``
+appropriate ``caller``, ``session``, ``sessid`` and ``account``
 properties on the command body at runtime. Most often the calling type
 is ``Session``.
 
@@ -88,24 +88,25 @@ is ``Session``.
 
    -  ``caller`` - this is set to the puppeted `Object`_ if such an
       object exists. If no puppet is found, ``caller`` is set equal to
-      ``player``. Only if a Player is not found either (such as before
-      being logged in) will this be set to the Session object itself.
+      ``account``. Only if an Account is not found either (such as
+      before being logged in) will this be set to the Session object
+      itself.
    -  ``session`` - a reference to the `Session`_ object itself.
    -  ``sessid`` - ``sessid.id``, a unique integer identifier of the
       session.
-   -  ``player`` - the `Player`_ object connected to this Session. None
-      if not logged in.
+   -  ``account`` - the `Account`_ object connected to this Session.
+      None if not logged in.
 
--  A `Player`_. This only happens if ``player.execute_cmd()`` was used.
-   No Session information can be obtained in this case.
+-  A `Account`_. This only happens if ``account.execute_cmd()`` was
+   used. No Session information can be obtained in this case.
 
    -  ``caller`` - this is set to the puppeted Object if such an object
       can be determined (without Session info this can only be
       determined in ``MULTISESSION_MODE=0`` or ``1``). If no puppet is
-      found, this is equal to ``player``.
+      found, this is equal to ``account``.
    -  ``session`` - ``None``
    -  ``sessid`` - ``None``
-   -  ``player`` - Set to the Player object.
+   -  ``account`` - Set to the Account object.
 
 -  An `Object`_. This only happens if ``object.execute_cmd()`` was used
    (for example by an NPC).
@@ -113,12 +114,12 @@ is ``Session``.
    -  ``caller`` - This is set to the calling Object in question.
    -  ``session`` - ``None``
    -  ``sessid`` - ``None``
-   -  ``player`` - ``None``
+   -  ``account`` - ``None``
 
 Properties assigned to the command instance at run-time
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Let’s say player *Bob* with a character *BigGuy* enters the command
+Let’s say account *Bob* with a character *BigGuy* enters the command
 *look at sword*. After the system having successfully identified this as
 the “look” command and determined that BigGuy really has access to a
 command named ``look``, it chugs the ``look`` command class out of
@@ -133,7 +134,7 @@ properties:
 -  ``session`` - the `Session`_ Bob uses to connect to the game and
    control BigGuy (see also previous section).
 -  ``sessid`` - the unique id of ``self.session``, for quick lookup.
--  ``player`` - the `Player`_ Bob (see previous section).
+-  ``account`` - the `Account`_ Bob (see previous section).
 -  ``cmdstring`` - the matched key for the command. This would be *look*
    in our example.
 -  ``args`` - this is the rest of the string, except the command name.
@@ -147,7 +148,7 @@ properties:
 -  ``obj`` - the game `Object`_ on which this command is defined. This
    need not be the caller, but since ``look`` is a common (default)
    command, this is probably defined directly on *BigGuy* - so ``obj``
-   will point to BigGuy. Otherwise ``obj`` could be a Player or any
+   will point to BigGuy. Otherwise ``obj`` could be an Account or any
    interactive object with commands defined on it, like in the example
    of the “check time” command defined on a “Clock” object.
 -  ``cmdset`` - this is a reference to the merged CmdSet (see below)
@@ -261,51 +262,51 @@ Below is how you define a simple alternative “``smile``” command:
 
 .. code:: python
 
-        from evennia import Command
+    from evennia import Command
         
-        class CmdSmile(Command):
-            """
-            A smile command
+    class CmdSmile(Command):
+        """
+        A smile command
         
-            Usage: 
-              smile [at] [<someone>]
-              grin [at] [<someone>] 
+        Usage: 
+          smile [at] [<someone>]
+          grin [at] [<someone>] 
+
+        Smiles to someone in your vicinity or to the room
+        in general.
         
-            Smiles to someone in your vicinity or to the room
-            in general.
-        
-            (This initial string (the __doc__ string)
-            is also used to auto-generate the help 
-            for this command)
-            """ 
+        (This initial string (the __doc__ string)
+        is also used to auto-generate the help 
+        for this command)
+        """ 
           
-            key = "smile"
-            aliases = ["smile at", "grin", "grin at"] 
-            locks = "cmd:all()"
-            help_category = "General"
-          
-            def parse(self):
-                "Very trivial parser" 
-                self.target = self.args.strip() 
-        
-            def func(self):
-                "This actually does things"
-                caller = self.caller
-                if not self.target or self.target == "here":
-                    string = "%s smiles." % caller.name
-                    caller.location.msg_contents(string, exclude=caller)
-                    caller.msg("You smile.")
-                else:
-                    target = caller.search(self.target)
-                    if not target: 
-                        # caller.search handles error messages
-                        return
-                    string = "%s smiles to you." % caller.name
-                    target.msg(string)
-                    string = "You smile to %s." % target.name
-                    caller.msg(string)
-                    string = "%s smiles to %s." % (caller.name, target.name)           
-                    caller.location.msg_contents(string, exclude=[caller,target])
+        key = "smile"
+        aliases = ["smile at", "grin", "grin at"] 
+        locks = "cmd:all()"
+        help_category = "General"
+
+        def parse(self):
+            "Very trivial parser" 
+            self.target = self.args.strip() 
+
+        def func(self):
+            "This actually does things"
+            caller = self.caller
+            if not self.target or self.target == "here":
+                string = "%s smiles." % caller.name
+                caller.location.msg_contents(string, exclude=caller)
+                caller.msg("You smile.")
+            else:
+                target = caller.search(self.target)
+                if not target: 
+                    # caller.search handles error messages
+                    return
+                string = "%s smiles to you." % caller.name
+                target.msg(string)
+                string = "You smile to %s." % target.name
+                caller.msg(string)
+                string = "%s smiles to %s." % (caller.name, target.name)           
+                caller.location.msg_contents(string, exclude=[caller,target])
 
 The power of having commands as classes and to separate ``parse()`` and
 ``func()`` lies in the ability to inherit functionality without having
@@ -319,6 +320,119 @@ is already split up and parsed in suitable ways by its parent.
 Before you can actually use the command in your game, you must now store
 it within a *command set*. See the `Command Sets`_ page.
 
+Pauses in commands
+------------------
+
+A common usage in your commands is to create some delay, waiting for a
+few seconds before going on. Evennia running asynchronously, you cannot
+use ``time.sleep()`` in your commands. If you do, the entire game will
+be frozen for everyone, which isn’t often great. Fortunately, Evennia
+offers a really quick syntax for making pauses in commands.
+
+In your ``func()`` method, you can use the ``yield`` keyword. This is a
+Python keyword that will freeze the current execution of your command
+and wait for more before processing. Evennia handles this keyword in the
+command’s ``func()`` method (it won’t work anywhere else).
+
+Here’s an example of a command using a small pause of five seconds
+between messages:
+
+.. code:: python
+
+    from evennia import Command
+        
+    class CmdWait(Command):
+        """
+        A dummy command to show how to wait
+        
+        Usage: 
+          wait
+
+        """ 
+          
+        key = "wait"
+        locks = "cmd:all()"
+        help_category = "General"
+
+        def func(self):
+            """Command execution."""
+            caller = self.caller
+            caller.msg("You begin to wait... just be patient...")
+            yield 5
+            caller.msg("That was some waiting in a command.")
+
+The important line is the ``yield 5``. It will tell Evennia to just stop
+here and continue to the next line after 5 seconds have passed. If you
+add and enter this command, you will see the first message, then nothing
+will happen during five seconds (you can enter other commands in the
+mean time if you want), and then you’ll see the next message. You can
+have a command pausing several times if you want.
+
+    Important note: using the ``yield`` keyword in your command’s
+    ``func()`` method will not save anything. If the server reloads when
+    your command is “pausing”, it will not resume afterward. Be careful
+    that you are not freezing the character or account in a way that
+    will not be cleared on reload.
+
+Asking for user input
+---------------------
+
+The ``yield`` keyword can also be used to ask for user input. Again,
+remember you can’t use ``raw_input`` in your command, for it would
+freeze Evennia, including all the other connected users. There’s another
+quick trick for doing this. It could be used to ask a confirmation in a
+command.
+
+This time, the ``yield`` syntax will look a bit different:
+
+.. code:: python
+
+    answer = yield("Your question")
+
+Here’s a very simple example:
+
+.. code:: python
+
+    class CmdConfirm(Command):
+
+        """
+        A dummy command to show confirmation.
+
+        Usage:
+            confirm
+
+        """
+
+        key = "confirm"
+
+        def func(self):
+            answer = yield("Are you sure you want to go on?")
+            if answer == "yes":
+                self.msg("Processing...")
+                # ...
+            else:
+                self.msg("Stop processing.")
+
+This time, when the user enters the ‘confirm’ command, she will be asked
+if she wants to go on. If she enters ‘yes’ (lowercase), the message
+“Processing…” will be displayed. If the user has enters anything else,
+the message “Stop processing.” will be displayed.
+
+It can be worth channging the test a bit to be less restrictive. Allow
+uppercase letter YES to work, or a simple “y”.
+
+.. code:: python
+
+            answer = yield("Are you sure you want to go on?")
+            if answer.strip().lower() in ("yes", "y"):
+                # ...
+
+    Important note: again, the ``yield`` keyword does not store anything
+    in the database. If the user is asked for some information, and the
+    game reloads, the user will have to re-enter the command. It is not
+    a good idea to use ``yield`` for important or complex choices, an
+    `EvMenu`_ might be more appropriate in this case.
+
 System commands
 ---------------
 
@@ -326,7 +440,7 @@ System commands
 learning about commands.*
 
 There are several command-situations that are exceptional in the eyes of
-the server. What happens if the player enters an empty string? What if
+the server. What happens if the account enters an empty string? What if
 the ‘command’ given is infact the name of a channel the user wants to
 send a message to? Or if there are multiple command possibilities?
 
@@ -345,7 +459,7 @@ Here are the exceptional situations that triggers system commands. You
 can find the command keys they use as properties on
 ``evennia.syscmdkeys``:
 
--  No input (``syscmdkeys.CMD_NOINPUT``) - the player just pressed
+-  No input (``syscmdkeys.CMD_NOINPUT``) - the account just pressed
    return without any input. Default is to do nothing, but it can be
    useful to do something here for certain implementations such as line
    editors that interpret non-commands as text input (an empty line in
@@ -366,7 +480,7 @@ can find the command keys they use as properties on
    new connection is established, this command is always called on the
    server (default is to show the login screen).
 
-Below is an example of redefining what happens when the player doesn’t
+Below is an example of redefining what happens when the account doesn’t
 provide any input (e.g. just presses return). Of course the new system
 command must be added to a cmdset as well before it will work.
 
@@ -448,7 +562,7 @@ command handler sequence looks for a logged-in user:
    control sequence or OOB command, but sends it on to the command
    handler.
 -  Evennia’s *command handler* analyzes the Session and grabs eventual
-   references to Player and eventual puppeted Characters (these will be
+   references to Account and eventual puppeted Characters (these will be
    stored on the command object later). The *caller* property is set
    appropriately.
 -  If input is an empty string, resend command as ``CMD_NOINPUT``. If no
@@ -460,7 +574,7 @@ command handler sequence looks for a logged-in user:
    time:
 
 -  The caller’s own currently active CmdSet.
--  CmdSets defined on the current player, if caller is a puppeted
+-  CmdSets defined on the current account, if caller is a puppeted
    object.
 -  CmdSets defined on the Session itself.
 -  The active CmdSets of eventual objects in the same location (if any).
@@ -534,12 +648,13 @@ state-persistent commands. For example it can make a command operate on
 .. _Adding Command Tutorial: Adding-Command-Tutorial.html
 .. _Session: Sessions.html
 .. _Object: Objects.html
-.. _Player: Players.html
+.. _Account: Accounts.html
 .. _auto-help system: Help-System#command-auto-help-system
 .. _lock definition: Locks.html
 .. _raw regular expression string: http://docs.python.org/library/re.html
 .. _doc string: http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring
 .. _Help System: Help-system
+.. _EvMenu: https://github.com/evennia/evennia/wiki/EvMenu
 .. _Channel: Communications.html
 .. _Exits: Commands#Exits
 .. _Dynamic Command: Commands#Dynamic_Commands

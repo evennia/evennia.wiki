@@ -9,7 +9,7 @@ Forgetting to use @reload to see changes to your typeclasses
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Firstly: Reloading the server is a safe and usually quick operation
-which will *not* disconnect any players.
+which will *not* disconnect any accounts.
 
 New users tend to forget this step. When editing source code (such as
 when tweaking typeclasses and commands or adding new commands to command
@@ -17,24 +17,24 @@ sets) you need to either use the in-game ``@reload`` command or, from
 the command line do ``python evennia.py reload`` before you see your
 changes.
 
-Web admin to create new Player
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Web admin to create new Account
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you use the default login system and are trying to use the Web admin
 to create a new Player account, you need to consider which
-``MULTIPLAYER_MODE`` you are in. If you are in ``MULTIPLAYER_MODE``
-``0`` or ``1``, the login system expects each Player to also have a
-Character object named the same as the Player - there is no character
+``MULTIACCOUNT_MODE`` you are in. If you are in ``MULTIACCOUNT_MODE``
+``0`` or ``1``, the login system expects each Account to also have a
+Character object named the same as the Account - there is no character
 creation screen by default. If using the normal mud login screen, a
 Character with the same name is automatically created and connected to
-your Player. From the web interface you must do this manually.
+your Account. From the web interface you must do this manually.
 
-So, when creating the Player, make sure to also create the Character
-*from the same form* as you create the Player from. This should set
-everything up for you. Otherwise you need to manually set the “player”
-property on the Character and the “character” property on the Player to
+So, when creating the Account, make sure to also create the Character
+*from the same form* as you create the Account from. This should set
+everything up for you. Otherwise you need to manually set the “account”
+property on the Character and the “character” property on the Account to
 point to each other. You must also set the lockstring of the Character
-to allow the Player to “puppet” this particular character.
+to allow the Account to “puppet” this particular character.
 
 Mutable attributes and their connection to the database
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -105,21 +105,27 @@ such errors - you may have to scroll up if your window is small.
 Known upstream bugs
 ~~~~~~~~~~~~~~~~~~~
 
-There is currently (Autumn 2016) a bug in the ``zope.interface``
-installer on some Linux Ubuntu distributions (notably Ubuntu 16.04 LTS).
-Zope is a dependency of Twisted. The error manifests in the server not
-starting with an error that ``zope.interface`` is not found even though
-``pip list`` shows it’s installed. The reason is a missing empty
-``__init__.py`` file at the root of the zope package. If the virtualenv
-is named “pyenv” as suggested in the `Getting Started`_ instructions,
-use the following command to fix it:
+-  There is currently (Autumn 2017) a bug in the ``zope.interface``
+   installer on some Linux Ubuntu distributions (notably Ubuntu 16.04
+   LTS). Zope is a dependency of Twisted. The error manifests in the
+   server not starting with an error that ``zope.interface`` is not
+   found even though ``pip list`` shows it’s installed. The reason is a
+   missing empty ``__init__.py`` file at the root of the zope package.
+   If the virtualenv is named “pyenv” as suggested in the `Getting
+   Started`_ instructions, use the following command to fix it:
 
-.. code:: shell
+   .. code:: shell
 
-    touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py
+       touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py
 
-This will create the missing file and things should henceforth work
-correctly.
+   This will create the missing file and things should henceforth work
+   correctly.
+
+-  There is an issue with Python3-style syntax and older Python2
+   versions. If you run into errors like
+   ``SyntaxError: unqualified exec is not allowed in function 'call' it contains a nested function with free variables (scripts.py, line 448)``
+   when running e.g. the In-Game-Python contrib, you need to update to
+   the latest Python version (``2.7.13`` at the time of writing).
 
 .. _Attributes: Attributes.html
 .. _command sets: Commands.html

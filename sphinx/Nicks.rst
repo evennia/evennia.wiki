@@ -2,7 +2,7 @@ Nicks
 =====
 
 *Nicks*, short for *Nicknames* is a system allowing an object (usually a
-`Player`_) to assign custom replacement names for other game entities.
+`Account`_) to assign custom replacement names for other game entities.
 
 Nicks are not to be confused with *Aliases*. Setting an Alias on a game
 entity actually changes an inherent attribute on that entity, and
@@ -18,7 +18,7 @@ actually tries to do the substitution.
 -  inputline - replacement is attempted whenever you write anything on
    the command line. This is the default.
 -  objects - replacement is only attempted when referring to an object
--  players - replacement is only attempted when referring a player
+-  accounts - replacement is only attempted when referring an account
 
 Here’s how to use it in the default command set (using the ``nick``
 command):
@@ -46,9 +46,9 @@ becomes equivalent to “``look The red sports car``”.
 
 ::
 
-     nick/players tom = Thomas Johnsson
+     nick/accounts tom = Thomas Johnsson
 
-This is useful for commands searching for players explicitly:
+This is useful for commands searching for accounts explicitly:
 
 ::
 
@@ -67,7 +67,7 @@ suitable for an RP mud.
 
 ::
 
-     nick/player Arnold = The mysterious hooded man
+     nick/account Arnold = The mysterious hooded man
 
 The nick replacer also supports unix-style *templating*:
 
@@ -111,8 +111,8 @@ checking, searches and conversion.
         # An object nick:  
           obj.nicks.add("rose", "The red flower", nick_type="object")
         
-        # An player nick:
-          obj.nicks.add("tom", "Tommy Hill", nick_type="player")
+        # An account nick:
+          obj.nicks.add("tom", "Tommy Hill", nick_type="account")
         
         # My own custom nick type (handled by my own game code somehow):
           obj.nicks.add("hood", "The hooded man", nick_type="my_identsystem")
@@ -154,7 +154,7 @@ If you need to access the tuple for some reason, here’s how:
     # or, alternatively
     tuple = obj.nicks.get("nickname", return_obj=True).value
 
-.. _Player: Players.html
+.. _Account: Accounts.html
 .. _shell-type wildcards: http://www.linfo.org/wildcard.html
 .. _object: Objects.html
 .. _channel: Communications.html

@@ -9,7 +9,7 @@ Web site
 
 The Evennia website is a Django application that ties in with the MUD
 database. Since the website shares this database you could, for example,
-tell website visitors how many players are logged into the game at the
+tell website visitors how many accounts are logged into the game at the
 moment, how long the server has been up and any other database
 information you may want. During development you can access the website
 by pointing your browser to ``http://localhost:8000``.

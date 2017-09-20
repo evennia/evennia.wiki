@@ -89,15 +89,15 @@ properties:
    game character - it can then store briefer shorts, example so as to
    quickly reference game commands or other characters.or
    nicks.add(alias, realname) to add a new one.
--  ``player`` - this holds a reference to a connected `Player`_
+-  ``account`` - this holds a reference to a connected `Account`_
    controlling this object (if any). Note that this is set also if the
-   controlling player is *not* currently online - to test if a player is
-   online, use the ``has_player`` property instead.
--  ``sessions`` - if ``player`` field is set *and the player is online*,
-   this is a list of all active sessions (server connections) to contact
-   them through (it may be more than one if multiple connections are
-   allowed in settings).
--  ``has_player`` - a shorthand for checking if an *online* player is
+   controlling account is *not* currently online - to test if an account
+   is online, use the ``has_account`` property instead.
+-  ``sessions`` - if ``account`` field is set *and the account is
+   online*, this is a list of all active sessions (server connections)
+   to contact them through (it may be more than one if multiple
+   connections are allowed in settings).
+-  ``has_account`` - a shorthand for checking if an *online* account is
    currently connected to this object.
 -  ``contents`` - this returns a list referencing all objects ‘inside’
    this object (i,e. which has this object set as their ``location``).
@@ -116,7 +116,7 @@ headers in ``src/objects/objects.py`` for their arguments and more
 details.
 
 -  ``msg()`` - this function is used to send messages from the server to
-   a player connected to this object.
+   an account connected to this object.
 -  ``msg_contents()`` - calls ``msg`` on all objects inside this object.
 -  ``search()`` - this is a convenient shorthand to search for a
    specific object, at a given location or globally. It’s mainly useful
@@ -157,15 +157,15 @@ the base Object.
 Characters
 ~~~~~~~~~~
 
-Characters are objects controlled by `Players`_. When a new Player logs
-in to Evennia for the first time, a new ``Character`` object is created
-and the Player object is assigned to the ``player`` attribute. A
-``Character`` object must have a `Default Commandset`_ set on itself at
-creation, or the player will not be able to issue any commands! If you
-just inherit your own class from ``evennia.DefaultCharacter`` and make
-sure to use ``super()`` to call the parent methods you should be fine.
-In ``mygame/typeclasses/characters.py`` is an empty ``Character`` class
-ready for you to modify.
+Characters are objects controlled by `Accounts`_. When a new Account
+logs in to Evennia for the first time, a new ``Character`` object is
+created and the Account object is assigned to the ``account`` attribute.
+A ``Character`` object must have a `Default Commandset`_ set on itself
+at creation, or the account will not be able to issue any commands! If
+you just inherit your own class from ``evennia.DefaultCharacter`` and
+make sure to use ``super()`` to call the parent methods you should be
+fine. In ``mygame/typeclasses/characters.py`` is an empty ``Character``
+class ready for you to modify.
 
 Rooms
 ~~~~~
@@ -238,10 +238,10 @@ The process of traversing an exit is as follows:
 .. _typeclassed: Typeclasses.html
 .. _Exits: Objects#Exits
 .. _Nick: Nicks.html
-.. _Player: Players.html
+.. _Account: Accounts.html
 .. _command sets: Commands#Command_Sets
 .. _API for DefaultObject here: evennia.objects.objects#defaultobject
-.. _Players: Players.html
+.. _Accounts: Accounts.html
 .. _Default Commandset: Commands#Command_Sets
 .. _Transit Command: Commands.html
 .. _locked: Locks.html

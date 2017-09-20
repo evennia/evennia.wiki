@@ -20,7 +20,7 @@ To use the pager, just pass the long text through it:
 
     evmore.msg(receiver, long_text)
 
-Where receiver is an `Object`_ or a `Player`_. If the text is longer
+Where receiver is an `Object`_ or a `Account`_. If the text is longer
 than the client’s screen height (as determined by the NAWS handshake or
 by ``settings.CLIENT_DEFAULT_HEIGHT``) the pager will show up, something
 like this:
@@ -42,5 +42,5 @@ The pager takes several more keyword arguments for controlling the
 message output. See the `evmore-API`_ for more info.
 
 .. _Object: Objects.html
-.. _Player: Players.html
+.. _Account: Accounts.html
 .. _evmore-API: https://github.com/evennia/evennia/wiki/evennia.utils.evmore

@@ -64,8 +64,9 @@ As an example for creating Commands in Evennia via the
 ``from evennia import Command`` the character object that calls the
 command is denoted by a class property as ``self.caller``. In this
 example ``self.caller`` is essentially the ‘object’ that has called the
-Command, but most of the time it is a Player object. For a more familiar
-Diku feel, create a variable that becomes the player object as:
+Command, but most of the time it is an Account object. For a more
+familiar Diku feel, create a variable that becomes the account object
+as:
 
 .. code:: python
 
@@ -82,14 +83,14 @@ Diku feel, create a variable that becomes the player object as:
 
         def func(self):
             ch = self.caller
-            # then you can access the player object directly by using the familiar ch.
+            # then you can access the account object directly by using the familiar ch.
             ch.msg("...")
-            player_name = ch.name
+            account_name = ch.name
             race = ch.db.race
 
 As mentioned above, care must be taken what specific object you are
 working with. If focused on a room object and you need to access the
-player object:
+account object:
 
 .. code:: python
 
@@ -100,17 +101,17 @@ player object:
     class MyRoom(DefaultRoom):
         [...]
 
-        def is_player_object(self, object):
-            # a test to see if object is a player
+        def is_account_object(self, object):
+            # a test to see if object is an account
             [...]
 
         def myMethod(self):
             #self.caller would not make any sense, since self refers to the
             # object of 'DefaultRoom', you must find the character obj first:
             for ch in self.contents:
-                if self.is_player_object(ch):
-                    # now you can access the player object with ch:
-                    player_name = ch.name
+                if self.is_account_object(ch):
+                    # now you can access the account object with ch:
+                    account_name = ch.name
                     race = ch.db.race
 
 Emulating Evennia to Look and Feel Like A Diku/ROM

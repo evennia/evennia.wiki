@@ -45,7 +45,8 @@ to the more detailed instructions for your platform.
 Requirements
 ------------
 
-Any system with Python support should work.
+Any system with Python support should work.We’ll describe how to install
+everything in the following sections.
 
 -  Linux/Unix
 -  Windows (2000, XP, Vista, Win7, Win8, Win10)
@@ -123,18 +124,43 @@ install. Next we fetch Evennia itself:
 ::
 
     git clone https://github.com/evennia/evennia.git
+
+A new folder ``evennia`` will appear containing the Evennia library.
+
+Next, install Evennia into your pyenv:
+
+::
+
     pip install -e evennia
 
-A new folder ``evennia`` will appear containing the Evennia library. If
-install failed with any issues, see `Linux Troubleshooting`_. Next we’ll
-start our new game, here called “mygame”, which will create yet another
-new folder where you will be creating your new game:
+If install failed with any issues, see `Linux Troubleshooting`_.
+
+Next we’ll start our new game, here called “mygame”, which will create
+yet another new folder where you will be creating your new game:
 
 ::
 
     evennia --init mygame
 
-You can `configure Evennia`_ extensively, for example for using a
+Your final folder structure should look like this:
+
+::
+
+    ./muddev
+        pyenv/
+        evennia/
+        mygame/        
+
+When you wish to work on your game, don’t forget to run
+
+::
+
+    source pyenv/bin/activate
+
+before attempting to run your game, and remember your game’s files are
+stored under muddev/mygame, not the evennia folder.
+
+You can `configure Evennia`_ extensively, for example to use a
 `different database`_. For now we’ll just stick to the defaults though.
 
 ::
@@ -156,7 +182,7 @@ terminal`_ if you are unsure how it works. If you run into any issues
 during the installation, please check out `Mac troubleshooting`_.
 
 -  Python should already be installed. (`This`_ discusses how you may
-   upgrade it). Remember that uou need Python2.7.x, not Python3+!
+   upgrade it). Remember that you need Python2.7.x, not Python3+!
 -  GIT can be obtained with `git-osx-installer`_ or via MacPorts `as
    described here`_.
 -  If your Python version is lower than 2.7.9 you will need to install
@@ -196,23 +222,46 @@ install. Next we fetch Evennia itself:
 ::
 
     git clone https://github.com/evennia/evennia.git
+
+This will create a new folder ‘evennia’, with the Evennia source.
+
+Next, install Evennia to your pyenv:
+
+::
+
     pip install -e evennia
 
-If install failed with any issues, see `Mac Troubleshooting`_. Next
-we’ll start our new game. We’ll call it “mygame” here. This creates a
-new folder where you will be creating your new game:
+If install failed with any issues, see `Mac Troubleshooting`_.
+
+Next we’ll start our new game. We’ll call it “mygame” here. This creates
+a new folder where you will be creating your new game:
 
 ::
 
     evennia --init mygame
 
+Your final folder structure should look like this:
+
+::
+
+    ./muddev
+        pyenv/
+        evennia/
+        mygame/
+
+When you wish to work on your game, don’t forget to run
+
+::
+
+    source pyenv/bin/activate
+
 You can `configure Evennia`_ extensively, for example to use a
-`different database`_. We’ll use the defaults here.
+`different database`_. We’ll go with the defaults here.
 
 ::
 
     cd mygame
-    evennia migrate   (make sure to create a superuser when asked. Email is optional.)
+    evennia migrate  # (make sure to create a superuser when asked. Email is optional.)
     evennia start
 
 Your game should now be running! Open a web browser at
@@ -234,12 +283,12 @@ it.
 -  Install Python `from the Python homepage`_. You will need to be a
    Windows Administrator to install packages. You want Python version
    2.7+ (Evennia does not support Python3), ideally 2.7.9 or later. You
-   should usually get the 64bit-version if your system supports it. When
-   installing, make sure to check-mark *all* install options, especially
-   the one about making Python available on the path (you may have to
-   scroll to see it). This allows you to just write ``python`` in any
-   console without first finding where the ``python`` program actually
-   sits on your hard drive.
+   should usually get the 64bit-version if your system supports it.
+   **When installing, make sure to check-mark *all* install options,
+   especially the one about making Python available on the path (you may
+   have to scroll to see it)**. This allows you to just write ``python``
+   in any console without first finding where the ``python`` program
+   actually sits on your hard drive.
 -  You need to also get `GIT <http://git-scm.com/downloads>`__ and
    install it. You can use the default install options but when you get
    asked to “Adjust your PATH environment”, you should select the second
@@ -282,6 +331,13 @@ install. Next we fetch Evennia itself:
 ::
 
     git clone https://github.com/evennia/evennia.git
+
+This will create a new folder ‘evennia’ containing the Evennia library.
+
+Next, install Evennia to your pyenv:
+
+::
+
     pip install -e evennia
 
 If everything went well, Evennia is installed. If the install failed
@@ -293,13 +349,31 @@ you will be creating your new game:
 
     evennia --init mygame
 
-You can `configure Evennia`_ extensively, for example for using a
-`different database`_. We’ll use the defaults here.
+Your final folder structure should look like this:
+
+::
+
+    path\to\muddev
+        pyenv\
+        evennia\
+        mygame\        
+
+When you wish to work on your game, don’t forget to run
+
+::
+
+    # If you are using a standard command prompt, you can use the following
+    .\pyenv\scripts\activate
+    # If you are using a PS Shell, Git Bash, or other, you can use the following
+    pyenv/scripts/activate.bat
+
+You can `configure Evennia`_ extensively, for example to use a
+`different database`_. We’ll go with the defaults here.
 
 ::
 
     cd mygame
-    evennia migrate   (make sure to create a superuser when asked. Email is optional.)
+    evennia migrate  # (make sure to create a superuser when asked. Email is optional.)
     evennia start
 
 Your game should now be running! Open a web browser at
@@ -360,6 +434,11 @@ Linux troubleshooting
    ``touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py``.
    That creates the file and things should then work correctly
    henceforth.
+
+   -  If creating a blank file doesn’t fix the error, you can copy the
+      *init*.py file from the ‘interfaces’ folder, to the ‘zope’ folder.
+      Overwriting as necessary.
+
 -  One user reported a rare issue on Ubuntu 16 is an install error on
    installing Twisted;
    ``Command "python setup.py egg_info" failed with error code 1 in /tmp/pip-build-vnIFTg/twisted/``
@@ -372,6 +451,9 @@ Linux troubleshooting
    missing, despite ``gcc`` itself being installed. `The confirmed
    work-around`_ seems to be to install the ``redhat-rpm-config``
    package with e.g. ``sudo dnf install redhat-rpm-config``.
+-  If you close the terminal window that Evennia is running in, when you
+   reload the server Evennia will crash. To avoid this, use a package
+   like screen or tmux.
 
 Mac troubleshooting
 ~~~~~~~~~~~~~~~~~~~
@@ -384,6 +466,12 @@ Mac troubleshooting
 Windows troubleshooting
 ~~~~~~~~~~~~~~~~~~~~~~~
 
+-  If you installed Python but the ``python`` command is not available
+   (even in a new console), then you might have missed installing Python
+   on the path. In the Windows Python installer you get a list of
+   options for what to install. Most or all options are pre-checked
+   except this one, and you may even have to scroll down to see it.
+   Reinstall Python and make sure it’s checked.
 -  If your MUD client cannot connect to ``localhost:4000``, try the
    equivalent ``127.0.0.1:4000`` instead. Some MUD clients on Windows
    does not appear to understand the alias ``localhost``.
@@ -395,7 +483,8 @@ Windows troubleshooting
    using an older version of Evennia with the latest version of Twisted
    you may get an error at startup. The error is due to the Twisted
    executable changing names on Windows from ``twistd.py`` to
-   ``twistd.exe``. If you don’t want to reinstall evennia anew you can
+   ``twistd.exe``. Easiest is to upgrade Evennia with
+   ``pip install --upgrade -e evennia``. If you don’t want that you can
    instead edit ``evennia\evennia\server\twistd.bat``. This is a file
    containing a single line of text. Change the single occurrence of
    ``twistd.py`` to instead read ``twistd.exe``. Save. Evennia should
@@ -406,10 +495,10 @@ Windows troubleshooting
    Twisted has not yet uploaded the latest 32-bit wheel. Easiest way to
    fix this is to install a slightly older Twisted version. So if, say,
    version ``16.1`` failed, install ``16.0`` manually with
-   ``pip install twisted==16.0``. If that doesn’t work either, you could
-   also try to get a 64-bit version of Python. If so, you should
-   ``deactivate`` the virtualenv, delete the ``pyenv`` folder and
-   recreate it anew.
+   ``pip install twisted==16.0``. Alternatively you could try to get a
+   64-bit version of Python (uninstall the 32bit one). If so, you must
+   then ``deactivate`` the virtualenv, delete the ``pyenv`` folder and
+   recreate it anew (it will then use the new Python executable).
 
 .. _Quick Start: #quick-start
 .. _Requirements: #requirements

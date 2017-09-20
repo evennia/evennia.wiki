@@ -62,7 +62,7 @@ other uses it makes of the ``Tag`` object:
 Using Tags
 ----------
 
-You can tag any *typeclassed* object, namely `Objects`_, `Players`_,
+You can tag any *typeclassed* object, namely `Objects`_, `Accounts`_,
 `Scripts`_ and `Channels`_. General tags are added by the *Taghandler*.
 The tag handler is accessed as a property ``tags`` on the relevant
 entity:
@@ -72,7 +72,7 @@ entity:
          mychair.tags.add("furniture")
          myroom.tags.add("dungeon#01")
          myscript.tags.add("weather", category="climate")
-         myplayer.tags.add("guestaccount")
+         myaccount.tags.add("guestaccount")
 
          mychair.tags.all()  # returns a list of Tags
          mychair.tags.remove("furniture") 
@@ -103,8 +103,8 @@ You can retrieve all objects with a given Tag like this in code:
          weather = evennia.search_tag_script("weather")
          climates = evennia.search_tag_script(category="climate")
 
-         # search for players
-         players = evennia.search_tag_player("guestaccount")          
+         # search for accounts
+         accounts = evennia.search_tag_account("guestaccount")          
 
 There is also an in-game command that deals with assigning and using
 (`Object-`_) tags:
@@ -153,7 +153,7 @@ your Tags.
 .. _Locks: Locks.html
 .. _Attribute: Attributes.html
 .. _Objects: Objects.html
-.. _Players: Players.html
+.. _Accounts: Accounts.html
 .. _Scripts: Scripts.html
 .. _Channels: Comms
 .. _Object-: Objects.html

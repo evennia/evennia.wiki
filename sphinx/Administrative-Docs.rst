@@ -17,6 +17,7 @@ Installation and Early Life
 -  `Resetting your database`_
 -  `Making your game available online`_
 -  `Hosting options`_
+-  `Securing your server with SSL/Let’s Encrypt`_
 -  `Listing your game`_ at the online `Evennia game index`_
 
 Customizing the server
@@ -59,6 +60,7 @@ Working with Evennia
 .. _Resetting your database: https://github.com/evennia/evennia/wiki/Updating%20Your%20Game#resetting-your-database
 .. _Making your game available online: Online-Setup.html
 .. _Hosting options: https://github.com/evennia/evennia/wiki/Online-Setup#hosting-options
+.. _Securing your server with SSL/Let’s Encrypt: https://github.com/evennia/evennia/wiki/Online-Setup#ssl
 .. _Listing your game: https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/README.md
 .. _Evennia game index: http://games.evennia.com
 .. _Changing the Settings: Server-Conf#Settings-file

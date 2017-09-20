@@ -12,8 +12,8 @@ Disable the web interface
 The web interface allows visitors to see an informational page as well
 as log into a browser-based telnet client with which to access Evennia.
 Django’s security is robust, but if you don’t want/need these features,
-and you don’t mind forcing your players to use standard MUD clients like
-it’s 1996, just disable them to eliminate the possibility of future
+and you don’t mind forcing your accounts to use standard MUD clients
+like it’s 1996, just disable them to eliminate the possibility of future
 vulnerabilities being exploited.
 
 Add the following line to server/conf/settings.py:

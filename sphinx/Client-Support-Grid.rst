@@ -73,9 +73,15 @@ Client Grid
 |                          |               | handshakes     |
 |                          |               | `BeipMU`_\ (Wi |
 |                          |               | n)             |
-|                          |               | \| 3.0.250 \|  |
+|                          |               | \| 3.0.255 \|  |
 |                          |               | No MXP/UTF-8   |
-|                          |               | support        |
+|                          |               | support. Best  |
+|                          |               | to enable “MUD |
+|                          |               | prompt         |
+|                          |               | handling”,     |
+|                          |               | disable        |
+|                          |               | “Handle HTML   |
+|                          |               | tags”.         |
 |                          |               | `MudRammer`_\  |
 |                          |               | (IOS)          |
 |                          |               | \| 1.8.7 \|    |
@@ -120,7 +126,16 @@ Client Grid
 |                          |               | within MXP     |
 |                          |               | text.          |
 +--------------------------+---------------+----------------+
-| `DuckClient`_\ (Chrome)  | 3.8           | *UNTESTED*     |
+| `DuckClient`_\ (Chrome)  | 4.2           | No MXP         |
+|                          |               | support.       |
+|                          |               | Displays       |
+|                          |               | Telnet         |
+|                          |               | Go-Ahead and   |
+|                          |               | WILL           |
+|                          |               | SUPPRESS-GO-AH |
+|                          |               | EAD            |
+|                          |               | as ù           |
+|                          |               | character.     |
 +--------------------------+---------------+----------------+
 | `KildClient`_            | 2.11.1        | No known       |
 |                          |               | issues.        |
@@ -143,7 +158,7 @@ Workarounds
 
 -  Set the command in game to ``@option NOPKEEPALIVE=off`` for the
    session, or use the ``/save`` parameter to disable it for that
-   Evennia player permanently.
+   Evennian account permanently.
 -  Client-side: Set a gag-type trigger on the NOP character to make it
    invisible to the client.
 

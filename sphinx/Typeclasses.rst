@@ -5,7 +5,7 @@ Typeclasses
 to represent any number of different game entities as Python classes,
 without having to modify the database schema for every new type.
 
-In Evennia the most important game entities, `Players`_, `Objects`_,
+In Evennia the most important game entities, `Accounts`_, `Objects`_,
 `Scripts`_ and `Channels`_ are all Python classes inheriting, at varying
 distance, from ``evennia.typeclasses.models.TypedObject``. In the
 documentation we refer to these objects as being “typeclassed” or even
@@ -18,14 +18,14 @@ This is how the inheritance looks for the typeclasses in Evennia:
                       TypedObject
           _________________|_________________________________
          |                 |                 |               |
-    1: PlayerDB        ObjectDB           ScriptDB         ChannelDB   
+    1: AccountDB        ObjectDB           ScriptDB         ChannelDB   
          |                 |                 |               |
-    2: DefaultPlayer   DefaultObject      DefaultScript    DefaultChannel
+    2: DefaultAccount   DefaultObject      DefaultScript    DefaultChannel
          |              DefaultCharacter     |               |
          |              DefaultRoom          |               |
          |              DefaultExit          |               |
          |                 |                 |               |
-    3: Player          Object              Script           Channel
+    3: Account          Object              Script           Channel
                        Character
                        Room
                        Exit                       
@@ -132,7 +132,7 @@ create typeclassed entities:
     # or (if your typeclass is in a module furniture.py)
     chair = create_object("furniture.Furniture", key="Chair")
 
-The ``create_object`` (``create_player``, ``create_script`` etc) takes
+The ``create_object`` (``create_account``, ``create_script`` etc) takes
 the typeclass as its first argument; this can both be the actual class
 or the python path to the typeclass as found under your game directory.
 So if your ``Furniture`` typeclass sits in
@@ -213,9 +213,9 @@ The typeclassed entity has several common handlers:
 
 Each of the typeclassed entities then extend this list with their own
 properties. Go to the respective pages for `Objects`_, `Scripts`_,
-`Players`_ and `Channels <Comms>`__ for more info. It’s also recommended
-that you explore the available entities using `Evennia’s flat API`_ to
-explore which properties and methods they have available.
+`Accounts`_ and `Channels <Comms>`__ for more info. It’s also
+recommended that you explore the available entities using `Evennia’s
+flat API`_ to explore which properties and methods they have available.
 
 Overloading hooks
 ~~~~~~~~~~~~~~~~~
@@ -224,7 +224,7 @@ The way to customize typeclasses is usually to overload *hook methods*
 on them. Hooks are methods that Evennia call in various situations. An
 example is the ``at_object_creation`` hook on ``Objects``, which is only
 called once, the very first time this object is saved to the database.
-Other examples are the ``at_login`` hook of Players and the
+Other examples are the ``at_login`` hook of Accounts and the
 ``at_repeat`` hook of Scripts.
 
 Querying for typeclasses
@@ -361,7 +361,7 @@ How typeclasses actually work
 
 Technically, typeclasses are `Django proxy models`_. The only database
 models that are “real” in the typeclass system (that is, are represented
-by actual tables in the database) are ``PlayerDB``, ``ObjectDB``,
+by actual tables in the database) are ``AccountDB``, ``ObjectDB``,
 ``ScriptDB`` and ``ChannelDB`` (there are also `Attributes`_ and `Tags`_
 but they are not typeclasses themselves). All the subclasses of them are
 “proxies”, extending them with Python code without actually modifying
@@ -398,7 +398,7 @@ caches of such relationships could be more visible than common in
 Django. See the `closed issue #1098 and its comments`_ for examples and
 solutions.
 
-.. _Players: Players.html
+.. _Accounts: Accounts.html
 .. _Objects: Objects.html
 .. _Scripts: Scripts.html
 .. _Channels: Communications#Channels

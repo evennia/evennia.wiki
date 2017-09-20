@@ -19,7 +19,7 @@ The editor is created as follows:
              loadfunc=None, savefunc=None, quitfunc=None, 
              key="")
 
--  ``caller`` (Object or Player): The user of the editor.
+-  ``caller`` (Object or Account): The user of the editor.
 -  ``loadfunc`` (callable, optional): This is a function called when the
    editor is first started. It is called with ``caller`` as its only
    argument. The return value from this function is used as the starting

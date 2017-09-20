@@ -117,7 +117,7 @@ corresponding values:
    ``settings.DEFAULT_HOME`` if location does not exist.
 -  ``destination`` - a valid ``#dbref``. Only used by exits.
 -  ``permissions`` - string or list of permission strings, like
-   ``["Players", "may_use_red_door"]``
+   ``["Accounts", "may_use_red_door"]``
 -  ``locks`` - a `lock-string`_.
 -  ``aliases`` - string or list of strings for use as aliases
 -  ``tags`` - string or list of strings for use as `Tags`_. These will

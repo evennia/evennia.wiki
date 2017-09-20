@@ -51,7 +51,7 @@ defining new create commands).
          helpentry = evennia.create_help_entry("Emoting", "Emoting means that ...")
          msg = evennia.create_message(senderobj, [receiverobj], "Hello ...")
          channel = evennia.create_channel("news")
-         player = evennia.create_player("Henry", "henry@test.com", "H@passwd")
+         account = evennia.create_account("Henry", "henry@test.com", "H@passwd")
 
 Each of these create-functions have a host of arguments to further
 customize the created entity. See ``evennia/utils/create.py`` for more

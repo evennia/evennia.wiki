@@ -52,8 +52,8 @@ Initializing the menu is done using a call to the
            persistent=False,
            **kwargs)
 
--  ``caller`` (Object or Player): is a reference to the object using the
-   menu. This object will get a new `CmdSet`_ assigned to it, for
+-  ``caller`` (Object or Account): is a reference to the object using
+   the menu. This object will get a new `CmdSet`_ assigned to it, for
    handling the menu.
 -  ``menu_data`` (str, module or dict): is a python path to a module
    with menu-node functions or the module itself. Alternatively you can
@@ -132,8 +132,8 @@ node must have one of the following possible signatures:
 Input arguments to the node
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  ``caller`` (Object or Player): The object using the menu - usually a
-   Character but could also be a Session or Player depending on where
+-  ``caller`` (Object or Account): The object using the menu - usually a
+   Character but could also be a Session or Account depending on where
    the menu is used.
 -  ``raw_string`` (str): If this is given, it will be set to the exact
    text the user entered on the *previous* node (that is, the command
@@ -710,9 +710,52 @@ See the `NPC shop tutorial`_ for an example of this.
 Ask for simple input
 --------------------
 
-The evmenu module also offers a helper function named ``get_input``.
-It’s technically unrelated to EvMenu itself but is here since it offers
-stateful input in a similar way. The ``get_input`` allows you to ask and
+This describes two ways for asking for simple questions from the user.
+Using Python’s ``raw_input`` will *not* work in Evennia. ``raw_input``
+will *block* the entire server for *everyone* until that one player has
+entered their text, which is not what you want.
+
+The ``yield`` way
+~~~~~~~~~~~~~~~~~
+
+In the ``func`` method of your Commands (only) you can use Python’s
+built-in ``yield`` command to request input in a similar way to
+``raw_input``. It looks like this:
+
+.. code:: python
+
+    result = yield("Please enter your answer:")
+
+This will send “Please enter your answer” to the Command’s
+``self.caller`` and then pause at that point. All other players at the
+server will be unaffected. Once caller enteres a reply, the code
+execution will continue and you can do stuff with the ``result``. Here
+is an example:
+
+.. code:: python
+
+    from evennia import Command
+    class CmdTestInput(Command):
+        key = "test"
+        def func(self):
+            result = yield("Please enter something:")
+            self.caller.msg("You entered %s" % result)
+            result2 = yield("Now enter something else:")
+            self.caller.msg("You now entered %s." % result2)
+
+Using ``yield`` is simple and intuitive, but it will only access input
+from ``self.caller`` and you cannot abort or time out the pause until
+the player has responded. Under the hood, it is actually just a wrapper
+calling ``get_input`` described in the following section.
+
+The ``get_input`` way
+~~~~~~~~~~~~~~~~~~~~~
+
+The evmenu module offers a helper function named ``get_input``. This is
+wrapped by the ``yield`` statement which is often easier and more
+intuitive to use. But ``get_input`` offers more flexibility and power if
+you need it. While in the same module as ``EvMenu``, ``get_input`` is
+technically unrelated to it. The ``get_input`` allows you to ask and
 receive simple one-line input from the user without launching the full
 power of a menu to do so. To use, call ``get_input`` like this:
 
@@ -739,10 +782,10 @@ Below is a fully explained callback and example call:
         This is a callback you define yourself.
 
         Args:
-            caller (Player or Object): The one being asked 
+            caller (Account or Object): The one being asked 
               for input
             prompt (str): A copy of the current prompt
-            user_input (str): The input from the player.
+            user_input (str): The input from the account.
 
         Returns:
             repeat (bool): If not set or False, exit the 
@@ -775,7 +818,7 @@ the prompt until you pass whatever check you want.
     you can look at `this extension suggested on the mailing list`_.
 
 Example: Yes/No prompt
-~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^
 
 Below is an example of a Yes/No prompt using the ``get_input`` function:
 

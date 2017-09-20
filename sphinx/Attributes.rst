@@ -9,7 +9,7 @@ might have a combattant’s next roll get easier dependent on if their
 opponent failed. Your characters will probably need to store
 roleplaying-attributes like strength and agility. And so on.
 
-`Typeclassed`_ game entities (`Players`_, `Objects`_, `Scripts`_ and
+`Typeclassed`_ game entities (`Accounts`_, `Objects`_, `Scripts`_ and
 `Channels`_) always have *Attributes* associated with them. Attributes
 are used to store any type of data ‘on’ such entities. This is different
 from storing data in properties already defined on entities (such as
@@ -256,8 +256,8 @@ Attribute-saving supports the following iterables:
 -  `Lists`_, like ``[1,2,"test", <dbobj>]``.
 -  `Dicts`_, like ``{1:2, "test":<dbobj>]``.
 -  `Sets`_, like ``{1,2,"test",<dbobj>}``.
--  `collections.OrdereredDict`_, like
-   ``OrderendDict((1,2), ("test", <dbobj>))``.
+-  `collections.OrderedDict`_, like
+   ``OrderedDict((1,2), ("test", <dbobj>))``.
 -  `collections.Deque`_, like ``deque((1,2,"test",<dbobj>))``.
 -  *Nestings* of any combinations of the above, like lists in dicts or
    an OrderedDict of tuples, each containing dicts, etc.
@@ -406,7 +406,7 @@ The same keywords are available to use with ``obj.attributes.set()`` and
 type.
 
 .. _Typeclassed: Typeclasses.html
-.. _Players: Players.html
+.. _Accounts: Accounts.html
 .. _Objects: Objects.html
 .. _Scripts: Scripts.html
 .. _Channels: Communications.html
@@ -421,7 +421,7 @@ type.
 .. _Lists: https://docs.python.org/2/tutorial/datastructures.html#more-on-lists
 .. _Dicts: https://docs.python.org/2/tutorial/datastructures.html#dictionaries
 .. _Sets: https://docs.python.org/2/tutorial/datastructures.html#sets
-.. _collections.OrdereredDict: https://docs.python.org/2/library/collections.html#collections.OrderedDict
+.. _collections.OrderedDict: https://docs.python.org/2/library/collections.html#collections.OrderedDict
 .. _collections.Deque: https://docs.python.org/2/library/collections.html#collections.deque
 .. _Single object: Attributes#Storing-Single-Objects
 .. _Immutable: http://en.wikipedia.org/wiki/Immutable

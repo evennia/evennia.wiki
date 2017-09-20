@@ -64,7 +64,7 @@ Here is the ``nick`` command as an example:
         
           Switches:
             object   - alias an object
-            player   - alias a player
+            account   - alias an account
             clearall - clear all your aliases
             list     - show all defined aliases (also "nicks" works)
         

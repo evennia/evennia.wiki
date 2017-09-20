@@ -19,6 +19,7 @@ Table of Contents
 | `Automatically updating code when reloading`_
 | `Changing all exit messages`_
 | `Add parsing with the “to” delimiter`_
+| `Store last used session IP address`_
 
 Removing default commands
 -------------------------
@@ -217,14 +218,13 @@ In ``/server/conf/at_server_startstop.py``:
         This is called only time the server stops before a reload.
         """
         print "Pulling from the game repository..."
-        process = subprocess.Popen("git pull", shell=True)
-        process.wait()
+        process = subprocess.call(["git", "pull"], shell=False)
 
 That’s all. We call ``subprocess`` to execute a shell command (that code
 works on Windows and Linux, assuming the current directory is your game
-directory, which is probably the case when you run Evennia). We wait for
-the process to complete, because otherwise, Evennia would reload on
-partially-modified code, which would be problematic.
+directory, which is probably the case when you run Evennia). ``call``
+waits for the process to complete, because otherwise, Evennia would
+reload on partially-modified code, which would be problematic.
 
 Now, when you enter ``@reload`` on your development server, the game
 repository is updated from the configured remote repository (Github, for
@@ -352,13 +352,55 @@ If the Give command’s usage
             """Implement an addition parse"""
             super(CmdGive, self).parse()
             if " to " in self.args:
-                self.lhs, self.rhs = self.args.split(" to ", 2)
+                self.lhs, self.rhs = self.args.split(" to ", 1)
 
 Place this below the class variables in your ``CmdGive`` class (or
 similar, and be sure to edit ``super`` appropriately), and above the
 ``def func`` function section of your command. to *add* the parsing
 feature to split on " to “. This technique can be applied to other
 commands, such as ``CmdTeleport``.
+
+Store last used session IP address
+----------------------------------
+
+| If a user has already logged out of an Evennia “account” account and
+  staff needs to ban that site (instead of the user) with ``@ban/ip``,
+  staff would normally have to review the console/log. To handle it
+  in-game, one approach is to write the IP from the last session onto
+  the “account” account object.
+| ``typeclasses/accounts.py``
+
+.. code:: python
+
+        def at_post_login(self):
+            super(Account, self).at_post_login()
+            self.db.lastsite = self.sessions.all()[-1].address
+
+Adding timestamp for login time and appending to a list to keep the last
+N login IP addresses and timestamps is possible, also. Additionally, if
+you don’t want the list to grow beyond a ``do_not_exceed`` length,
+conditionally pop a value after you’ve added it, if the length has grown
+too long.
+
+**NOTE:** You’ll need to add ``import time`` to generate the login
+timestamp.
+
+.. code:: python
+
+        def at_post_login(self):
+            super(Account, self).at_post_login()
+            do_not_exceed = 24  # Keep the last two dozen entries
+            session = self.sessions.all()[-1]  # Most recent session
+            if not self.db.lastsite:
+               self.db.lastsite = []
+            self.db.lastsite = self.db.lastsite.insert(0, (session.address,
+                                                          int(time.time())))
+            if len(self.db.lastsite) > do_not_exceed:
+                self.db.lastsite.pop()
+
+This only stores the data. You may want to interface the ``@ban``
+command or make a menu-driven viewer for staff to browse the list and
+display how long ago the login occurred.
 
 .. _Removing default commands: #remove-default-commands
 .. _Preventing character from moving based on a condition: #preventing-character-from-moving-based-on-a-condition
@@ -369,6 +411,7 @@ commands, such as ``CmdTeleport``.
 .. _Automatically updating code when reloading: #automatically-updating-code-when-reloading
 .. _Changing all exit messages: #changing-all-exit-messages
 .. _Add parsing with the “to” delimiter: #add-parsing-with-the-to-delimiter
+.. _Store last used session IP address: #store-last-used-session-ip-address
 .. _Command: Commands.html
 .. _Command Set: CmdSets
 .. _Adding Commands Tutorial: Adding-Command-Tutorial.html

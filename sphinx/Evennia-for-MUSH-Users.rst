@@ -148,7 +148,7 @@ Add two new lines to the module as seen below:
         """
         The CharacterCmdSet contains general in-game commands like look,
         get etc available on in-game Character objects. It is merged with
-        the PlayerCmdSet when a Player puppets a Character.
+        the AccountCmdSet when an Account puppets a Character.
         """
         key = "DefaultCharacter"
 

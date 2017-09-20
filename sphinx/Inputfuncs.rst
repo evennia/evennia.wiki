@@ -138,12 +138,12 @@ get\_value
 | Input: ``("get_value", (name, ), {})``
 | Output: ``("get_value", (value, ), {})``
 
-Retrieves a value from the Character or Player currently controlled by
+Retrieves a value from the Character or Account currently controlled by
 this Session. Takes one argument, This will only accept particular
 white-listed names, you’ll need to overload the function to expand. By
 default the following values can be retrieved:
 
--  “name” or “key”: The key of the Player or puppeted Character.
+-  “name” or “key”: The key of the Account or puppeted Character.
 -  “location”: Name of the current location, or “None”.
 -  “servername”: Name of the Evennia server connected to.
 

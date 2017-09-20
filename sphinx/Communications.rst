@@ -16,9 +16,9 @@ Msg
 
 The ``Msg`` object is the basic unit of communication in Evennia. A
 message works a little like an e-mail; it always has a sender (a
-`Player`_) and one or more recipients. The recipients may be either
-other Players, or a *Channel* (see below). You can mix recipients to
-send the message to both Channels and Players if you like.
+`Account`_) and one or more recipients. The recipients may be either
+other Accounts, or a *Channel* (see below). You can mix recipients to
+send the message to both Channels and Accounts if you like.
 
 Once created, a ``Msg`` is normally not changed. It is peristently saved
 in the database. This allows for comprehensive logging of
@@ -28,12 +28,12 @@ have ‘mailboxes’ with the messages they want to keep.
 Properties defined on ``Msg``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  ``senders`` - this is a reference to one or many `Player`_ or
+-  ``senders`` - this is a reference to one or many `Account`_ or
    `Objects`_ (normally *Characters*) sending the message. This could
    also be an *External Connection* such as a message coming in over
    IRC/IMC2 (see below). There is usually only one sender, but the types
    can also be mixed in any combination.
--  ``receivers`` - a list of target `Players`_, `Objects`_ (usually
+-  ``receivers`` - a list of target `Accounts`_, `Objects`_ (usually
    *Characters*) or *Channels* to send the message to. The types of
    receivers can be mixed in any combination.
 -  ``header`` - this has a max-length of 128 characters. This could be
@@ -45,7 +45,7 @@ Properties defined on ``Msg``
 -  ``message`` - the actual text being sent.
 -  ``date_sent`` - when message was sent (auto-created).
 -  ``locks`` - a `lock definition`_.
--  ``hide_from`` - this can optionally hold a list of objects, players
+-  ``hide_from`` - this can optionally hold a list of objects, accounts
    or channels to hide this ``Msg`` from. This relationship is stored in
    the database primarily for optimization reasons, allowing for quickly
    post-filter out messages not intended for a given target. There is no
@@ -79,7 +79,7 @@ messages through them.
 The *sending* of text to a channel is handled by a dynamically created
 `Command`_ that always have the same name as the channel. This is
 created for each channel by the global ``ChannelHandler``. The Channel
-command is added to the Player’s cmdset and normal command locks are
+command is added to the Account’s cmdset and normal command locks are
 used to determine which channels are possible to write to. When
 subscribing to a channel, you can then just write the channel name and
 the text to send.
@@ -107,8 +107,8 @@ few convenient features:
 There are two default channels created in stock Evennia - ``MudInfo``
 and ``Public``. ``MudInfo`` receives server-related messages meant for
 Admins whereas ``Public`` is open to everyone to chat on (all new
-players are automatically joined to it when logging in, it is useful for
-asking questions). The default channels are defined by the
+accounts are automatically joined to it when logging in, it is useful
+for asking questions). The default channels are defined by the
 ``DEFAULT_CHANNELS`` list (see ``evennia/settings_default.py`` for more
 details).
 
@@ -148,9 +148,9 @@ Properties defined on ``Channel``
 -  ``locks`` - A `lock definition`_. Channels normally use the
    access\_types ``send, admin`` and ``listen``.
 
-.. _Player: Players.html
+.. _Account: Accounts.html
 .. _Objects: Objects.html
-.. _Players: Players.html
+.. _Accounts: Accounts.html
 .. _lock definition: Locks.html
 .. _Typeclassed: Typeclasses.html
 .. _Locks: Locks.html

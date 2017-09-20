@@ -38,7 +38,7 @@ Server Settings
 ---------------
 
 To emulate a MUSH, the default ``MULTISESSION_MODE=0`` is enough (one
-unique session per player/character). This is the default so you don’t
+unique session per account/character). This is the default so you don’t
 need to change anything. You will still be able to puppet/unpuppet
 objects you have permission to, but there is no character selection out
 of the box in this mode.
@@ -51,7 +51,7 @@ Creating the Character
 
 First thing is to choose how our Character class works. We don’t need to
 define a special NPC object – an NPC is after all just a Character
-without a Player currently controlling them.
+without an Account currently controlling them.
 
 Make your changes in the ``mygame/typeclasses/characters.py`` file:
 
@@ -73,7 +73,7 @@ Make your changes in the ``mygame/typeclasses/characters.py`` file:
 We defined two new `Attributes`_ ``power`` and ``combat_score`` and set
 them to default values. Make sure to ``@reload`` the server if you had
 it already running (you need to reload every time you update your python
-code, don’t worry, no players will be disconnected by the reload).
+code, don’t worry, no accounts will be disconnected by the reload).
 
 Note that only *new* characters will see your new Attributes (since the
 ``at_object_creation`` hook is called when the object is first created,
@@ -101,7 +101,7 @@ that may have stopped your new code from loading correctly.
 Character Generation
 --------------------
 
-We assume in this example that Players first connect into a “character
+We assume in this example that Accounts first connect into a “character
 generation area”. Evennia also supports full OOC menu-driven character
 generation, but for this example, a simple start room is enough. When in
 this room (or rooms) we allow character generation commands. In fact,
@@ -109,7 +109,7 @@ character generation commands will *only* be available in such rooms.
 
 Note that this again is made so as to be easy to expand to a
 full-fledged game. With our simple example, we could simply set an
-``is_in_chargen`` flag on the player and have the ``+setpower`` command
+``is_in_chargen`` flag on the account and have the ``+setpower`` command
 check it. Using this method however will make it easy to add more
 functionality later.
 
@@ -646,7 +646,7 @@ This is a slightly more complex command. It goes at the end of your
 This command example shows off the use of more advanced parsing but
 otherwise it’s mostly error checking. It searches for the given npc in
 the same room, and checks so the caller actually has permission to
-“edit” it before continuing. A player without the proper permission
+“edit” it before continuing. An account without the proper permission
 won’t even be able to view the properties on the given NPC. It’s up to
 each game if this is the way it should be.
 
@@ -730,10 +730,10 @@ ID to the ``execute_cmd`` call, like this:
     npc.execute_cmd(self.cmdname, sessid=self.caller.sessid)
 
 Another thing to remember is however that this is a very simplistic way
-to control NPCs. Evennia supports full puppeting very easily. A Player
+to control NPCs. Evennia supports full puppeting very easily. An Account
 (assuming the “puppet” permission was set correctly) could simply do
 ``@ic mynpc`` and be able to play the game “as” that NPC. This is in
-fact just what happens when a Player takes control of their normal
+fact just what happens when an Account takes control of their normal
 Character as well.
 
 Concluding remarks

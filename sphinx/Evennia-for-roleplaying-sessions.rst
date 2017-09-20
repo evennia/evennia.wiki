@@ -26,9 +26,9 @@ This is the functionality we will be needing and using:
 -  *Rooms*, to give a sense of location and to compartmentalize play
    going on- This means both Character movements from location to
    location and GM explicitly moving them around.
--  *Channels*, for easily sending text to all subscribing players,
+-  *Channels*, for easily sending text to all subscribing accounts,
    regardless of location.
--  Player-to-Player *messaging* capability, including sending to
+-  Account-to-Account *messaging* capability, including sending to
    multiple recipients simultaneously, regardless of location.
 
 We will find most of these things are already part of vanilla Evennia,
@@ -53,11 +53,11 @@ The Game Master role
 Short version
 ~~~~~~~~~~~~~
 
--  Simplest way: Being an admin, just give one player ``Wizards``
+-  Simplest way: Being an admin, just give one account ``Wizards``
    permission using the standard ``@perm`` command.
 -  Better but more work: Make a custom command to set/unset the above,
    while tweaking the Character to show your renewed GM status to the
-   other players.
+   other accounts.
 
 The permission hierarchy
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -78,7 +78,7 @@ different roles on top of this permission ladder.
    world-builder.
 #. ``Wizards`` is the permission level the GM should have. Wizards can
    do everything builders can (create/describe rooms etc) but also kick
-   players, rename them and things like that.
+   accounts, rename them and things like that.
 #. ``Immortals``-level permission are the server administrators, the
    ones with the ability to restart/shutdown the server as well as
    changing the permission levels.
@@ -96,15 +96,15 @@ have access to the ``@perm`` command:
 ::
 
     > @perm Yvonne
-    Permissions on Yvonne: players
+    Permissions on Yvonne: accounts
 
     > @perm Yvonne = Wizards
     > @perm Yvonne
-    Permissions on Yvonne: players, wizards
+    Permissions on Yvonne: accounts, wizards
 
     > @perm/del Yvonne = Wizards
     > @perm Yvonne
-    Permissions on Yvonne: players
+    Permissions on Yvonne: accounts
 
 There is no need to remove the basic ``Players`` permission when adding
 the higher permission: the highest will be used. Permission level names
@@ -113,17 +113,17 @@ are *not* case sensitive.
     Don’t forget that the default permission levels are always plural.
     So it must be ``Wizards``, not ``Wizard``. Evennia can work with any
     type of identifier as a lock, so it won’t complain if you enter the
-    wrong one - you will just find the player does not get the access
+    wrong one - you will just find the account does not get the access
     they expect.
 
 Optional: Making a GM-granting command
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use of ``@perm`` works out of the box, but it’s really the bare minimum.
-Would it not be nice if other players could tell at a glance who the GM
+Would it not be nice if other accounts could tell at a glance who the GM
 is? Also, we shouldn’t really need to remember that the permission level
 is called “Wizards”. It would be easier if we could just do
-``@gm <player>`` and ``@notgm <player>`` and at the same time change
+``@gm <account>`` and ``@notgm <account>`` and at the same time change
 something make the new GM status apparent.
 
 So let’s make this possible. This is what we’ll do:
@@ -138,9 +138,9 @@ Character modification
 ^^^^^^^^^^^^^^^^^^^^^^
 
 Let’s first start by customizing the Character. We recommend you browse
-the beginning of the `Player`_ page to make sure you know how Evennia
-differentiates between the OOC “Player objects” (not to be confused with
-the ``Players`` permission, which is just a string specifying your
+the beginning of the `Account`_ page to make sure you know how Evennia
+differentiates between the OOC “Account objects” (not to be confused
+with the ``Accounts`` permission, which is just a string specifying your
 access) and the IC “Character objects”.
 
 Open ``mygame/typeclasses/characters.py`` and modify the default
@@ -161,21 +161,21 @@ Open ``mygame/typeclasses/characters.py`` and modify the default
             special attention.
             """
             name = self.key
-            selfplayer = self.player     # will be None if we are not puppeted
-            lookplayer = looker.player   #              - " -
+            selfaccount = self.account     # will be None if we are not puppeted
+            lookaccount = looker.account   #              - " -
 
-            if selfplayer and selfplayer.db.is_gm:
+            if selfaccount and selfaccount.db.is_gm:
                # A GM. Show name as name(GM)
                name = "%s(GM)" % name
 
-            if lookplayer and \
-              (lookplayer.permissions.get("Immortals") or lookplayer.db.is_gm):
+            if lookaccount and \
+              (lookaccount.permissions.get("Immortals") or lookaccount.db.is_gm):
                 # Immortals/GMs see name(#dbref) or name(GM)(#dbref)
                 return "%s(#%s)" % (name, self.id) 
             else:
                 return name
 
-Above, we change how the Character’s name is displayed: If the player
+Above, we change how the Character’s name is displayed: If the account
 controlling this Character is a GM, we attach the string ``(GM)`` to the
 Character’s name so everyone can tell who’s the boss. If we ourselves
 are Immortals or GM’s we will see database ids attached to Characters
@@ -185,10 +185,10 @@ exactly the same name. We base the “gm-ingness” on having an flag (an
 this flag below.
 
     **Extra exercise:** This will only show the ``(GM)`` text on
-    *Characters* puppeted by a GM player, that is, it will show only to
+    *Characters* puppeted by a GM account, that is, it will show only to
     those in the same location. If we wanted it to also pop up in, say,
     ``who`` listings and channels, we’d need to make a similar change to
-    the ``Player`` typeclass in ``mygame/typeclasses/players.py``. We
+    the ``Account`` typeclass in ``mygame/typeclasses/accounts.py``. We
     leave this as an exercise to the reader.
 
 New @\ gm/@ungm command
@@ -214,11 +214,11 @@ bottom:
 
     class CmdMakeGM(default_cmds.MuxCommand): 
         """
-        Change a player's GM status
+        Change an account's GM status
 
         Usage:
-          @gm <player>
-          @ungm <player>
+          @gm <account>
+          @ungm <account>
 
         """
         key = "@gm"
@@ -231,52 +231,52 @@ bottom:
             caller = self.caller
 
             if not self.args:
-                caller.msg("Usage: @gm player or @ungm player")
+                caller.msg("Usage: @gm account or @ungm account")
                 return
 
-            playerlist = evennia.search_player(self.args) # returns a list
-            if not playerlist:
-                caller.msg("Could not find player '%s'" % self.args)
+            accountlist = evennia.search_account(self.args) # returns a list
+            if not accountlist:
+                caller.msg("Could not find account '%s'" % self.args)
                 return
-            elif len(playerlist) > 1:
-                caller.msg("Multiple matches for '%s': %s" % (self.args, playerlist))
+            elif len(accountlist) > 1:
+                caller.msg("Multiple matches for '%s': %s" % (self.args, accountlist))
                 return
             else:
-                player = playerlist[0] 
+                account = accountlist[0] 
 
             if self.cmdstring == "@gm":
                 # turn someone into a GM
-                if player.permissions.get("Wizards"):
-                    caller.msg("Player %s is already a GM." % player)
+                if account.permissions.get("Wizards"):
+                    caller.msg("Account %s is already a GM." % account)
                 else:
-                    player.permissions.add("Wizards")
-                    caller.msg("Player %s is now a GM." % player)
-                    player.msg("You are now a GM (changed by %s)." % caller)
-                    player.character.db.is_gm = True
+                    account.permissions.add("Wizards")
+                    caller.msg("Account %s is now a GM." % account)
+                    account.msg("You are now a GM (changed by %s)." % caller)
+                    account.character.db.is_gm = True
             else:
                 # @ungm was entered - revoke GM status from someone
-                if not player.permissions.get("Wizards"):
-                    caller.msg("Player %s is not a GM." % player)             
+                if not account.permissions.get("Wizards"):
+                    caller.msg("Account %s is not a GM." % account)             
                 else:
-                    player.permissions.remove("Wizards")
-                    caller.msg("Player %s is no longer a GM." % player)
-                    player.msg("You are no longer a GM (changed by %s)." % caller)
-                    del player.character.db.is_gm
+                    account.permissions.remove("Wizards")
+                    caller.msg("Account %s is no longer a GM." % account)
+                    account.msg("You are no longer a GM (changed by %s)." % caller)
+                    del account.character.db.is_gm
 
-All the command does is to locate the player target and assign it the
+All the command does is to locate the account target and assign it the
 ``Wizards`` permission if we used ``@gm`` or revoke it if using the
 ``@ungm`` alias. We also set/unset the ``is_gm`` Attribute that is
 expected by our new ``Character.get_display_name`` method from earlier.
 
     We could have made this into two separate commands or opted for a
-    syntax like ``@gm/revoke <playername>``. Instead we examine how this
-    command was called (stored in ``self.cmdstring``) in order to act
-    accordingly. Either way works, practicality and coding style decides
-    which to go with.
+    syntax like ``@gm/revoke <accountname>``. Instead we examine how
+    this command was called (stored in ``self.cmdstring``) in order to
+    act accordingly. Either way works, practicality and coding style
+    decides which to go with.
 
 To actually make this command available (only to Immortals, due to the
-lock on it), we add it to the default Player command set. Open the file
-``mygame/commands/default_cmdsets.py`` and find the ``PlayerCmdSet``
+lock on it), we add it to the default Account command set. Open the file
+``mygame/commands/default_cmdsets.py`` and find the ``AccountCmdSet``
 class:
 
 .. code:: python
@@ -286,7 +286,7 @@ class:
     # [...]
     from commands.command import CmdMakeGM
 
-    class PlayerCmdSet(default_cmds.PlayerCmdSet):
+    class AccountCmdSet(default_cmds.AccountCmdSet):
         # [...]
         def at_cmdset_creation(self):
             # [...]
@@ -304,7 +304,7 @@ Short version
 
 -  Use Evennia’s EvTable/EvForm to build a Character sheet
 -  Tie individual sheets to a given Character.
--  Add new commands to modify the Character sheet, both by Players and
+-  Add new commands to modify the Character sheet, both by Accounts and
    GMs.
 -  Make the Character sheet lockable by a GM, so the Player can no
    longer modify it.
@@ -452,7 +452,7 @@ Now we will map content to this form.
     # again, this can be tested in a Python shell
 
     # hard-code this info here, later we'll ask the 
-    # player for this info. We will re-use the 'table' 
+    # account for this info. We will re-use the 'table' 
     # variable from the EvTable example.
 
     NAME = "John, the wise old wizard with a chip on his shoulder"
@@ -531,7 +531,7 @@ modify our ``Character`` class a little more:
         [...]
         def at_object_creation(self):
             "called only once, when object is first created"
-            # we will use this to stop player from changing sheet
+            # we will use this to stop account from changing sheet
             self.db.sheet_locked = False 
             # we store these so we can build these on demand
             self.db.chardata  = {"str": 0,
@@ -573,8 +573,8 @@ to use the ``@typeclass`` command in-game:
 
     @typeclass/force <Character Name>
 
-Command for Player to change Character sheet
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Command for Account to change Character sheet
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 We will add a command to edit the sections of our Character sheet. Open
 ``mygame/commands/command.py``.
@@ -657,7 +657,7 @@ will return if not set.
 
 This command you import into ``mygame/commands/default_cmdsets.py`` and
 add to the ``CharacterCmdSet``, in the same way the ``@gm`` command was
-added to the ``PlayerCmdSet`` earlier.
+added to the ``AccountCmdSet`` earlier.
 
 Commands for GM to change Character sheet
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -678,9 +678,9 @@ They are also not stopped by any ``sheet_locked`` flags.
           @gmsheet character [= fieldname value]
 
         Switches:
-          lock - lock the character sheet so the player
+          lock - lock the character sheet so the account
                  can no longer edit it (GM's still can)
-          unlock - unlock character sheet for Player 
+          unlock - unlock character sheet for Account 
                  editing.
 
         Examples:
@@ -833,7 +833,7 @@ works if they were not online when the message was sent.
 .. _First Steps Coding: First-Steps-Coding.html
 .. _permission hierarchy: https://github.com/evennia/evennia/wiki/Building%20Permissions#assigning-permissions
 .. _superuser: https://github.com/evennia/evennia/wiki/Building%20Permissions#the-super-user
-.. _Player: Players.html
+.. _Account: Accounts.html
 .. _Attribute: Attributes.html
 .. _command: Commands.html
 .. _the text tag documentation: TextTags.html

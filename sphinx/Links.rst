@@ -22,9 +22,11 @@ Evennia game projects
 *If your game is online, please consider adding it to the `Evennia game
 index`_ instead!*
 
+-  `Encarnia sources`_ - An open-source game dir for Evennia with things
+   like races, combat etc. `Summary here`_.
 -  `The world of Cool battles`_ - Open to try out! A fun combat-arena
    oriented Evennia game, code also available on github.
--  `ArxMUSH`_ - A comprehensive MUSH done in Evennia, in beta-testing
+-  `ArxMUSH`_ - A comprehensive and large MUSH done in Evennia
 -  `Nalvia`_ - Open to try out! Telnet to ``game.nalvia.net``, port
    ``8000`` (no webclient at this time)
 -  `Ainneve`_ - The Evennia example game (under development) (`forum`_).
@@ -44,17 +46,20 @@ Third-party Evennia utilities and resources
 
 *Let us know if you don’t find your project here!*
 
+-  `Discord Evennia channel`_ - This is a Discord channel with a bridge
+   to the official Evennia IRC channel.
+-  `Paxboards`_ - Evennia bulletin board system (parallel telnet/web)
 -  `EvCast video series`_ - Tutorial videos explaining installing
    Evennia, basic Python etc.
 -  `Evennia-docker`_ - Evennia in a `Docker container`_ for quick
    install and deployment in just a few commands.
--  `EvenniaWinPE`_ - An independently maintained ‘portable’ version of
-   Evennia. It is created semi-regularly from the latest sources and
-   ships with all dependencies pre-installed in a zip file (Windows
-   only). *Note that this is currently over a year out-of-date*.
 -  `Evennia’s docs in Chinese`_ - A translated mirror of a slightly
    older Evennia version. Announcement [here]
    (https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA).
+-  `EvenniaWinPE`_ - An independently maintained ‘portable’ version of
+   Evennia. It is created semi-regularly from the latest sources and
+   ships with all dependencies pre-installed in a zip file (Windows
+   only). *Warning: this is currently over two years out-of-date*.
 -  `Evennia for MUSHers`_ - An article describing Evennia for those used
    to the MUSH way of doing things.
 -  `vim-evennia`_ - A mode for editing batch-build files (``.ev``) files
@@ -107,6 +112,9 @@ General MUD forums and discussions
 -  `The Alexandrian`_ - A blog about tabletop roleplaying and board
    games, but with lots of general discussion about rule systems and
    game balance that could be applicable also for MUDs.
+-  `Raph Koster’s laws of game design`_ - thought-provoking guidelines
+   and things to think about when designing a virtual multiplayer world
+   (Raph is known for *Ultima Online* among other things).
 
 Literature
 ~~~~~~~~~~
@@ -178,6 +186,8 @@ Credits
 .. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
 .. _Evennia Game Index: http://games.evennia.com/
 .. _Evennia game index: http://games.evennia.com
+.. _Encarnia sources: https://github.com/whitehorse-io/encarnia
+.. _Summary here: https://www.reddit.com/r/MUD/comments/6z6s3j/encarnia_an_evennia_python_mud_code_base_with/
 .. _The world of Cool battles: http://wcb.battlestudio.com/
 .. _ArxMUSH: http://play.arxmush.org/
 .. _Nalvia: http://nalvia.net
@@ -190,11 +200,13 @@ Credits
 .. _Language Understanding for Text games using Deep reinforcement learning: http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1
 .. _PDF: http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf
 .. _Evennia-related repos on github: https://github.com/search?p=1&q=evennia
+.. _Discord Evennia channel: https://discord.gg/NecFePw
+.. _Paxboards: https://github.com/aurorachain/paxboards
 .. _EvCast video series: https://www.youtube.com/playlist?list=PLyYMNttpc-SX1hvaqlUNmcxrhmM64pQXl
 .. _Evennia-docker: https://github.com/gtaylor/evennia-docker
 .. _Docker container: https://www.docker.com/
-.. _EvenniaWinPE: https://github.com/tajmone/EvenniaWinPE
 .. _Evennia’s docs in Chinese: http://www.evenniacn.com/
+.. _EvenniaWinPE: https://github.com/tajmone/EvenniaWinPE
 .. _Evennia for MUSHers: http://musoapbox.net/topic/1150/evennia-for-mushers
 .. _vim-evennia: https://github.com/amfl/vim-evennia
 .. _vim: http://www.vim.org/
@@ -223,6 +235,7 @@ Credits
 .. _Lost Garden: http://www.lostgarden.com/
 .. _What Games Are: http://whatgamesare.com/
 .. _The Alexandrian: http://thealexandrian.net/
+.. _Raph Koster’s laws of game design: https://www.raphkoster.com/games/laws-of-online-world-design/the-laws-of-online-world-design/
 .. _amazon page: http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167
 .. _homepage: https://learnpythonthehardway.org/
 .. _stance: https://learnpythonthehardway.org/book/nopython3.html

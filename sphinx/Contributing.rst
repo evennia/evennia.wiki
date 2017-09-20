@@ -94,16 +94,18 @@ should always happen via a Forked repository as described above.
    But if the contribution is large this may not be practical and it
    should instead be grouped in its own subdirectory (not as loose
    modules).
--  The code must be well documented, including comments as well as a
-   header in all modules. If a single file, the header should contain
-   info about how to include the contrib in a game (installation
-   instructions). If stored in a subdirectory, this info goes into a
-   separate ``README.md`` file.
 -  The contribution should preferably be isolated (only make use of core
    Evennia) so it can easily be dropped into use. If it does depend on
    other contribs or third-party modules, these must be clearly
    documented and part of the installation instructions.
 -  The code itself should follow Evennia’s `Code style guidelines`_.
+-  The code must be well documented as described in our `documentation
+   style guide`_. Expect that your code will be read and should be
+   possible to understand by others. Include comments as well as a
+   header in all modules. If a single file, the header should include
+   info about how to include the contrib in a game (installation
+   instructions). If stored in a subdirectory, this info should go into
+   a new ``README.md`` file within that directory.
 -  Within reason, your contribution should be designed as genre-agnostic
    as possible. Limit the amount of game-style-specific code. Assume
    your code will be applied to a very different game than you had in
@@ -112,11 +114,10 @@ should always happen via a Forked repository as described above.
    released with the same `license as Evennia`_. If this is not possible
    for some reason, talk to us and we’ll handle it on a case-by-case
    basis.
--  While not *strictly* required at the current time, it’s a big help if
-   your contribution is covered by `unit tests`_. Having unit tests will
-   both help to make your code more stable and make sure small changes
+-  Your contribution must be covered by `unit tests`_. Having unit tests
+   will both help make your code more stable and make sure small changes
    does not break it without it being noticed, it will also help us test
-   its functionality and merge it quicker. If you contribution is a
+   its functionality and merge it quicker. If your contribution is a
    single module, you can add your unit tests to
    ``evennia/contribs/tests.py``. If your contribution is bigger and in
    its own sub-directory you could just put the tests in your own
@@ -140,5 +141,6 @@ should always happen via a Forked repository as described above.
 .. _Pastebin: http://pastebin.com/
 .. _new tutorial: https://github.com/evennia/evennia/wiki/Tutorials
 .. _Code style guidelines: https://github.com/evennia/evennia/blob/master/CODING_STYLE.md
+.. _documentation style guide: https://github.com/evennia/evennia/blob/master/CODING_STYLE.md#doc-strings
 .. _license as Evennia: Licensing.html
 .. _unit tests: Unit-Tests

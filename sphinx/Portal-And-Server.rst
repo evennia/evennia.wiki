@@ -6,9 +6,9 @@ can be controlled from inside the game or from the command line as
 described `here`_.
 
 If you are new to the concept, the main purpose of separating the two is
-to have players connect to the Portal but keep the MUD running on the
+to have accounts connect to the Portal but keep the MUD running on the
 Server. This way one can restart/reload the game (the Server part)
-without Players getting disconnected.
+without Accounts getting disconnected.
 
 |portal and server layout|
 

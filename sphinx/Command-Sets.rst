@@ -18,10 +18,11 @@ commands, from ``look`` and ``inventory`` to ``@dig`` and ``@reload``
 (`permissions`_ then limit which players may use them, but that’s a
 separate topic).
 
-When a player enters a command, cmdsets from the Player, Character, its
-location and elsewhere are pulled together into a *merge stack*. This
-stack is merged together in a specific order to create a single “merged”
-cmdset, representing the pool of commands available at that very moment.
+When an account enters a command, cmdsets from the Account, Character,
+its location and elsewhere are pulled together into a *merge stack*.
+This stack is merged together in a specific order to create a single
+“merged” cmdset, representing the pool of commands available at that
+very moment.
 
 An example would be a ``Window`` object that has a cmdset with two
 commands in it: ``look through window`` and ``open window``. The command
@@ -168,7 +169,7 @@ up on `next section`_ for some of these to make sense.
 
    -  EmptySet: ``-101`` (should be lower than all other sets)
    -  SessionCmdSet: ``-20``
-   -  PlayerCmdSet: ``-10``
+   -  AccountCmdSet: ``-10``
    -  CharacterCmdSet: ``0``
    -  ExitCmdSet: ``101`` (generally should always be available)
    -  ChannelCmdSet: ``101`` (should usually always be available) -
@@ -210,7 +211,7 @@ up on `next section`_ for some of these to make sense.
 
 -  ``no_objs`` this is a flag for the cmdhandler that builds the set of
    commands available at every moment. It tells the handler not to
-   include cmdsets from objects around the player (nor from rooms or
+   include cmdsets from objects around the account (nor from rooms or
    inventory) when building the merged set. Exit commands will still be
    included. This option can have three values:
 
@@ -256,10 +257,10 @@ sources:
 
 -  The cmdsets stored on the currently active `Session`_. Default is the
    empty ``SessionCmdSet`` with merge priority ``-20``.
--  The cmdsets defined on the `Player`_. Default is the PlayerCmdSet
+-  The cmdsets defined on the `Account`_. Default is the AccountCmdSet
    with merge priority ``-10``.
--  All cmdsets on the Character/Object (assuming the Player is currently
-   puppeting such a Character/Object). Merge priority ``0``.
+-  All cmdsets on the Character/Object (assuming the Account is
+   currently puppeting such a Character/Object). Merge priority ``0``.
 -  The cmdsets of all objects carried by the puppeted Character (checks
    the ``call`` lock). Will not be included if ``no_objs`` option is
    active in the merge stack.
@@ -273,7 +274,7 @@ sources:
    not be included if ``no_exits`` *or* ``no_objs`` option is active in
    the merge stack.
 -  The `channel`_ cmdset containing commands for posting to all channels
-   the player or character is currently connected to. Merge priority
+   the account or character is currently connected to. Merge priority
    ``+101``. Will not be included if ``no_channels`` option is active in
    the merge stack.
 
@@ -492,7 +493,7 @@ other commands having any combination of the keys and/or aliases “kick”,
 .. _merge order: #adding-and-merging-command-sets
 .. _merged: #adding-and-merging-command-sets
 .. _Session: Sessions.html
-.. _Player: Players.html
+.. _Account: Accounts.html
 .. _channel: Communications.html
 .. _lock: Locks.html
 .. _Character objects: Objects.html

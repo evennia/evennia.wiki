@@ -24,7 +24,8 @@ You can add a few more variables to your ``settings.py`` file to
 customize your guests:
 
 -  ``BASE_GUEST_TYPECLASS`` - the python-path to the default
-   `typeclass`_ for guests. Defaults to ``"typeclasses.players.Guest"``.
+   `typeclass`_ for guests. Defaults to
+   ``"typeclasses.accounts.Guest"``.
 -  ``PERMISSION_GUEST_DEFAULT`` - `permission level`_ for guest
    accounts. Defaults to ``"Guests"``, which is the lowest permission
    level in the hierarchy.

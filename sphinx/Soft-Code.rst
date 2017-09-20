@@ -25,7 +25,7 @@ Here is a simple ‘Hello World!’ command:
         @set me=HELLO_WORLD.C:$hello:@pemit %#=Hello World!
 
 Pasting this into a MUX/MUSH and typing ‘hello’ will theoretically yield
-‘Hello World!’, assuming certain flags are not set on your player
+‘Hello World!’, assuming certain flags are not set on your account
 object.
 
 Setting attributes is done via ``@set``. Softcode also allows the use of
@@ -171,7 +171,7 @@ bound to one-line functions on objects but complex systems may be
 organized neatly into real source code modules, sub-modules, or even
 broken out into entire Python packages as desired.
 
-So what is *not* included in Evennia is a MUX/MOO-like online player
+So what is *not* included in Evennia is a MUX/MOO-like online account
 coding system. Advanced coding in Evennia is primarily intended to be
 done outside the game, in full-fledged Python modules. Advanced building
 is best handled by extending Evennia’s command system with your own

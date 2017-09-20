@@ -77,9 +77,9 @@ Apart from the main ``settings.py`` file,
    code for handlers and other things that must run in your game but
    which has no database persistence.
 -  ``connection_screens.py`` - all global string variables in this
-   module are interpreted by Evennia as a greeting screen to show when a
-   Player first connects. If more than one string variable is present in
-   the module a random one will be picked.
+   module are interpreted by Evennia as a greeting screen to show when
+   an Account first connects. If more than one string variable is
+   present in the module a random one will be picked.
 -  ``inlinefuncs.py`` - this is where you can define custom `Inline
    functions`_.
 -  ``inputfuncs.py`` - this is where you define custom `Input
@@ -89,7 +89,7 @@ Apart from the main ``settings.py`` file,
 -  ``mssp.py`` - this holds meta information about your game. It is used
    by MUD search engines (which you often have to register with) in
    order to display what kind of game you are running along with
-   statistics such as number of online players and online status.
+   statistics such as number of online accounts and online status.
 -  ``oobfuncs.py`` - in here you can define custom `OOB functions`_.
 -  ``portal_services_plugin.py`` - this allows for adding your own
    custom services/protocols to the Portal. It must define one
@@ -121,7 +121,7 @@ ServerConf
 ----------
 
 | There is a special database model called ``ServerConf`` that stores
-  server internal data and settings such as current player count (for
+  server internal data and settings such as current account count (for
   interfacing with the webserver), startup status and many other things.
   It’s rarely of use outside the server core itself but may be good to
 | know about if you are an Evennia developer.
