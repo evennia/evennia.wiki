@@ -1,42 +1,67 @@
-This describes setting up MySQL (or MariaDB, the OSS clone of MySQL) in Evennia/Django.
+[](set-up-MySQL)
 
-## Setting up
+This describes how to set up MySQL or MariaDB, the OSS clone of MySQL, with Evennia/Django.
 
-* Install and setup MariaDB or MySQL for your specific server. There are many guides for this online. You also need the respective clients, so you can setup the database itself.
-* You will need a Python interface for the database. `pip` packages like `mysqlclient` or `MySQL-python` should work.
-* Start the database client. You may have to give your user or root password depending on how you installed.
-* Create a new user with: `CREATE USER 'mush'@'localhost' IDENTIFIED BY 'somepassword';`
-* Create a new database for your game with: `CREATE DATABASE my_game_database_name;`
-* Give your new user full write access to that DB: `GRANT ALL PRIVILEGES ON my_game_database_name.* TO 'mush'@'localhost';`
-* And finally flush the privileges: `FLUSH PRIVILEGES;`
+## Installing and initial setup of MySQL/MariaDB
+
+First, install and setup MariaDB or MySQL for your specific server. Usually you will set the root password when you do. There are many guides for this online. 
+
+You also need the respective clients (`mysql`, `mariadb-client`), so you can setup the database itself. You will also need a Python interface for the database. `pip` packages like `mysqlclient` or `MySQL-python` should work.
+
+Start the database client:
+
+```bash
+mysql -u root -p
+```
+
+You should get to enter your root password (you should have set this up when you installed the database server). 
+
+Inside the database client interface:
+
+```mysql
+CREATE USER 'evennia'@'localhost' IDENTIFIED BY 'somepassword';
+CREATE DATABASE evennia;
+ALTER DATABASE `evennia` CHARACTER SET utf8;      # note that it's `evennia` not 'evennia'!
+GRANT ALL PRIVILEGES ON evennia.* TO 'evennia'@'localhost';
+FLUSH PRIVILEGES;
+exit
+```
+
+Here we created a new local user (we called it 'evennia' here) and created a database (again you can name it whatever you like). We set the character set to `utf8` to avoid an issue with prefix character length that can pop up on some installs otherwise. Next we grant the 'evennia' user all privileges on the `evennia` database and make sure the privileges are applied. Exiting the client brings us back to the normal terminal/console.
+
+> Note: If you are not using MySQL for anything else you might consider granting the 'evennia' user full privileges with `GRANT ALL PRIVILEGES ON *.* TO 'evennia'@'localhost';`. If you do, it means you can use `evennia dbshell` later to connect to mysql, drop your database and re-create it as a way of easy reset. Without this extra privilege you will be able to drop the database but not re-create it without first switching to the database-root user.
 
 ## Add configuration to Evennia
 
-In the server/conf/settings.py (or secret_settings.py if you don't want your db info passed around on git repositories, since secret_settings.py is slipped into .gitignore by Evennia's thoughtful development team for you) file add the following code block: (Replacing engine with your chosen engine, or leaving it as the default for mysqldb)
+To tell Evennia to use your new database you need to edit `mygame/server/conf/settings.py` (or `secret_settings.py` if you don't want your db info passed around on git repositories).
 
-_**NOTE:**  No matter what you read in django documentation, do NOT use OPTIONS: read_default_file with db.cnf or any other external conf-formatted file.  You absolutely, positively, need to put these configuration settings directly into a .py file in Python language format or django will break and migrations will not work correctly.  See [issue #1184](https://git.io/vQdiN)_
+> Note: The Django documentation suggests using an external `db.cnf` or other external conf-formatted file. Evennia users have however found that this leads to problems (see e.g. [issue #1184](https://git.io/vQdiN)). To avoid trouble we recommend you simply put the configuration in your settings as below.
 
-What you want to put in is the following:
-
+```python
     ######################################################################
     # MySQL Database Configuration
     ######################################################################
     DATABASES = {
        'default': {
            'ENGINE': 'django.db.backends.mysql',
-           'NAME': 'schemaName', # or your particular database or schema name
-           'USER': 'userName', # or your particular user name
-           'PASSWORD': 'userPassword', # or your particular user password
+           'NAME': 'evennia', # or your particular database or schema name
+           'USER': 'evennia', # or your particular user name
+           'PASSWORD': 'somepassword', # your particular user password
            'HOST': 'localhost',  # or an IP Address that your DB is hosted on
            'PORT': '3306', # Or your particular MySQL Port
        }
     }
+```
+You will henceforth be able to jump directly into the database shell without entering your password with
 
-The next step is to now test your MySQL Connection and migrate your schema.
+    evennia dbshell
+
+This can be useful if you want to explore the database directly for some reason. Don't do that now though, now it 's time to actually build the database schema for your game: 
 
     evennia migrate
 
-Congratulations, you are now set up!
+You should see the database be created an a list of migrations running by, after which you are ready to start Evennia with your new MySQL/MariaDB database!
+
 
 ## Migrating from SQLite3 to MySQL
 
