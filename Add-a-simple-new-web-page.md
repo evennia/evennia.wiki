@@ -26,10 +26,14 @@ This is not a HTML tutorial, so we'll go simple:
 ```html
 {% extends "base.html" %}
 {% block content %}
+<div class="row">
+  <div class="col">
     <h1>A story about a tree</h1>
     <p>
         This is a story about a tree, a classic tale ...
     </p>
+  </div>
+</div>
 {% endblock %}
 ```
 Since we've used the _render_ shortcut, Django will allow us to extend our base styles easily.

@@ -119,7 +119,6 @@ cd mygame
 evennia migrate   # (make sure to create a superuser when asked. Email is optional.)
 evennia start
 ```
-
 Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
 
 ## Mac install

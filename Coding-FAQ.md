@@ -89,7 +89,7 @@ class CmdBlocking(default_commands.MuxCommand):
     key = "give"
     aliases = ["get", "inventory", "drop"]
     def func(self):
-        self.caller("You cannot do that in this room.")
+        self.caller.msg("You cannot do that in this room.")
 
 class BlockingCmdSet(CmdSet):
     key = "blocking_cmdset"

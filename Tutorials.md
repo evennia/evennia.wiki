@@ -81,11 +81,13 @@ This section contains tutorials linked with contribs.  These contribs can be use
 _Expanding Evennia's web presence._
 
 - [Tutorial: Add a new web page](Add-a-simple-new-web-page) - simple example to see how Django pages hang together.
-- [Tutorial: Website customization](Web-Tutorial) - learn how to start customizing your game's web presence. 
+- [Tutorial: Website customization](Web-Tutorial) - learn how to start customizing your game's web presence.
+- [Tutorial: Bootstrap & Evennia](Bootstrap-&-Evennia) - Learn more about Bootstrap, the current CSS framework Evennia is using 
 - [Tutorial: Build a web page displaying a game character](Web-Character-View-Tutorial) - make a way to view your character on the web page.
 - [Tutorial: access your help system from your website](Help-System-Tutorial)
 - [Tutorial: add a wiki on your website](Add-a-wiki-on-your-website)
 - [Tutorial: Web Character Generation](https://github.com/evennia/evennia/wiki/Web-Character-Generation/) - make a web-based character application form.
+- [Tutorial: Bootstrap Components and Utilities](https://github.com/evennia/evennia/wiki/Bootstrap-Components-and-Utilities) - Describes some common Bootstrap Components and Utilities that might help in designing for Evennia
 
 ### Evennia for [Engine]-Users
 
