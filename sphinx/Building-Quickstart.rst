@@ -25,7 +25,7 @@ Below are some examples of commands you can try when logged in to the
 game. Use ``help <command>`` for learning more about each command and
 their detailed options.
 
-Stepping down from godhood
+Stepping Down From Godhood
 --------------------------
 
 If you just installed Evennia, your very first player account is called
@@ -48,7 +48,7 @@ permission - high as can be without bypassing locks like the superuser
 does. This will work fine for the examples on this page. Use
 ``@unquell`` to get back to superuser status again afterwards.
 
-Creating an object
+Creating an Object
 ------------------
 
 Basic objects can be anything – swords, flowers and non-player
@@ -141,7 +141,7 @@ You create new Commands (or modify existing ones) in Python outside the
 game. See the `Adding Commands tutorial`_ for help with creating your
 first own Command.
 
-Get a personality
+Get a Personality
 -----------------
 
 `Scripts`_ are powerful things that allows time-dependent effects on
@@ -180,7 +180,7 @@ You create your own scripts in Python, outside the game; the path you
 give to ``@script`` is literally the Python path to your script file.
 The `Scripts`_ page explains more details.
 
-Pushing your buttons
+Pushing Your Buttons
 --------------------
 
 If we get back to the box we made, there is only so much fun you can do
@@ -209,13 +209,13 @@ button.
 
 The RedButton is an example object intended to show off a few of
 Evennia’s features. You will find that the `Typeclass`_ and `Commands`_
-controlling it inside ``evennia/contrib/tutorial_examples/``.
+controlling it are inside ``evennia/contrib/tutorial_examples/``.
 
 If you wait for a while (make sure you dropped it!) the button will
 blink invitingly. Why don’t you try to push it …? Surely a big red
 button is meant to be pushed. You know you want to.
 
-Making yourself a house
+Making Yourself a House
 -----------------------
 
 The main command for shaping the game world is ``@dig``. For example, if
@@ -282,7 +282,7 @@ To manually open an exit back to Limbo (if you didn’t do so with the
 
 (or give limbo’s dbref which is #2)
 
-Reshuffling the world
+Reshuffling the World
 ---------------------
 
 You can find things using the ``@find`` command. Assuming you are back
@@ -324,7 +324,7 @@ You can destroy many objects in one go by giving a comma-separated list
 of objects (or their #dbrefs, if they are not in the same location) to
 the command.
 
-Adding a help entry
+Adding a Help Entry
 -------------------
 
 An important part of building is keeping the help files updated. You can

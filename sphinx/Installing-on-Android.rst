@@ -142,7 +142,7 @@ To start the game for the first time:
     (pyenv) $ evennia start
 
 Your game should now be running! Open a web browser at
-http://localhost:8000 or point a telnet client to localhost:4000 and log
+http://localhost:4001 or point a telnet client to localhost:4000 and log
 in with the user you created.
 
 Running Evennia

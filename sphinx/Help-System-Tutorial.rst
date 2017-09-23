@@ -67,7 +67,7 @@ it, and we do so by editing a simple setting. Open your
     )
 
 You can start Evennia if you want, and go to your website, probably at
-http://localhost:5001 . You won’t see anything different though: we
+http://localhost:4001 . You won’t see anything different though: we
 added the app but it’s fairly empty.
 
 Our new page
@@ -202,7 +202,7 @@ Let’s see it work
 ~~~~~~~~~~~~~~~~~
 
 You can now reload or start Evennia. Open a tab in your browser and go
-to http://localhost:5001/help/ . If everything goes well, you should see
+to http://localhost:4001/help/ . If everything goes well, you should see
 your new page… which isn’t empty since Evennia uses our “base.html”
 *template*. In the content of our page, there’s only a heading that
 reads “help index”. Notice that the title of our page is “mygame - Help
@@ -513,7 +513,7 @@ Put it all together
 ~~~~~~~~~~~~~~~~~~~
 
 Remember to reload or start Evennia, and then go to
-`http://localhost:5001/help`_. You should see the list of commands and
+`http://localhost:4001/help`_. You should see the list of commands and
 topics accessible by all characters. Try to login (click the “login”
 link in the menu of your website) and go to the same page again. You
 should now see a more detailed list of commands and help entries. Click
@@ -540,4 +540,4 @@ this little feature:
 .. _Basic Web tutorial: Web-Tutorial.html
 .. _Django tutorial: https://docs.djangoproject.com/en/1.9/intro/tutorial01/
 .. _the Django tutorial: https://docs.djangoproject.com/en/1.9/intro/tutorial01/
-.. _`http://localhost:5001/help`: http://localhost:5001/help/
+.. _`http://localhost:4001/help`: http://localhost:4001/help/

@@ -14,7 +14,7 @@ Websocket / JSON
 Evennia’s native client API is using `websockets`_ to transmit
 `JSON`_-structured data from Evennia to the client. The port used for
 websocket communication is defined by ``settings.WEBSOCKET_CLIENT_PORT``
-and defaults to ``8001``.
+and defaults to ``4005``.
 
 Note that Evennia implements a client-side javascript library
 `evennia/web/webclient/static/js/evennia.js`_. This has no game or
@@ -113,7 +113,7 @@ SSH
 ---
 
 The SSH port, available if ``settings.SSH_ENABLED`` is ``True`` and
-defaulting to port ``8022``, offers encrypted communication from an SSH
+defaulting to port ``4004``, offers encrypted communication from an SSH
 client. It also requires the setup of the correct SSH credentials. Since
 there are no known MUD-specific SSH clients, SSH communication is
 limited to text only

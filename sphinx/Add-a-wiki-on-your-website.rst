@@ -113,7 +113,7 @@ our database. We’ll need to run:
     evennia migrate
 
 And that’s it, you can start the server. If you go to
-http://localhost:8000/wiki , you should see the wiki. Use your account’s
+http://localhost:4001/wiki , you should see the wiki. Use your account’s
 username and password to connect to it. That’s how simple it is.
 
 Customizing privileges

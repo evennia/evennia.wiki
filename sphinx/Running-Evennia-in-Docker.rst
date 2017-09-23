@@ -52,17 +52,17 @@ otherwise cloned a working game directory from elsewhere.
 
    ::
 
-       docker run -it -p 8000-8001:8000-8001 -p 4000:4000 -v ${PWD}:/usr/src/game mydhacct/mygame
+       docker run -it -p 4001-4005:4001-4005 -p 4000:4000 -v ${PWD}:/usr/src/game mydhacct/mygame
 
 -  In a production environment, the container uses a bulit-in named
    volume, so we can omit the ``-v`` option:
 
    ::
 
-       docker run -it -p 8000-8001:8000-8001 -p 4000:4000 mydhacct/mygame
+       docker run -it -p 4001-4005:4001-4005 -p 4000:4000 mydhacct/mygame
 
    Once the game container is up and running, it should be accessible at
-   the normal URL: http://localhost:8000/
+   the normal URL: http://localhost:4001/
 
 How it Works
 ~~~~~~~~~~~~
@@ -155,7 +155,7 @@ run a containerized Evennia game in development might look like this:
         stdin_open: true
         tty: true
         ports:
-          - "8000-8001:8000-8001"
+          - "4001-4005:4001-4005"
           - "4000:4000"
         volumes: 
           - .:/usr/src/game

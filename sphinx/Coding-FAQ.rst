@@ -129,7 +129,7 @@ room where certain commands are disabled for non-staff:
         key = "give"
         aliases = ["get", "inventory", "drop"]
         def func(self):
-            self.caller("You cannot do that in this room.")
+            self.caller.msg("You cannot do that in this room.")
 
     class BlockingCmdSet(CmdSet):
         key = "blocking_cmdset"

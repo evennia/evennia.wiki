@@ -230,7 +230,7 @@ There are 126 entries in the wiki.
 .. _Batch command processor: Batch-Command-Processor.html
 .. _Batch processors: Batch-Processors.html
 .. _Bootstrap components and utilities: Bootstrap-Components-and-Utilities.html
-.. _Bootstrap, evennia, and you: Bootstrap,-Evennia,-and-You.html
+.. _Bootstrap, evennia, and you: Bootstrap,-Evennia,-and-You
 .. _Builder docs: Builder-Docs.html
 .. _Building permissions: Building-Permissions.html
 .. _Building quickstart: Building-Quickstart.html
@@ -291,7 +291,7 @@ There are 126 entries in the wiki.
 .. _Mass and weight for objects: Mass-and-weight-for-objects.html
 .. _Messagepath: Messagepath.html
 .. _Monitorhandler: MonitorHandler.html
-.. _Mysql setup: MySQL-Setup.html
+.. _Mysql setup: MySQL-Setup
 .. _New models: New-Models.html
 .. _Nicks: Nicks.html
 .. _Npc shop tutorial: NPC-shop-Tutorial.html

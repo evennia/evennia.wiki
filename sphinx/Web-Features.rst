@@ -12,7 +12,7 @@ database. Since the website shares this database you could, for example,
 tell website visitors how many accounts are logged into the game at the
 moment, how long the server has been up and any other database
 information you may want. During development you can access the website
-by pointing your browser to ``http://localhost:8000``.
+by pointing your browser to ``http://localhost:4001``.
 
     You may also want to set ``DEBUG = True`` in your settings file for
     debugging the website. You will then see proper tracebacks in the
@@ -119,7 +119,7 @@ Web client
 
 Evennia comes with a MUD client accessible from a normal web browser.
 During development you can try it at
-``http://localhost:8000/webclient``. The client consists of several
+``http://localhost:4001/webclient``. The client consists of several
 parts, all under `evennia/web/webclient/`_:
 
 -  ``templates/webclient/webclient.html`` and ``templates/base.html``

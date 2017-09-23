@@ -7,8 +7,7 @@ that possess shell access and are responsible for managing the game.
 Installation and Early Life
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  `Choosing an SQL Server`_
--  `Setting up a MySQL Server`_
+-  `Choosing (and installing) an SQL Server`_
 -  `Getting Started - Installing Evennia`_
 -  `Running Evennia in Docker Containers`_
 -  `Starting, stopping, reloading and resetting Evennia`_
@@ -50,8 +49,7 @@ Working with Evennia
 -  `First steps coding with Evennia`_
 -  `Setting up a continuous integration build environment`_
 
-.. _Choosing an SQL Server: Choosing-An-SQL-Server.html
-.. _Setting up a MySQL Server: MySQL-Setup.html
+.. _Choosing (and installing) an SQL Server: Choosing-An-SQL-Server.html
 .. _Getting Started - Installing Evennia: Getting-Started.html
 .. _Running Evennia in Docker Containers: Running-Evennia-in-Docker.html
 .. _Starting, stopping, reloading and resetting Evennia: Start-Stop-Reload.html

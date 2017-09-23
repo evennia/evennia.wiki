@@ -91,7 +91,7 @@ for a shell script executor).
        MYCONF="%system.teamcity.build.checkoutDir%/server/conf/my.cnf"
 
        sed -e 's/TELNET_PORTS = [4000]/TELNET_PORTS = [%game.ports%]/g' "$CONFIG" > "$CONFIG".tmp && mv "$CONFIG".tmp "$CONFIG"
-       sed -e 's/WEBSERVER_PORTS = [(8000, 5001)]/WEBSERVER_PORTS = [%game.webports%]/g' "$CONFIG" > "$CONFIG".tmp && mv "$CONFIG".tmp "$CONFIG"
+       sed -e 's/WEBSERVER_PORTS = [(4001, 4002)]/WEBSERVER_PORTS = [%game.webports%]/g' "$CONFIG" > "$CONFIG".tmp && mv "$CONFIG".tmp "$CONFIG"
 
        # settings.py MySQL DB configuration
        echo Configuring Game Database...

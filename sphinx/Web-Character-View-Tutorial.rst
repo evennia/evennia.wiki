@@ -233,7 +233,7 @@ with the URLs from Evennia’s existing pages. Find the file
 Now reload the server with ``evennia reload`` and visit the page in your
 browser. If you haven’t changed your defaults, you should be able to
 find the sheet for character ``#1`` at
-``http://localhost:8000/character/sheet/1/``
+``http://localhost:4001/character/sheet/1/``
 
 Try updating the stats in-game and refresh the page in your browser. The
 results should show immediately.

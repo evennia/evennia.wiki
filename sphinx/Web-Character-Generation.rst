@@ -604,7 +604,7 @@ figure out where the error is.
 Login to the website (you need to have previously registered an Player
 account with the game to do this). Next you navigate to
 ``http://yourwebsite.com/chargen`` (if you are running locally this will
-be something like ``http://localhost:8000/chargen`` and you will see
+be something like ``http://localhost:4001/chargen`` and you will see
 your new app in action.
 
 This should hopefully give you a good starting point in figuring out how
@@ -724,7 +724,7 @@ this:
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     {% endblock %}
 
-Reload and open `http://localhost:8000/chargen/create`_ and you should
+Reload and open `http://localhost:4001/chargen/create`_ and you should
 see your beautiful CAPCHA just before the “submit” button. Try not to
 check the checkbox to see what happens. And do the same while checking
 the checkbox!
@@ -736,7 +736,7 @@ the checkbox!
 .. _locks: Locks.html
 .. _typeclass: Typeclasses.html
 .. _No CAPCHA reCAPCHA: https://www.google.com/recaptcha/intro/invisible.html
-.. _`http://localhost:8000/chargen/create`: http://localhost:5001/chargen/create/
+.. _`http://localhost:4001/chargen/create`: http://localhost:4001/chargen/create/
 
 .. |Index page, with no character application yet done.| image:: https://lh3.googleusercontent.com/-57KuSWHXQ_M/VWcULN152tI/AAAAAAAAEZg/kINTmVlHf6M/w425-h189-no/webchargen_index2.gif
 .. |Character creation.| image:: https://lh3.googleusercontent.com/-ORiOEM2R_yQ/VWcUKgy84rI/AAAAAAAAEZY/B3CBh3FHii4/w607-h60-no/webchargen_creation.gif

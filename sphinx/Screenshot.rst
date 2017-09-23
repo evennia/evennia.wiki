@@ -16,7 +16,7 @@ From here you can also reach Django’s *admin interface* for editing the
 database online.
 
 To the upper right is the included web-browser client showing a
-connection to the server on port 8000. This allows users to access the
+connection to the server on port 4001. This allows users to access the
 game without downloading a mud client separately.
 
 Bottom right we see a login into the stock game using a third-party MUD

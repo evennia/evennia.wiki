@@ -124,12 +124,17 @@ Web tutorials
    pages hang together.
 -  `Tutorial: Website customization`_ - learn how to start customizing
    your game’s web presence.
+-  `Tutorial: Bootstrap & Evennia`_ - Learn more about Bootstrap, the
+   current CSS framework Evennia is using
 -  `Tutorial: Build a web page displaying a game character`_ - make a
    way to view your character on the web page.
 -  `Tutorial: access your help system from your website`_
 -  `Tutorial: add a wiki on your website`_
 -  `Tutorial: Web Character Generation`_ - make a web-based character
    application form.
+-  `Tutorial: Bootstrap Components and Utilities`_ - Describes some
+   common Bootstrap Components and Utilities that might help in
+   designing for Evennia
 
 Evennia for [Engine]-Users
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -191,9 +196,11 @@ Evennia for [Engine]-Users
 .. _`In-game Python: a voice-operated elevator`: A-voice-operated-elevator-using-events.html
 .. _`Tutorial: Add a new web page`: Add-a-simple-new-web-page.html
 .. _`Tutorial: Website customization`: Web-Tutorial.html
+.. _`Tutorial: Bootstrap & Evennia`: Bootstrap-&-Evennia.html
 .. _`Tutorial: Build a web page displaying a game character`: Web-Character-View-Tutorial.html
 .. _`Tutorial: access your help system from your website`: Help-System-Tutorial.html
 .. _`Tutorial: add a wiki on your website`: Add-a-wiki-on-your-website.html
 .. _`Tutorial: Web Character Generation`: https://github.com/evennia/evennia/wiki/Web-Character-Generation/
+.. _`Tutorial: Bootstrap Components and Utilities`: https://github.com/evennia/evennia/wiki/Bootstrap-Components-and-Utilities
 .. _Evennia for Diku Users: Evennia-for-Diku-Users.html
 .. _Evennia for MUSH Users: Evennia-for-MUSH-Users.html

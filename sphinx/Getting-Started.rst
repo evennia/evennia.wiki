@@ -38,7 +38,7 @@ to the more detailed instructions for your platform.
 #. ``evennia migrate``
 #. ``evennia start`` (make sure to make a superuser when asked)
    Evennia should now be running and you can connect to it by pointing a
-   web browser to ``http://localhost:8000`` or a MUD telnet client to
+   web browser to ``http://localhost:4001`` or a MUD telnet client to
    ``localhost:4000`` (use ``127.0.0.1`` if your OS does not recognize
    ``localhost``).
 
@@ -170,7 +170,7 @@ You can `configure Evennia`_ extensively, for example to use a
     evennia start
 
 Your game should now be running! Open a web browser at
-``http://localhost:8000`` or point a telnet client to ``localhost:4000``
+``http://localhost:4001`` or point a telnet client to ``localhost:4000``
 and log in with the user you created. Check out `where to go next`_.
 
 Mac install
@@ -265,7 +265,7 @@ You can `configure Evennia`_ extensively, for example to use a
     evennia start
 
 Your game should now be running! Open a web browser at
-``http://localhost:8000`` or point a telnet client to ``localhost:4000``
+``http://localhost:4001`` or point a telnet client to ``localhost:4000``
 and log in with the user you created. Check out `where to go next`_.
 
 Windows install
@@ -377,7 +377,7 @@ You can `configure Evennia`_ extensively, for example to use a
     evennia start
 
 Your game should now be running! Open a web browser at
-``http://localhost:8000`` or point a telnet client to ``localhost:4000``
+``http://localhost:4001`` or point a telnet client to ``localhost:4000``
 and log in with the user you created. Check out `where to go next`_.
 
 Where to next
@@ -461,7 +461,7 @@ Mac troubleshooting
 -  Some mac users have reported not being able to connect to
    ``localhost`` (i.e. your own computer). If so, try to connect to
    ``127.0.0.1`` instead, which is the same thing. Use port 4000 from
-   mud clients and port 8000 from the web browser as usual.
+   mud clients and port 4001 from the web browser as usual.
 
 Windows troubleshooting
 ~~~~~~~~~~~~~~~~~~~~~~~
