@@ -13,12 +13,12 @@ Below is an example of a new section added to the settings. For a common setup, 
 
 SERVERNAME = "MyGame"
 
-# open to the internet: 4000, 4001, 4002
-# closed to the internet (internal use): 5000, 5001
+# open to the internet: 4000, 4001, 4005
+# closed to the internet (internal use): 4002, 4006
 TELNET_PORTS = [4000]
-WEBSOCKET_CLIENT_PORT = 4001
-WEBSERVER_PORTS = [(4002, 5000)]
-AMP_PORT = 5001
+WEBSOCKET_CLIENT_PORT = 4005
+WEBSERVER_PORTS = [(4001, 4002)]
+AMP_PORT = 4006
 
 # security measures (optional)
 TELNET_INTERFACES = ['203.0.113.0']
@@ -40,7 +40,7 @@ GAME_DIRECTORY_LISTING = {
 }
 ```
 
-When running, an external user should be able to connect with a telnet client to host `198.51.100.0` and port `4000` and use a web browser to connect to `http://203.0.113.0:4002` (in this example `http:mymudgame.com:4002` also appears to be set up to point to that IP). If connecting does not work, try turning off the `_INTERFACES` optional security settings first. If that still doesn't work, examine your firewall. 
+When running, an external user should be able to connect with a telnet client to host `198.51.100.0` and port `4000` and use a web browser to connect to `http://203.0.113.0:4001` (in this example `http:mymudgame.com:4001` also appears to be set up to point to that IP). If connecting does not work, try turning off the `_INTERFACES` optional security settings first. If that still doesn't work, examine your firewall. 
 
 Read on for a description of the settings.
 
@@ -67,7 +67,7 @@ The `TELNET_*` settings are the most important ones for getting a traditional ba
 # port should be open to the world! 
 # set outgoing port to 80 if you want to run Evennia
 # as the only web server on your machine (if available).
-WEBSERVER_PORTS = [(8000, 5001)]
+WEBSERVER_PORTS = [(4001, 4002)]
 # Optional for security. Change this to the IP your 
 # server can be reached at (normally the same 
 # as TELNET_INTERFACES)
@@ -78,8 +78,8 @@ WEBSERVER_INTERFACES = ['0.0.0.0']
 ALLOWED_HOSTS = ['*']
 ```
 
-The web server is always configured with two ports at a time. The *outgoing* port (`8000` by default) is the port external connections can use. If you don't want users to have to specify the port when they connect, you should set this to `80` - this however only works if you are not running any other web server on the machine. 
-The *internal* port (`5001` by default) is used internally by Evennia to communicate between the Server and the Portal. It should not be available to the outside world. You usually only need to change the outgoing port unless the default internal port is clashing with some other program. 
+The web server is always configured with two ports at a time. The *outgoing* port (`4001` by default) is the port external connections can use. If you don't want users to have to specify the port when they connect, you should set this to `80` - this however only works if you are not running any other web server on the machine. 
+The *internal* port (`4002` by default) is used internally by Evennia to communicate between the Server and the Portal. It should not be available to the outside world. You usually only need to change the outgoing port unless the default internal port is clashing with some other program. 
 
 ### Web client
 
@@ -94,7 +94,7 @@ WEBSOCKET_CLIENT_URL = ""
 # Required. Change to a free port for the websocket client to reach
 # the server on. This will be automatically appended 
 # to WEBSOCKET_CLIENT_URL by the web client.  
-WEBSOCKET_CLIENT_PORT = 8001
+WEBSOCKET_CLIENT_PORT = 4005
 ```
 
 The websocket-based web client needs to be able to call back to the server, and these settings must be changed for it to find where to look. If it cannot find the server you will get an warning and the client will revert to the AJAX-based (much simpler) version of the client instead. 
@@ -107,12 +107,12 @@ With these changes in place, the server should be ready to accept external conne
 # Required. But you should only change this if there is a clash
 # with other services on your host. Should NOT be open to the 
 # outside world. 
-AMP_PORT = 5000
+AMP_PORT = 4006
 # Optional, only if you allow SSH connections (off by default).
-SSH_PORTS = [8022]
+SSH_PORTS = [4004]
 SSH_INTERFACES = ['0.0.0.0'] 
 # Optional, only allow SSL connections (off by default).
-SSL_PORTS = [4001]
+SSL_PORTS = [4003]
 SSL_INTERFACES = ['0.0.0.0']
 ```
 
@@ -166,19 +166,19 @@ By far the simplest and probably cheapest option. Evennia will run on your own h
 
 ### Setting up your own machine as a server
 
-Making Evennia available from your own machine is mainly a matter of configuring eventual firewalls to let Evennia's communication through. With Evennia running, note which outgoing ports it is using. Default ports are 4000 for telnet, 8000 for the website and port 8001 for the websocket-based client. Note that if the websocket port is not open, Evennia will fall back to the website port and use a less able version of the client. We assume the defaults below.
+Making Evennia available from your own machine is mainly a matter of configuring eventual firewalls to let Evennia's communication through. With Evennia running, note which outgoing ports it is using. Default ports are 4000 for telnet, 4001 for the website and port 4005 for the websocket-based client. Note that if the websocket port is not open, Evennia will fall back to the website port and use a less able version of the client. We assume the defaults below.
 
 1. Go to http://www.whatismyip.com/ (or similar site). They should tell you which IP address you are connecting from, let's say it is `230.450.0.222`.
-1. In your web browser, go to `http://230.450.0.222:8000`, where the last `:8000` is the webclient port Evennia uses. If you see Evennia's website and can connect to the webclient - -congrats, you are almost there! Click on the webclient link. Next try to connect with a traditional MUD-client to the telnet port.
+1. In your web browser, go to `http://230.450.0.222:4001`, where the last `:4001` is the webclient port Evennia uses. If you see Evennia's website and can connect to the webclient - -congrats, you are almost there! Click on the webclient link. Next try to connect with a traditional MUD-client to the telnet port.
 1. Most likely your ports won't work straight off though. This is probably because you have a firewall blocking the ports we need. How to open the right ports in your software firewall is something you need to look up in the manual for your firewall. There could also be a hardware-router between your computer and the Internet - in that case the IP address we see "from the outside" is actually the router's IP, not that of your computer on your local network. The router has ports of its own that need to be opened.
  - If your computer's software firewall is blocking Evennia's outgoing ports, you need to open those ports in your firewall software. Please refer to the manual/helpfile for your firewall on how to do this. 
- - If you are (maybe in addition to a software firewall) using a hardware router/firewall, this has its own internet-facing IP and ports. Exactly how to configure it is again depending on brand and version. In principle you should look for something called "Port forwarding" or maybe "Virtual server". You want to route Evennia's outgoing ports 4000/8000/8001 from your computer to equivalent "router outgoing ports" that the world can see. The router's outgoing ports do *not* have to have to have the same port numbers as evennia's outgoing ports! For example, you might want to connect evennia's outgoing port 8000 to an outgoing router port 80 - this is the port HTTP requests use and web browsers automatically look for. If you use port 80 you won't have to specify the port number in the url of your browser. This would collide with any other web services you are running through this router though.
+ - If you are (maybe in addition to a software firewall) using a hardware router/firewall, this has its own internet-facing IP and ports. Exactly how to configure it is again depending on brand and version. In principle you should look for something called "Port forwarding" or maybe "Virtual server". You want to route Evennia's outgoing ports 4000/4001/4005 from your computer to equivalent "router outgoing ports" that the world can see. The router's outgoing ports do *not* have to have to have the same port numbers as evennia's outgoing ports! For example, you might want to connect evennia's outgoing port 4001 to an outgoing router port 80 - this is the port HTTP requests use and web browsers automatically look for. If you use port 80 you won't have to specify the port number in the url of your browser. This would collide with any other web services you are running through this router though.
  - For some hardware routers you have to reboot the router for the firewall changes to to take effect. It's worth a try if your changes doesn't seem to come into effect.
-1. At this point you should be able to invite people to play your game on `http://230.450.0.222:8000` or via telnet to `230.450.0.222` on port `4000`.
+1. At this point you should be able to invite people to play your game on `http://230.450.0.222:4001` or via telnet to `230.450.0.222` on port `4000`.
 
 A complication with using a specific IP address like this is that your home IP might not remain the same. Many ISPs (Internet Service Providers) allocates a dynamic IP to you which could change at any time. When that happens, that IP you told people to go to will be worthless. Also, that long string of numbers is not very pretty, is it? It's hard to remember and not easy to use in marketing your game. What you need is to alias it to a more sensible domain name - an alias that follows you around also when the IP changes.
 
-1. To set up a domain name alias, we recommend starting with a free domain name from [FreeDNS](http://freedns.afraid.org/). Once you register there (it's free) you have access to tens of thousands domain names that people have "donated" to allow you to use for your own sub domain. For example, `strangled.net` is one of those available domains. So tying our IP address to `strangled.net` using the subdomain `evennia` would mean that one could henceforth direct people to `http://evennia.strangled.net:8000` for their gaming needs - far easier to remember!
+1. To set up a domain name alias, we recommend starting with a free domain name from [FreeDNS](http://freedns.afraid.org/). Once you register there (it's free) you have access to tens of thousands domain names that people have "donated" to allow you to use for your own sub domain. For example, `strangled.net` is one of those available domains. So tying our IP address to `strangled.net` using the subdomain `evennia` would mean that one could henceforth direct people to `http://evennia.strangled.net:4001` for their gaming needs - far easier to remember!
 1. So how do we make this new, nice domain name follow us also if our IP changes? For this we need to set up a little program on our computer. It will check whenever our ISP decides to change our IP and tell FreeDNS that. There are many alternatives to be found from FreeDNS:s homepage, one that works on multiple platforms is [inadyn](http://www.inatech.eu/inadyn/). Get it from their page or, in Linux, through something like `apt-get install inadyn`.
 1. Next, you login to your account on FreeDNS and go to the [Dynamic](http://freedns.afraid.org/dynamic/) page. You should have a list of your subdomains. Click the `Direct URL` link and you'll get a page with a text message. Ignore that and look at the URL of the page. It should be ending in a lot of random letters. Everything after the question mark is your unique "hash". Copy this string.
 1. You now start inadyn with the following command (Linux):
@@ -243,7 +243,7 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 
 ## Cloud9
 
-If you are interested in running Evennia in the online dev environment [Cloud9](https://c9.io/), you can spin it up through their normal online setup using the Evennia Linux install instructions. The one extra thing you will have to do is update `mygame/server/conf/settings.py` and add `WEBSERVER_PORTS = [(8080, 5001)]`. This will then let you access the web server and do everything else as normal. 
+If you are interested in running Evennia in the online dev environment [Cloud9](https://c9.io/), you can spin it up through their normal online setup using the Evennia Linux install instructions. The one extra thing you will have to do is update `mygame/server/conf/settings.py` and add `WEBSERVER_PORTS = [(8080, 4001)]`. This will then let you access the web server and do everything else as normal. 
 
 ## SSL
 

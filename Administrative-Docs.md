@@ -3,8 +3,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 ### Installation and Early Life
 
-- [Choosing an SQL Server](Choosing-An-SQL-Server)
-- [Setting up a MySQL Server](MySQL-Setup)
+- [Choosing (and installing) an SQL Server](Choosing-An-SQL-Server)
 - [Getting Started - Installing Evennia](Getting-Started)
 - [Running Evennia in Docker Containers](Running-Evennia-in-Docker)
 - [Starting, stopping, reloading and resetting Evennia](Start-Stop-Reload)

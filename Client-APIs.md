@@ -4,7 +4,7 @@ Evennia allows users to connect to it via several different client types, all of
 
 ## Websocket / JSON
 
-Evennia's native client API is using [websockets](https://en.wikipedia.org/wiki/WebSocket) to transmit [JSON](https://en.wikipedia.org/wiki/JSON)-structured data from Evennia to the client. The port used for websocket communication is defined by `settings.WEBSOCKET_CLIENT_PORT` and defaults to `8001`. 
+Evennia's native client API is using [websockets](https://en.wikipedia.org/wiki/WebSocket) to transmit [JSON](https://en.wikipedia.org/wiki/JSON)-structured data from Evennia to the client. The port used for websocket communication is defined by `settings.WEBSOCKET_CLIENT_PORT` and defaults to `4005`. 
 
 Note that Evennia implements a client-side javascript library  [evennia/web/webclient/static/js/evennia.js][evenniajslib]. This has no game or gui-specific parts and just focuses on correctly handling all JSON communication with Evennia, making all messages available as named javascript events you can attach callbacks to. The [evennia_gui.js][evenniajsgui] in the same location is the default client gui. If you want to make your own webclient implementation you should usually not need to bother with JSON parsing and *only* replace the gui part, letting `evennia.js` handle the details. The information in this section is if you want to send/receive direct JSON data from some application, bypassing also the `evennia.js` library.
 
@@ -45,7 +45,7 @@ Examples:
 
 ## SSH 
 
-The SSH port, available if `settings.SSH_ENABLED` is `True` and defaulting to port `8022`, offers encrypted communication from an SSH client. It also requires the setup of the correct SSH credentials. Since there are no known MUD-specific SSH clients, SSH communication is limited to text only
+The SSH port, available if `settings.SSH_ENABLED` is `True` and defaulting to port `4004`, offers encrypted communication from an SSH client. It also requires the setup of the correct SSH credentials. Since there are no known MUD-specific SSH clients, SSH communication is limited to text only
 
 
 

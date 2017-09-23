@@ -10,7 +10,7 @@ A _switch_ is a special, optional flag to the command to make it behave differen
 
 Below are some examples of commands you can try when logged in to the game. Use `help <command>` for learning more about each command and their detailed options.
 
-## Stepping down from godhood
+## Stepping Down From Godhood
 
 If you just installed Evennia, your very first player account is called user #1, also known as the _superuser_ or _god user_. This user is very powerful, so powerful that it will override many game restrictions such as locks. This can be useful, but it also hides some functionality that you might want to test. 
 
@@ -20,7 +20,7 @@ To temporarily step down from your superuser position you can use the `@quell` c
 
 This will make you start using the permission of your current character's level instead of your superuser level. If you didn't change any settings your game Character should have an _Immortal_ level permission - high as can be without bypassing locks like the superuser does. This will work fine for the examples on this page. Use `@unquell` to get back to superuser status again afterwards. 
 
-## Creating an object
+## Creating an Object
 
 Basic objects can be anything -- swords, flowers and non-player characters. They are created using the `@create` command: 
 
@@ -67,7 +67,7 @@ Try to get it now and you should see a nicer error message echoed back to you.
 
 You create new Commands (or modify existing ones) in Python outside the game. See the [Adding Commands tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial) for help with creating your first own Command.
 
-## Get a personality
+## Get a Personality
 
 [Scripts](Scripts) are powerful things that allows time-dependent effects on objects. To try out a first script, let's put one on ourselves. There is an example script in `evennia/contrib/tutorial_examples/bodyfunctions.py` that is called `BodyFunctions`. To add this to us we will use the `@script` command:
 
@@ -85,7 +85,7 @@ When you are tired of your character's "insights", kill the script with
 
 You create your own scripts in Python, outside the game; the path you give to `@script` is literally the Python path to your script file. The [Scripts](Scripts) page explains more details.
 
-## Pushing your buttons
+## Pushing Your Buttons
 
 If we get back to the box we made, there is only so much fun you can do with it at this point. It's just a dumb generic object. If you renamed it to `stone` and changed its description noone would be the wiser. However, with the combined use of custom [Typeclasses](Typeclasses), [Scripts](Scripts) and object-based [Commands](Commands), you could expand it and other items to be as unique, complex and interactive as you want. 
 
@@ -97,11 +97,11 @@ Let's make us one of _those_!
 
 We import the RedButton python class the same way you would import it in Python except Evennia makes sure to look in`evennia/contrib/` so you don't have to write the full path every time. There you go - one red button. 
 
-The RedButton is an example object intended to show off a few of Evennia's features. You will find that the [Typeclass](Typeclasses) and [Commands](Commands) controlling it inside `evennia/contrib/tutorial_examples/`.
+The RedButton is an example object intended to show off a few of Evennia's features. You will find that the [Typeclass](Typeclasses) and [Commands](Commands) controlling it are inside `evennia/contrib/tutorial_examples/`.
 
 If you wait for a while (make sure you dropped it!) the button will blink invitingly. Why don't you try to push it ...? Surely a big red button is meant to be pushed. You know you want to. 
 
-## Making yourself a house
+## Making Yourself a House
 
 The main command for shaping the game world is `@dig`. For example, if you are standing in Limbo you can dig a route to your new house location like this: 
 
@@ -137,7 +137,7 @@ To manually open an exit back to Limbo (if you didn't do so with the `@dig` comm
 
 (or give limbo's dbref which is #2)
 
-## Reshuffling the world
+## Reshuffling the World
 
 You can find things using the `@find` command. Assuming you are back at `Limbo`, let's teleport the _large box to our house_.
 
@@ -163,7 +163,7 @@ We are getting tired of the box. Let's destroy it.
 
 You can destroy many objects in one go by giving a comma-separated list of objects (or their #dbrefs, if they are not in the same location) to the command. 
 
-## Adding a help entry
+## Adding a Help Entry
 
 An important part of building is keeping the help files updated. You can add, delete and append to existing help entries using the `@sethelp` command.
 

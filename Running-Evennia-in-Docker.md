@@ -23,13 +23,13 @@ docker build -t mydhacct/mygame .
 ```
 * Once built, you have a couple of options to run your game. To run the container locally for development, we mount the local game directory as a volume inside the container as we start it with the command line:
 ```
-docker run -it -p 8000-8001:8000-8001 -p 4000:4000 -v ${PWD}:/usr/src/game mydhacct/mygame
+docker run -it -p 4001-4005:4001-4005 -p 4000:4000 -v ${PWD}:/usr/src/game mydhacct/mygame
 ```
 * In a production environment, the container uses a bulit-in named volume, so we can omit the `-v` option:
 ```
-docker run -it -p 8000-8001:8000-8001 -p 4000:4000 mydhacct/mygame
+docker run -it -p 4001-4005:4001-4005 -p 4000:4000 mydhacct/mygame
 ```
-Once the game container is up and running, it should be accessible at the normal URL: http://localhost:8000/
+Once the game container is up and running, it should be accessible at the normal URL: http://localhost:4001/
 
 ### How it Works
 
@@ -81,7 +81,7 @@ services:
     stdin_open: true
     tty: true
     ports:
-      - "8000-8001:8000-8001"
+      - "4001-4005:4001-4005"
       - "4000:4000"
     volumes: 
       - .:/usr/src/game
