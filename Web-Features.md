@@ -4,7 +4,7 @@ Evennia is its own webserver and hosts a default website and browser webclient.
 
 ## Web site 
 
-The Evennia website is a Django application that ties in with the MUD database. Since the website shares this database you could, for example, tell website visitors how many accounts are logged into the game at the moment, how long the server has been up and any other database information you may want. During development you can access the website by pointing your browser to `http://localhost:8000`. 
+The Evennia website is a Django application that ties in with the MUD database. Since the website shares this database you could, for example, tell website visitors how many accounts are logged into the game at the moment, how long the server has been up and any other database information you may want. During development you can access the website by pointing your browser to `http://localhost:4001`. 
 
 > You may also want to set `DEBUG = True` in your settings file for debugging the website. You will then see proper tracebacks in the browser rather than just error codes. Note however that this will *leak memory a lot* (it stores everything all the time) and is *not to be used in production*. It's recommended to only use `DEBUG` for active web development and to turn it off otherwise.
 
@@ -58,7 +58,7 @@ Restart the server and reload the page in the browser - the website will now use
 
 ## Web client
 
-Evennia comes with a MUD client accessible from a normal web browser. During development you can try it at `http://localhost:8000/webclient`. The client consists of several parts, all under [evennia/web/webclient/](https://github.com/evennia/evennia/blob/master/evennia/web/webclient/):
+Evennia comes with a MUD client accessible from a normal web browser. During development you can try it at `http://localhost:4001/webclient`. The client consists of several parts, all under [evennia/web/webclient/](https://github.com/evennia/evennia/blob/master/evennia/web/webclient/):
 
  - `templates/webclient/webclient.html` and `templates/base.html` are the very simplistic django html templates describing the webclient layout. The `base.html` acts as a header that sets up all the basic stuff the client needs, so one only needs to modify the much cleaner `webclient.html`. 
  - `static/webclient/evennia.js` is the main evennia javascript library. This handles all communication between Evennia and the client over websockets and via AJAX/COMET if the browser can't handle websockets. It will make the `Evennia` object available to the javascript namespace, which offers methods for sending and receiving data to/from the server transparently. This is intended to be used also if swapping out the gui front end. 

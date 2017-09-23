@@ -2,7 +2,7 @@
 
 This a quick guide to the basics of Python for use with Evennia. It is by necessity very brief. There are countless Python guides and tutorials, books and videos out there for learning more in-depth - use them!
 
-This quickstart assumes you have [gotten Evennia started](Getting-Started). You should make sure that you are able to see the output from the server in your console. Log into the game either with a mud client on `localhost:4000` or by pointing a web browser to `localhost:8000/webclient`. Log in as your superuser (the user you created during install). 
+This quickstart assumes you have [gotten Evennia started](Getting-Started). You should make sure that you are able to see the output from the server in your console. Log into the game either with a mud client on `localhost:4000` or by pointing a web browser to `localhost:4001/webclient`. Log in as your superuser (the user you created during install). 
 
 Below, lines starting with a single `>` means command input.
 

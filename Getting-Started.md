@@ -27,7 +27,7 @@ For the impatient. If you have trouble with a step, you should jump on to the mo
 8. `cd mygame`
 9. `evennia migrate`
 10. `evennia start` (make sure to make a  superuser when asked)
-Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000` (use `127.0.0.1` if your OS does not recognize `localhost`).
+Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:4001` or a MUD telnet client to `localhost:4000` (use `127.0.0.1` if your OS does not recognize `localhost`).
 
 ## Requirements
 
@@ -120,7 +120,7 @@ evennia migrate   # (make sure to create a superuser when asked. Email is option
 evennia start
 ```
 
-Your game should now be running! Open a web browser at `http://localhost:8000` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
+Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
 
 ## Mac install
 
@@ -188,7 +188,7 @@ evennia migrate  # (make sure to create a superuser when asked. Email is optiona
 evennia start
 ```
 
-Your game should now be running! Open a web browser at `http://localhost:8000` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
+Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
 
 ## Windows install
 
@@ -261,7 +261,7 @@ evennia migrate  # (make sure to create a superuser when asked. Email is optiona
 evennia start
 ```
 
-Your game should now be running! Open a web browser at `http://localhost:8000` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
+Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
 
 ## Where to next
 
@@ -290,7 +290,7 @@ If you have issues with installing or starting Evennia for the first time, check
 
 ### Mac troubleshooting
 
-- Some mac users have reported not being able to connect to `localhost` (i.e. your own computer). If so, try to connect to `127.0.0.1` instead, which is the same thing. Use port 4000 from mud clients and port 8000 from the web browser as usual.
+- Some mac users have reported not being able to connect to `localhost` (i.e. your own computer). If so, try to connect to `127.0.0.1` instead, which is the same thing. Use port 4000 from mud clients and port 4001 from the web browser as usual.
 
 ### Windows troubleshooting
 
