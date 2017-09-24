@@ -10,10 +10,10 @@ This will help you download, install and start Evennia for the first time.
 - [Mac Install](#mac-install)
 - [Windows Install](#windows-install)
 - [Running in Docker](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker)
-- [Where to go next](#where-to-next)
+- [Where to Go Next](#where-to-go-next)
 - [Troubleshooting](#troubleshooting)
 
-## Quick start
+## Quick Start
 
 For the impatient. If you have trouble with a step, you should jump on to the more detailed instructions for your platform.
 
@@ -55,7 +55,7 @@ Any system with Python support should work.We'll describe how to install everyth
   - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
 
 
-## Linux install 
+## Linux Install 
 
 If you run into any issues during the installation and first start, please check out [Linux troubleshooting](linux-troubleshooting). Also, one of our devs made a [Linux install video](https://youtu.be/tjiS2Bx5xb0), check it out!
 
@@ -123,7 +123,7 @@ evennia start
 ```
 Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
 
-## Mac install
+## Mac Install
 
 The Evennia server is a terminal program. Open the terminal e.g. from *Applications->Utilities->Terminal*. [Here is an introduction to the Mac terminal](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) if you are unsure how it works. If you run into any issues during the installation, please check out [Mac troubleshooting](mac-troubleshooting).
 
@@ -191,7 +191,7 @@ evennia start
 
 Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
 
-## Windows install
+## Windows Install
 
 If you run into any issues during the installation, please check out [Windows troubleshooting](windows-troubleshooting). 
 
@@ -264,7 +264,7 @@ evennia start
 
 Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
 
-## Where to next
+## Where to Go Next
 
 Welcome to Evennia! Your new game is, once you logged in, fully functioning but empty. To get started, follow the instructions in the `Limbo` room to create [Evennia's tutorial world](Tutorial-World-Introduction) - it's a small solo quest to explore.
 
@@ -279,7 +279,7 @@ Enjoy your stay!
 
 If you have issues with installing or starting Evennia for the first time, check the section for your operating system below. If you have an issue not covered here, [please report it](https://github.com/evennia/evennia/issues) so it can be fixed or a workaround found!
 
-### Linux troubleshooting
+### Linux Troubleshooting
 
 - If you get an error when installing Evennia (especially with lines mentioning failing to include `Python.h`) then try `sudo apt-get install python-setuptools`. Once installed, run `pip install -e evennia` again.
 - Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install evennia` again. 
@@ -289,11 +289,11 @@ If you have issues with installing or starting Evennia for the first time, check
 - Users of Fedora (notably Fedora 24) has reported a `gcc` error saying the directory `/usr/lib/rpm/redhat/redhat-hardened-cc1` is missing, despite `gcc` itself being installed. [The confirmed work-around](https://gist.github.com/yograterol/99c8e123afecc828cb8c) seems to be to install the `redhat-rpm-config` package with e.g. `sudo dnf install redhat-rpm-config`.
 - If you close the terminal window that Evennia is running in, when you reload the server Evennia will crash. To avoid this, use a package like screen or tmux.
 
-### Mac troubleshooting
+### Mac Troubleshooting
 
 - Some mac users have reported not being able to connect to `localhost` (i.e. your own computer). If so, try to connect to `127.0.0.1` instead, which is the same thing. Use port 4000 from mud clients and port 4001 from the web browser as usual.
 
-### Windows troubleshooting
+### Windows Troubleshooting
 
 - If you installed Python but the `python` command is not available (even in a new console), then you might have missed installing Python on the path. In the Windows Python installer you get a list of options for what to install. Most or all options are pre-checked except this one, and you may even have to scroll down to see it. Reinstall Python and make sure it's checked.
 - If your MUD client cannot connect to `localhost:4000`, try the equivalent `127.0.0.1:4000` instead. Some MUD clients on Windows does not appear to understand the alias `localhost`.
