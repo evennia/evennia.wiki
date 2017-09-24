@@ -33,7 +33,7 @@ We also release [Docker images](https://github.com/evennia/evennia/wiki/Running-
 
 ## Requirements
 
-Any system with Python support should work.We'll describe how to install everything in the following sections.
+Any system that supports Python should work. We'll describe how to install everything in the following sections.
 - Linux/Unix
 - Windows (2000, XP, Vista, Win7, Win8, Win10)
 - Mac OSX (>=10.5 recommended)
@@ -57,7 +57,7 @@ Any system with Python support should work.We'll describe how to install everyth
 
 ## Linux Install 
 
-If you run into any issues during the installation and first start, please check out [Linux troubleshooting](linux-troubleshooting). Also, one of our devs made a [Linux install video](https://youtu.be/tjiS2Bx5xb0), check it out!
+If you run into any issues during the installation and first start, please check out [Linux roubleshooting](linux-troubleshooting). Also, one of our devs made a [Linux install video](https://youtu.be/tjiS2Bx5xb0), check it out!
 
 For Debian-derived systems (like Ubuntu, Mint etc), start a terminal and install the [dependencies](#requirements):
 
