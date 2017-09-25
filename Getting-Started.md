@@ -206,9 +206,12 @@ First create a new folder for all your Evennia development (let's call it `mudde
 ```
 cd path\to\muddev
 # TIP: If cd isn't working you can use pushd instead to force the directory change.
+
 pip install virtualenv
+
 # if your setup defaults to Python2.x (most likely)
 virtualenv pyenv
+
 # if your setup defaults to Python3+
 virtualenv -p C:\Python27\python.exe pyenv
 
