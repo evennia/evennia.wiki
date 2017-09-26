@@ -9,11 +9,11 @@ It might be a good idea to eye through the brief [Coding Introduction](Coding-In
 To follow this tutorial you also need to know the basics of operating your computer's terminal/command line. You also need to have a text editor to edit and create source text files. There are plenty of online tutorials on how to use the terminal and plenty of good free text editors. We will assume these things are already familiar to you henceforth. 
 
 
-## Your first changes
+## Your First Changes
 
 Below are some first things to try with your new custom modules. You can test these to get a feel for the system. See also [Tutorials](Tutorials) for more step-by-step help and special cases. 
 
-### Tweak default Character
+### Tweak Default Character
 
 We will add some simple rpg attributes to our default Character. In the next section we will follow up with a new command to view those attributes.
 
@@ -44,7 +44,7 @@ We will add some simple rpg attributes to our default Character. In the next sec
 
 1. [Reload](Start-Stop-Reload) the server (you will still be connected to the game after doing this).
 
-#### Updating yourself
+#### Updating Yourself
 
 Note that the new [Attributes](Attributes) will only be stored on *newly* created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point you will see the Attribute have not been set:
 
@@ -71,7 +71,7 @@ This will re-run `at_object_creation` on yourself (in code you can use the `Char
 
 See the [Object Typeclass tutorial](Adding-Object-Typeclass-tutorial) for more help and the [Typeclasses](Typeclasses) and [Attributes](Attributes) page for detailed documentation about Typeclasses and Attributes. 
 
-#### Trouble Shooting: Updating yourself
+#### Troubleshooting: Updating Yourself
 
 One may experience errors for a number of reasons. Common beginner errors are spelling mistakes, wrong indentations or code omissions leading to a `SyntaxError`. Let's say you leave out a colon from the end of a class function like so: ```def at_object_creation(self)```. The client will reload without issue. *However*, if you look at the terminal/console (i.e. not in-game), you will see Evennia complaining (this is called a *traceback*):
 
@@ -93,7 +93,7 @@ The full error will show in the terminal/console but this is confusing since you
 
 > Note: Learning how to interpret an error traceback is a critical skill for anyone learning Python. Full tracebacks will appear in the terminal/Console you started Evennia from. The traceback text can sometimes be quite long, but you are usually just looking for the last few lines: The description of the error and the filename + line number for where the error occurred. In the example above, we see it's a `SyntaxError` happening at `line 33` of `mygame\typeclasses\characters.py`. In this case it even points out *where* on the line it encountered the error (the missing colon). Learn to read tracebacks and you'll be able to resolve the vast majority of common errors easily.
 
-### Add a new default command
+### Add a New Default Command
 
 The `@py` command used above is only available to privileged users. We want any player to be able to see their stats.  Let's add a new [command](Commands) to list the abilities we added in the previous section. 
 
@@ -145,7 +145,7 @@ STR: 5, AGI: 4, MAG: 2
 
 See the [Adding a Command tutorial](Adding-Command-Tutorial) for more examples and the [Commands](Commands) section for detailed documentation about the Command system.
 
-### Make a new type of object
+### Make a New Type of Object
 
 Let's test to make a new type of object. This example is an "wise stone" object that returns some random comment when you look at it, like this:
 
@@ -197,6 +197,6 @@ Note that `at_object_creation` is only called once, when the stone is first crea
 
 The `at_object_creation` is a special case though. Changing most other aspects of the typeclass does *not* require manual updating like this - you just need to `@reload` to have all changes applied automatically to all existing objects.
 
-## Where to go from here?
+## Where to Go From Here?
 
 There are more [Tutorials](Tutorials), including one for building a [whole little MUSH-like game](Tutorial-for-basic-MUSH-like-game) - that is instructive also if you have no interest in MUSHes per se. A good idea is to also get onto the [IRC chat](http://webchat.freenode.net/?channels=evennia) and the [mailing list](https://groups.google.com/forum/#!forum/evennia) to get in touch with the community and other developers. 
