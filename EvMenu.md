@@ -208,6 +208,7 @@ Entering anything at all (even just pressing the return key) will link us back t
 
 ```python
 # functions starting with '_' are not identified by the menu as nodes
+# These _functions must be given directly, not as a string.
 def _is_in_mage_guild(caller):    
     if caller.tags.get('mage', category="guild_member"):
         return "mage_guild_welcome"
@@ -231,6 +232,7 @@ You can also use the `exec` to decide which node to go to next. If the `exec` ca
 
 ```python
 # functions starting with '_' are not identified by the menu as nodes.
+# These _functions must be given directly, not as a string.
 def _if_newbie(caller, raw_string):
     if caller.db.newbie:
         return "newbie_chargen"
