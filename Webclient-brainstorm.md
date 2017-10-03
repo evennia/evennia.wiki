@@ -75,3 +75,12 @@ As for logging - yes I picture a "save to log" thing in the menu. The problem is
 [webclient_mockup_1]: https://cloud.githubusercontent.com/assets/294267/22219738/448795f0-e1ac-11e6-9a31-222d8ac7f297.png
 [webclient_mockup_2]: https://cloud.githubusercontent.com/assets/294267/22219743/4cf18a84-e1ac-11e6-9d1a-307c0db94419.png
 [webclient_mockup_3]: https://cloud.githubusercontent.com/assets/294267/22219746/511151f8-e1ac-11e6-8445-9cdfd4b9ab5d.png
+
+## chainsol 3rd of October, 2017
+I've been messing a little bit with split.js - I've managed to split a split dynamically with a data attribute on a button and jQuery. My current thinking on this issue is to use [jQuery Templates](http://codepb.github.io/jquery-template/) to write the template for horizontal and vertical splits, then using jQuery to set up the initial split layout by inserting those templates as appropriate for user settings.
+
+We would have a dropdown per split that decides what tag it's meant to handle - perhaps a data attribute that we change in the template for easy selection through jQuery - and then send tags for messages to the webclient. This dropdown would also have a setting per split to either append new content or replace content - again, perhaps a data attribute.
+
+We might also want to store "mobile" and "desktop" layouts separately - or just default to a mobile-friendly layout at a certain screen size, and turn off the splits.
+
+Oh, and embedding Bootstrap containers in splits works perfectly - that could help us too.
