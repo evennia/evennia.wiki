@@ -85,7 +85,7 @@ We might also want to store "mobile" and "desktop" layouts separately - or just 
 
 Oh, and embedding Bootstrap containers in splits works perfectly - that could help us too.
 
-## chainsol 6th of October, 2017
+## chainsol 9th of October, 2017
 I've got a demo of this working at [my development box](https://dev.perfectdisorder.net/webclient), if anyone wants to take a look. So far, I've got tag handling, dynamic splits, and the ability to swap splits' contents. Since this doesn't have a fancy interface yet, if you want to see a dynamic split, open your browser's console and try these commands:
 
 `SplitHandler.split("#main", "horizontal"` will split the top-half into two 50-50 splits, both receiving content that's not tagged or is tagged "all" from the server.
