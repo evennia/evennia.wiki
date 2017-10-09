@@ -84,3 +84,12 @@ We would have a dropdown per split that decides what tag it's meant to handle - 
 We might also want to store "mobile" and "desktop" layouts separately - or just default to a mobile-friendly layout at a certain screen size, and turn off the splits.
 
 Oh, and embedding Bootstrap containers in splits works perfectly - that could help us too.
+
+## chainsol 6th of October, 2017
+I've got a demo of this working at [my development box](https://dev.perfectdisorder.net/webclient), if anyone wants to take a look. So far, I've got tag handling, dynamic splits, and the ability to swap splits' contents. Since this doesn't have a fancy interface yet, if you want to see a dynamic split, open your browser's console and try these commands:
+
+`SplitHandler.split("#main", "horizontal"` will split the top-half into two 50-50 splits, both receiving content that's not tagged or is tagged "all" from the server.
+
+`SplitHandler.swapContent("#input", "#split_2")` after doing so will swap the input into the top-left split.
+
+I'm trying to figure out where to put each split's configuration - maybe a dropdown button that's semi-transparent until you hover over it? So far, if you edited the data attributes, you could change each split to receive only tagged messages ( data-tag="all" ), and you could change them to overwrite instead of append data ( data-update-append or data-update-overwrite )
