@@ -17,7 +17,7 @@ Name                   | Version  | Comments
 [Zmud][6](Win)         | 7.21 | *UNTESTED*              
 [Cmud][7](Win)         | v3   | *UNTESTED*   
 [Potato][8]            | 2.0.0b16  | No MXP, MCCP support. Win 32bit does not understand "localhost", must use `127.0.0.1`. [Newline issue](https://github.com/evennia/evennia/issues/1131). *Won't send a single blank line on Enter press.
-[Mudlet][9]            | 3.4+ | No known issues. Some older versions showed <> showing as html under MXP.
+[Mudlet][9]            | 3.4+ | No known issues. Some older versions showed <> as html under MXP.
 [SimpleMU][10](Win)    | full | *UNTESTED*. Discontinued. NAWS reports pixel size.
 [Atlantis][11](Mac)    | 0.9.9.4 | No known issues.
 [GMUD][12]             | 0.0.1 | Can't handle any telnet handshakes. Not recommended.
