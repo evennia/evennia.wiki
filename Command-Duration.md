@@ -1,7 +1,7 @@
 [](A-tutorial-for-creating-commands-that-take-time-to-complete-(advanced).)
 
 Before reading this tutorial, if you haven't done so already, you might want to read [the documentation on commands](Commands) to 
-get even a basic understanding of how commands work in Evennia.
+get a basic understanding of how commands work in Evennia.
 
 In some types of games a command should not start and finish immediately. Loading a crossbow might take a bit of time to do - time you don't have when the enemy comes rushing at you. Crafting that armour will not be immediate either. For some types of games the very act of moving or changing pose all comes with a certain time associated with it. 
 
