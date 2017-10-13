@@ -287,30 +287,30 @@ Whereas you could customize the Exit object and its command to achieve completel
 Any time the user sends text to Evennia, the server tries to figure out if the text entered corresponds to a known command. This is how the command handler sequence looks for a logged-in user: 
 
 1. A user enters a string of text and presses enter.
- - The user's Session determines the text is not some protocol-specific control sequence or OOB command, but sends it on to the command handler. 
- - Evennia's *command handler*  analyzes the Session and grabs eventual references to Account and eventual puppeted Characters (these will be stored on the command object later). The *caller* property is set appropriately. 
- - If input is an empty string, resend command as `CMD_NOINPUT`. If no such command is found in cmdset, ignore.
- - If command.key matches `settings.IDLE_COMMAND`, update timers but don't do anything more.
-1. The command handler gathers the CmdSets available to *caller* at this time:
- - The caller's own currently active CmdSet.
- - CmdSets defined on the current account, if caller is a puppeted object.
- - CmdSets defined on the Session itself.
- - The active CmdSets of eventual objects in the same location (if any). This includes commands on [Exits](Objects#Exits).
- - Sets of dynamically created *System commands* representing available [Communications](Channels).
-1. All !CmdSets *of the same priority* are merged together in groups.  Grouping avoids order-dependent issues of merging multiple same-prio sets onto lower ones.
-1. All the grouped CmdSets are *merged* in reverse priority into one combined CmdSet according to each set's merge rules.
-1. Evennia's *command parser* takes the merged cmdset and matches each of its commands (using its key and aliases) against the beginning of the string entered by *caller*. This produces a set of candidates.
-1. The *cmd parser* next rates the matches by how many characters they have and how many percent matches the respective known command. Only if candidates cannot be separated will it return multiple matches.
- - If multiple matches were returned, resend as `CMD_MULTIMATCH`. If no such command is found in cmdset, return hard-coded list of matches.
- - If no match was found, resend as `CMD_NOMATCH`. If no such command is found in cmdset, give hard-coded error message.
-1. If a single command was found by the parser, the correct command object is plucked out of storage. This usually doesn't mean a re-initialization. 
-1. It is checked that the caller actually has access to the command by validating the *lockstring* of the command. If not, it is not considered as a suitable match and `CMD_NOMATCH` is triggered.
-1. If the new command is tagged as a channel-command, resend as `CMD_CHANNEL`. If no such command is found in cmdset, use hard-coded implementation.
-1. Assign several useful variables to the command instance (see previous sections).
-1. Call `at_pre_command()` on the command instance.
-1. Call `parse()` on the command instance. This is fed the remainder of the string, after the name of the command. It's intended to pre-parse the string into a form useful for the `func()` method.
-1. Call `func()` on the command instance. This is the functional body of the command, actually doing useful things.
-1. Call `at_post_command()` on the command instance.
+2. The user's Session determines the text is not some protocol-specific control sequence or OOB command, but sends it on to the command handler. 
+3. Evennia's *command handler*  analyzes the Session and grabs eventual references to Account and eventual puppeted Characters (these will be stored on the command object later). The *caller* property is set appropriately. 
+4. If input is an empty string, resend command as `CMD_NOINPUT`. If no such command is found in cmdset, ignore.
+5. If command.key matches `settings.IDLE_COMMAND`, update timers but don't do anything more.
+6. The command handler gathers the CmdSets available to *caller* at this time:
+    - The caller's own currently active CmdSet.
+    - CmdSets defined on the current account, if caller is a puppeted object.
+    - CmdSets defined on the Session itself.
+    - The active CmdSets of eventual objects in the same location (if any). This includes commands on [Exits](Objects#Exits).
+    - Sets of dynamically created *System commands* representing available [Communications](Channels).
+7. All CmdSets *of the same priority* are merged together in groups.  Grouping avoids order-dependent issues of merging multiple same-prio sets onto lower ones.
+8. All the grouped CmdSets are *merged* in reverse priority into one combined CmdSet according to each set's merge rules.
+9. Evennia's *command parser* takes the merged cmdset and matches each of its commands (using its key and aliases) against the beginning of the string entered by *caller*. This produces a set of candidates.
+10. The *cmd parser* next rates the matches by how many characters they have and how many percent matches the respective known command. Only if candidates cannot be separated will it return multiple matches.
+    - If multiple matches were returned, resend as `CMD_MULTIMATCH`. If no such command is found in cmdset, return hard-coded list of matches.
+    - If no match was found, resend as `CMD_NOMATCH`. If no such command is found in cmdset, give hard-coded error message.
+11. If a single command was found by the parser, the correct command object is plucked out of storage. This usually doesn't mean a re-initialization. 
+12. It is checked that the caller actually has access to the command by validating the *lockstring* of the command. If not, it is not considered as a suitable match and `CMD_NOMATCH` is triggered.
+13. If the new command is tagged as a channel-command, resend as `CMD_CHANNEL`. If no such command is found in cmdset, use hard-coded implementation.
+14. Assign several useful variables to the command instance (see previous sections).
+15. Call `at_pre_command()` on the command instance.
+16. Call `parse()` on the command instance. This is fed the remainder of the string, after the name of the command. It's intended to pre-parse the string into a form useful for the `func()` method.
+17. Call `func()` on the command instance. This is the functional body of the command, actually doing useful things.
+18. Call `at_post_command()` on the command instance.
 
 ## Assorted notes
 
