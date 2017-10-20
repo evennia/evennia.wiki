@@ -4,7 +4,7 @@ Evennia has an [official docker image](https://hub.docker.com/r/evennia/evennia/
 
 First, install the `docker` program so you can run the Evennia container. You can get it freely from [docker.com](https://www.docker.com/). Linux users can likely also get through their normal package manager.
 
-If you haven't already initialized a game directory, `cd` to a place where you want to create it. Then run: 
+`cd` to a place where your game dir is, or where you want to create it. Then run: 
 
     docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia
 
@@ -18,7 +18,7 @@ This is a normal shell prompt. We are in the `/usr/src/game` location inside the
 
 You can run Evennia from inside this container if you want to, it's like you are root in a little isolated Linux environment. To exit the container and all processes in there, press `Ctrl-D`. If you created a new game folder, you will find that it has appeared on-disk. 
 
-> The game folder or any new files that you created from inside the container will appear as owned by `root`. If you want to edit the files outside of the container you should to change the ownership. On Linux/Mac you do this with `chown myname:myname -R mygame`, where you replace `myname` with your username and `mygame` with whatever your game folder is named.
+> The game folder or any new files that you created from inside the container will appear as owned by `root`. If you want to edit the files outside of the container you should change the ownership. On Linux/Mac you do this with `chown myname:myname -R mygame`, where you replace `myname` with your username and `mygame` with whatever your game folder is named.
 
 ### Description of the `docker run` command
 
