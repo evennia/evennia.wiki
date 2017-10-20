@@ -11,7 +11,7 @@ First, install the `docker` program so you can run the Evennia container. You ca
 Having run this (see next section for a description of what's what), you will be at a prompt inside the docker container: 
 
 ```bash
-    evennia|docker /usr/src/game $
+evennia|docker /usr/src/game $
 ```
 
 This is a normal shell prompt. We are in the `/usr/src/game` location inside the docker container. If you had anything in the folder you started from, you should see it here (with `ls`) since we mounted the current directory to `usr/src/game` (with `-v` above). You have the `evennia` command available and can now proceed to create a new game as per the [Getting Started](Getting-Started) instructions. 
