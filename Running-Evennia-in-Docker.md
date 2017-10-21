@@ -32,10 +32,7 @@ This is what it does:
 - `-it` has to do with creating an interactive session inside the container we start.
 - `--rm` will make sure to delete the container when it shuts down. This is nice to keep things tidy on your drive. 
 - `-p 4000:4000 -p 4001:4001 -p 4005:4005` means that we *map* ports `4001`, `4002` and `4005` from inside the docker container to same-numbered ports on our host machine. These are ports for telnet, webserver and websockets. This is what allows your Evennia server to be accessed from outside the container (such as by your MUD client)!
-- `-v $PWD:/usr/src/game` mounts the current directory (*outside* the container) to the path `/usr/src/game` *inside* the container. This means that when you edit that path in the container you will actually be modifying the user. Note that in linux a shortcut for the current directory is `$PWD`. If you don't have this for your OS, you can replace this with the full path to the current directory (like `C:/Development/evennia/game`).
-
-
-
+- `-v $PWD:/usr/src/game` mounts the current directory (*outside* the container) to the path `/usr/src/game` *inside* the container. This means that when you edit that path in the container you will actually be modifying the "real" place on your hard drive. If you didn't do this, any changes would only exist inside the container and be gone if we create a new one. Note that in linux a shortcut for the current directory is `$PWD`. If you don't have this for your OS, you can replace it with the full path to the current on-disk directory (like `C:/Development/evennia/game` or wherever you want your evennia files to appear).
 
 ## Running your game as a docker image
 
