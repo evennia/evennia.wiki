@@ -4,6 +4,10 @@ Evennia has an [official docker image](https://hub.docker.com/r/evennia/evennia/
 
 First, install the `docker` program so you can run the Evennia container. You can get it freely from [docker.com](https://www.docker.com/). Linux users can likely also get it through their normal package manager.
 
+    docker pull evennia/evennia
+
+This is a good command to know. It will fetch the latest official docker image from docker hub and is how you upgrade to the latest in the future. 
+
 `cd` to a place where your game dir is, or where you want to create it. Then run: 
 
     docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia
@@ -28,7 +32,7 @@ You can run Evennia from inside this container if you want to, it's like you are
 
 This is what it does: 
 
-- `docker run ... evennia/evennia` tells us that we want to run a new container based on the `evennia/evennia` docker image. Everything in between are options for this. The `evennia/evennia` is the name of our [official docker image on the dockerhub repository](https://hub.docker.com/r/evennia/evennia/). It will be downloaded when running this, and contains everything needed to run Evennia.
+- `docker run ... evennia/evennia` tells us that we want to run a new container based on the `evennia/evennia` docker image. Everything in between are options for this. The `evennia/evennia` is the name of our [official docker image on the dockerhub repository](https://hub.docker.com/r/evennia/evennia/). If you didn't do `docker pull evennia/evennia` first, the image will be downloaded when running this, otherwise your already downloaded version will be used. It contains everything needed to run Evennia. 
 - `-it` has to do with creating an interactive session inside the container we start.
 - `--rm` will make sure to delete the container when it shuts down. This is nice to keep things tidy on your drive. 
 - `-p 4000:4000 -p 4001:4001 -p 4005:4005` means that we *map* ports `4001`, `4002` and `4005` from inside the docker container to same-numbered ports on our host machine. These are ports for telnet, webserver and websockets. This is what allows your Evennia server to be accessed from outside the container (such as by your MUD client)!
@@ -64,13 +68,34 @@ Docker images are stored centrally on your computer. You can see which ones you 
 docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v ${PWD}:/usr/src/game mydhaccount/mygame
 ```
 
+Evennia will start and you'll get output in the terminal, perfect for development. 
+
 Each time you rebuild, the latest copy of your game directory is actually copied inside the container, packaged and ready. So for deploying evennia on a server, omit the `-v` option and just give the following command:
 
 ```
-docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 mydhaccount/mygame
+docker run -it --rm -d -p 4000:4000 -p 4001:4001 -p 4005:4005 mydhaccount/mygame
 ```
 
-Your game will be downloaded from your docker-hub account and started on the server!
+Your game will be downloaded from your docker-hub account and started on the server! Here we also added the `-d` option, which starts the container in daemon mode. You can see it running with `docker ps`:
+
+```bash
+$ docker ps
+
+CONTAINER ID        IMAGE            COMMAND                  CREATED              ...
+f6d4ca9b2b22        mygame           "/bin/sh -c 'evenn..."   About a minute ago   ...
+```
+
+Note the container ID, this is how you manage the container as it runs: 
+
+```
+   docker logs f6d4ca9b2b22      # look at the STDOUT output of the container 
+                                 # (i.e. the normal server log)
+   docker logs -f f6d4ca9b2b22   # tail the log (so it updates to your scree 'live'
+   docker pause f6d4ca9b2b22     # freeze the state of the container 
+   docker unpause f6d4ca9b2b22   # start it again exactly where it were
+   docker stop f6d4ca9b2b22      # stop it (you'll need to start a new container
+                                 # with a new id with the main command above)                                
+```
 
 Once the game container is up and running, it should be accessible from clients normally. If your server environment forces you to use different ports, you can just map the normal ports differently in the command above. 
 
