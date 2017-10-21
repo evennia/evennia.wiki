@@ -2,7 +2,7 @@ Evennia has an [official docker image](https://hub.docker.com/r/evennia/evennia/
 
 ## Install Evennia through docker
 
-First, install the `docker` program so you can run the Evennia container. You can get it freely from [docker.com](https://www.docker.com/). Linux users can likely also get through their normal package manager.
+First, install the `docker` program so you can run the Evennia container. You can get it freely from [docker.com](https://www.docker.com/). Linux users can likely also get it through their normal package manager.
 
 `cd` to a place where your game dir is, or where you want to create it. Then run: 
 
