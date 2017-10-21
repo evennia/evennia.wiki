@@ -39,9 +39,12 @@ This will start Evennia as a foreground process. You can then stop it completely
 
 ## Starting Evennia fully detached
 
-Logging to the terminal is useful in development. But on a remote server you'll generally log out of the console from which you started Evennia. You might also want to close the terminal when running locally. If you need this you must either deploy Evennia as a [docker image](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker), start Evennia in a terminal multiplexer like [Screen/Tmux](https://en.wikipedia.org/wiki/Terminal_multiplexer) or simply make sure to redirect the server output to a file (this won't work on Windows): 
+Logging to the terminal is useful in development. But on a remote server you'll generally log out of the console from which you started Evennia. You might also want to close the terminal when running locally. If you need this you must either deploy Evennia as a [docker image](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker), start Evennia in a terminal multiplexer like [Screen/Tmux](https://en.wikipedia.org/wiki/Terminal_multiplexer) or simply make sure to redirect the server output to a file:
 
+    # linux/mac
     evennia start > server/logs/server.log
+    # windows
+    evennia start > server\logs\server.log
 
 If you don't, the server will work fine after closing the console but it won't come back up after a reload. 
 
