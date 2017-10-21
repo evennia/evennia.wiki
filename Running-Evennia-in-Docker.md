@@ -18,7 +18,7 @@ This is a normal shell prompt. We are in the `/usr/src/game` location inside the
 
 You can run Evennia from inside this container if you want to, it's like you are root in a little isolated Linux environment. To exit the container and all processes in there, press `Ctrl-D`. If you created a new game folder, you will find that it has appeared on-disk. 
 
-> The game folder or any new files that you created from inside the container will appear as owned by `root`. If you want to edit the files outside of the container you should change the ownership. On Linux/Mac you do this with `chown myname:myname -R mygame`, where you replace `myname` with your username and `mygame` with whatever your game folder is named.
+> The game folder or any new files that you created from inside the container will appear as owned by `root`. If you want to edit the files outside of the container you should change the ownership. On Linux/Mac you do this with `sudo chown myname:myname -R mygame`, where you replace `myname` with your username and `mygame` with whatever your game folder is named.
 
 ### Description of the `docker run` command
 
