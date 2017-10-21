@@ -54,7 +54,7 @@ FROM evennia/evennia:latest
 ENTRYPOINT evennia -i start
 ```
 
-These are instructions for building a new docker container. This one is based on the official `evennia/evennia` image, but also makes sure to start evennia when it runs (so we don't need to enter it and run commands). 
+These are instructions for building a new docker image. This one is based on the official `evennia/evennia` image, but also makes sure to start evennia when it runs (so we don't need to enter it and run commands). 
 
 To build the image:
 
@@ -66,9 +66,9 @@ To build the image:
 
 Docker images are stored centrally on your computer. You can see which ones you have available locally with `docker images`. Once built, you have a couple of options to run your game. 
 
-### Run your game for development
+### Run container from your game image for development
 
-To run the container locally for development, mount the local game directory as before: 
+To run the container based on your game image locally for development, mount the local game directory as before: 
 
 ```
 docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v $PWD:/usr/src/game mydhaccount/mygame
@@ -76,17 +76,17 @@ docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v $PWD:/usr/src/game
 
 Evennia will start and you'll get output in the terminal, perfect for development. You should be able to connect to the game with your clients normally. 
 
-### Deploy for production
+### Deploy game image for production
 
-Each time you rebuild the container as per the above instructions, the latest copy of your game directory is actually copied inside the container (at `/usr/src/game/`). If you don't mount your on-disk folder there, the internal one will be used. So for deploying evennia on a server, omit the `-v` option and just give the following command:
+Each time you rebuild the docker image as per the above instructions, the latest copy of your game directory is actually copied inside the image (at `/usr/src/game/`). If you don't mount your on-disk folder there, the internal one will be used. So for deploying evennia on a server, omit the `-v` option and just give the following command:
 
 ```
 docker run -it --rm -d -p 4000:4000 -p 4001:4001 -p 4005:4005 mydhaccount/mygame
 ```
 
-Your game will be downloaded from your docker-hub account and started on the server! If your server environment forces you to use different ports, you can just map the normal ports differently in the command above. 
+Your game will be downloaded from your docker-hub account and a new container will be built using the image and started on the server! If your server environment forces you to use different ports, you can just map the normal ports differently in the command above. 
 
-Above we added the `-d` option, which starts the container in daemon mode - you won't see any return in the console. You can see it running with `docker ps`:
+Above we added the `-d` option, which starts the container in *daemon* mode - you won't see any return in the console. You can see it running with `docker ps`:
 
 ```bash
 $ docker ps
@@ -95,17 +95,28 @@ CONTAINER ID     IMAGE       COMMAND                  CREATED              ...
 f6d4ca9b2b22     mygame      "/bin/sh -c 'evenn..."   About a minute ago   ...
 ```
 
-Note the container ID, this is how you manage the container as it runs: 
+Note the container ID, this is how you manage the container as it runs.
 
 ```
-   docker logs f6d4ca9b2b22      # look at the STDOUT output of the container 
-                                 # (i.e. the normal server log)
-   docker logs -f f6d4ca9b2b22   # tail the log (so it updates to your screen 'live')
-   docker pause f6d4ca9b2b22     # freeze the state of the container 
-   docker unpause f6d4ca9b2b22   # start it again exactly where it were
-   docker stop f6d4ca9b2b22      # stop it (you'll need to start a new container
-                                 # with a new id with the main command above)                                
+   docker logs f6d4ca9b2b22      
 ```
+Looks at the STDOUT output of the container (i.e. the normal server log)
+```
+   docker logs -f f6d4ca9b2b22   
+```
+Tail the log (so it updates to your screen 'live').
+```
+   docker pause f6d4ca9b2b22     
+```
+Suspend the state of the container. 
+```
+   docker unpause f6d4ca9b2b22   
+```
+Un-suspend it again after a pause. It will pick up exactly where it were.
+```
+   docker stop f6d4ca9b2b22      
+```
+Stop the container. To get it up again you need to use `docker run`, specifying ports etc. A new container will get a new container id to reference.
 
 ## How it Works
 
