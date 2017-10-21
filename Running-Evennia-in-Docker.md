@@ -44,6 +44,8 @@ If you run the  `docker` command given in the previous section from your game di
 
 But apart from ease of install, the primary benefit to running an Evennia-based game in a container is  to simplify its deployment into a public production environment. Most cloud-based hosting providers these days support the ability to run container-based applications. This makes deploying or updating your game as simple as building a new container image locally, pushing it to your Docker Hub account, and then pulling from Docker Hub into your AWS/Azure/other docker-enabled hosting account. The container eliminates the need to install Python, set up a virtualenv, or run pip to install dependencies.
 
+### Create your own game image 
+
 These steps assume that you have created or otherwise obtained a game directory already. First, `cd` to your game dir and create a new empty text file named `Dockerfile`. Save the following two lines into it:
 
 ```
@@ -62,27 +64,35 @@ To build the image:
 
 (don't forget the period at the end, it will use the `Dockerfile` from the current location). Here `mydhaccount` is the name of your `dockerhub` account. If you don't have a dockerhub account you can build the image locally only (name the container whatever you like in that case, like just `mygame`). 
 
-Docker images are stored centrally on your computer. You can see which ones you have available locally with `docker images`. Once built, you have a couple of options to run your game. To run the container locally for development, mount the local game directory as before: 
+Docker images are stored centrally on your computer. You can see which ones you have available locally with `docker images`. Once built, you have a couple of options to run your game. 
+
+### Run your game for development
+
+To run the container locally for development, mount the local game directory as before: 
 
 ```
-docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v ${PWD}:/usr/src/game mydhaccount/mygame
+docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v $PWD:/usr/src/game mydhaccount/mygame
 ```
 
-Evennia will start and you'll get output in the terminal, perfect for development. 
+Evennia will start and you'll get output in the terminal, perfect for development. You should be able to connect to the game with your clients normally. 
 
-Each time you rebuild, the latest copy of your game directory is actually copied inside the container, packaged and ready. So for deploying evennia on a server, omit the `-v` option and just give the following command:
+### Deploy for production
+
+Each time you rebuild the container as per the above instructions, the latest copy of your game directory is actually copied inside the container (at `/usr/src/game/`). If you don't mount your on-disk folder there, the internal one will be used. So for deploying evennia on a server, omit the `-v` option and just give the following command:
 
 ```
 docker run -it --rm -d -p 4000:4000 -p 4001:4001 -p 4005:4005 mydhaccount/mygame
 ```
 
-Your game will be downloaded from your docker-hub account and started on the server! Here we also added the `-d` option, which starts the container in daemon mode. You can see it running with `docker ps`:
+Your game will be downloaded from your docker-hub account and started on the server! If your server environment forces you to use different ports, you can just map the normal ports differently in the command above. 
+
+Above we added the `-d` option, which starts the container in daemon mode - you won't see any return in the console. You can see it running with `docker ps`:
 
 ```bash
 $ docker ps
 
-CONTAINER ID        IMAGE            COMMAND                  CREATED              ...
-f6d4ca9b2b22        mygame           "/bin/sh -c 'evenn..."   About a minute ago   ...
+CONTAINER ID     IMAGE       COMMAND                  CREATED              ...
+f6d4ca9b2b22     mygame      "/bin/sh -c 'evenn..."   About a minute ago   ...
 ```
 
 Note the container ID, this is how you manage the container as it runs: 
@@ -90,14 +100,12 @@ Note the container ID, this is how you manage the container as it runs:
 ```
    docker logs f6d4ca9b2b22      # look at the STDOUT output of the container 
                                  # (i.e. the normal server log)
-   docker logs -f f6d4ca9b2b22   # tail the log (so it updates to your scree 'live'
+   docker logs -f f6d4ca9b2b22   # tail the log (so it updates to your screen 'live')
    docker pause f6d4ca9b2b22     # freeze the state of the container 
    docker unpause f6d4ca9b2b22   # start it again exactly where it were
    docker stop f6d4ca9b2b22      # stop it (you'll need to start a new container
                                  # with a new id with the main command above)                                
 ```
-
-Once the game container is up and running, it should be accessible from clients normally. If your server environment forces you to use different ports, you can just map the normal ports differently in the command above. 
 
 ## How it Works
 
