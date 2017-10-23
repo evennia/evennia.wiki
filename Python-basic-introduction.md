@@ -142,7 +142,7 @@ In the second statement we access the module path we imported (`world.test`) and
 
 ### More about ourselves
 
-Let's learn some more about this `me` thing that we are passing around all over the place (also note that `self` is an alias for `me` and is exactly the same thing). In the following we assume that we named our superuser Character "Christine". 
+Let's learn some more about this `me` thing that we are passing around all over the place (also note that while we are using the `@py` command (only), `self` is an alias for `me` and is exactly the same thing). In the following we assume that we named our superuser Character "Christine". 
 
 ```python
 > @py me
@@ -160,11 +160,13 @@ These returns look the same at first glance.
     <type unicode>
 ```
  
-The `type` function is, like `print`, another in-built function in Python. It tells us that we (`me`) are of the *class* `typeclasses.characters.Character`. Meanwhile `me.key` is a *property* on us, a [unicode](https://sv.wikipedia.org/wiki/Unicode) object (that is, a string). It holds the name of this object.
+The `type` function is, like `print`, another in-built function in Python. It tells us that we (`me`) are of the *class* `typeclasses.characters.Character`. Meanwhile `me.key` is a *property* on us, a [unicode](https://sv.wikipedia.org/wiki/Unicode) object (that is, a string). It holds the name of this object. 
 
-A class is like a factory or blueprint. The actual Python code describing an object is in its class - you then create an *instance* of this class and make that instance unique and individual. Our in-game persona is represented by an instance named `MyCharacter`. 
+> When you do `@py me`, the `me` is defined in such a way that it will use its `.key` property to represent itself. That is why the result is the same as when doing `@py me.key`. 
 
-The name 'typeclasses.characters.Character' is not an arbitrary name. It exactly describes where to find the python code describing this class. Python treats source code files on your hard drive (known as *modules*) as well as folders (known as *packages*) as objects that you access with the `.` operator. It starts looking at a place that Evennia has set up for you - namely the root of your own game directory. 
+A *class* is like a "factory" or blueprint. The actual Python code describing an object is in its class - you then create an *instance* of this class and make that instance unique and individual. Our in-game persona is represented by an instance named `MyCharacter`. `tommy = MyCharacter()` creates a new *instance* of the `MyCharacter` class. This is an important concept in *object oriented programming*. You are wise to [familiarize yourself with it](https://en.wikipedia.org/wiki/Class-based_programming) a little. 
+
+The string 'typeclasses.characters.Character' we got from the `type()` function is not arbitrary. As mentioned in earlier sections it exactly describes where to find the python code describing this class. Python treats source code files on your hard drive (known as *modules*) as well as folders (known as *packages*) as objects that you access with the `.` operator. It starts looking at a place that Evennia has set up for you - namely the root of your own game directory. 
 
 Open and look at your game folder (named `mygame` if you exactly followed the Getting Started instructions) in a file editor or in a new terminal/console. Locate the file `mygame/typeclasses/characters.py`
 
@@ -189,19 +191,16 @@ class Character(DefaultCharacter):
     pass
 ```
 
-While we have so far only been entering single lines of Python in `@py`, this is an example of full, multi-line Python code. Those triple-quoted strings are used for strings that have line breaks in them. When they appear on their own like this, at the top of a python module, class or similar they are called *doc strings*. Doc strings are used for producing online help. By contrast, a line starting with `#` is a *comment* that is ignored completely by Python. 
+Similarly to the little `hello.py` we did before, this is an example of full, multi-line Python code. Those triple-quoted strings are used for strings that have line breaks in them. When they appear on their own like this, at the top of a python module, class or similar they are called *doc strings*. Doc strings are read by Python and is used for producing online help about the function/method/class/module. By contrast, a line starting with `#` is a *comment*. It is ignored completely by Python and is only useful to help guide the human eye.
 
+The line 
 
+```python
+    class Character(DefaultCharacter):
+```
 
-
-
-It's important to remember that `self` is *not* standard Python! It is only available because that's how the `@py` command is designed (It is very convenient though). The
-
+ which means that the class `Character` is a *child* of the class `DefaultCharacter`. This is called *inheritance* and is a fundamental concept of *object-oriented programming*. It is very important to understand objects 
 
 
 ### Greeting the room
 
-
-### Understanding Errors
-
-Python is very good at creating informative error messages, called *tracebacks*. 
