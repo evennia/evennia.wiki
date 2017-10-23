@@ -199,8 +199,63 @@ The line
     class Character(DefaultCharacter):
 ```
 
- which means that the class `Character` is a *child* of the class `DefaultCharacter`. This is called *inheritance* and is a fundamental concept of *object-oriented programming*. It is very important to understand objects 
+ which means that the class `Character` is a *child* of the class `DefaultCharacter`. This is called *inheritance* and is a fundamental concept of *object-oriented programming*. Note that the only piece of code in the class (except the doc string) is `pass`. The `pass` literally means "do nothing". It's a filler statement. But you can log in and use Characters just fine out of the box. Where's all the code? 
 
+The answer is that the code is in the parent, in `DefaultCharacter`. Since our child, `Character` is empty, its functionality is *exactly identical* to that of its parent. However, the moment we add new things to Character, these will take precedence. And we add something that already existed in the parent, our child-version will *override* the version in the parent. This is very practical: It means that we can let the parent do the heavy lifting and only tweak the things we want to change. It also means that we could easily have many different Character classes, all inheriting from `DefaultCharacter` but changing different things. And those can in turn also have children ...
 
-### Greeting the room
+### Diving into the evennia library
+
+Let's tweak `Character` a little. Right now we don't what what `DefaultCharacter` does though. Without knowing that we don't know what to override. At the top of the file you find 
+
+```python
+from evennia import DefaultCharacter
+```
+
+This is an `import` statement again, but on a different form. `from ... import ...` is very commonly used and allows you to precicely dip into a module to extract just the component you need to use. In this case we head into the `evennia` package to get `DefaultCharacter`. 
+
+Where is `evennia`? To find it you need to go to the `evennia` folder (repository) you originally cloned from us. This is how it looks:
+
+```
+evennia/
+   bin/
+   CHANGELOG.txt
+   ...
+   evennia/ 
+   ...
+```
+There are lots of things in there. There are some docs but most of those have to do with the distribution of Evennia and does not concern us right now. The second `evennia` subfolder is what we are looking for. *This* is what you are accessing when you do `from evennia import ...`. The exact layout of the Evennia library [is covered by our directory overview](https://github.com/evennia/evennia/wiki/Directory-Overview#evennia-library-layout). You can also explore it [online on github](https://github.com/evennia/evennia/tree/master/evennia).
+
+The structure of the library directly reflects how you import from it. 
+
+- To import [the text justify function](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L181) from `evennia/utils/utils.py` you would do `from evennia.utils.utils import justify`.
+- You could also do `from evennia.utils import utils`. In code you would then have to write `utils.justify` to get to the functionality of `justify`. 
+- Finally you could also do `import evennia` and then enter the full `evennia.utils.utils.justify` every time you want to use it. Using `from` is usually easier. 
+
+There is one remaining thing to note. Remember that we did `from evennia import DefaultCharacter` before? But if we look at the contents of the `evennia` folder, there is no `DefaultCharacter` anywhere! This is because Evennia gives a large number of optional "shortcuts", known as [the "flat" API](https://github.com/evennia/evennia/wiki/Evennia-API). The intention is to make it easier to remember where to find stuff. The flat API is defined in that weirdly named `__init__.py` file. This file just basically imports useful things from all over Evennia so you can more easily find them in one place. 
+
+We could [just look at the documenation](https://github.com/evennia/evennia/wiki/evennia#typeclasses) to find out where we can look at our `DefaultCharacter` parent. But for practice, let's figure it out. Here is where `DefaultCharacter` [is imported from](https://github.com/evennia/evennia/blob/master/evennia/__init__.py#L137) inside `__init__.py`:
+
+```python
+from .objects.objects import DefaultCharacter
+```
+
+The period at the start means that it imports beginning from the same location this module sits(i.e. the `evennia` folder). The full python-path accessible from the outside is thus `evennia.objects.objects.DefaultCharacter`. So to import this into our game it'd be perfectly valid to do  
+
+```python
+from evennia.objects.objects import DefaultCharacter
+```
+
+Using 
+
+```python
+from evennia import DefaultCharacter
+``` 
+
+is the same thing, just a little easier to remember. 
+
+> To access the shortcuts of the flat API you *must* use `from evennia import ...`. Using something like `import evennia.DefaultCharacter` will not work. 
+
+### Let the child outgrow its parent
+
+Now open [evennia/objects/objects.py](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py) and find the `DefaultCharacter` class. It's quite a bit down in this module so you might want to search using your editor's search function. 
 
