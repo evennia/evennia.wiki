@@ -58,7 +58,7 @@ necessary to easily be able to delete connections on the fly).
 -------------------
 
 ## ChannelDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L613)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L612)]
 
 
  > This is the basis of a comm channel, only implementing
@@ -241,7 +241,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Msg.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L131)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L130)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -259,7 +259,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### Msg.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L350)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L349)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False)
@@ -277,7 +277,7 @@ access(self, accessing_obj, access_type="read", default=False)
  - **result** (bool):  If access was granted or not.
 
 ### Msg.remove_receiver
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L263)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L262)]
 
 ```python
 remove_receiver(self, receivers)
@@ -290,7 +290,7 @@ remove_receiver(self, receivers)
  - **receivers** (Account, Object, Script, Channel or list):  Receiver to remove.
 
 ### Msg.remove_sender
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L196)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L195)]
 
 ```python
 remove_sender(self, senders)
@@ -307,7 +307,7 @@ remove_sender(self, senders)
 -------------------
 
 ## SubscriptionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L469)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L468)]
 
 
  > This handler manages subscriptions to the
@@ -317,7 +317,7 @@ remove_sender(self, senders)
 
 
 ### SubscriptionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L476)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L475)]
 
 ```python
 __init__(self, obj)
@@ -334,7 +334,7 @@ __init__(self, obj)
 
 
 ### SubscriptionHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L511)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L510)]
 
 ```python
 add(self, entity)
@@ -353,7 +353,7 @@ No access-checking is done here, this must have
   no hooks will be called.
 
 ### SubscriptionHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L562)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L561)]
 
 ```python
 all(self)
@@ -367,7 +367,7 @@ all(self)
   may be a mix of Accounts and Objects!
 
 ### SubscriptionHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L603)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L602)]
 
 ```python
 clear(self)
@@ -377,7 +377,7 @@ clear(self)
  > Remove all subscribers from channel.
 
 ### SubscriptionHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L562)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L561)]
 
 ```python
 all(self)
@@ -391,7 +391,7 @@ all(self)
   may be a mix of Accounts and Objects!
 
 ### SubscriptionHandler.has
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L493)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L492)]
 
 ```python
 has(self, entity)
@@ -410,7 +410,7 @@ has(self, entity)
   subscriber.
 
 ### SubscriptionHandler.online
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L576)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L575)]
 
 ```python
 online(self)
@@ -423,7 +423,7 @@ online(self)
   are puppeted by an online account.
 
 ### SubscriptionHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L539)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L538)]
 
 ```python
 remove(self, entity)
@@ -441,7 +441,7 @@ remove(self, entity)
 -------------------
 
 ## TempMsg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L373)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L372)]
 
 
  > This is a non-persistent object for sending temporary messages
@@ -451,7 +451,7 @@ remove(self, entity)
 
 
 ### TempMsg.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L381)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L380)]
 
 ```python
 __init__(self, senders=None, receivers=None, channels=None, message="", \
@@ -478,7 +478,7 @@ __init__(self, senders=None, receivers=None, channels=None, message="", \
  *Handler*
 
 ### TempMsg.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L446)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L445)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False)
@@ -496,7 +496,7 @@ access(self, accessing_obj, access_type="read", default=False)
  - **result** (bool):  If access was granted or not.
 
 ### TempMsg.remove_receiver
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L432)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L431)]
 
 ```python
 remove_receiver(self, receiver)
@@ -509,7 +509,7 @@ remove_receiver(self, receiver)
  - **receiver** (Object, Account, Channel, str or list):  Receivers to remove.
 
 ### TempMsg.remove_sender
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L418)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L417)]
 
 ```python
 remove_sender(self, sender)

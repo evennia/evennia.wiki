@@ -573,7 +573,7 @@ get_evennia_version()
 
 
 ### get_game_dir_path
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1849)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1864)]
 
 ```python
 get_game_dir_path()
@@ -1271,7 +1271,7 @@ wrap(text, width=78, indent=0)
 -------------------
 
 ## LimitedSizeOrderedDict
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1809)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1813)]
 
 
  > This dictionary subclass is both ordered and limited to a maximum
@@ -1281,7 +1281,7 @@ wrap(text, width=78, indent=0)
 
 
 ### LimitedSizeOrderedDict.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1817)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1821)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1302,7 +1302,7 @@ __init__(self, *args, **kwargs)
 
 
 ### LimitedSizeOrderedDict.update
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1859)]
 
 ```python
 update(self, *args, **kwargs)

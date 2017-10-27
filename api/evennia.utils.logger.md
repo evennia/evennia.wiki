@@ -271,7 +271,7 @@ timeformat(when=None)
 
 
 ### EvenniaLogFile.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/python/logfile.py#L159)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/twisted/python/logfile.py#L156)]
 
 ```python
 __init__(self, name, directory, rotateLength=1000000, defaultMode=None, \

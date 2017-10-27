@@ -615,7 +615,7 @@ Same keywords as per `EvTable.__init__`. Will be applied
 to the new header's cells.
 
 ### EvTable.add_row
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1455)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1461)]
 
 ```python
 add_row(self, *args, **kwargs)
@@ -640,7 +640,7 @@ add_row(self, *args, **kwargs)
 Other keywords are as per `EvCell.__init__`.
 
 ### EvTable.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1554)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1560)]
 
 ```python
 get(self)
@@ -653,7 +653,7 @@ get(self)
  - **table_lines** (list):  The lines of the table, in order.
 
 ### EvTable.reformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1506)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1512)]
 
 ```python
 reformat(self, **kwargs)
@@ -666,7 +666,7 @@ reformat(self, **kwargs)
   Table options as per `EvTable.__init__`.
 
 ### EvTable.reformat_column
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1534)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1540)]
 
 ```python
 reformat_column(self, index, **kwargs)

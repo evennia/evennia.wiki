@@ -882,7 +882,7 @@ unpause(self, manual_unpause=True)
 
 
 ### ExtendedLoopingCall.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/internet/task.py#L68)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/twisted/internet/task.py#L68)]
 
 ```python
 __init__(self, f, *a, **kw)

@@ -415,7 +415,7 @@ e.g.  to customize error messages in a central location or
 create other effects based on the access result.
 
 ### DefaultAccount.at_account_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L575)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L576)]
 
 ```python
 at_account_creation(self)
@@ -523,7 +523,7 @@ at_init(self)
  > reload.
 
 ### DefaultAccount.at_look
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L851)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L879)]
 
 ```python
 at_look(self, target=None, session=None, **kwargs)
@@ -544,33 +544,61 @@ at_look(self, target=None, session=None, **kwargs)
  - **look_string** (str):  A prepared look string, ready to send
   off to any recipient (usually to ourselves)
 
-### DefaultAccount.at_message_receive
+### DefaultAccount.at_msg_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L813)]
 
 ```python
-at_message_receive(self, message, from_obj=None, **kwargs)
+at_msg_receive(self, text=None, from_obj=None, **kwargs)
 ```
 
 
- > This is currently unused.
+ > This hook is called whenever someone sends a message to this
+ > object using the `msg` method.
+
+ > Note that from_obj may be None if the sender did not include
+ > itself as an argument to the obj.msg() call - so you have to
+ > check for this. .
+
+ > Consider this a pre-processing method before msg is passed on
+ > to the user session. If this method returns False, the msg
+ > will not be passed on.
 
 #### Args:
-  **kwargs (dict): Arbitrary, optional arguments for users
-  overriding the call (unused by default).
+ - **text** (str, optional):  The message received.
+ - **from_obj** (any, optional):  The object sending the message.
 
-### DefaultAccount.at_message_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L824)]
+#### Kwargs:
+This includes any keywords sent to the `msg` method.
+
+#### Returns:
+ - **receive** (bool):  If this message should be received.
+
+#### Notes:
+If this method returns False, the `msg` operation
+will abort without sending the message.
+
+### DefaultAccount.at_msg_send
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L843)]
 
 ```python
-at_message_send(self, message, to_object, **kwargs)
+at_msg_send(self, text=None, to_obj=None, **kwargs)
 ```
 
 
- > This is currently unused.
+ > This is a hook that is called when *this* object sends a
+ > message to another object with `obj.msg(text, to_obj=obj)`.
 
 #### Args:
-  **kwargs (dict): Arbitrary, optional arguments for users
-  overriding the call (unused by default).
+ - **text** (str, optional):  Text to send.
+ - **to_obj** (any, optional):  The object to send to.
+
+#### Kwargs:
+Keywords passed from msg()
+
+#### Notes:
+Since this method is executed by `from_obj`, if no `from_obj`
+was passed to `DefaultCharacter.msg` this hook will never
+get called.
 
 ### DefaultAccount.at_post_disconnect
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L798)]
@@ -627,7 +655,7 @@ at_pre_login(self, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultAccount.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L835)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L863)]
 
 ```python
 at_server_reload(self)
@@ -640,7 +668,7 @@ at_server_reload(self)
  > to do it.
 
 ### DefaultAccount.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L872)]
 
 ```python
 at_server_shutdown(self)
@@ -864,7 +892,7 @@ RuntimeError With message about error.
 -------------------
 
 ## DefaultGuest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L929)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L957)]
 
 
  > This class is used for guest logins. Unlike Accounts, Guests and
@@ -1081,7 +1109,7 @@ e.g.  to customize error messages in a central location or
 create other effects based on the access result.
 
 ### DefaultGuest.at_account_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L575)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L576)]
 
 ```python
 at_account_creation(self)
@@ -1189,7 +1217,7 @@ at_init(self)
  > reload.
 
 ### DefaultGuest.at_look
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L851)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L879)]
 
 ```python
 at_look(self, target=None, session=None, **kwargs)
@@ -1210,36 +1238,64 @@ at_look(self, target=None, session=None, **kwargs)
  - **look_string** (str):  A prepared look string, ready to send
   off to any recipient (usually to ourselves)
 
-### DefaultGuest.at_message_receive
+### DefaultGuest.at_msg_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L813)]
 
 ```python
-at_message_receive(self, message, from_obj=None, **kwargs)
+at_msg_receive(self, text=None, from_obj=None, **kwargs)
 ```
 
 
- > This is currently unused.
+ > This hook is called whenever someone sends a message to this
+ > object using the `msg` method.
+
+ > Note that from_obj may be None if the sender did not include
+ > itself as an argument to the obj.msg() call - so you have to
+ > check for this. .
+
+ > Consider this a pre-processing method before msg is passed on
+ > to the user session. If this method returns False, the msg
+ > will not be passed on.
 
 #### Args:
-  **kwargs (dict): Arbitrary, optional arguments for users
-  overriding the call (unused by default).
+ - **text** (str, optional):  The message received.
+ - **from_obj** (any, optional):  The object sending the message.
 
-### DefaultGuest.at_message_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L824)]
+#### Kwargs:
+This includes any keywords sent to the `msg` method.
+
+#### Returns:
+ - **receive** (bool):  If this message should be received.
+
+#### Notes:
+If this method returns False, the `msg` operation
+will abort without sending the message.
+
+### DefaultGuest.at_msg_send
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L843)]
 
 ```python
-at_message_send(self, message, to_object, **kwargs)
+at_msg_send(self, text=None, to_obj=None, **kwargs)
 ```
 
 
- > This is currently unused.
+ > This is a hook that is called when *this* object sends a
+ > message to another object with `obj.msg(text, to_obj=obj)`.
 
 #### Args:
-  **kwargs (dict): Arbitrary, optional arguments for users
-  overriding the call (unused by default).
+ - **text** (str, optional):  Text to send.
+ - **to_obj** (any, optional):  The object to send to.
+
+#### Kwargs:
+Keywords passed from msg()
+
+#### Notes:
+Since this method is executed by `from_obj`, if no `from_obj`
+was passed to `DefaultCharacter.msg` this hook will never
+get called.
 
 ### DefaultGuest.at_post_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L961)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L989)]
 
 ```python
 at_post_disconnect(self, **kwargs)
@@ -1253,7 +1309,7 @@ at_post_disconnect(self, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultGuest.at_post_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L935)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L963)]
 
 ```python
 at_post_login(self, session=None, **kwargs)
@@ -1284,7 +1340,7 @@ at_pre_login(self, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultGuest.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L835)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L863)]
 
 ```python
 at_server_reload(self)
@@ -1297,7 +1353,7 @@ at_server_reload(self)
  > to do it.
 
 ### DefaultGuest.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L949)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L977)]
 
 ```python
 at_server_shutdown(self)

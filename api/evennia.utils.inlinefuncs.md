@@ -139,7 +139,7 @@ crop(*args, **kwargs)
 
 
 ### initialize_nick_templates
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L404)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L411)]
 
 ```python
 initialize_nick_templates(in_template, out_template)
@@ -188,7 +188,7 @@ pad(*args, **kwargs)
 
 
 ### parse_inlinefunc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L253)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L260)]
 
 ```python
 parse_inlinefunc(string, strip=False, **kwargs)
@@ -208,7 +208,7 @@ parse_inlinefunc(string, strip=False, **kwargs)
 
 
 ### parse_nick_template
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L441)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L448)]
 
 ```python
 parse_nick_template(string, template_regex, outtemplate)
@@ -230,7 +230,7 @@ parse_nick_template(string, template_regex, outtemplate)
 -------------------
 
 ## InlinefuncError
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L249)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L256)]
 
 
 
@@ -246,7 +246,7 @@ parse_nick_template(string, template_regex, outtemplate)
 -------------------
 
 ## NickTemplateInvalid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L400)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L407)]
 
 
 
@@ -295,7 +295,7 @@ __init__(self, *args, **kwargs)
 
 
 ### ParseStack.append
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L233)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L240)]
 
 ```python
 append(self, item)
