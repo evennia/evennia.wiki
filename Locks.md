@@ -37,8 +37,8 @@ Here are some examples of lock strings (not including the quotes):
 ```python
      delete:id(34)   # only allow obj #34 to delete
      edit:all()      # let everyone edit 
-     # only those who are not "very_weak" or are Wizards may pick this up
-     get: not attr(very_weak) or perm(Wizards) 
+     # only those who are not "very_weak" or are Admins may pick this up
+     get: not attr(very_weak) or perm(Admin) 
 ```
 
 Formally, a lockstring has the following syntax: 
@@ -53,7 +53,7 @@ So, a lockstring consists of the type of restriction (the `access_type`), a colo
 
 You can create several lock types one after the other by separating them with a semicolon (`;`) in the lockstring. The string below yields the same result as the previous example: 
 
-    delete:id(34);edit:all();get: not attr(very_weak) or perm(Wizard) 
+    delete:id(34);edit:all();get: not attr(very_weak) or perm(Admin) 
 
 
 ### Valid access_types
@@ -138,8 +138,8 @@ Sometimes you don't really need to look up a certain lock, you just want to chec
 
 ```python
      # inside command definition
-     if not self.caller.locks.check_lockstring(self.caller, "dummy:perm(Wizards)"):
-         self.caller.msg("You must be Wizard or higher to do this!")
+     if not self.caller.locks.check_lockstring(self.caller, "dummy:perm(Admin)"):
+         self.caller.msg("You must be an Admin or higher to do this!")
          return
 ```
 
@@ -179,15 +179,19 @@ All new accounts are given a default set of permissions defined by `settings.PER
 
 Selected permission strings can be organized in a *permission hierarchy* by editing the tuple `settings.PERMISSION_HIERARCHY`.  Evennia's default permission hierarchy is as follows:
 
-     Immortals        # like superuser but affected by locks
-     Wizards          # can administrate accounts
-     Builders         # can edit the world
-     AccountHelpers    # can edit help files
-     Accounts          # can chat and send tells (default level)
+     Developer        # like superuser but affected by locks
+     Admin            # can administrate accounts
+     Builder          # can edit the world
+     Helper           # can edit help files
+     Player           # can chat and send tells (default level)
 
-The main use of this is that if you use the lock function `perm()` mentioned above, a lock check for a particular permission in the hierarchy will *also* grant access to those with *higher* hierarchy access. So if you have the permission "Wizards" you will also pass a lock defined as `perm(Builders)` or any of those levels below "Wizards". 
+(Also the plural form works, so you could use `Developers` etc too). 
 
-When doing an access check from an [Object](Objects) or Character, the `perm()` lock function will always first use the permissions of any Account connected to that Object before checking for permissions on the Object. In the case of hierarchical permissions (Wizards, Builders etc), the Account permission will always be used (this stops an Account from escalating their permission by puppeting a high-level Character).  If the permission looked for is not in the hierarchy, an exact match is required, first on the Account and if not found there (or if no Account is connected), then on the Object itself. 
+> There is also a `Guest` level below `Player` that is only active if `settings.GUEST_ENABLED` is set. This is never part of `settings.PERMISSION_HIERARCHY`.
+
+The main use of this is that if you use the lock function `perm()` mentioned above, a lock check for a particular permission in the hierarchy will *also* grant access to those with *higher* hierarchy access. So if you have the permission "Admin" you will also pass a lock defined as `perm(Builder)` or any of those levels below "Admin". 
+
+When doing an access check from an [Object](Objects) or Character, the `perm()` lock function will always first use the permissions of any Account connected to that Object before checking for permissions on the Object. In the case of hierarchical permissions (Admins, Builders etc), the Account permission will always be used (this stops an Account from escalating their permission by puppeting a high-level Character).  If the permission looked for is not in the hierarchy, an exact match is required, first on the Account and if not found there (or if no Account is connected), then on the Object itself. 
 
 Here is how you use `@perm` to give an account more permissions: 
 
@@ -219,7 +223,7 @@ And one example of a puppet with a connected account:
 
 ## Superusers
 
-There is normally only one *superuser* account and that is the one first created when starting Evennia (User #1). This is sometimes known as the "Owner" or "God" user.  A superuser has more than full access - it completely *bypasses* all locks so no checks are even run. This allows for the superuser to always have access to everything in an emergency. But it also hides any eventual errors you might have made in your lock definitions. So when trying out game systems you should either use quelling (see below) or make a second Immortal-level character so your locks get tested correctly.
+There is normally only one *superuser* account and that is the one first created when starting Evennia (User #1). This is sometimes known as the "Owner" or "God" user.  A superuser has more than full access - it completely *bypasses* all locks so no checks are even run. This allows for the superuser to always have access to everything in an emergency. But it also hides any eventual errors you might have made in your lock definitions. So when trying out game systems you should either use quelling (see below) or make a second Developer-level character so your locks get tested correctly.
 
 ## Quelling
 
@@ -246,11 +250,11 @@ Evennia's command handler looks for a lock of type `cmd` to determine if a user 
 
 ```python
     dbref = caller.id
-    lockstring = "control:id(%s);examine:perm(Builders);delete:id(%s) or perm(Wizards);get:all()" % (dbref, dbref)
+    lockstring = "control:id(%s);examine:perm(Builders);delete:id(%s) or perm(Admin);get:all()" % (dbref, dbref)
     new_obj.locks.add(lockstring)
 ```
 
-This is how the `@create` command sets up new objects. In sequence, this permission string sets the owner of this object be the creator (the one  running `@create`). Builders may examine the object whereas only Wizards and the creator may delete it. Everyone can pick it up.
+This is how the `@create` command sets up new objects. In sequence, this permission string sets the owner of this object be the creator (the one  running `@create`). Builders may examine the object whereas only Admins and the creator may delete it. Everyone can pick it up.
 
 ## A complete example of setting locks on an object
 
