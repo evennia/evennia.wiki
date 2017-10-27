@@ -626,6 +626,18 @@ called “upstream”:
     cd evennia
     git remote add upstream https://github.com/evennia/evennia.git
 
+If you also want to access Evennia’s ``develop`` branch (the bleeding
+edge development branch) do the following:
+
+::
+
+    git fetch upstream develop
+    git checkout develop
+
+You should now have the upstream branch available locally. You can use
+this instead of ``master`` below if you are contributing new features
+rather than bug fixes.
+
 Working with your fork
 ----------------------
 
@@ -685,9 +697,8 @@ Pull the latest changes from upstream:
     git pull upstream master
 
 This should sync your local master branch with upstream Evennia’s master
-branch (where our development happens). Now we go back to our own
-work-branch (let’s say it’s still called “myfixes”) and *merge* the
-updated master into our branch.
+branch. Now we go back to our own work-branch (let’s say it’s still
+called “myfixes”) and *merge* the updated master into our branch.
 
 ::
 

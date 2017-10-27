@@ -1,7 +1,7 @@
 Screenshot
 ==========
 
-| |screenshot of Evennia|
+| |evennia\_screenshot2017|
 | *(right-click and choose your browser’s equivalent of “view image” to
   see it full size)*
 
@@ -10,10 +10,10 @@ MUD server. In the bottom window we can see the log messages from the
 running server.
 
 In the top left window we see the default website of our new game
-displayed in a web browser. Evennia contains its own webserver to serve
-this page. The default site shows some brief info about the database.
-From here you can also reach Django’s *admin interface* for editing the
-database online.
+displayed in a web browser (it has shrunk to accomodate the smaller
+screen). Evennia contains its own webserver to serve this page. The
+default site shows some brief info about the database. From here you can
+also reach Django’s *admin interface* for editing the database online.
 
 To the upper right is the included web-browser client showing a
 connection to the server on port 4001. This allows users to access the
@@ -26,5 +26,5 @@ on port 4000.
 .. _install: Getting-Started.html
 .. _Mudlet: http://www.mudlet.org
 
-.. |screenshot of Evennia| image:: https://raw.githubusercontent.com/wiki/evennia/evennia/images/evennia_screenshot3.png
+.. |evennia\_screenshot2017| image:: https://user-images.githubusercontent.com/294267/30773728-ea45afb6-a076-11e7-8820-49be2168a6b8.png
 

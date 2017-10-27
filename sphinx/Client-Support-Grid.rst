@@ -51,8 +51,13 @@ Client Grid
 |                          |               | line on Enter  |
 |                          |               | press.         |
 |                          |               | `Mudlet`_ \|   |
-|                          |               | 3.0+ \| No     |
+|                          |               | 3.4+ \| No     |
 |                          |               | known issues.  |
+|                          |               | Some older     |
+|                          |               | versions       |
+|                          |               | showed <> as   |
+|                          |               | html under     |
+|                          |               | MXP.           |
 |                          |               | `SimpleMU`_\ ( |
 |                          |               | Win)           |
 |                          |               | \| full \|     |
@@ -70,7 +75,9 @@ Client Grid
 |                          |               | 0.0.1 \| Can’t |
 |                          |               | handle any     |
 |                          |               | telnet         |
-|                          |               | handshakes     |
+|                          |               | handshakes.    |
+|                          |               | Not            |
+|                          |               | recommended.   |
 |                          |               | `BeipMU`_\ (Wi |
 |                          |               | n)             |
 |                          |               | \| 3.0.255 \|  |

@@ -139,7 +139,7 @@ corresponding values:
    custom methods or handlers on the object. The execution environment
    has access to ``evennia`` for the main library and ``obj`` to access
    the just created object. Note that ``exec`` is only available to
-   users of ``@spawn`` with the permission *Immortals* - the execution
+   users of ``@spawn`` with the permission *Developers* - the execution
    of arbitrary python code would be a severe security issue to allow
    for regular users.
 -  any other keywords are interpreted as `Attributes`_ and their values.

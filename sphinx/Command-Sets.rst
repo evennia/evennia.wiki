@@ -11,7 +11,7 @@ number of different command sets. Storing Command classes in a command
 set is the *only* way to make the commands available to use in your
 game.
 
-When storing a CmdSet on an object, will you make the commands in that
+When storing a CmdSet on an object, you will make the commands in that
 command set available to the object. An example is the default command
 set stored on new Characters. This command set contains all the useful
 commands, from ``look`` and ``inventory`` to ``@dig`` and ``@reload``
@@ -19,7 +19,7 @@ commands, from ``look`` and ``inventory`` to ``@dig`` and ``@reload``
 separate topic).
 
 When an account enters a command, cmdsets from the Account, Character,
-its location and elsewhere are pulled together into a *merge stack*.
+its location, and elsewhere are pulled together into a *merge stack*.
 This stack is merged together in a specific order to create a single
 “merged” cmdset, representing the pool of commands available at that
 very moment.
@@ -30,12 +30,13 @@ set would be visible to players in the room with the window, allowing
 them to use those commands only there. You could imagine all sorts of
 clever uses of this, like a ``Television`` object which had multiple
 commands for looking at it, switching channels and so on. The tutorial
-world coming with Evennia showcases a dark room that replaces certain
-critical commands with its on versions because the Character cannot see.
+world included with Evennia showcases a dark room that replaces certain
+critical commands with its own versions because the Character cannot
+see.
 
-If you want a quick start into defining your first commands and use them
-with command sets, you can head over to the `Adding Command Tutorial`_
-which steps through things without the explanations.
+If you want a quick start into defining your first commands and using
+them with command sets, you can head over to the `Adding Command
+Tutorial`_ which steps through things without the explanations.
 
 Defining Command Sets
 ---------------------
@@ -104,19 +105,19 @@ server, or you run
 
     @py self.cmdset.delete('commands.mycmdset.MyCmdSet')
 
-Above a specific Cmdset class is removed. Calling ``delete`` without
-arguments will remove the latest added cmdset.
+In the example above, a specific Cmdset class is removed. Calling
+``delete`` without arguments will remove the latest added cmdset.
 
-    Note: Command sets added using ``cmdset.add`` are by default *not*
+    Note: Command sets added using ``cmdset.add`` are, by default, *not*
     persistent in the database.
 
-If you want the cmdset to survive a reload, you can do
+If you want the cmdset to survive a reload, you can do:
 
 ::
 
     @py self.cmdset.add(commands.mycmdset.MyCmdSet, permanent=True)
 
-or you could add the cmdset as the *default* cmdset:
+Or you could add the cmdset as the *default* cmdset:
 
 ::
 
@@ -138,24 +139,26 @@ your objects by using ``self.cmdset.add()`` or
     `Commands`_). If any overlap exists, two commands are considered
     identical. Adding a Command to a command set that already has an
     identical command will *replace* the previous command. This is very
-    important in order to easily overload default Evennia commands with
-    your own, but you need be aware of this or you may accidentally
-    “hide” your own command in your command set because you add a new
-    one that happen to have a matching alias.
+    important. You must take this behavior into account when attempting
+    to overload any default Evennia commands with your own. Otherwise,
+    you may accidentally “hide” your own command in your command set
+    when adding a new one that has a matching alias.
 
-Properties on command sets
+Properties on Command Sets
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-There are a few extra flags one can set on CmdSets in order to modify
-how they work. All are optional and will be set to defaults otherwise.
-Since many of these relate to *merging* cmdsets you might want to read
-up on `next section`_ for some of these to make sense.
+There are several extra flags that you can set on CmdSets in order to
+modify how they work. All are optional and will be set to defaults
+otherwise. Since many of these relate to *merging* cmdsets, you might
+want to read the `Adding and Merging Command Sets`_ section for some of
+these to make sense.
 
--  ``key`` (string) - an identifier for the cmdset. This is optional but
-   should be unique; it is used for display in lists but also to
+-  ``key`` (string) - an identifier for the cmdset. This is optional,
+   but should be unique. It is used for display in lists, but also to
    identify special merging behaviours using the ``key_mergetype``
-   dictionary below. - ``mergetype`` (string) - one of “*Union*”,
-   “*Intersect*”, “*Replace*” or “*Remove*”.
+   dictionary below. - ``mergetype`` (string) - allows for one of the
+   following string values: “*Union*”, “*Intersect*”, “*Replace*”, or
+   “*Remove*”.
 -  ``priority`` (int) - This defines the merge order of the merge stack
    - cmdsets will merge in rising order of priority with the highest
    priority set merging last. During a merger, the commands from the set
@@ -244,7 +247,7 @@ up on `next section`_ for some of these to make sense.
       explicit ``no_channels`` are merged, priority determines what is
       used.
 
-Command Sets searched
+Command Sets Searched
 ---------------------
 
 When a user issues a command, it is matched against the `merged`_
@@ -289,7 +292,7 @@ to lock an object with ``call:inside()`` to only make their commands
 available to objects inside them, or ``cmd:holds()`` to make their
 commands available only if they are held.
 
-Adding and merging command sets
+Adding and Merging Command Sets
 -------------------------------
 
 *Note: This is an advanced topic. It’s very useful to know about, but
@@ -331,7 +334,7 @@ only when the player is in combat. Or when being on a boat. Or when
 having taken the super power-up. All this can be done on the fly by
 merging command sets.
 
-Merge rules
+Merge Rules
 ~~~~~~~~~~~
 
 Basic rule is that command sets are merged in *reverse priority order*.
@@ -463,7 +466,7 @@ More advanced cmdset example:
             self.add(mycommands.MyCommand2())
             self.add(mycommands.MyCommand3())
 
-Assorted notes
+Assorted Notes
 ~~~~~~~~~~~~~~
 
 It is very important to remember that two commands are compared *both*
@@ -488,7 +491,7 @@ other commands having any combination of the keys and/or aliases “kick”,
 .. _Adding Command Tutorial: Adding-Command-Tutorial.html
 .. _merge rules: #merge-rules
 .. _Step by step tutorial: Adding-Command-Tutorial.html
-.. _next section: Command-Sets#Adding_and_merging_command_sets
+.. _Adding and Merging Command Sets: https://github.com/evennia/evennia/wiki/Command-Sets#adding-and-merging-command-sets
 .. _merge type: #adding-and-merging-command-sets
 .. _merge order: #adding-and-merging-command-sets
 .. _merged: #adding-and-merging-command-sets

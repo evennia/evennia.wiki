@@ -248,7 +248,7 @@ Handling logged-in users
 ------------------------
 
 One of our requirements is to have a help system tailored to our
-accounts. If an account with wizard access logs in, the page should
+accounts. If an account with admin access logs in, the page should
 display a lot of commands that aren’t accessible to common users. And
 perhaps even some additional help topics.
 

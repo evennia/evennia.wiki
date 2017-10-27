@@ -117,7 +117,7 @@ world line-by-line inside the game.
     Important warning: ``@batchcode``\ ’s power is only rivaled by the
     ``@py`` command. Batchcode is so powerful it should be reserved only
     for the `superuser`_. Think carefully before you let others (such as
-    ``Immortals``- level staff) run ``@batchcode`` on their own - make
+    ``Developers``- level staff) run ``@batchcode`` on their own - make
     sure you are okay with them running *arbitrary Python code* on your
     server.
 

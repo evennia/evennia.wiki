@@ -1,5 +1,5 @@
-Bootstrap, Evennia, and You
-===========================
+Bootstrap & Evennia
+===================
 
 | # What is Bootstrap?
 | Evennia’s new default web page uses a framework called `Bootstrap`_.

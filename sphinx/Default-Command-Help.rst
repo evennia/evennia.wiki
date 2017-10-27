@@ -34,6 +34,7 @@ A-Z
 -  `@create`_ - create new objects
 -  `@cwho`_ - show who is listening to a channel
 -  `@delaccount`_ - delete an account from the server
+-  `@desc`_ - describe an object or the current room.
 -  `@destroy`_ - permanently delete objects
 -  `@dig`_ - build new rooms and connect them to the current location
 -  `@emit`_ - admin command for emitting message to multiple objects
@@ -63,7 +64,6 @@ A-Z
 -  `@service`_ - manage system services
 -  `@sessions`_ - check your connected session(s)
 -  `@set`_ - set attribute on an object or account
--  `@setdesc`_ - describe an object or the current room.
 -  `@sethelp`_ - Edit the help database.
 -  `@sethome`_ - set an object’s home location
 -  `@shutdown`_ - stop the server completely
@@ -853,6 +853,32 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 `open source (building.py)`_
 
+@desc (CmdDesc)
+^^^^^^^^^^^^^^^
+
+Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+
+-  key = %22@desc"
+-  aliases = ['@describe']
+-  `locks`_ = “cmd:perm(desc) or perm(Builder)”
+-  `help\_category`_ = “Building”
+-  ``__doc__`` string (`auto-help`_):
+
+::
+
+        describe an object or the current room.
+
+        Usage:
+          @desc [<obj> =] <description>
+
+        Switches:
+          edit - Open up a line editor for more advanced editing.
+
+        Sets the "desc" attribute on an object. If an object is not given,
+        describe the current room.
+
+`open source (building.py)`_
+
 @destroy (CmdDestroy)
 ^^^^^^^^^^^^^^^^^^^^^
 
@@ -1216,32 +1242,6 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 `open source (building.py)`_
 
-@setdesc (CmdDesc)
-^^^^^^^^^^^^^^^^^^
-
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
-
--  key = %22@setdesc"
--  aliases = ['@describe']
--  `locks`_ = “cmd:perm(desc) or perm(Builder)”
--  `help\_category`_ = “Building”
--  ``__doc__`` string (`auto-help`_):
-
-::
-
-        describe an object or the current room.
-
-        Usage:
-          @setdesc [<obj> =] <description>
-
-        Switches:
-          edit - Open up a line editor for more advanced editing.
-
-        Sets the "desc" attribute on an object. If an object is not given,
-        describe the current room.
-
-`open source (building.py)`_
-
 @sethome (CmdSetHome)
 ^^^^^^^^^^^^^^^^^^^^^
 
@@ -1384,6 +1384,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
                    Note that the only way to retrieve
                    an object from a None location is by direct #dbref
                    reference. A puppeted object cannot be moved to None.
+          loc - teleport object to the target's location instead of its contents
 
         Teleports an object somewhere. If no object is given, you yourself
         is teleported to the target location.
@@ -1406,7 +1407,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         create new rooms in cardinal directions only
 
         Usage:
-          @tunnel[/switch] <direction> [= <roomname>[;alias;alias;...][:typeclass]]
+          @tunnel[/switch] <direction>[:typeclass] [= <roomname>[;alias;alias;...][:typeclass]]
 
         Switches:
           oneway - do not create an exit back to the current location
@@ -2255,10 +2256,11 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Speak privately as your character to another
 
         Usage:
-          whisper <player> = <message>
+          whisper <character> = <message>
+          whisper <char1>, <char2> = <message?
 
-        Talk privately to those in your current location, without
-        others being informed.
+        Talk privately to one or more characters in your current location, without
+        others in the room being informed.
 
 `open source (general.py)`_
 
@@ -2795,6 +2797,7 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _@create: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdcreate
 .. _@cwho: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cwho-cmdcwho
 .. _@delaccount: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-delaccount-cmddelaccount
+.. _@desc: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-desc-cmddesc
 .. _@destroy: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-destroy-cmddestroy
 .. _@dig: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-dig-cmddig
 .. _@emit: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit
@@ -2824,7 +2827,6 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _@service: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-service-cmdservice
 .. _@sessions: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-sessions-cmdsessions
 .. _@set: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-set-cmdsetattribute
-.. _@setdesc: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-setdesc-cmddesc
 .. _@sethelp: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-sethelp-cmdsethelp
 .. _@sethome: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-sethome-cmdsethome
 .. _@shutdown: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-shutdown-cmdshutdown

@@ -43,7 +43,7 @@ To temporarily step down from your superuser position you can use the
 
 This will make you start using the permission of your current
 character’s level instead of your superuser level. If you didn’t change
-any settings your game Character should have an *Immortal* level
+any settings your game Character should have an *Developer* level
 permission - high as can be without bypassing locks like the superuser
 does. This will work fine for the examples on this page. Use
 ``@unquell`` to get back to superuser status again afterwards.

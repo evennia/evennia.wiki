@@ -52,7 +52,7 @@ to get going:
    asking about what needs doing, along with what your interests and
    skills are.
 -  Take a look at our `issue tracker`_ and see if there’s something you
-   feel like taking on.
+   feel like taking on. `here are bugs`_ that need fixes.
 -  Check out the `Contributing`_ page on how to practically contribute
    with code using github.
 
@@ -71,6 +71,7 @@ appreciate the work done with the server!
 .. _online documentation wiki: Home.html
 .. _discussion group: http://groups.google.com/group/evennia/
 .. _IRC chat: http://webchat.freenode.net/?channels=evennia
+.. _here are bugs: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3Abug%20label%3Amaster-branch
 .. _Contributing: Contributing.html
 .. _make a donation via PayPal: https://www.paypal.com/se/cgi-bin/webscr?cmd=_flow&SESSION=Z-VlOvfGjYq2qvCDOUGpb6C8Due7skT0qOklQEy5EbaD1f0eyEQaYlmCc8O&dispatch=5885d80a13c0db1f8e263663d3faee8d64ad11bbf4d2a5a1a0d303a50933f9b2
 .. _become an Evennia patron on Patreon: https://www.patreon.com/griatch

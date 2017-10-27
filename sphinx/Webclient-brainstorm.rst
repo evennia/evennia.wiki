@@ -127,9 +127,74 @@ setup, one could maybe set the logging file path in the webclient
 options and just append logs from all the panes marked for logging to
 that same file.
 
+chainsol 3rd of October, 2017
+-----------------------------
+
+I’ve been messing a little bit with split.js - I’ve managed to split a
+split dynamically with a data attribute on a button and jQuery. My
+current thinking on this issue is to use `jQuery Templates`_ to write
+the template for horizontal and vertical splits, then using jQuery to
+set up the initial split layout by inserting those templates as
+appropriate for user settings.
+
+We would have a dropdown per split that decides what tag it’s meant to
+handle - perhaps a data attribute that we change in the template for
+easy selection through jQuery - and then send tags for messages to the
+webclient. This dropdown would also have a setting per split to either
+append new content or replace content - again, perhaps a data attribute.
+
+We might also want to store “mobile” and “desktop” layouts separately -
+or just default to a mobile-friendly layout at a certain screen size,
+and turn off the splits.
+
+Oh, and embedding Bootstrap containers in splits works perfectly - that
+could help us too.
+
+chainsol 9th of October, 2017
+-----------------------------
+
+I’ve got a demo of this working at `my development box`_, if anyone
+wants to take a look. So far, I’ve got tag handling, dynamic splits, and
+the ability to swap splits’ contents. Since this doesn’t have a fancy
+interface yet, if you want to see a dynamic split, open your browser’s
+console and try these commands:
+
+``SplitHandler.split("#main", "horizontal")`` will split the top-half
+into two 50-50 splits, both receiving content that’s not tagged or is
+tagged “all” from the server.
+
+``SplitHandler.swapContent("#input", "#split_2")`` after doing so will
+swap the input into the top-left split.
+
+I’m trying to figure out where to put each split’s configuration - maybe
+a dropdown button that’s semi-transparent until you hover over it? So
+far, if you edited the data attributes, you could change each split to
+receive only tagged messages ( data-tag=“all” ), and you could change
+them to overwrite instead of append data ( data-update-append or
+data-update-overwrite )
+
+Griatch Oct 13, 2017
+--------------------
+
+I would suggest that, assuming the game dev allows the user to modify
+their GUI in the first place, that modification is a “mode”. I picture
+that 99% of the time a user doesn’t need to modify their interface. They
+only want to click whatever game-related buttons etc are present in the
+pane without risk of resizing things accidentally.
+
+So I’d say that normally the panes are all fixed, with minimal spacing
+between them, no handles etc. But you can enter the client settings
+window and choose *Customize GUI mode* (or something like that). When
+you do, then separators get handles and the dropdown menu markers appear
+(permanently) in the corner of each pane. This means that if a user
+*wants* to easily tweak their window they could stay in this mode, but
+they could also “lock” the gui layout at any time.
+
 .. _Webclient extensions task #614: https://github.com/evennia/evennia/issues/614
 .. _#1172: https://github.com/evennia/evennia/pull/1172
 .. _Split.js: https://nathancahill.github.io/Split.js/
+.. _jQuery Templates: http://codepb.github.io/jquery-template/
+.. _my development box: https://dev.perfectdisorder.net/webclient
 
 .. |Mockup 1| image:: https://cloud.githubusercontent.com/assets/294267/22219738/448795f0-e1ac-11e6-9a31-222d8ac7f297.png
 .. |Mockup 2| image:: https://cloud.githubusercontent.com/assets/294267/22219743/4cf18a84-e1ac-11e6-9d1a-307c0db94419.png

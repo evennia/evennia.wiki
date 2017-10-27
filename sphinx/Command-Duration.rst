@@ -3,7 +3,7 @@ Command Duration
 
 | Before reading this tutorial, if you haven’t done so already, you
   might want to read `the documentation on commands`_ to
-| get even a basic understanding of how commands work in Evennia.
+| get a basic understanding of how commands work in Evennia.
 
 In some types of games a command should not start and finish
 immediately. Loading a crossbow might take a bit of time to do - time

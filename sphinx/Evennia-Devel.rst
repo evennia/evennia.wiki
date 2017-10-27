@@ -1138,7 +1138,7 @@ though.
 -  controlled from @perm, which can be a high-permission command now
    that locks are separate.
 -  settings.PERMISSION\_HIERARCHY is a tuple of permission strings such
-   as (“Players”, “Builders”, “Wizards”). The perm() lock function will
+   as (“Players”, “Builders”, “Admins”). The perm() lock function will
    make sure that higher permissions automatically grants the
    permissions of those below.
 

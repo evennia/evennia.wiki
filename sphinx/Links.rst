@@ -4,51 +4,55 @@ Links
 *A list of resources that may be useful for Evennia users and
 developers.*
 
-Evennia links
-~~~~~~~~~~~~~
+Official Evennia links
+~~~~~~~~~~~~~~~~~~~~~~
 
 -  `evennia.com`_ - Main Evennia portal page. Links to all corners of
    Evennia.
 -  `Evennia github page`_ - Download code and read documentation.
+-  `Evennia official chat channel`_ - Our official IRC chat #evennia at
+   irc.freenode.net:6667.
 -  `Evennia forums/mailing list`_ - Web interface to our google group.
 -  `Evennia development blog`_ - Musings from the lead developer.
 -  `Evennia’s manual on ReadTheDocs`_ - Read and download offline in
    html, PDF or epub formats.
--  `Evennia Game Index`_ - An automated listing of Evennia games.
+-  .. rubric:: `Evennia Game Index`_ - An automated listing of Evennia
+      games.
+      :name: evennia-game-index---an-automated-listing-of-evennia-games.
 
-Evennia game projects
-~~~~~~~~~~~~~~~~~~~~~
+-  `Evennia on Open Hub`_
+-  `Evennia on OpenHatch`_
+-  `Evennia on PyPi`_
+-  `Evennia subreddit`_ (not much there yet though)
 
-*If your game is online, please consider adding it to the `Evennia game
-index`_ instead!*
+Third-party Evennia utilities and resources
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+*For publicly available games running on Evennia, add and find those in
+the `Evennia game index`_ instead!*
+
+-  `Discord Evennia channel`_ - This is a fan-driven Discord channel
+   with a bridge to the official Evennia IRC channel.
+-  .. rubric:: `Slack Evennia channel`_ - This is a fan-driven Slack
+      channel with a bridge to the official Evennina IRC channel.
+      :name: slack-evennia-channel---this-is-a-fan-driven-slack-channel-with-a-bridge-to-the-official-evennina-irc-channel.
 
 -  `Encarnia sources`_ - An open-source game dir for Evennia with things
    like races, combat etc. `Summary here`_.
--  `The world of Cool battles`_ - Open to try out! A fun combat-arena
-   oriented Evennia game, code also available on github.
--  `ArxMUSH`_ - A comprehensive and large MUSH done in Evennia
--  `Nalvia`_ - Open to try out! Telnet to ``game.nalvia.net``, port
-   ``8000`` (no webclient at this time)
--  `Ainneve`_ - The Evennia example game (under development) (`forum`_).
+-  `The world of Cool battles sources`_ - Open source turn-based battle
+   system for Evennia. It also has a `live demo`_.
 -  `nextRPI`_ - A github project for making a toolbox for people to make
    `RPI`_-style Evennia games.
 -  `Muddery`_ - A mud framework under development, based on Evennia. It
    has some specific design goals for building and extending the game
    based on input files.
-   ``_
-   ` <--%5BLatitude%5D(https://github.com/dbenoy/latitude)%20(MUCK%20under%20development,%20using%20Evennia)>`__
 -  *`Language Understanding for Text games using Deep reinforcement
    learning`_* (`PDF`_) - MIT research paper using Evennia to train AIs.
--  `Evennia-related repos on github`_
+-  `Other Evennia-related repos on github`_
+-  .. rubric:: `Paxboards`_ - Evennia bulletin board system (parallel
+      telnet/web)
+      :name: paxboards---evennia-bulletin-board-system-parallel-telnetweb
 
-Third-party Evennia utilities and resources
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-*Let us know if you don’t find your project here!*
-
--  `Discord Evennia channel`_ - This is a Discord channel with a bridge
-   to the official Evennia IRC channel.
--  `Paxboards`_ - Evennia bulletin board system (parallel telnet/web)
 -  `EvCast video series`_ - Tutorial videos explaining installing
    Evennia, basic Python etc.
 -  `Evennia-docker`_ - Evennia in a `Docker container`_ for quick
@@ -64,11 +68,7 @@ Third-party Evennia utilities and resources
    to the MUSH way of doing things.
 -  `vim-evennia`_ - A mode for editing batch-build files (``.ev``) files
    in the `vim`_ text editor (Emacs users can use `evennia-mode.el`_).
--  `Evennia on Open Hub`_
--  `Evennia on OpenHatch`_
--  `Evennia on PyPi`_
 -  `notimetoplay post`_ about Evennia
--  `Evennia subreddit`_ (not much there yet though)
 
 Other useful mud development resources
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -128,8 +128,8 @@ Literature
    imposing name this book is for the absolute Python/programming
    beginner. One learns the language by gradually creating a small text
    game! It has been used by multiple users before moving on to Evennia.
-   All chapters can be read for free from the homepage. (Ignore the
-   author’s `stance`_ on Python3 though, `that is just bizarre`_).
+   *Update: This used to be free to read online, this is no longer the
+   case.*
 -  David M. Beazley *Python Essential Reference (4th ed)* (`amazon
    page <http://www.amazon.com/Python-Essential-Reference-David-Beazley/dp/0672329786/>`__)
    - Our recommended book on Python; it not only efficiently summarizes
@@ -181,26 +181,28 @@ Credits
 
 .. _evennia.com: http://www.evennia.com
 .. _Evennia github page: https://github.com/evennia/evennia
+.. _Evennia official chat channel: http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb
 .. _Evennia forums/mailing list: http://groups.google.com/group/evennia
 .. _Evennia development blog: http://evennia.blogspot.se/
 .. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
 .. _Evennia Game Index: http://games.evennia.com/
+.. _Evennia on Open Hub: https://www.openhub.net/p/6906
+.. _Evennia on OpenHatch: https://openhatch.org/projects/Evennia
+.. _Evennia on PyPi: https://pypi.python.org/pypi/Evennia-MUD-Server/
+.. _Evennia subreddit: http://www.reddit.com/r/Evennia/
 .. _Evennia game index: http://games.evennia.com
+.. _Discord Evennia channel: https://discord.gg/NecFePw
+.. _Slack Evennia channel: https://communityinviter.com/apps/evennia/join
 .. _Encarnia sources: https://github.com/whitehorse-io/encarnia
 .. _Summary here: https://www.reddit.com/r/MUD/comments/6z6s3j/encarnia_an_evennia_python_mud_code_base_with/
-.. _The world of Cool battles: http://wcb.battlestudio.com/
-.. _ArxMUSH: http://play.arxmush.org/
-.. _Nalvia: http://nalvia.net
-.. _Ainneve: https://github.com/evennia/ainneve
-.. _forum: https://groups.google.com/forum/#!categories/evennia/ainneve
+.. _The world of Cool battles sources: https://github.com/FlutterSprite/coolbattles
+.. _live demo: http://wcb.battlestudio.com/
 .. _nextRPI: https://github.com/cluebyte/nextrpi
 .. _RPI: http://www.topmudsites.com/forums/showthread.php?t=4804
 .. _Muddery: https://github.com/muddery/muddery
-.. _: --%5BAvaloria%5D(http://code.google.com/p/avaloria/)(MUD%20under%20development,%20using%20Evennia)
 .. _Language Understanding for Text games using Deep reinforcement learning: http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1
 .. _PDF: http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf
-.. _Evennia-related repos on github: https://github.com/search?p=1&q=evennia
-.. _Discord Evennia channel: https://discord.gg/NecFePw
+.. _Other Evennia-related repos on github: https://github.com/search?p=1&q=evennia
 .. _Paxboards: https://github.com/aurorachain/paxboards
 .. _EvCast video series: https://www.youtube.com/playlist?list=PLyYMNttpc-SX1hvaqlUNmcxrhmM64pQXl
 .. _Evennia-docker: https://github.com/gtaylor/evennia-docker
@@ -211,11 +213,7 @@ Credits
 .. _vim-evennia: https://github.com/amfl/vim-evennia
 .. _vim: http://www.vim.org/
 .. _evennia-mode.el: https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el
-.. _Evennia on Open Hub: https://www.openhub.net/p/6906
-.. _Evennia on OpenHatch: https://openhatch.org/projects/Evennia
-.. _Evennia on PyPi: https://pypi.python.org/pypi/Evennia-MUD-Server/
 .. _notimetoplay post: http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/
-.. _Evennia subreddit: http://www.reddit.com/r/Evennia/
 .. _ROM area reader: https://github.com/ctoth/area_reader
 .. _Imaginary Realities: http://journal.imaginary-realities.com/
 .. _archive of older issues: http://disinterest.org/resource/imaginary-realities/
@@ -238,8 +236,6 @@ Credits
 .. _Raph Koster’s laws of game design: https://www.raphkoster.com/games/laws-of-online-world-design/the-laws-of-online-world-design/
 .. _amazon page: http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167
 .. _homepage: https://learnpythonthehardway.org/
-.. _stance: https://learnpythonthehardway.org/book/nopython3.html
-.. _that is just bizarre: https://eev.ee/blog/2016/11/23/a-rebuttal-for-python-3/
 .. _o’reilly page: http://shop.oreilly.com/product/0636920032519.do
 .. _free pdf: http://mises.org/books/essay_on_economic_theory_cantillon.pdf
 .. _Django’s homepage: http://www.djangoproject.com/

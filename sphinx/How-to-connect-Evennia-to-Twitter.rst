@@ -69,7 +69,7 @@ This is how it can look:
         """
 
         key = "tweet"
-        locks = "cmd:pperm(tweet) or pperm(Immortals)"
+        locks = "cmd:pperm(tweet) or pperm(Developers)"
         help_category = "Comms"
 
         def func(self):
@@ -95,7 +95,7 @@ This is how it can look:
 Be sure to substitute your own actual API/Access keys and secrets in the
 appropriate places.
 
-We default to limiting tweet access to players with ``Immortals``-level
+We default to limiting tweet access to players with ``Developers``-level
 access *or* to those players that have the permission “tweet” (allow
 individual characters to tweet with
 ``@perm/player playername = tweet``). You may change the `lock`_ as you

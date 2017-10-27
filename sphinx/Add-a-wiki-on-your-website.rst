@@ -9,12 +9,11 @@ This tutorial will provide a step-by-step process to installing a wiki
 on your website. Fortunately, you don’t have to create the features
 manually, since it has been done by others, and we can integrate their
 work quite easily with Django. I have decided to focus on
-(Django-wiki)[http://django-wiki.readthedocs.io/].
+`Django-wiki`_.
 
-(Django-wiki)[http://django-wiki.readthedocs.io/] offers a lot of
-features associated with wikis, is actively maintained (at this time,
-anyway), and isn’t too difficult to install in Evennia. You can see a
-(demonstration of Django-wiki here)[https://demo.django.wiki].
+`Django-wiki`_ offers a lot of features associated with wikis, is
+actively maintained (at this time, anyway), and isn’t too difficult to
+install in Evennia. You can see a `demonstration of Django-wiki here`_.
 
     This article was accurate with the current version of Evennia (0.6),
     Django (1.9) and Django-wiki (0.3) that existed when the article was
@@ -191,3 +190,5 @@ CRUD methods in its managers.
 
 .. _Basic Web tutorial: Web-Tutorial.html
 .. _Django tutorial: https://docs.djangoproject.com/en/1.9/intro/tutorial01/
+.. _Django-wiki: http://django-wiki.readthedocs.io/
+.. _demonstration of Django-wiki here: https://demo.django.wiki

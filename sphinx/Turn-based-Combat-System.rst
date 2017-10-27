@@ -64,9 +64,9 @@ system. Our example has the following properties:
    also ``defend``, a generic passive defense. Finally they may choose
    to ``disengage/flee``.
 -  When attacking we use a classic `rock-paper-scissors`_ mechanic to
-   determine succhess: ``hit`` defeats ``feint``, which defeats
-   ``parry`` which defeats ``hit``. ``defend`` is a general passive
-   action that has a percentage chance to win against ``hit`` (only).
+   determine success: ``hit`` defeats ``feint``, which defeats ``parry``
+   which defeats ``hit``. ``defend`` is a general passive action that
+   has a percentage chance to win against ``hit`` (only).
 -  ``disengage/flee`` must be entered two times in a row and will only
    succeed if there is no ``hit`` against them in that time. If so they
    will leave combat mode.

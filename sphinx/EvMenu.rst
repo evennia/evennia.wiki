@@ -346,7 +346,8 @@ Example: Dynamic goto
 .. code:: python
 
     # functions starting with '_' are not identified by the menu as nodes
-    _is_in_mage_guild(caller):    
+    # These _functions must be given directly, not as a string.
+    def _is_in_mage_guild(caller):    
         if caller.tags.get('mage', category="guild_member"):
             return "mage_guild_welcome"
         else:
@@ -378,7 +379,8 @@ from the ``exec`` call, you should otherwise use a callback on the
 .. code:: python
 
     # functions starting with '_' are not identified by the menu as nodes.
-    _if_newbie(caller, raw_string):
+    # These _functions must be given directly, not as a string.
+    def _if_newbie(caller, raw_string):
         if caller.db.newbie:
             return "newbie_chargen"
 

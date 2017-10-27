@@ -14,7 +14,7 @@ In this tutorial we’ll instead do it the other way around; We will
 dynamically draw the map based on the relationships we find between
 already existing rooms.
 
-The grid of rooms
+The Grid of Rooms
 -----------------
 
 There are at least two requirements needed for this tutorial to work.
@@ -67,7 +67,7 @@ We are going to create something that displays like this when you type
 Your current location is defined by ``[@]`` while the ``[.]``\ s are
 other rooms that the “worm” has seen since departing from your location.
 
-Setting up the map display
+Setting up the Map Display
 --------------------------
 
 First we must define the components for displaying the map. For the
@@ -195,7 +195,7 @@ display area. As your width/length changes it becomes a simple algebraic
 linear relationship which is simply
 ``max_distance = (min(max_width, max_length) -1) / 2``.
 
-Building the mapper
+Building the Mapper
 -------------------
 
 Now we can start to fill our Map object with some methods. We are still
@@ -358,7 +358,7 @@ all together and make a nice presentational string out of it using the
 
         return map_string
 
-Using the map
+Using the Map
 -------------
 
 In order for the map to get triggered we store it on the Room typeclass.
@@ -529,7 +529,7 @@ method.
 
             return map_string
 
-Final comments
+Final Comments
 --------------
 
 The Dynamic map could be expanded with further capabilities. For

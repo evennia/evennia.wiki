@@ -70,8 +70,8 @@ Here are some examples of lock strings (not including the quotes):
 
          delete:id(34)   # only allow obj #34 to delete
          edit:all()      # let everyone edit 
-         # only those who are not "very_weak" or are Wizards may pick this up
-         get: not attr(very_weak) or perm(Wizards) 
+         # only those who are not "very_weak" or are Admins may pick this up
+         get: not attr(very_weak) or perm(Admin) 
 
 Formally, a lockstring has the following syntax:
 
@@ -96,7 +96,7 @@ same result as the previous example:
 
 ::
 
-    delete:id(34);edit:all();get: not attr(very_weak) or perm(Wizard) 
+    delete:id(34);edit:all();get: not attr(very_weak) or perm(Admin) 
 
 Valid access\_types
 ~~~~~~~~~~~~~~~~~~~
@@ -230,8 +230,8 @@ that allows this.
 .. code:: python
 
          # inside command definition
-         if not self.caller.locks.check_lockstring(self.caller, "dummy:perm(Wizards)"):
-             self.caller.msg("You must be Wizard or higher to do this!")
+         if not self.caller.locks.check_lockstring(self.caller, "dummy:perm(Admin)"):
+             self.caller.msg("You must be an Admin or higher to do this!")
              return
 
 Note here that the ``access_type`` can be left to a dummy value since
@@ -303,23 +303,28 @@ default permission hierarchy is as follows:
 
 ::
 
-     Immortals        # like superuser but affected by locks
-     Wizards          # can administrate accounts
-     Builders         # can edit the world
-     AccountHelpers    # can edit help files
-     Accounts          # can chat and send tells (default level)
+     Developer        # like superuser but affected by locks
+     Admin            # can administrate accounts
+     Builder          # can edit the world
+     Helper           # can edit help files
+     Player           # can chat and send tells (default level)
+
+(Also the plural form works, so you could use ``Developers`` etc too).
+
+    There is also a ``Guest`` level below ``Player`` that is only active
+    if ``settings.GUEST_ENABLED`` is set. This is never part of
+    ``settings.PERMISSION_HIERARCHY``.
 
 The main use of this is that if you use the lock function ``perm()``
 mentioned above, a lock check for a particular permission in the
 hierarchy will *also* grant access to those with *higher* hierarchy
-access. So if you have the permission “Wizards” you will also pass a
-lock defined as ``perm(Builders)`` or any of those levels below
-“Wizards”.
+access. So if you have the permission “Admin” you will also pass a lock
+defined as ``perm(Builder)`` or any of those levels below “Admin”.
 
 When doing an access check from an `Object`_ or Character, the
 ``perm()`` lock function will always first use the permissions of any
 Account connected to that Object before checking for permissions on the
-Object. In the case of hierarchical permissions (Wizards, Builders etc),
+Object. In the case of hierarchical permissions (Admins, Builders etc),
 the Account permission will always be used (this stops an Account from
 escalating their permission by puppeting a high-level Character). If the
 permission looked for is not in the hierarchy, an exact match is
@@ -374,7 +379,7 @@ completely *bypasses* all locks so no checks are even run. This allows
 for the superuser to always have access to everything in an emergency.
 But it also hides any eventual errors you might have made in your lock
 definitions. So when trying out game systems you should either use
-quelling (see below) or make a second Immortal-level character so your
+quelling (see below) or make a second Developer-level character so your
 locks get tested correctly.
 
 Quelling
@@ -435,13 +440,13 @@ this particular command henceforth.
 .. code:: python
 
         dbref = caller.id
-        lockstring = "control:id(%s);examine:perm(Builders);delete:id(%s) or perm(Wizards);get:all()" % (dbref, dbref)
+        lockstring = "control:id(%s);examine:perm(Builders);delete:id(%s) or perm(Admin);get:all()" % (dbref, dbref)
         new_obj.locks.add(lockstring)
 
 This is how the ``@create`` command sets up new objects. In sequence,
 this permission string sets the owner of this object be the creator (the
 one running ``@create``). Builders may examine the object whereas only
-Wizards and the creator may delete it. Everyone can pick it up.
+Admins and the creator may delete it. Everyone can pick it up.
 
 A complete example of setting locks on an object
 ------------------------------------------------

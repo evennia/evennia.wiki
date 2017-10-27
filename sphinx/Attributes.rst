@@ -377,7 +377,7 @@ AttributeHandler and set it to return the object instead of the value:
 
 .. code:: python
 
-         lockstring = "attread:all();attredit:perm(Wizards)"
+         lockstring = "attread:all();attredit:perm(Admins)"
          obj.attributes.get("myattr", return_obj=True).locks.add(lockstring)
 
 Note the ``return_obj`` keyword which makes sure to return the

@@ -22,14 +22,14 @@ tutorials on how to use the terminal and plenty of good free text
 editors. We will assume these things are already familiar to you
 henceforth.
 
-Your first changes
+Your First Changes
 ------------------
 
 Below are some first things to try with your new custom modules. You can
 test these to get a feel for the system. See also `Tutorials`_ for more
 step-by-step help and special cases.
 
-Tweak default Character
+Tweak Default Character
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 We will add some simple rpg attributes to our default Character. In the
@@ -67,7 +67,7 @@ attributes.
 #. `Reload`_ the server (you will still be connected to the game after
    doing this).
 
-Updating yourself
+Updating Yourself
 ^^^^^^^^^^^^^^^^^
 
 Note that the new `Attributes`_ will only be stored on *newly* created
@@ -105,8 +105,8 @@ See the `Object Typeclass tutorial`_ for more help and the
 `Typeclasses`_ and `Attributes`_ page for detailed documentation about
 Typeclasses and Attributes.
 
-Trouble Shooting: Updating yourself
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Troubleshooting: Updating Yourself
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 One may experience errors for a number of reasons. Common beginner
 errors are spelling mistakes, wrong indentations or code omissions
@@ -156,7 +156,7 @@ your modified ``Character`` class again and things should work.
     colon). Learn to read tracebacks and you’ll be able to resolve the
     vast majority of common errors easily.
 
-Add a new default command
+Add a New Default Command
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The ``@py`` command used above is only available to privileged users. We
@@ -218,7 +218,7 @@ alias ``abi``) as part of your normal commands in-game:
 See the `Adding a Command tutorial`_ for more examples and the
 `Commands`_ section for detailed documentation about the Command system.
 
-Make a new type of object
+Make a New Type of Object
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Let’s test to make a new type of object. This example is an “wise stone”
@@ -298,7 +298,7 @@ aspects of the typeclass does *not* require manual updating like this -
 you just need to ``@reload`` to have all changes applied automatically
 to all existing objects.
 
-Where to go from here?
+Where to Go From Here?
 ----------------------
 
 There are more `Tutorials`_, including one for building a `whole little
