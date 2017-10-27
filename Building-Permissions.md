@@ -10,27 +10,27 @@ There are strictly speaking two types of users in Evennia, the *super user* and 
 
 Whereas permissions can be used for anything, those put in `settings.PERMISSION_HIERARCHY` will have a ranking relative each other as well. We refer to these types of permissions as *hierarchical permissions*. When building locks to check these permissions, the `perm()` [lock function](Locks) is used. By default Evennia creates the following hierarchy (spelled exactly like this):
 
-1. **Immortals** basically have the same access as superusers except that they do *not* sidestep the Permission system. Assign only to really trusted server-admin staff since this level gives access both to server reload/shutdown functionality as well as (and this may be more critical) gives access to the all-powerful `@py` command that allows the execution of arbitrary Python code on the command line.
-1. **Wizards** can do everything *except* affecting the server functions themselves. So a wizard couldn't reload or shutdown the server for example. They also cannot execute arbitrary Python code on the console or import files from the hard drive.
+1. **Developers** basically have the same access as superusers except that they do *not* sidestep the Permission system. Assign only to really trusted server-admin staff since this level gives access both to server reload/shutdown functionality as well as (and this may be more critical) gives access to the all-powerful `@py` command that allows the execution of arbitrary Python code on the command line.
+1. **Admins** can do everything *except* affecting the server functions themselves. So an Admin couldn't reload or shutdown the server for example. They also cannot execute arbitrary Python code on the console or import files from the hard drive.
 1. **Builders** - have all the build commands, but cannot affect other accounts or mess with the server.
-1. **PlayerHelpers** are almost like a normal *Player*, but they can also add help files to the database.
+1. **Helpers** are almost like a normal *Player*, but they can also add help files to the database.
 1. **Players** is the default group that new players end up in. A new player have permission to use tells and to use and create new channels.
 
 A user having a certain level of permission automatically have access to locks specifying access of a lower level. 
 
-To assign a new permission from inside the game, you need to be able to use the `@perm` command. This is an *Immortal*-level command, but it could in principle be made lower-access since it only allows assignments equal or lower to your current level (so you cannot use it to escalate your own permission level).  So, assuming you yourself have *Immortal* access (or is superuser), you  assign a new account "Tommy" to your core staff with the command
+To assign a new permission from inside the game, you need to be able to use the `@perm` command. This is an *Developer*-level command, but it could in principle be made lower-access since it only allows assignments equal or lower to your current level (so you cannot use it to escalate your own permission level).  So, assuming you yourself have *Developer* access (or is superuser), you  assign a new account "Tommy" to your core staff with the command
 
-    @perm/account Tommy = Immortals
+    @perm/account Tommy = Developer
 
 or
 
-    @perm *Tommy = Immortals
+    @perm *Tommy = Developer
 
-We use a switch or the `*name` format to make sure to put the permission on the *Account* and not on any eventual *Character* that may also be named "Tommy". This is usually what you want since the Account will then remain an Immortal regardless of which Character they are currently controlling. To limit permission to a per-Character level you should instead use *quelling* (see below). Also remember that the access group you add is by default in plural ("Immortals", not "Immortal") - since permissions can have any name, the system will not complain if you assign the wrong one. 
+We use a switch or the `*name` format to make sure to put the permission on the *Account* and not on any eventual *Character* that may also be named "Tommy". This is usually what you want since the Account will then remain an Developer regardless of which Character they are currently controlling. To limit permission to a per-Character level you should instead use *quelling* (see below). Normally permissions can be any string, but for these special hierarchical permissions you can also use plural ("Developer" and "Developers" both grant the same powers).
 
 ## Quelling your permissions
 
-When developing it can be useful to check just how things would look had your permission-level been lower. For this you can use *quelling*.  Normally, when you puppet a Character you are using your Account-level permission. So even if your Character only has *Accounts* level permissions, your *Immortals*-level Account will take precedence. With the `@quell` command you can change so that the Character's permission takes precedence instead:
+When developing it can be useful to check just how things would look had your permission-level been lower. For this you can use *quelling*.  Normally, when you puppet a Character you are using your Account-level permission. So even if your Character only has *Accounts* level permissions, your *Developer*-level Account will take precedence. With the `@quell` command you can change so that the Character's permission takes precedence instead:
 
      @quell
 
