@@ -10,10 +10,10 @@ This will help you download, install and start Evennia for the first time.
 - [Mac Install](#mac-install)
 - [Windows Install](#windows-install)
 - [Running in Docker](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker)
-- [Where to go next](#where-to-next)
+- [Where to Go Next](#where-to-go-next)
 - [Troubleshooting](#troubleshooting)
 
-## Quick start
+## Quick Start
 
 For the impatient. If you have trouble with a step, you should jump on to the more detailed instructions for your platform.
 
@@ -29,9 +29,11 @@ For the impatient. If you have trouble with a step, you should jump on to the mo
 10. `evennia start` (make sure to make a  superuser when asked)
 Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:4001` or a MUD telnet client to `localhost:4000` (use `127.0.0.1` if your OS does not recognize `localhost`).
 
+We also release [Docker images](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker) based on `master` branch. 
+
 ## Requirements
 
-Any system with Python support should work.We'll describe how to install everything in the following sections.
+Any system that supports Python should work. We'll describe how to install everything in the following sections.
 - Linux/Unix
 - Windows (2000, XP, Vista, Win7, Win8, Win10)
 - Mac OSX (>=10.5 recommended)
@@ -53,9 +55,9 @@ Any system with Python support should work.We'll describe how to install everyth
   - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
 
 
-## Linux install 
+## Linux Install 
 
-If you run into any issues during the installation and first start, please check out [Linux troubleshooting](linux-troubleshooting). Also, one of our devs made a [Linux install video](https://youtu.be/tjiS2Bx5xb0), check it out!
+If you run into any issues during the installation and first start, please check out [Linux Troubleshooting](#linux-troubleshooting). Also, one of our devs made a [Linux install video](https://youtu.be/tjiS2Bx5xb0), check it out!
 
 For Debian-derived systems (like Ubuntu, Mint etc), start a terminal and install the [dependencies](#requirements):
 
@@ -119,11 +121,11 @@ cd mygame
 evennia migrate   # (make sure to create a superuser when asked. Email is optional.)
 evennia start
 ```
-Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
+Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-go-next).
 
-## Mac install
+## Mac Install
 
-The Evennia server is a terminal program. Open the terminal e.g. from *Applications->Utilities->Terminal*. [Here is an introduction to the Mac terminal](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) if you are unsure how it works. If you run into any issues during the installation, please check out [Mac troubleshooting](mac-troubleshooting).
+The Evennia server is a terminal program. Open the terminal e.g. from *Applications->Utilities->Terminal*. [Here is an introduction to the Mac terminal](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) if you are unsure how it works. If you run into any issues during the installation, please check out [Mac Troubleshooting](#mac-troubleshooting).
 
 * Python should already be installed. ([This](http://docs.python-guide.org/en/latest/starting/install/osx/) discusses how you may upgrade it). Remember that you need Python2.7.x, not Python3+!  
 * GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or via MacPorts [as described here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
@@ -187,11 +189,11 @@ evennia migrate  # (make sure to create a superuser when asked. Email is optiona
 evennia start
 ```
 
-Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
+Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-go-next).
 
-## Windows install
+## Windows Install
 
-If you run into any issues during the installation, please check out [Windows troubleshooting](windows-troubleshooting). 
+If you run into any issues during the installation, please check out [Windows Troubleshooting](#windows-troubleshooting). 
 
 The Evennia server itself is a command line program. In the Windows launch menu, start *All Programs -> Accessories -> command prompt* and you will get the Windows command line interface. Here is [one of many tutorials on using the Windows command line](http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/) if you are unfamiliar with it.
 
@@ -203,9 +205,13 @@ First create a new folder for all your Evennia development (let's call it `mudde
 
 ```
 cd path\to\muddev
+# TIP: If cd isn't working you can use pushd instead to force the directory change.
+
 pip install virtualenv
+
 # if your setup defaults to Python2.x (most likely)
 virtualenv pyenv
+
 # if your setup defaults to Python3+
 virtualenv -p C:\Python27\python.exe pyenv
 
@@ -260,15 +266,19 @@ evennia migrate  # (make sure to create a superuser when asked. Email is optiona
 evennia start
 ```
 
-Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-next).
+Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-go-next).
 
-## Where to next
+## Where to Go Next
 
 Welcome to Evennia! Your new game is, once you logged in, fully functioning but empty. To get started, follow the instructions in the `Limbo` room to create [Evennia's tutorial world](Tutorial-World-Introduction) - it's a small solo quest to explore.
 
 Once you get back to `Limbo` (if you get stuck in the tutorial quest you can do `@tel #2` to jump to Limbo), a good idea is to learn how to [start, stop and reload](Start-Stop-Reload) the Evennia server. After that, why not experiment with [creating some new items and build some new rooms](https://github.com/evennia/evennia/wiki/Building-Quickstart) out from Limbo. 
 
-From here on, you could move on to do one of our [introductory tutorials](Tutorials) or simply dive headlong into Evennia's comprehensive [manual](https://github.com/evennia/evennia/wiki). If you have any questions, you can always ask in [the developer chat](http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb) `#evennia` on `irc.freenode.net` or by posting to the [Evennia forums](https://groups.google.com/forum/#%21forum/evennia). Finally, if you are itching to help out or support Evennia (awesome!) have an issue to report or a feature to request, [see here](how-to-get-and-give-help).
+From here on, you could move on to do one of our [introductory tutorials](Tutorials) or simply dive headlong into Evennia's comprehensive [manual](https://github.com/evennia/evennia/wiki).
+
+If you have any questions, you can always ask in [the developer chat](http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb) `#evennia` on `irc.freenode.net` or by posting to the [Evennia forums](https://groups.google.com/forum/#%21forum/evennia). You can also join the [Discord Server](https://discord.gg/NecFePw).
+
+Finally, if you are itching to help out or support Evennia (awesome!) have an issue to report or a feature to request, [see here](how-to-get-and-give-help).
 
 Enjoy your stay!
 
@@ -277,7 +287,7 @@ Enjoy your stay!
 
 If you have issues with installing or starting Evennia for the first time, check the section for your operating system below. If you have an issue not covered here, [please report it](https://github.com/evennia/evennia/issues) so it can be fixed or a workaround found!
 
-### Linux troubleshooting
+### Linux Troubleshooting
 
 - If you get an error when installing Evennia (especially with lines mentioning failing to include `Python.h`) then try `sudo apt-get install python-setuptools`. Once installed, run `pip install -e evennia` again.
 - Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install evennia` again. 
@@ -287,11 +297,11 @@ If you have issues with installing or starting Evennia for the first time, check
 - Users of Fedora (notably Fedora 24) has reported a `gcc` error saying the directory `/usr/lib/rpm/redhat/redhat-hardened-cc1` is missing, despite `gcc` itself being installed. [The confirmed work-around](https://gist.github.com/yograterol/99c8e123afecc828cb8c) seems to be to install the `redhat-rpm-config` package with e.g. `sudo dnf install redhat-rpm-config`.
 - If you close the terminal window that Evennia is running in, when you reload the server Evennia will crash. To avoid this, use a package like screen or tmux.
 
-### Mac troubleshooting
+### Mac Troubleshooting
 
 - Some mac users have reported not being able to connect to `localhost` (i.e. your own computer). If so, try to connect to `127.0.0.1` instead, which is the same thing. Use port 4000 from mud clients and port 4001 from the web browser as usual.
 
-### Windows troubleshooting
+### Windows Troubleshooting
 
 - If you installed Python but the `python` command is not available (even in a new console), then you might have missed installing Python on the path. In the Windows Python installer you get a list of options for what to install. Most or all options are pre-checked except this one, and you may even have to scroll down to see it. Reinstall Python and make sure it's checked.
 - If your MUD client cannot connect to `localhost:4000`, try the equivalent `127.0.0.1:4000` instead. Some MUD clients on Windows does not appear to understand the alias `localhost`.

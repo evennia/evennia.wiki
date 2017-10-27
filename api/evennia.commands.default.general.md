@@ -45,7 +45,7 @@ General Character commands usually available to all characters
 -------------------
 
 ## CmdAccess
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L507)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L522)]
 
 
  > show your current game access
@@ -75,7 +75,7 @@ __init__(self, **kwargs)
 
 
 ### CmdAccess.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L522)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L537)]
 
 ```python
 func(self)
@@ -89,7 +89,7 @@ func(self)
 -------------------
 
 ## CmdDrop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L280)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L284)]
 
 
  > drop something
@@ -119,7 +119,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDrop.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L295)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L299)]
 
 ```python
 func(self)
@@ -177,7 +177,7 @@ func(self)
 -------------------
 
 ## CmdGive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L320)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L328)]
 
 
  > give away something to someone
@@ -207,7 +207,7 @@ __init__(self, **kwargs)
 
 
 ### CmdGive.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L334)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L342)]
 
 ```python
 func(self)
@@ -425,7 +425,7 @@ func(self)
 -------------------
 
 ## CmdPose
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L463)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L478)]
 
 
  > strike a pose
@@ -461,7 +461,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPose.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L496)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L511)]
 
 ```python
 func(self)
@@ -471,7 +471,7 @@ func(self)
  > Hook function
 
 ### CmdPose.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L483)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L498)]
 
 ```python
 parse(self)
@@ -489,7 +489,7 @@ parse(self)
 -------------------
 
 ## CmdSay
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L387)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L400)]
 
 
  > speak as your character
@@ -518,7 +518,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSay.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L401)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L414)]
 
 ```python
 func(self)
@@ -532,7 +532,7 @@ func(self)
 -------------------
 
 ## CmdSetDesc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L361)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L374)]
 
 
  > describe yourself
@@ -563,7 +563,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSetDesc.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L376)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L389)]
 
 ```python
 func(self)
@@ -577,16 +577,17 @@ func(self)
 -------------------
 
 ## CmdWhisper
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L423)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L436)]
 
 
  > Speak privately as your character to another
 
  > Usage:
-  whisper <player> = <message>
+  whisper <character> = <message>
+  whisper <char1>, <char2> = <message?
 
- > Talk privately to those in your current location, without
- > others being informed.
+ > Talk privately to one or more characters in your current location, without
+ > others in the room being informed.
 
 
 
@@ -607,7 +608,7 @@ __init__(self, **kwargs)
 
 
 ### CmdWhisper.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L437)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L451)]
 
 ```python
 func(self)

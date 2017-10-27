@@ -147,9 +147,11 @@ Before you can actually use the command in your game, you must now store it with
 
 ## Pauses in commands
 
-A common usage in your commands is to create some delay, waiting for a few seconds before going on.  Evennia running asynchronously, you cannot use `time.sleep()` in your commands.  If you do, the entire game will be frozen for everyone, which isn't often great.  Fortunately, Evennia offers a really quick syntax for making pauses in commands.
+Sometimes you want to pause the execution of your command for a little while before continuing - maybe you want to simulate a heavy swing taking some time to finish, maybe you want the echo of your voice to return to you with an ever-longer delay. Since Evennia is running asynchronously, you cannot use `time.sleep()` in your commands (or anywhere, really).  If you do, the *entire game* will be frozen for everyone! So don't do that. Fortunately, Evennia offers a really quick syntax for making pauses in commands.
 
-In your `func()` method, you can use the `yield` keyword.  This is a Python keyword that will freeze the current execution of your command and wait for more before processing.  Evennia handles this keyword in the command's `func()` method (it won't work anywhere else).
+In your `func()` method, you can use the `yield` keyword.  This is a Python keyword that will freeze the current execution of your command and wait for more before processing.  
+
+> Note that you *cannot* just drop `yield` into any code and expect it to pause. Evennia will only pause for you if you `yield` inside the Command's `func()` method. Don't expect it to work anywhere else.
 
 Here's an example of a command using a small pause of five seconds between messages:
 
@@ -171,21 +173,23 @@ class CmdWait(Command):
 
     def func(self):
         """Command execution."""
-        caller = self.caller
-        caller.msg("You begin to wait... just be patient...")
+        self.msg("Starting to wait ...")
         yield 5
-        caller.msg("That was some waiting in a command.")
+        self.msg("... This shows after 5 seconds. Waiting ...")
+        yield 2
+        self.msg("... And now another 2 seconds have passed.")
 ```
 
-The important line is the `yield 5`.  It will tell Evennia to just stop here and continue to the next line after 5 seconds have passed.  If you add and enter this command, you will see the first message, then nothing will happen during five seconds (you can enter other commands in the mean time if you want), and then you'll see the next message.  You can have a command pausing several times if you want.
+The important line is the `yield 5` and `yield 2` lines. It will tell Evennia to pause execution here and not continue until the number of seconds given has passed. 
 
-> Important note: using the `yield` keyword in your command's `func()` method will not save anything.  If the server reloads when your command is "pausing", it will not resume afterward.  Be careful that you are not freezing the character or account in a way that will not be cleared on reload.
+There are two things to remember when using `yield` in your Command's `func` method:
+
+1. The paused state produced by the `yield` is not saved anywhere. So if the server reloads in the middle of your command pausing, it will *not* resume when the server comes back up - the remainder of the command will never fire. So be careful that you are not freezing the character or account in a way that will not be cleared on reload.
+2. If you use `yield` you may not also use `return <values>` in your `func` method. You'll get an error explaining this. This is due to how Python generators work. You can however use a "naked" `return` just fine. Usually there is no need for `func` to return a value, but if you ever do need to mix `yield` with a final return value in the same `func`, look at [twisted.internet.defer.returnValue](https://twistedmatrix.com/documents/current/api/twisted.internet.defer.html#returnValue).
 
 ## Asking for user input
 
-The `yield` keyword can also be used to ask for user input.  Again, remember you can't use `raw_input` in your command, for it would freeze Evennia, including all the other connected users.  There's another quick trick for doing this.  It could be used to ask a confirmation in a command.
-
-This time, the `yield` syntax will look a bit different:
+The `yield` keyword can also be used to ask for user input.  Again you can't use Python's `raw_input` in your command, for it would freeze Evennia for everyone while waiting for that user to input their text. Inside a Command's `func` method, the following syntax can also be used: 
 
 ```python
 answer = yield("Your question")
@@ -208,24 +212,15 @@ class CmdConfirm(Command):
 
     def func(self):
         answer = yield("Are you sure you want to go on?")
-        if answer == "yes":
-            self.msg("Processing...")
-            # ...
-        else:
-            self.msg("Stop processing.")
-```
-
-This time, when the user enters the 'confirm' command, she will be asked if she wants to go on.  If she enters 'yes' (lowercase), the message "Processing..." will be displayed.  If the user has enters anything else, the message "Stop processing." will be displayed.
-
-It can be worth channging the test a bit to be less restrictive.  Allow uppercase letter YES to work, or a simple "y".
-
-```python
-        answer = yield("Are you sure you want to go on?")
         if answer.strip().lower() in ("yes", "y"):
-            # ...
+            self.msg("Yes!")           
+        else:
+            self.msg("No!")
 ```
 
-> Important note: again, the `yield` keyword does not store anything in the database.  If the user is asked for some information, and the game reloads, the user will have to re-enter the command.  It is not a good idea to use `yield` for important or complex choices, an [EvMenu](https://github.com/evennia/evennia/wiki/EvMenu) might be more appropriate in this case.
+This time, when the user enters the 'confirm' command, she will be asked if she wants to go on. Entering 'yes' or "y" (regardless of case) will give the first reply, otherwise the second reply will show. 
+
+> Note again that the `yield` keyword does not store state.  If the game reloads while waiting for the user to answer, the user will have to start over. It is not a good idea to use `yield` for important or complex choices, a persistent [EvMenu](https://github.com/evennia/evennia/wiki/EvMenu) might be more appropriate in this case.
 
 ## System commands
 
@@ -292,30 +287,30 @@ Whereas you could customize the Exit object and its command to achieve completel
 Any time the user sends text to Evennia, the server tries to figure out if the text entered corresponds to a known command. This is how the command handler sequence looks for a logged-in user: 
 
 1. A user enters a string of text and presses enter.
- - The user's Session determines the text is not some protocol-specific control sequence or OOB command, but sends it on to the command handler. 
- - Evennia's *command handler*  analyzes the Session and grabs eventual references to Account and eventual puppeted Characters (these will be stored on the command object later). The *caller* property is set appropriately. 
- - If input is an empty string, resend command as `CMD_NOINPUT`. If no such command is found in cmdset, ignore.
- - If command.key matches `settings.IDLE_COMMAND`, update timers but don't do anything more.
-1. The command handler gathers the CmdSets available to *caller* at this time:
- - The caller's own currently active CmdSet.
- - CmdSets defined on the current account, if caller is a puppeted object.
- - CmdSets defined on the Session itself.
- - The active CmdSets of eventual objects in the same location (if any). This includes commands on [Exits](Objects#Exits).
- - Sets of dynamically created *System commands* representing available [Communications](Channels).
-1. All !CmdSets *of the same priority* are merged together in groups.  Grouping avoids order-dependent issues of merging multiple same-prio sets onto lower ones.
-1. All the grouped CmdSets are *merged* in reverse priority into one combined CmdSet according to each set's merge rules.
-1. Evennia's *command parser* takes the merged cmdset and matches each of its commands (using its key and aliases) against the beginning of the string entered by *caller*. This produces a set of candidates.
-1. The *cmd parser* next rates the matches by how many characters they have and how many percent matches the respective known command. Only if candidates cannot be separated will it return multiple matches.
- - If multiple matches were returned, resend as `CMD_MULTIMATCH`. If no such command is found in cmdset, return hard-coded list of matches.
- - If no match was found, resend as `CMD_NOMATCH`. If no such command is found in cmdset, give hard-coded error message.
-1. If a single command was found by the parser, the correct command object is plucked out of storage. This usually doesn't mean a re-initialization. 
-1. It is checked that the caller actually has access to the command by validating the *lockstring* of the command. If not, it is not considered as a suitable match and `CMD_NOMATCH` is triggered.
-1. If the new command is tagged as a channel-command, resend as `CMD_CHANNEL`. If no such command is found in cmdset, use hard-coded implementation.
-1. Assign several useful variables to the command instance (see previous sections).
-1. Call `at_pre_command()` on the command instance.
-1. Call `parse()` on the command instance. This is fed the remainder of the string, after the name of the command. It's intended to pre-parse the string into a form useful for the `func()` method.
-1. Call `func()` on the command instance. This is the functional body of the command, actually doing useful things.
-1. Call `at_post_command()` on the command instance.
+2. The user's Session determines the text is not some protocol-specific control sequence or OOB command, but sends it on to the command handler. 
+3. Evennia's *command handler*  analyzes the Session and grabs eventual references to Account and eventual puppeted Characters (these will be stored on the command object later). The *caller* property is set appropriately. 
+4. If input is an empty string, resend command as `CMD_NOINPUT`. If no such command is found in cmdset, ignore.
+5. If command.key matches `settings.IDLE_COMMAND`, update timers but don't do anything more.
+6. The command handler gathers the CmdSets available to *caller* at this time:
+    - The caller's own currently active CmdSet.
+    - CmdSets defined on the current account, if caller is a puppeted object.
+    - CmdSets defined on the Session itself.
+    - The active CmdSets of eventual objects in the same location (if any). This includes commands on [Exits](Objects#Exits).
+    - Sets of dynamically created *System commands* representing available [Communications](Channels).
+7. All CmdSets *of the same priority* are merged together in groups.  Grouping avoids order-dependent issues of merging multiple same-prio sets onto lower ones.
+8. All the grouped CmdSets are *merged* in reverse priority into one combined CmdSet according to each set's merge rules.
+9. Evennia's *command parser* takes the merged cmdset and matches each of its commands (using its key and aliases) against the beginning of the string entered by *caller*. This produces a set of candidates.
+10. The *cmd parser* next rates the matches by how many characters they have and how many percent matches the respective known command. Only if candidates cannot be separated will it return multiple matches.
+    - If multiple matches were returned, resend as `CMD_MULTIMATCH`. If no such command is found in cmdset, return hard-coded list of matches.
+    - If no match was found, resend as `CMD_NOMATCH`. If no such command is found in cmdset, give hard-coded error message.
+11. If a single command was found by the parser, the correct command object is plucked out of storage. This usually doesn't mean a re-initialization. 
+12. It is checked that the caller actually has access to the command by validating the *lockstring* of the command. If not, it is not considered as a suitable match and `CMD_NOMATCH` is triggered.
+13. If the new command is tagged as a channel-command, resend as `CMD_CHANNEL`. If no such command is found in cmdset, use hard-coded implementation.
+14. Assign several useful variables to the command instance (see previous sections).
+15. Call `at_pre_command()` on the command instance.
+16. Call `parse()` on the command instance. This is fed the remainder of the string, after the name of the command. It's intended to pre-parse the string into a form useful for the `func()` method.
+17. Call `func()` on the command instance. This is the functional body of the command, actually doing useful things.
+18. Call `at_post_command()` on the command instance.
 
 ## Assorted notes
 

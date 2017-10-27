@@ -359,6 +359,16 @@ cd evennia
 git remote add upstream https://github.com/evennia/evennia.git
 ```
 
+If you also want to access Evennia's `develop` branch (the bleeding edge development branch) do the following:
+
+```
+git fetch upstream develop
+git checkout develop
+```
+
+You should now have the upstream branch available locally. You can use this instead of `master` below if you are contributing new features rather than bug fixes.
+
+
 ## Working with your fork
 
 > A _branch_ is a separate instance of your code. Changes you do to code in a branch does not affect that in other branches (so if you for example add/commit a file to one branch and then switches to another branch, that file will be gone until you switch back to the first branch again). One can switch between branches at will and create as many branches as one needs for a given project. The content of branches can also be merged together or deleted without affecting other branches. This is not only a common way to organize development but also to test features without messing with existing code.
@@ -390,7 +400,7 @@ Pull the latest changes from upstream:
 git pull upstream master
 ```
 
-This should sync your local master branch with upstream Evennia's master branch (where our development happens). Now we go back to our own work-branch (let's say it's still called "myfixes") and _merge_ the updated master into our branch.
+This should sync your local master branch with upstream Evennia's master branch. Now we go back to our own work-branch (let's say it's still called "myfixes") and _merge_ the updated master into our branch.
 
 ```
 git checkout myfixes

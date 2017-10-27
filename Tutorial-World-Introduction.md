@@ -64,7 +64,7 @@ To play the tutorial "correctly", you should *not* do so as superuser.  The reas
 Uninstalling the tutorial world basically means deleting all the rooms and objects it consists of. First, move out of the tutorial area. 
 
      @find tut#01
-     @find tut#17
+     @find tut#16
 
 This should locate the first and last rooms created by `build.ev` - *Intro* and *Outro*. If you installed normally, everything created between these two numbers should be part of the tutorial. Note their dbref numbers, for example 5 and 80. Next we just delete all objects in that range: 
 

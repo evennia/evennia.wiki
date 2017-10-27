@@ -228,7 +228,7 @@ read_batchfile(pythonpath, file_ending=".py")
 
 
 ### tb_filename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L292)]
 
 ```python
 tb_filename(tb)
@@ -239,7 +239,7 @@ tb_filename(tb)
 
 
 ### tb_iter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L302)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L297)]
 
 ```python
 tb_iter(tb)
@@ -253,7 +253,7 @@ tb_iter(tb)
 -------------------
 
 ## BatchCodeProcessor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L304)]
 
 
  > This implements a batch-code processor
@@ -265,7 +265,7 @@ tb_iter(tb)
 
 
 ### BatchCodeProcessor.code_exec
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L373)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L368)]
 
 ```python
 code_exec(self, code, extra_environ=None, debug=False)
@@ -285,7 +285,7 @@ code_exec(self, code, extra_environ=None, debug=False)
  - **err** (str or None):  An error code or None (ok).
 
 ### BatchCodeProcessor.parse_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L315)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L310)]
 
 ```python
 parse_file(self, pythonpath)

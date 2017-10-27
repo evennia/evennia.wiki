@@ -22,7 +22,7 @@ We always need more eyes and hands on the code. Even if you don't feel confident
 
 The most elegant way to contribute code to Evennia is to use GitHub to create a *fork* of the Evennia repository and make your changes to that. Refer to the [Forking Evennia][forking] version control instructions for detailed instructions. 
 
-Once you have a fork set up, you can not only work on your own game in a separate branch, you can also commit your fixes to Evennia itself. Make separate branches for all Evennia additions you do - don't edit your local master branch directly. It will make your life a lot easier. If you have a change that you think is suitable for the main Evennia repository, you issue a [Pull Request][pullrequest]. This will let Evennia devs know you have stuff to share.
+Once you have a fork set up, you can not only work on your own game in a separate branch, you can also commit your fixes to Evennia itself. Make separate branches for all Evennia additions you do - don't edit your local `master` or `develop` branches directly. It will make your life a lot easier. If you have a change that you think is suitable for the main Evennia repository, you issue a [Pull Request][pullrequest]. This will let Evennia devs know you have stuff to share. Bug fixes should generally be done against the `master` branch of Evennia, while new features/contribs should go into the `develop` branch. If you are unsure, just pick one and we'll figure it out.
  
 ## Contributing with Patches
 

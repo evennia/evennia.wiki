@@ -6,7 +6,7 @@ An often desired feature in a MUD is to show an in-game map to help navigation. 
 
 In this tutorial we'll instead do it the other way around; We will dynamically draw the map based on the relationships we find between already existing rooms.
 
-## The grid of rooms
+## The Grid of Rooms
 
 There are at least two requirements needed for this tutorial to work. 
 
@@ -34,7 +34,7 @@ We are going to create something that displays like this when you type 'look':
 
 Your current location is defined by `[@]` while the `[.]`s are other rooms that the "worm" has seen since departing from your location.
 
-## Setting up the map display 
+## Setting up the Map Display 
 
 First we must define the components for displaying the map. For the "worm" to know what symbol to draw on the map we will have it check an Attribute on the room it visits called `sector_type`. For this tutorial we understand two symbols - a normal room and the room with us in it. We also define a fallback symbol for rooms without said Attribute - that way the map will still work even if we didn't prepare the room correctly. Assuming your game folder is named `mygame`, we create this code in `mygame/world/map.py.` 
 
@@ -128,7 +128,7 @@ The first hurdle here is what value to use for 'max_distance'. There is no reaso
 
 The max_distance can be set dynamically based on the size of the display area. As your width/length changes it becomes a simple algebraic linear relationship which is simply `max_distance = (min(max_width, max_length) -1) / 2`. 
 
-## Building the mapper 
+## Building the Mapper 
 
 Now we can start to fill our Map object with some methods. We are still missing a few methods that are very important:
 
@@ -271,7 +271,7 @@ def show_map(self):
     return map_string
 ```
 
-## Using the map
+## Using the Map
 
 In order for the map to get triggered we store it on the Room typeclass. If we put it in `return_appearance` we will get the map back every time we look at the room. 
 
@@ -418,6 +418,6 @@ class Map(object):
         return map_string
 ```
 
-## Final comments
+## Final Comments
 
 The Dynamic map could be expanded with further capabilities. For example, it could mark exits or allow NE, SE etc directions as well. It could have colors for different terrain types. One could also look into up/down directions and figure out how to display that in a good way. 

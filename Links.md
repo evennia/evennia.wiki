@@ -1,38 +1,36 @@
 [](A-long-list-of-Evennia,-MU*-and-other-game-related-resources.)
 *A list of resources that may be useful for Evennia users and developers.*
 
-### Evennia links
+### Official Evennia links
 
 - [evennia.com](http://www.evennia.com) - Main Evennia portal page. Links to all corners of Evennia.
 - [Evennia github page](https://github.com/evennia/evennia) - Download code and read documentation.
+- [Evennia official chat channel](http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb) - Our official IRC chat #evennia at irc.freenode.net:6667.
 - [Evennia forums/mailing list](http://groups.google.com/group/evennia) - Web interface to our google group.
 - [Evennia development blog](http://evennia.blogspot.se/) - Musings from the lead developer.
 - [Evennia's manual on ReadTheDocs](http://readthedocs.org/projects/evennia/) - Read and download offline in html, PDF or epub formats.
 - [Evennia Game Index](http://games.evennia.com/) - An automated listing of Evennia games.
-
-### Evennia game projects
-
-*If your game is online, please consider adding it to the [Evennia game index](http://games.evennia.com) instead!*
-
-
-- [Encarnia sources](https://github.com/whitehorse-io/encarnia) - An open-source game dir for Evennia with things like races, combat etc. [Summary here](https://www.reddit.com/r/MUD/comments/6z6s3j/encarnia_an_evennia_python_mud_code_base_with/).
-- [The world of Cool battles](http://wcb.battlestudio.com/) - Open to try out! A fun combat-arena oriented Evennia game, code also available on github.
-- [ArxMUSH](http://play.arxmush.org/) - A comprehensive and large MUSH done in Evennia
-- [Nalvia](http://nalvia.net) - Open to try out! Telnet to `game.nalvia.net`, port `8000` (no webclient at this time)
-- [Ainneve](https://github.com/evennia/ainneve) - The Evennia example game (under development) ([forum](https://groups.google.com/forum/#!categories/evennia/ainneve)). 
-- [nextRPI](https://github.com/cluebyte/nextrpi) - A github project for making a toolbox for people to make [RPI](http://www.topmudsites.com/forums/showthread.php?t=4804)-style Evennia games.
-- [Muddery](https://github.com/muddery/muddery) - A mud framework under development, based on Evennia. It has some specific design goals for building and extending the game based on input files. 
-[](--[Avaloria](http://code.google.com/p/avaloria/)(MUD under development, using Evennia))
-[](--[Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia))
-- *[Language Understanding for Text games using Deep reinforcement learning](http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1)* ([PDF](http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf)) - MIT research paper using Evennia to train AIs. 
-- [Evennia-related repos on github](https://github.com/search?p=1&q=evennia)
+----
+- [Evennia on Open Hub](https://www.openhub.net/p/6906)
+- [Evennia on OpenHatch](https://openhatch.org/projects/Evennia)
+- [Evennia on PyPi](https://pypi.python.org/pypi/Evennia-MUD-Server/)
+- [Evennia subreddit](http://www.reddit.com/r/Evennia/) (not much there yet though)
 
 ### Third-party Evennia utilities and resources
 
-*Let us know if you don't find your project here!*
+*For publicly available games running on Evennia, add and find those in the [Evennia game index](http://games.evennia.com) instead!*
 
-- [Discord Evennia channel](https://discord.gg/NecFePw) - This is a Discord channel with a bridge to the official Evennia IRC channel.
+- [Discord Evennia channel](https://discord.gg/NecFePw) - This is a fan-driven Discord channel with a bridge to the official Evennia IRC channel.
+- [Slack Evennia channel](https://communityinviter.com/apps/evennia/join) - This is a fan-driven Slack channel with a bridge to the official Evennina IRC channel.
+----
+- [Encarnia sources](https://github.com/whitehorse-io/encarnia) - An open-source game dir for Evennia with things like races, combat etc. [Summary here](https://www.reddit.com/r/MUD/comments/6z6s3j/encarnia_an_evennia_python_mud_code_base_with/).
+- [The world of Cool battles sources](https://github.com/FlutterSprite/coolbattles) - Open source turn-based battle system for Evennia. It also has a [live demo](http://wcb.battlestudio.com/).
+- [nextRPI](https://github.com/cluebyte/nextrpi) - A github project for making a toolbox for people to make [RPI](http://www.topmudsites.com/forums/showthread.php?t=4804)-style Evennia games.
+- [Muddery](https://github.com/muddery/muddery) - A mud framework under development, based on Evennia. It has some specific design goals for building and extending the game based on input files. 
+- *[Language Understanding for Text games using Deep reinforcement learning](http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1)* ([PDF](http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf)) - MIT research paper using Evennia to train AIs. 
+- [Other Evennia-related repos on github](https://github.com/search?p=1&q=evennia)
 - [Paxboards](https://github.com/aurorachain/paxboards) - Evennia bulletin board system (parallel telnet/web)
+----
 - [EvCast video series](https://www.youtube.com/playlist?list=PLyYMNttpc-SX1hvaqlUNmcxrhmM64pQXl) - Tutorial videos explaining installing Evennia, basic Python etc. 
 - [Evennia-docker](https://github.com/gtaylor/evennia-docker) - Evennia in a [Docker container](https://www.docker.com/) for quick install and deployment in just a few commands.
 - [Evennia's docs in Chinese](http://www.evenniacn.com/) - A translated mirror of a slightly older Evennia version. Announcement [here]
@@ -40,12 +38,7 @@
 - [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) - An independently maintained 'portable' version of Evennia. It is created semi-regularly from the latest sources and ships with all dependencies pre-installed in a zip file (Windows only). _Warning: this is currently over two years out-of-date_.
 - [Evennia for MUSHers](http://musoapbox.net/topic/1150/evennia-for-mushers) - An article describing Evennia for those used to the MUSH way of doing things.
 - [vim-evennia](https://github.com/amfl/vim-evennia) - A mode for editing batch-build files (`.ev`) files in the [vim](http://www.vim.org/) text editor (Emacs users can use [evennia-mode.el](https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el)). 
-- [Evennia on Open Hub](https://www.openhub.net/p/6906)
-- [Evennia on OpenHatch](https://openhatch.org/projects/Evennia)
-- [Evennia on PyPi](https://pypi.python.org/pypi/Evennia-MUD-Server/)
 - [notimetoplay post](http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/) about Evennia
-- [Evennia subreddit](http://www.reddit.com/r/Evennia/) (not much there yet though)
-
 
 ### Other useful mud development resources
 
@@ -75,7 +68,7 @@
 ### Literature
 
 - Richard Bartle *Designing Virtual Worlds*  ([amazon page](http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167)) - Essential reading for the design of any persistent game world, written by the co-creator of the original game *MUD*. Published in 2003 but it's still as relevant now as when it came out. Covers everything you need to know and then some.
-- Zed A. Shaw *Learn Python the Hard way* ([homepage](https://learnpythonthehardway.org/)) - Despite the imposing name this book is for the absolute Python/programming beginner. One learns the language by gradually creating a small text game! It has been used by multiple users before moving on to Evennia. All chapters can be read for free from the homepage. (Ignore the author's [stance](https://learnpythonthehardway.org/book/nopython3.html) on Python3 though, [that is just bizarre](https://eev.ee/blog/2016/11/23/a-rebuttal-for-python-3/)).
+- Zed A. Shaw *Learn Python the Hard way* ([homepage](https://learnpythonthehardway.org/)) - Despite the imposing name this book is for the absolute Python/programming beginner. One learns the language by gradually creating a small text game! It has been used by multiple users before moving on to Evennia. *Update: This used to be free to read online, this is no longer the case.*
 - David M. Beazley *Python Essential Reference (4th ed)* ([amazon page](http://www.amazon.com/Python-Essential-Reference-David-Beazley/dp/0672329786/)) - Our recommended book on Python; it not only efficiently summarizes the language but is also an excellent reference to the standard library for more experienced Python coders.
 - Luciano Ramalho, *Fluent Python* ([o'reilly page](http://shop.oreilly.com/product/0636920032519.do)) - This is an excellent book for experienced Python coders willing to take their code to the next level. A great read with a lot of useful info also for veteran Pythonistas. 
 - Richard Cantillon *An Essay on Economic Theory* ([free pdf](http://mises.org/books/essay_on_economic_theory_cantillon.pdf)) - A very good English translation of *Essai sur la Nature du Commerce en Général*, one of the foundations of modern economic theory. Written in 1730 but the translation is annotated and the essay is actually very easy to follow also for a modern reader. Required reading if you think of implementing a sane game economic system.

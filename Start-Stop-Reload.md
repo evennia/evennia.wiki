@@ -2,7 +2,7 @@
 
 You control Evennia from your game folder (we refer to it as `mygame/` here), using the `evennia` program. If the `evennia` program is not available on the command line you must first install Evennia as described in the [Getting Started](Getting-Started) page. 
 
-A common reason for not seeing the `evennia` command is to forget to (re)start the virtual environment (in a folder called `pyenv` if you followed the Getting Started page). You need to do this every time you start a new terminal/console and should see `(pyenv)` at the beginning of the line. The virtualenv allows to install all Python dependencies without needing root or disturbing the global packages in the repo (which are often older). 
+A common reason for not seeing the `evennia` command is to forget to (re)start the virtual environment (in a folder called `pyenv` if you followed the Getting Started page). You need to do this every time you start a new terminal/console and should see `(pyenv)` at the beginning of the line. The virtualenv allows to install all Python dependencies without needing root or disturbing the global packages in the repo (which are often older).
 
     source pyenv/bin/activate (Linux/Unix)
     pyenv/Scripts/activate` (Windows)
@@ -26,7 +26,7 @@ Evennia consists of two components, the Evennia [Server and Portal](Portal-And-S
 
 The above command automatically starts both Portal and Server at the same time. The Server will log to the terminal (`stdout`), while the Portal will log to its log file in `mygame/server/log`. This is the most useful mode for development since you see logged errors directly in the terminal.
 
-You can also start the two components one at a time:
+You can start the two components one at a time:
 
      evennia start server
      evennia start portal
@@ -36,6 +36,17 @@ You can also start the server in *interactive mode* with the `-i` flag:
      evennia -i start 
 
 This will start Evennia as a foreground process. You can then stop it completely with `Ctrl-C`. 
+
+## Starting Evennia fully detached
+
+Logging to the terminal is useful in development. But on a remote server you'll generally log out of the console from which you started Evennia. You might also want to close the terminal when running locally. If you need this you must either deploy Evennia as a [docker image](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker), start Evennia in a terminal multiplexer like [Screen/Tmux](https://en.wikipedia.org/wiki/Terminal_multiplexer) or simply make sure to redirect the server output to a file:
+
+    # linux/mac
+    evennia start > server/logs/server.log
+    # windows
+    evennia start > server\logs\server.log
+
+If you don't, the server will work fine after closing the console but it won't come back up after a reload. 
 
 ## Reloading
 

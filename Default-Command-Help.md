@@ -31,6 +31,7 @@ commands work can be found in the documentation for [Commands](Commands).
 - [@create](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdcreate) - create new objects
 - [@cwho](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cwho-cmdcwho) - show who is listening to a channel
 - [@delaccount](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-delaccount-cmddelaccount) - delete an account from the server
+- [@desc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-desc-cmddesc) - describe an object or the current room.
 - [@destroy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-destroy-cmddestroy) - permanently delete objects
 - [@dig](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-dig-cmddig) - build new rooms and connect them to the current location
 - [@emit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit) - admin command for emitting message to multiple objects
@@ -60,7 +61,6 @@ commands work can be found in the documentation for [Commands](Commands).
 - [@service](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-service-cmdservice) - manage system services
 - [@sessions](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-sessions-cmdsessions) - check your connected session(s)
 - [@set](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-set-cmdsetattribute) - set attribute on an object or account
-- [@setdesc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-setdesc-cmddesc) - describe an object or the current room.
 - [@sethelp](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-sethelp-cmdsethelp) - Edit the help database.
 - [@sethome](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-sethome-cmdsethome) - set an object's home location
 - [@shutdown](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-shutdown-cmdshutdown) - stop the server completely
@@ -813,6 +813,31 @@ Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https:
 ```
 [open source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)
 
+#### @desc (CmdDesc)
+
+Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
+
+
+- key = "@desc"
+- aliases = ['@describe']
+- [locks](Locks) = "cmd:perm(desc) or perm(Builder)"
+- [help_category](Help-System) = "Building"
+- `__doc__` string ([auto-help](Help-System)):
+
+```
+    describe an object or the current room.
+
+    Usage:
+      @desc [<obj> =] <description>
+
+    Switches:
+      edit - Open up a line editor for more advanced editing.
+
+    Sets the "desc" attribute on an object. If an object is not given,
+    describe the current room.
+```
+[open source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)
+
 #### @destroy (CmdDestroy)
 
 Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
@@ -1165,31 +1190,6 @@ Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https:
 ```
 [open source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)
 
-#### @setdesc (CmdDesc)
-
-Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = "@setdesc"
-- aliases = ['@describe']
-- [locks](Locks) = "cmd:perm(desc) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
-```
-    describe an object or the current room.
-
-    Usage:
-      @setdesc [<obj> =] <description>
-
-    Switches:
-      edit - Open up a line editor for more advanced editing.
-
-    Sets the "desc" attribute on an object. If an object is not given,
-    describe the current room.
-```
-[open source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)
-
 #### @sethome (CmdSetHome)
 
 Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
@@ -1328,6 +1328,7 @@ Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https:
                Note that the only way to retrieve
                an object from a None location is by direct #dbref
                reference. A puppeted object cannot be moved to None.
+      loc - teleport object to the target's location instead of its contents
 
     Teleports an object somewhere. If no object is given, you yourself
     is teleported to the target location.
@@ -1349,7 +1350,7 @@ Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https:
     create new rooms in cardinal directions only
 
     Usage:
-      @tunnel[/switch] <direction> [= <roomname>[;alias;alias;...][:typeclass]]
+      @tunnel[/switch] <direction>[:typeclass] [= <roomname>[;alias;alias;...][:typeclass]]
 
     Switches:
       oneway - do not create an exit back to the current location
@@ -2163,10 +2164,11 @@ Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https:
     Speak privately as your character to another
 
     Usage:
-      whisper <player> = <message>
+      whisper <character> = <message>
+      whisper <char1>, <char2> = <message?
 
-    Talk privately to those in your current location, without
-    others being informed.
+    Talk privately to one or more characters in your current location, without
+    others in the room being informed.
 ```
 [open source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)
 

@@ -306,7 +306,7 @@ If Django were to change this name internally, we need to
 update here (unlikely, but marking just in case).
 
 ### TypedObject.at_rename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L721)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L726)]
 
 ```python
 at_rename(self, oldname, newname)
@@ -337,7 +337,7 @@ check_permstring(self, permstring)
  - **result** (bool):  If the permstring is passed or not.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L590)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L594)]
 
 ```python
 delete(self)
@@ -347,7 +347,7 @@ delete(self)
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L672)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L676)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -357,8 +357,9 @@ get_display_name(self, looker, **kwargs)
  > Displays the name of the object in a viewer-aware manner.
 
 #### Args:
- - **looker** (TypedObject):  The object or account that is looking
-  at/getting inforamtion for this object.
+ - **looker** (TypedObject, optional):  The object or account that is looking
+  at/getting inforamtion for this object. If not given, some
+  'safe' minimum level should be returned.
 
 #### Returns:
  - **name** (str):  A string containing the name of the object,
@@ -373,7 +374,7 @@ searching, and is expected to produce something useful for
 builders.
 
 ### TypedObject.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L697)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L702)]
 
 ```python
 get_extra_info(self, looker, **kwargs)
