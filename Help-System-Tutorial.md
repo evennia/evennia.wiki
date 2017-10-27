@@ -160,7 +160,7 @@ If you use this system, you don't have to add a new URL:  GET and POST variables
 
 ## Handling logged-in users
 
-One of our requirements is to have a help system tailored to our accounts.  If an account with wizard access logs in, the page should display a lot of commands that aren't accessible to common users.  And perhaps even some additional help topics.
+One of our requirements is to have a help system tailored to our accounts.  If an account with admin access logs in, the page should display a lot of commands that aren't accessible to common users.  And perhaps even some additional help topics.
 
 Fortunately, it's fairly easy to get the logged in account in our view (remember that we'll do most of our coding there).  The *request* object, passed to our function, contains a `user` attribute.  This attribute will always be there: we cannot test whether it's `None` or not, for instance.  But when the request comes from a user that isn't logged in, the `user` attribute will contain an anonymous Django user.  We then can use the `is_anonymous` method to see whether the user is logged-in or not.  Last gift by Evennia, if the user is logged in, `request.user` contains a reference to an account object, which will help us a lot in coupling the game and online system.
 

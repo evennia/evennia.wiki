@@ -214,7 +214,7 @@ First you need to set a *lock string* on your Attribute. Lock strings are specif
 You cannot use the `db` handler to modify Attribute object (such as setting a lock on them) - The `db` handler will return the Attribute's *value*, not the Attribute object itself. Instead you use the AttributeHandler and set it to return the object instead of the value: 
 
 ```python
-     lockstring = "attread:all();attredit:perm(Wizards)"
+     lockstring = "attread:all();attredit:perm(Admins)"
      obj.attributes.get("myattr", return_obj=True).locks.add(lockstring)
 ```
 

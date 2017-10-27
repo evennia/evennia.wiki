@@ -49,7 +49,7 @@ class CmdTweet(Command):
     """
 
     key = "tweet"
-    locks = "cmd:pperm(tweet) or pperm(Immortals)"
+    locks = "cmd:pperm(tweet) or pperm(Developers)"
     help_category = "Comms"
 
     def func(self):
@@ -75,7 +75,7 @@ class CmdTweet(Command):
 
 Be sure to substitute your own actual API/Access keys and secrets in the appropriate places. 
 
-We default to limiting tweet access to players with `Immortals`-level access *or* to those players that have the permission "tweet" (allow individual characters to tweet with `@perm/player playername = tweet`). You may change the [lock](Locks) as you feel is appropriate. Change the overall permission to `Players` if you want everyone to be able to tweet. 
+We default to limiting tweet access to players with `Developers`-level access *or* to those players that have the permission "tweet" (allow individual characters to tweet with `@perm/player playername = tweet`). You may change the [lock](Locks) as you feel is appropriate. Change the overall permission to `Players` if you want everyone to be able to tweet. 
 
 Now add this command to your default command set (e.g in `mygame/commands/defalt_cmdsets.py`") and reload the server. From now on those with access can simply use `tweet <message>` to see the tweet posted from the game's Twitter account.
 

@@ -203,8 +203,8 @@ def creating(request):
                 user.db._playable_characters.append(char)
                 # add the right locks for the character so the account can
                 #  puppet it
-                char.locks.add("puppet:id(%i) or pid(%i) or perm(Immortals) "
-                    "or pperm(Immortals)" % (char.id, user.id))
+                char.locks.add("puppet:id(%i) or pid(%i) or perm(Developers) "
+                    "or pperm(Developers)" % (char.id, user.id))
                 char.db.background = background # set the character background
             return HttpResponseRedirect('/chargen')
     else:
@@ -283,8 +283,8 @@ def creating(request):
                 user.db._playable_characters.append(char)
                 # add the right locks for the character so the account can
                 #  puppet it
-                char.locks.add("puppet:id(%i) or pid(%i) or perm(Immortals) "
-                    "or pperm(Immortals)" % (char.id, user.id))
+                char.locks.add("puppet:id(%i) or pid(%i) or perm(Developers) "
+                    "or pperm(Developers)" % (char.id, user.id))
                 char.db.background = background # set the character background
             return HttpResponseRedirect('/chargen')
     else:

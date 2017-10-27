@@ -390,7 +390,7 @@ You try to delete myobject by calling @delete myobject. @delete calls myobject.a
 
 Only Objects and Players have a "permissions" property anymore, and this is now only used for key strings. A permission has no special standing now - a lock can use any attribute or property to establish access. Permissions do have some nice extra security features out of the box though. 
 - controlled from @perm, which can be a high-permission command now that locks are separate.
-- settings.PERMISSION_HIERARCHY is a tuple of permission strings such as ("Players", "Builders", "Wizards"). The perm() lock function will make sure that higher permissions automatically grants the permissions of those below.
+- settings.PERMISSION_HIERARCHY is a tuple of permission strings such as ("Players", "Builders", "Admins"). The perm() lock function will make sure that higher permissions automatically grants the permissions of those below.
 
 ### General fixes
 
