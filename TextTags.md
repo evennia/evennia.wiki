@@ -90,7 +90,7 @@ The `|*` tag (inverse video) is an old ANSI standard and should usually not be u
     ```
     |*reversed text |!R now BG is red.
     ```
-For a detailed explanation of these caveats, see the [Understanding Color Tags] (Understanding-Color-Tags) tutorial. But most of the time you might be better off to simply avoid `|*` and mark your text manually instead. 
+For a detailed explanation of these caveats, see the [Understanding Color Tags](Understanding-Color-Tags) tutorial. But most of the time you might be better off to simply avoid `|*` and mark your text manually instead. 
 
 ### Xterm256 Colours
 
