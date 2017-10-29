@@ -1,12 +1,21 @@
-*OBS Not complete - work in progress!*
+This is a guide to the basics of using Python with Evennia. It's aimed at you with limited or no programming/Python experience. But also if you are an experienced programmer new to Evennia or Python you might still pick up a thing or two. It is by necessity brief and low on detail. There are countless Python guides and tutorials, books and videos out there for learning more in-depth - use them!
 
-This a quick guide to the basics of Python for use with Evennia. It is by necessity very brief. There are countless Python guides and tutorials, books and videos out there for learning more in-depth - use them!
+**Contents:**
+- [Evennia Hello world](#evennia-hello-world)
+- [Importing modules](#importing-modules)
+- [Parsing Python errors](#parsing-python-errors)
+- [Our first function](#our-first-function)
+- [On the subject of objects](#on-the-subject-of-objects)
+- [Exploring the Evennia library](#exploring-the-evennia-library)
+- [Tweaking our Character class](#tweaking-our-character-class)
+- [The Evennia shell](#the-evennia-shell)
+- [Where to go from here](#where-to-go-from-here)
 
-This quickstart assumes you have [gotten Evennia started](Getting-Started). You should make sure that you are able to see the output from the server in your console. Log into the game either with a mud client on `localhost:4000` or by pointing a web browser to `localhost:4001/webclient`. Log in as your superuser (the user you created during install). 
+This quickstart assumes you have [gotten Evennia started](Getting-Started). You should make sure that you are able to see the output from the server in the console from which you started it. Log into the game either with a mud client on `localhost:4000` or by pointing a web browser to `localhost:4001/webclient`. Log in as your superuser (the user you created during install). 
 
 Below, lines starting with a single `>` means command input.
 
-### Hello world
+### Evennia Hello world
 
 The `@py` (or `!` which is an alias) command allows you as a superuser to run raw Python from in-game. From the game's input line, enter the following:
 
@@ -69,7 +78,7 @@ Evennia has already told Python that your `mygame` folder is a good place to loo
 
 When you import the module, the top "level" of it will execute. In this case, it will print "Hello World" to the console window. 
 
-### Parsing errors
+### Parsing Python errors
 
 Next, erase the `print` statement you had in `test.py` and replace it with `me.msg("Hello World")` instead. As you remember we tried this one earlier, it echoed "Hello World" in-game. Save your file and `@reload` your server in-game - this makes sure Evennia sees the new version of your code. Try to import it from `@py` in the same way as earlier:
 
@@ -96,7 +105,7 @@ In our case the traceback is short. There may be many more lines above it, track
 
 The `NameError` we see here is due to a module being its own isolated thing. It knows nothing about the environment into which it is imported. It knew what `print` is because that is a special [reserved Python keyword](https://docs.python.org/2.5/ref/keywords.html). But `me` is *not* such a reserved word. As far as the module is concerned `me` is just coming from nowhere. hence the `NameError`. 
 
-### Fixing the error with our first function
+### Our first function
 
 Let's see if we can resolve that `NameError` from the previous section. We know that `me` is defined at the time we use the `@py` command. We know this because if we do `me.msg("Hello World") directly in-game it works fine. What if we could *send* that `me` to the `test.py` module so it knows what it is? One way to do this is with a *function*. 
 
@@ -141,7 +150,7 @@ In the second statement we access the module path we imported (`world.test`) and
 
 > As an exercise, try to pass something else into `hello_world`. Try for example the number `5` or the string `"foo"`. You'll get an error that these things have no attribute `msg`. If you are familiar with other programming languages you may be tempted to start *validating* `who` to make sure it works as expected. This is usually not recommended in Python which suggests it's better to [handle](https://docs.python.org/2/tutorial/errors.html) the error if it happens rather than to make a lot of code to prevent it from happening. See also [duck typing](https://en.wikipedia.org/wiki/Duck_typing). 
 
-### More about ourselves
+### On the subject of objects
 
 Let's learn some more about this `me` thing that we are passing around all over the place. In the following we assume that we named our superuser Character "Christine". 
 
@@ -205,7 +214,7 @@ means that the class `Character` is a *child* of the class `DefaultCharacter`. T
 
 The answer is that the code is *inherited* from its parent, `DefaultCharacter`. And that in turn may inherit from *its* parent(s). Since our child, `Character` is empty, its functionality is *exactly identical* to that of its parent. However, the moment we add new things to Character, these will take precedence. And if we add something that already existed in the parent, our child-version will *override* the version in the parent. This is very practical: It means that we can let the parent do the heavy lifting and only tweak the things we want to change. It also means that we could easily have many different Character classes, all inheriting from `DefaultCharacter` but changing different things. And those can in turn also have children ...
 
-### More on imports and diving into the evennia library
+### Exploring the Evennia library
 
 Let's figure out how to tweak `Character`. Right now we don't know much about `DefaultCharacter` though. Without knowing that we don't know what to override. At the top of the file you find 
 
@@ -260,7 +269,7 @@ is the same thing, just a little easier to remember.
 > To access the shortcuts of the flat API you *must* use `from evennia import ...`. Using something like `import evennia.DefaultCharacter` will not work. See [more about the Flat API here](https://github.com/evennia/evennia/wiki/Evennia-API).
 
 
-### Let the child outgrow its parent
+### Tweaking our Character class
 
 In the previous section we traced the parent of our `Character` class to be `DefaultCharacter` in [evennia/objects/objects.py](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py). Open that file find the `DefaultCharacter` class. It's quite a bit down in this module so you might want to search using your editor's (or browser's) search function. Once you find it, you'll find that the class starts like this: 
 
@@ -319,7 +328,7 @@ class Character(DefaultCharacter):
 
 You could also copy&paste the relevant method from `DefaultObject` here to get the full doc string. For more complex methods, or if you only want to change some small part of the default behavior, copy&pasting may be the sanest way to go.
 
-What is new here is that we return a formatted string with `return`. Inserting `{}` in the string acts a place holders for the `.format()` method's arguments. In this case we are inserting the original `message` into the place of the `{}`, returning a new string where that message is always followed by ellipses (`...`). 
+What is new here is that we return a formatted string with `return`. Inserting `{}` in the string acts a place holders for the `.format()` method's arguments. In this case we are inserting the original `message` into the place of the `{}`, returning a new string where that message is always followed by an ellipsis (`...`). 
 
 In-game, now try 
 
@@ -327,17 +336,17 @@ In-game, now try
     > say Hello
     You say, "Hello ..."
 
-The elipsis `...` is added to what you said! This is a silly example but you have just made your first code change to core functionality - without touching any of Evennia's original code!
+An ellipsis `...` is added to what you said! This is a silly example but you have just made your first code change to core functionality - without touching any of Evennia's original code!
 
 > For sane overriding of parent methods you should also be aware of Python's [super](https://docs.python.org/2/library/functions.html#super), which allows you to call the methods defined on a parent in your child class.
 
-### The `evennia shell`
+### The Evennia shell
 
 We have so far explored using `@py` for inserting Python directly in-game. We have also tried to modify external code modules. There is a third way for conveniently explore Evennia and Python - the Evennia shell. 
 
 First `cd` to your game folder and make sure any needed virtualenv is running. 
 
-    > pip install ipython      # only needed to run first time
+    > pip install ipython      # only needed once
     > evennia shell
 
 The `ipython` program is just a nicer interface to the Python interpreter - you only need to install it once, after which Evennia will use it automatically. You will now be in a Python prompt. 
@@ -349,19 +358,23 @@ The `ipython` program is just a nicer interface to the Python interpreter - you 
 IPython has some very nice ways to explore what Evennia has to offer.
 
 ```python
-    import evennia
-    evennia.<TAB>
+> import evennia
+> evennia.<TAB>
 ```
     
 That is, write `evennia.` and press the Tab key. You will be presented with a list of all available resources in the Evennia Flat API.
 
 ```python
-    from evennia import DefaultCharacer
-    DefaultChracter.at_before_say?
+> from evennia import DefaultCharacer
+> DefaultChracter.at_before_say?
 ```
 
 A single `?` will show you the help string we looked at earlier. Use `??` to get the source code for the `at_before_say`. This is very convenient for exploring the code. 
 
 ### Where to go from here
 
-This should give you a good start using Python with Evennia. From here on you are wise to head back to the [Tutorials](https://github.com/evennia/evennia/wiki/Tutorials) page. If you are completely new to programming or Python you might want to look at a more formal Python tutorial. After that, head onto one of the beginning-level Evennia tutorials to gradually build up your understanding. Good luck!
+This should give you a good start using Python with Evennia. From here on you are wise to head back to the [Tutorials](https://github.com/evennia/evennia/wiki/Tutorials) page. 
+
+If you are completely new to programming or Python you might want to look at a more formal Python tutorial. After that, head onto one of the beginning-level Evennia tutorials to gradually build up your understanding. 
+
+Good luck!
