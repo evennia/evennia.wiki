@@ -203,7 +203,7 @@ The line
 
 The answer is that the code is in the parent, in `DefaultCharacter`. Since our child, `Character` is empty, its functionality is *exactly identical* to that of its parent. However, the moment we add new things to Character, these will take precedence. And we add something that already existed in the parent, our child-version will *override* the version in the parent. This is very practical: It means that we can let the parent do the heavy lifting and only tweak the things we want to change. It also means that we could easily have many different Character classes, all inheriting from `DefaultCharacter` but changing different things. And those can in turn also have children ...
 
-### Diving into the evennia library
+### Understanding imports and diving into the evennia library
 
 Let's tweak `Character` a little. Right now we don't what what `DefaultCharacter` does though. Without knowing that we don't know what to override. At the top of the file you find 
 
@@ -213,23 +213,26 @@ from evennia import DefaultCharacter
 
 This is an `import` statement again, but on a different form. `from ... import ...` is very commonly used and allows you to precicely dip into a module to extract just the component you need to use. In this case we head into the `evennia` package to get `DefaultCharacter`. 
 
-Where is `evennia`? To find it you need to go to the `evennia` folder (repository) you originally cloned from us. This is how it looks:
+Where is `evennia`? To find it you need to go to the `evennia` folder (repository) you originally cloned from us. If you open it, this is how it looks:
 
 ```
 evennia/
    bin/
-   CHANGELOG.txt
+   CHANGELOG.txt etc.
    ...
    evennia/ 
    ...
 ```
-There are lots of things in there. There are some docs but most of those have to do with the distribution of Evennia and does not concern us right now. The second `evennia` subfolder is what we are looking for. *This* is what you are accessing when you do `from evennia import ...`. The exact layout of the Evennia library [is covered by our directory overview](https://github.com/evennia/evennia/wiki/Directory-Overview#evennia-library-layout). You can also explore it [online on github](https://github.com/evennia/evennia/tree/master/evennia).
+There are lots of things in there. There are some docs but most of those have to do with the distribution of Evennia and does not concern us right now. The `evennia` subfolder is what we are looking for. *This* is what you are accessing when you do `from evennia import ...`. The exact layout of the Evennia library [is covered by our directory overview](https://github.com/evennia/evennia/wiki/Directory-Overview#evennia-library-layout). You can also explore it [online on github](https://github.com/evennia/evennia/tree/master/evennia).
 
 The structure of the library directly reflects how you import from it. 
 
 - To import [the text justify function](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L181) from `evennia/utils/utils.py` you would do `from evennia.utils.utils import justify`.
 - You could also do `from evennia.utils import utils`. In code you would then have to write `utils.justify` to get to the functionality of `justify`. 
-- Finally you could also do `import evennia` and then enter the full `evennia.utils.utils.justify` every time you want to use it. Using `from` is usually easier. 
+- You could also do `import evennia` and then enter the full `evennia.utils.utils.justify` every time you want to use it. But using `from` is usually easier. 
+- See [this overview](http://effbot.org/zone/import-confusion.htm) about the different ways to import in Python.
+
+> Conversely, if you want to import something from elsewhere your own game dir, you import from its subfolders (packages) directly, without the name of the game dir. So if you have a class `MyClass` in a module `mygame/world/mystuff.py` you import from it with `from world.mystuff import MyClass`. If you are interested as to why, this is because your game directory is not itself a Python package - instead Evennia adds it to the `PYTHONPATH` OS environment variable so that Python knows to look inside it for imports.
 
 There is one remaining thing to note. Remember that we did `from evennia import DefaultCharacter` before? But if we look at the contents of the `evennia` folder, there is no `DefaultCharacter` anywhere! This is because Evennia gives a large number of optional "shortcuts", known as [the "flat" API](https://github.com/evennia/evennia/wiki/Evennia-API). The intention is to make it easier to remember where to find stuff. The flat API is defined in that weirdly named `__init__.py` file. This file just basically imports useful things from all over Evennia so you can more easily find them in one place. 
 
@@ -257,5 +260,68 @@ is the same thing, just a little easier to remember.
 
 ### Let the child outgrow its parent
 
-Now open [evennia/objects/objects.py](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py) and find the `DefaultCharacter` class. It's quite a bit down in this module so you might want to search using your editor's search function. 
+In the previous section we traced the parent of our `Character` class to be `DefaultCharacter`. Let's now look at what that does. Open [evennia/objects/objects.py](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py) and find the `DefaultCharacter` class. It's quite a bit down in this module so you might want to search using your editor's (or browser's) search function. Once you find it, you'll find that the class starts like this: 
+
+```python
+class DefaultCharacter(DefaultObject):
+    ...
+```
+
+So `DefaultCharacter` is in itself a child of something called `DefaultObject`! If you look at the class, you'll find that it defines a few methods that do specific things for Characters (follow in the code to see if you can see roughly where things happen):
+
+- `basetype_setup` is called only once, when a Character is first created. It sets some particular [Locks](Locks) so that people can't pick up and puppet Characters just like that. It also adds the [Character Cmdset](Command-Sets) so that Characters always can accept command-input (this should usually not be modified - the normal hook to override is `at_object_creation`, which is called after `basetype_setup` (it's in the parent)).
+- `at_after_move` makes it so that every time the Character moves, the `look` command is autimatically fired (this would not make sense for just any regular Object).
+- `at_pre_puppet` is called when an Account begins to puppet this Character. When not puppeted, the Character is hidden away to a `None` location. This brings it back to the location it was in before. Without this, "headless" Characters would remain in the game world just standing around. 
+- `at_post_puppet` is called when puppeting is complete. It echoes a message to the room that his Character has now connected.
+- `at_post_unpuppet` is called once stopping puppeting of the Character. This hides away the Character to a `None` location again.
+- There are also some utility properties which makes it easier to get some time stamps from the Character.
+
+We won't override any of these, instead we'll look at what is provided by the `DefaultObject` parent. It's in the same module as `DefaultCharacter`, you just need to scroll up.
+
+```python
+class DefaultObject(with_metaclass(TypeclassBase, ObjectDB)):
+    ...
+```
+
+As can be seen `DefaultObject` also has (multiple) parents. We won't go into the details of [Multiple Inheritance)[https://docs.python.org/2/tutorial/classes.html#multiple-inheritance] or [Metaclasses](http://www.onlamp.com/pub/a/python/2003/04/17/metaclasses.html) in this introduction. The general rule is that if you realize that you need them, you already know enough to use them. If you are interested to look, you can find `TypeclassBase` in [evennia/typeclasses/models.py](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L72) and `ObjectDB` in [evennia/objects/models.py](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py). 
+
+As mentioned, due to inheritance, our `Character` class (back in our game folder) has access to all of the methods of its parents. And those parents have access to the methods of *their* parents. If you look at the `at_pre_puppet` hook as defined in `DefaultObject` you'll find it to be completely empty (just a `pass`). So if you puppet a regular object it won't be hiding/retrieving the object when you unpuppet it. The `DefaultCharacter` class *overrides* its parent's functionality with a version of its own. And since it's `DefaultCharacter` that our `Character` class inherits back in our game dir, that version of `at_pre_puppet` is what we'll get. Anything not explicitly overridden will be passed down as-is. 
+
+To conclude our little forray into classes, objects and inheritance, let's edit our `Character` class to override a method. In `DefaultCharacter`, locate the `at_before_say` method:
+
+```python
+    def at_before_say(self, message, **kwargs):
+        """
+        (doc string here)
+        """
+        return message
+```
+
+If you read the doc string you'll find that this can be used to modify the output of `say` before it goes out. By default it doesn't do anything, but it only returns the message unmodified. 
+
+> We won't go into `self` and `**kwargs` here, but they are also important to understand. To understand the `self`, [look here for an explanation about methods](https://stackoverflow.com/questions/3786881/what-is-a-method-in-python) and [here for `**kwargs`](https://stackoverflow.com/questions/1769403/understanding-kwargs-in-python). 
+
+Now, open your game folder and edit `mygame/typeclasses/characters.py`. Locate your `Character` class and modify it as such:
+
+```python
+class Character(DefaultCharacter):
+    """
+    (docstring here)
+    """
+    def at_before_say(self, message, **kwargs):
+        "Called before say, allows for tweaking message"
+        return "{} {}".format(message, "...")
+```
+
+You could also copy&paste the relevant method from `DefaultObject` here to get the full doc string. For more complex methods, or if you only want to change some small part of the default behavior, copy&pasting may be the sanest way to go.
+
+In-game, now try 
+
+    > @reload
+    > say Hello
+    You say, "Hello ..."
+
+The elipsis `...` is added to what you said! This is a silly example but you have just made your first code change to core functionality - without touching any of Evennia's original code!
+
+> For sane overriding of parent methods you should also be aware of Python's [super](https://docs.python.org/2/library/functions.html#super), which allows you to call the methods defined on a parent in your child class.
 
