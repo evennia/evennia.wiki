@@ -138,7 +138,26 @@ Note that Python code should usually work with [duck typing](http://en.wikipedia
 
 ## utils.delay()
 
-This is a thin wrapper around a Twisted construct called a *deferred*.  It simply won't return until a given number of seconds have passed, at which time it will trigger a given callback with whatever argument.  This is a small and lightweight (non-persistent) alternative to a full [Scripts](Script). Contrary to a Script it can also handle sub-second timing precision (although this is not something you should normally need to worry about). 
+```python
+from evennia import utils
+
+def _callback(obj, text):
+    obj.msg(text)
+
+# wait 10 seconds before sending "Echo!" to obj (which we assume is defined)
+deferred = utils.delay(10, _callback, obj, "Echo!", persistent=False)
+
+# code here will run immediately, not waiting for the delay to fire!
+
+```
+
+This creates an asynchronous delayed call. It will fire the given callback function after the given number of seconds. This is a very light wrapper over a Twisted [Deferred](https://twistedmatrix.com/documents/current/core/howto/defer.html). Normally this is run non-persistently, which means that if the server is `@reload`ed before the delay is over, the callback will never run (the server forgets it). If setting `persistent` to True, the delay will be stored in the database and survive a `@reload` - but for this to work it is susceptible to the same limitations incurred when saving to an [Attribute](Attributes). 
+
+The `deferred` return object can usually be ignored, but calling its `.cancel()` method will abort the delay prematurely. 
+
+`utils.delay` is the lightest form of delayed call in Evennia. For other way to create time-bound tasks, see the [TickerHandler](TickerHandler) and [Scripts](Scripts). 
+
+> Note that many delayed effects can be achieved without any need for an active timer. For example if you have a trait that should recover a point every 5 seconds you might just need its value when it's needed, but checking the current time and calculating on the fly what value it should have.
 
 
 ## Some text utilities
