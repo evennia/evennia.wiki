@@ -16,7 +16,7 @@ We strongly recommend that you code your rule system as stand-alone as possible.
 
 - Put everything you would need to look up in a rule book into a module in `mygame/world`. Hide away as much as you can.  Think of it as a black box (or maybe the code representation of an all-knowing game master). The rest of your game will ask this black box questions and get answers back. Exactly how it arrives at those results should not need to be known outside the box.  Doing it this way makes it easier to change and update things in one place later.
 - Store only the minimum stuff you need with each game object. That is, if your Characters need values for Health, a list of skills etc, store those things on the Character - don't store how to roll or change them. 
-- Next is to determine just how you want to store things on your Objects and Characters. You can choose to either store things as individual [Attributes](Attributes), like `character.db.STR=34` and `character.db.Hunting_skill=20`. But you could also use some custom storage method, like a dictionary `character.db.skills = {"Hunting":34, "Fishing":20, ...}`. Finally you could even go with a [custom django model](New-Models). Which is the better depends on your game and the complexity of your system. 
+- Next is to determine just how you want to store things on your Objects and Characters. You can choose to either store things as individual [Attributes](Attributes), like `character.db.STR=34` and `character.db.Hunting_skill=20`. But you could also use some custom storage method, like a dictionary `character.db.skills = {"Hunting":34, "Fishing":20, ...}`. A much more fancy solution is to look at the Ainneve [Trait handler](https://github.com/evennia/ainneve/blob/master/world/traits.py). Finally you could even go with a [custom django model](New-Models). Which is the better depends on your game and the complexity of your system. 
 - Make a clear [API](http://en.wikipedia.org/wiki/Application_programming_interface) into your rules. That is, make methods/functions that you feed with, say, your Character and which skill you want to check. That is, you want something similar to this: 
         
     ```python
@@ -44,10 +44,10 @@ There are also a slew of other things that fall under "Coded systems", including
 
 Here is a simple example of a rule module. This is what we assume about our simple example game:
 - Characters have only four numerical values:
- - Their `level`, which starts at 1.
- - A skill `combat`, which determines how good they are at hitting things. Starts between 5 and 10.
- - Their Strength, `STR`, which determine how much damage they do. Starts between 1 and 10.
- - Their Health points, `HP`, which starts at 100.
+    - Their `level`, which starts at 1.
+    - A skill `combat`, which determines how good they are at hitting things. Starts between 5 and 10.
+    - Their Strength, `STR`, which determine how much damage they do. Starts between 1 and 10.
+    - Their Health points, `HP`, which starts at 100.
 - When a Character reaches `HP = 0`, they are presumed "defeated". Their HP is reset and they get a failure message (as a stand-in for death code).  
 - Abilities are stored as simple Attributes on the Character.
 - "Rolls" are done by rolling a 100-sided die. If the result is below the `combat` value, it's a success and damage is rolled. Damage is rolled as a six-sided die + the value of `STR` (for this example we ignore weapons and assume `STR` is all that matters).
