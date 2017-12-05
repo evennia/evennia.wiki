@@ -138,7 +138,7 @@ If you wanted you could easily expand the `@spawn` command idea to give your bui
 In code you access the spawner mechanism directly via the call
 
 ```python
-    new_objects = evennia.utils.spawner.spawn(*prototype)
+    new_objects = evennia.utils.spawner.spawn(*prototypes)
 ```
 
 All arguments are prototype dictionaries. The function will return a
