@@ -102,7 +102,7 @@ TROLL_SHAMAN = {"prototype": "TROLL",
                 "key": "Troll shaman",
                 "spells": ["ice cone", "poison dart"]}
 # Boss creature
-ELITE_TROLL = {"health": randint(40, 50),
+ELITE_TROLL = {"health": lambda: randint(40, 50),
                "attacks": ["fists", "charge"],
                "regeneration_speed": 2,
                "exec": "obj.growl_menacingly()"}
@@ -119,7 +119,7 @@ See `mygame/world/prototypes.py` for an example involving goblins.
 
 > **Note:** how in this example `ELITE_TROLL` has no `prototype` of its own.  This still makes `ELITE_TROLL` useful in order to decorate other prototypes (like we do for the shaman boss). But if you wanted to create an `ELITE_TROLL` on its own you would get a normal Object and not a Troll since `prototype` is not set to point back to a prototype where the `Troll` typeclass is defined.
 
-> **Second Note:** In the above example we define the base "health" of the TROLL to be randomly assigned. Since this is a callable function, it will be called *every* time a new instance of this prototype (or its children) is created, giving each a random health value.
+> **Second Note:** In the above example we define the base "health" of the TROLL to be randomly assigned. Note that we must wrap the `randint(20, 40)` call in a `lambda` since we want a callable producing a new value every time. If we skipped the lambda, `randint(20, 40)` would fire immediately when the module is imported and be worth the same value for every troll henceforth. As it stands the callable `lambda` will be called *every* time a new instance of this prototype (or its children) is created, giving each a new random health value.
 
 With the above prototypes loaded you could then use `@spawn` to easily add a troll shaman from the prototype:
 
