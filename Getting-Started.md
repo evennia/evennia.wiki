@@ -39,10 +39,10 @@ Any system that supports Python should work. We'll describe how to install every
 - Mac OSX (>=10.5 recommended)
 
 ####
-- [Python](http://www.python.org) (v2.7+, not supporting v3.x). 
+- [Python](http://www.python.org) (v2.7.11+, not supporting v3.x). 
   - [Pip](https://pypi.python.org/pypi/pip). Python installer, included with Python 2.7.9+ but can also be installed separately.
   - [virtualenv](http://pypi.python.org/pypi/virtualenv) for making isolated Python environments. Installed with `pip install virtualenv`. 
-  - Linux/Mac users will need the `gcc` and `python-dev` packages or equivalent. 
+  - Linux/Mac users may need the `gcc` and `python-dev` packages or equivalent. 
   - Windows users need [MS Visual C++](http://aka.ms/vcpython27) and [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
   
 - [GIT](http://git-scm.com/) - version control software for getting and updating Evennia itself
@@ -51,7 +51,7 @@ Any system that supports Python should work. We'll describe how to install every
   - [ZopeInterface](http://www.zope.org/Products/ZopeInterface) (v3.0+)  - usually included in Twisted packages
   - Windows users need [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
   - Windows users need [MS Visual C++](http://aka.ms/vcpython27).
-- [Django](http://www.djangoproject.com) (v1.9+, be warned that latest dev version is usually untested with Evennia)
+- [Django](http://www.djangoproject.com) (v1.10 or 1.11), be warned that latest dev version is usually untested with Evennia)
   - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
 
 
