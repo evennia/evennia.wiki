@@ -84,7 +84,7 @@ Adding your Command to the `CharacterCmdSet` is just one easy exapmple. The cmds
     #[...]
     class MyCmdSet(CmdSet):
         
-        key = MyCmdSet
+        key = "MyCmdSet"
     
         def at_cmdset_creation(self):     
             self.add(CmdEcho())
