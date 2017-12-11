@@ -10,7 +10,7 @@ This is a good command to know. It will fetch the latest official docker image f
 
 `cd` to a place where your game dir is, or where you want to create it. Then run: 
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
 
 Having run this (see next section for a description of what's what), you will be at a prompt inside the docker container: 
 
@@ -179,4 +179,4 @@ docker-compose up
 ```
 For more information about `docker-compose`, see [Getting Started with docker-compose](https://docs.docker.com/compose/gettingstarted/). 
 
-Note that with this setup you loose the `--user $UID` option. The problem is that the variable `UID` is not available inside the configuration file `docker-compose.yml`. A workaround is to hardcode your user and group id. In a terminal run `echo  $UID:$GID` and if for example you get `1000:1000` you can add to `docker-compose.yml` a line `user: 1000:1000` just below the `image: ...`.
+Note that with this setup you loose the `--user $UID` option. The problem is that the variable `UID` is not available inside the configuration file `docker-compose.yml`. A workaround is to hardcode your user and group id. In a terminal run `echo  $UID:$GID` and if for example you get `1000:1000` you can add to `docker-compose.yml` a line `user: 1000:1000` just below the `image: ...` line.
