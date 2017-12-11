@@ -27,7 +27,7 @@ You can run Evennia from inside this container if you want to, it's like you are
 ### Description of the `docker run` command
 
 ```bash
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
 ```
 
 This is what it does: 
@@ -37,6 +37,7 @@ This is what it does:
 - `--rm` will make sure to delete the container when it shuts down. This is nice to keep things tidy on your drive. 
 - `-p 4000:4000 -p 4001:4001 -p 4005:4005` means that we *map* ports `4001`, `4002` and `4005` from inside the docker container to same-numbered ports on our host machine. These are ports for telnet, webserver and websockets. This is what allows your Evennia server to be accessed from outside the container (such as by your MUD client)!
 - `-v $PWD:/usr/src/game` mounts the current directory (*outside* the container) to the path `/usr/src/game` *inside* the container. This means that when you edit that path in the container you will actually be modifying the "real" place on your hard drive. If you didn't do this, any changes would only exist inside the container and be gone if we create a new one. Note that in linux a shortcut for the current directory is `$PWD`. If you don't have this for your OS, you can replace it with the full path to the current on-disk directory (like `C:/Development/evennia/game` or wherever you want your evennia files to appear).
+- `--user $UID:$GID` ensures the container's modifications to `$PWD` are done with you user and group IDs instead of root's IDs (root is the user running evennia inside the container). This avoids having stale `.pid` files in your filesystem between container reboots which you have to force delete with `sudo rm server/*.pid` before each boot.
 
 ## Running your game as a docker image
 
@@ -71,7 +72,7 @@ Docker images are stored centrally on your computer. You can see which ones you 
 To run the container based on your game image locally for development, mount the local game directory as before: 
 
 ```
-docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v $PWD:/usr/src/game mydhaccount/mygame
+docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v $PWD:/usr/src/game --user $UID:$GID mydhaccount/mygame
 ```
 
 Evennia will start and you'll get output in the terminal, perfect for development. You should be able to connect to the game with your clients normally. 
@@ -81,7 +82,7 @@ Evennia will start and you'll get output in the terminal, perfect for developmen
 Each time you rebuild the docker image as per the above instructions, the latest copy of your game directory is actually copied inside the image (at `/usr/src/game/`). If you don't mount your on-disk folder there, the internal one will be used. So for deploying evennia on a server, omit the `-v` option and just give the following command:
 
 ```
-docker run -it --rm -d -p 4000:4000 -p 4001:4001 -p 4005:4005 mydhaccount/mygame
+docker run -it --rm -d -p 4000:4000 -p 4001:4001 -p 4005:4005 --user $UID:$GID mydhaccount/mygame
 ```
 
 Your game will be downloaded from your docker-hub account and a new container will be built using the image and started on the server! If your server environment forces you to use different ports, you can just map the normal ports differently in the command above. 
@@ -176,4 +177,6 @@ With this file in the game directory next to the `Dockerfile`, starting the cont
 ```
 docker-compose up
 ```
-For more information about `docker-compose`, see [Getting Started with docker-compose](https://docs.docker.com/compose/gettingstarted/).
+For more information about `docker-compose`, see [Getting Started with docker-compose](https://docs.docker.com/compose/gettingstarted/). 
+
+Note that with this setup you loose the `--user $UID` option. The problem is that the variable `UID` is not available inside the configuration file `docker-compose.yml`. A workaround is to hardcode your user and group id. In a terminal run `echo  $UID:$GID` and if for example you get `1000:1000` you can add to `docker-compose.yml` a line `user: 1000:1000` just below the `image: ...`.
