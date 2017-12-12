@@ -46,7 +46,7 @@ You just jumped back to puppeting your normal, mundane Character again. All is w
 Let us make the mech a little more interesting. In our favorite text editor, we will create some new mech-suitable commands. In Evennia, commands are defined as Python classes.
 
 ```python
-# in the file mygame/commands/mechcommands.py
+# in a new file mygame/commands/mechcommands.py
 
 from evennia import Command
 
@@ -87,7 +87,7 @@ This is saved as a normal Python module (let’s call it `mechcommands.py`), in 
 Now we shove our commands into a command set. A [Command Set](CommandSet) (CmdSet) is a container holding any number of commands. The command set is what we will store on the mech.
 
 ```python
-# in the file mygame/commands/mechcommands.py
+# in the same file mygame/commands/mechcommands.py
 
 from evennia import CmdSet
 from evennia import default_cmds
@@ -129,7 +129,7 @@ What we’ve done so far is just to make a normal Object, describe it and put so
 A [Typeclass](Typeclasses) is a near-normal Python class that stores its existence to the database behind the scenes. A Typeclass is created in a normal Python source file:
 
 ```python
-# in the file mygame/typeclasses/mech.py
+# in the new file mygame/typeclasses/mech.py
 
 from evennia import Object
 from commands.mechcommands import MechCmdSet
@@ -149,9 +149,9 @@ That’s it. When Objects of this type are created, they will always start out w
 
 Back in the game, just exit the old mech (`@ic` back to your old character) then do
 
-    @create/drop The Bigger Mech ; bigmech : mechobject.Mech
+    @create/drop The Bigger Mech ; bigmech : mech.Mech
 
-We create a new, bigger mech with an alias bigmech. Note how we give the python-path to our Typeclass at the end — this tells Evennia to create the new object based on that class. A shining new mech will appear in the room! Just use
+We create a new, bigger mech with an alias bigmech. Note how we give the python-path to our Typeclass at the end — this tells Evennia to create the new object based on that class (we don't have to give the full path in our game dir `typeclasses.mech.Mech` because Evennia knows to look in the `typeclasses` folder already). A shining new mech will appear in the room! Just use
 
     @ic bigmech
 
