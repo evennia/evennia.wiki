@@ -13,6 +13,7 @@ _Help with populating your game world._
 - [Tutorial: Building Quick-start](Building-Quickstart) - helps you build your first rocks and crates using Evennia's defaults.
 - [Tutorial: Understanding Color Tags](Understanding-Color-Tags)- explains how you color your game's text.
 - [Introduction: The Tutorial World](Tutorial-World-Introduction) - this introduces the full (if small) solo-adventure game that comes with the Evennia distribution. It is useful both as an example of building and of coding. 
+- [Tutorial: Building a Giant Mech](Building-a-mech-tutorial) - this starts as a building tutorial and transitions into writing code. 
 
 ### General Development tutorials
 
@@ -43,7 +44,6 @@ _Examples of designing new objects for your game world_
 - [Tutorial: Aggressive NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs)
 - [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles)
 - [Tutorial: Making an NPC shop](NPC-shop-Tutorial) (also advanced [EvMenu](EvMenu) usage)
-- [Tutorial: Building a Giant Mech](Building-a-mech-tutorial) - adapted from the [orginal article](http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html) published in Imaginary Realities which no longer work directly with latest Evennia
 - [Tutorial: Implementing a Static In Game Map](Static-In-Game-Map) (also [Batch Code](Batch-code-processor) usage)
 - [Tutorial: Implementing a Dynamic In Game Map](Dynamic-In-Game-Map)
 
