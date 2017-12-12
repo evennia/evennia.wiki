@@ -39,7 +39,7 @@ We will define our custom `Character` typeclass below. As for the new `at_char_e
 Now your room typeclass needs to have the following added:
 
 ```python
-# mygame/typeclasses/room.py
+# mygame/typeclasses/rooms.py
 
 from evennia import utils
 from characters import Character
