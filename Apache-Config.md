@@ -2,7 +2,7 @@
 
 **Warning**: This information is presented as a convenience, using another webserver than Evennia's own is not directly supported and you are on your own if you want to do so.  Evennia's webserver works out of the box without any extra configuration and also runs in-process making sure to avoid caching race conditions. The browser web client will most likely not work (at least not without tweaking) on a third-party web server.
 
-You can run Evennia's web front end with [Apache HTTP Server](http://httpd.apache.org/) and [mod_wsgi](http://modwsgi.readthedocs.io/en/develop/). However, there seems to be no reason why the codebase should not also work with other modern web servers like nginx/lighttpd + gunicorn, Tornado, uwsgi, etc.
+One reason for wanting to use an external webserver like Apache would be to act as a *proxy* in front of the Evennia webserver. Getting this working with TLS (encryption) requires some extra work covered at the end of this page. 
 
 Note that the Apache instructions below might be outdated. If something is not working right, or you use Evennia with a different server, please let us know. Also, if there is a particular Linux distro you would like covered, please let us know.
 
@@ -88,7 +88,7 @@ Apache HTTP Server and mod_ssl are installed together in the `apache2` package a
 # a2enmod ssl
 ```
 
-### Configuration
+### TLS proxy+websocket configuration
 
 Below is a sample configuration for Evennia with a TLS-enabled http and websocket proxy.
 
@@ -128,7 +128,7 @@ Below is a sample configuration for Evennia with a TLS-enabled http and websocke
 </VirtualHost>
 ```
 
-#### Evennia configuration
+#### Evennia secure websocket configuration
 
 There is a slight trick in setting up Evennia so websocket traffic is handled correctly by the proxy. You must set the `WEBSOCKET_CLIENT_URL` setting in your `mymud/server/conf/settings.py` file:
 
@@ -136,5 +136,5 @@ There is a slight trick in setting up Evennia so websocket traffic is handled co
 WEBSOCKET_CLIENT_URL = "wss://external.example.com/ws"
 ```
 
-The setting above is what the client's browser will actually use. Note the use of `wss://` is because our client will be communicating over an encrypted connection ("wss" indicates websocket over SSL/TLS). Also, especially note the additional path `/ws` at the end of the URL. This is how Apache HTTP Server identifies that a particular request should be proxied to Evennia's websocket port.
+The setting above is what the client's browser will actually use. Note the use of `wss://` is because our client will be communicating over an encrypted connection ("wss" indicates websocket over SSL/TLS). Also, especially note the additional path `/ws` at the end of the URL. This is how Apache HTTP Server identifies that a particular request should be proxied to Evennia's websocket port but this should be applicable also to other types of proxies (like nginx). 
 
