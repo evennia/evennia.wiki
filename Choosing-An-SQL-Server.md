@@ -40,7 +40,7 @@ This will bring you into the sqlite command line. Use `.help` for instructions a
 
 First, install the posgresql server. Version `9.6` is tested with Evennia. Packages are readily available for all distributions. You need to also get the `psql` client (this is called `postgresql-client` on debian-derived systems). Windows/Mac users can [find what they need on the postgresql download page](https://www.postgresql.org/download/). You should be setting up a password for your database-superuser (always called `postgres`) when you install. 
 
-For interaction with Evennia you need to also install `psycipg2` to your Evennia install (`pip install psycopg2` in your virtualenv). This acts as the python bridge to the database server.
+For interaction with Evennia you need to also install `psycopg2` to your Evennia install (`pip install psycopg2` in your virtualenv). This acts as the python bridge to the database server.
 
 Next, start the postgres client
 
