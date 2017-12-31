@@ -143,6 +143,16 @@ Client Grid
 |                          |               | EAD            |
 |                          |               | as ù           |
 |                          |               | character.     |
+|                          |               | Also seems to  |
+|                          |               | run the        |
+|                          |               | ``version``    |
+|                          |               | command on     |
+|                          |               | connection,    |
+|                          |               | which will not |
+|                          |               | work in        |
+|                          |               | ``MULTISESSION |
+|                          |               | _MODES``       |
+|                          |               | above 1.       |
 +--------------------------+---------------+----------------+
 | `KildClient`_            | 2.11.1        | No known       |
 |                          |               | issues.        |

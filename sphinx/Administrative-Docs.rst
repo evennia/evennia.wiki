@@ -41,6 +41,7 @@ Administrating the running game
 -  `Supported clients`_ (grid of known client issues)
 -  `Changing Permissions`_ of users
 -  `Banning`_ and deleting users
+-  `Summary of abuse-handling tools`_ in the default cmdset
 
 Working with Evennia
 ~~~~~~~~~~~~~~~~~~~~
@@ -74,6 +75,7 @@ Working with Evennia
 .. _Supported clients: Client-Support-Grid.html
 .. _Changing Permissions: Building-Permissions.html
 .. _Banning: Banning.html
+.. _Summary of abuse-handling tools: https://github.com/evennia/evennia/wiki/Banning#summary-of-abuse-handling-tools
 .. _Setting up your work environment with version control: Version-Control.html
 .. _First steps coding with Evennia: First-Steps-Coding.html
 .. _Setting up a continuous integration build environment: Continuous-Integration.html

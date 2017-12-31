@@ -34,12 +34,12 @@ There are 126 entries in the wiki.
    Running-building-game-commands-from-a-text-file.
 -  `Batch processors`_ -
    Overview-of-the-mechanism-for-reading-build-instructions-from-text-files.
+-  `Bootstrap & evennia`_ - A page about Bootstrap & evennia.
 -  `Bootstrap components and utilities`_ - A page about Bootstrap
    components and utilities.
--  `Bootstrap, evennia, and you`_ - A page about Bootstrap, evennia, and
-   you.
 -  `Builder docs`_ -
    Index-for-all-pages-related-to-building-a-game-world.
+-  `Building a mech tutorial`_ - A page about Building a mech tutorial.
 -  `Building permissions`_ -
    Changing-account’s-access-and-describes-the-permission-hierarchy.
 -  `Building quickstart`_ -
@@ -136,7 +136,6 @@ There are 126 entries in the wiki.
 -  `Messagepath`_ - Describes-the-path-messages-take-through-the-server
 -  `Monitorhandler`_ -
    An-explaination-of-the-monitor-handler-system-to-watch-for-attribute-changes-on-objects
--  `Mysql setup`_ - A page about Mysql setup.
 -  `New models`_ - Expanding-the-database-with-new-models-(advanced).
 -  `Nicks`_ -
    Re-naming-how-to-access-and-find-other-entities,-without-modifying-them.
@@ -229,9 +228,10 @@ There are 126 entries in the wiki.
 .. _Batch code processor: Batch-Code-Processor.html
 .. _Batch command processor: Batch-Command-Processor.html
 .. _Batch processors: Batch-Processors.html
+.. _Bootstrap & evennia: Bootstrap-&-Evennia.html
 .. _Bootstrap components and utilities: Bootstrap-Components-and-Utilities.html
-.. _Bootstrap, evennia, and you: Bootstrap,-Evennia,-and-You
 .. _Builder docs: Builder-Docs.html
+.. _Building a mech tutorial: Building-a-mech-tutorial.html
 .. _Building permissions: Building-Permissions.html
 .. _Building quickstart: Building-Quickstart.html
 .. _Choosing an sql server: Choosing-An-SQL-Server.html
@@ -291,7 +291,6 @@ There are 126 entries in the wiki.
 .. _Mass and weight for objects: Mass-and-weight-for-objects.html
 .. _Messagepath: Messagepath.html
 .. _Monitorhandler: MonitorHandler.html
-.. _Mysql setup: MySQL-Setup
 .. _New models: New-Models.html
 .. _Nicks: Nicks.html
 .. _Npc shop tutorial: NPC-shop-Tutorial.html

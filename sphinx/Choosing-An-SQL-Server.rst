@@ -84,7 +84,7 @@ debian-derived systems). Windows/Mac users can `find what they need on
 the postgresql download page`_. You should be setting up a password for
 your database-superuser (always called ``postgres``) when you install.
 
-For interaction with Evennia you need to also install ``psycipg2`` to
+For interaction with Evennia you need to also install ``psycopg2`` to
 your Evennia install (``pip install psycopg2`` in your virtualenv). This
 acts as the python bridge to the database server.
 

@@ -272,13 +272,13 @@ Here is an example of using the ``exec`` option:
         options = ({"key": "death",
                     "desc": "A violent death in the family",
                     "exec": lambda caller: \
-                               caller.attributes.add("experienced_death", True)
+                               caller.attributes.add("experienced_death", True),
                     "goto": "background_2"},
-                   {"key": "betrayal":
+                   {"key": "betrayal",
                     "desc": "The betrayal of a trusted grown-up",
                     "exec": lambda caller: \
-                              caller.attributes.add("exerienced_betrayal", True)
-                    "goto": "background_2} )
+                              caller.attributes.add("exerienced_betrayal", True),
+                    "goto": "background_2"})
         return text, options
 
 This will give the following output:

@@ -129,3 +129,65 @@ Use the ``id`` from this list to find out which ban to lift.
      @unban 2
       
     Cleared ban 2: 237.333.0.*
+
+Summary of abuse-handling tools
+-------------------------------
+
+Below are other useful commands for dealing with annoying players.
+
+-  **who** – (as admin) Find the IP of a account. Note that one account
+   can be connected to from multiple IPs depending on what you allow in
+   your settings.
+-  **examine/account thomas** – Get all details about an account. Can
+   also use ``*thomas`` to get the account. If not given, you will get
+   the *Object* thomas if it exists in the same location, which is not
+   what you want in this case.
+-  **boot thomas** – Boot all sessions of the given account name.
+-  **boot 23** – Boot one specific client session/IP by its unique id.
+-  **ban** – List all bans (listed with ids)
+-  **ban thomas** – Ban the user with the given account name
+-  **ban/ip ``134.233.2.111``** – Ban by IP
+-  **ban/ip ``134.233.2.*``** – Widen IP ban
+-  **ban/ip ``134.233.*.*``** – Even wider IP ban
+-  **unban 34** – Remove ban with id #34
+
+-  **cboot mychannel = thomas** – Boot a subscriber from a channel you
+   control
+-  **clock mychannel = control:perm(Admin);listen:all();send:all()** –
+   Fine control of access to your channel using `lock definitions`_.
+
+Locking a specific command (like ``page``) is accomplished like so:
+
+#. Examine the source of the command. `The default ``page`` command
+   class`_ has the lock string **“cmd:not pperm(page\_banned)”**. This
+   means that unless the player has the ‘permission’ “page\_banned” they
+   can use this command. You can assign any lock string to allow finer
+   customization in your commands. You might look for the value of an
+   `Attribute`_ or `Tag`_, your current location etc.
+#. **perm/account thomas = page\_banned** – Give the account the
+   ‘permission’ which causes (in this case) the lock to fail.
+
+-  **perm/del/account thomas = page\_banned** – Remove the given
+   permission
+
+-  **tel thomas = jail** – Teleport a player to a specified location or
+   #dbref
+-  **type thomas = FlowerPot** – Turn an annoying player into a flower
+   pot (assuming you have a ``FlowerPot`` typeclass ready)
+-  **userpassword thomas = fooBarFoo** – Change a user’s password
+-  **delaccount thomas** – Delete a player account (not recommended, use
+   **ban** instead)
+
+-  **server** – Show server statistics, such as CPU load, memory usage
+   and how many objects are cached
+-  **time** – Gives server uptime, runtime etc
+-  **reload** – Reloads the server without disconnecting anyone
+-  **reset** – Restarts the server, kicking all connections
+-  | **shutdown** – Stops the server cold without it auto-starting again
+   | **py** – Executes raw Python code, allows for direct inspection of
+     the database and account objects on the fly. For advanced users.
+
+.. _lock definitions: https://github.com/evennia/evennia/wiki/Locks
+.. _The default ``page`` command class: https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L686
+.. _Attribute: https://github.com/evennia/evennia/wiki/Attributes
+.. _Tag: https://github.com/evennia/evennia/wiki/Tags

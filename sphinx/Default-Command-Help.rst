@@ -1249,7 +1249,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = %22@sethome"
 -  aliases = []
--  `locks`_ = “cmd:perm(@home) or perm(Builder)”
+-  `locks`_ = “cmd:perm(@sethome) or perm(Builder)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
@@ -1258,7 +1258,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         set an object's home location
 
         Usage:
-          @home <obj> [= <home_location>]
+          @sethome <obj> [= <home_location>]
 
         The "home" location is a "safety" location for objects; they
         will be moved there if their current location ceases to exist. All

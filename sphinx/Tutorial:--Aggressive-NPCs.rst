@@ -55,7 +55,7 @@ Now your room typeclass needs to have the following added:
 
 .. code:: python
 
-    # mygame/typeclasses/room.py
+    # mygame/typeclasses/rooms.py
 
     from evennia import utils
     from characters import Character

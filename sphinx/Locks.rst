@@ -563,7 +563,7 @@ described above.
 .. _Attributes: Attributes.html
 .. _Channels: Communications#Channels
 .. _HelpEntry: Help-System.html
-.. _below: Locks#Permissions
+.. _below: Locks#permissions
 .. _Attribute: Attributes.html
 .. _Typeclasses: Typeclasses.html
 .. _Object: Objects.html

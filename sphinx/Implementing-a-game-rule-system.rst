@@ -61,9 +61,10 @@ calculation, die modifiers or what have you all over your game.
    individual `Attributes`_, like ``character.db.STR=34`` and
    ``character.db.Hunting_skill=20``. But you could also use some custom
    storage method, like a dictionary
-   ``character.db.skills = {"Hunting":34, "Fishing":20, ...}``. Finally
-   you could even go with a `custom django model`_. Which is the better
-   depends on your game and the complexity of your system.
+   ``character.db.skills = {"Hunting":34, "Fishing":20, ...}``. A much
+   more fancy solution is to look at the Ainneve `Trait handler`_.
+   Finally you could even go with a `custom django model`_. Which is the
+   better depends on your game and the complexity of your system.
 -  Make a clear `API`_ into your rules. That is, make methods/functions
    that you feed with, say, your Character and which skill you want to
    check. That is, you want something similar to this:
@@ -115,12 +116,14 @@ Here is a simple example of a rule module. This is what we assume about
 our simple example game:
 
 -  Characters have only four numerical values:
--  Their ``level``, which starts at 1.
--  A skill ``combat``, which determines how good they are at hitting
-   things. Starts between 5 and 10.
--  Their Strength, ``STR``, which determine how much damage they do.
-   Starts between 1 and 10.
--  Their Health points, ``HP``, which starts at 100.
+
+   -  Their ``level``, which starts at 1.
+   -  A skill ``combat``, which determines how good they are at hitting
+      things. Starts between 5 and 10.
+   -  Their Strength, ``STR``, which determine how much damage they do.
+      Starts between 1 and 10.
+   -  Their Health points, ``HP``, which starts at 100.
+
 -  When a Character reaches ``HP = 0``, they are presumed “defeated”.
    Their HP is reset and they get a failure message (as a stand-in for
    death code).
@@ -299,6 +302,7 @@ only change the single ``roll_hit`` function inside your ``rules``
 module.
 
 .. _Attributes: Attributes.html
+.. _Trait handler: https://github.com/evennia/ainneve/blob/master/world/traits.py
 .. _custom django model: New-Models.html
 .. _API: http://en.wikipedia.org/wiki/Application_programming_interface
 .. _dice roller: https://github.com/evennia/evennia/blob/master/evennia/contrib/dice.py

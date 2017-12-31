@@ -30,13 +30,17 @@ Building
 -  `Introduction: The Tutorial World`_ - this introduces the full (if
    small) solo-adventure game that comes with the Evennia distribution.
    It is useful both as an example of building and of coding.
+-  `Tutorial: Building a Giant Mech`_ - this starts as a building
+   tutorial and transitions into writing code.
 
 General Development tutorials
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 *General code practices for newbie game developers.*
 
-To use Evennia, you need basic understanding of Python `modules`_,
+-  `Python basic introduction`_ - Python intro using Evennia.
+
+To use Evennia, you will need basic understanding of Python `modules`_,
 `variables`_, `conditional statements`_, `loops`_, `functions`_, `lists,
 dictionaries, list comprehensions`_ and `string formatting`_. You should
 also have a basic understanding of `object-oriented programming`_ and
@@ -52,6 +56,8 @@ Coding - First Step tutorials
 
 *Starting tutorials for you who are new to developing with Evennia.*
 
+-  `Python basic introduction`_ - (linked here too) - Python intro using
+   Evennia.
 -  `Tutorial: First Steps Coding`_ - learn each basic feature on their
    own through step-by-step instruction.
 -  `Tutorial: A small first game`_ - learn basic features as part of
@@ -70,9 +76,6 @@ Custom objects and typeclasses
 -  `Tutorial: Aggressive NPC’s`_
 -  `Tutorial: Creating a vehicle`_
 -  `Tutorial: Making an NPC shop`_ (also advanced `EvMenu`_ usage)
--  `Tutorial: Building a Giant Mech`_ (published in Imaginary Realities,
-   note that this tutorial doesn’t work directly with the latest
-   Evennia, but the principles are the same)
 -  `Tutorial: Implementing a Static In Game Map`_ (also `Batch Code`_
    usage)
 -  `Tutorial: Implementing a Dynamic In Game Map`_
@@ -153,6 +156,8 @@ Evennia for [Engine]-Users
 .. _`Tutorial: Building Quick-start`: Building-Quickstart.html
 .. _`Tutorial: Understanding Color Tags`: Understanding-Color-Tags.html
 .. _`Introduction: The Tutorial World`: Tutorial-World-Introduction.html
+.. _`Tutorial: Building a Giant Mech`: Building-a-mech-tutorial.html
+.. _Python basic introduction: https://github.com/evennia/evennia/wiki/Python-basic-introduction
 .. _modules: http://docs.python.org/2/tutorial/modules.html
 .. _variables: http://www.tutorialspoint.com/python/python_variable_types.htm
 .. _conditional statements: http://docs.python.org/tutorial/controlflow.html#if-statements
@@ -173,7 +178,6 @@ Evennia for [Engine]-Users
 .. _`Tutorial: Creating a vehicle`: https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles
 .. _`Tutorial: Making an NPC shop`: NPC-shop-Tutorial.html
 .. _EvMenu: EvMenu.html
-.. _`Tutorial: Building a Giant Mech`: http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html
 .. _`Tutorial: Implementing a Static In Game Map`: Static-In-Game-Map.html
 .. _Batch Code: Batch-code-processor
 .. _`Tutorial: Implementing a Dynamic In Game Map`: Dynamic-In-Game-Map.html

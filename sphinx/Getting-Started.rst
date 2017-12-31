@@ -54,12 +54,12 @@ install everything in the following sections.
 -  Windows (2000, XP, Vista, Win7, Win8, Win10)
 -  Mac OSX (>=10.5 recommended)
 
--  `Python`_ (v2.7+, not supporting v3.x).
+-  `Python`_ (v2.7.11+, not supporting v3.x).
 -  `Pip`_. Python installer, included with Python 2.7.9+ but can also be
    installed separately.
 -  `virtualenv`_ for making isolated Python environments. Installed with
    ``pip install virtualenv``.
--  Linux/Mac users will need the ``gcc`` and ``python-dev`` packages or
+-  Linux/Mac users may need the ``gcc`` and ``python-dev`` packages or
    equivalent.
 -  Windows users need `MS Visual C++`_ and `pypiwin32`_.
 
@@ -71,8 +71,8 @@ install everything in the following sections.
 -  `ZopeInterface`_ (v3.0+) - usually included in Twisted packages
 -  Windows users need `pypiwin32`_.
 -  Windows users need `MS Visual C++`_.
--  `Django`_ (v1.9+, be warned that latest dev version is usually
-   untested with Evennia)
+-  `Django`_ (v1.10 or 1.11), be warned that latest dev version is
+   usually untested with Evennia)
 -  `Pillow`_ (Python Image Library). This is often distributed with
    Django. As a backup you can also try the older `PIL`_, on which
    Pillow is based.
@@ -153,27 +153,23 @@ Your final folder structure should look like this:
         evennia/
         mygame/        
 
-When you wish to work on your game, don’t forget to run
-
-::
-
-    source pyenv/bin/activate
-
-before attempting to run your game, and remember your game’s files are
-stored under muddev/mygame, not the evennia folder.
-
 You can `configure Evennia`_ extensively, for example to use a
 `different database`_. For now we’ll just stick to the defaults though.
 
 ::
 
     cd mygame
-    evennia migrate   # (make sure to create a superuser when asked. Email is optional.)
-    evennia start
+    evennia migrate    # (this creates the database)
+    evennia start      # (make sure to create a superuser when asked. Email is optional.)
 
 Your game should now be running! Open a web browser at
 ``http://localhost:4001`` or point a telnet client to ``localhost:4000``
 and log in with the user you created. Check out `where to go next`_.
+
+    Remember, when you wish to start your game, don’t forget to have
+    your virtualenv active first (run ``source pyenv/bin/activate`` if
+    ``(pyenv)`` is not visible before your terminal prompt). Your game’s
+    files are stored under ``muddev/mygame``, not the evennia folder.
 
 Mac Install
 -----------
@@ -251,24 +247,23 @@ Your final folder structure should look like this:
         evennia/
         mygame/
 
-When you wish to work on your game, don’t forget to run
-
-::
-
-    source pyenv/bin/activate
-
 You can `configure Evennia`_ extensively, for example to use a
 `different database`_. We’ll go with the defaults here.
 
 ::
 
     cd mygame
-    evennia migrate  # (make sure to create a superuser when asked. Email is optional.)
-    evennia start
+    evennia migrate  # (this creates the database) 
+    evennia start    # (make sure to create a superuser when asked. Email is optional.)
 
 Your game should now be running! Open a web browser at
 ``http://localhost:4001`` or point a telnet client to ``localhost:4000``
 and log in with the user you created. Check out `where to go next`_.
+
+    Remember, when you wish to start your game, don’t forget to have
+    your virtualenv active first (run ``source pyenv/bin/activate`` if
+    ``(pyenv)`` is not visible before your terminal prompt). Your game’s
+    files are stored under ``muddev/mygame``, not the evennia folder.
 
 Windows Install
 ---------------
@@ -364,27 +359,24 @@ Your final folder structure should look like this:
         evennia\
         mygame\        
 
-When you wish to work on your game, don’t forget to run
-
-::
-
-    # If you are using a standard command prompt, you can use the following
-    .\pyenv\scripts\activate
-    # If you are using a PS Shell, Git Bash, or other, you can use the following
-    pyenv/scripts/activate.bat
-
 You can `configure Evennia`_ extensively, for example to use a
 `different database`_. We’ll go with the defaults here.
 
 ::
 
     cd mygame
-    evennia migrate  # (make sure to create a superuser when asked. Email is optional.)
-    evennia start
+    evennia migrate    # (this creates the database)
+    evennia start      # (make sure to create a superuser when asked. Email is optional.)
 
 Your game should now be running! Open a web browser at
 ``http://localhost:4001`` or point a telnet client to ``localhost:4000``
 and log in with the user you created. Check out `where to go next`_.
+
+    Remember, when you wish to start your game, don’t forget to have
+    your virtualenv active first (you need ``(pyenv)`` to appear before
+    your terminal prompt, use e.g. ``.\pyenv\scripts\activate`` as
+    described above). Your game’s files are stored under
+    ``muddev/mygame``, not the ``evennia`` folder.
 
 Where to Go Next
 ----------------
@@ -392,13 +384,16 @@ Where to Go Next
 Welcome to Evennia! Your new game is, once you logged in, fully
 functioning but empty. To get started, follow the instructions in the
 ``Limbo`` room to create `Evennia’s tutorial world`_ - it’s a small solo
-quest to explore.
+quest to explore. Only run the instructed ``@batchcommand`` once. You’ll
+get a lot of text scrolling by as the tutorial is built. Once done, the
+``tutorial`` exit will have appeared out of Limbo - just write
+``tutorial`` to enter it.
 
-Once you get back to ``Limbo`` (if you get stuck in the tutorial quest
-you can do ``@tel #2`` to jump to Limbo), a good idea is to learn how to
-`start, stop and reload`_ the Evennia server. After that, why not
-experiment with `creating some new items and build some new rooms`_ out
-from Limbo.
+Once you get back to ``Limbo`` from the tutorial (if you get stuck in
+the tutorial quest you can do ``@tel #2`` to jump to Limbo), a good idea
+is to learn how to `start, stop and reload`_ the Evennia server. After
+that, why not experiment with `creating some new items and build some
+new rooms`_ out from Limbo.
 
 From here on, you could move on to do one of our `introductory
 tutorials`_ or simply dive headlong into Evennia’s comprehensive
@@ -445,8 +440,8 @@ Linux Troubleshooting
    henceforth.
 
    -  If creating a blank file doesn’t fix the error, you can copy the
-      *init*.py file from the ‘interfaces’ folder, to the ‘zope’ folder.
-      Overwriting as necessary.
+      ``__init__.py`` file from the ``zope/interfaces`` folder to the
+      top ``zope`` folder, overwriting as necessary.
 
 -  One user reported a rare issue on Ubuntu 16 is an install error on
    installing Twisted;

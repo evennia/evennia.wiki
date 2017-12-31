@@ -64,6 +64,7 @@ Typeclasses and related concepts
 -  `Channels`_
 -  `Scripts`_
 -  `TickerHandler`_
+-  `utils.delay`_
 -  `MonitorHandler`_
 -  `Attributes`_
 -  `Nicks`_
@@ -137,6 +138,7 @@ Developer brainstorms and whitepages
 .. _Channels: Communications#channels
 .. _Scripts: Scripts.html
 .. _TickerHandler: TickerHandler.html
+.. _utils.delay: https://github.com/evennia/evennia/wiki/Coding-Utils#utilsdelay
 .. _MonitorHandler: MonitorHandler.html
 .. _Attributes: Attributes.html
 .. _Nicks: Nicks.html

@@ -24,7 +24,7 @@ it. Then run:
 
 ::
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
 
 Having run this (see next section for a description of what’s what), you
 will be at a prompt inside the docker container:
@@ -57,7 +57,7 @@ Description of the ``docker run`` command
 
 .. code:: bash
 
-        docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia
+        docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
 
 This is what it does:
 
@@ -87,6 +87,12 @@ This is what it does:
    replace it with the full path to the current on-disk directory (like
    ``C:/Development/evennia/game`` or wherever you want your evennia
    files to appear).
+-  ``--user $UID:$GID`` ensures the container’s modifications to
+   ``$PWD`` are done with you user and group IDs instead of root’s IDs
+   (root is the user running evennia inside the container). This avoids
+   having stale ``.pid`` files in your filesystem between container
+   reboots which you have to force delete with ``sudo rm server/*.pid``
+   before each boot.
 
 Running your game as a docker image
 -----------------------------------
@@ -147,7 +153,7 @@ mount the local game directory as before:
 
 ::
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v $PWD:/usr/src/game mydhaccount/mygame
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v $PWD:/usr/src/game --user $UID:$GID mydhaccount/mygame
 
 Evennia will start and you’ll get output in the terminal, perfect for
 development. You should be able to connect to the game with your clients
@@ -164,7 +170,7 @@ server, omit the ``-v`` option and just give the following command:
 
 ::
 
-    docker run -it --rm -d -p 4000:4000 -p 4001:4001 -p 4005:4005 mydhaccount/mygame
+    docker run -it --rm -d -p 4000:4000 -p 4001:4001 -p 4005:4005 --user $UID:$GID mydhaccount/mygame
 
 Your game will be downloaded from your docker-hub account and a new
 container will be built using the image and started on the server! If
@@ -319,6 +325,13 @@ starting the container is as simple as
 
 For more information about ``docker-compose``, see `Getting Started with
 docker-compose`_.
+
+Note that with this setup you loose the ``--user $UID`` option. The
+problem is that the variable ``UID`` is not available inside the
+configuration file ``docker-compose.yml``. A workaround is to hardcode
+your user and group id. In a terminal run ``echo  $UID:$GID`` and if for
+example you get ``1000:1000`` you can add to ``docker-compose.yml`` a
+line ``user: 1000:1000`` just below the ``image: ...`` line.
 
 .. _official docker image: https://hub.docker.com/r/evennia/evennia/
 .. _docker.com: https://www.docker.com/

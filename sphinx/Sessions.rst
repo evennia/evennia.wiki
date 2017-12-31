@@ -213,4 +213,4 @@ Sessionhandlers
 .. _CmdSetHandler: Command-Sets.html
 .. _original: https://github.com/evennia/evennia/blob/master/src/server/serversession.py
 .. _Portal and the Server: Portal-And-Server.html
-.. _protocols: Session-Protocols
+.. _protocols: session-protocols

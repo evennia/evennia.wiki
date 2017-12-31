@@ -40,14 +40,6 @@ parsed ``ANSI``-colour codes in ``evennia/utils/ansi.py``.
 ANSI colours
 ~~~~~~~~~~~~
 
-    Deprecation warning: ANSI-markers using ``{`` instead of ``|`` are
-    no longer used in the Evennia library. These are deprecated due to
-    ``{}`` being commonly used as format()-markers in modern Python
-    strings. It’s recommended you use the alternate ``|``-type format,
-    which is meant to replace the ``{``-one in the future. For now, both
-    formats works in parallel and Evennia examples may still use ``{``
-    in some places.
-
 Evennia supports the ``ANSI`` standard for text. This is by far the most
 supported MUD-color standard, available in all but the most ancient mud
 clients. The ANSI colours are **r**\ ed, **g**\ reen, **y**\ ellow,
@@ -199,10 +191,9 @@ normal color.
 
        |*reversed text |!R now BG is red.
 
-   For a detailed explanation of these caveats, see the [Understanding
-   Color Tags] (Understanding-Color-Tags) tutorial. But most of the time
-   you might be better off to simply avoid ``|*`` and mark your text
-   manually instead.
+   For a detailed explanation of these caveats, see the `Understanding
+   Color Tags`_ tutorial. But most of the time you might be better off
+   to simply avoid ``|*`` and mark your text manually instead.
 
 Xterm256 Colours
 ~~~~~~~~~~~~~~~~

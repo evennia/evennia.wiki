@@ -114,7 +114,7 @@ the `Command Set documentation`_).
         #[...]
         class MyCmdSet(CmdSet):
             
-            key = MyCmdSet
+            key = "MyCmdSet"
         
             def at_cmdset_creation(self):     
                 self.add(CmdEcho())

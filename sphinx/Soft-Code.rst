@@ -70,78 +70,6 @@ MUSH parsers have jumped light years ahead of where they once were they
 can still stutter under the weight of more complex systems if not
 designed properly.
 
-To further illustrate the lack of readability for building larger
-systems in softcode, here is another example, PennMush softcode this
-time, for implementing a ``+info`` command. It allows you to store pages
-of extra character info that is later confirmed by admins and can be
-viewed by other players:
-
-::
-
-        &INC`SET u(ifo)=@include u(ifo)/INC`TARGET;@include  \
-        u(ifo)/INC`FILENAME;@assert strlen(%q<filename>)=@nspemit \
-        %#=announce(INFO)%BERROR: Info file name empty.;@switch/inline \
-        gt(strlen(setr(attr,u(u(ifo)/FUN`FINDFILE,%q<target>,%q<filename>))),0)=1,{@assert \
-        or(isadmin(%#),strmatch(%q<target>,%#))=@nspemit \
-        %#=announce(INFO)%BERROR: You may not change another's Info \
-        files.;@switch/inline or(getstat(%q<target>/%q<attr>`FLAGS,Hidden),\
-        getstat(%q<target>/%q<attr> `FLAGS,Approved))=1,{@assert \
-        isadmin(%#)=@nspemit %#=announce(INFO)%BERROR: That Info File may not \
-        be changed by you.}},0,{@break gt(strlen(%q<filename>),18)=@nspemit \
-        %#=ERROR: Info names are limited to 18 characters or less.;@break \
-        regmatchi(%q<filename>,\\|)=@nspemit %#=ERROR: Pipe symbols are not \
-        allowed in info names.;@break regmatchi(%q<filename>,\/)=@nspemit \
-        %#=ERROR: Slashes symbols are not allowed in info names.;@assert \
-        strlen(%1)=ERROR: Text field empty. To delete an +info file, use \
-        +info/delete.};&[strfirstof(%q<attr>,setr(attr,D`INFOFILE`[nextslot(%q<target>,\
-        D`INFOFILE)]))] %q<target>=%q<filename>;&%q<attr>`CONTENTS %q<target>=%1;th \
-        setstat(%q<target>/%q<attr>`FLAGS,SetBy,%#);th \
-        setstat(%q<target>/%q<attr>`FLAGS,SetOn,secs());@switch/inline \
-        strmatch(%#,%q<target>)=1,{@nspemit %#=announce(INFO)%BYou set your \
-        %q<filename> Info File},{@nspemit %#=announce(INFO)%BYou set \
-        [name(%q<target>)]'s %q<filename> Info File!;@nspemit \
-        %q<target>=announce(INFO)%B%n set your %q<filename> Info File!}
-
-(Note that the softcode is actually all one line, it was split to be
-viewable on this wiki). Below is the rough Evennia equivalent
-functionality as an Evennia command method, originally written by the
-same softcode author after a week of learning Evennia:
-
-.. code:: python
-
-    def switch_set(self, target, files, rhs, isadmin):
-        caller = self.caller
-        if caller is not target and not isadmin:
-            caller.msg("ERROR: You may not set that person's files.")
-            return
-        if not self.rhs:
-            caller.msg("ERROR: No info file contents entered to set.")
-            return
-        for info in files:
-            inf = info.lower().strip()
-            if not re.match('^[\w-]+$', inf):
-                caller.msg("ERROR: File '%s' could not be set: " 
-                           "may only use alphanumeric characters, -," 
-                           "and spaces in info names." % info)            
-            elif self.files.get(inf, {}).get("approved", None):
-                caller.msg("ERROR: File '%s' could not be set: "
-                           "file is approved." % info)
-            else:
-                self.files[inf] = {"contents":rhs, 
-                                   "setby":caller,
-                                   "seton":"timestamp", 
-                                   "displayname":info}
-                if target is caller:
-                    caller.msg("Info File '%s' set!" % info)
-                else:
-                    caller.msg("Info File '%s' set!" % info)                
-                    target.msg("%s set your %s info file!" % \
-                                             (caller.key, info) 
-                target.db.infofiles = dict(self.files)
-
-The details of the implementation are unimportant, the main point is the
-difference in readability (and, by extension, maintainability).
-
 Changing Times
 --------------
 
@@ -171,13 +99,13 @@ bound to one-line functions on objects but complex systems may be
 organized neatly into real source code modules, sub-modules, or even
 broken out into entire Python packages as desired.
 
-So what is *not* included in Evennia is a MUX/MOO-like online account
-coding system. Advanced coding in Evennia is primarily intended to be
-done outside the game, in full-fledged Python modules. Advanced building
-is best handled by extending Evennia’s command system with your own
-sophisticated building commands. We feel that with a small development
-team you are better off using a professional source-control system (svn,
-git, bazaar, mercurial etc) anyway.
+So what is *not* included in Evennia is a MUX/MOO-like online
+player-coding system. Advanced coding in Evennia is primarily intended
+to be done outside the game, in full-fledged Python modules. Advanced
+building is best handled by extending Evennia’s command system with your
+own sophisticated building commands. We feel that with a small
+development team you are better off using a professional source-control
+system (svn, git, bazaar, mercurial etc) anyway.
 
 Your Solution
 -------------
@@ -187,4 +115,8 @@ will probably be enough to satisfy most creative builders. However, if
 you really, *really* want to offer online coding, there is of course
 nothing stopping you from adding that to Evennia, no matter our
 recommendations. You could even re-implement MUX’ softcode in Python
-should you be very ambitious.
+should you be very ambitious. The `in-game-python`_ is an optional
+pseudo-softcode plugin aimed at developers wanting to script their game
+from inside it.
+
+.. _in-game-python: https://github.com/evennia/evennia/wiki/Dialogues-in-events
