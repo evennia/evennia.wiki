@@ -69,7 +69,7 @@ __init__(self, model, admin_site)
 
 
 ### ChannelAdmin.response_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L92)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L93)]
 
 ```python
 response_add(self, request, obj, post_url_continue=None)
@@ -79,7 +79,7 @@ response_add(self, request, obj, post_url_continue=None)
 
 
 ### ChannelAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L74)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L75)]
 
 ```python
 save_model(self, request, obj, form, change)
@@ -95,7 +95,7 @@ save_model(self, request, obj, form, change)
  - **change** (bool):  If this is a change or a new object.
 
 ### ChannelAdmin.subscriptions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L64)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L65)]
 
 ```python
 subscriptions(self, obj)

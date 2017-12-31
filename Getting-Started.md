@@ -39,10 +39,10 @@ Any system that supports Python should work. We'll describe how to install every
 - Mac OSX (>=10.5 recommended)
 
 ####
-- [Python](http://www.python.org) (v2.7+, not supporting v3.x). 
+- [Python](http://www.python.org) (v2.7.11+, not supporting v3.x). 
   - [Pip](https://pypi.python.org/pypi/pip). Python installer, included with Python 2.7.9+ but can also be installed separately.
   - [virtualenv](http://pypi.python.org/pypi/virtualenv) for making isolated Python environments. Installed with `pip install virtualenv`. 
-  - Linux/Mac users will need the `gcc` and `python-dev` packages or equivalent. 
+  - Linux/Mac users may need the `gcc` and `python-dev` packages or equivalent. 
   - Windows users need [MS Visual C++](http://aka.ms/vcpython27) and [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
   
 - [GIT](http://git-scm.com/) - version control software for getting and updating Evennia itself
@@ -51,7 +51,7 @@ Any system that supports Python should work. We'll describe how to install every
   - [ZopeInterface](http://www.zope.org/Products/ZopeInterface) (v3.0+)  - usually included in Twisted packages
   - Windows users need [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
   - Windows users need [MS Visual C++](http://aka.ms/vcpython27).
-- [Django](http://www.djangoproject.com) (v1.9+, be warned that latest dev version is usually untested with Evennia)
+- [Django](http://www.djangoproject.com) (v1.10 or 1.11), be warned that latest dev version is usually untested with Evennia)
   - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
 
 
@@ -108,20 +108,17 @@ Your final folder structure should look like this:
     evennia/
     mygame/        
 ```
-When you wish to work on your game, don't forget to run
-```
-source pyenv/bin/activate
-```
-before attempting to run your game, and remember your game's files are stored under muddev/mygame, not the evennia folder.
 
 You can [configure Evennia](Server-Conf#settings-file) extensively, for example to use a [different database](Choosing-An-SQL-Server). For now we'll just stick to the defaults though.
 
 ```
 cd mygame
-evennia migrate   # (make sure to create a superuser when asked. Email is optional.)
-evennia start
+evennia migrate    # (this creates the database)
+evennia start      # (make sure to create a superuser when asked. Email is optional.)
 ```
 Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-go-next).
+
+> Remember, when you wish to start your game, don't forget to have your virtualenv active first (run `source pyenv/bin/activate` if `(pyenv)` is not visible before your terminal prompt). Your game's files are stored under `muddev/mygame`, not the evennia folder.
 
 ## Mac Install
 
@@ -176,20 +173,18 @@ Your final folder structure should look like this:
     evennia/
     mygame/
 ```
-When you wish to work on your game, don't forget to run
-```
-source pyenv/bin/activate
-```
 
 You can [configure Evennia](Server-Conf#settings-file) extensively, for example to use a [different database](Choosing-An-SQL-Server). We'll go with the defaults here.
 
 ```
 cd mygame
-evennia migrate  # (make sure to create a superuser when asked. Email is optional.)
-evennia start
+evennia migrate  # (this creates the database) 
+evennia start    # (make sure to create a superuser when asked. Email is optional.)
 ```
 
 Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-go-next).
+
+> Remember, when you wish to start your game, don't forget to have your virtualenv active first (run `source pyenv/bin/activate` if `(pyenv)` is not visible before your terminal prompt). Your game's files are stored under `muddev/mygame`, not the evennia folder.
 
 ## Windows Install
 
@@ -250,29 +245,25 @@ path\to\muddev
     evennia\
     mygame\        
 ```
-When you wish to work on your game, don't forget to run
-```
-# If you are using a standard command prompt, you can use the following
-.\pyenv\scripts\activate
-# If you are using a PS Shell, Git Bash, or other, you can use the following
-pyenv/scripts/activate.bat
-```
 
 You can [configure Evennia](Server-Conf#settings-file) extensively, for example to use a [different database](Choosing-An-SQL-Server). We'll go with the defaults here.
 
 ```
 cd mygame
-evennia migrate  # (make sure to create a superuser when asked. Email is optional.)
-evennia start
+evennia migrate    # (this creates the database)
+evennia start      # (make sure to create a superuser when asked. Email is optional.)
 ```
 
 Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-go-next).
 
+> Remember, when you wish to start your game, don't forget to have your virtualenv active first (you need `(pyenv)` to appear before your terminal prompt, use e.g. `.\pyenv\scripts\activate` as described above). Your game's files are stored under `muddev/mygame`, not the `evennia` folder.
+
+
 ## Where to Go Next
 
-Welcome to Evennia! Your new game is, once you logged in, fully functioning but empty. To get started, follow the instructions in the `Limbo` room to create [Evennia's tutorial world](Tutorial-World-Introduction) - it's a small solo quest to explore.
+Welcome to Evennia! Your new game is, once you logged in, fully functioning but empty. To get started, follow the instructions in the `Limbo` room to create [Evennia's tutorial world](Tutorial-World-Introduction) - it's a small solo quest to explore. Only run the instructed `@batchcommand` once. You'll get a lot of text scrolling by as the tutorial is built. Once done, the `tutorial` exit will have appeared out of Limbo - just write `tutorial` to enter it. 
 
-Once you get back to `Limbo` (if you get stuck in the tutorial quest you can do `@tel #2` to jump to Limbo), a good idea is to learn how to [start, stop and reload](Start-Stop-Reload) the Evennia server. After that, why not experiment with [creating some new items and build some new rooms](https://github.com/evennia/evennia/wiki/Building-Quickstart) out from Limbo. 
+Once you get back to `Limbo` from the tutorial (if you get stuck in the tutorial quest you can do `@tel #2` to jump to Limbo), a good idea is to learn how to [start, stop and reload](Start-Stop-Reload) the Evennia server. After that, why not experiment with [creating some new items and build some new rooms](https://github.com/evennia/evennia/wiki/Building-Quickstart) out from Limbo. 
 
 From here on, you could move on to do one of our [introductory tutorials](Tutorials) or simply dive headlong into Evennia's comprehensive [manual](https://github.com/evennia/evennia/wiki).
 
@@ -292,7 +283,7 @@ If you have issues with installing or starting Evennia for the first time, check
 - If you get an error when installing Evennia (especially with lines mentioning failing to include `Python.h`) then try `sudo apt-get install python-setuptools`. Once installed, run `pip install -e evennia` again.
 - Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install evennia` again. 
 - A common error on Ubuntu 16 and others is that you can't start the server but get an error saying "*Twisted requires zope.interface 3.6.0 or later: no module named zope.interface.*". This happens even though a much later version of `zope.interface` is clearly installed in the virtualenv (as verified with `pip list`). This appears to be due to a bug in the zope installer; it fails to install an empty `__init__.py` file. To fix this, issue the following command: `touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py`. That creates the file and things should then work correctly henceforth.
-    - If creating a blank file doesn't fix the error, you can copy the _init_.py file from the 'interfaces' folder, to the 'zope' folder.  Overwriting as necessary.
+    - If creating a blank file doesn't fix the error, you can copy the `__init__.py` file from the `zope/interfaces` folder to the top `zope` folder, overwriting as necessary.
 - One user reported a rare issue on Ubuntu 16 is an install error on installing Twisted; `Command "python setup.py egg_info" failed with error code 1 in /tmp/pip-build-vnIFTg/twisted/` with errors like `distutils.errors.DistutilsError: Could not find suitable distribution for Requirement.parse('incremental>=16.10.1')`. This appears possible to solve by simply updating Ubuntu with `sudo apt-get update && sudo apt-get dist-upgrade`.
 - Users of Fedora (notably Fedora 24) has reported a `gcc` error saying the directory `/usr/lib/rpm/redhat/redhat-hardened-cc1` is missing, despite `gcc` itself being installed. [The confirmed work-around](https://gist.github.com/yograterol/99c8e123afecc828cb8c) seems to be to install the `redhat-rpm-config` package with e.g. `sudo dnf install redhat-rpm-config`.
 - If you close the terminal window that Evennia is running in, when you reload the server Evennia will crash. To avoid this, use a package like screen or tmux.

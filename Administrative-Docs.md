@@ -33,6 +33,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Supported clients](Client-Support-Grid) (grid of known client issues)
 - [Changing Permissions](Building-Permissions) of users
 - [Banning](Banning) and deleting users
+  - [Summary of abuse-handling tools](https://github.com/evennia/evennia/wiki/Banning#summary-of-abuse-handling-tools) in the default cmdset
 
 ### Working with Evennia
 
