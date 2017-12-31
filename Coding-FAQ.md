@@ -2,16 +2,18 @@
 
 
 ## Table of Contents
-[Removing default commands](#remove-default-commands)  
-[Preventing character from moving based on a condition](#preventing-character-from-moving-based-on-a-condition)  
-[Reference initiating object in an EvMenu command](#reference-initiating-object-in-an-evmenu-command)  
-[Adding color to default Evennia Channels](#adding-color-to-default-evennia-channels)  
-[Selectively turn off commands in a room](#selectively-turn-off-commands-in-a-room)  
-[Select Command based on a condition](#select-command-based-on-a-condition)  
-[Automatically updating code when reloading](#automatically-updating-code-when-reloading)  
-[Changing all exit messages](#changing-all-exit-messages)  
-[Add parsing with the "to" delimiter](#add-parsing-with-the-to-delimiter)  
-[Store last used session IP address](#store-last-used-session-ip-address)
+
+- [Removing default commands](#remove-default-commands)  
+- [Preventing character from moving based on a condition](#preventing-character-from-moving-based-on-a-condition)  
+- [Reference initiating object in an EvMenu command](#reference-initiating-object-in-an-evmenu-command)  
+- [Adding color to default Evennia Channels](#adding-color-to-default-evennia-channels)  
+- [Selectively turn off commands in a room](#selectively-turn-off-commands-in-a-room)  
+- [Select Command based on a condition](#select-command-based-on-a-condition)  
+- [Automatically updating code when reloading](#automatically-updating-code-when-reloading)  
+- [Changing all exit messages](#changing-all-exit-messages)  
+- [Add parsing with the "to" delimiter](#add-parsing-with-the-to-delimiter)  
+- [Store last used session IP address](#store-last-used-session-ip-address)   
+- [Use wide characters with EvTable](#non-latin-characters-in-evtable)
 
 ## Removing default commands
 **Q:** How does one *remove* (not replace) e.g. the default `get` [Command](Commands) from the Character [Command Set](CmdSets)?
@@ -244,24 +246,28 @@ We override both hooks, but call the parent hook to display a different message.
 
 ## Add parsing with the "to" delimiter
 
-Parsing with the "to" delimiter in addition to "=" is a quick and easy change.
+**Q:** How do I change commands to undestand say `give obj to target` as well as the default `give obj = target`?
 
-If the Give command's usage
->     give <inventory obj> = <target>
-seems unnatural or inflexible to you, this additional parsing step to your command is simple to add:
+**A:** You need to know how to replace a default command. See the introductory tutorials for this, then make your own version of the `CmdGive` Command class: 
 
 ```python
-    def parse(self):
-        """Implement an addition parse"""
-        super(CmdGive, self).parse()
-        if " to " in self.args:
-            self.lhs, self.rhs = self.args.split(" to ", 1)
+    class CmdGive(MuxCommand):
+        def parse(self):
+            """Implement an additional parse"""
+            super(CmdGive, self).parse()
+            if " to " in self.args:
+                self.lhs, self.rhs = self.args.split(" to ", 1)
+
+        def func(self):
+            # ...
 ```
 
-Place this below the class variables in your `CmdGive` class (or similar, and be sure to edit `super` appropriately), and above the `def func` function section of your command. to *add* the parsing feature to split on " to ".  This technique can be applied to other commands, such as `CmdTeleport`.
-
 ## Store last used session IP address
-If a user has already logged out of an Evennia "account" account and staff needs to ban that site (instead of the user) with `@ban/ip`, staff would normally have to review the console/log.  To handle it in-game, one approach is to write the IP from the last session onto the "account" account object.
+
+**Q:** If a user has already logged out of an Evennia account, their IP is no longer visible to staff that wants to ban-by-ip (instead of the user) with `@ban/ip`? 
+
+**A:** One approach is to write the IP from the last session onto the "account" account object.
+
 `typeclasses/accounts.py`
 ```python
     def at_post_login(self):
@@ -284,3 +290,15 @@ Adding timestamp for login time and appending to a list to keep the last N login
             self.db.lastsite.pop()
 ```
 This only stores the data. You may want to interface the `@ban` command or make a menu-driven viewer for staff to browse the list and display how long ago the login occurred.
+
+## Non-latin characters in EvTable
+
+**Q:** When using e.g. Chinese characters in EvTable, some lines appear to be too wide, for example
+```
++------+------+
+|      |      |
+|  测试  |  测试  |
+|      |      |
++~~~~~~+~~~~~~+
+```
+**A:** The reason for this is because certain non-latin characters are *visually* much wider than their len() suggests. There is little Evennia can (reliably) do about this. If you are using such characters, you need to make sure to use a suitable mono-spaced font where are width are equal. You can set this in your web client and need to recommend it for telnet-client users. See [this discussion](https://github.com/evennia/evennia/issues/1522) where some suitable fonts are suggested.
