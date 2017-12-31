@@ -176,10 +176,8 @@ Your final folder structure should look like this:
     evennia/
     mygame/
 ```
-When you wish to work on your game, don't forget to run
-```
-source pyenv/bin/activate
-```
+
+> When you wish to work on your game, don't forget to have your virtualenv active first (run `source pyenv/bin/activate` if `(pyenv)` is not visible before your terminal prompt)
 
 You can [configure Evennia](Server-Conf#settings-file) extensively, for example to use a [different database](Choosing-An-SQL-Server). We'll go with the defaults here.
 
