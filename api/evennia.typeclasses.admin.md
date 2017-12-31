@@ -21,6 +21,8 @@
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- MutableSet
+  - [_SaverSet](evennia.utils.dbserialize#_saverset)
 - ModelAdmin
   - _**[TagAdmin](evennia.typeclasses.admin#tagadmin)**_
 - TabularInline
@@ -36,6 +38,8 @@
 - ModelForm
   - _**[AttributeForm](evennia.typeclasses.admin#attributeform)**_
   - _**[TagForm](evennia.typeclasses.admin#tagform)**_
+- [_SaverMutable](evennia.utils.dbserialize#_savermutable)
+  - [_SaverSet](evennia.utils.dbserialize#_saverset)
 
 -------------------
 
@@ -81,8 +85,19 @@ __init__(self, *args, **kwargs)
 
 
 
+### AttributeForm.clean_attr_value
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L243)]
+
+```python
+clean_attr_value(self)
+```
+
+
+ > Prevent Sets from being cleaned due to literal_eval failing on them. Otherwise they will be turned into
+ > unicode.
+
 ### AttributeForm.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L221)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L224)]
 
 ```python
 save(self, commit=True)
@@ -99,7 +114,7 @@ save(self, commit=True)
 -------------------
 
 ## AttributeFormSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L255)]
 
 
  > Attribute version of TagFormSet, as above.
@@ -155,7 +170,7 @@ __init__(self, data=None, files=None, instance=None, save_as_new=False, \
 
 
 ### AttributeFormSet.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L246)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L260)]
 
 ```python
 save(self, commit=True)
@@ -169,7 +184,7 @@ save(self, commit=True)
 -------------------
 
 ## AttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L276)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L290)]
 
 
  > A handler for inline Attributes. This class should be subclassed in the admin of your models,
@@ -199,7 +214,7 @@ __init__(self, parent_model, admin_site)
 
 
 ### AttributeInline.get_formset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L293)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L307)]
 
 ```python
 get_formset(self, request, obj=None, **kwargs)

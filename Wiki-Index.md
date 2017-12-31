@@ -20,9 +20,10 @@ There are 126 entries in the wiki.
 - [Batch code processor](Batch-Code-Processor) - Running-code-snippets-for-building-by-reading-from-a-text-file.
 - [Batch command processor](Batch-Command-Processor) - Running-building-game-commands-from-a-text-file.
 - [Batch processors](Batch-Processors) - Overview-of-the-mechanism-for-reading-build-instructions-from-text-files.
+- [Bootstrap & evennia](Bootstrap-&-Evennia) - A page about Bootstrap & evennia.
 - [Bootstrap components and utilities](Bootstrap-Components-and-Utilities) - A page about Bootstrap components and utilities.
-- [Bootstrap, evennia, and you](Bootstrap,-Evennia,-and-You) - A page about Bootstrap, evennia, and you.
 - [Builder docs](Builder-Docs) - Index-for-all-pages-related-to-building-a-game-world.
+- [Building a mech tutorial](Building-a-mech-tutorial) - A page about Building a mech tutorial.
 - [Building permissions](Building-Permissions) - Changing-account's-access-and-describes-the-permission-hierarchy.
 - [Building quickstart](Building-Quickstart) - Introduces-some-basic-commands-and-builds-some-example-objects.
 - [Choosing an sql server](Choosing-An-SQL-Server) - Information-about-the-various-database-systems-which-are-supported.
@@ -82,7 +83,6 @@ There are 126 entries in the wiki.
 - [Mass and weight for objects](Mass-and-weight-for-objects) - A-tutorial-on-how-to-add-mass-attributes-to-objects-and-calculate-total-weight-of-object-and-its-contents.
 - [Messagepath](Messagepath) - Describes-the-path-messages-take-through-the-server
 - [Monitorhandler](MonitorHandler) - An-explaination-of-the-monitor-handler-system-to-watch-for-attribute-changes-on-objects
-- [Mysql setup](MySQL-Setup) - A page about Mysql setup.
 - [New models](New-Models) - Expanding-the-database-with-new-models-(advanced).
 - [Nicks](Nicks) - Re-naming-how-to-access-and-find-other-entities,-without-modifying-them.
 - [Npc shop tutorial](NPC-shop-Tutorial) - A page about Npc shop tutorial.

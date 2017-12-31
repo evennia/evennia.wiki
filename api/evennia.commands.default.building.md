@@ -1210,7 +1210,7 @@ view_attr(self, obj, attr)
  > set an object's home location
 
  > Usage:
-  @home <obj> [= <home_location>]
+  @sethome <obj> [= <home_location>]
 
  > The "home" location is a "safety" location for objects; they
  > will be moved there if their current location ceases to exist. All

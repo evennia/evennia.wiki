@@ -6,6 +6,8 @@ The full set of default Evennia commands currently contains 90 commands in 9 sou
 Our policy for adding default commands is outlined [here](Using-Mux-as-a-Standard). More information about how
 commands work can be found in the documentation for [Commands](Commands).
 
+<wiki:toc max_depth="3" />
+
 ## A-Z
 
 - [@about](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-about-cmdabout) - show Evennia info
@@ -1195,7 +1197,7 @@ Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https:
 
 - key = "@sethome"
 - aliases = []
-- [locks](Locks) = "cmd:perm(@home) or perm(Builder)"
+- [locks](Locks) = "cmd:perm(@sethome) or perm(Builder)"
 - [help_category](Help-System) = "Building"
 - `__doc__` string ([auto-help](Help-System)):
 
@@ -1203,7 +1205,7 @@ Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https:
     set an object's home location
 
     Usage:
-      @home <obj> [= <home_location>]
+      @sethome <obj> [= <home_location>]
 
     The "home" location is a "safety" location for objects; they
     will be moved there if their current location ceases to exist. All
