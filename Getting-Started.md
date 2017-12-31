@@ -108,11 +108,6 @@ Your final folder structure should look like this:
     evennia/
     mygame/        
 ```
-When you wish to work on your game, don't forget to run
-```
-source pyenv/bin/activate
-```
-before attempting to run your game, and remember your game's files are stored under muddev/mygame, not the evennia folder.
 
 You can [configure Evennia](Server-Conf#settings-file) extensively, for example to use a [different database](Choosing-An-SQL-Server). For now we'll just stick to the defaults though.
 
@@ -122,6 +117,8 @@ evennia migrate    # (this creates the database)
 evennia start      # (make sure to create a superuser when asked. Email is optional.)
 ```
 Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-go-next).
+
+> Remember, when you wish to start your game, don't forget to have your virtualenv active first (run `source pyenv/bin/activate` if `(pyenv)` is not visible before your terminal prompt). Your game's files are stored under `muddev/mygame`, not the evennia folder.
 
 ## Mac Install
 
@@ -177,8 +174,6 @@ Your final folder structure should look like this:
     mygame/
 ```
 
-> When you wish to work on your game, don't forget to have your virtualenv active first (run `source pyenv/bin/activate` if `(pyenv)` is not visible before your terminal prompt)
-
 You can [configure Evennia](Server-Conf#settings-file) extensively, for example to use a [different database](Choosing-An-SQL-Server). We'll go with the defaults here.
 
 ```
@@ -188,6 +183,8 @@ evennia start    # (make sure to create a superuser when asked. Email is optiona
 ```
 
 Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-go-next).
+
+> Remember, when you wish to start your game, don't forget to have your virtualenv active first (run `source pyenv/bin/activate` if `(pyenv)` is not visible before your terminal prompt). Your game's files are stored under `muddev/mygame`, not the evennia folder.
 
 ## Windows Install
 
@@ -248,13 +245,6 @@ path\to\muddev
     evennia\
     mygame\        
 ```
-When you wish to work on your game, don't forget to run
-```
-# If you are using a standard command prompt, you can use the following
-.\pyenv\scripts\activate
-# If you are using a PS Shell, Git Bash, or other, you can use the following
-pyenv/scripts/activate.bat
-```
 
 You can [configure Evennia](Server-Conf#settings-file) extensively, for example to use a [different database](Choosing-An-SQL-Server). We'll go with the defaults here.
 
@@ -265,6 +255,9 @@ evennia start      # (make sure to create a superuser when asked. Email is optio
 ```
 
 Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-go-next).
+
+> Remember, when you wish to start your game, don't forget to have your virtualenv active first (you need `(pyenv)` to appear before your terminal prompt, use e.g. `.\pyenv\scripts\activate` as described above). Your game's files are stored under `muddev/mygame`, not the `evennia` folder.
+
 
 ## Where to Go Next
 
