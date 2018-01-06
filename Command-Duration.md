@@ -83,7 +83,7 @@ Import this new echo command into the default command set and reload the server.
 
 Looking at it you might think that `utils.delay(10, callback)` in the code above is just an alternative to some more familiar thing like `time.sleep(10)`. This is *not* the case. If you do `time.sleep(10)` you will in fact freeze the *entire server* for ten seconds! The `utils.delay()`is a thin wrapper around a Twisted [Deferred](http://twistedmatrix.com/documents/11.0.0/core/howto/defer.html) that will delay execution until 10 seconds have passed, but will do so asynchronously, without bothering anyone else (not even you - you can continue to do stuff normally while it waits to continue).
 
-The point to remember here is that the `delay()` call will not "pause" at that point when it is called. The lines after the `delay()` call will actually execute right away. What you must do is to tell it which function to call *after the time has passed* (its "callback"). This may sound strange at first, but it is normal practice in asynchronous systems. You can also link such calls together as seen below:
+The point to remember here is that the `delay()` call will not "pause" at that point when it is called (the way `yield` does in the previous section). The lines after the `delay()` call will actually execute *right away*. What you must do is to tell it which function to call *after the time has passed* (its "callback"). This may sound strange at first, but it is normal practice in asynchronous systems. You can also link such calls together as seen below:
 
 ```python
 from evennia import default_cmds, utils
@@ -285,4 +285,4 @@ The above code creates a delayed crafting command that will gradually create the
 
 ## Assorted Notes
 
-In these examples we only used `utils.delay()`, which is a very simple wrapper around Twisted's `reactor.callLater()`. If you know your Twisted, one might imagine using more advanced features such as callback/errback chains to more efficiently handle various command states and conditions.
+In the latter examples we used `.ndb` storage. This is fast and easy but it will reset all cooldowns/blocks/crafting etc if you reload the server. If you don't want that you can replace `.ndb` with `.db` and add the `persistent=True` flag to `delay()`. 
