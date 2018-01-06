@@ -28,6 +28,7 @@ class CmdTest(Command):
         yield 10
         self.msg("Afterwards.")
 ```
+> Important: The `yield` functionality will *only* work in the `func` method of Commands. You can't use it like this elsewhere in Evennia and expect to pause execution. It only works because Evennia has especially catered for it in Commands.
 
 The important line is the `yield 10`.  It tells Evennia to "pause" the command and to wait for 10 seconds to execute the rest.  If you add this command and run it, you'll see the first message, then, after a pause of ten seconds, the next message.  You can use `yield` several times in your command.
 
