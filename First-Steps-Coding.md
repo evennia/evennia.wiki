@@ -54,13 +54,13 @@ It's important to note that the new [Attributes](Attributes) we added above will
 <<< (None, None, None) 
 ```
 
-This is easily remedied. You can *force* a re-run the startup hooks on yourself with the `@typeclass` command:
+This is easily remedied.
 
 ```
 @update self
 ```
 
-This will re-run `at_object_creation` on yourself. You should henceforth be able to get the abilities successfully: 
+This will (only) re-run `at_object_creation` on yourself. You should henceforth be able to get the abilities successfully: 
 
 ```
 @py self.get_abilities()
