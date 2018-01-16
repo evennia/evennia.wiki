@@ -42,7 +42,7 @@ We will add some simple rpg attributes to our default Character. In the next sec
             return self.db.strength, self.db.agility, self.db.magic
     ```
 
-1. [Reload](Start-Stop-Reload) the server (you will still be connected to the game after doing this).
+1. [Reload](Start-Stop-Reload) the server (you will still be connected to the game after doing this). Note that you will most likely *not* see any changes on yourself at this point. Read the next section to understand why.
 
 #### Updating Yourself
 
