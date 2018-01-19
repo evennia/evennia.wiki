@@ -25,6 +25,7 @@ To use Evennia, you will need basic understanding of Python [modules](http://doc
 
 - [Python tutorials for beginners](https://wiki.python.org/moin/BeginnersGuide/NonProgrammers) - external link with tutorials for those not familiar with coding in general or Python in particular.
 - [Tutorial: Version Control](Version-Control) - use GIT to organize your code both for your own game project and for contributing to Evennia.  
+- MIT offers free courses in many subjects.  Their [Introduction to Computer Science and Programming](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-00sc-introduction-to-computer-science-and-programming-spring-2011/) uses Python as it's language of choice.  Longer path, but more in-depth.  Definitely worth a look.
 
 ### Coding - First Step tutorials
 
