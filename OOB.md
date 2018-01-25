@@ -106,4 +106,8 @@ SSH only supports the `text` input/outputcommand.
 
 ### Webclient
 
-Our web client uses pure JSON structures for all its communication, including `text`. This maps directly to the Evennia internal output/inputcommand, so a command `("cmdname", ("arg",), {})` will be sent/received as a JSON structure `["cmdname, ["args"], {}]`. 
+Our web client uses pure JSON structures for all its communication, including `text`. This maps directly to the Evennia internal output/inputcommand and also includes eventual empty args/kwargs. So the same example `("cmdname", ("arg",), {})` will be sent/received as a valid JSON structure 
+
+    ["cmdname, ["arg"], {}]
+
+Since JSON is native to Javascript, this becomes very easy for the webclient to handle.
