@@ -56,9 +56,9 @@ Evennia will translate underscores to `.` and capitalize to fit the specificatio
 
 On the wire, a GMCP instruction for `("cmdname", ("arg",), {})` will look like this: 
 
-    IAC SB GMCP cmdname" "arg" IAC SE
+    IAC SB GMCP "cmdname" "arg" IAC SE
 
-where all the capitalized words are telnet character constants specified in `evennia/server/portal/telnet_oob.py`. We don't include these in the listings below. 
+where all the capitalized words are telnet character constants specified in `evennia/server/portal/telnet_oob.py`. These are parsed/added by the protocol and we don't include these in the listings below. 
 
 Input/Outputfunc | GMCP-Command
 -----------------|------------------
@@ -68,27 +68,26 @@ Input/Outputfunc | GMCP-Command
 `[cmd_name, [], {kwargs}]` |    Cmd.Name {kwargs}
 `[cmdname, [args, {kwargs}]` | Core.Cmdname [[args],{kwargs}]
 
-There are also a few fixed mappings between common GMCP commands and existing Evennia 
-input/outputfuncs:
+Since Evennia already supplies default inputfuncs that don't match the names expected by the most common GMCP implementations we have a few hard-coded mappings for those:
 
-Input/Outputfunc name | GMCP command name
+GMCP command name | Input/Outputfunc name
 -------------------|-----------------
-"client_options" | "Core.Hello"
-"client_options" | "Core.Supports.Get" 
-"get_inputfuncs" | "Core.Commands.Get" 
-"get_value" | "Char.Value.Get" 
-"repeat" | "Char.Repeat.Update" 
-"monitor" | "Char.Monitor.Update" 
+"Core.Hello" | "client_options" 
+"Core.Supports.Get" | "client_options" 
+"Core.Commands.Get" | "get_inputfuncs" 
+"Char.Value.Get" | "get_value"
+"Char.Repeat.Update" | "repeat"
+"Char.Monitor.Update" | "monitor"
 
 #### Telnet + MSDP 
 
-[MSDP](http://tintin.sourceforge.net/msdp/), the *Mud Server Data Protocol*, is a competing standard to GMCP. The MSDP protocol page specifies a range of "recommended" available MSDP command names. Evennia doesn't support those - since MSDP doesn't specify a special format for its command names (like GMCP does) the client can just call the internal Evennia inputfunc by name directly. 
+[MSDP](http://tintin.sourceforge.net/msdp/), the *Mud Server Data Protocol*, is a competing standard to GMCP. The MSDP protocol page specifies a range of "recommended" available MSDP command names. Evennia does *not* support those - since MSDP doesn't specify a special format for its command names (like GMCP does) the client can and should just call the internal Evennia inputfunc by its actual name. 
 
-MSDP uses character constants to package various structured data over the wire. MSDP supports strings, arrays (lists) and tables (dicts). These are used to define the cmdname, args and kwargs needed. When sending MSDP for `("cmdname", ("arg",), {})` the resulting MSDP instruction will look like this: 
+MSDP uses Telnet character constants to package various structured data over the wire. MSDP supports strings, arrays (lists) and tables (dicts). These are used to define the cmdname, args and kwargs needed. When sending MSDP for `("cmdname", ("arg",), {})` the resulting MSDP instruction will look like this: 
 
     IAC SB MSDP VAR cmdname VAL arg IAC SE
 
-The various available MSDP constants like `VAR` (variable), `VAL` (value), `ARRAYOPEN`/`ARRAYCLOSE` and `TABLEOPEN`/`TABLECLOSE` are specified in `evennia/server/portal/telnet_oob`.
+The various available MSDP constants like `VAR` (variable), `VAL` (value), `ARRAYOPEN`/`ARRAYCLOSE` and `TABLEOPEN`/`TABLECLOSE` are specified in `evennia/server/portal/telnet_oob`. 
 
 Outputfunc/Inputfunc | MSDP instruction
 ---------------------|-------------------------
@@ -98,15 +97,15 @@ Outputfunc/Inputfunc | MSDP instruction
 `[cmdname, [], {kwargs}]`  | VAR cmdname VAL TABLEOPEN VAR key VAL val ... TABLECLOSE
 `[cmdname, [args], {kwargs}]` | VAR cmdname VAL ARRAYOPEN VAL arg VAL arg ... ARRAYCLOSE VAR cmdname VAL TABLEOPEN VAR key VAL val ... TABLECLOSE
 
-Observe that `VAR ... VAL` always identifies cmdnames, so if there are multiple arrays/dict tagged with the same cmdname they will be appended to the args, kwargs of that inputfunc. Vice-versa, a different `VAR ... VAL` (outside a table) will come out as a second, different command input.
+Observe that `VAR ... VAL` always identifies cmdnames, so if there are multiple arrays/dicts tagged with the same cmdname they will be appended to the args, kwargs of that inputfunc. Vice-versa, a different `VAR ... VAL` (outside a table) will come out as a second, different command input.
 
 ### SSH
 
 SSH only supports the `text` input/outputcommand. 
 
-### Webclient
+### Web client
 
-Our web client uses pure JSON structures for all its communication, including `text`. This maps directly to the Evennia internal output/inputcommand and also includes eventual empty args/kwargs. So the same example `("cmdname", ("arg",), {})` will be sent/received as a valid JSON structure 
+Our web client uses pure JSON structures for all its communication, including `text`. This maps directly to the Evennia internal output/inputcommand, including eventual empty args/kwargs. So the same example `("cmdname", ("arg",), {})` will be sent/received as a valid JSON structure 
 
     ["cmdname, ["arg"], {}]
 
