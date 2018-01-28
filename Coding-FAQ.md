@@ -3,7 +3,7 @@
 
 ## Table of Contents
 
-- [Removing default commands](#remove-default-commands)  
+- [Removing default commands](#removing-default-commands)  
 - [Preventing character from moving based on a condition](#preventing-character-from-moving-based-on-a-condition)  
 - [Reference initiating object in an EvMenu command](#reference-initiating-object-in-an-evmenu-command)  
 - [Adding color to default Evennia Channels](#adding-color-to-default-evennia-channels)  
