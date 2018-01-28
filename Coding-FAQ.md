@@ -248,19 +248,26 @@ We override both hooks, but call the parent hook to display a different message.
 
 **Q:** How do I change commands to undestand say `give obj to target` as well as the default `give obj = target`?
 
-**A:** You need to know how to replace a default command. See the introductory tutorials for this, then make your own version of the `CmdGive` Command class: 
+**A:** You can make change the default `MuxCommand` parent with your own class making a small change in its `parse` method:
 
 ```python
-    class CmdGive(MuxCommand):
+    # in mygame/commands/command.py
+    from evennia import default_cmds
+    class MuxCommand(default_cmds.MuxCommand):
         def parse(self):
-            """Implement an additional parse"""
-            super(CmdGive, self).parse()
+            """Implement an additional parsing of 'to'"""
+            super(MyMuxCommand, self).parse()
             if " to " in self.args:
                 self.lhs, self.rhs = self.args.split(" to ", 1)
-
-        def func(self):
-            # ...
 ```
+Next you change the parent of the default commands in settings: 
+
+```python
+    COMMAND_DEFAULT_CLASS = "commands.command.MuxCommand"
+```
+
+Do a `@reload` and all default commands will now use your new tweaked parent class. A copy of the 
+MuxCommand class is also found commented-out in the `mygame/commands/command.py` file. 
 
 ## Store last used session IP address
 
