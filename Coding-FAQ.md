@@ -256,7 +256,7 @@ We override both hooks, but call the parent hook to display a different message.
     class MuxCommand(default_cmds.MuxCommand):
         def parse(self):
             """Implement an additional parsing of 'to'"""
-            super(MyMuxCommand, self).parse()
+            super(MuxCommand, self).parse()
             if " to " in self.args:
                 self.lhs, self.rhs = self.args.split(" to ", 1)
 ```
