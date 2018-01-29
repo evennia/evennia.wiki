@@ -70,7 +70,7 @@ You create new Commands (or modify existing ones) in Python outside the game. Se
 
 ## Get a Personality
 
-[Scripts](Scripts) are powerful things that allows time-dependent effects on objects. To try out a first script, let's put one on ourselves. There is an example script in `evennia/contrib/tutorial_examples/bodyfunctions.py` that is called `BodyFunctions`. To add this to us we will use the `@script` command:
+[Scripts](Scripts) are powerful out-of-character objects useful for many "under the hood" things. One of their optional abilities is to do things on a timer. To try out a first script, let's put one on ourselves. There is an example script in `evennia/contrib/tutorial_examples/bodyfunctions.py` that is called `BodyFunctions`. To add this to us we will use the `@script` command:
 
     @script self = tutorial_examples.bodyfunctions.BodyFunctions
 
