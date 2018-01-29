@@ -1,6 +1,6 @@
 [](Introduces-some-basic-commands-and-builds-some-example-objects.)
 
-The [default command](Default-Command-Help) definitions coming with Evennia follows a style [similar](Using-MUX-as-a-Standard) to that of MUX, so the commands should be familiar if you used any such code bases before. If you haven't, you might be confused by the use of `@` in places. This is just a naming convention - commands related to out-of-character or admin-related actions tend to start with `@`, the symbol has no meaning of its own. 
+The [default command](Default-Command-Help) definitions coming with Evennia follows a style [similar](Using-MUX-as-a-Standard) to that of MUX, so the commands should be familiar if you used any such code bases before. If you haven't, you might be confused by the use of `@` in places. This is just a naming convention - commands related to out-of-character or admin-related actions tend to start with `@`, the symbol has no meaning of its own. You can actually skip putting the `@` in front of default commands if you prefer - it's optional.
 
 The default commands have the following style (where `[...]` marks optional parts):
 
@@ -45,6 +45,7 @@ This will show some technical details about the box object. For now we will igno
 Try to `look` at the box to see the (default) description. 
 
     look box
+    You see nothing special.
 
 The description you get is not very exciting. Let's add some flavor.
 
@@ -57,7 +58,7 @@ If you try the `get` command we will pick up the box. So far so good, but if we 
 Locks represent a rather [big topic](Locks), but for now that will do what we want. This will lock the box so noone can lift it. The exception is superusers, they override all locks and will pick it up anyway. Make sure you are quelling your superuser powers and try to get the box now:
 
     > get box
-    You can't get that
+    You can't get that.
 
 Think thís default error message looks dull? The `get` command looks for an [Attribute](Attributes) named `get_err_msg` for returning a nicer error message (we just happen to know this, you would need to peek into the [code](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L235) for the `get` command to find out.). You set attributes using the `@set` command:
 
