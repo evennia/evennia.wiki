@@ -23,13 +23,13 @@
 - [Discord Evennia channel](https://discord.gg/NecFePw) - This is a fan-driven Discord channel with a bridge to the official Evennia IRC channel.
 - [Slack Evennia channel](https://communityinviter.com/apps/evennia/join) - This is a fan-driven Slack channel with a bridge to the official Evennina IRC channel.
 ----
+- [Paxboards](https://github.com/aurorachain/paxboards) - Evennia bulletin board system (parallel telnet/web) hosted on github.
 - [Encarnia sources](https://github.com/whitehorse-io/encarnia) - An open-source game dir for Evennia with things like races, combat etc. [Summary here](https://www.reddit.com/r/MUD/comments/6z6s3j/encarnia_an_evennia_python_mud_code_base_with/).
 - [The world of Cool battles sources](https://github.com/FlutterSprite/coolbattles) - Open source turn-based battle system for Evennia. It also has a [live demo](http://wcb.battlestudio.com/).
 - [nextRPI](https://github.com/cluebyte/nextrpi) - A github project for making a toolbox for people to make [RPI](http://www.topmudsites.com/forums/showthread.php?t=4804)-style Evennia games.
 - [Muddery](https://github.com/muddery/muddery) - A mud framework under development, based on an older fork of Evennia. It has some specific design goals for building and extending the game based on input files. 
 - *[Language Understanding for Text games using Deep reinforcement learning](http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1)* ([PDF](http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf)) - MIT research paper using Evennia to train AIs. 
 - [Other Evennia-related repos on github](https://github.com/search?p=1&q=evennia)
-- [Paxboards](https://github.com/aurorachain/paxboards) - Evennia bulletin board system (parallel telnet/web)
 ----
 - [EvCast video series](https://www.youtube.com/playlist?list=PLyYMNttpc-SX1hvaqlUNmcxrhmM64pQXl) - Tutorial videos explaining installing Evennia, basic Python etc. 
 - [Evennia-docker](https://github.com/gtaylor/evennia-docker) - Evennia in a [Docker container](https://www.docker.com/) for quick install and deployment in just a few commands.
