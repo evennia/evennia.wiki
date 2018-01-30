@@ -14,7 +14,7 @@ Here's how to add a new monitor:
 from evennia import MONITOR_HANDLER
 
 MONITOR_HANDLER.add(obj, fieldname, callback,
-                    idstring="", persistent=False, **kwargs)
+                    idstring="", persistent=False, **kwargs))
 
 ```
 
