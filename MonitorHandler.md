@@ -42,7 +42,7 @@ def _monitor_callback(**kwargs):
         new_value = obj.attributes.get(fieldname)
 
     obj.msg("%s.%s changed to '%s'." % \
-                  (obj.key, fieldname, new_value)
+                  (obj.key, fieldname, new_value))
 
 # (we could add _some_other_monitor_callback here too)
 
