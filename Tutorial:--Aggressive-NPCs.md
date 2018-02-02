@@ -69,7 +69,7 @@ This room checks the typeclass of objects entering it (using `utils.inherits_fro
 You'll also see that we have added a 'look' into this code, this is because by default the `at_object_receive` is carried out *before* the characters' `at_after_move` which, we will now overload.  This meant that a character entering would see the NPC perform its actions before the 'look' command. So we deactivate the look in our default `Character` class: 
 
 ```python
-# mygame/typeclasses/character.py
+# mygame/typeclasses/characters.py
 
     # inside the character class
     def at_after_move(self, source_location):
