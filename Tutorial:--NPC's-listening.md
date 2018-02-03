@@ -4,11 +4,7 @@ This tutorial shows the implementation of an NPC object that responds to charact
 
 It is assumed that you already know how to create custom room and character typeclasses, please see the [Basic Game tutorial](https://github.com/evennia/evennia/wiki/Tutorial%20for%20basic%20MUSH%20like%20game) if you haven't already done this.
 
-What we will need is the following: 
-
-- An NPC typeclass that can react when someone speaks
-
-To begin with, we need to create an NPC typeclass.
+What we will need is simply a new NPC typeclass that can react when someone speaks.
 
 ```python
 # mygame/typeclasses/npc.py
@@ -20,106 +16,54 @@ class Npc(Character):
     """
     def at_heard_say(self, message, from_obj):
         """
-         A simple listener and response. 
+        A simple listener and response. This makes it easy to change for
+        subclasses of NPCs reacting differently to says.       
+
         """ 
-        self.execute_cmd("Say %s said: %s" % (from_obj, message) )
+        # message will be on the form `<Person> says, "say_text"`
+        # we want to get only say_text without the quotes and any spaces
+        message = message.split('says, ')[1].strip(' "')
+
+        # we'll make use of this in .msg() below
+        return "%s said: '%s'" % (from_obj, message)
 ```
 
-We also need to modify the default msg action for this object, I've pasted the entirety below the next section, the following was added at the beginning of the function.
+When someone in the room speaks to this NPC, its `msg` method will be called. We will modify the NPCs `.msg` method to catch says so the NPC can respond. 
 
-```python
-        if type(text[1]) is dict:
-            if text[0].find("You say") == -1:
-                for key, value in text[1].items():
-                    if key == "type":
-                        if value == "say":
-                            self.at_heard_say(text[0][text[0].find("\"")+1:len(text[0])-1], from_obj)
-```
-Essentially, if the message is a say, that isn't something that the specific NPC has said, perform the at_heard_say function.
-
-You also need to include the following import:
-```python
-from evennia.utils.utils import (variable_from_module, lazy_property,
-                                 make_iter, to_unicode, is_iter)
-```
-The entire file in full for ease:
 
 ```python
 # mygame/typeclasses/npc.py
 
 from characters import Character
-from evennia.utils.utils import (variable_from_module, lazy_property,
-                                 make_iter, to_unicode, is_iter)
-
 class Npc(Character):
-    """
-    A NPC typeclass which extends the character class.
-    """
-            
-    def at_heard_say(self, message, from_obj):
-        """
-        Called when the object hears something said
-        """
-        
-        self.execute_cmd("Say %s said: %s" % (from_obj, message) )
 
-    def msg(self, text=None, from_obj=None, session=None, options=None, **kwargs):
-        """
-        Emits something to a session attached to the object.
+    # [at_heard_say() goes here]
 
-        Args:
-            text (str or tuple, optional): The message to send. This
-                is treated internally like any send-command, so its
-                value can be a tuple if sending multiple arguments to
-                the `text` oob command.
-            from_obj (obj or list, optional): object that is sending. If
-                given, at_msg_send will be called. This value will be
-                passed on to the protocol. If iterable, will execute hook
-                on all entities in it.
-            session (Session or list, optional): Session or list of
-                Sessions to relay data to, if any. If set, will force send
-                to these sessions. If unset, who receives the message
-                depends on the MULTISESSION_MODE.
-            options (dict, optional): Message-specific option-value
-                pairs. These will be applied at the protocol level.
-        Kwargs:
-            any (string or tuples): All kwarg keys not listed above
-                will be treated as send-command names and their arguments
-                (which can be a string or a tuple).
+    def msg(self, text=None, from_obj=None, **kwargs):
+        "Custom msg() method reacting to say."
 
-        Notes:
-            `at_msg_receive` will be called on this Object.
-            All extra kwargs will be passed on to the protocol.
-
-        """
+        if from_obj != self:
+            # make sure to not repeat what we ourselves said or we'll create a loop
+            try:
+                # if text comes from a say, `text` is `('say_text', {'type': 'say'})`
+                say_text, is_say = text[0], text[1]['type'] == 'say'
+            except Exception:
+                is_say = False
+            if is_say:
+                # speak ourselves, using the return from the at_heard_say hook
+                self.execute_cmd("say %s" % self.at_heard_say(say_text, from_obj))   
     
-        if type(text[1]) is dict:
-            if text[0].find("You say") == -1:
-                for key, value in text[1].items():
-                    if key == "type":
-                        if value == "say":
-                            self.at_heard_say(text[0][text[0].find("\"")+1:len(text[0])-1], from_obj)
-        # try send hooks
-        if from_obj:
-            for obj in make_iter(from_obj):
-                try:
-                    obj.at_msg_send(text=text, to_obj=self, **kwargs)
-                except Exception:
-                    logger.log_trace()
-        try:
-            if not self.at_msg_receive(text=text, **kwargs):
-                # if at_msg_receive returns false, we abort message to this object
-                return
-        except Exception:
-            logger.log_trace()
-
-        kwargs["options"] = options
-
-        # relay to session(s)
-        sessions = make_iter(session) if session else self.sessions.all()
-        for session in sessions:
-            session.data_out(text=text, **kwargs)
+        # this is needed if anyone ever puppets this NPC - without it you would never
+        # get any feedback from the server (not even the results of look)
+        super(Npc, self).msg(text=text, from_obj=from_obj, **kwargs) 
 ```
+
+So if the NPC gets a say and that say is not coming from the NPC itself, it will echo it using the `at_heard_say` hook. Some things of note in the above example:
+
+- The `text` input can be on many different forms depending on where this `msg` is called from. Instead of trying to analyze `text` in detail with a range of `if` statements we just assume the form we want and catch the error if it does not match. This simplifies the code considerably. It's called 'leap before you look' and is a Python paradigm that may feel unfamiliar if you are used to other languages. Here we 'swallow' the error silently, which is fine when the code checked is simple. If not we may want to import `evennia.logger.log_trace` and add `log_trace()` in the `except` clause. 
+- We use `execute_cmd` to fire the `say` command back. We could also have called `self.location.msg_contents`  directly but using the Command makes sure all hooks are called (so those seeing the NPC's `say` can in turn react if they want).  
+- Note the comments about `super` at the end. This will trigger the 'default' `msg` (in the parent class) as well. It's not really necessary as long as no one puppets the NPC (by `@ic <npcname>`) but it's wise to keep in there since the puppeting player will be totally blind if `msg()` is never returning anything to them!
+
 Now that's done, let's create an NPC and see what it has to say for itself.
 
 ```
@@ -129,8 +73,12 @@ Now that's done, let's create an NPC and see what it has to say for itself.
 
 (you could also give the path as `typeclasses.npc.Npc`, but Evennia will look into the `typeclasses` folder automatically so this is a little shorter). 
 
-say hi
+    > say hi
+    You say, "hi"
+    Guild Master says, "Anna said: 'hi'"
 
-You say, "hi"
+## Assorted notes
 
-Guild Master says, "Anna said: hi"
+There are many ways to implement this kind of functionality. An alternative example to overriding `msg` would be to modify the `at_say` hook on the *Character* instead. It could detect that it's sending to an NPC and call the `at_heard_say` hook directly. 
+
+While the tutorial solution has the advantage of being contained only within the NPC class, combining this with using the Character class gives more direct control over how the NPC will react. Which way to go depends on the design requirements of your particular game. 
