@@ -50,8 +50,12 @@ class Npc(Character):
             except Exception:
                 is_say = False
             if is_say:
-                # speak ourselves, using the return from the at_heard_say hook
-                self.execute_cmd("say %s" % self.at_heard_say(say_text, from_obj))   
+                # First get the response (if any)
+                response = self.at_heard_say(say_text, from_obj)
+                # If there is a response
+                if response != None:
+                    # speak ourselves, using the return
+                    self.execute_cmd("say %s" % response)   
     
         # this is needed if anyone ever puppets this NPC - without it you would never
         # get any feedback from the server (not even the results of look)
