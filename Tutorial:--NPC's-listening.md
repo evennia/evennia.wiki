@@ -42,10 +42,27 @@ You also need to include the following import:
 from evennia.utils.utils import (variable_from_module, lazy_property,
                                  make_iter, to_unicode, is_iter)
 ```
-The function in full for ease:
+The entire file in full for ease:
 
 ```python
 # mygame/typeclasses/npc.py
+
+from characters import Character
+from evennia.utils.utils import (variable_from_module, lazy_property,
+                                 make_iter, to_unicode, is_iter)
+
+class Npc(Character):
+    """
+    A NPC typeclass which extends the character class.
+    """
+            
+    def at_heard_say(self, message, from_obj):
+        """
+        Called when the object hears something said
+        """
+        
+        #self.execute_cmd("Say %s said: %s" % (from_obj, message) )
+
     def msg(self, text=None, from_obj=None, session=None, options=None, **kwargs):
         """
         Emits something to a session attached to the object.
