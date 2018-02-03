@@ -43,6 +43,7 @@ _Examples of designing new objects for your game world_
 
 - [Tutorial: Rooms with Weather](Weather-Tutorial)
 - [Tutorial: Aggressive NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs)
+- [Tutorial: Listening NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--NPC's-listening)
 - [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles)
 - [Tutorial: Making an NPC shop](NPC-shop-Tutorial) (also advanced [EvMenu](EvMenu) usage)
 - [Tutorial: Implementing a Static In Game Map](Static-In-Game-Map) (also [Batch Code](Batch-code-processor) usage)
