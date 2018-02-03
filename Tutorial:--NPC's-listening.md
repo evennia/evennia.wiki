@@ -113,5 +113,7 @@ Now that's done, let's create an NPC and see what it has to say for itself.
 (you could also give the path as `typeclasses.npc.Npc`, but Evennia will look into the `typeclasses` folder automatically so this is a little shorter). 
 
 say hi
+
 You say, "hi"
+
 Guild Master says, "Anna said: hi"
