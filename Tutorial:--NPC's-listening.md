@@ -61,7 +61,7 @@ class Npc(Character):
         Called when the object hears something said
         """
         
-        #self.execute_cmd("Say %s said: %s" % (from_obj, message) )
+        self.execute_cmd("Say %s said: %s" % (from_obj, message) )
 
     def msg(self, text=None, from_obj=None, session=None, options=None, **kwargs):
         """
