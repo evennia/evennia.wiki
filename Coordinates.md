@@ -11,7 +11,7 @@ This system allows for a lot of flexibility and, fortunately, can be extended by
 
 ## Coordinates as tags
 
-The first concept might be the most surprising at first glance: we will create coordinates as (tags)[Tags].
+The first concept might be the most surprising at first glance: we will create coordinates as [tags](Tags).
 
 > Why not attributes, wouldn't that be easier?
 
@@ -81,7 +81,7 @@ class Room(DefaultRoom):
             self.tags.add(str(z), category="coordz")
 ```
 
-If you aren't familiar with the concept of properties in Python, I encourage you to read a good tutorial on the subject.  (This article on Python properties)[https://www.programiz.com/python-programming/property] is well-explained and should help you understand the idea.
+If you aren't familiar with the concept of properties in Python, I encourage you to read a good tutorial on the subject.  [This article on Python properties](https://www.programiz.com/python-programming/property) is well-explained and should help you understand the idea.
 
 Let's look at our properties for `x`.  First of all is the read property.
 
@@ -174,7 +174,7 @@ class Room(DefaultRoom):
         return None
 ```
 
-This solution includes a bit of (Django queries)[https://docs.djangoproject.com/en/1.8/topics/db/queries/].  Basically, what we do is reach for the object manager and search for objects with the matching tags.  Again, don't spend too much time worrying about the mechanism, the method is quite easy to use:
+This solution includes a bit of [Django queries](https://docs.djangoproject.com/en/1.8/topics/db/queries/).  Basically, what we do is reach for the object manager and search for objects with the matching tags.  Again, don't spend too much time worrying about the mechanism, the method is quite easy to use:
 
 ```
 Room.get_room_at(5, 2, -3)
