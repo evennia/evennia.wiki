@@ -307,7 +307,7 @@ As mentioned, due to inheritance, our `Character` class (back in our game folder
 
 We should never modify anything inside the `evennia` folder. Only time you would want that is if you are planning to release a bug fix or new feature for Evennia itself. Instead you *override* the default functionality from your game dir. 
 
-To conclude our little forray into classes, objects and inheritance, let's edit our `Character` class to override a method. In `DefaultObject`, locate the `at_before_say` method:
+To conclude our little foray into classes, objects and inheritance locate the `at_before_say` method in `DefaultCharacter`:
 
 ```python
     def at_before_say(self, message, **kwargs):
@@ -332,10 +332,9 @@ class Character(DefaultCharacter):
         "Called before say, allows for tweaking message"
         return "{} ...".format(message)
 ```
+All we do is add some ellipsis (`...`) to the message as it passes through the method. Inserting `{}` in the string acts a place holders for the `.format()` method's arguments. In this case we are inserting the original `message` into the place of the `{}` followed by `...`. [String formatting](https://docs.python.org/2/library/string.html#format-specification-mini-language) is another useful thing to look up. 
 
-You could also copy&paste the relevant method from `DefaultObject` here to get the full doc string. For more complex methods, or if you only want to change some small part of the default behavior, copy&pasting may be the sanest way to go.
-
-What is new here is that we return a formatted string with `return`. Inserting `{}` in the string acts a place holders for the `.format()` method's arguments. In this case we are inserting the original `message` into the place of the `{}`, returning a new string where that message is always followed by an ellipsis (`...`). 
+> You could also copy&paste the relevant method from `DefaultObject` here to get the full doc string. For more complex methods, or if you only want to change some small part of the default behavior, copy&pasting may be the sanest way to go.
 
 In-game, now try 
 
