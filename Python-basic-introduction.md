@@ -50,7 +50,7 @@ To show the greeting in-game, try the following instead:
     None
 ```
 
-Ignore the last `None` for now. The `me` is something uniquely available in the `@py` command (we could also use `self`, it's an alias). It represents "us", the ones calling the `@py` command. The `me` is an example of an *Object instance*. Objects are fundamental in Python and Evennia. The `me` object not only represents the character we play in the game, it also contains a lot of useful resources for doing things with that Object. One such resource is `msg`. `msg` works like `print` except it sends the text to the object it is attached to instead of to the console log.
+Ignore the last `None`, that's just a return from the `@py` command itself we don't need to care about for now. The `me` is something uniquely available in the `@py` command (we could also use `self`, it's an alias). It represents "us", the ones calling the `@py` command. The `me` is an example of an *Object instance*. Objects are fundamental in Python and Evennia. The `me` object not only represents the character we play in the game, it also contains a lot of useful resources for doing things with that Object. One such resource is `msg`. `msg` works like `print` except it sends the text to the object it is attached to instead of to the console log.
 
 You access an Object's resources by using the full-stop character `.`. So `self.msg` accesses the `msg` resource and then we call it like we did print, with our "Hello World!" greeting in parentheses. 
 
@@ -66,21 +66,27 @@ Keep your game running, then open a text editor of your choice. If your game fol
 print("Hello World!")
 ```
 
-Now, in-game we want to access this module. Try this: 
+Don't forget to save the file. A file with the ending `.py` is referred to as a Python *module*. To use this in-game we have to *import* it. Try this: 
 
 ```python
 > @py import world.test
 ```
 
+When you import the module, the top "level" of it will execute. In this case, it will print "Hello World" to the console window. 
+
 Evennia has already told Python that your `mygame` folder is a good place to look for imports. So we don't include `mygame` in the path - Evennia handles this for us. We specify `world.test` which causes Python to look in the `mygame/world` folder where it finds the `test.py` module (you never include the module's `.py` file ending in the path when importing). 
 
 > If you look in the folder you'll also often find new files ending with `.pyc`. These are compiled Python binaries that Python auto-creates when running code. Just ignore them, you should never edit those anyway.
 
-When you import the module, the top "level" of it will execute. In this case, it will print "Hello World" to the console window. 
-
 ### Parsing Python errors
 
-Next, erase the `print` statement you had in `test.py` and replace it with `me.msg("Hello World")` instead. As you remember we tried this one earlier, it echoed "Hello World" in-game. Save your file and `@reload` your server in-game - this makes sure Evennia sees the new version of your code. Try to import it from `@py` in the same way as earlier:
+Next, erase the `print` statement you had in `test.py` and replace it with this instead: 
+
+```python
+me.msg("Hello World")
+```
+
+As you recall remember we tried this from `@py` earlier, it echoed "Hello World" in-game. Save your file and `@reload` your server in-game - this makes sure Evennia sees the new version of your code. Try to import it from `@py` in the same way as earlier:
 
 ```python
 > @py import world.test
@@ -94,7 +100,7 @@ File "./world/test.py", line 1, in <module>
 NameError: name 'me' is not defined
 ```
 
-This is called a *traceback*. Python is very friendly and will most of the time be telling you exactly what and were things are wrong. It's important that you learn to parse tracebacks you see. Let's look at this one. A traceback is to be read from the bottom up. The last line is the error Python balked at, while the two lines above it details exactly where that error was encountered. 
+This is called a *traceback*. Python's errors are very friendly and will most of the time tell you exactly what and were things are wrong. It's important that you learn to parse tracebacks so you can fix your code. Let's look at this one. A traceback is to be read from the bottom up. The last line is the error Python balked at, while the two lines above it details exactly where that error was encountered. 
 
 1. An error of type `NameError` is the problem ...
 2. ... more specifically it is due to the variable `me` not being defined.
@@ -103,11 +109,11 @@ This is called a *traceback*. Python is very friendly and will most of the time 
 
 In our case the traceback is short. There may be many more lines above it, tracking just how different modules called each other until it got to the faulty line. That can sometimes be useful information, but reading from the bottom is always a good start.
 
-The `NameError` we see here is due to a module being its own isolated thing. It knows nothing about the environment into which it is imported. It knew what `print` is because that is a special [reserved Python keyword](https://docs.python.org/2.5/ref/keywords.html). But `me` is *not* such a reserved word. As far as the module is concerned `me` is just coming from nowhere. hence the `NameError`. 
+The `NameError` we see here is due to a module being its own isolated thing. It knows nothing about the environment into which it is imported. It knew what `print` is because that is a special [reserved Python keyword](https://docs.python.org/2.5/ref/keywords.html). But `me` is *not* such a reserved word. As far as the module is concerned `me` is just there out of nowhere. Hence the `NameError`. 
 
 ### Our first function
 
-Let's see if we can resolve that `NameError` from the previous section. We know that `me` is defined at the time we use the `@py` command. We know this because if we do `me.msg("Hello World") directly in-game it works fine. What if we could *send* that `me` to the `test.py` module so it knows what it is? One way to do this is with a *function*. 
+Let's see if we can resolve that `NameError` from the previous section. We know that `me` is defined at the time we use the `@py` command because if we do `me.msg("Hello World")` directly in-game it works fine. What if we could *send* that `me` to the `test.py` module so it knows what it is? One way to do this is with a *function*. 
 
 Change your `mygame/world/test.py` file to look like this:
 
@@ -116,14 +122,14 @@ def hello_world(who):
     who.msg("Hello World!")
 ```
 
-There are some important things to remember when writing these lines of code:
+Now that we are moving onto multi-line Python code, there are some important things to remember:
 
 - Capitalization matters in Python. So it must be `def` and not `DEF`, `who` is not the same as `Who` etc. 
-- Indentation matters in Python. The second line must be indented or it's not valid code. You should also use a consistent indentation length. We *strongly* recommend that you set up your editor to always indent 4 spaces (not tabs) when you press the TAB key - it will make your life a lot easier.
+- Indentation matters in Python. The second line must be indented or it's not valid code. You should also use a consistent indentation length. We *strongly* recommend that you set up your editor to always indent *4 spaces* (not a single tab-character) when you press the TAB key - it will make your life a lot easier.
 - `def` is short for `define` and defines a *function* (or a *method*, if sitting on an object). This is a [reserved Python keyword](https://docs.python.org/2.5/ref/keywords.html).
 - A function name can not have spaces but otherwise we could have called it almost anything. To know what the function does we call it `hello_world`. Evennia follows [Python's standard naming style](https://github.com/evennia/evennia/blob/master/CODING_STYLE.md#a-quick-list-of-code-style-points) with lowercase letters and underscores.
-- `who` is what we call the *argument* to our function. We could have named it anything and we could also have multiple arguments seprated by commas. What `who` is depends on what we pass to this function when we *call* it later (read on).
-The colon (`:`) at the end of the first line indicates that the header of the function is complete.
+- `who` is what we call the *argument* to our function. We could have named it anything and we could also have multiple arguments separated by commas. What `who` is depends on what we pass to this function when we *call* it later (hint: we'll pass `me` to it).
+- The colon (`:`) at the end of the first line indicates that the header of the function is complete.
 - The indentation marks the beginning of the actual operating code of the function (the function's *body*). If we wanted more lines to belong to this function those lines would all have to have the same indentation level.
 - In the function body we take the `who` argument and treat it as we would have treated `me` earlier - we expect it to have a `.msg` method we can use to send "Hello World" to.
 
@@ -132,27 +138,28 @@ First, `@reload` your game to make it aware of the updated Python module. Now we
 ```python
 > @reload
 > @py import world.test
+Done (use self.msg() if you want to catch output)
 ```
 
-You'll find that *nothing* happens. That is because the function in our module won't do anything just by importing it. It will only act when we *call* it. We will need to enter the module we just imported and do so.
+Nothing happened except the normal output from `@py`. That is because the function in our module won't do anything just by importing it. It will only act when we *call* it. We will need to enter the module we just imported and do so.
 
 ```python
 > @py import world.test ; world.test.hello_world(me)
 Hello world!
- Done (use self.msg() if you want to catch output)
+Done (use self.msg() if you want to catch output)
 ```
 
 There is our "Hello World"! The `;` is the way to put multiple Python-statements on one line. 
 
 > Some MUD clients use `;` for their own purposes to separate client-inputs. If so you'll get a `NameError` stating that `world` is not defined. Check so you understand why this is! Change the use of `;` in your client or use the Evennia web client if this is a problem.
 
-In the second statement we access the module path we imported (`world.test`) and reach for the `hello_world` function within. We call it with `me`, which becomes the `who` variable we use inside the `hello_function`. 
+In the second statement we access the module path we imported (`world.test`) and reach for the `hello_world` function within. We *call* the function with `me`, which becomes the `who` variable we use inside the `hello_function`. 
 
 > As an exercise, try to pass something else into `hello_world`. Try for example the number `5` or the string `"foo"`. You'll get an error that these things have no attribute `msg`. If you are familiar with other programming languages you may be tempted to start *validating* `who` to make sure it works as expected. This is usually not recommended in Python which suggests it's better to [handle](https://docs.python.org/2/tutorial/errors.html) the error if it happens rather than to make a lot of code to prevent it from happening. See also [duck typing](https://en.wikipedia.org/wiki/Duck_typing). 
 
 ### On the subject of objects
 
-Let's learn some more about this `me` thing that we are passing around all over the place. In the following we assume that we named our superuser Character "Christine". 
+Let's learn some more about this `me` thing we are passing around all over the place. In the following we assume that we named our superuser Character "Christine". 
 
 ```python
 > @py me
