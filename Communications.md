@@ -70,4 +70,4 @@ The argument `msgobj` can be either a string, a previously constructed `Msg` or 
 
 ### For further examples:
 
-- [Object to Object Communications](Object to Object Communications)
+- [Object to Object Communications](https://github.com/evennia/evennia/wiki/Object-to-Object-Communications)
