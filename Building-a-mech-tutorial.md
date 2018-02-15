@@ -100,7 +100,6 @@ class MechCmdSet(CmdSet):
 
     def at_cmdset_creation(self):
         "Called once, when cmdset is first created"
-        self.add(default_cmds.CharacterCmdSet)
         self.add(CmdShoot())
         self.add(CmdLaunch())
 ```
