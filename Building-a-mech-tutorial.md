@@ -99,15 +99,12 @@ class MechCmdSet(CmdSet):
     key = "mechcmdset"
 
     def at_cmdset_creation(self):
-        "Called once, when cmdset is first created"
-        self.add(default_cmds.CharacterCmdSet)
+        "Called once, when cmdset is first created"        
         self.add(CmdShoot())
         self.add(CmdLaunch())
 ```
 
-This simply groups all the commands we want. We add our new shoot/launch commands and even include the full contents of the default `CharacterCmdSet` in there. This will make a Character’s normal commands available to the mech.
-
-Let’s head back into the game. For testing we will manually attach our new CmdSet to the mech.
+This simply groups all the commands we want. We add our new shoot/launch commands. Let’s head back into the game. For testing we will manually attach our new CmdSet to the mech.
 
     @py self.search("mech").cmdset.add("commands.mechcommands.MechCmdSet")
 
@@ -121,6 +118,8 @@ We are back as the mech! Let’s do some shooting!
     BOOM! The mech fires its gun in the air!
 
 There we go, one functioning mech. We can not only walk around as the mech — since the CharacterCmdSet is included in our MechCmdSet, the mech can also do everything a Character could do, like look around, pick up stuff, and have an inventory. We could now shoot the gun at a target or try the missile launch command. Once you have your own mech, what else do you need?
+
+> Note: You'll find that the mech's commands are available to you by just standing in the same location (not just by puppeting it). We'll solve this with a *lock* in the next section.
 
 ## Making a Mech production line
 
@@ -140,10 +139,13 @@ class Mech(Object):
     """
     def at_object_creation(self):
         "This is called only when object is first created"
-        self.cmdset.add_default(MechCmdSet)
-        self.locks.add("puppet:all()")
+        self.add_default(default_cmds.CharacterCmdSet)
+        self.cmdset.add(MechCmdSet, persistent=True)
+        self.locks.add("puppet:all();call:false()")
         self.db.desc = "This is a huge mech. It has missiles and stuff."
 ```
+
+For convenience we include the full contents of the default `CharacterCmdSet` in there. This will make a Character’s normal commands available to the mech. We also add the mech-commands from before, making sure they are stored persistently in the database. The locks specify that anyone can puppet the meck and no-one can "call" the mech's Commands from 'outside' it - you have to puppet it to be able to shoot. 
 
 That’s it. When Objects of this type are created, they will always start out with the mech’s command set and the correct lock. We set a default description, but you would probably change this with `@desc` to individualize your mechs as you build them.
 
