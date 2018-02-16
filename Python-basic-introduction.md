@@ -100,7 +100,7 @@ File "./world/test.py", line 1, in <module>
 NameError: name 'me' is not defined
 ```
 
-This is called a *traceback*. Python's errors are very friendly and will most of the time tell you exactly what and were things are wrong. It's important that you learn to parse tracebacks so you can fix your code. Let's look at this one. A traceback is to be read from the bottom up. The last line is the error Python balked at, while the two lines above it details exactly where that error was encountered. 
+This is called a *traceback*. Python's errors are very friendly and will most of the time tell you exactly what and where things are wrong. It's important that you learn to parse tracebacks so you can fix your code. Let's look at this one. A traceback is to be read from the bottom up. The last line is the error Python balked at, while the two lines above it details exactly where that error was encountered. 
 
 1. An error of type `NameError` is the problem ...
 2. ... more specifically it is due to the variable `me` not being defined.
