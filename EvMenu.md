@@ -132,7 +132,12 @@ _________________________
 2: Change the description
 ```
 
-Note that since we didn't specify the "name" key, EvMenu will let the user enter numbers instead. In the following examples we will not include the `EvMenu` call but just show nodes running inside the menu.
+Note that since we didn't specify the "name" key, EvMenu will let the user enter numbers instead. In the following examples we will not include the `EvMenu` call but just show nodes running inside the menu. Also, since `EvMenu` also takes a dictionary to describe the menu, we could have called it like this instead in the example:
+
+```python
+EvMenu(caller, {"define_character": define_character}, startnode="define_character")
+
+```
 
 ### Example: Set caller properties
 
