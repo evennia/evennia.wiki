@@ -102,12 +102,13 @@ So to take an example, whenever an exit is to be traversed, a lock of the type *
 
 ### Lock functions
 
-You are not allowed to use just any function in your lock definition; you are in fact only allowed to use those functions defined in one of the modules given in `settings.LOCK_FUNC_MODULES`. All functions in any of those modules will automatically be considered a valid lock function. The default ones are found in `evennia/locks/lockfuncs.py` or as properties on `evennia.lockfuncs`.
+A lock function is a normal Python function put in a place Evennia looks for such functions. The modules Evennia looks at is the list `settings.LOCK_FUNC_MODULES`. *All functions* in any of those modules will automatically be considered a valid lock function. The default ones are found in `evennia/locks/lockfuncs.py`. Another default location Evennia will look in `mygame/server/conf/lockfuncs.py` is. You can append the setting to add more modules. To replace a default lock function, just add your own with the same name. 
 
-A lock function must always accept at least two arguments - the *accessing object* (this is the object wanting to get access) and the *accessed object* (this is the object with the lock). Those two are fed automatically as the first two arguments the function when the lock is checked. Any arguments explicitly given in the lock definition will appear as extra arguments.
+A lock function must always accept at least two arguments - the *accessing object* (this is the object wanting to get access) and the *accessed object* (this is the object with the lock). Those two are fed automatically as the first two arguments to the function when the lock is checked. Any arguments explicitly given in the lock definition will appear as extra arguments.
 
 ```python
-    # A simple example lock function. Called with e.g. `id(34)`
+    # A simple example lock function. Called with e.g. `id(34)`. This is
+    # defined in, say mygame/server/conf/lockfuncs.py
     
     def id(accessing_obj, accessed_obj, *args, **kwargs):
         if args:
@@ -116,7 +117,23 @@ A lock function must always accept at least two arguments - the *accessing objec
         return False 
 ```
 
-(Using the `*` and `**` syntax causes Python to magically put all extra arguments into a list `args` and all keyword arguments into a dictionary `kwargs` respectively. If you are unfamiliar with how `*args` and `**kwargs` work, see the Python manuals). Some useful default lockfuncs (see `src/locks/lockfuncs.py` for more):
+The above could for example be used in a lock function like this: 
+
+```python
+    obj.locks.add("edit: id(%i)" % owner_object.id)
+```
+
+Then in for example a Command, we could check if the "edit" lock is passed with something like this:
+
+```python
+    if not obj.access(caller, "edit"):
+        caller.msg("You don't have access to edit this!")
+        return
+```
+
+In this example, everyone except the `caller` with the right `id` will get the error. 
+
+> (Using the `*` and `**` syntax causes Python to magically put all extra arguments into a list `args` and all keyword arguments into a dictionary `kwargs` respectively. If you are unfamiliar with how `*args` and `**kwargs` work, see the Python manuals). Some useful default lockfuncs (see `src/locks/lockfuncs.py` for more):
 
 - `true()/all()` - give access to everyone
 - `false()/none()/superuser()` - give access to none. Superusers bypass the check entirely and are thus the only ones who will pass this check.
