@@ -120,12 +120,14 @@ A lock function must always accept at least two arguments - the *accessing objec
 The above could for example be used in a lock function like this: 
 
 ```python
+    # we have `obj` and `owner_object` from before
     obj.locks.add("edit: id(%i)" % owner_object.id)
 ```
 
-Then in for example a Command, we could check if the "edit" lock is passed with something like this:
+We could check if the "edit" lock is passed with something like this:
 
 ```python
+    # as part of a Command's func() method, for example
     if not obj.access(caller, "edit"):
         caller.msg("You don't have access to edit this!")
         return
@@ -133,7 +135,9 @@ Then in for example a Command, we could check if the "edit" lock is passed with 
 
 In this example, everyone except the `caller` with the right `id` will get the error. 
 
-> (Using the `*` and `**` syntax causes Python to magically put all extra arguments into a list `args` and all keyword arguments into a dictionary `kwargs` respectively. If you are unfamiliar with how `*args` and `**kwargs` work, see the Python manuals). Some useful default lockfuncs (see `src/locks/lockfuncs.py` for more):
+> (Using the `*` and `**` syntax causes Python to magically put all extra arguments into a list `args` and all keyword arguments into a dictionary `kwargs` respectively. If you are unfamiliar with how `*args` and `**kwargs` work, see the Python manuals). 
+
+Some useful default lockfuncs (see `src/locks/lockfuncs.py` for more):
 
 - `true()/all()` - give access to everyone
 - `false()/none()/superuser()` - give access to none. Superusers bypass the check entirely and are thus the only ones who will pass this check.
