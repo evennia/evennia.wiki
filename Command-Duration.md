@@ -77,7 +77,7 @@ Import this new echo command into the default command set and reload the server.
 
 ### About utils.delay()
 
-`utils.delay(delay, callback, *args, **kwargs)` is a useful function.  It will wait `delay` seconds, then call a function you give it as `callback(*args, **kwargs)`. 
+`utils.delay(delay, callback, persistent=False, *args, **kwargs)` is a useful function.  It will wait `delay` seconds, then call a function you give it as `callback(*args, **kwargs)`. 
 
 > If you are not familiar with the syntax`*args` and `**kwargs`, [see the Python documentation here](https://docs.python.org/2/tutorial/controlflow.html#arbitrary-argument-lists).
 
