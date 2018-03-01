@@ -63,7 +63,7 @@ class CmdEcho(default_cmds.MuxCommand):
         """
         self.caller.msg("You shout '%s' and wait for an echo ..." % self.args)
         # this waits non-blocking for 10 seconds, then calls self.echo
-        utils.delay(10, callback=self.echo) # call echo after 10 seconds
+        utils.delay(10, self.echo) # call echo after 10 seconds
     
     def echo(self):
         "Called after 10 seconds."
@@ -77,9 +77,11 @@ Import this new echo command into the default command set and reload the server.
 
 ### About utils.delay()
 
-`utils.delay(delay, callback=None, *args, **kwargs)` is a useful function.  It will wait `delay` seconds, then call a function you give it as `callback(*args, **kwargs)`. 
+`utils.delay(delay, callback, *args, **kwargs)` is a useful function.  It will wait `delay` seconds, then call a function you give it as `callback(*args, **kwargs)`. 
 
 > If you are not familiar with the syntax`*args` and `**kwargs`, [see the Python documentation here](https://docs.python.org/2/tutorial/controlflow.html#arbitrary-argument-lists).
+
+> Note that `callback` should *not* be called when you assign it. That is, if you send `callback(arg)` to `utils.delay` it would be called *immediately* rather than after the delay. You must send the function without calling it, passing the arguments and keyword arguments separately.
 
 Looking at it you might think that `utils.delay(10, callback)` in the code above is just an alternative to some more familiar thing like `time.sleep(10)`. This is *not* the case. If you do `time.sleep(10)` you will in fact freeze the *entire server* for ten seconds! The `utils.delay()`is a thin wrapper around a Twisted [Deferred](http://twistedmatrix.com/documents/11.0.0/core/howto/defer.html) that will delay execution until 10 seconds have passed, but will do so asynchronously, without bothering anyone else (not even you - you can continue to do stuff normally while it waits to continue).
 
@@ -105,14 +107,14 @@ class CmdEcho(default_cmds.MuxCommand):
         self.caller.msg("You shout '%s', waiting for an echo ..." % self.args)
 
         # wait 2 seconds before calling self.echo1
-        utils.delay(2, callback=self.echo1)
+        utils.delay(2, self.echo1)
     
     # callback chain, started above
     def echo1(self):
         "First echo"
         self.caller.msg("... %s" % self.args.upper())
         # wait 2 seconds for the next one
-        utils.delay(2, callback=self.echo2)
+        utils.delay(2, self.echo2)
 
     def echo2(self):
         "Second echo"
@@ -172,7 +174,7 @@ class CmdBigSwing(default_cmds.MuxCommand):
             
         # wait 8 seconds before we can recover. During this time 
         # we won't be able to swing again due to the check at the top.        
-        utils.delay(8, callback=self.recover)
+        utils.delay(8, self.recover)
     
     def recover(self):
         "This will be called after 8 secs"
@@ -224,7 +226,7 @@ class CmdCraftArmour(default_cmds.MuxCommand):
         # Start crafting
         self.caller.ndb.is_crafting = True
         self.caller.msg("You start crafting ...")
-        utils.delay(60, callback=self.step1)
+        utils.delay(60, self.step1)
     
     def _is_fighting(self):
         "checks if we are in a fight."
@@ -244,7 +246,7 @@ class CmdCraftArmour(default_cmds.MuxCommand):
         if self._is_fighting(): 
             return
         self.msg("You create the second part of the armour.")            
-        utils.delay(60, callback=step3)
+        utils.delay(60, step3)
 
     def step3(self):
         "last step of armour construction"
