@@ -254,6 +254,12 @@ Note that, as of December 2017, Cloud9 was re-released by Amazon as a service wi
 
 SSL can be very useful for web clients. It will protect the credentials and gameplay of your users over a web client if they are in a public place, and your websocket can also be switched to WSS for the same benefit. SSL certificates used to cost money on a yearly basis, but there is now a program that issues them for free with assisted setup to make the entire process less painful.
 
+Options that may be useful in combination with an SSL proxy:
+`
+LOCKDOWN_MODE=True                    # This will force the server to Listen on localhost only
+WEBSOCKET_CLIENT_URL=wss://fqdn:4005  # Have clients communicate via wss after connecting with https to 4001.
+`
+
 ### Let's Encrypt
 
 [Let's Encrypt](letsencrypt.org) is a certificate authority offering free certificates to secure a website with HTTPS. To get started issuing a certificate for your web server using Let's Encrypt, see these links:
