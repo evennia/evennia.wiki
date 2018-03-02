@@ -257,8 +257,14 @@ SSL can be very useful for web clients. It will protect the credentials and game
 Options that may be useful in combination with an SSL proxy:
 
 ```
-LOCKDOWN_MODE=True                    # This will force the server to Listen on localhost only
-WEBSOCKET_CLIENT_URL=wss://fqdn:4005  # Have clients communicate via wss after connecting with https to 4001
+# See above for the section on Lockdown Mode.
+# Useful for a proxy on the public interface connecting to Evennia on localhost.
+LOCKDOWN_MODE = True
+
+# Have clients communicate via wss after connecting with https to port 4001.
+# Without this, you may get DOMException errors when the browser tries
+# to create an insecure websocket from a secure webpage.
+WEBSOCKET_CLIENT_URL = "wss://fqdn:4005"
 ```
 
 ### Let's Encrypt
