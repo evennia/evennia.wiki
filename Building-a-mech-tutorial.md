@@ -132,6 +132,7 @@ A [Typeclass](Typeclasses) is a near-normal Python class that stores its existen
 
 from objects import Object
 from commands.mechcommands import MechCmdSet
+from evennia import default_cmds
 
 class Mech(Object):
     """
