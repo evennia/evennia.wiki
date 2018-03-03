@@ -155,7 +155,7 @@ obj.db.test4 = {'str':34, 'dex':56, 'agi':22, 'int':77}
 obj.db.test5 = {'members': [obj1,obj2,obj3], 'enemies':[obj4,obj5]}
 # a tuple with a list in it
 obj.db.test6 = (1,3,4,8, ["test", "test2"], 9)
-# a set will still be stored and returned as a list [1,2,3,4,5]!
+# a set
 obj.db.test7 = set([1,2,3,4,5])
 # in-situ manipulation
 obj.db.test8 = [1,2,{"test":1}]
