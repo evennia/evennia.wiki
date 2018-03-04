@@ -549,6 +549,8 @@ class CmdTestInput(Command):
 
 Using `yield` is simple and intuitive, but it will only access input from `self.caller` and you cannot abort or time out the pause until the player has responded. Under the hood, it is actually just a wrapper calling `get_input` described in the following section. 
 
+> Important Note: In Python you *cannot mix `yield` and `return <value>` in the same method*. It has to do with `yield` turning the method into a [generator](https://www.learnpython.org/en/Generators). A `return` without an argument works, you can just not do `return <value>`. This is usually not something you need to do in `func()` anyway, but worth keeping in mind.
+
 ### The `get_input` way
 
 The evmenu module offers a helper function named `get_input`. This is wrapped by the `yield` statement which is often easier and more intuitive to use. But `get_input` offers more flexibility and power if you need it. While in the same module as `EvMenu`, `get_input` is technically unrelated to it. The `get_input` allows you to ask and receive simple one-line input from the user without launching the full power of a menu to do so. To use, call `get_input` like this: 
