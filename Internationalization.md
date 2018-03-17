@@ -25,7 +25,7 @@ If you cannot find your language in `evennia/locale/` it's because noone has tra
 
 To start a new translation you need to first have cloned the Evennia repositry with GIT and activated a python virtualenv as described on the [Getting Started](Getting-Started) page. You now need to `cd` to the `evennia/` directory. This is *not* your created game folder but the main Evennia library folder. If you see a folder `locale/` then you are in the right place. From here you run:
 
-     django-admin makemessages -l <language-code>
+     evennia makemessages -l <language-code>
 
 where `<language-code>` is the [two-letter locale code](http://www.science.co.il/Language/Codes.asp) for the language you want, like 'sv' for Swedish or 'es' for Spanish. After a moment it will tell you the language has been processed. If you started a new language a new folder for that language will have emerged in the `locale/` folder. Otherwise the system will just have updated the existing translation with eventual new strings found in the server. Running this command will not overwrite any existing strings so you can run it as much as you want. 
 
@@ -35,7 +35,7 @@ The concept of translating is simple, it's just a matter of taking the english s
 Finally, you need to compile your translation into a more efficient form. Do so from the `evennia` folder
 again:
 
-    django-admin compilemessages
+    evennia compilemessages
 
 This will go through all languages and create/update compiled files (`**.mo`) for them. This needs to be done whenever a `**.po` file is updated. 
 
