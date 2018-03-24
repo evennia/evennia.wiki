@@ -103,8 +103,9 @@ Each command tested should have its own `TestCase` class. Inherit this class fro
             self.call(general.CmdLook(), "Char2", "Char2(#7)")
         "tests the look command by simple call, with target as room"
         def test_mycmd_room(self):
-            self.call(general.CmdLook(), "Room", ("Room(#1)\nroom_desc\nExits: out(#3)\n" \
-                                                  "You see: Obj(#4), Obj2(#5), Char2(#7)"))
+            self.call(general.CmdLook(), "Room", 
+                      "Room(#1)\nroom_desc\nExits: out(#3)\n"
+                      "You see: Obj(#4), Obj2(#5), Char2(#7)")
 ```
 
 ### Unit testing contribs with custom models
