@@ -100,7 +100,7 @@ Each command tested should have its own `TestCase` class. Inherit this class fro
     class TestSet(CommandTest):
         "tests the look command by simple call"
         def test_mycmd(self):
-            self.call(general.CmdLook(), "here", "Room\nroom_desc")
+            self.call(general.CmdLook(), "here", "Room(#1)\nroom_desc\nExits: out(#3)\nYou see: Obj(#4), Obj2(#5), Char2(#7)")
 ```
 
 ### Unit testing contribs with custom models
