@@ -33,8 +33,7 @@ You will need to add a few settings to have the wiki app on your website.  Open 
 INSTALLED_APPS += (
         'django.contrib.humanize',
         'django_nyt',
-        'mptt',
-        'sekizai',
+        'mptt',        
         'sorl.thumbnail',
         'wiki',
         'wiki.plugins.attachments',
