@@ -104,6 +104,7 @@ So *persistent* data means that your data will survive a server reboot, whereas 
 
 The database doesn't know anything about Python objects, so Evennia must *serialize* Attribute values into a string representation in order to store it to the database. This is done using the `pickle` module of Python (the only exception is if you use the `strattr` keyword of the AttributeHandler to save to the `strvalue` field of the Attribute. In that case you can only save *strings* which will not be pickled). 
 
+It's important to note that when you access the data in an Attribute you are *always* retrieving it from the database. This is because we allow for storing database-entities in Attributes too. If we didn't query the database we could have a situation where a database entity was deleted in the database but still remaining in a (cached) Attribute. This is usually not a big deal, but it means that if you are using your Attribute in a big loop or doing a large amount of reads/writes you should first extract it to a temporary variable, operate on *that* and then save the result back to the Attribute. 
 
 ### Storing single objects
 
@@ -201,6 +202,9 @@ mytup1 = obj.db.mytup
 # iterable is a tuple, so we can edit the internal list as we want 
 # without affecting the database. 
 ```
+
+> Remember also that Attributes will fetch data fresh from the database whenever you read them, so if you are performing big operations on a mutable Attribute property (such as looping over a list or dict) you should make sure to "disconnect" the Attribute's value first and operate on the *copy* rather than on the Attribute. You can gain dramatic speed improvements to big loops this way. 
+
 
 ## Locking and checking Attributes
 
