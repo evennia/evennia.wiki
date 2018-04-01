@@ -1,15 +1,11 @@
-This is a guide to the basics of using Python with Evennia. It's aimed at you with limited or no programming/Python experience. But also if you are an experienced programmer new to Evennia or Python you might still pick up a thing or two. It is by necessity brief and low on detail. There are countless Python guides and tutorials, books and videos out there for learning more in-depth - use them!
+This is the first part of our beginner's guide to the basics of using Python with Evennia. It's aimed at you with limited or no programming/Python experience. But also if you are an experienced programmer new to Evennia or Python you might still pick up a thing or two. It is by necessity brief and low on detail. There are countless Python guides and tutorials, books and videos out there for learning more in-depth - use them!
 
 **Contents:**
 - [Evennia Hello world](#evennia-hello-world)
 - [Importing modules](#importing-modules)
 - [Parsing Python errors](#parsing-python-errors)
 - [Our first function](#our-first-function)
-- [On the subject of objects](#on-the-subject-of-objects)
-- [Exploring the Evennia library](#exploring-the-evennia-library)
-- [Tweaking our Character class](#tweaking-our-character-class)
-- [The Evennia shell](#the-evennia-shell)
-- [Where to go from here](#where-to-go-from-here)
+- (continued in part 2)
 
 This quickstart assumes you have [gotten Evennia started](Getting-Started). You should make sure that you are able to see the output from the server in the console from which you started it. Log into the game either with a mud client on `localhost:4000` or by pointing a web browser to `localhost:4001/webclient`. Log in as your superuser (the user you created during install). 
 
