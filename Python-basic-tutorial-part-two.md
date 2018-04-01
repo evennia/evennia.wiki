@@ -1,0 +1,285 @@
+[In the first part](Python-basic-tutorial) of this Python-for-Evennia basic tutorual we learned how to run some simple Python code from inside the game. We also made our first new *module* containing a *function* that we called. Now we're going to start exploring the very important subject of *objects*. 
+
+- [On the subject of objects](#on-the-subject-of-objects)
+- [Exploring the Evennia library](#exploring-the-evennia-library)
+- [Tweaking our Character class](#tweaking-our-character-class)
+- [The Evennia shell](#the-evennia-shell)
+- [Where to go from here](#where-to-go-from-here)
+
+### On the subject of objects
+
+In the first part of the tutorial we did things like
+
+```
+> @py me.msg(...)
+```
+
+Let's learn some more about this `me` thing we are passing around all over the place. In the following we assume that we named our superuser Character "Christine". 
+
+```python
+> @py me
+    Christine
+> @py me.key
+    Christine
+```
+
+These returns look the same at first glance.
+
+```python
+> @py type(me)
+    <class 'typeclasses.characters.Character'>
+> @py type(me.key)
+    <type unicode>
+```
+ 
+The `type` function is, like `print`, another in-built function in Python. It tells us that we (`me`) are of the *class* `typeclasses.characters.Character`. Meanwhile `me.key` is a *property* on us, a [unicode](https://sv.wikipedia.org/wiki/Unicode) object (that is, a string). It holds the name of this object. 
+
+> When you do `@py me`, the `me` is defined in such a way that it will use its `.key` property to represent itself. That is why the result is the same as when doing `@py me.key`. 
+
+A *class* is like a "factory" or blueprint. From a class you then create individual *instances*. So if class is`Dog`, an instance of `Dog` might be `fido`. Our in-game persona is of a class `Character`. The superuser `christine` is an *instance* of the `Character` class. This is an important concept in *object oriented programming*. You are wise to [familiarize yourself with it](https://en.wikipedia.org/wiki/Class-based_programming) a little. 
+
+The string 'typeclasses.characters.Character' we got from the `type()` function is not arbitrary. It exactly describes where to find the python code describing this class. Python treats source code files on your hard drive (known as *modules*) as well as folders (known as *packages*) as objects that you access with the `.` operator. It starts looking at a place that Evennia has set up for you - namely the root of your own game directory. 
+
+Open and look at your game folder (named `mygame` if you exactly followed the Getting Started instructions) in a file editor or in a new terminal/console. Locate the file `mygame/typeclasses/characters.py`
+
+```
+mygame
+ /typeclasses
+   /characters.py
+```
+
+This represents the first part of the python path - `typeclasses.characters` (the `.py` file ending is never included in the python path). The last bit, `.Character` is the actual class name inside the `characters.py` module. Open that file in a text editor and you will see something like this: 
+
+```python
+"""
+(Doc string for module)
+"""
+
+from evennia import DefaultCharacter
+
+class Character(DefaultCharacter):
+    """
+    (Doc string for class)
+    """
+    pass
+```
+
+The first thing to note here is how empty this file is. At first glance one would think a Character had no functionality at all. This is just an illusion caused by something called *inheritance*. Read on. 
+
+Firstly, in the same way as the little `hello.py` we did in the first part of the tutorial, this is an example of full, multi-line Python code. Those triple-quoted strings are used for strings that have line breaks in them. When they appear on their own like this, at the top of a python module, class or similar they are called *doc strings*. Doc strings are read by Python and is used for producing online help about the function/method/class/module. By contrast, a line starting with `#` is a *comment*. It is ignored completely by Python and is only useful to help guide a human to understand the code.
+
+The line 
+
+```python
+    class Character(DefaultCharacter):
+```
+
+means that the class `Character` is a *child* of the class `DefaultCharacter`. This is called *inheritance* and is another fundamental concept. As we've seen the only piece of code in the class (except the doc string) is `pass`. The `pass` literally means "do nothing" and is a filler statement. But you can log in and use Characters just fine out of the box. So where is all that functionality coming from? 
+
+The answer is that the code is *inherited* from its parent, `DefaultCharacter`. And that in turn may inherit from *its* parent(s). Since our child, `Character` is empty, its functionality is *exactly identical* to that of its parent. However, the moment we add new things to Character, these will take precedence. And if we add something that already existed in the parent, our child-version will *override* the version in the parent. This is very practical: It means that we can let the parent do the heavy lifting and only tweak the things we want to change. It also means that we could easily have many different Character classes, all inheriting from `DefaultCharacter` but changing different things. And those can in turn also have children ...
+
+Let's go on an expedition up the inheritance tree. 
+
+### Exploring the Evennia library
+
+Let's figure out how to tweak `Character`. Right now we don't know much about `DefaultCharacter` though. Without knowing that we don't know what to override. At the top of the file you find 
+
+```python
+from evennia import DefaultCharacter
+```
+
+This is an `import` statement again, but on a different form. `from ... import ...` is very commonly used and allows you to precisely dip into a module to extract just the component you need to use. In this case we head into the `evennia` package to get `DefaultCharacter`. 
+
+Where is `evennia`? To find it you need to go to the `evennia` folder (repository) you originally cloned from us. If you open it, this is how it looks:
+
+```
+evennia/
+   __init__.py
+   bin/
+   CHANGELOG.txt etc.
+   ...
+   evennia/ 
+   ...
+```
+There are lots of things in there. There are some docs but most of those have to do with the distribution of Evennia and does not concern us right now. The `evennia` subfolder is what we are looking for. *This* is what you are accessing when you do `from evennia import ...`, because this is what Evennia sets up when it starts. The exact layout of the Evennia library [is covered by our directory overview](https://github.com/evennia/evennia/wiki/Directory-Overview#evennia-library-layout). You can also explore it [online on github](https://github.com/evennia/evennia/tree/master/evennia).
+
+The structure of the library directly reflects how you import from it. 
+
+- To, for example, import [the text justify function](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L181) from `evennia/utils/utils.py` you would do `from evennia.utils.utils import justify`. In your code you could then just call `justify(...)` to access its functionality. 
+- You could also do `from evennia.utils import utils`. In code you would then have to write `utils.justify(...)`. This is practical if want a lot of stuff from that `utils.py` module and don't want to import each component separately. 
+- You could also do `import evennia`. You would then have to enter the full `evennia.utils.utils.justify(...)` every time. Using `from` is usually easier and better. 
+- See [this overview](http://effbot.org/zone/import-confusion.htm) about the different ways to import in Python.
+
+There is one remaining thing to note. Remember that we did `from evennia import DefaultCharacter` before? But if we look at the contents of the `evennia` folder, there is no `DefaultCharacter` anywhere! This is because Evennia gives a large number of optional "shortcuts", known as [the "flat" API](https://github.com/evennia/evennia/wiki/Evennia-API). The intention is to make it easier to remember where to find stuff. The flat API is defined in that weirdly named `__init__.py` file. This file just basically imports useful things from all over Evennia so you can more easily find them in one place. 
+
+We could [just look at the documenation](https://github.com/evennia/evennia/wiki/evennia#typeclasses) to find out where we can look at our `DefaultCharacter` parent. But for practice, let's figure it out. Here is where `DefaultCharacter` [is imported from](https://github.com/evennia/evennia/blob/master/evennia/__init__.py#L137) inside `__init__.py`:
+
+```python
+from .objects.objects import DefaultCharacter
+```
+
+The period at the start means that it imports beginning from the same location this module sits(i.e. the `evennia` folder). The full python-path accessible from the outside is thus `evennia.objects.objects.DefaultCharacter`. So to import this into our game it'd be perfectly valid to do  
+
+```python
+from evennia.objects.objects import DefaultCharacter
+```
+
+Using 
+
+```python
+from evennia import DefaultCharacter
+``` 
+
+is the same thing, just a little easier to remember. 
+
+> To access the shortcuts of the flat API you *must* use `from evennia import ...`. Using something like `import evennia.DefaultCharacter` will not work. See [more about the Flat API here](https://github.com/evennia/evennia/wiki/Evennia-API).
+
+
+### Tweaking our Character class
+
+In the previous section we traced the parent of our `Character` class to be `DefaultCharacter` in [evennia/objects/objects.py](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py). Open that file find the `DefaultCharacter` class. It's quite a bit down in this module so you might want to search using your editor's (or browser's) search function. Once you find it, you'll find that the class starts like this: 
+
+```python
+class DefaultCharacter(DefaultObject):
+    """
+    This implements an Object puppeted by a Session - that is,
+    a character avatar controlled by an account.
+    """
+
+    def basetype_setup(self):
+        """
+        Setup character-specific security.
+        You should normally not need to overload this, but if you do,
+        make sure to reproduce at least the two last commands in this
+        method (unless you want to fundamentally change how a
+        Character object works).
+        """
+        super(DefaultCharacter, self).basetype_setup()
+        self.locks.add(";".join(["get:false()",  # noone can pick up the character
+                                 "call:false()"]))  # no commands can be called on character from outside
+        # add the default cmdset
+        self.cmdset.add_default(settings.CMDSET_CHARACTER, permanent=True)
+
+    def at_after_move(self, source_location, **kwargs):
+        """
+        We make sure to look around after a move.
+        """
+        if self.location.access(self, "view"):
+            self.msg(self.at_look(self.location))
+
+    def at_pre_puppet(self, account, session=None, **kwargs):
+        """
+        Return the character from storage in None location in `at_post_unpuppet`.
+        Args:
+    ... 
+```
+
+... And so on (you can see the full [class online here](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1704)). Here we have functional code! These methods may not be directly visible in `Character` back in our game dir, but they are still available since `Character` is a child of `DefaultCharacter` above. Here is a brief summary of the methods we find in `DefaultCharacter` (follow in the code to see if you can see roughly where things happen):: 
+
+- `basetype_setup` is called by Evennia only once, when a Character is first created. In the `DefaultCharacter` class it sets some particular [Locks](Locks) so that people can't pick up and puppet Characters just like that. It also adds the [Character Cmdset](Command-Sets) so that Characters always can accept command-input (this should usually not be modified - the normal hook to override is `at_object_creation`, which is called after `basetype_setup` (it's in the parent)).
+- `at_after_move` makes it so that every time the Character moves, the `look` command is autimatically fired (this would not make sense for just any regular Object).
+- `at_pre_puppet` is called when an Account begins to puppet this Character. When not puppeted, the Character is hidden away to a `None` location. This brings it back to the location it was in before. Without this, "headless" Characters would remain in the game world just standing around. 
+- `at_post_puppet` is called when puppeting is complete. It echoes a message to the room that his Character has now connected.
+- `at_post_unpuppet` is called once stopping puppeting of the Character. This hides away the Character to a `None` location again.
+- There are also some utility properties which makes it easier to get some time stamps from the Character.
+
+Reading the class we notice another thing: 
+
+```python
+class DefaultCharacter(DefaultObject):
+    ...
+```
+
+This means that `DefaultCharacter` is in *itself* a child of something called `DefaultObject`! Let's see what this parent class provides. It's in the same module as `DefaultCharacter`, you just need to [scroll up near the top](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L176): 
+
+```python
+class DefaultObject(with_metaclass(TypeclassBase, ObjectDB)):
+    ...
+```
+
+This is a really big class, and were the bulk of code defining and in-game object resides. It consists of a large number of methods, all of which thus also becomes available on the `DefaultCharacter` class below *and* by extension in your `Character` class over in your game dir. 
+
+> As can be seen `DefaultObject` also has (multiple) parents. We don't need to travel further up the inheritance tree at this point though. We will also not go into the details of [Multiple Inheritance](https://docs.python.org/2/tutorial/classes.html#multiple-inheritance) or [Metaclasses](http://www.onlamp.com/pub/a/python/2003/04/17/metaclasses.html) in this introduction. The general rule is that if you realize that you need these features, you already know enough to use them. If you are interested to look, you can find `TypeclassBase` in [evennia/typeclasses/models.py](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L72) and `ObjectDB` in [evennia/objects/models.py](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py). 
+
+Remember the `at_pre_puppet` we looked at in `DefaultCharacter`? If you look at the `at_pre_puppet` hook as defined in `DefaultObject` you'll find it to be completely empty (just a `pass`). So if you puppet a regular object it won't be hiding/retrieving the object when you unpuppet it. The `DefaultCharacter` class *overrides* its parent's functionality with a version of its own. And since it's `DefaultCharacter` that our `Character` class inherits back in our game dir, it's *that* version of `at_pre_puppet` we'll get. Anything not explicitly overridden will be passed down as-is. 
+
+While it's useful to read the code, we should never actually modify anything inside the `evennia` folder. Only time you would want that is if you are planning to release a bug fix or new feature for Evennia itself. Instead you *override* the default functionality inside your game dir. 
+
+So to conclude our little foray into classes, objects and inheritance, locate the simple little `at_before_say` method in the `DefaultObject` class:
+
+```python
+    def at_before_say(self, message, **kwargs):
+        """
+        (doc string here)
+        """
+        return message
+```
+
+If you read the doc string you'll find that this can be used to modify the output of `say` before it goes out. You can think of this such that Evennia knows the name of this method, and when someone speaks, Evennia will make sure to redirect the outgoing message through it. By default it doesn't do anything. It just takes the `message` input and `return`s it back just the way it was. The `return` is another reserved Python word. 
+
+> We won't go into `self` and `**kwargs` here, but they are also important to understand. To understand the `self`, [look here for an explanation about methods](https://stackoverflow.com/questions/3786881/what-is-a-method-in-python) and [here for `**kwargs`](https://stackoverflow.com/questions/1769403/understanding-kwargs-in-python). 
+
+Now, open your game folder and edit `mygame/typeclasses/characters.py`. Locate your `Character` class and modify it as such:
+
+```python
+class Character(DefaultCharacter):
+    """
+    (docstring here)
+    """
+    def at_before_say(self, message, **kwargs):
+        "Called before say, allows for tweaking message"
+        return "{} ...".format(message)
+```
+
+All we do is add some ellipsis (`...`) to the message as it passes through the method. Inserting `{}` in the string acts a place holders for the `.format()` method's arguments. In this case we are inserting the original `message` into the place of the `{}` followed by `...`. [String formatting](https://docs.python.org/2/library/string.html#format-specification-mini-language) is another useful thing to look up. 
+
+> You could also copy&paste the relevant method from `DefaultObject` here to get the full doc string. For more complex methods, or if you only want to change some small part of the default behavior, copy&pasting may be the sanest way to go.
+
+In-game, now try 
+
+    > @reload
+    > say Hello
+    You say, "Hello ..."
+
+An ellipsis `...` is added to what you said! This is a silly example but you have just made your first code change to core functionality - without touching any of Evennia's original code! We just plugged in our own version of the `at_before_say` method, replacing the default one. Evennia happily redirected the message through it and we got a different output. 
+
+> For sane overriding of parent methods you should also be aware of Python's [super](https://docs.python.org/2/library/functions.html#super), which allows you to call the methods defined on a parent in your child class.
+
+### The Evennia shell
+
+We have so far explored using `@py` for inserting Python directly in-game. We have also tried to modify external code modules. There is a third way for conveniently explore Evennia and Python - the Evennia shell. 
+
+First `cd` to your game folder and make sure any needed virtualenv is running. 
+
+    > pip install ipython      # only needed once
+    > evennia shell
+
+The `ipython` program is just a nicer interface to the Python interpreter - you only need to install it once, after which Evennia will use it automatically. You will now be in a Python prompt. 
+
+    IPython ...
+    ...
+    In [1]:
+
+IPython has some very nice ways to explore what Evennia has to offer.
+
+```python
+> import evennia
+> evennia.<TAB>
+```
+    
+That is, write `evennia.` and press the Tab key. You will be presented with a list of all available resources in the Evennia Flat API.
+
+```python
+> from evennia import DefaultCharacer
+> DefaultChracter.at_before_say?
+```
+
+A single `?` will show you the help string we looked at earlier. Use `??` to get the source code for the `at_before_say`. This is very convenient for exploring the code. 
+
+### Where to go from here
+
+This should give you a good start using Python with Evennia. From here on you are wise to head back to the [Tutorials](https://github.com/evennia/evennia/wiki/Tutorials) page. 
+
+If you are completely new to programming or Python you might want to look at a more formal Python tutorial. After that, head onto one of the beginning-level Evennia tutorials to gradually build up your understanding. 
+
+Good luck!
