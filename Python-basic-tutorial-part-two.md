@@ -1,5 +1,6 @@
-[In the first part](Python-basic-tutorial) of this Python-for-Evennia basic tutorual we learned how to run some simple Python code from inside the game. We also made our first new *module* containing a *function* that we called. Now we're going to start exploring the very important subject of *objects*. 
+[In the first part](Python-basic-introduction) of this Python-for-Evennia basic tutorual we learned how to run some simple Python code from inside the game. We also made our first new *module* containing a *function* that we called. Now we're going to start exploring the very important subject of *objects*. 
 
+**contents**
 - [On the subject of objects](#on-the-subject-of-objects)
 - [Exploring the Evennia library](#exploring-the-evennia-library)
 - [Tweaking our Character class](#tweaking-our-character-class)
@@ -270,8 +271,8 @@ IPython has some very nice ways to explore what Evennia has to offer.
 That is, write `evennia.` and press the Tab key. You will be presented with a list of all available resources in the Evennia Flat API.
 
 ```python
-> from evennia import DefaultCharacter
-> DefaultCharacter.at_before_say?
+> from evennia import DefaultCharacer
+> DefaultChracter.at_before_say?
 ```
 
 A single `?` will show you the help string we looked at earlier. Use `??` to get the source code for the `at_before_say`. This is very convenient for exploring the code. 
