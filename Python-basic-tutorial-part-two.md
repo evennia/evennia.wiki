@@ -270,8 +270,8 @@ IPython has some very nice ways to explore what Evennia has to offer.
 That is, write `evennia.` and press the Tab key. You will be presented with a list of all available resources in the Evennia Flat API.
 
 ```python
-> from evennia import DefaultCharacer
-> DefaultChracter.at_before_say?
+> from evennia import DefaultCharacter
+> DefaultCharacter.at_before_say?
 ```
 
 A single `?` will show you the help string we looked at earlier. Use `??` to get the source code for the `at_before_say`. This is very convenient for exploring the code. 
