@@ -24,7 +24,7 @@ Let's learn some more about this `me` thing we are passing around all over the p
     Christine
 ```
 
-These returns look the same at first glance, but we can see what they are in more detail.
+These returns look the same at first glance, but not if we examine them more closely:
 
 ```python
 > @py type(me)
