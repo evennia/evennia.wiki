@@ -284,7 +284,7 @@ That is, write `evennia.` and press the Tab key. You will be presented with a li
 > DefaultCharacter.at_before_say?
 ```
 
-Appending a single `?` will show you the help string we looked at earlier. Use `??` to get the whole source code for `at_before_say`. 
+Don't forget that you can use `<TAB>` to auto-complete code as you write. Appending a single `?` to the end will show you the doc-string for `at_before_say` we looked at earlier. Use `??` to get the whole source code. 
 
 Let's look at our over-ridden version instead. Since we must start `ipython` from our game dir we can easily get to our code too: 
 
