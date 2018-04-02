@@ -11,7 +11,7 @@
 
 In the first part of the tutorial we did things like
 
-```
+```python
 > @py me.msg(...)
 ```
 
@@ -35,7 +35,7 @@ These returns look the same at first glance, but we can see what they are in mor
  
 The `type` function is, like `print`, another in-built function in Python. It tells us that we (`me`) are of the *class* `typeclasses.characters.Character`. Meanwhile `me.key` is a *property* on us, a [unicode](https://sv.wikipedia.org/wiki/Unicode) object (that is, a string). It holds the name of this object. 
 
-> When you do `@py me`, the `me` is defined in such a way that it will use its `.key` property to represent itself. That is why the result is the same as when doing `@py me.key`. 
+> When you do `@py me`, the `me` is defined in such a way that it will use its `.key` property to represent itself. That is why the result is the same as when doing `@py me.key`. The `me` is *not* a reserved Python word; it was defined by us as a convenient short-hand when we created the `@py` command. So don't expect `me` to be available elsewhere.
 
 A *class* is like a "factory" or blueprint. From a class you then create individual *instances*. So if class is`Dog`, an instance of `Dog` might be `fido`. Our in-game persona is of a class `Character`. The superuser `christine` is an *instance* of the `Character` class. This is an important concept in *object oriented programming*. You are wise to [familiarize yourself with it](https://en.wikipedia.org/wiki/Class-based_programming) a little. 
 
