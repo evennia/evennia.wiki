@@ -12,7 +12,7 @@
 In the first part of the tutorial we did things like
 
 ```python
-> @py me.msg(...)
+> @py me.msg("Hello World!")
 ```
 
 Let's learn some more about this `me` thing we are passing around all over the place. In the following we assume that we named our superuser Character "Christine". 
