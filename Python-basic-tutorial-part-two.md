@@ -289,7 +289,7 @@ Don't forget that you can use `<TAB>` to auto-complete code as you write. Append
 Let's look at our over-ridden version instead. Since we must start `ipython` from our game dir we can easily get to our code too: 
 
 ```python
-> from typeclasses.character import Character
+> from typeclasses.characters import Character
 > Character.at_before_say??
 ```
 
