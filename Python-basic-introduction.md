@@ -119,7 +119,7 @@ The `NameError` we see here is due to a module being its own isolated thing. It 
 
 ### Our first function
 
-Let's see if we can resolve that `NameError` from the previous section. We know that `me` is defined at the time we use the `@py` command because if we do `me.msg("Hello World")` directly in-game it works fine. What if we could *send* that `me` to the `test.py` module so it knows what it is? One way to do this is with a *function*. 
+Let's see if we can resolve that `NameError` from the previous section. We know that `me` is defined at the time we use the `@py` command because if we do `@py me.msg("Hello World!")` directly in-game it works fine. What if we could *send* that `me` to the `test.py` module so it knows what it is? One way to do this is with a *function*. 
 
 Change your `mygame/world/test.py` file to look like this:
 
@@ -132,7 +132,7 @@ Now that we are moving onto multi-line Python code, there are some important thi
 
 - Capitalization matters in Python. So it must be `def` and not `DEF`, `who` is not the same as `Who` etc. 
 - Indentation matters in Python. The second line must be indented or it's not valid code. You should also use a consistent indentation length. We *strongly* recommend that you set up your editor to always indent *4 spaces* (not a single tab-character) when you press the TAB key - it will make your life a lot easier.
-- `def` is short for `define` and defines a *function* (or a *method*, if sitting on an object). This is a [reserved Python keyword](https://docs.python.org/2.5/ref/keywords.html).
+- `def` is short for "define" and defines a *function* (or a *method*, if sitting on an object). This is a [reserved Python keyword](https://docs.python.org/2.5/ref/keywords.html).
 - A function name can not have spaces but otherwise we could have called it almost anything. To know what the function does we call it `hello_world`. Evennia follows [Python's standard naming style](https://github.com/evennia/evennia/blob/master/CODING_STYLE.md#a-quick-list-of-code-style-points) with lowercase letters and underscores.
 - `who` is what we call the *argument* to our function. We could have named it anything and we could also have multiple arguments separated by commas. What `who` is depends on what we pass to this function when we *call* it later (hint: we'll pass `me` to it).
 - The colon (`:`) at the end of the first line indicates that the header of the function is complete.
