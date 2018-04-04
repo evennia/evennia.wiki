@@ -89,10 +89,10 @@ We'll get back to importing code in the second part of this tutorial. For now, l
 Next, erase the single `print` statement you had in `test.py` and replace it with this instead: 
 
 ```python
-me.msg("Hello World")
+me.msg("Hello World!")
 ```
 
-As you recall we used this from `@py` earlier - it echoed "Hello World" in-game. Save your file and `@reload` your server in-game - this makes sure Evennia sees the new version of your code. Try to import it from `@py` in the same way as earlier:
+As you recall we used this from `@py` earlier - it echoed "Hello World!" in-game. Save your file and `@reload` your server in-game - this makes sure Evennia sees the new version of your code. Try to import it from `@py` in the same way as earlier:
 
 ```python
 > @py import world.test
@@ -102,7 +102,7 @@ No go - this time you get an error!
 
 ```python
 File "./world/test.py", line 1, in <module>
-    me.msg("Hello world")
+    me.msg("Hello world!")
 NameError: name 'me' is not defined
 ```
 
@@ -110,7 +110,7 @@ This is called a *traceback*. Python's errors are very friendly and will most of
 
 1. An error of type `NameError` is the problem ...
 2. ... more specifically it is due to the variable `me` not being defined.
-3. This happened on the line `me.msg("Hellow world")` ...
+3. This happened on the line `me.msg("Hello world!")` ...
 4.  ... which is on line `1` of the file `./world/test.py`.
 
 In our case the traceback is short. There may be many more lines above it, tracking just how different modules called each other until it got to the faulty line. That can sometimes be useful information, but reading from the bottom is always a good start.
