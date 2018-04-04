@@ -15,6 +15,8 @@ In the first part of the tutorial we did things like
 > @py me.msg("Hello World!")
 ```
 
+To learn about functions and imports we also passed that `me` on to a function `hello_world` in another module.
+
 Let's learn some more about this `me` thing we are passing around all over the place. In the following we assume that we named our superuser Character "Christine". 
 
 ```python
