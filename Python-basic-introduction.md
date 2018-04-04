@@ -92,7 +92,7 @@ Next, erase the single `print` statement you had in `test.py` and replace it wit
 me.msg("Hello World")
 ```
 
-Save the file. As you recall we tried this from `@py` earlier = it echoed "Hello World" in-game. Save your file and `@reload` your server in-game - this makes sure Evennia sees the new version of your code. Try to import it from `@py` in the same way as earlier:
+As you recall we used this from `@py` earlier - it echoed "Hello World" in-game. Save your file and `@reload` your server in-game - this makes sure Evennia sees the new version of your code. Try to import it from `@py` in the same way as earlier:
 
 ```python
 > @py import world.test
