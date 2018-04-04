@@ -56,7 +56,7 @@ You can try printing other things. Also try to include `|r` at the start of your
 
 ### Importing modules
 
-Keep your game running, then open a text editor of your choice. If your game folder is called `mygame`, create a new text file `test.py` in the subfolder `mygame/world`. This is how it should look: 
+Keep your game running, then open a text editor of your choice. If your game folder is called `mygame`, create a new text file `test.py` in the subfolder `mygame/world`. This is how the file structure should look: 
 
 ```
 mygame/ 
