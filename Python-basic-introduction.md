@@ -86,13 +86,13 @@ We'll get back to importing code in the second part of this tutorial. For now, l
 
 ### Parsing Python errors
 
-Next, erase the `print` statement you had in `test.py` and replace it with this instead: 
+Next, erase the single `print` statement you had in `test.py` and replace it with this instead: 
 
 ```python
 me.msg("Hello World")
 ```
 
-As you recall remember we tried this from `@py` earlier, it echoed "Hello World" in-game. Save your file and `@reload` your server in-game - this makes sure Evennia sees the new version of your code. Try to import it from `@py` in the same way as earlier:
+Save the file. As you recall we tried this from `@py` earlier = it echoed "Hello World" in-game. Save your file and `@reload` your server in-game - this makes sure Evennia sees the new version of your code. Try to import it from `@py` in the same way as earlier:
 
 ```python
 > @py import world.test
