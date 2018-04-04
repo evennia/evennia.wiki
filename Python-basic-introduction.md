@@ -64,7 +64,7 @@ mygame/
         test.py
 ```
 
-For now, only add one line to this file: 
+For now, only add one line to `test.py`: 
 
 ```python
 print("Hello World!")
@@ -76,11 +76,13 @@ Don't forget to save the file. A file with the ending `.py` is referred to as a 
 > @py import world.test
 ```
 
-When you import the module, the top "level" of it will execute. In this case, it will print "Hello World" to the console window. 
+Think of the period `.` as replacing `/` (or `\` for Windows) in your path. The `.py` ending of `test.py` is never included in this "Python-path", but only files with that ending can be imported this way. Where is `mygame` in that Python-path? The answer is that Evennia has already told Python that your `mygame` folder is a good place to look for imports. So we don't include `mygame` in the path - Evennia handles this for us.
 
-Evennia has already told Python that your `mygame` folder is a good place to look for imports. So we don't include `mygame` in the path - Evennia handles this for us. We specify `world.test` which causes Python to look in the `mygame/world` folder where it finds the `test.py` module (you never include the module's `.py` file ending in the path when importing). 
+When you import the module, the top "level" of it will execute. In this case, it will immediately print "Hello World" to the console window. 
 
 > If you look in the folder you'll also often find new files ending with `.pyc`. These are compiled Python binaries that Python auto-creates when running code. Just ignore them, you should never edit those anyway.
+
+We'll get back to importing code in the second part of this tutorial. For now, let's press on. 
 
 ### Parsing Python errors
 
