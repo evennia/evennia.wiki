@@ -84,7 +84,7 @@ class TestObject(EvenniaTest):
     def test_object_search(self):
         # char1 and char2 are both created in room1
         self.assertEqual(self.char1.search(self.char2.key), self.char2)
-        self.assertEqual(self.char1.search(self.char1.location.key), char1.location)
+        self.assertEqual(self.char1.search(self.char1.location.key), self.char1.location)
         # ...
 ```
 
