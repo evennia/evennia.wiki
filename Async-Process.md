@@ -29,7 +29,7 @@ When delays do become noticeable and you don't care in which order the command a
 Where `function` will be called asynchronously with `*args` and `**kwargs`. Example: 
 
 ```python
-    from evevnnia import utils
+    from evennia import utils
     print "before call ..."
     utils.run_async(long_running_function)
     print "after call ..."
@@ -63,8 +63,7 @@ A complication with using asynchronous calls is what to do with the result from 
 An example of making an asynchronous call from inside a [Command](Commands) definition:
 
 ```python
-    from ev import utils
-    from game.gamesrc.commands.basecommand import Command
+    from evennia import utils, Command
         
     class CmdAsync(Command):
     
@@ -88,66 +87,27 @@ An example of making an asynchronous call from inside a [Command](Commands) defi
 
 That's it - from here on we can forget about `long_running_function` and go on with what else need to be done. *Whenever* it finishes, the `at_return` function will be called and the final value will pop up for us to see. If not we will see an error message. 
 
-## Process Pool
-
-> Note: The Process pool is currently not available nor supported, so the following section should be ignored. An old and incompatible version of the procpool can be found in the [evennia/procpool](https://github.com/evennia/procpool) repository if you are interested. 
-
-The `ProcPool` is an Evennia subsystem that launches a pool of processes based on the [ampoule](https://launchpad.net/ampoule) package (included with Evennia). When active, `run_async` will use this pool to offload its commands. `ProcPool` is deactivated by default, it can be turned on with `settings.PROCPOOL_ENABLED`. *It should be noted that the default SQLite3 database is not suitable for for multiprocess operation. So if you use `ProcPool` you should consider switching to another database such as MySQL or PostgreSQL.* 
-
-The Process Pool makes several additional options available to `run_async`. The following keyword arguments make sense when `ProcPool` is active:
-
-- `use_thread` - this force-reverts back to thread operation (as above). It effectively deactivates all additional features `ProcPool` offers.
-- `proc_timeout` - this enforces a timeout for the running process in seconds; after this time the process will be killed.
-- `at_return`, `at_err` - these work the same as above.
-
-In addition to feeding a single callable to `run_async`, the first argument may also be a source string. This is a piece of python source code that will be executed in a subprocess via `ProcPool`. Any extra keyword arguments to `run_async` that are not one of the reserved ones will be used to specify what will be available in the execution environment.
-
-There is one special variable used in the remote execution: `_return`.  This is a function, and all data fed to `_return` will be returned from the execution environment and appear as input to your `at_return` callback (if it is defined). You can call `_return` multiple times in your code - the return value will then be a list. 
-
-Example:
-
-```python
-    from src.utils.utils import run_async
-    
-    source = """
-    from time import sleep
-    sleep(5) # sleep five secs
-    val = testvar + 5
-    _return(val)
-    _return(val + 5)
-    """
-    
-    # we assume myobj is a character retrieved earlier
-    # these callbacks will just print results/errors
-    def callback(ret):
-        myobj.msg(ret)
-    def errback(err):
-        myobj.msg(err)
-    testvar = 3
-    
-    # run async
-    run_async(source, at_return=callback, at_err=errback, testvar=testvar)
-    
-    # this will return '[8, 13]'
-```
-
-You can also test the async mechanism from in-game using the `@py` command:
-
-     @py from src.utils.utils import run_async;run_async("_return(1+2)",at_return=self.msg)
-
-Note: The code execution runs without any security checks, so it should not be available to unprivileged users. Try `contrib.evlang.evlang.limited_exec` for running a more restricted version of Python for untrusted users. This will use `run_async` under the hood.
-
 ## delay
 
 The `delay` function is a much simpler sibling to `run_async`. It is in fact just a way to delay the execution of a command until a future time. This is equivalent to something like `time.sleep()` except delay is asynchronous while `sleep` would lock the entire server for the duration of the sleep.
 
 ```python
+     from evennia.utils import delay
+
+     # [...]
+     # e.g. inside a Command, where `self.caller` is available
      def callback(obj):
         obj.msg("Returning!")
-     delay(10, caller, callback=callback)
+     delay(10, callback, self.caller)
 ```
 
 This will delay the execution of the callback for 10 seconds. This function is explored much more in the [Command Duration Tutorial](Command-Duration).  
+
+You can also try the following snippet just see how it works:
+
+    @py from evennia.utils import delay; delay(10, lambda who: who.msg("Test!"), self)
+
+Wait 10 seconds and 'Test!' should be echoed back to you.
 
 ## Assorted notes
 
