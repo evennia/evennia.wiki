@@ -50,7 +50,7 @@ EvMenu(caller, menu_data,
  - `nodetext_formatter` (callable) - this is used to format the main text (only) of each node. 
  - `options_formatter` (callable) - this is used to format how node options are displayed
  - `node_formatter` (callable) - this formats the entire node, possibly after first being processed by the other formatters. Commonly used to put a frame around the node and similar. 
- - `input_parser` (callable) - this is parsing the input from the user in respect to the node currently active and to respond correctly. Changing this can change the entire functionality of EvMenu. It's not usually needed to modify. 
+ - `input_parser` (callable) - this is parsing the input from the user in respect to the node currently active and to respond correctly. Changing this can change the entire functionality of EvMenu. This doesn't usually need to be modified. 
  - `persistent` (bool) - if `True`, the menu will survive a reload (so the user will not be kicked out by the reload - make sure they can exit on their own!) 
  - All other keyword arguments will be available as initial data for the nodes. They will be available in all nodes as properties on `caller.ndb._menutree` (see below). These will also survive a `@reload` if the menu is `persistent`.
 
