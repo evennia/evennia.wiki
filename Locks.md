@@ -68,7 +68,7 @@ Below are the access_types checked by the default commandset.
  - `cmd` - this defines who may call this command at all.
 - [Objects](Objects):
  - `control` - who is the "owner" of the object. Can set locks, delete it etc. Defaults to the creator of the object.
- - `call` - who may call object-commands on this object.
+ - `call` - who may call Object-commands stored on this Object except for the Object itself. By default, Objects share their Commands with anyone in the same location (e.g. so you can 'press' a `Button` object in the room). For Characters and Mobs (who likely only use those Commands for themselves and don't want to share them) this should usually be turned off completely, using something like `call:false()`. 
  - `examine` - who may examine this object's properties.
  - `delete` - who may delete the object.
  - `edit` - who may edit properties and attributes of the object.
