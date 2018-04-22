@@ -167,6 +167,29 @@ class TestMyModel(EvenniaTest):
 
 Having an extensive tests suite is very important for avoiding code degradation as Evennia is developed. Only a small fraction of the Evennia codebase is covered by test suites at this point. Writing new tests is not hard, it's more a matter of finding the time to do so. So adding new tests is really an area where everyone can contribute, also with only limited Python skills. 
 
+### A note on making the test runner faster
+
+If you have custom models with a large number of migrations, creating the test database can take a very long time. If you don't require migrations to run for your tests, you can disable them with the django-test-without-migrations package. To install it, simply:
+
+```
+$ pip install django-test-without-migrations
+```
+
+Then add it to your `INSTALLED_APPS` in your `server.conf.settings.py`:
+
+```python
+INSTALLED_APPS = (
+    # ...
+    'test_without_migrations',
+)
+```
+
+After doing so, you can then run tests without migrations by adding the `--nomigrations` argument:
+
+```
+evennia test --settings settings.py --nomigrations .
+```
+
 ## Testing for Game development (mini-tutorial)
 
 Unit testing can be of paramount importance to game developers. When starting with a new game, it is recommended to look into unit testing as soon as possible; an already huge game is much harder to write tests for.  The benefits of testing a game aren't different from the ones regarding library testing.  For example it is easy to introduce bugs that affect previously working code. Testing is there to ensure your project behaves the way it should and continue to do so.
