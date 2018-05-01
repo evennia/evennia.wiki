@@ -403,7 +403,7 @@ def test_set_node(caller):
 
     (check it with examine after quitting the menu).
 
-    This node's has only one option, and one of its key aliases is the
+    This node has only one option, and one of its key aliases is the
     string "_default", meaning it will catch any input, in this case
     to return to the main menu.  So you can e.g. press <return> to go
     back now.
