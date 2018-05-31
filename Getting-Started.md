@@ -66,7 +66,7 @@ sudo apt-get update
 sudo apt-get install python python-dev git python-pip python-virtualenv gcc
 ```
 
-You should make sure to *not* be `root` after this step, running as `root` is a security risk. If your Linux distro defaults to Python3 you need to install Python2.7+ explicitly (Evennia does not support Python3 at this time). Next create a folder where you want to do all your Evennia development and start a [virtualenv](http://www.pythonforbeginners.com/basics/how-to-use-python-virtualenv/) inside: 
+You should make sure to *not* be `root` after this step, running as `root` is a security risk. If your Linux distro defaults to Python3 (check with `python -V`) you need to install Python2.7+ explicitly (Evennia does not support Python3 at this time). Next create a folder where you want to do all your Evennia development and start a [virtualenv](http://www.pythonforbeginners.com/basics/how-to-use-python-virtualenv/) inside: 
 
 ```
 mkdir muddev
