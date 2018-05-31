@@ -62,6 +62,7 @@ If you run into any issues during the installation and first start, please check
 For Debian-derived systems (like Ubuntu, Mint etc), start a terminal and install the [dependencies](#requirements):
 
 ```
+sudo apt-get update
 sudo apt-get install python python-dev git python-pip python-virtualenv gcc
 ```
 
