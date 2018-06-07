@@ -49,7 +49,7 @@ The `.db` and `.ndb` properties are very convenient but if you don't know the na
 
 The handlers have normal access methods that allow you to manage and retrieve `Attributes` and `NAttributes`:
 
-- `has(...)` - this checks if the object has an Attribute with this key. This is equivalent to doing `obj.db.key`.
+- `has('attrname')` - this checks if the object has an Attribute with this key. This is equivalent to doing `obj.db.attrname`.
 - `get(...)` - this retrieves the given Attribute. Normally the `value` property of the Attribute is returned, but the method takes keywords for returning the Attribute object itself. By supplying an `accessing_object` to the call one can also make sure to check permissions before modifying anything.
 - `add(...)` - this adds a new Attribute to the object. An optional [lockstring](Locks) can be supplied here to restrict future access and also the call itself may be checked against locks.
 - `remove(...)` - Remove the given Attribute. This can optionally be made to check for permission before performing the deletion.  - `clear(...)`  - removes all Attributes from object.
