@@ -40,7 +40,7 @@ GAME_DIRECTORY_LISTING = {
 }
 ```
 
-When running, an external user should be able to connect with a telnet client to host `198.51.100.0` and port `4000` and use a web browser to connect to `http://203.0.113.0:4001` (in this example `http:mymudgame.com:4001` also appears to be set up to point to that IP). If connecting does not work, try turning off the `_INTERFACES` optional security settings first. If that still doesn't work, examine your firewall. 
+When running, an external user should be able to connect with a telnet client to host `203.0.113.0` and port `4000` and use a web browser to connect to `http://203.0.113.0:4001` (in this example `http:mymudgame.com:4001` is apparently also set up to point to that IP). If connecting does not work, try turning off the `*_INTERFACES` optional security settings first. If that still doesn't work, examine your firewall. 
 
 Read on for a description of the settings.
 
