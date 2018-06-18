@@ -6,7 +6,7 @@ Evennia development can be made also without any internet connection (except to 
 
 By default Evennia will only allow connections from your own computer (`localhost`, the IP address `127.168.0.1`). To make it available to the outside world you need to make some changes to your [settings file](https://github.com/evennia/evennia/wiki/Server-Conf#settings-file). To have Evennia recognize changed port settings you have to do a full stop of the server (not just a reload), via `evennia stop` before starting again.
 
-Below is an example of a new section added to the settings. For a common setup, Evennia will require access to five computer ports, of which three (only) should be open to the outside world. 
+Below is an example of a new section added to the settings. For a common setup, Evennia will require access to five computer ports, of which three (only) should be open to the outside world. You can search on Google for "myip" to see the current outwards-visible IP address of your machine. Below we assume that address is `203.0.113.0`. 
 
 ```python
 # in mygame/server/conf/settings.py
@@ -20,15 +20,17 @@ WEBSOCKET_CLIENT_PORT = 4005
 WEBSERVER_PORTS = [(4001, 4002)]
 AMP_PORT = 4006
 
-# security measures (optional)
+# Optional - security measures 
+# (don't set these before you know things work without them)
 TELNET_INTERFACES = ['203.0.113.0']
 WEBSOCKET_CLIENT_INTERFACE = '203.0.113.0'
 ALLOWED_HOSTS = [".mymudgame.com"]
 
-# uncomment to take server offline
+# uncomment when you want to take server offline later
 # LOCKDOWN_MODE = True
 
-# Register with game index (see games.evennia.com for first setup)
+# Optional - register with Evennia game index 
+# (see games.evennia.com for first setup)
 GAME_DIRECTORY_LISTING = {
     'game_status': 'pre-alpha',
     'game_website': 'http://mymudgame.com:4002',
@@ -40,7 +42,7 @@ GAME_DIRECTORY_LISTING = {
 }
 ```
 
-When running, an external user should be able to connect with a telnet client to host `203.0.113.0` and port `4000` and use a web browser to connect to `http://203.0.113.0:4001` (in this example `http:mymudgame.com:4001` is apparently also set up to point to that IP). If connecting does not work, try turning off the `*_INTERFACES` optional security settings first. If that still doesn't work, examine your firewall. 
+When the server is running, an external user should be able to connect with a telnet client to host `203.0.113.0` and port `4000` and use a web browser to connect to `http://203.0.113.0:4001` (in this example `http:mymudgame.com:4001` is apparently also set up to point to that IP). If connecting does not work, try turning off the `*_INTERFACES` optional security settings first. If that still doesn't work, examine your firewall. Also, if you use your own router, the outward-facing IP will be that of the router, not of your computer (which sits "behind" said router). If you can't connect, try wiring your computer directly to the internet and see if that works - in that case you need to setup your router to pass the traffic through (how to do that depends on your router). 
 
 Read on for a description of the settings.
 
