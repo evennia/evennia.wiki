@@ -2,11 +2,30 @@
 
 Evennia development can be made also without any internet connection (except to download updates). At some point however, you are likely to want to make your game visible online, either as part of making it public or to allow other developers or beta testers access to it. 
 
-## Settings for allowing external connections
+## Connecting from the outside
 
-By default Evennia will only allow connections from your own computer (`localhost`, the IP address `127.168.0.1`). To make it available to the outside world you need to make some changes to your [settings file](https://github.com/evennia/evennia/wiki/Server-Conf#settings-file). To have Evennia recognize changed port settings you have to do a full stop of the server (not just a reload), via `evennia stop` before starting again.
+It's actually very easy to get Evennia itself online if you just want to try hosting it on your own computer (other hosting solutions are discussed later). The problems are usually with the security measures of your own computer and network that blocks this from happening. 
 
-Below is an example of a new section added to the settings. For a common setup, Evennia will require access to five computer ports, of which three (only) should be open to the outside world. You can search on Google for "myip" to see the current outwards-visible IP address of your machine. Below we assume that address is `203.0.113.0`. 
+Out of the box, Evennia uses three ports for outward communication. If your computer has a firewall, these should be open for in/out communication (and only these, other ports used by Evennia are internal to your computer only). 
+ - `4000`, telnet, for traditional mud clients
+ - `4001`, HTTP for the website)
+ - `4005`, websocket, for the web client
+
+Evennia will by default accept incoming connections on all interfaces (`0.0.0.0`) so in principle anyone knowing the ports to use and has the IP address to your machine should be able to connect to your game. To get your current internet-facing IP-address, google for "my ip" or use any of the countless online services that shows this. 
+
+ - Let's say your outward-facing IP is `203.0.113.0`.
+ - First, start the server and make sure you can connect with your web browser to `http://localhost:4001` or, alternatively, `http:127.0.0.1:4001` which is the same thing. You should get your Evennia web site and be able to play the game in the web client. Also check so that you can connect with a mud client to host `localhost`, port `4000` or host `127.0.0.1`, port `4000`.  
+ - Next try your outward-facing IP by opening `http://203.0.113.0:4001`. If this works, that's it!  
+ - However, most likely that will *not* work. This could be because your firewall blocks those ports (it's also common to block telnet overall). You need to open the outward-facing ports to in/out communication. See the manual/instructions for your firewall software on how to do this.
+ - A common problem is also because because you are using a hardware router (e.g. a wifi router). The router sits 'between' your computer and the internet. So the IP you find with Google is the *router's* IP, not that of your computer. To resolve this you need to configure your router to pass data it gets on its ports onto the right ports of your computer. Again, how to do this depends on the router; look for "Port forwarding" or maybe "Virtual server". If that doesn't work, try temporarily bypassing your router and connect your computer directly to the wire (you'll need to check for your IP again). If that works, you know the problem is the router. 
+
+> Note: If you need to reconfigure a router, the router's outgoing ports do *not* have to have to have the same numbers as evennia's outgoing ports! For example, you might want to connect evennia's outgoing port 4001 to an outgoing router port 80 - this is the port HTTP requests use and web browsers automatically look for - if you do dhat you could go to `http://203.0.113.0` without having to add the port at the end (`:80` is assumed).  This would collide with any other web services you are running through this router though.
+
+### Settings example
+
+You can connect Evennia to the internet without any changes to your settings. The default settings are easy to use but are not necessarily the safest. You can customize your online presence in your [settings file](https://github.com/evennia/evennia/wiki/Server-Conf#settings-file). To have Evennia recognize changed port settings you have to do a full stop of the server (not just a reload), via `evennia stop` before starting again.
+
+Below is an example of a simple set of settings, mostly using the defaults. Evennia will require access to five computer ports, of which three (only) should be open to the outside world. Below we continue to assume that our server address is `203.0.113.0`. 
 
 ```python
 # in mygame/server/conf/settings.py
@@ -20,7 +39,7 @@ WEBSOCKET_CLIENT_PORT = 4005
 WEBSERVER_PORTS = [(4001, 4002)]
 AMP_PORT = 4006
 
-# Optional - security measures 
+# Optional - security measures limiting interface access
 # (don't set these before you know things work without them)
 TELNET_INTERFACES = ['203.0.113.0']
 WEBSOCKET_CLIENT_INTERFACE = '203.0.113.0'
@@ -42,9 +61,7 @@ GAME_DIRECTORY_LISTING = {
 }
 ```
 
-When the server is running, an external user should be able to connect with a telnet client to host `203.0.113.0` and port `4000` and use a web browser to connect to `http://203.0.113.0:4001` (in this example `http:mymudgame.com:4001` is apparently also set up to point to that IP). If connecting does not work, try turning off the `*_INTERFACES` optional security settings first. If that still doesn't work, examine your firewall. Also, if you use your own router, the outward-facing IP will be that of the router, not of your computer (which sits "behind" said router). If you can't connect, try wiring your computer directly to the internet and see if that works - in that case you need to setup your router to pass the traffic through (how to do that depends on your router). 
-
-Read on for a description of the settings.
+Read on for a description of the individual settings.
 
 ### Telnet
 
@@ -99,9 +116,7 @@ WEBSOCKET_CLIENT_URL = ""
 WEBSOCKET_CLIENT_PORT = 4005
 ```
 
-The websocket-based web client needs to be able to call back to the server, and these settings must be changed for it to find where to look. If it cannot find the server you will get an warning and the client will revert to the AJAX-based (much simpler) version of the client instead. 
-
-With these changes in place, the server should be ready to accept external connections. 
+The websocket-based web client needs to be able to call back to the server, and these settings must be changed for it to find where to look. If it cannot find the server you will get an warning in your browser's Console (in the dev tools of the browser), and the client will revert to the AJAX-based of the client instead, which tends to be slower. 
 
 ### Other ports
 
@@ -126,7 +141,7 @@ When you test things out and check configurations you may not want players to dr
 
 ### Registering with the Evennia game directory
 
-Once your game is online you should make sure to register it with the [Evennia Game Index](http://games.evennia.com/). Registering with the index will help drum up interest for your game and also shows people that Evennia is being used. It's a convenient place to reference your game from (if you don't have a fancy URL set up yet). You *don't* need to have a fully-fledged production game to go on the game index. If it's very rough just set the development status to "pre-alpha".
+Once your game is online you should make sure to register it with the [Evennia Game Index](http://games.evennia.com/). Registering with the index will help  people find your server, drum up interest for your game and also shows people that Evennia is being used. It's a convenient place to reference your game from (if you don't have a fancy URL set up yet). You *don't* need to have a fully-fledged production game to go on the game index. If it's very rough just set the development status to "pre-alpha".
 
 In the example settings snippet above is an example registry entry you can modify for your game. To activate the directory client you also need to add three lines to `mygame/server/conf/server_services_plugins.py`:
 
@@ -147,38 +162,30 @@ def start_plugin_services(server):
 
 Once that's in place, just restart your game. See the [EGI client documentation](https://github.com/evennia/evennia/tree/master/evennia/contrib/egi_client) for more info. 
 
+## Hosting locally or remotely?
 
+### Using your own computer as a server
 
-## Using your own computer as a server
-
-By far the simplest and probably cheapest option. Evennia will run on your own home computer. Moreover, since Evennia is its own web server, you don't need to install anything extra to have a website.
+What we showed above is by far the simplest and probably cheapest option: Run Evennia on your own home computer. Moreover, since Evennia is its own web server, you don't need to install anything extra to have a website.
 
 **Advantages**
 - Free (except for internet costs and the electrical bill).
 - Full control over the server and hardware (it sits right there!).
 - Easy to set up.
-- Also suitable for quick setups - e.g. to briefly show off results to your collaborators.
+- Suitable for quick setups - e.g. to briefly show off results to your collaborators.
 
 **Disadvantages**
 - You need a good internet connection, ideally without any upload/download limits/costs.
 - If you want to run a full game this way, your computer needs to always be on. It could be noisy, and as mentioned, the electrical bill must be considered.
 - No support or safety - if your house burns down, so will your game. Also, you are yourself responsible for doing regular backups.
-- Potentially not as easy if you don't know how open ports in your firewall or router.
+- Potentially not as easy if you don't know how to open ports in your firewall or router.
 - Home IP numbers are often dynamically allocated, so for permanent online time you need to set up a DNS to always re-point to the right place (see below).
 
-### Setting up your own machine as a server
+#### Setting up your own machine as a server
 
-Making Evennia available from your own machine is mainly a matter of configuring eventual firewalls to let Evennia's communication through. With Evennia running, note which outgoing ports it is using. Default ports are 4000 for telnet, 4001 for the website and port 4005 for the websocket-based client. Note that if the websocket port is not open, Evennia will fall back to the website port and use a less able version of the client. We assume the defaults below.
+[The first section](#connecting-from-the-outside) of this page describes how to do this and allow users to connect to the IP address of your machine/router. 
 
-1. Go to http://www.whatismyip.com/ (or similar site). They should tell you which IP address you are connecting from, let's say it is `230.450.0.222`.
-1. In your web browser, go to `http://230.450.0.222:4001`, where the last `:4001` is the webclient port Evennia uses. If you see Evennia's website and can connect to the webclient - -congrats, you are almost there! Click on the webclient link. Next try to connect with a traditional MUD-client to the telnet port.
-1. Most likely your ports won't work straight off though. This is probably because you have a firewall blocking the ports we need. How to open the right ports in your software firewall is something you need to look up in the manual for your firewall. There could also be a hardware-router between your computer and the Internet - in that case the IP address we see "from the outside" is actually the router's IP, not that of your computer on your local network. The router has ports of its own that need to be opened.
- - If your computer's software firewall is blocking Evennia's outgoing ports, you need to open those ports in your firewall software. Please refer to the manual/helpfile for your firewall on how to do this. 
- - If you are (maybe in addition to a software firewall) using a hardware router/firewall, this has its own internet-facing IP and ports. Exactly how to configure it is again depending on brand and version. In principle you should look for something called "Port forwarding" or maybe "Virtual server". You want to route Evennia's outgoing ports 4000/4001/4005 from your computer to equivalent "router outgoing ports" that the world can see. The router's outgoing ports do *not* have to have to have the same port numbers as evennia's outgoing ports! For example, you might want to connect evennia's outgoing port 4001 to an outgoing router port 80 - this is the port HTTP requests use and web browsers automatically look for. If you use port 80 you won't have to specify the port number in the url of your browser. This would collide with any other web services you are running through this router though.
- - For some hardware routers you have to reboot the router for the firewall changes to to take effect. It's worth a try if your changes doesn't seem to come into effect.
-1. At this point you should be able to invite people to play your game on `http://230.450.0.222:4001` or via telnet to `230.450.0.222` on port `4000`.
-
-A complication with using a specific IP address like this is that your home IP might not remain the same. Many ISPs (Internet Service Providers) allocates a dynamic IP to you which could change at any time. When that happens, that IP you told people to go to will be worthless. Also, that long string of numbers is not very pretty, is it? It's hard to remember and not easy to use in marketing your game. What you need is to alias it to a more sensible domain name - an alias that follows you around also when the IP changes.
+A complication with using a specific IP address like this is that your home IP might not remain the same. Many ISPs (Internet Service Providers) allocates a *dynamic* IP to you which could change at any time. When that happens, that IP you told people to go to will be worthless. Also, that long string of numbers is not very pretty, is it? It's hard to remember and not easy to use in marketing your game. What you need is to alias it to a more sensible domain name - an alias that follows you around also when the IP changes.
 
 1. To set up a domain name alias, we recommend starting with a free domain name from [FreeDNS](http://freedns.afraid.org/). Once you register there (it's free) you have access to tens of thousands domain names that people have "donated" to allow you to use for your own sub domain. For example, `strangled.net` is one of those available domains. So tying our IP address to `strangled.net` using the subdomain `evennia` would mean that one could henceforth direct people to `http://evennia.strangled.net:4001` for their gaming needs - far easier to remember!
 1. So how do we make this new, nice domain name follow us also if our IP changes? For this we need to set up a little program on our computer. It will check whenever our ISP decides to change our IP and tell FreeDNS that. There are many alternatives to be found from FreeDNS:s homepage, one that works on multiple platforms is [inadyn](http://www.inatech.eu/inadyn/). Get it from their page or, in Linux, through something like `apt-get install inadyn`.
@@ -189,7 +196,7 @@ A complication with using a specific IP address like this is that your home IP m
 
  where `<my.domain>` would be `evennia.strangled.net` and `<hash>` the string of numbers we copied from FreeDNS. The `&` means we run in the background (might not  be valid in other operating systems). `inadyn` will henceforth check for changes every 60 seconds. You should put the `inadyn` command string in a startup script somewhere so it kicks into gear whenever your computer starts. 
 
-## Remote hosting
+### Remote hosting
 
 Your normal "web hotel" will probably not be enough to run Evennia. A web hotel is normally aimed at a very specific usage - delivering web pages, at the most with some dynamic content. The "Python scripts" they refer to on their home pages are usually only intended to be CGI-like scripts launched by their webserver. Even if they allow you shell access (so you can install the Evennia dependencies in the first place), resource usage will likely be very restricted. Running a full-fledged game server like Evennia will probably be shunned upon or be outright impossible.  If you are unsure, contact your web hotel and ask about their policy on you running third-party servers that will want to open custom ports.
 
@@ -207,13 +214,13 @@ The options you probably need to look for are *shell account services*, *VPS:es*
 - Linux flavors might feel unfamiliar to users not used to ssh/PuTTy and the Linux command line.
 - You are probably sharing the server with many others, so you are not completely in charge. CPU usage might be limited. Also, if the server people decides to take the server down for maintenance, you have no choice but to sit it out (but you'll hopefully be warned ahead of time).
 
-### Installing Evennia on a remote server
+#### Installing Evennia on a remote server
 
-Firstly, consider using [docker](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker) to deploy your game to the remote server; it will likely ease installation and deployment (although it also means you need to learn a little about how docker images work). 
+Firstly, if you are familiar with server infrastructure, consider using [Docker](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker) to deploy your game to the remote server; it will likely ease installation and deployment. Docker images may be a little confusing if you are completely new to them though.
 
-If not using docker, and assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting-Started) instructions normally. You only need Python and GIT pre-installed; these should both be available on any servers (if not you should be able to easily ask for them to be installed). On a VPS or Cloud service you can install them yourself as needed. 
+If not using docker, and assuming you know how to connect to your account over ssh/PuTTy, you should be able to follow the [Getting Started](Getting-Started) instructions normally. You only need Python and GIT pre-installed; these should both be available on any servers (if not you should be able to easily ask for them to be installed). On a VPS or Cloud service you can install them yourself as needed. 
 
-If `virtualenv` is not available and you can't get it, you can download it (it's just a single file) from [the virtualenv pypi](https://pypi.python.org/pypi/virtualenv). Using `virtualenv` you can install everything without actually needing to have further `root` access. Ports might be an issue, so make sure you know which ports are available to use. 
+If `virtualenv` is not available and you can't get it, you can download it (it's just a single file) from [the virtualenv pypi](https://pypi.python.org/pypi/virtualenv). Using `virtualenv` you can install everything without actually needing to have further `root` access. Ports might be an issue, so make sure you know which ports are available to use and reconfigure Evennia accordingly. 
 
 ### Hosting options
 
