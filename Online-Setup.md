@@ -11,7 +11,7 @@ Out of the box, Evennia uses three ports for outward communication. If your comp
  - `4001`, HTTP for the website)
  - `4005`, websocket, for the web client
 
-Evennia will by default accept incoming connections on all interfaces (`0.0.0.0`) so in principle anyone knowing the ports to use and has the IP address to your machine should be able to connect to your game. To get your current internet-facing IP-address, google for "my ip" or use any of the countless online services that shows this. 
+Evennia will by default accept incoming connections on all interfaces (`0.0.0.0`) so in principle anyone knowing the ports to use and has the IP address to your machine should be able to connect to your game. To get your current internet-facing IP-address, [google for "my ip"](https://www.google.se/search?q=my+ip) or use any of the countless online services that shows this. 
 
  - Let's say your outward-facing IP is `203.0.113.0`.
  - First, start the server and make sure you can connect with your web browser to `http://localhost:4001` or, alternatively, `http:127.0.0.1:4001` which is the same thing. You should get your Evennia web site and be able to play the game in the web client. Also check so that you can connect with a mud client to host `localhost`, port `4000` or host `127.0.0.1`, port `4000`.  
