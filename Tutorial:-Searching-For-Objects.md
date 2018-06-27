@@ -97,7 +97,12 @@ Annotations can interfere with previously set filters, so it is necessary in thi
 
 What if we wanted to compare two attributes against one another in a query? For example, what if instead of having 5 or more objects, we only wanted objects that had more objects in inventory than they had tags?
 ```python
-result = Room.objects.annotate(num_objects=Count('locations_set'), num_tags=Count('db_tags')).filter(num_objects__gt=F('num_tags'))
+from django.db.models import Count, F
+from typeclasses.rooms import Room
+
+result = (Room.objects.annotate(num_objects=Count('locations_set'), 
+                                num_tags=Count('db_tags'))
+                      .filter(num_objects__gt=F('num_tags')))
 ```
 
 ### Grouping By and Values
