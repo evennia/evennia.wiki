@@ -107,8 +107,8 @@ Suppose you used tags to mark someone as belonging to some sort of organization,
 result = (Character.objects.filter(db_typeclass_path="typeclasses.characters.Character",
                                    db_tags__db_category="organization")
                            .values_list('db_tags__db_key')
-                           .annotate(cnt=Count('id')))
-                           .order_by('-cnt')
+                           .annotate(cnt=Count('id'))
+                           .order_by('-cnt'))
 ```
 The result queryset will be a list of tuples ordered in descending order by the number of matches, in a format like the following:
 ```
