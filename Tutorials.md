@@ -75,6 +75,7 @@ _Design various game systems and achieve particular effects._
 - [Tutorial: Handling virtual time in your game](Gametime-Tutorial)
 - [Tutorial: Setting up a coordinate system for rooms](Coordinates)
 - [Tutorial: Adding unit tests to your game project](https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial)
+- [Tutorial: Searching the database](https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects)
 
 ### Contrib
 
