@@ -100,4 +100,17 @@ What if we wanted to compare two attributes against one another in a query? For 
 result = Room.objects.annotate(num_objects=Count('locations_set'), num_tags=Count('db_tags')).filter(num_objects__gt=F('num_tags'))
 ```
 
-*to be continued*
+### Grouping By and Values
+Suppose you used tags to mark someone as belonging to some sort of organization, and you wanted to retrieve the numbers of members of every organization, all at once, for a table display. That's where annotations and the `.values_list` queryset method come in. Values/Values Lists are an alternate way of returning a queryset - instead of objects, you get a list of dicts or tuples that hold values about the matches. It also allows you a way to 'group up' queries for returning information. For example, to get a display about each tag per Character and the names of the tag:
+
+```python
+result = (Character.objects.filter(db_typeclass_path="typeclasses.characters.Character",
+                                   db_tags__db_category="organization")
+                           .values_list('db_tags__db_key')
+                           .annotate(cnt=Count('id')))
+                           .order_by('-cnt')
+```
+The result queryset will be a list of tuples ordered in descending order by the number of matches, in a format like the following:
+```
+[('Griatch Fanclub', 3872), ("Chainsol's Ainneve Testers", 2076), ("Blaufeuer's Whitespace Fixers", 1903),
+ ("Volund's Bikeshed Design Crew", 1764), ("Tehom's Misanthropes", 1)]
