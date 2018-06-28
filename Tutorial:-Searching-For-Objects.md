@@ -31,10 +31,10 @@ class CmdPoke(default_cmds.MuxCommand):
 
     def func(self):
         """Executes poke command"""
-        target = self.caller.search(self.args)  # calls the search method on the caller character
-        if not target:  # a 'falsy' value will evaluate to False for 'if' checks
-            # we didn't find anyone, but search has already let the caller know. 
-            # We'll just return, since we're done
+        target = self.caller.search(self.args)  #
+        if not target:  
+            # we didn't find anyone, but search has already let the 
+            # caller know. We'll just return, since we're done
             return
         # we found a target! we'll do stuff to them.
         target.msg("You have been poked by %s." % self.caller)
@@ -62,8 +62,10 @@ class CmdListHangouts(default_cmds.MuxCommand):
 
     def func(self):
         """Executes 'hangouts' command"""
-        hangouts = search_tag(key="hangout", category="location tags")
-        self.caller.msg("Hangouts available: %s" % ", ".join(str(ob) for ob in hangouts))
+        hangouts = search_tag(key="hangout", 
+                              category="location tags")        
+        self.caller.msg("Hangouts available: {}".format(
+                        ", ".join(str(ob) for ob in hangouts)))
 ```
 
 This uses the `search_tag` function to find all objects previously tagged with [Tags](Tags) "hangout" and with category "location tags". 
@@ -101,12 +103,14 @@ Evaluated querysets can either contain objects such as Character objects, or lis
     from typeclasses.accounts import Account
 
 queryset = Account.objects.filter(username__contains='a')
+
 ```
 
 The `filter` method of a manager takes arguments that allow you to define the query, and you can continue to refine the query by calling additional methods until you evaluate the queryset, causing the query to be executed and return a result. For example, if you have the result above, you could, without causing the queryset to be evaluated yet, get rid of matches that contain the letter 'e by doing this:
 
 ```python
 queryset = result.exclude(username__contains='e')
+
 ```
 
 > You could also have chained `.exclude` directly to the end of the previous line. 
@@ -122,73 +126,102 @@ for account in queryset:
 accounts = queryset[:4]  # get first four matches
 account = queryset[0]  # get first match
 # etc
+
 ```
 
 Although `Character`s, `Exit`s, `Room`s, and other children of `DefaultObject` all shares the same underlying database table, Evennia provides a shortcut to do more specific queries only for those typeclasses. For example, to find only `Character`s whose names start with 'A', you might do: 
 
 ```python
-Character.objects.filter(db_key__startswith="A")`. 
+Character.objects.filter(db_key__startswith="A")
+
 ```
 
-If you pass more than one keyword argument, the query is an AND relationship where all those things must be true for the objects it returns. For example, if we want to also limit that search to characters with the lycanthrope tag, we might do:
+If you pass more than one keyword argument, the query becomes an `AND` relationship. For example, if we want to find characters whose names start with "A" *and* are also werewolves (have the `lycanthrope` tag), we might do:
 
 ```python
-queryset = Character.objects.filter(db_key__startswith="A", db_tags__db_key="Lycanthrope")`
+queryset = Character.objects.filter(db_key__startswith="A", db_tags__db_key="lycanthrope")`
 ```
 
-That will return all Characters with the Lycanthrope tag whose key starts with the letter A. To exclude those in rooms tagged as hangouts, we might tack on an `.exclude` as before 
+To exclude lycanthropes currently in rooms tagged as hangouts, we might tack on an `.exclude` as before:
 
 ```python
 queryset = quersyet.exclude(db_location__db_tags__db_key="hangout")`.
 ```
 
-Note the syntax of the keywords in building the queryset. Above `db_location` is the name of the database field sitting on (in this case) the `Character` (Object). Double underscore `__` is similar to the dot-notation in normal Python (but dots are not allowed in keyword names). So the instruction `db_location__db_tags__db_key="hangout"` should be read as such:
+Note the syntax of the keywords in building the queryset. For example, `db_location` is the name of the database field sitting on (in this case) the `Character` (Object). Double underscore `__` works like dot-notation in normal Python (it's used since dots are not allowed in keyword names). So the instruction `db_location__db_tags__db_key="hangout"` should be read as such:
 
 1. "On the `Character` object ... (this comes from us building this queryset using the `Character.objects` manager) 
 2. ... get the value of the `db_location` field ... (this references a Room object, normally)
 3. ... on that location, get the value of the `db_tags` field ... (this is a many-to-many field that can be treated like an object for this purpose. It references all tags on the location)
-4. ... through the `db_tag` manager, find all Tags having a field `db_key` set to the value "hangout".
+4. ... through the `db_tag` manager, find all Tags having a field `db_key` set to the value "hangout"."
 
-This may seem a little complex at first, but this syntax will work the same for all queries. Just remember that all *database-fields* in Evennia are prefaced with `db_`. So even though you can reference the name of an object as `char.key`, the database field of `.key` is actually called `db_key` for the purpose of building a query. 
+This may seem a little complex at first, but this syntax will work the same for all queries. Just remember that all *database-fields* in Evennia are prefaced with `db_`. So even though Evennia is nice enough to alias the `db_key` field so you can normally just do `char.key` to get a character's name, the database field is actually called `db_key` and the real name must be used for the purpose of building a query. 
 
-> Don't confuse database fields with Attributes you set via `obj.db.attr = 'foo'`. Attributes are custom database entities which you can get to manually through the `db_attributes` many-to-many field in the same way as `db_tags` above. 
+> Don't confuse database fields with [Attributes](Attributes) you set via `obj.db.attr = 'foo'` or `obj.attributes.add()`. Attributes are custom database entities *linked* to an object. They are not separate fields *on* that object like `db_key` or `db_location` are. You can get attached Attributes manually through the `db_attributes` many-to-many field in the same way as `db_tags` above. 
 
 ### Complex queries
 
-But what if you want to have a query where something can be any of several requirements, and not have to satisfy all of them? Enter Django's Complex Query object, [Q](https://docs.djangoproject.com/en/1.11/topics/db/queries/#complex-lookups-with-q-objects). `Q()` objects take what would resembles a normal keyword query as its arguments, and then can be chained together with set operations: `|` for OR, `&` for AND, and preceded with `~` for NOT.
+What if you want to have a query with with `OR` conditions or negated requirements (`NOT`)? Enter Django's Complex Query object, [Q](https://docs.djangoproject.com/en/1.11/topics/db/queries/#complex-lookups-with-q-objects). `Q()` objects take a normal django keyword query as its arguments. The special thing is that these Q objects can then be chained together with set operations: `|` for OR, `&` for AND, and preceded with `~` for NOT to build a combined, complex query. 
 
-For example, in the Lycanthrope example we wanted it to have names that could start with any vowel, but not start with 'Ab'.
+In our original Lycanthrope example we wanted our werewolves to have names that could start with any vowel except for the specific beginning "ab".
 
 ```python
 from django.db.models import Q
 from typeclasses.characters import Character
 
 query = Q()
-for letter in ("aeiou"):
+for letter in ("aeiouy"):
     query |= Q(db_key__istartswith=letter)
 query &= ~Q(db_key__istartswith="ab")
 query = Character.objects.filter(query)
 
 list_of_lycanthropes = list(query)      
 ```
-In the above example, we construct our query our of several Q objects that each represent one part of the query. We iterate over the list of vowels, and add an OR condition to the query to check for starting with that letter. Afterwards, we add an AND condition that is negated with the `~` symbol, which shows that we require that any match cannot start with "ab". Note that we don't actually hit database until we convert the query to a list at the end (we didn't need to do that either, but could just have kept the query until we needed to do something with the matches).
 
-### Annotations and F objects
+In the above example, we construct our query our of several Q objects that each represent one part of the query. We iterate over the list of vowels, and add an `OR` condition to the query using `|=` (this is the same idea as using `+=` which may be more familiar). Each `OR` condition checks that the name starts with one of the valid vowels. Afterwards, we add (using `&=`) an `AND` condition that is negated with the `~` symbol. In other words we require that any match should *not* start with the string "ab". Note that we don't actually hit the database until we convert the query to a list at the end (we didn't need to do that either, but could just have kept the query until we needed to do something with the matches).
 
-What if we wanted to filter on some condition that isn't represented easily by a field they have, such as `db_key`, but by something we derive from relationships, like how many objects they have? While we could retrieve every object and then running it through a for loop or list comprehension to get matches, that means retrieving far more objects from a query, which makes the query more expensive. Additionally, in some contexts you must have the result as a queryset in order to use it in operations, such as in Django's admin interface when creating list filters.
+### Annotations and `F` objects
 
-Enter [F objects](https://docs.djangoproject.com/en/1.11/ref/models/expressions/#f-expressions) and annotations. F expressions allow you to do a query that looks at a value of each object in the database, while annotations allow you to calculate and attach a value to a query. So, for a simple example, let's see how we'd return all rooms that have 5 or more objects in them.
+What if we wanted to filter on some condition that isn't represented easily by a field on the object? Maybe we want to find rooms only containing five or more objects? 
+
+We *could* retrieve all interesting candidates and run them through a for-loop to get and count their `.content` properties. We'd then just return a list of only those objects with enough contents. It would look something like this (note: don't actually do this!):
+
+```python
+# probably not a good idea to do it this way
+
+from typeclasses.rooms import Room
+
+queryset = Room.objects.all()  # get all Rooms
+rooms = [room for room in queryset if len(room.contents) >= 5]
+
+```
+
+Once the number of rooms in your game increases, this could become quite expensive. Additionally, in some particular contexts, like when using the web features of Evennia, you must have the result as a queryset in order to use it in operations, such as in Django's admin interface when creating list filters.
+
+Enter [F objects](https://docs.djangoproject.com/en/1.11/ref/models/expressions/#f-expressions) and *annotations*. So-called F expressions allow you to do a query that looks at a value of each object in the database, while annotations allow you to calculate and attach a value to a query. So, let's do the same example as before directly in the database: 
 
 ```python
 from typeclasses.rooms import Room
 from django.db.models import Count
 
-result = Room.objects.annotate(num_objects=Count('locations_set')).filter(num_objects__gte=5, 
-                                                                          db_typeclass_path="typeclasses.rooms.Room")
-```
-Annotations can interfere with previously set filters, so it is necessary in this case to explicitly set the `db_typeclass_path` to be that for rooms.
+room_count = Room.objects.annotate(num_objects=Count('locations_set')
+queryset = room_count.filter(num_objects__gte=5, 
+                             db_typeclass_path="typeclasses.rooms.Room"))
 
-What if we wanted to compare two attributes against one another in a query? For example, what if instead of having 5 or more objects, we only wanted objects that had more objects in inventory than they had tags?
+rooms = (Room.objects.annotate(num_objects=Count('locations_set'))
+                     .filter(num_objects__gte=5, 
+                             db_typeclass_path="typeclasses.rooms.Room"))
+
+rooms = list(rooms)
+
+```
+Here we first create an annotation `num_objects` of type `Count`, which is a Django class. Note that use of `location_set` in that `Count`. The `*_set` is a back-reference automatically created by Django. In this case it allows you to find all objects that *has the current object as location*. Once we have those, they are counted. 
+Next we filter on this annotation, using the name `num_objects` as something we can filter for. We use `num_objects__gte=5` which means that `num_objects` should be greater than 5. This is a little harder to get one's head around but much more efficient than lopping over all objects in Python.
+
+> Annotations can interfere with previously set filters, so it is necessary in this case to explicitly set the `db_typeclass_path` to be that for rooms. This is normally not needed since we specify `Room.objects`.
+
+What if we wanted to compare two parameters against one another in a query? For example, what if instead of having 5 or more objects, we only wanted objects that had a bigger inventory than they had tags? Here an F-object comes in handy: 
+
 ```python
 from django.db.models import Count, F
 from typeclasses.rooms import Room
@@ -198,9 +231,11 @@ result = (Room.objects.annotate(num_objects=Count('locations_set'),
                       .filter(num_objects__gt=F('num_tags')))
 ```
 
+F-objects allows for wrapping an annotated structure on the right-hand-side of the expression. It will be evaluated on-the-fly as needed. 
+
 ### Grouping By and Values
 
-Suppose you used tags to mark someone as belonging to some sort of organization, and you wanted to retrieve the numbers of members of every organization, all at once, for a table display. That's where annotations and the `.values_list` queryset method come in. Values/Values Lists are an alternate way of returning a queryset - instead of objects, you get a list of dicts or tuples that hold values about the matches. It also allows you a way to 'group up' queries for returning information. For example, to get a display about each tag per Character and the names of the tag:
+Suppose you used tags to mark someone belonging an organization. Now you want to make a list and need to get the membership count of every organization all at once. That's where annotations and the `.values_list` queryset method come in. Values/Values Lists are an alternate way of returning a queryset - instead of objects, you get a list of dicts or tuples that hold selected properties from the the matches. It also allows you a way to 'group up' queries for returning information. For example, to get a display about each tag per Character and the names of the tag:
 
 ```python
 result = (Character.objects.filter(db_typeclass_path="typeclasses.characters.Character",
