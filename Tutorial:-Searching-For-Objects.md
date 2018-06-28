@@ -1,12 +1,25 @@
 [](Searching-For-Objects.)
 
-Say you have a [command](Commands), and you want it to do something to a target. You might be wondering how you retrieve that target in code, and that's where Evennia's search utilies come in. In the most common case, you'll often use the search method of the Character or Account typeclasses.
+You will often want to operate on a specific object in the database. For example when a player attacks a named target you'll need to find that target so it can be attacked. Or when a rain storm draws in you need to find all outdoor-rooms so you can show it raining in them. 
 
-## Searching By a Character
+## Getting objects inside another
+
+All in-game [Objects](Objects) have a `.contents` property that returns all objects 'inside' them (that is, all objects which has its `.location` property set to that object. This is a simple way to get everything in a room and is also faster since this lookup is cached and won't hit the database.
+
+- `roomobj.contents` returns a list of all objects inside `roomobj`. 
+- `obj.contents` same as for a room, except this usually represents the object's inventory 
+- `obj.location.contents` gets everything in `obj`'s location (including `obj` itself).
+- `roomobj.exits` returns all exits starting from `roomobj` (Exits are here defined as Objects with their `destination` field set). 
+- `obj.location.contents_get(exclude=obj)` - this helper method returns all objects in `obj`'s location except `obj`.
+
+## Searching using `Object.search`
+
+Say you have a [command](Commands), and you want it to do something to a target. You might be wondering how you retrieve that target in code, and that's where Evennia's search utilies come in. In the most common case, you'll often use the `search` method of the `Object` or `Account` typeclasses. In a command, the `.caller` property will refer back to the object using the command (usually a `Character`, which is a type of `Object`) while `.args` will contain Command's arguments:
 
 ```python
-from evennia import default_cmds
+# e.g. in file mygame/commands/command.py
 
+from evennia import default_cmds
 
 class CmdPoke(default_cmds.MuxCommand):
     """
@@ -18,25 +31,28 @@ class CmdPoke(default_cmds.MuxCommand):
 
     def func(self):
         """Executes poke command"""
-        target = self.caller.search(self.args)  # calls the search method in the caller character
+        target = self.caller.search(self.args)  # calls the search method on the caller character
         if not target:  # a 'falsy' value will evaluate to False for 'if' checks
-            # we didn't find anyone, but search let the caller know. We'll just return, since we're done
+            # we didn't find anyone, but search has already let the caller know. 
+            # We'll just return, since we're done
             return
         # we found a target! we'll do stuff to them.
         target.msg("You have been poked by %s." % self.caller)
         self.caller.msg("You have poked %s." % target)
 ```
-By default, the search method of a Character will attempt to find a unique object match for the string sent to it (`self.args`, in this case, which is the arguments passed to the command by the player) in the surroundings of the Character - the room or their inventory. If there is no match found, the return value (which is assigned to `target`) will be `None`, and a failure message will be sent to the Character. If there's not a unique match, `None` will again be returned, and a different error message will be sent asking them to disambiguate the multimatch. By default, this setting is with a number and dash preceding the name of the object: `character.search("2-pink unicorn")` will try to find the second pink unicorn in their room.
+By default, the search method of a Character will attempt to find a unique object match for the string sent to it (`self.args`, in this case, which is the arguments passed to the command by the player) in the surroundings of the Character - the room or their inventory. If there is no match found, the return value (which is assigned to `target`) will be `None`, and an appropriate failure message will be sent to the Character. If there's not a unique match, `None` will again be returned, and a different error message will be sent asking them to disambiguate the multi-match. By default, the user can then pick out a specific match using with a number and dash preceding the name of the object: `character.search("2-pink unicorn")` will try to find the second pink unicorn in the room.
 
 The search method has many [arguments](https://github.com/evennia/evennia/wiki/evennia.objects.objects#defaultcharactersearch) that allow you to refine the search, such as by designating the location to search in or only matching specific typeclasses. 
 
 Now let's look at slightly more complicated cases.
 
-## Searching Using utils.search
+## Searching using `utils.search`
 
-Sometimes you will want to find something that isn't tied to the search methods of a character or account. In these cases, Evennia provides a [utility module with a number of search functions](https://github.com/evennia/evennia/wiki/evennia.utils.search). For example, suppose you want a command that will display to a player all the rooms that are tagged as a 'hangout', for people to gather by.
+Sometimes you will want to find something that isn't tied to the search methods of a character or account. In these cases, Evennia provides a [utility module with a number of search functions](https://github.com/evennia/evennia/wiki/evennia.utils.search). For example, suppose you want a command that will find and display all the rooms that are tagged as a 'hangout', for people to gather by. Here's a simple Command to do this: 
 
 ```python
+# e.g. in file mygame/commands/command.py
+
 from evennia import default_cmds
 from evennia.utils.search import search_tag
 
@@ -50,21 +66,96 @@ class CmdListHangouts(default_cmds.MuxCommand):
         self.caller.msg("Hangouts available: %s" % ", ".join(str(ob) for ob in hangouts))
 ```
 
+This uses the `search_tag` function to find all objects previously tagged with [Tags](Tags) "hangout" and with category "location tags". 
+
+Other important search methods in `utils.search` are
+
+- `search_object`
+- `search_account`
+- `search_scripts`
+- `search_channel`
+- `search_message`
+- `search_help`
+- `search_tag` - find Objects with a given Tag. 
+- `search_account_tag` - find Accounts with a given Tag.
+- `search_script_tag` - find Scripts with a given Tag.
+- `search_channel_tag` - find Channels with a given Tag.
+- `search_object_attribute` - find Objects with a given Attribute.
+- `search_account_attribute` - find Accounts with a given Attribute.
+- `search_attribute_object` - this returns the actual Attribute, not the object it sits on.
+
+> Note: All search functions return a Django `queryset` which is technically a list-like representation of the database-query it's about to do. Only when you convert it to a real list, loop over it or try to slice or access any of its contents will the datbase-lookup happen. This means you could yourself customize the query further if you know what you are doing (see the next section).
+
 ## Queries in Django
 
-This is an advanced topic.
+*This is an advanced topic.*
 
-Evennia's search methods are very good and should be sufficient for the vast majority of situations. But eventually you might be finding yourself trying to figure out how to get searches for unusual circumstances, such as all characters who aren't in rooms tagged as hangouts but who do have the lycanthrope tag and whose names start with a vowel, but not with 'Ab', and only if they have 3 or more objects in their inventory. Enter [django's querysets](https://docs.djangoproject.com/en/1.11/ref/models/querysets/). A QuerySet is the result of a database query, where the query is defined by the arguments you pass to different methods. The query is then executed by evaluating the queryset, which is done in a number of ways, such as by turning the queryset into another type of iterable or getting a slice from it, and is then populated by the results of that query. Evennia's search methods are themselves an even higher level wrapper around Django's queries, and many search methods return querysets.
+Evennia's search methods are very good and should be sufficient for the vast majority of situations. But eventually you might find yourself trying to figure out how to get searches for unusual circumstances: Maybe you want to find all characters who are *not* in rooms tagged as hangouts *and* have the lycanthrope tag *and* whose names start with a vowel, but *not* with 'Ab', and *only if* they have 3 or more objects in their inventory ... You could in principle use one of the earlier search methods to find all candidates and then loop over them with a lot of if statements in raw Python. But you can do this much more efficiently by querying the database directly.
+ 
+Enter [django's querysets](https://docs.djangoproject.com/en/1.11/ref/models/querysets/). A QuerySet is the representation of a database query and can be modified as desired. Only once one tries to retrieve the data of that query is it *evaluated* and does an actual database request. This is useful because it means you can modify a query as much as you want (even pass it around) and only hit the database once you are happy with it. 
+Evennia's search functions are themselves an even higher level wrapper around Django's queries, and many search methods return querysets. That means that you could get the result from a search function and modify the resulting query to your own ends to further tweak what you search for. 
 
 Evaluated querysets can either contain objects such as Character objects, or lists of values derived from the objects. Queries usually use the 'manager' object of a class, which by convention is the `.objects` attribute of a class. For example, a query of Accounts that contain the letter 'a' could be: 
-`result = AccountDB.objects.filter(username__contains='a')`. The `filter` method of a manager takes arguments that allow you to define the query, and you can continue to refine the query by calling additional methods until you evaluate the queryset, causing the query to be executed and return a result. For example, if you have the result above, you could, without causing the queryset to be evaluated yet, get rid of matches that contain the letter 'e by:
-`result = result.exclude(username__contains='e')`
 
-Although Characters, Exits, Rooms, and other children of DefaultObject all shared the same underlying database table, Evennia provides a shortcut to do more specific queries only for those typeclasses. For example, for characters whose names start with 'A', you might do: `Character.objects.filter(db_key__startswith="A")`. If you pass more than one keyword argument, the query is an AND relationship where all those things must be true for the objects it returns. For example, if we want to also limit that search to characters with the lycanthrope tag, we might do:
-`qs = Character.objects.filter(db_key__startswith="A", db_tags__db_key="Lycanthrope")`. That will return all Characters with the Lycanthrope tag whose key starts with the letter A. To exclude those in rooms tagged as hangouts, we might do: `qs = qs.exclude(db_location__db_tags__db_key="hangout")`.
+```python
+    from typeclasses.accounts import Account
 
-### Complex Queries
-But what if you want to have a query where something can be any of several requirements, and not have to satisfy all of them? Enter Django's Complex Query object, [Q](https://docs.djangoproject.com/en/1.11/topics/db/queries/#complex-lookups-with-q-objects). Q() objects take what would resembles a normal keyword query as its arguments, and then can be chained together with set operations: `|` for OR, `&` for AND, and preceded with `~` for NOT.
+queryset = Account.objects.filter(username__contains='a')
+```
+
+The `filter` method of a manager takes arguments that allow you to define the query, and you can continue to refine the query by calling additional methods until you evaluate the queryset, causing the query to be executed and return a result. For example, if you have the result above, you could, without causing the queryset to be evaluated yet, get rid of matches that contain the letter 'e by doing this:
+
+```python
+queryset = result.exclude(username__contains='e')
+```
+
+> You could also have chained `.exclude` directly to the end of the previous line. 
+
+Once you try to access the result, the queryset will be evaluated automatically under the hood:
+
+```python
+accounts = list(queryset)  # this fills list with matches
+
+for account in queryset:
+    # do something with account
+
+accounts = queryset[:4]  # get first four matches
+account = queryset[0]  # get first match
+# etc
+```
+
+Although `Character`s, `Exit`s, `Room`s, and other children of `DefaultObject` all shares the same underlying database table, Evennia provides a shortcut to do more specific queries only for those typeclasses. For example, to find only `Character`s whose names start with 'A', you might do: 
+
+```python
+Character.objects.filter(db_key__startswith="A")`. 
+```
+
+If you pass more than one keyword argument, the query is an AND relationship where all those things must be true for the objects it returns. For example, if we want to also limit that search to characters with the lycanthrope tag, we might do:
+
+```python
+queryset = Character.objects.filter(db_key__startswith="A", db_tags__db_key="Lycanthrope")`
+```
+
+That will return all Characters with the Lycanthrope tag whose key starts with the letter A. To exclude those in rooms tagged as hangouts, we might tack on an `.exclude` as before 
+
+```python
+queryset = quersyet.exclude(db_location__db_tags__db_key="hangout")`.
+```
+
+Note the syntax of the keywords in building the queryset. Above `db_location` is the name of the database field sitting on (in this case) the `Character` (Object). Double underscore `__` is similar to the dot-notation in normal Python (but dots are not allowed in keyword names). So the instruction `db_location__db_tags__db_key="hangout"` should be read as such:
+
+1. "On the `Character` object ... (this comes from us building this queryset using the `Character.objects` manager) 
+2. ... get the value of the `db_location` field ... (this references a Room object, normally)
+3. ... on that location, get the value of the `db_tags` field ... (this is a many-to-many field that can be treated like an object for this purpose. It references all tags on the location)
+4. ... through the `db_tag` manager, find all Tags having a field `db_key` set to the value "hangout".
+
+This may seem a little complex at first, but this syntax will work the same for all queries. Just remember that all *database-fields* in Evennia are prefaced with `db_`. So even though you can reference the name of an object as `char.key`, the database field of `.key` is actually called `db_key` for the purpose of building a query. 
+
+> Don't confuse database fields with Attributes you set via `obj.db.attr = 'foo'`. Attributes are custom database entities which you can get to manually through the `db_attributes` many-to-many field in the same way as `db_tags` above. 
+
+### Complex queries
+
+But what if you want to have a query where something can be any of several requirements, and not have to satisfy all of them? Enter Django's Complex Query object, [Q](https://docs.djangoproject.com/en/1.11/topics/db/queries/#complex-lookups-with-q-objects). `Q()` objects take what would resembles a normal keyword query as its arguments, and then can be chained together with set operations: `|` for OR, `&` for AND, and preceded with `~` for NOT.
 
 For example, in the Lycanthrope example we wanted it to have names that could start with any vowel, but not start with 'Ab'.
 
@@ -76,13 +167,15 @@ query = Q()
 for letter in ("aeiou"):
     query |= Q(db_key__istartswith=letter)
 query &= ~Q(db_key__istartswith="ab")
-result = Character.objects.filter(query)
+query = Character.objects.filter(query)
+
+list_of_lycanthropes = list(query)      
 ```
-In the above example, we construct our query our of several Q objects that each represent one part of the query. We iterate over the list of vowels, and add an OR condition to the query to check for starting with that letter. Afterwards, we add an AND condition that is negated with the `~` symbol, which shows that we require that any match cannot start with "ab".
+In the above example, we construct our query our of several Q objects that each represent one part of the query. We iterate over the list of vowels, and add an OR condition to the query to check for starting with that letter. Afterwards, we add an AND condition that is negated with the `~` symbol, which shows that we require that any match cannot start with "ab". Note that we don't actually hit database until we convert the query to a list at the end (we didn't need to do that either, but could just have kept the query until we needed to do something with the matches).
 
 ### Annotations and F objects
 
-What if we wanted to filter on some condition that isn't represented easily by a field they have, such as db_key, but by something we derive from relationships, like how many objects they have? While we could retrieve every object and then running it through a for loop or list comprehension to get matches, that means retrieving far more objects from a query, which makes the query more expensive. Additionally, in some contexts you must have the result as a queryset in order to use it in operations, such as in Django's admin interface when creating list filters.
+What if we wanted to filter on some condition that isn't represented easily by a field they have, such as `db_key`, but by something we derive from relationships, like how many objects they have? While we could retrieve every object and then running it through a for loop or list comprehension to get matches, that means retrieving far more objects from a query, which makes the query more expensive. Additionally, in some contexts you must have the result as a queryset in order to use it in operations, such as in Django's admin interface when creating list filters.
 
 Enter [F objects](https://docs.djangoproject.com/en/1.11/ref/models/expressions/#f-expressions) and annotations. F expressions allow you to do a query that looks at a value of each object in the database, while annotations allow you to calculate and attach a value to a query. So, for a simple example, let's see how we'd return all rooms that have 5 or more objects in them.
 
@@ -106,6 +199,7 @@ result = (Room.objects.annotate(num_objects=Count('locations_set'),
 ```
 
 ### Grouping By and Values
+
 Suppose you used tags to mark someone as belonging to some sort of organization, and you wanted to retrieve the numbers of members of every organization, all at once, for a table display. That's where annotations and the `.values_list` queryset method come in. Values/Values Lists are an alternate way of returning a queryset - instead of objects, you get a list of dicts or tuples that hold values about the matches. It also allows you a way to 'group up' queries for returning information. For example, to get a display about each tag per Character and the names of the tag:
 
 ```python
