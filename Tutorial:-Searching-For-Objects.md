@@ -1,6 +1,20 @@
 [](Searching-For-Objects.)
 
-You will often want to operate on a specific object in the database. For example when a player attacks a named target you'll need to find that target so it can be attacked. Or when a rain storm draws in you need to find all outdoor-rooms so you can show it raining in them. 
+You will often want to operate on a specific object in the database. For example when a player attacks a named target you'll need to find that target so it can be attacked. Or when a rain storm draws in you need to find all outdoor-rooms so you can show it raining in them. This tutorial explains Evennia's tools for searching.
+
+## Things to search for
+
+The first thing to consider is the base type of the thing you are searching for. Evennia organizes its database into a few main tables: [Objects](Objects), [Accounts](Accounts), [Scripts](Scripts), [Channels](Communications#channels), [Messages](Communication#Msg) and [Help Entries](Help-System). Most of the time you'll likely spend your time searching for Objects and the occational Accounts.
+
+So to find an entity, what can be searched for? 
+
+ - The `key` is the name of the entity. While you can get this from `obj.key` the *database field* is actually named `obj.db_key` - this is useful to know only when you do [direct database queries](#queries-in-django). The one exception is `Accounts`, where the database field for `.key` is instead named `user_name` (this is a Django requirement). When you don't specify search-type, you'll usually search based on key. *Aliases* are extra names given to Objects using something like `@alias` or `obj.aliases.add('name')`. The main search functions (see below) will automatically search for aliases whenever you search by-key. 
+ - [Tags](Tags) are the main way to group and identify objects in Evennia. Tags can most often be used (sometimes together with keys) to uniquely identify an object. For example, even though you have two locations with the same name, you can separate them by their tagging (this is how Evennia implements 'zones' seen in other systems). Tags can also have categories, to further organize your data for quick lookups. 
+ - An object's [Attributes](Attributes) can also used to find an object. This can be very useful but since Attributes can store almost any data they are far less optimized to search for than Tags or keys.
+- The object's [Typeclass](Typeclasses) indicate the sub-type of entity. A Character, Flower or Sword are all types of Objects. A Bot is a kind of Account. The database field is called `typeclass_path` and holds the full Python-path to the class. You can usually specify the `typeclass` as an argument to Evennia's search functions as well as use the class directly to limit queries. 
+- The `location` is only relevant for [Objects](Objects) but is a very common way to weed down the number of candidates before starting to search. The reason is that most in-game commands tend to operate on things nearby (in the same room) so the choices can be limited from the start.
+- The database id or the '#dbref' is unique (and never re-used) within each database table. So while there is one and only one Object with dbref `#42` there could also be an Account or  Script with the dbref `#42` at the same time. In almost all search methods you can replace the "key" search criterion with `"#dbref"` to search for that id. This can occationally be practical and may be what you are used to from other code bases. But it is considered *bad practice* in Evennia to rely on hard-coded #dbrefs to do your searches. It makes your code tied to the exact layout of the database. It's also not very maintainable to have to remember abstract numbers. Passing the actual objects around and searching by Tags and/or keys will usually get you what you need.
+
 
 ## Getting objects inside another
 
@@ -43,8 +57,6 @@ class CmdPoke(default_cmds.MuxCommand):
 By default, the search method of a Character will attempt to find a unique object match for the string sent to it (`self.args`, in this case, which is the arguments passed to the command by the player) in the surroundings of the Character - the room or their inventory. If there is no match found, the return value (which is assigned to `target`) will be `None`, and an appropriate failure message will be sent to the Character. If there's not a unique match, `None` will again be returned, and a different error message will be sent asking them to disambiguate the multi-match. By default, the user can then pick out a specific match using with a number and dash preceding the name of the object: `character.search("2-pink unicorn")` will try to find the second pink unicorn in the room.
 
 The search method has many [arguments](https://github.com/evennia/evennia/wiki/evennia.objects.objects#defaultcharactersearch) that allow you to refine the search, such as by designating the location to search in or only matching specific typeclasses. 
-
-Now let's look at slightly more complicated cases.
 
 ## Searching using `utils.search`
 
@@ -92,7 +104,7 @@ Other important search methods in `utils.search` are
 
 *This is an advanced topic.*
 
-Evennia's search methods are very good and should be sufficient for the vast majority of situations. But eventually you might find yourself trying to figure out how to get searches for unusual circumstances: Maybe you want to find all characters who are *not* in rooms tagged as hangouts *and* have the lycanthrope tag *and* whose names start with a vowel, but *not* with 'Ab', and *only if* they have 3 or more objects in their inventory ... You could in principle use one of the earlier search methods to find all candidates and then loop over them with a lot of if statements in raw Python. But you can do this much more efficiently by querying the database directly.
+Evennia's search methods should be sufficient for the vast majority of situations. But eventually you might find yourself trying to figure out how to get searches for unusual circumstances: Maybe you want to find all characters who are *not* in rooms tagged as hangouts *and* have the lycanthrope tag *and* whose names start with a vowel, but *not* with 'Ab', and *only if* they have 3 or more objects in their inventory ... You could in principle use one of the earlier search methods to find all candidates and then loop over them with a lot of if statements in raw Python. But you can do this much more efficiently by querying the database directly.
  
 Enter [django's querysets](https://docs.djangoproject.com/en/1.11/ref/models/querysets/). A QuerySet is the representation of a database query and can be modified as desired. Only once one tries to retrieve the data of that query is it *evaluated* and does an actual database request. This is useful because it means you can modify a query as much as you want (even pass it around) and only hit the database once you are happy with it. 
 Evennia's search functions are themselves an even higher level wrapper around Django's queries, and many search methods return querysets. That means that you could get the result from a search function and modify the resulting query to your own ends to further tweak what you search for. 
@@ -129,6 +141,8 @@ account = queryset[0]  # get first match
 
 ```
 
+### Limiting by typeclass
+
 Although `Character`s, `Exit`s, `Room`s, and other children of `DefaultObject` all shares the same underlying database table, Evennia provides a shortcut to do more specific queries only for those typeclasses. For example, to find only `Character`s whose names start with 'A', you might do: 
 
 ```python
@@ -136,7 +150,42 @@ Character.objects.filter(db_key__startswith="A")
 
 ```
 
-If you pass more than one keyword argument, the query becomes an `AND` relationship. For example, if we want to find characters whose names start with "A" *and* are also werewolves (have the `lycanthrope` tag), we might do:
+If Character has a subclass `Npc` and you wanted to find only Npc's you'd instead do
+
+```python
+Npc.objects.filter(db_key__startswith="A")
+
+```
+
+If you wanted to search both Characters and all its subclasses (like Npc) you use the `*_family` method which is added by Evennia: 
+
+
+```python
+Character.objects.filter_family(db_key__startswith="A")
+```
+
+The higher up in the inheritance hierarchy you go the more objects will be included in these searches. There is one special case, if you really want to include *everything* from a given database table. You do that by searching on the database model itself. These are named `ObjectDB`, `AccountDB`, `ScriptDB` etc. 
+
+```python
+from evennia import AccountDB
+
+# all Accounts in the database, regardless of typeclass
+all = AccountDB.objects.all()
+
+```
+
+Here are the most commonly used methods to use with the `objects` managers: 
+
+- `filter` - query for a listing of objects based on search criteria. Gives empty queryset if none were found.
+- `get` - query for a single match - raises exception if none were found, or more than one was found.
+- `all` - get all instances of the particular type.
+- `filter_family` - like `filter`, but search all sub classes as well.
+- `get_family` - like `get`, but search all sub classes as well.
+- `all_family` - like `all`, but return entities of all subclasses as well. 
+
+## Multiple conditions
+
+If you pass more than one keyword argument to a query method, the query becomes an `AND` relationship. For example, if we want to find characters whose names start with "A" *and* are also werewolves (have the `lycanthrope` tag), we might do:
 
 ```python
 queryset = Character.objects.filter(db_key__startswith="A", db_tags__db_key="lycanthrope")`
