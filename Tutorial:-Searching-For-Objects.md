@@ -8,7 +8,7 @@ The first thing to consider is the base type of the thing you are searching for.
 
 So to find an entity, what can be searched for? 
 
- - The `key` is the name of the entity. While you can get this from `obj.key` the *database field* is actually named `obj.db_key` - this is useful to know only when you do [direct database queries](#queries-in-django). The one exception is `Accounts`, where the database field for `.key` is instead named `user_name` (this is a Django requirement). When you don't specify search-type, you'll usually search based on key. *Aliases* are extra names given to Objects using something like `@alias` or `obj.aliases.add('name')`. The main search functions (see below) will automatically search for aliases whenever you search by-key. 
+ - The `key` is the name of the entity. While you can get this from `obj.key` the *database field* is actually named `obj.db_key` - this is useful to know only when you do [direct database queries](#queries-in-django). The one exception is `Accounts`, where the database field for `.key` is instead named `username` (this is a Django requirement). When you don't specify search-type, you'll usually search based on key. *Aliases* are extra names given to Objects using something like `@alias` or `obj.aliases.add('name')`. The main search functions (see below) will automatically search for aliases whenever you search by-key. 
  - [Tags](Tags) are the main way to group and identify objects in Evennia. Tags can most often be used (sometimes together with keys) to uniquely identify an object. For example, even though you have two locations with the same name, you can separate them by their tagging (this is how Evennia implements 'zones' seen in other systems). Tags can also have categories, to further organize your data for quick lookups. 
  - An object's [Attributes](Attributes) can also used to find an object. This can be very useful but since Attributes can store almost any data they are far less optimized to search for than Tags or keys.
 - The object's [Typeclass](Typeclasses) indicate the sub-type of entity. A Character, Flower or Sword are all types of Objects. A Bot is a kind of Account. The database field is called `typeclass_path` and holds the full Python-path to the class. You can usually specify the `typeclass` as an argument to Evennia's search functions as well as use the class directly to limit queries. 
@@ -45,7 +45,7 @@ class CmdPoke(default_cmds.MuxCommand):
 
     def func(self):
         """Executes poke command"""
-        target = self.caller.search(self.args)  #
+        target = self.caller.search(self.args)  
         if not target:  
             # we didn't find anyone, but search has already let the 
             # caller know. We'll just return, since we're done
@@ -253,21 +253,17 @@ Enter [F objects](https://docs.djangoproject.com/en/1.11/ref/models/expressions/
 from typeclasses.rooms import Room
 from django.db.models import Count
 
-room_count = Room.objects.annotate(num_objects=Count('locations_set')
-queryset = room_count.filter(num_objects__gte=5, 
-                             db_typeclass_path="typeclasses.rooms.Room"))
+room_count = Room.objects.annotate(num_objects=Count('locations_set'))
+queryset = room_count.filter(num_objects__gte=5)
 
 rooms = (Room.objects.annotate(num_objects=Count('locations_set'))
-                     .filter(num_objects__gte=5, 
-                             db_typeclass_path="typeclasses.rooms.Room"))
+                     .filter(num_objects__gte=5))
 
 rooms = list(rooms)
 
 ```
 Here we first create an annotation `num_objects` of type `Count`, which is a Django class. Note that use of `location_set` in that `Count`. The `*_set` is a back-reference automatically created by Django. In this case it allows you to find all objects that *has the current object as location*. Once we have those, they are counted. 
 Next we filter on this annotation, using the name `num_objects` as something we can filter for. We use `num_objects__gte=5` which means that `num_objects` should be greater than 5. This is a little harder to get one's head around but much more efficient than lopping over all objects in Python.
-
-> Annotations can interfere with previously set filters, so it is necessary in this case to explicitly set the `db_typeclass_path` to be that for rooms. This is normally not needed since we specify `Room.objects`.
 
 What if we wanted to compare two parameters against one another in a query? For example, what if instead of having 5 or more objects, we only wanted objects that had a bigger inventory than they had tags? Here an F-object comes in handy: 
 
@@ -287,8 +283,7 @@ F-objects allows for wrapping an annotated structure on the right-hand-side of t
 Suppose you used tags to mark someone belonging an organization. Now you want to make a list and need to get the membership count of every organization all at once. That's where annotations and the `.values_list` queryset method come in. Values/Values Lists are an alternate way of returning a queryset - instead of objects, you get a list of dicts or tuples that hold selected properties from the the matches. It also allows you a way to 'group up' queries for returning information. For example, to get a display about each tag per Character and the names of the tag:
 
 ```python
-result = (Character.objects.filter(db_typeclass_path="typeclasses.characters.Character",
-                                   db_tags__db_category="organization")
+result = (Character.objects.filter(db_tags__db_category="organization")
                            .values_list('db_tags__db_key')
                            .annotate(cnt=Count('id'))
                            .order_by('-cnt'))
