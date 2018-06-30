@@ -37,6 +37,8 @@ _Starting tutorials for you who are new to developing with Evennia._
 - [Tutorial: A small first game](Tutorial-for-basic-MUSH-like-game) - learn basic features as part of building a small but working game from scratch.
 - [Tutorial: Adding new commands](Adding-Command-Tutorial) - focuses specifically on how to add new commands.
 - [Tutorial: Adding new objects](Adding-Object-Typeclass-Tutorial) - focuses specifically on how to add new objects.
+- [Tutorial: Searching objects in the database](https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects)
+
 
 ### Custom objects and typeclasses
 
@@ -75,7 +77,6 @@ _Design various game systems and achieve particular effects._
 - [Tutorial: Handling virtual time in your game](Gametime-Tutorial)
 - [Tutorial: Setting up a coordinate system for rooms](Coordinates)
 - [Tutorial: Adding unit tests to your game project](https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial)
-- [Tutorial: Searching the database](https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects)
 
 ### Contrib
 
