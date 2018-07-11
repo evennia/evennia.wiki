@@ -1,6 +1,6 @@
 [](Controls-time-and-can-store-data-that-has-no-in-game-existence.)
 
-*Scripts* are the out-of-character siblings to the in-character [Objects](Objects). The name "Script" might suggest that they can only be used to script the game but this is only part of their usefulness (in the end we had to pick a single name for them). Scripts are persistent in the database just like Objects and you can attach Attributes to it.
+*Scripts* are the out-of-character siblings to the in-character [Objects](Objects). The name "Script" might suggest that they can only be used to script the game but this is only part of their usefulness (in the end we had to pick a single name for them). Scripts are persistent in the database just like Objects and you can attach Attributes to them.
 
 Scripts can be used for many different things in Evennia:
 
