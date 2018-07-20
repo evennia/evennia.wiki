@@ -101,7 +101,6 @@ class MechCmdSet(CmdSet):
     def at_cmdset_creation(self):
         "Called once, when cmdset is first created"        
         self.add(CmdShoot())
-        self.add(CmdLaunch())
 ```
 
 This simply groups all the commands we want. We add our new shoot/launch commands. Let’s head back into the game. For testing we will manually attach our new CmdSet to the mech.
