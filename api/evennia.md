@@ -13,7 +13,7 @@ flat structure. For a lot more help on usage, see the
 
 ### Search functions
 
-- [evennia.search_account](evennia.players.manager#playerdbmanagersearch_player)
+- [evennia.search_account](evennia.accounts.manager#accountdbmanagersearch_account)
 - [evennia.search_object](evennia.objects.manager#objectdbmanagersearch_object)
 - [evennia.search_object_by_tag](evennia.utils.search#search_object_by_tag)
 - [evennia.search_script](evennia.scripts.manager#scriptdbmanagersearch_script)
