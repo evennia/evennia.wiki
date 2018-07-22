@@ -23,7 +23,7 @@ flat structure. For a lot more help on usage, see the
 
 ### Create functions
 
-- [evennia.create_account](evennia.utils.create#create_accounts)
+- [evennia.create_account](evennia.utils.create#create_account)
 - [evennia.create_object](evennia.utils.create#create_object)
 - [evennia.create_script](evennia.utils.create#create_script)
 - [evennia.create_channel](evennia.utils.create#create_channel)
@@ -32,7 +32,7 @@ flat structure. For a lot more help on usage, see the
 
 ### Typeclasses
 
-- [evennia.Defaultaccount](evennia.accounts.accounts#defaultaccount) - *player account class ([docs](Accounts))*
+- [evennia.DefaultAccount](evennia.accounts.accounts#defaultaccount) - *player account class ([docs](Accounts))*
 - [evennia.DefaultGuest](evennia.accounts.accounts#defaultguest) - *guest account class*
 - [evennia.DefaultObject](evennia.objects.objects#defaultobject) - *base class for all objects ([docs](Objects))*
 - [evennia.DefaultCharacter](evennia.objects.objects#defaultcharacter) - *base class for in-game characters ([docs](Objects#character))*
