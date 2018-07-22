@@ -23,7 +23,7 @@ flat structure. For a lot more help on usage, see the
 
 ### Create functions
 
-- [evennia.create_account](evennia.utils.create#create_player)
+- [evennia.create_account](evennia.utils.create#create_accounts)
 - [evennia.create_object](evennia.utils.create#create_object)
 - [evennia.create_script](evennia.utils.create#create_script)
 - [evennia.create_channel](evennia.utils.create#create_channel)
@@ -32,8 +32,8 @@ flat structure. For a lot more help on usage, see the
 
 ### Typeclasses
 
-- [evennia.Defaultaccount](evennia.players.players#defaultplayer) - *player account class ([docs](Players))*
-- [evennia.DefaultGuest](evennia.accounts.players#defaultguest) - *guest account class*
+- [evennia.Defaultaccount](evennia.accounts.accounts#defaultaccount) - *player account class ([docs](Accounts))*
+- [evennia.DefaultGuest](evennia.accounts.accounts#defaultguest) - *guest account class*
 - [evennia.DefaultObject](evennia.objects.objects#defaultobject) - *base class for all objects ([docs](Objects))*
 - [evennia.DefaultCharacter](evennia.objects.objects#defaultcharacter) - *base class for in-game characters ([docs](Objects#character))*
 - [evennia.DefaultRoom](evennia.objects.objects#defaultroom) - *base class for rooms ([docs](Objects#room))*
@@ -72,7 +72,7 @@ flat structure. For a lot more help on usage, see the
 ### Database core models (for more advanced lookups)
 
 - [evennia.ObjectDB](evennia.objects.models#objectdb)
-- [evennia.accountDB](evennia.players.models#playerdb)
+- [evennia.accountDB](evennia.accounts.models#accountdb)
 - [evennia.ScriptDB](evennia.scripts.models#scriptdb)
 - [evennia.ChannelDB](evennia.channels.models#channeldb)
 - [evennia.Msg](evennia.comms.models#msg)
