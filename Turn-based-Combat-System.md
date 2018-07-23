@@ -366,8 +366,8 @@ def resolve_combat(combat_handler, actiondict):
                     msg = "%s tries to disengage (two subsequent turns needed)"
                     messages.append(msg % char)
 
-            # echo results of each subturn
-            combat_handler.msg_all("\n".join(messages))
+        # echo results of each subturn
+        combat_handler.msg_all("\n".join(messages))
 
     # at the end of both sub-turns, test if anyone fled
     msg = "%s withdraws from combat."
