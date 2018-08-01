@@ -34,6 +34,8 @@ These returns look the same at first glance, but not if we examine them more clo
 > @py type(me.key)
     <type unicode>
 ```
+
+> Note: On the Evennia webclient you may not see any return from the above commands. This is becauese there is currently a [bug](https://github.com/evennia/evennia/issues/1605) with returning `<...>` through `@py` - it gets confused as an html tags and is swallowed. It will show as above in a mud client. 
  
 The `type` function is, like `print`, another in-built function in Python. It tells us that we (`me`) are of the *class* `typeclasses.characters.Character`. Meanwhile `me.key` is a *property* on us, a [unicode](https://sv.wikipedia.org/wiki/Unicode) object (that is, a string). It holds the name of this object. 
 
