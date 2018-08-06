@@ -29,7 +29,7 @@ This page serves as a central nexus for information on using Evennia as well as 
   - [Sessions](Sessions)
   - [Configuration and module plugins](Server-Conf)
 - [The message path](Messagepath)
-  - [Client APIs](Client-APIs)
+  - [OOB](OOB) - Out-of-band communication
   - [Inputfuncs](Inputfuncs)
   - [Adding new protocols (client APIs) and services](Custom-Protocols)
 - [Adding new database models](New-Models)

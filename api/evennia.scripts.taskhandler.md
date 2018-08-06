@@ -36,7 +36,7 @@ Module containing the task handler for Evennia deferred tasks, persistent or not
 -------------------
 
 ## TaskHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L15)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L16)]
 
 
  > A light singleton wrapper allowing to access permanent tasks.
@@ -52,7 +52,7 @@ Module containing the task handler for Evennia deferred tasks, persistent or not
 
 
 ### TaskHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L30)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L31)]
 
 ```python
 __init__(self)
@@ -66,7 +66,7 @@ __init__(self)
 
 
 ### TaskHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L92)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L93)]
 
 ```python
 add(self, timedelay, callback, *args, **kwargs)
@@ -85,7 +85,7 @@ add(self, timedelay, callback, *args, **kwargs)
  - **any** (any):  additional keyword arguments to send to the callback
 
 ### TaskHandler.create_delays
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L182)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L183)]
 
 ```python
 create_delays(self)
@@ -98,7 +98,7 @@ create_delays(self)
   This method should be automatically called when Evennia starts.
 
 ### TaskHandler.do_task
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L166)]
 
 ```python
 do_task(self, task_id)
@@ -114,7 +114,7 @@ do_task(self, task_id)
 This will also remove it from the list of current tasks.
 
 ### TaskHandler.load
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L35)]
 
 ```python
 load(self)
@@ -128,7 +128,7 @@ load(self)
   It populates `self.tasks` according to the ServerConfig.
 
 ### TaskHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L148)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L149)]
 
 ```python
 remove(self, task_id)
@@ -145,7 +145,7 @@ A non-persistent task doesn't have a task_id, it is not stored
 in the TaskHandler.
 
 ### TaskHandler.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L65)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L66)]
 
 ```python
 save(self)

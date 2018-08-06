@@ -114,7 +114,7 @@ _PACKAGE = \
 _FLAT_API = """
 ### Search functions
 
-- [evennia.search_account](evennia.players.manager#playerdbmanagersearch_player)
+- [evennia.search_account](evennia.accounts.manager#accountdbmanagersearch_account)
 - [evennia.search_object](evennia.objects.manager#objectdbmanagersearch_object)
 - [evennia.search_object_by_tag](evennia.utils.search#search_object_by_tag)
 - [evennia.search_script](evennia.scripts.manager#scriptdbmanagersearch_script)
@@ -124,7 +124,7 @@ _FLAT_API = """
 
 ### Create functions
 
-- [evennia.create_account](evennia.utils.create#create_player)
+- [evennia.create_account](evennia.utils.create#create_account)
 - [evennia.create_object](evennia.utils.create#create_object)
 - [evennia.create_script](evennia.utils.create#create_script)
 - [evennia.create_channel](evennia.utils.create#create_channel)
@@ -133,8 +133,8 @@ _FLAT_API = """
 
 ### Typeclasses
 
-- [evennia.Defaultaccount](evennia.players.players#defaultplayer) - *player account class ([docs](Players))*
-- [evennia.DefaultGuest](evennia.accounts.players#defaultguest) - *guest account class*
+- [evennia.Defaultaccount](evennia.accounts.accounts#defaultaccount) - *account account class ([docs](accounts))*
+- [evennia.DefaultGuest](evennia.accounts.accounts#defaultguest) - *guest account class*
 - [evennia.DefaultObject](evennia.objects.objects#defaultobject) - *base class for all objects ([docs](Objects))*
 - [evennia.DefaultCharacter](evennia.objects.objects#defaultcharacter) - *base class for in-game characters ([docs](Objects#character))*
 - [evennia.DefaultRoom](evennia.objects.objects#defaultroom) - *base class for rooms ([docs](Objects#room))*
@@ -173,7 +173,7 @@ _FLAT_API = """
 ### Database core models (for more advanced lookups)
 
 - [evennia.ObjectDB](evennia.objects.models#objectdb)
-- [evennia.accountDB](evennia.players.models#playerdb)
+- [evennia.accountDB](evennia.accounts.models#accountdb)
 - [evennia.ScriptDB](evennia.scripts.models#scriptdb)
 - [evennia.ChannelDB](evennia.channels.models#channeldb)
 - [evennia.Msg](evennia.comms.models#msg)

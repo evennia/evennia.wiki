@@ -303,7 +303,7 @@ value_to_string(self, obj)
 
 
 ### PickledWidget.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/forms/widgets.py#L449)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/forms/widgets.py#L449)]
 
 ```python
 __init__(self, attrs=None)

@@ -58,7 +58,7 @@ Models covered:
 -------------------
 
 ### create_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L381)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L395)]
 
 ```python
 create_account(key, email, password, typeclass=None, is_superuser=False, \
@@ -93,7 +93,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L328)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L342)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -124,7 +124,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L381)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L395)]
 
 ```python
 create_account(key, email, password, typeclass=None, is_superuser=False, \
@@ -159,7 +159,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L328)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L342)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -190,7 +190,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L229)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L243)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None, \
@@ -216,7 +216,7 @@ create_help_entry(key, entrytext, category="General", locks=None, \
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L279)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L293)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -253,7 +253,8 @@ limit this as desired.
 ```python
 create_object(typeclass=None, key=None, location=None, home=None, \
     permissions=None, locks=None, aliases=None, tags=None, \
-    destination=None, report_to=None, nohome=False)
+    destination=None, report_to=None, nohome=False, attributes=None, \
+    nattributes=None)
 ```
 
 
@@ -268,13 +269,18 @@ create_object(typeclass=None, key=None, location=None, home=None, \
  - **permissions** (list):  A list of permission strings or tuples (permstring, category).
  - **locks** (str):  one or more lockstrings, separated by semicolons.
  - **aliases** (list):  A list of alternative keys or tuples (aliasstring, category).
- - **tags** (list):  List of tag keys or tuples (tagkey, category).
+ - **tags** (list):  List of tag keys or tuples (tagkey, category) or (tagkey, category, data).
  - **destination** (Object or str):  Obj or #dbref to use as an Exit's
   target.
  - **report_to** (Object):  The object to return error messages to.
  - **nohome** (bool):  This allows the creation of objects without a
   default home location; only used when creating the default
   location itself or during unittests.
+ - **attributes** (list):  Tuples on the form (key, value) or (key, value, category),
+  (key, value, lockstring) or (key, value, lockstring, default_access).
+  to set as Attributes on the new object.
+ - **nattributes** (list):  Non-persistent tuples on the form (key, value). Note that
+  adding this rarely makes sense since this data will not survive a reload.
 
 #### Returns:
  - **object** (Object):  A newly created object of the given typeclass.
@@ -285,12 +291,13 @@ ObjectDB.DoesNotExist: If trying to create an Object with
 
 
 ### create_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L140)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L148)]
 
 ```python
 create_script(typeclass=None, key=None, obj=None, account=None, \
     locks=None, interval=None, start_delay=None, repeats=None, \
-    persistent=None, autostart=True, report_to=None, desc=None)
+    persistent=None, autostart=True, report_to=None, desc=None, \
+    tags=None, attributes=None)
 ```
 
 
@@ -322,14 +329,16 @@ create_script(typeclass=None, key=None, obj=None, account=None, \
   created or if the `start` method must be called explicitly.
  - **report_to** (Object):  The object to return error messages to.
  - **desc** (str):  Optional description of script
-
+ - **tags** (list):  List of tags or tuples (tag, category).
+ - **attributes** (list):  List if tuples (key, value) or (key, value, category)
+  (key, value, lockstring) or (key, value, lockstring, default_access).
 
  > See evennia.scripts.manager for methods to manipulate existing
  > scripts in the database.
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L229)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L243)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None, \
@@ -355,7 +364,7 @@ create_help_entry(key, entrytext, category="General", locks=None, \
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L279)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L293)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -392,7 +401,8 @@ limit this as desired.
 ```python
 create_object(typeclass=None, key=None, location=None, home=None, \
     permissions=None, locks=None, aliases=None, tags=None, \
-    destination=None, report_to=None, nohome=False)
+    destination=None, report_to=None, nohome=False, attributes=None, \
+    nattributes=None)
 ```
 
 
@@ -407,13 +417,18 @@ create_object(typeclass=None, key=None, location=None, home=None, \
  - **permissions** (list):  A list of permission strings or tuples (permstring, category).
  - **locks** (str):  one or more lockstrings, separated by semicolons.
  - **aliases** (list):  A list of alternative keys or tuples (aliasstring, category).
- - **tags** (list):  List of tag keys or tuples (tagkey, category).
+ - **tags** (list):  List of tag keys or tuples (tagkey, category) or (tagkey, category, data).
  - **destination** (Object or str):  Obj or #dbref to use as an Exit's
   target.
  - **report_to** (Object):  The object to return error messages to.
  - **nohome** (bool):  This allows the creation of objects without a
   default home location; only used when creating the default
   location itself or during unittests.
+ - **attributes** (list):  Tuples on the form (key, value) or (key, value, category),
+  (key, value, lockstring) or (key, value, lockstring, default_access).
+  to set as Attributes on the new object.
+ - **nattributes** (list):  Non-persistent tuples on the form (key, value). Note that
+  adding this rarely makes sense since this data will not survive a reload.
 
 #### Returns:
  - **object** (Object):  A newly created object of the given typeclass.
@@ -424,12 +439,13 @@ ObjectDB.DoesNotExist: If trying to create an Object with
 
 
 ### create_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L140)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L148)]
 
 ```python
 create_script(typeclass=None, key=None, obj=None, account=None, \
     locks=None, interval=None, start_delay=None, repeats=None, \
-    persistent=None, autostart=True, report_to=None, desc=None)
+    persistent=None, autostart=True, report_to=None, desc=None, \
+    tags=None, attributes=None)
 ```
 
 
@@ -461,7 +477,9 @@ create_script(typeclass=None, key=None, obj=None, account=None, \
   created or if the `start` method must be called explicitly.
  - **report_to** (Object):  The object to return error messages to.
  - **desc** (str):  Optional description of script
-
+ - **tags** (list):  List of tags or tuples (tag, category).
+ - **attributes** (list):  List if tuples (key, value) or (key, value, category)
+  (key, value, lockstring) or (key, value, lockstring, default_access).
 
  > See evennia.scripts.manager for methods to manipulate existing
  > scripts in the database.

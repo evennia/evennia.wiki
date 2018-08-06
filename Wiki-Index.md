@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 126 entries in the wiki.
+There are 131 entries in the wiki.
 
 - [A voice operated elevator using events](A-voice-operated-elevator-using-events) - Adding-an-elevator-using-the-in-game-Python-system
 - [Accounts](Accounts) - This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.
@@ -24,10 +24,10 @@ There are 126 entries in the wiki.
 - [Bootstrap components and utilities](Bootstrap-Components-and-Utilities) - A page about Bootstrap components and utilities.
 - [Builder docs](Builder-Docs) - Index-for-all-pages-related-to-building-a-game-world.
 - [Building a mech tutorial](Building-a-mech-tutorial) - A page about Building a mech tutorial.
+- [Building menus](Building-menus) - Describe-building-menus-in-a-tutorial.
 - [Building permissions](Building-Permissions) - Changing-account's-access-and-describes-the-permission-hierarchy.
 - [Building quickstart](Building-Quickstart) - Introduces-some-basic-commands-and-builds-some-example-objects.
 - [Choosing an sql server](Choosing-An-SQL-Server) - Information-about-the-various-database-systems-which-are-supported.
-- [Client apis](Client-APIs) - A page about Client apis.
 - [Client support grid](Client-Support-Grid) - A page about Client support grid.
 - [Coding faq](Coding-FAQ) - A page about Coding faq.
 - [Coding introduction](Coding-Introduction) - Some-brief-points-to-think-about-when-starting-to-use-the-system.
@@ -42,6 +42,7 @@ There are 126 entries in the wiki.
 - [Connection screen](Connection-Screen) - Describes-how-to-change-the-connection-screen-you-see-when-first-connecting.
 - [Continuous integration](Continuous-Integration) - A page about Continuous integration.
 - [Contributing](Contributing) - How-to-help-out-in-the-development-of-Evennia.
+- [Coordinates](Coordinates) - A page about Coordinates.
 - [Custom protocols](Custom-Protocols) - Implementing-new-server-protocols-(advanced).
 - [Debugging](Debugging) - Debugging-code-with-pdb
 - [Default command help](Default-Command-Help) - Auto-generated-listr-of-default-Evennia-commands
@@ -88,10 +89,12 @@ There are 126 entries in the wiki.
 - [Npc shop tutorial](NPC-shop-Tutorial) - A page about Npc shop tutorial.
 - [Objects](Objects) - Describes-the-basic-Object-typeclass,-the-base-for-all-in-game-things.
 - [Online setup](Online-Setup) - Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.
+- [Oob](OOB) - A page about Oob.
 - [Portal and server](Portal-And-Server) - The-two-processes-that-make-up-the-running-Evennia-server-are-described.
 - [Profiling](Profiling) - A page about Profiling.
 - [Python 3](Python-3) - A page about Python 3.
 - [Python basic introduction](Python-basic-introduction) - A page about Python basic introduction.
+- [Python basic tutorial part two](Python-basic-tutorial-part-two) - A page about Python basic tutorial part two.
 - [Quirks](Quirks) - Some-less-than-intuitive-things-we-know-people-have-trouble-getting-their-heads-around.
 - [Roadmap](Roadmap) - A-tentative-list-of-future-Evennia-milestones
 - [Rss](RSS) - How-to-connect-your-game-to-an-external-RSS-feed.
@@ -114,7 +117,9 @@ There are 126 entries in the wiki.
 - [Tutorial for basic mush like game](Tutorial-for-basic-MUSH-like-game) - A-long-tutorial-for-building-a-simple-MUSH-in-Evennia,-from-scratch.
 - [Tutorial world introduction](Tutorial-World-Introduction) - This-is-a-small-single-player-quest-with-code-you-can-learn-from.
 - [Tutorial:  aggressive npcs](Tutorial:--Aggressive-NPCs) - A-tutorial-on-making-NPC's-do-things-(like-attack)-when-a-character-enters.
+- [Tutorial:  npc's listening](Tutorial:--NPC's-listening) - A-tutorial-on-making-NPC's-do-things-(like-reply)-when-a-character-says-something.
 - [Tutorial:  vehicles](Tutorial:--Vehicles) - Creating-vehicles
+- [Tutorial: searching for objects](Tutorial:-Searching-For-Objects) - Searching-For-Objects.
 - [Tutorial: tweeting game stats](Tutorial:-Tweeting-Game-Stats) - A-tutorial-on-tweeting-game-stats-automatically.
 - [Tutorials](Tutorials) - Overview-of-all-tutorial-type-documentation.
 - [Typeclasses](Typeclasses) - The-main-technical-description-of-a-core-concept.-how-Typeclasses-are-used-and-work.

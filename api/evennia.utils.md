@@ -14,7 +14,6 @@ functionality.
 - [evennia.utils](evennia.utils)
   - [evennia.utils.utils](evennia.utils.utils)
   - [evennia.utils.text2html](evennia.utils.text2html)
-  - [evennia.utils.spawner](evennia.utils.spawner)
   - [evennia.utils.search](evennia.utils.search)
   - [evennia.utils.picklefield](evennia.utils.picklefield)
   - [evennia.utils.logger](evennia.utils.logger)

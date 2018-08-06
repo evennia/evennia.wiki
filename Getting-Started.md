@@ -39,7 +39,7 @@ Any system that supports Python should work. We'll describe how to install every
 - Mac OSX (>=10.5 recommended)
 
 ####
-- [Python](http://www.python.org) (v2.7.11+, not supporting v3.x). 
+- [Python](http://www.python.org) (v2.7.11+, not supporting v3.x at this time - [our roadmap for py3 is here](https://groups.google.com/forum/#!category-topic/evennia/evennia-news/GbLh1GF-ZaY)). 
   - [Pip](https://pypi.python.org/pypi/pip). Python installer, included with Python 2.7.9+ but can also be installed separately.
   - [virtualenv](http://pypi.python.org/pypi/virtualenv) for making isolated Python environments. Installed with `pip install virtualenv`. 
   - Linux/Mac users may need the `gcc` and `python-dev` packages or equivalent. 
@@ -62,10 +62,11 @@ If you run into any issues during the installation and first start, please check
 For Debian-derived systems (like Ubuntu, Mint etc), start a terminal and install the [dependencies](#requirements):
 
 ```
+sudo apt-get update
 sudo apt-get install python python-dev git python-pip python-virtualenv gcc
 ```
 
-You should make sure to *not* be `root` after this step, running as `root` is a security risk. If your Linux distro defaults to Python3 you need to install Python2.7+ explicitly (Evennia does not support Python3 at this time). Next create a folder where you want to do all your Evennia development and start a [virtualenv](http://www.pythonforbeginners.com/basics/how-to-use-python-virtualenv/) inside: 
+You should make sure to *not* be `root` after this step, running as `root` is a security risk. If your Linux distro defaults to Python3 (check with `python -V`) you need to install Python2.7+ explicitly (Evennia does not support Python3 at this time). Next create a folder where you want to do all your Evennia development and start a [virtualenv](http://www.pythonforbeginners.com/basics/how-to-use-python-virtualenv/) inside: 
 
 ```
 mkdir muddev

@@ -15,6 +15,7 @@ total runtime of the server and the current uptime.
 
 - **SERVER_START_TIME**
 - **GAME_TIME_OFFSET**
+- **IGNORE_DOWNTIMES**
 - **TIMEFACTOR**
 - **SERVER_RUNTIME**
 - **SERVER_RUNTIME_LAST_UPDATED**
@@ -49,7 +50,7 @@ total runtime of the server and the current uptime.
 -------------------
 
 ### game_epoch
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L108)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L110)]
 
 ```python
 game_epoch()
@@ -60,7 +61,7 @@ game_epoch()
 
 
 ### gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L117)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L119)]
 
 ```python
 gametime(absolute=False)
@@ -84,7 +85,7 @@ return to a date using Python's standard `datetime` module like this:
 
 
 ### real_seconds_until
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L140)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L145)]
 
 ```python
 real_seconds_until(sec=None, min=None, hour=None, day=None, month=None, \
@@ -114,7 +115,7 @@ return 300 (5 minutes).
 
 
 ### reset_gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L242)]
 
 ```python
 reset_gametime()
@@ -126,7 +127,7 @@ reset_gametime()
 
 
 ### runtime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L65)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L67)]
 
 ```python
 runtime()
@@ -145,7 +146,7 @@ runtime()
 
 
 ### schedule
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L194)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L199)]
 
 ```python
 schedule(callback, repeat=False, sec=None, min=None, hour=None, day=None, \
@@ -177,7 +178,7 @@ schedule(func, hour=2, min=30, sec=0) # Will call the next (in-game) day at 02:3
 
 
 ### server_epoch
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L81)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L83)]
 
 ```python
 server_epoch()
@@ -188,7 +189,7 @@ server_epoch()
 
 
 ### uptime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L93)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L95)]
 
 ```python
 uptime()
@@ -209,7 +210,7 @@ uptime()
 -------------------
 
 ## TimeScript
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L43)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L45)]
 
 
  > Gametime-sensitive script.
@@ -349,7 +350,7 @@ __init__(self, *args, **kwargs)
 
 
 ### TimeScript.at_repeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L53)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L55)]
 
 ```python
 at_repeat(self)
@@ -359,7 +360,7 @@ at_repeat(self)
  > Call the callback and reset interval.
 
 ### TimeScript.at_script_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L46)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L48)]
 
 ```python
 at_script_creation(self)

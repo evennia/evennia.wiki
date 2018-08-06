@@ -80,9 +80,15 @@ class CmdShoot(Command):
         if target:
             message = "BOOM! The mech fires its gun at %s" % target.key
             location.msg_contents(message)
+
+class CmdLaunch(Command):
+    # make your own 'launch'-command here as an exercise!
+    # (it's very similar to the 'shoot' command above). 
 ```
 
-This is saved as a normal Python module (let’s call it `mechcommands.py`), in a place Evennia looks for such modules (`mygame/commands/`). This command will trigger when the player gives the command “shoot”, “fire,” or even “fire!” with an exclamation mark. The mech can shoot in the air or at a target if you give one. In a real game the gun would probably be given a chance to hit and give damage to the target, but this is enough for now. We also make a second command for launching missiles (`CmdLaunch`). To save space we won’t describe it here; it looks the same except it returns a text about the missiles being fired and has different `key` and `aliases`.
+This is saved as a normal Python module (let’s call it `mechcommands.py`), in a place Evennia looks for such modules (`mygame/commands/`). This command will trigger when the player gives the command “shoot”, “fire,” or even “fire!” with an exclamation mark. The mech can shoot in the air or at a target if you give one. In a real game the gun would probably be given a chance to hit and give damage to the target, but this is enough for now. 
+
+We also make a second command for launching missiles (`CmdLaunch`). To save space we won’t describe it here; it looks the same except it returns a text about the missiles being fired and has different `key` and `aliases`. We leave that up to you to create as an exercise. You could have it print "WOOSH! The mech launches missiles against <target>!", for example. 
 
 Now we shove our commands into a command set. A [Command Set](CommandSet) (CmdSet) is a container holding any number of commands. The command set is what we will store on the mech.
 
@@ -99,15 +105,12 @@ class MechCmdSet(CmdSet):
     key = "mechcmdset"
 
     def at_cmdset_creation(self):
-        "Called once, when cmdset is first created"
-        self.add(default_cmds.CharacterCmdSet)
+        "Called once, when cmdset is first created"        
         self.add(CmdShoot())
         self.add(CmdLaunch())
 ```
 
-This simply groups all the commands we want. We add our new shoot/launch commands and even include the full contents of the default `CharacterCmdSet` in there. This will make a Character’s normal commands available to the mech.
-
-Let’s head back into the game. For testing we will manually attach our new CmdSet to the mech.
+This simply groups all the commands we want. We add our new shoot/launch commands. Let’s head back into the game. For testing we will manually attach our new CmdSet to the mech.
 
     @py self.search("mech").cmdset.add("commands.mechcommands.MechCmdSet")
 
@@ -120,7 +123,9 @@ We are back as the mech! Let’s do some shooting!
     fire!
     BOOM! The mech fires its gun in the air!
 
-There we go, one functioning mech. We can not only walk around as the mech — since the CharacterCmdSet is included in our MechCmdSet, the mech can also do everything a Character could do, like look around, pick up stuff, and have an inventory. We could now shoot the gun at a target or try the missile launch command. Once you have your own mech, what else do you need?
+There we go, one functioning mech. Try your own `launch` command and see that it works too. We can not only walk around as the mech — since the CharacterCmdSet is included in our MechCmdSet, the mech can also do everything a Character could do, like look around, pick up stuff, and have an inventory. We could now shoot the gun at a target or try the missile launch command. Once you have your own mech, what else do you need?
+
+> Note: You'll find that the mech's commands are available to you by just standing in the same location (not just by puppeting it). We'll solve this with a *lock* in the next section.
 
 ## Making a Mech production line
 
@@ -131,8 +136,9 @@ A [Typeclass](Typeclasses) is a near-normal Python class that stores its existen
 ```python
 # in the new file mygame/typeclasses/mech.py
 
-from evennia import Object
+from objects import Object
 from commands.mechcommands import MechCmdSet
+from evennia import default_cmds
 
 class Mech(Object):
     """
@@ -140,10 +146,13 @@ class Mech(Object):
     """
     def at_object_creation(self):
         "This is called only when object is first created"
-        self.cmdset.add_default(MechCmdSet)
-        self.locks.add("puppet:all()")
+        self.cmdset.add_default(default_cmds.CharacterCmdSet)
+        self.cmdset.add(MechCmdSet, permanent=True)
+        self.locks.add("puppet:all();call:false()")
         self.db.desc = "This is a huge mech. It has missiles and stuff."
 ```
+
+For convenience we include the full contents of the default `CharacterCmdSet` in there. This will make a Character’s normal commands available to the mech. We also add the mech-commands from before, making sure they are stored persistently in the database. The locks specify that anyone can puppet the meck and no-one can "call" the mech's Commands from 'outside' it - you have to puppet it to be able to shoot. 
 
 That’s it. When Objects of this type are created, they will always start out with the mech’s command set and the correct lock. We set a default description, but you would probably change this with `@desc` to individualize your mechs as you build them.
 

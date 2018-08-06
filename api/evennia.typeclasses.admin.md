@@ -155,7 +155,7 @@ save(self, commit=True)
 
 
 ### AttributeFormSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/forms/models.py#L882)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/forms/models.py#L882)]
 
 ```python
 __init__(self, data=None, files=None, instance=None, save_as_new=False, \
@@ -200,7 +200,7 @@ save(self, commit=True)
 
 
 ### AttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -247,7 +247,7 @@ get_formset(self, request, obj=None, **kwargs)
 
 
 ### TagAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L522)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L522)]
 
 ```python
 __init__(self, model, admin_site)
@@ -367,7 +367,7 @@ save(self, commit=True)
 
 
 ### TagFormSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/forms/models.py#L882)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/forms/models.py#L882)]
 
 ```python
 __init__(self, data=None, files=None, instance=None, save_as_new=False, \
@@ -412,7 +412,7 @@ save(self, commit=True)
 
 
 ### TagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
 
 ```python
 __init__(self, parent_model, admin_site)

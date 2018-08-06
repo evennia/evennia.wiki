@@ -50,7 +50,7 @@ EvMenu(caller, menu_data,
  - `nodetext_formatter` (callable) - this is used to format the main text (only) of each node. 
  - `options_formatter` (callable) - this is used to format how node options are displayed
  - `node_formatter` (callable) - this formats the entire node, possibly after first being processed by the other formatters. Commonly used to put a frame around the node and similar. 
- - `input_parser` (callable) - this is parsing the input from the user in respect to the node currently active and to respond correctly. Changing this can change the entire functionality of EvMenu. It's not usually needed to modify. 
+ - `input_parser` (callable) - this is parsing the input from the user in respect to the node currently active and to respond correctly. Changing this can change the entire functionality of EvMenu. This doesn't usually need to be modified. 
  - `persistent` (bool) - if `True`, the menu will survive a reload (so the user will not be kicked out by the reload - make sure they can exit on their own!) 
  - All other keyword arguments will be available as initial data for the nodes. They will be available in all nodes as properties on `caller.ndb._menutree` (see below). These will also survive a `@reload` if the menu is `persistent`.
 
@@ -132,7 +132,12 @@ _________________________
 2: Change the description
 ```
 
-Note that since we didn't specify the "name" key, EvMenu will let the user enter numbers instead. In the following examples we will not include the `EvMenu` call but just show nodes running inside the menu.
+Note that since we didn't specify the "name" key, EvMenu will let the user enter numbers instead. In the following examples we will not include the `EvMenu` call but just show nodes running inside the menu. Also, since `EvMenu` also takes a dictionary to describe the menu, we could have called it like this instead in the example:
+
+```python
+EvMenu(caller, {"define_character": define_character}, startnode="define_character")
+
+```
 
 ### Example: Set caller properties
 
@@ -202,7 +207,7 @@ Enter your character's name or <return> to abort.
 You set your name to Gandalf.
 ```
 
-Entering anything at all (even just pressing the return key) will link us back to the `chargen_select` node (not shown). But before doing that, the `exec` option key will fire with the `_set_name` helper function. This analyses the input we just got and returns error messages directly to the caller. Also note that we start `_set_name` with a `_`. This means it will not be identified as a node in its own right if loading this module into EvMenu. 
+Entering anything at all (even just pressing the return key) will link us back to the `chargen_select` node (not shown). But before doing that, the `exec` option key will fire with the `_set_name` helper function. This analyzes the input we just got and returns error messages directly to the caller. Also note that we start `_set_name` with a `_`. This means it will not be identified as a node in its own right if loading this module into EvMenu. 
 
 ### Example: Dynamic goto
 
@@ -398,7 +403,7 @@ def test_set_node(caller):
 
     (check it with examine after quitting the menu).
 
-    This node's has only one option, and one of its key aliases is the
+    This node has only one option, and one of its key aliases is the
     string "_default", meaning it will catch any input, in this case
     to return to the main menu.  So you can e.g. press <return> to go
     back now.
@@ -543,6 +548,8 @@ class CmdTestInput(Command):
 ```
 
 Using `yield` is simple and intuitive, but it will only access input from `self.caller` and you cannot abort or time out the pause until the player has responded. Under the hood, it is actually just a wrapper calling `get_input` described in the following section. 
+
+> Important Note: In Python you *cannot mix `yield` and `return <value>` in the same method*. It has to do with `yield` turning the method into a [generator](https://www.learnpython.org/en/Generators). A `return` without an argument works, you can just not do `return <value>`. This is usually not something you need to do in `func()` anyway, but worth keeping in mind.
 
 ### The `get_input` way
 

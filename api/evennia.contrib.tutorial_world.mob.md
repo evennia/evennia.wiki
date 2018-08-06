@@ -191,6 +191,10 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_home`.
 
+#### Mob.is_connected
+ 
+
+
 #### Mob.is_superuser
  
  > Check if user has an account, and if so, if it is a superuser.

@@ -67,3 +67,7 @@ The argument `msgobj` can be either a string, a previously constructed `Msg` or 
 - `desc` - optional description of channel (seen in listings)
 - `keep_log` (bool) - if the channel should store messages (default)
 - `locks` - A [lock definition](Locks). Channels normally use the access_types `send, admin` and `listen`.
+
+### For further examples:
+
+- [Object to Object Communications](https://github.com/evennia/evennia/wiki/Object-to-Object-Communications)

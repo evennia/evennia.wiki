@@ -49,7 +49,7 @@ The `.db` and `.ndb` properties are very convenient but if you don't know the na
 
 The handlers have normal access methods that allow you to manage and retrieve `Attributes` and `NAttributes`:
 
-- `has(...)` - this checks if the object has an Attribute with this key. This is equivalent to doing `obj.db.key`.
+- `has('attrname')` - this checks if the object has an Attribute with this key. This is equivalent to doing `obj.db.attrname`.
 - `get(...)` - this retrieves the given Attribute. Normally the `value` property of the Attribute is returned, but the method takes keywords for returning the Attribute object itself. By supplying an `accessing_object` to the call one can also make sure to check permissions before modifying anything.
 - `add(...)` - this adds a new Attribute to the object. An optional [lockstring](Locks) can be supplied here to restrict future access and also the call itself may be checked against locks.
 - `remove(...)` - Remove the given Attribute. This can optionally be made to check for permission before performing the deletion.  - `clear(...)`  - removes all Attributes from object.
@@ -104,6 +104,7 @@ So *persistent* data means that your data will survive a server reboot, whereas 
 
 The database doesn't know anything about Python objects, so Evennia must *serialize* Attribute values into a string representation in order to store it to the database. This is done using the `pickle` module of Python (the only exception is if you use the `strattr` keyword of the AttributeHandler to save to the `strvalue` field of the Attribute. In that case you can only save *strings* which will not be pickled). 
 
+It's important to note that when you access the data in an Attribute you are *always* de-serializing it from the database representation every time. This is because we allow for storing database-entities in Attributes too. If we cached it as its Python form, we might end up with situations where the database entity was deleted since we last accessed the Attribute. De-serializing data with a database-entity in it means querying the database for that object and making sure it still exists (otherwise it will be set to `None`). Performance-wise this is usually not a big deal. But if you are accessing the Attribute as part of some big loop or doing a large amount of reads/writes you should first extract it to a temporary variable, operate on *that* and then save the result back to the Attribute. If you are storing a more complex structure like a `dict` or a `list` you should make sure to "disconnect" it from the database before looping over it, as mentioned in the [Retrieving Mutable Objects](#retrieving-mutable-objects) section below.
 
 ### Storing single objects
 
@@ -155,7 +156,7 @@ obj.db.test4 = {'str':34, 'dex':56, 'agi':22, 'int':77}
 obj.db.test5 = {'members': [obj1,obj2,obj3], 'enemies':[obj4,obj5]}
 # a tuple with a list in it
 obj.db.test6 = (1,3,4,8, ["test", "test2"], 9)
-# a set will still be stored and returned as a list [1,2,3,4,5]!
+# a set
 obj.db.test7 = set([1,2,3,4,5])
 # in-situ manipulation
 obj.db.test8 = [1,2,{"test":1}]
@@ -201,6 +202,9 @@ mytup1 = obj.db.mytup
 # iterable is a tuple, so we can edit the internal list as we want 
 # without affecting the database. 
 ```
+
+> Remember also that Attributes will fetch data fresh from the database whenever you read them, so if you are performing big operations on a mutable Attribute property (such as looping over a list or dict) you should make sure to "disconnect" the Attribute's value first and operate on the *copy* rather than on the Attribute. You can gain dramatic speed improvements to big loops this way. 
+
 
 ## Locking and checking Attributes
 

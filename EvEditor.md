@@ -59,7 +59,7 @@ class CmdSetTestAttr(Command):
 
 ### Persistent editor
 
-If you set the `persistent` keyword to `True` when creating the editor, it will remain open even when reloading the game.  In order to be persistent, an editor needs to have its callback functions (`loadfunc, `savefunc` and `quitfunc`) as top-level functions defined in the module.  Since these functions will be stored, Python will need to find them.
+If you set the `persistent` keyword to `True` when creating the editor, it will remain open even when reloading the game.  In order to be persistent, an editor needs to have its callback functions (`loadfunc`, `savefunc` and `quitfunc`) as top-level functions defined in the module.  Since these functions will be stored, Python will need to find them.
 
 ```python
 from evennia import Command

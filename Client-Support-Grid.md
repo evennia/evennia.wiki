@@ -21,7 +21,7 @@ Name                   | Version  | Comments
 [SimpleMU][10](Win)    | full | *UNTESTED*. Discontinued. NAWS reports pixel size.
 [Atlantis][11](Mac)    | 0.9.9.4 | No known issues.
 [GMUD][12]             | 0.0.1 | Can't handle any telnet handshakes. Not recommended.
-[BeipMU][13](Win)      | 3.0.255 | No MXP/UTF-8 support. Best to enable "MUD prompt handling", disable "Handle HTML tags".
+[BeipMU][13](Win)      | 3.0.255 | No MXP support. Best to enable "MUD prompt handling", disable "Handle HTML tags".
 [MudRammer][14](IOS)   | 1.8.7 | Bad Telnet Protocol compliance: displays spurious characters.
 [MUDMaster][15](IOS)   | 1.3.1 | *UNTESTED* 
 [BlowTorch][16](Andr)  | 1.1.3 | *Telnet NOP displays as spurious character.

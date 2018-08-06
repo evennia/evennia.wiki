@@ -204,7 +204,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSetHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L323)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L324)]
 
 ```python
 func(self)

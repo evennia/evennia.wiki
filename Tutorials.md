@@ -19,12 +19,14 @@ _Help with populating your game world._
 
 _General code practices for newbie game developers._
 
-- [Python basic introduction](https://github.com/evennia/evennia/wiki/Python-basic-introduction) - Python intro using Evennia.
+- [Python basic introduction](https://github.com/evennia/evennia/wiki/Python-basic-introduction) (part 1) - Python intro using Evennia.
+- [Python basic introduction](https://github.com/evennia/evennia/wiki/Python-basic-tutorial-part-two) (part 2) - More on objects, classes and finding where things is 
 
 To use Evennia, you will need basic understanding of Python [modules](http://docs.python.org/2/tutorial/modules.html), [variables](http://www.tutorialspoint.com/python/python_variable_types.htm), [conditional statements](http://docs.python.org/tutorial/controlflow.html#if-statements), [loops](http://docs.python.org/tutorial/controlflow.html#for-statements), [functions](http://docs.python.org/tutorial/controlflow.html#defining-functions), [lists, dictionaries, list comprehensions](http://docs.python.org/tutorial/datastructures.html) and [string formatting](http://docs.python.org/tutorial/introduction.html#strings). You should also have a basic understanding of [object-oriented programming](http://www.tutorialspoint.com/python/python_classes_objects.htm) and what Python [Classes](http://docs.python.org/tutorial/classes.html) are.
 
 - [Python tutorials for beginners](https://wiki.python.org/moin/BeginnersGuide/NonProgrammers) - external link with tutorials for those not familiar with coding in general or Python in particular.
 - [Tutorial: Version Control](Version-Control) - use GIT to organize your code both for your own game project and for contributing to Evennia.  
+- MIT offers free courses in many subjects.  Their [Introduction to Computer Science and Programming](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-00sc-introduction-to-computer-science-and-programming-spring-2011/) uses Python as its language of choice.  Longer path, but more in-depth.  Definitely worth a look.
 
 ### Coding - First Step tutorials
 
@@ -35,6 +37,8 @@ _Starting tutorials for you who are new to developing with Evennia._
 - [Tutorial: A small first game](Tutorial-for-basic-MUSH-like-game) - learn basic features as part of building a small but working game from scratch.
 - [Tutorial: Adding new commands](Adding-Command-Tutorial) - focuses specifically on how to add new commands.
 - [Tutorial: Adding new objects](Adding-Object-Typeclass-Tutorial) - focuses specifically on how to add new objects.
+- [Tutorial: Searching objects in the database](https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects) - how to find existing objects so you can operate on them.
+
 
 ### Custom objects and typeclasses
 
@@ -42,6 +46,7 @@ _Examples of designing new objects for your game world_
 
 - [Tutorial: Rooms with Weather](Weather-Tutorial)
 - [Tutorial: Aggressive NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs)
+- [Tutorial: Listening NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--NPC's-listening)
 - [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles)
 - [Tutorial: Making an NPC shop](NPC-shop-Tutorial) (also advanced [EvMenu](EvMenu) usage)
 - [Tutorial: Implementing a Static In Game Map](Static-In-Game-Map) (also [Batch Code](Batch-code-processor) usage)
@@ -70,11 +75,12 @@ _Design various game systems and achieve particular effects._
 - [Hints: Show a different message when trying a non-existent exit](Default-Exit-Errors)
 - [Tutorial: Make automatic tweets of game statistics](https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats)
 - [Tutorial: Handling virtual time in your game](Gametime-Tutorial)
+- [Tutorial: Setting up a coordinate system for rooms](Coordinates)
 - [Tutorial: Adding unit tests to your game project](https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial)
 
 ### Contrib
 
-This section contains tutorials linked with contribs.  These contribs can be used in your game, but you'll need to install them explicitly.  They add common features that can earn you time in implementation.
+_This section contains tutorials linked with contribs.  These contribs can be used in your game, but you'll need to install them explicitly.  They add common features that can earn you time in implementation._
 
 - [In-game Python: dialogues with characters](Dialogues-in-events).
 - [In-game Python: a voice-operated elevator](A-voice-operated-elevator-using-events).

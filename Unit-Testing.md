@@ -2,7 +2,7 @@
 
 *Unit testing* means testing components of a program in isolation from each other to make sure every part works on its own before using it with others. Extensive testing helps avoid new updates causing unexpected side effects as well as alleviates general code rot (a more comprehensive wikipedia article on unit testing can be found [here](http://en.wikipedia.org/wiki/Unit_test)).
 
-A typical unit test sets calls some function or method with a given input, looks at the result and makes sure that this result looks as expected. Rather than having lots of stand-alone test programs, Evennia makes use of a central *test runner*. This is a program that gathers all available tests all over the Evennia source code (called *test suites*) and runs them all in one go. Errors and tracebacks are reported. 
+A typical unit test set calls some function or method with a given input, looks at the result and makes sure that this result looks as expected. Rather than having lots of stand-alone test programs, Evennia makes use of a central *test runner*. This is a program that gathers all available tests all over the Evennia source code (called *test suites*) and runs them all in one go. Errors and tracebacks are reported. 
 
 By default Evennia only tests itself. But you can also add your own tests to your game code and have Evennia run those for you. 
 
@@ -84,7 +84,7 @@ class TestObject(EvenniaTest):
     def test_object_search(self):
         # char1 and char2 are both created in room1
         self.assertEqual(self.char1.search(self.char2.key), self.char2)
-        self.assertEqual(self.char1.search(self.char1.location.key), char1.location)
+        self.assertEqual(self.char1.search(self.char1.location.key), self.char1.location)
         # ...
 ```
 
@@ -98,9 +98,14 @@ Each command tested should have its own `TestCase` class. Inherit this class fro
     from evennia.commands.default.tests import CommandTest
     from evennia.commands.default import general
     class TestSet(CommandTest):
-        "tests the look command by simple call"
-        def test_mycmd(self):
-            self.call(general.CmdLook(), "here", "Room\nroom_desc")
+        "tests the look command by simple call, using Char2 as a target"
+        def test_mycmd_char(self):
+            self.call(general.CmdLook(), "Char2", "Char2(#7)")
+        "tests the look command by simple call, with target as room"
+        def test_mycmd_room(self):
+            self.call(general.CmdLook(), "Room", 
+                      "Room(#1)\nroom_desc\nExits: out(#3)\n"
+                      "You see: Obj(#4), Obj2(#5), Char2(#7)")
 ```
 
 ### Unit testing contribs with custom models
@@ -162,6 +167,29 @@ class TestMyModel(EvenniaTest):
 
 Having an extensive tests suite is very important for avoiding code degradation as Evennia is developed. Only a small fraction of the Evennia codebase is covered by test suites at this point. Writing new tests is not hard, it's more a matter of finding the time to do so. So adding new tests is really an area where everyone can contribute, also with only limited Python skills. 
 
+### A note on making the test runner faster
+
+If you have custom models with a large number of migrations, creating the test database can take a very long time. If you don't require migrations to run for your tests, you can disable them with the django-test-without-migrations package. To install it, simply:
+
+```
+$ pip install django-test-without-migrations
+```
+
+Then add it to your `INSTALLED_APPS` in your `server.conf.settings.py`:
+
+```python
+INSTALLED_APPS = (
+    # ...
+    'test_without_migrations',
+)
+```
+
+After doing so, you can then run tests without migrations by adding the `--nomigrations` argument:
+
+```
+evennia test --settings settings.py --nomigrations .
+```
+
 ## Testing for Game development (mini-tutorial)
 
 Unit testing can be of paramount importance to game developers. When starting with a new game, it is recommended to look into unit testing as soon as possible; an already huge game is much harder to write tests for.  The benefits of testing a game aren't different from the ones regarding library testing.  For example it is easy to introduce bugs that affect previously working code. Testing is there to ensure your project behaves the way it should and continue to do so.
@@ -219,7 +247,7 @@ Let's execute that test to see if it works.
     OK
     Destroying test database for alias 'default'...
 
-We specified the `commands` package to the evennia test command since that's where we put out test file. In this case we could just as well just said `.` to search all of `mygame` for testing files. If we have a lot of tests it may be useful to test only a single set at a time though. We get an information text telling us we are using our custom settings file (instead of Evennia's default file) and then the test runs. The test passes! Change the "FOO" string to something else in the test to see how it looks when it fails.
+We specified the `commands` package to the evennia test command since that's where we put our test file. In this case we could just as well just said `.` to search all of `mygame` for testing files. If we have a lot of tests it may be useful to test only a single set at a time though. We get an information text telling us we are using our custom settings file (instead of Evennia's default file) and then the test runs. The test passes! Change the "FOO" string to something else in the test to see how it looks when it fails.
 
 ### Testing commands
 
@@ -247,9 +275,9 @@ We could create a new test file for this but for now we just append to the `test
 
 * Line 1-4:  we do some importing.  'CommandTest' is going to be our base class for our test, so we need it.  We also import our command ('CmdAbilities' in this case).  Finally we import the 'Character' typeclass.  We need it, since 'CommandTest' doesn't use 'Character', but 'DefaultCharacter', which means the character calling the command won't have the abilities we have written in the 'Character' typeclass.
 * Line 6-8:  that's the body of our test.  Here, a single command is tested in an entire class.  Default commands are usually grouped by category in a single class.  There is no rule, as long as you know where you put your tests.  Note that we set the 'character_typeclass' class attribute to Character.  As explained above, if you didn't do that, the system would create a 'DefaultCharacter' object, not a 'Character'.  You can try to remove line 4 and 8 to see what happens when running the test.
-* Line 10-11:  our unique testing method.  Note its name:  it should begin by 'test_'.  Apart from that, the method is quite simple:  it's an instance method (so it takes the 'self' argument) but no other arguments is needed.  The line 11 uses the 'call' method, which is defined in 'CommandTest'.  It's a useful method that compares a command against an expected result.  It would be like comparing two strings with 'assertEqual', but the 'call' method does more things, including testing the command in a realistic way (calling its hooks in the right order, so you don't have to worry about that).
+* Line 10-11:  our unique testing method.  Note its name:  it should begin by 'test_'.  Apart from that, the method is quite simple:  it's an instance method (so it takes the 'self' argument) but no other arguments are needed.  Line 11 uses the 'call' method, which is defined in 'CommandTest'.  It's a useful method that compares a command against an expected result.  It would be like comparing two strings with 'assertEqual', but the 'call' method does more things, including testing the command in a realistic way (calling its hooks in the right order, so you don't have to worry about that).
 
-Our line 11 could be understood as:  test the 'abilities' command (first parameter), with no argument (second parameter), and check that the character using it receives his/her abilities (third parameter).
+Line 11 can be understood as:  test the 'abilities' command (first parameter), with no argument (second parameter), and check that the character using it receives his/her abilities (third parameter).
 
 Let's run our new test:
 

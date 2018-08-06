@@ -2,11 +2,11 @@
 
 The *MonitorHandler* is a system for watching changes in properties or Attributes on objects. A monitor can be thought of as a sort of trigger that responds to change. 
 
-The main use for the MonitorHandler is to report changes to the client; for example the client Session may ask Evennia to monitor the value of the Characer's `Health` attribute and report whenever it changes. This way the client could for example update its health bar graphic as needed. 
+The main use for the MonitorHandler is to report changes to the client; for example the client Session may ask Evennia to monitor the value of the Characer's `health` attribute and report whenever it changes. This way the client could for example update its health bar graphic as needed. 
 
 ## Using the MonitorHandler
 
-The MontorHandler is accessed from the singleton `evennia.MONITOR_HANDLER`. It can be reached directly from `evennia.scripts.monitorhandler.MONITOR_HANDLER`.
+The MontorHandler is accessed from the singleton `evennia.MONITOR_HANDLER`. The code for the handler is in `evennia.scripts.monitorhandler`.
 
 Here's how to add a new monitor: 
 
@@ -42,20 +42,24 @@ def _monitor_callback(**kwargs):
         new_value = obj.attributes.get(fieldname)
 
     obj.msg("%s.%s changed to '%s'." % \
-                  (obj.key, fieldname, new_value)
+                  (obj.key, fieldname, new_value))
 
-# assume we have obj from somewhere
+# (we could add _some_other_monitor_callback here too)
 
-monitorhandler.add(obj, "desc", _monitor_callback)
-monitorhandler.add(obj, "db_key", _monitor_callback)
+# monitor Attribute (assume we have obj from before)
+monitorhandler.add(obj, "desc", _monitor_callback)  
+# monitor same db-field with two different callbacks (must separate by id_string)
+monitorhandler.add(obj, "db_key", _monitor_callback, id_string="foo")  
+monitorhandler.add(obj, "db_key", _some_other_monitor_callback, id_string="bar")
 
 ```
 
 A monitor is uniquely identified by the combination of its object, the name of the field/attribute to monitor and an eventual `idstring`. The `idstring` will be the empty string most of the time. 
 
-So to un-monitor you need to supply these so the system can find the monitor:
+So to un-monitor you need to supply these so the system can uniquely find the monitor:
 
 ```
 monitorhandler.remove(obj, "desc")
-monitorhandler.remove(obj, "db_key")
+monitorhandler.remove(obj, "db_key", idstring="foo")
+monitorhandler.remove(obj, "db_key", idstring="bar")
 ```

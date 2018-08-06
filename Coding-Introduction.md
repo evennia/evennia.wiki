@@ -4,6 +4,10 @@ Evennia allows for a lot of freedom when designing your game - but to code effic
 
 Here are some pointers to get you going. 
 
+### Python
+
+Evennia is developed using Python. Even if you are more of a designer than a coder, it is wise to learn how to read and understand basic Python code. If you are new to Python, or need a refresher, take a look at our two-part [Python introduction](https://github.com/evennia/evennia/wiki/Python-basic-introduction).
+
 ### Explore Evennia interactively
 
 When new to Evennia it can be hard to find things or figure out what is available. Evennia offers a special interactive python shell that allows you to experiment and try out things. It's recommended to use [ipython](http://ipython.org/) for this since the vanilla python prompt is very limited. Here are some simple commands to get started: 
