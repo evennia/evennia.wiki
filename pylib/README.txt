@@ -19,6 +19,7 @@ This folder contains helper scripts for manipulating and creating wiki pages.
                             ReST docs with the rest of the documentation.  ReadTheDocs will pick
                             this up once committed to the repo. Updates will appear in the sphinx/
                             directory. 
+9. Push sphinx branch, checkout master again
 
 # Don't run 
 
