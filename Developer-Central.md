@@ -25,7 +25,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 
 #### Core components and protocols
 
-- [Server and Portal](Portal-and-Server)  
+- [Server and Portal](Portal-and-Server)
   - [Sessions](Sessions)
   - [Configuration and module plugins](Server-Conf)
 - [The message path](Messagepath)
@@ -34,13 +34,13 @@ This page serves as a central nexus for information on using Evennia as well as 
   - [Adding new protocols (client APIs) and services](Custom-Protocols)
 - [Adding new database models](New-Models)
 - [Running and writing unit tests](Unit-Testing)
-- [Running profiling](Profiling) 
+- [Running profiling](Profiling)
 - [Debugging your code](Debugging)
 
 #### In-game Commands
 
 - [Command System overview](Command-System)
-- [Commands](Commands) 
+- [Commands](Commands)
 - [Command Sets](Command-Sets)
 - [Command Auto-help](Help-System#command-auto-help-system)
 
@@ -90,5 +90,5 @@ This page serves as a central nexus for information on using Evennia as well as 
 
 
 [group]: https://groups.google.com/forum/#!forum/evennia
-[online-form]: https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0 
+[online-form]: https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0
 [issues]: https://github.com/evennia/evennia/issues

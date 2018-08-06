@@ -66,7 +66,7 @@ This chapter helps with installing and managing the server itself as well as fig
    Choosing-An-SQL-Server
    Apache-Config
    Updating-Your-Game
-   The-Settings-File
+   Server-Conf
    Online-Setup
 
 
@@ -84,6 +84,7 @@ This chapter is aimed at game administrators – the higher-ups that possess she
    RSS
    Text-Encodings
    Internationalization
+   Client-Support-Grid
 
 
 Builder Documentation
@@ -95,12 +96,14 @@ This chapter contains information useful to world builders and designers.
    :maxdepth: 2
 
    Building-Quickstart
-   Colours
+   TextTags
+   Building-Permissions
    Connection-Screen
    Batch-Processors
    Batch-Command-Processor
    Batch-Code-Processor
-   Building-Permissions
+   Spawner
+   Tutorial-World-Introduction
 
 
 Developer Basics
@@ -112,7 +115,7 @@ This chapter gives an introduction to coding with Evennia.
    :maxdepth: 2
 
    Coding-Introduction
-   Version-Control
+   Execute-Python-Code
    Quirks
    Licensing
 
@@ -128,30 +131,38 @@ This chapter details the inner workings of Evennia. It is useful both for game d
 
    ev-API
    Directory-Overview
+
    Server-Conf
    Portal-And-Server
    Sessions
-   Session-Protocols
+   Messagepath
+   OOB
+   Inputfuncs
+   Custom-Protocols
+
    Commands
    Command-Sets
 
    Typeclasses
    Objects
    Scripts
-   Players
+   Accounts
    Communications
+
    Attributes
+   Nicks
+   Tags
 
    Locks
    Help-System
-   Nicks
-   Tags
-   Portal-Sessions-and-Protocols
-   Caches
-   Web-Features
    TickerHandler
+   MonitorHandler
    Spawner
-   OOB
+   EvMenu
+   EvMore
+   EvEditor
+
+   Web-Features
 
 
 Coding utilities
@@ -163,10 +174,13 @@ This chapter explains various coding utilities and coding practices useful for w
    :maxdepth: 2
 
    New-Models
-   Execute-Python-Code
-   Profiling
-   Unit-Testing
    Coding-Utils
+   Version-Control
+   Profiling
+
+   Unit-Testing
+   Setting-up-PyCharm
+   Using-Travis
    Async-Process
 
 
@@ -178,22 +192,57 @@ This chapter holds tutorials and step-by-step instructions on various Evennia to
 .. toctree::
    :maxdepth: 2
 
+   Python-basic-introduction
+   Python-basic-introduction-part-two
+
+   Version-Control
+
    First-Steps-Coding
    Tutorial-for-basic-MUSH-like-game
 
    Adding-Command-Tutorial
    Adding-Object-Typeclass-Tutorial
-   Tutorial-World-Introduction
-   Command-Duration
+   Tutorial:-Searching-For-Objects
+
    Command-Prompt
-   Default-Exit-Errors
+   Tutorial:--Aggressive-NPCs
+   Tutorial:--NPC's-listening
+   Tutorial:--Vehicles
+   NPC-shop-Tutorial
+
+   Static-In-Game-Map
+   Dynamic-In-Game-Map
+
    Implementing-a-game-rule-system
-   Manually-Configuring-Colour
-   Ticker-Scripts
-   Weather-Tutorial
+   Turn-based-Combat-System
+   Evennia-for-roleplaying-sessions
+
+   Command-Prompt
    Zones
+   Command-Duration
+   Command-Cooldown
+   Mass-and-weight-for-objects
+   Default-Exit-Errors
+   Tutorial:-Tweeting-Game-Stats
+   Gametime-Tutorial
+   Coordinates
+
+   Dialogues-in-events
+   A-voice-operated-elevator-using-events
+
+   Add-a-simple-new-web-page
    Web-Tutorial
+
    Web-Character-View-Tutorial
+   Help-System-Tutorial
+   Add-a-wiki-on-your-website
+   Web-Character-Generation
+
+   Bootstrap-&-Evennia
+   Bootstrap-Components-and-Utilities
+
+   Evennia-for-Diku-Users
+   Evennia-for-MUSH-Users
 
 
 Appendix
