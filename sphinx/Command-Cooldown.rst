@@ -7,8 +7,10 @@ that command over and over. Or in an advanced combat system, a massive
 swing may offer a chance of lots of damage at the cost of not being able
 to re-do it for a while. Such effects are called *cooldowns*.
 
-Evennia allows for many ways to implement cooldowns (another idea, using
-asynchronous timers, is found `here`_).
+This page exemplifies a very resource-efficient way to do cooldowns. A
+more ‘active’ way is to use asynchronous delays as in the `command
+duration tutorial`_, the two might be useful to combine if you want to
+echo some message to the user after the cooldown ends.
 
 Non-persistent cooldown
 -----------------------
@@ -42,16 +44,17 @@ time to see if a desired delay has passed.
             "Implement the spell"
         
             # check cooldown (5 minute cooldown)
+            now = time.time()   
             if hasattr(self, "lastcast") and \
-                          time.time() - self.lastcast < 5 * 60:
-                mess = "You cannot cast this spell again yet."
-                self.caller.msg(mess)
+                    now - self.lastcast < 5 * 60:
+                message = "You cannot cast this spell again yet."
+                self.caller.msg(message)
                 return 
         
             #[the spell effect is implemented]
         
             # if the spell was successfully cast, store the casting time
-            self.lastcast = time.time() 
+            self.lastcast = now 
 
 We just check the ``lastcast`` flag, and update it if everything works
 out. Simple and very effective since everything is just stored in
@@ -71,20 +74,22 @@ storage.
 
 .. code:: python
 
-        #[...]
+        # inside the func() of CmdSpellFirestorm as above
+
         # check cooldown (5 minute cooldown)
                 
+        now = time.time()
         lastcast = self.caller.db.firestorm_lastcast 
                 
-        if lastcast and time.time() - lastcast < 5 * 60:
-            mess = "You need to wait before casting this spell again."
-            self.caller.msg(mess)
+        if lastcast and now - lastcast < 5 * 60:
+            message = "You need to wait before casting this spell again."
+            self.caller.msg(message)
             return      
           
         #[the spell effect is implemented]
         
         # if the spell was successfully cast, store the casting time
-        self.caller.db.firestorm_lastcast = time.time()
+        self.caller.db.firestorm_lastcast = now
 
 Since we are storing as an `Attribute`_, we need to identify the
 variable as ``firestorm_lastcast`` so we are sure we get the right one
@@ -96,5 +101,5 @@ fire-related spells for a while. Or, in the case of taking that big
 swing with the sword, this could now block all other types of attacks
 for a while before the warrior can recover.
 
-.. _here: Command-Duration#Blocking-Commands
+.. _command duration tutorial: Command-Duration#Blocking-Commands
 .. _Attribute: Attributes.html

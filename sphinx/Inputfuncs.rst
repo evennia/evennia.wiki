@@ -2,7 +2,7 @@ Inputfuncs
 ==========
 
 An *inputfunc* is an Evennia function that handles a particular input
-(an *inputcommand*) from the client. The inputfunc is the last
+(an `inputcommand`_) from the client. The inputfunc is the last
 destination for the inputcommand along the `ingoing message path`_. The
 inputcommand always has the form ``(commandname, (args), {kwargs})`` and
 Evennia will use this to try to find and call an inputfunc on the form
@@ -204,6 +204,7 @@ unmonitor
 
 A convenience wrapper that sends “stop” to the ``monitor`` function.
 
+.. _inputcommand: OOB.html
 .. _ingoing message path: messagepath#the-ingoing-message-path
 .. _Command: Commands.html
 .. _Ticker: TickerHandler.html

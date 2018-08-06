@@ -183,7 +183,7 @@ We just show the customer the ``desc`` of the item. In a more elaborate
 setup you might want to show things like weapon damage and special stats
 here as well.
 
-When the user choose the “buy” option, EvTable will execute the ``exec``
+When the user choose the “buy” option, EvMenu will execute the ``exec``
 instruction *before* we go back to the top node (the ``goto``
 instruction). For this we make a little inline function
 ``buy_ware_result``. EvMenu will call the function given to ``exec``

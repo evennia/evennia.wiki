@@ -91,8 +91,8 @@ the same for the ``.nattributes`` property.
 The handlers have normal access methods that allow you to manage and
 retrieve ``Attributes`` and ``NAttributes``:
 
--  ``has(...)`` - this checks if the object has an Attribute with this
-   key. This is equivalent to doing ``obj.db.key``.
+-  ``has('attrname')`` - this checks if the object has an Attribute with
+   this key. This is equivalent to doing ``obj.db.attrname``.
 -  ``get(...)`` - this retrieves the given Attribute. Normally the
    ``value`` property of the Attribute is returned, but the method takes
    keywords for returning the Attribute object itself. By supplying an
@@ -209,6 +209,22 @@ Python (the only exception is if you use the ``strattr`` keyword of the
 AttributeHandler to save to the ``strvalue`` field of the Attribute. In
 that case you can only save *strings* which will not be pickled).
 
+It’s important to note that when you access the data in an Attribute you
+are *always* de-serializing it from the database representation every
+time. This is because we allow for storing database-entities in
+Attributes too. If we cached it as its Python form, we might end up with
+situations where the database entity was deleted since we last accessed
+the Attribute. De-serializing data with a database-entity in it means
+querying the database for that object and making sure it still exists
+(otherwise it will be set to ``None``). Performance-wise this is usually
+not a big deal. But if you are accessing the Attribute as part of some
+big loop or doing a large amount of reads/writes you should first
+extract it to a temporary variable, operate on *that* and then save the
+result back to the Attribute. If you are storing a more complex
+structure like a ``dict`` or a ``list`` you should make sure to
+“disconnect” it from the database before looping over it, as mentioned
+in the `Retrieving Mutable Objects`_ section below.
+
 Storing single objects
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -285,7 +301,7 @@ the iterable.
     obj.db.test5 = {'members': [obj1,obj2,obj3], 'enemies':[obj4,obj5]}
     # a tuple with a list in it
     obj.db.test6 = (1,3,4,8, ["test", "test2"], 9)
-    # a set will still be stored and returned as a list [1,2,3,4,5]!
+    # a set
     obj.db.test7 = set([1,2,3,4,5])
     # in-situ manipulation
     obj.db.test8 = [1,2,{"test":1}]
@@ -357,6 +373,13 @@ database.
     # iterable is a tuple, so we can edit the internal list as we want 
     # without affecting the database. 
 
+    Remember also that Attributes will fetch data fresh from the
+    database whenever you read them, so if you are performing big
+    operations on a mutable Attribute property (such as looping over a
+    list or dict) you should make sure to “disconnect” the Attribute’s
+    value first and operate on the *copy* rather than on the Attribute.
+    You can gain dramatic speed improvements to big loops this way.
+
 Locking and checking Attributes
 -------------------------------
 
@@ -416,6 +439,7 @@ type.
 .. _Nicks: Nicks.html
 .. _Attribute Handler: Attributes#The_Attribute_Handler
 .. _Script: Scripts.html
+.. _Retrieving Mutable Objects: #retrieving-mutable-objects
 .. _pickled: http://docs.python.org/library/pickle.html
 .. _Tuples: https://docs.python.org/2/library/functions.html#tuple
 .. _Lists: https://docs.python.org/2/tutorial/datastructures.html#more-on-lists

@@ -98,7 +98,7 @@ A-Z
 -  `look`_ - look while out-of-character
 -  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook>`__
    - look at location or object
--  `nick`_ - define a personal alias/nick
+-  `nick`_ - define a personal alias/nick by defining a string to
 -  `page`_ - send a private message to another account
 -  `pose`_ - strike a pose
 -  `quit`_ - quit when in unlogged-in state
@@ -122,9 +122,10 @@ Command details
 @charcreate (CmdCharCreate)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (account.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@charcreate"
+-  key = @charcreate
 -  aliases = []
 -  `locks`_ = “cmd:pperm(Player)”
 -  `help\_category`_ = “General”
@@ -142,14 +143,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         always be able to access your character using lower-case letters
         if you want.
 
-`open source (account.py)`_
-
 @color (CmdColorTest)
 ^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (account.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@color"
+-  key = @color
 -  aliases = []
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -168,14 +168,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         standard. No checking is done to determine your client supports
         color - if not you will see rubbish appear.
 
-`open source (account.py)`_
-
 @ic (CmdIC)
 ^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (account.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@ic"
+-  key = @ic
 -  aliases = ['@puppet']
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -198,14 +197,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         account. In principle <character> can be any in-game object as long
         as you the account have access right to puppet it.
 
-`open source (account.py)`_
-
 @ooc (CmdOOC)
 ^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (account.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@ooc"
+-  key = @ooc
 -  aliases = ['@unpuppet']
 -  `locks`_ = “cmd:pperm(Player)”
 -  `help\_category`_ = “General”
@@ -222,14 +220,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
         This will leave your current character and put you in a incorporeal OOC state.
 
-`open source (account.py)`_
-
 @option (CmdOption)
 ^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (account.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@option"
+-  key = @option
 -  aliases = ['@options']
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -242,7 +239,7 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         Usage:
           @option[/save] [name = value]
 
-        Switch:
+        Switches:
           save - Save the current option settings for future logins.
           clear - Clear the saved options.
 
@@ -250,14 +247,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         settings. Note that saved options may not be able to be used if
         later connecting with a client with different capabilities.
 
-`open source (account.py)`_
-
 @password (CmdPassword)
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (account.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@password"
+-  key = @password
 -  aliases = []
 -  `locks`_ = “cmd:pperm(Player)”
 -  `help\_category`_ = “General”
@@ -272,14 +268,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
         Changes your password. Make sure to pick a safe one.
 
-`open source (account.py)`_
-
 @quell (CmdQuell)
 ^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (account.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@quell"
+-  key = @quell
 -  aliases = ['@unquell']
 -  `locks`_ = “cmd:pperm(Player)”
 -  `help\_category`_ = “General”
@@ -301,14 +296,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         use a higher-permission Character to escalate their permission level.
         Use the unquell command to revert back to normal operation.
 
-`open source (account.py)`_
-
 @quit (CmdQuit)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (account.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@quit"
+-  key = @quit
 -  aliases = []
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -327,14 +321,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         Gracefully disconnect your current session from the
         game. Use the /all switch to disconnect from all sessions.
 
-`open source (account.py)`_
-
 @sessions (CmdSessions)
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultSession (`SessionCmdSet`_).
+| (`Source (account.py)`_) Belongs
+| to the `cmdset`_ DefaultSession (`SessionCmdSet`_).
 
--  key = %22@sessions"
+-  key = @sessions
 -  aliases = []
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -349,14 +342,13 @@ Belongs to the `cmdset`_ DefaultSession (`SessionCmdSet`_).
 
         Lists the sessions currently connected to your account.
 
-`open source (account.py)`_
-
 look (CmdOOCLook)
 ^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (account.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = “look”
+-  key = look
 -  aliases = [‘l’, ‘ls’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -371,14 +363,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
         Look in the ooc state.
 
-`open source (account.py)`_
-
 who (CmdWho)
 ^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (account.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = “who”
+-  key = who
 -  aliases = [‘doing’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -395,8 +386,6 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         Shows who is currently online. Doing is an alias that limits info
         also for those with all permissions.
 
-`open source (account.py)`_
-
 ``admin.py``
 ~~~~~~~~~~~~
 
@@ -406,9 +395,10 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 @ban (CmdBan)
 ^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (admin.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@ban"
+-  key = @ban
 -  aliases = ['@bans']
 -  `locks`_ = “cmd:perm(ban) or perm(Developer)”
 -  `help\_category`_ = “Admin”
@@ -446,14 +436,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         accidentally block innocent users connecting from the same country
         or region.
 
-`open source (admin.py)`_
-
 @boot (CmdBoot)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (admin.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@boot"
+-  key = @boot
 -  aliases = []
 -  `locks`_ = “cmd:perm(boot) or perm(Admin)”
 -  `help\_category`_ = “Admin”
@@ -473,14 +462,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Boot an account object from the server. If a reason is
         supplied it will be echoed to the user unless /quiet is set.
 
-`open source (admin.py)`_
-
 @delaccount (CmdDelAccount)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (admin.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@delaccount"
+-  key = @delaccount
 -  aliases = []
 -  `locks`_ = “cmd:perm(delaccount) or perm(Developer)”
 -  `help\_category`_ = “Admin”
@@ -500,14 +488,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         Completely deletes a user from the server database,
         making their nick and e-mail again available.
 
-`open source (admin.py)`_
-
 @emit (CmdEmit)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (admin.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@emit"
+-  key = @emit
 -  aliases = ['@remit', '@pemit']
 -  `locks`_ = “cmd:perm(emit) or perm(Builder)”
 -  `help\_category`_ = “Admin”
@@ -523,9 +510,9 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           @pemit           [<obj>, <obj>, ... =] <message>
 
         Switches:
-          room : limit emits to rooms only (default)
-          accounts : limit emits to accounts only
-          contents : send to the contents of matched objects too
+          room     -  limit emits to rooms only (default)
+          accounts -  limit emits to accounts only
+          contents -  send to the contents of matched objects too
 
         Emits a message to the selected objects or to
         your immediate surroundings. If the object is a room,
@@ -533,14 +520,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         limited forms of @emit, for sending to rooms and
         to accounts respectively.
 
-`open source (admin.py)`_
-
 @perm (CmdPerm)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (admin.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@perm"
+-  key = @perm
 -  aliases = ['@setperm']
 -  `locks`_ = “cmd:perm(perm) or perm(Developer)”
 -  `help\_category`_ = “Admin”
@@ -555,20 +541,19 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           @perm[/switch] *<account> [= <permission>[,<permission>,...]]
 
         Switches:
-          del : delete the given permission from <object> or <account>.
-          account : set permission on an account (same as adding * to name)
+          del     -  delete the given permission from <object> or <account>.
+          account -  set permission on an account (same as adding * to name)
 
         This command sets/clears individual permission strings on an object
         or account. If no permission is given, list all permissions on <object>.
 
-`open source (admin.py)`_
-
 @unban (CmdUnban)
 ^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (admin.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@unban"
+-  key = @unban
 -  aliases = []
 -  `locks`_ = “cmd:perm(unban) or perm(Developer)”
 -  `help\_category`_ = “Admin”
@@ -586,14 +571,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         list of bans. Use the numbers in this list to select which one to
         unban.
 
-`open source (admin.py)`_
-
 @userpassword (CmdNewPassword)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (admin.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@userpassword"
+-  key = @userpassword
 -  aliases = []
 -  `locks`_ = “cmd:perm(newpassword) or perm(Admin)”
 -  `help\_category`_ = “Admin”
@@ -608,14 +592,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
         Set an account's password.
 
-`open source (admin.py)`_
-
 @wall (CmdWall)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (admin.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@wall"
+-  key = @wall
 -  aliases = []
 -  `locks`_ = “cmd:perm(wall) or perm(Admin)”
 -  `help\_category`_ = “Admin”
@@ -628,9 +611,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Usage:
           @wall <message>
 
-        Announces a message to all connected accounts.
-
-`open source (admin.py)`_
+        Announces a message to all connected sessions
+        including all currently unlogged in.
 
 ``batchprocess.py``
 ~~~~~~~~~~~~~~~~~~~
@@ -641,9 +623,10 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 @batchcode (CmdBatchCode)
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (batchprocess.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@batchcode"
+-  key = @batchcode
 -  aliases = ['@batchcodes']
 -  `locks`_ = “cmd:superuser()”
 -  `help\_category`_ = “Building”
@@ -667,14 +650,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Runs batches of commands from a batch-code text file (*.py).
 
-`open source (batchprocess.py)`_
-
 @batchcommands (CmdBatchCommands)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (batchprocess.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@batchcommands"
+-  key = @batchcommands
 -  aliases = ['@batchcmd', '@batchcommand']
 -  `locks`_ = “cmd:perm(batchcommands) or perm(Developer)”
 -  `help\_category`_ = “Building”
@@ -694,8 +676,6 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Runs batches of commands from a batch-cmd text file (*.ev).
 
-`open source (batchprocess.py)`_
-
 ``building.py``
 ~~~~~~~~~~~~~~~
 
@@ -705,9 +685,10 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 @alias (CmdSetObjAlias)
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@alias"
+-  key = @alias
 -  aliases = ['@setobjalias']
 -  `locks`_ = “cmd:perm(setobjalias) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -720,23 +701,28 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Usage:
           @alias <obj> [= [alias[,alias,alias,...]]]
           @alias <obj> =
+          @alias/category <obj> = [alias[,alias,...]:<category>
+
+        Switches:
+          category - requires ending input with :category, to store the
+            given aliases with the given category.
 
         Assigns aliases to an object so it can be referenced by more
-        than one name. Assign empty to remove all aliases from object.
+        than one name. Assign empty to remove all aliases from object. If
+        assigning a category, all aliases given will be using this category.
 
         Observe that this is not the same thing as personal aliases
         created with the 'nick' command! Aliases set with @alias are
         changing the object in question, making those aliases usable
         by everyone.
 
-`open source (building.py)`_
-
 @cmdsets (CmdListCmdSets)
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@cmdsets"
+-  key = @cmdsets
 -  aliases = ['@listcmsets']
 -  `locks`_ = “cmd:perm(listcmdsets) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -752,14 +738,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         This displays all cmdsets assigned
         to a user. Defaults to yourself.
 
-`open source (building.py)`_
-
 @copy (CmdCopy)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@copy"
+-  key = @copy
 -  aliases = []
 -  `locks`_ = “cmd:perm(copy) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -781,14 +766,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Create one or more copies of an object. If you don't supply any targets,
         one exact copy of the original object will be created with the name *_copy.
 
-`open source (building.py)`_
-
 @cpattr (CmdCpAttr)
 ^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@cpattr"
+-  key = @cpattr
 -  aliases = []
 -  `locks`_ = “cmd:perm(cpattr) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -816,14 +800,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Copy the attribute one object to one or more attributes on another object.
         If you don't supply a source object, yourself is used.
 
-`open source (building.py)`_
-
 @create (CmdCreate)
 ^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@create"
+-  key = @create
 -  aliases = []
 -  `locks`_ = “cmd:perm(create) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -851,14 +834,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
            @create/drop button;red : examples.red_button.RedButton
 
-`open source (building.py)`_
-
 @desc (CmdDesc)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@desc"
+-  key = @desc
 -  aliases = ['@describe']
 -  `locks`_ = “cmd:perm(desc) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -877,14 +859,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Sets the "desc" attribute on an object. If an object is not given,
         describe the current room.
 
-`open source (building.py)`_
-
 @destroy (CmdDestroy)
 ^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@destroy"
+-  key = @destroy
 -  aliases = ['@del', '@delete']
 -  `locks`_ = “cmd:perm(destroy) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -897,11 +878,11 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Usage:
            @destroy[/switches] [obj, obj2, obj3, [dbref-dbref], ...]
 
-        switches:
+        Switches:
            override - The @destroy command will usually avoid accidentally
                       destroying account objects. This switch overrides this safety.
            force - destroy without confirmation.
-        examples:
+        Examples:
            @destroy house, roof, door, 44-78
            @destroy 5-10, flower, 45
            @destroy/force north
@@ -911,14 +892,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         displays a confirmation before destroying, to make sure of your choice.
         You can specify the /force switch to bypass this confirmation.
 
-`open source (building.py)`_
-
 @dig (CmdDig)
 ^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@dig"
+-  key = @dig
 -  aliases = []
 -  `locks`_ = “cmd:perm(dig) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -947,14 +927,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         like to the name of the room and the exits in question; an example
         would be 'north;no;n'.
 
-`open source (building.py)`_
-
 @examine (CmdExamine)
 ^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@examine"
+-  key = @examine
 -  aliases = ['@ex', ‘exam’]
 -  `locks`_ = “cmd:perm(examine) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -978,14 +957,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
         Append a * before the search string to examine an account.
 
-`open source (building.py)`_
-
 @find (CmdFind)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@find"
+-  key = @find
 -  aliases = ['@locate', '@search']
 -  `locks`_ = “cmd:perm(find) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -997,12 +975,15 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Usage:
           @find[/switches] <name or dbref or *account> [= dbrefmin[-dbrefmax]]
+          @locate - this is a shorthand for using the /loc switch.
 
         Switches:
-          room - only look for rooms (location=None)
-          exit - only look for exits (destination!=None)
-          char - only look for characters (BASE_CHARACTER_TYPECLASS)
-          exact- only exact matches are returned.
+          room       - only look for rooms (location=None)
+          exit       - only look for exits (destination!=None)
+          char       - only look for characters (BASE_CHARACTER_TYPECLASS)
+          exact      - only exact matches are returned.
+          loc        - display object location if exists and match has one result
+          startswith - search for names starting with the string, rather than containing
 
         Searches the database for an object of a particular name or exact #dbref.
         Use *accountname to search for an account. The switches allows for
@@ -1010,14 +991,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         limits matches to within the given dbrefs range, or above/below if only
         one is given.
 
-`open source (building.py)`_
-
 @link (CmdLink)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@link"
+-  key = @link
 -  aliases = []
 -  `locks`_ = “cmd:perm(link) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1043,14 +1023,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         the @unlink command) and the third form (without =) just shows the
         currently set destination.
 
-`open source (building.py)`_
-
 @lock (CmdLock)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@lock"
+-  key = @lock
 -  aliases = ['@locks']
 -  `locks`_ = “cmd: perm(locks) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1079,22 +1058,21 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         For example:
            'get: id(25) or perm(Admin)'
-        The 'get' access_type is checked by the get command and will
-        an object locked with this string will only be possible to
-        pick up by Admins or by object with id=25.
+        The 'get' lock access_type is checked e.g. by the 'get' command.
+        An object locked with this example lock will only be possible to pick up
+        by Admins or by an object with id=25.
 
         You can add several access_types after one another by separating
         them by ';', i.e:
-           'get:id(25);delete:perm(Builder)'
-
-`open source (building.py)`_
+           'get:id(25); delete:perm(Builder)'
 
 @mvattr (CmdMvAttr)
 ^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@mvattr"
+-  key = @mvattr
 -  aliases = []
 -  `locks`_ = “cmd:perm(mvattr) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1116,14 +1094,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Move an attribute from one object to one or more attributes on another
         object. If you don't supply a source object, yourself is used.
 
-`open source (building.py)`_
-
 @name (CmdName)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@name"
+-  key = @name
 -  aliases = ['@rename']
 -  `locks`_ = “cmd:perm(rename) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1139,14 +1116,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Rename an object to something new. Use *obj to
         rename an account.
 
-`open source (building.py)`_
-
 @open (CmdOpen)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@open"
+-  key = @open
 -  aliases = []
 -  `locks`_ = “cmd:perm(open) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1165,14 +1141,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         can be given both as a #dbref and a name, if that name is globally
         unique.
 
-`open source (building.py)`_
-
 @script (CmdScript)
 ^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@script"
+-  key = @script
 -  aliases = ['@addscript']
 -  `locks`_ = “cmd:perm(script) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1197,14 +1172,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         object without specifying a script key/path will start/stop ALL scripts on
         the object.
 
-`open source (building.py)`_
-
 @set (CmdSetAttribute)
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@set"
+-  key = @set
 -  aliases = []
 -  `locks`_ = “cmd:perm(set) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1222,6 +1196,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Switch:
             edit: Open the line editor (string values only)
+            script: If we're trying to set an attribute on a script
+            channel: If we're trying to set an attribute on a channel
+            account: If we're trying to set an attribute on an account
+            room: Setting an attribute on a room (global search)
+            exit: Setting an attribute on an exit (global search)
+            char: Setting an attribute on a character (global search)
+            character: Alias for char, as above.
 
         Sets attributes on objects. The second form clears
         a previously set attribute while the last form
@@ -1240,14 +1221,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         write proper Python syntax too - notably you must include quotes
         around your strings or you will get an error.
 
-`open source (building.py)`_
-
 @sethome (CmdSetHome)
 ^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@sethome"
+-  key = @sethome
 -  aliases = []
 -  `locks`_ = “cmd:perm(@sethome) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1267,15 +1247,14 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         If no location is given, just view the object's home location.
 
-`open source (building.py)`_
-
 @spawn (CmdSpawn)
 ^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@spawn"
--  aliases = []
+-  key = @spawn
+-  aliases = [‘olc’]
 -  `locks`_ = “cmd:perm(spawn) or perm(Builder)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -1285,44 +1264,70 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         spawn objects from prototype
 
         Usage:
-          @spawn
-          @spawn[/switch] <prototype_name>
-          @spawn[/switch] {prototype dictionary}
+          @spawn[/noloc] <prototype_key>
+          @spawn[/noloc] <prototype_dict>
 
-        Switch:
+          @spawn/search [prototype_keykey][;tag[,tag]]
+          @spawn/list [tag, tag, ...]
+          @spawn/show [<prototype_key>]
+          @spawn/update <prototype_key>
+
+          @spawn/save <prototype_dict>
+          @spawn/edit [<prototype_key>]
+          @olc     - equivalent to @spawn/edit
+
+        Switches:
           noloc - allow location to be None if not specified explicitly. Otherwise,
                   location will default to caller's current location.
+          search - search prototype by name or tags.
+          list - list available prototypes, optionally limit by tags.
+          show, examine - inspect prototype by key. If not given, acts like list.
+          save - save a prototype to the database. It will be listable by /list.
+          delete - remove a prototype from database, if allowed to.
+          update - find existing objects with the same prototype_key and update
+                   them with latest version of given prototype. If given with /save,
+                   will auto-update all objects with the old version of the prototype
+                   without asking first.
+          edit, olc - create/manipulate prototype in a menu interface.
 
         Example:
           @spawn GOBLIN
           @spawn {"key":"goblin", "typeclass":"monster.Monster", "location":"#2"}
+          @spawn/save {"key": "grunt", prototype: "goblin"};;mobs;edit:all()
 
         Dictionary keys:
-          |wprototype  |n - name of parent prototype to use. Can be a list for
-                            multiple inheritance (inherits left to right)
+          |wprototype_parent  |n - name of parent prototype to use. Required if typeclass is
+                            not set. Can be a path or a list for multiple inheritance (inherits
+                            left to right). If set one of the parents must have a typeclass.
+          |wtypeclass  |n - string. Required if prototype_parent is not set.
           |wkey        |n - string, the main object identifier
-          |wtypeclass  |n - string, if not set, will use settings.BASE_OBJECT_TYPECLASS
           |wlocation   |n - this should be a valid object or #dbref
           |whome       |n - valid object or #dbref
           |wdestination|n - only valid for exits (object or dbref)
           |wpermissions|n - string or list of permission strings
           |wlocks      |n - a lock-string
-          |waliases    |n - string or list of strings
+          |waliases    |n - string or list of strings.
           |wndb_|n<name>  - value of a nattribute (ndb_ is stripped)
+
+          |wprototype_key|n   - name of this prototype. Unique. Used to store/retrieve from db
+                                and update existing prototyped objects if desired.
+          |wprototype_desc|n  - desc of this prototype. Used in listings
+          |wprototype_locks|n - locks of this prototype. Limits who may use prototype
+          |wprototype_tags|n  - tags of this prototype. Used to find prototype
+
           any other keywords are interpreted as Attributes and their values.
 
         The available prototypes are defined globally in modules set in
         settings.PROTOTYPE_MODULES. If @spawn is used without arguments it
         displays a list of available prototypes.
 
-`open source (building.py)`_
-
 @tag (CmdTag)
 ^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@tag"
+-  key = @tag
 -  aliases = ['@tags']
 -  `locks`_ = “cmd:perm(tag) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1349,14 +1354,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         should be used with restrain - tags on their own are usually
         enough to for most grouping schemes.
 
-`open source (building.py)`_
-
 @tel (CmdTeleport)
 ^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@tel"
+-  key = @tel
 -  aliases = ['@teleport']
 -  `locks`_ = “cmd:perm(teleport) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1367,11 +1371,11 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         teleport object to another location
 
         Usage:
-          @tel/switch [<object> =] <target location>
+          @tel/switch [<object> to||=] <target location>
 
         Examples:
           @tel Limbo
-          @tel/quiet box Limbo
+          @tel/quiet box = Limbo
           @tel/tonone box
 
         Switches:
@@ -1389,14 +1393,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Teleports an object somewhere. If no object is given, you yourself
         is teleported to the target location.
 
-`open source (building.py)`_
-
 @tunnel (CmdTunnel)
 ^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@tunnel"
+-  key = @tunnel
 -  aliases = ['@tun']
 -  `locks`_ = “cmd: perm(tunnel) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1428,14 +1431,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         created back from the new room unless the /oneway switch is given.
         For more flexibility and power in creating rooms, use @dig.
 
-`open source (building.py)`_
-
 @typeclass (CmdTypeclass)
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@typeclass"
+-  key = @typeclass
 -  aliases = ['@update', '@swap', '@type', '@parent']
 -  `locks`_ = “cmd:perm(typeclass) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1449,17 +1451,22 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           @typeclass[/switch] <object> [= typeclass.path]
           @type                     ''
           @parent                   ''
+          @typeclass/list/show [typeclass.path]
           @swap - this is a shorthand for using /force/reset flags.
           @update - this is a shorthand for using the /force/reload flag.
 
         Switch:
-          show - display the current typeclass of object (default)
+          show, examine - display the current typeclass of object (default) or, if
+                given a typeclass path, show the docstring of that typeclass.
           update - *only* re-run at_object_creation on this object
                   meaning locks or other properties set later may remain.
           reset - clean out *all* the attributes and properties on the
                   object - basically making this a new clean object.
           force - change to the typeclass also if the object
                   already has a typeclass of the same name.
+          list - show available typeclasses.
+
+
         Example:
           @type button = examples.red_button.RedButton
 
@@ -1479,14 +1486,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         kept. The location of the typeclass module is searched from the
         default typeclass directory, as defined in the server settings.
 
-`open source (building.py)`_
-
 @unlink (CmdUnLink)
 ^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@unlink"
+-  key = @unlink
 -  aliases = []
 -  `locks`_ = “cmd:perm(unlink) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1502,14 +1508,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Unlinks an object, for example an exit, disconnecting
         it from whatever it was connected to.
 
-`open source (building.py)`_
-
 @wipe (CmdWipe)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@wipe"
+-  key = @wipe
 -  aliases = []
 -  `locks`_ = “cmd:perm(wipe) or perm(Builder)”
 -  `help\_category`_ = “Building”
@@ -1529,14 +1534,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Wipes all of an object's attributes, or optionally only those
         matching the given attribute-wildcard search string.
 
-`open source (building.py)`_
-
 command (ObjManipCommand)
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ (``_).
+| (`Source (building.py)`_) Belongs
+| to the `cmdset`_ (``_).
 
--  key = “command”
+-  key = command
 -  aliases = []
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -1561,8 +1565,6 @@ Belongs to the `cmdset`_ (``_).
 
             objname/attr/attr/attr, objname/attr, ...
 
-`open source (building.py)`_
-
 ``comms.py``
 ~~~~~~~~~~~~
 
@@ -1572,9 +1574,10 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 @cboot (CmdCBoot)
 ^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@cboot"
+-  key = @cboot
 -  aliases = []
 -  `locks`_ = “cmd: not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1587,19 +1590,18 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         Usage:
            @cboot[/quiet] <channel> = <account> [:reason]
 
-        Switches:
+        Switch:
            quiet - don't notify the channel
 
         Kicks an account or object from a channel you control.
 
-`open source (comms.py)`_
-
 @ccreate (CmdChannelCreate)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@ccreate"
+-  key = @ccreate
 -  aliases = [‘channelcreate’]
 -  `locks`_ = “cmd:not pperm(channel\_banned) and pperm(Player)”
 -  `help\_category`_ = “Comms”
@@ -1614,14 +1616,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
         Creates a new channel owned by you.
 
-`open source (comms.py)`_
-
 @cdesc (CmdCdesc)
 ^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@cdesc"
+-  key = @cdesc
 -  aliases = []
 -  `locks`_ = “cmd:not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1637,14 +1638,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         Changes the description of the channel as shown in
         channel lists.
 
-`open source (comms.py)`_
-
 @cdestroy (CmdCdestroy)
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@cdestroy"
+-  key = @cdestroy
 -  aliases = []
 -  `locks`_ = “cmd: not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1659,14 +1659,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
         Destroys a channel that you control.
 
-`open source (comms.py)`_
-
 @cemit (CmdCemit)
 ^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@cemit"
+-  key = @cemit
 -  aliases = ['@cmsg']
 -  `locks`_ = “cmd: not pperm(channel\_banned) and pperm(Player)”
 -  `help\_category`_ = “Comms”
@@ -1687,14 +1686,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         they control it. It does not show the user's name unless they
         provide the /sendername switch.
 
-`open source (comms.py)`_
-
 @channels (CmdChannels)
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@channels"
+-  key = @channels
 -  aliases = [‘chanlist’, '@clist', ‘channellist’, ‘comlist’, ‘all
    channels’]
 -  `locks`_ = “cmd: not pperm(channel\_banned)”
@@ -1714,14 +1712,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         Use 'comlist' to only view your current channel subscriptions.
         Use addcom/delcom to join and leave channels
 
-`open source (comms.py)`_
-
 @clock (CmdClock)
 ^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@clock"
+-  key = @clock
 -  aliases = []
 -  `locks`_ = “cmd:not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1737,14 +1734,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         Changes the lock access restrictions of a channel. If no
         lockstring was given, view the current lock definitions.
 
-`open source (comms.py)`_
-
 @cwho (CmdCWho)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@cwho"
+-  key = @cwho
 -  aliases = []
 -  `locks`_ = “cmd: not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1759,14 +1755,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
         List who is connected to a given channel you have access to.
 
-`open source (comms.py)`_
-
 @irc2chan (CmdIRC2Chan)
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@irc2chan"
+-  key = @irc2chan
 -  aliases = []
 -  `locks`_ = “cmd:serversetting(IRC\_ENABLED) and pperm(Developer)”
 -  `help\_category`_ = “Comms”
@@ -1802,14 +1797,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         temporarily deactivate it, use the  |w@services|n command instead.
         Provide an optional bot class path to use a custom bot.
 
-`open source (comms.py)`_
-
 @rss2chan (CmdRSS2Chan)
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@rss2chan"
+-  key = @rss2chan
 -  aliases = []
 -  `locks`_ = “cmd:serversetting(RSS\_ENABLED) and pperm(Developer)”
 -  `help\_category`_ = “Comms”
@@ -1839,14 +1833,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         When disconnecting you need to supply both the channel and url again so as
         to identify the connection uniquely.
 
-`open source (comms.py)`_
-
 addcom (CmdAddCom)
 ^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = “addcom”
+-  key = addcom
 -  aliases = [‘aliaschan’, ‘chanalias’]
 -  `locks`_ = “cmd:not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1864,14 +1857,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         name. Subsequent calls of this command can be used to add multiple
         aliases to an already joined channel.
 
-`open source (comms.py)`_
-
 allcom (CmdAllCom)
 ^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = “allcom”
+-  key = allcom
 -  aliases = []
 -  `locks`_ = “cmd: not pperm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1890,14 +1882,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
         Without argument, works like comlist.
 
-`open source (comms.py)`_
-
 delcom (CmdDelCom)
 ^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = “delcom”
+-  key = delcom
 -  aliases = [‘delaliaschan’, ‘delchanalias’]
 -  `locks`_ = “cmd:not perm(channel\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1916,14 +1907,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         unsubscribe. If the 'all' switch is used, remove all aliases
         for that channel.
 
-`open source (comms.py)`_
-
 page (CmdPage)
 ^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (comms.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = “page”
+-  key = page
 -  aliases = [‘tell’]
 -  `locks`_ = “cmd:not pperm(page\_banned)”
 -  `help\_category`_ = “Comms”
@@ -1945,8 +1935,6 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         Send a message to target user (if online). If no
         argument is given, you will get a list of your latest messages.
 
-`open source (comms.py)`_
-
 ``general.py``
 ~~~~~~~~~~~~~~
 
@@ -1956,9 +1944,10 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 access (CmdAccess)
 ^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = “access”
+-  key = access
 -  aliases = [‘hierarchy’, ‘groups’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -1974,14 +1963,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         This command shows you the permission hierarchy and
         which permission groups you are a member of.
 
-`open source (general.py)`_
-
 drop (CmdDrop)
 ^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = “drop”
+-  key = drop
 -  aliases = []
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -1997,14 +1985,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Lets you drop an object from your inventory into the
         location you are currently in.
 
-`open source (general.py)`_
-
 get (CmdGet)
 ^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = “get”
+-  key = get
 -  aliases = [‘grab’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2020,14 +2007,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Picks up an object from your location and puts it in
         your inventory.
 
-`open source (general.py)`_
-
 give (CmdGive)
 ^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = “give”
+-  key = give
 -  aliases = []
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2038,19 +2024,18 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         give away something to someone
 
         Usage:
-          give <inventory obj> = <target>
+          give <inventory obj> <to||=> <target>
 
         Gives an items from your inventory to another character,
         placing it in their inventory.
 
-`open source (general.py)`_
-
 home (CmdHome)
 ^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = “home”
+-  key = home
 -  aliases = []
 -  `locks`_ = “cmd:perm(home) or perm(Builder)”
 -  `help\_category`_ = “General”
@@ -2065,14 +2050,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Teleports you to your home location.
 
-`open source (general.py)`_
-
 inventory (CmdInventory)
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = “inventory”
+-  key = inventory
 -  aliases = [‘i’, ‘inv’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2088,14 +2072,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Shows your inventory.
 
-`open source (general.py)`_
-
 look (CmdLook)
 ^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = “look”
+-  key = look
 -  aliases = [‘l’, ‘ls’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2112,65 +2095,66 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Observes your location or objects in your vicinity.
 
-`open source (general.py)`_
-
 nick (CmdNick)
 ^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = “nick”
--  aliases = [‘nicks’, ‘nickname’, ‘alias’]
+-  key = nick
+-  aliases = [‘nicks’, ‘nickname’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
 
-        define a personal alias/nick
+        define a personal alias/nick by defining a string to
+        match and replace it with another on the fly
 
         Usage:
           nick[/switches] <string> [= [replacement_string]]
           nick[/switches] <template> = <replacement_template>
           nick/delete <string> or number
-          nick/test <test string>
+          nicks
 
         Switches:
           inputline - replace on the inputline (default)
           object    - replace on object-lookup
-          account    - replace on account-lookup
-          delete    - remove nick by name or by index given by /list
-          clearall  - clear all nicks
+          account   - replace on account-lookup
           list      - show all defined aliases (also "nicks" works)
-          test      - test input to see what it matches with
+          delete    - remove nick by index in /list
+          clearall  - clear all nicks
 
         Examples:
           nick hi = say Hello, I'm Sarah!
           nick/object tom = the tall man
-          nick build $1 $2 = @create/drop $1;$2     - (template)
-          nick tell $1 $2=@page $1=$2               - (template)
+          nick build $1 $2 = @create/drop $1;$2
+          nick tell $1 $2=@page $1=$2
+          nick tm?$1=@page tallman=$1
+          nick tm\=$1=@page tallman=$1
 
         A 'nick' is a personal string replacement. Use $1, $2, ... to catch arguments.
         Put the last $-marker without an ending space to catch all remaining text. You
-        can also use unix-glob matching:
+        can also use unix-glob matching for the left-hand side <string>:
 
             * - matches everything
-            ? - matches a single character
-            [seq] - matches all chars in sequence
-            [!seq] - matches everything not in sequence
+            ? - matches 0 or 1 single characters
+            [abcd] - matches these chars in any order
+            [!abcd] - matches everything not among these chars
+            \= - escape literal '=' you want in your <string>
 
         Note that no objects are actually renamed or changed by this command - your nicks
         are only available to you. If you want to permanently add keywords to an object
         for everyone to use, you need build privileges and the @alias command.
 
-`open source (general.py)`_
-
 pose (CmdPose)
 ^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = “pose”
+-  key = pose
 -  aliases = [‘:’, ‘emote’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2192,14 +2176,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Describe an action being taken. The pose text will
         automatically begin with your name.
 
-`open source (general.py)`_
-
 say (CmdSay)
 ^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = “say”
+-  key = say
 -  aliases = [‘“’,”’“]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2214,14 +2197,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Talk to those in your current location.
 
-`open source (general.py)`_
-
 setdesc (CmdSetDesc)
 ^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = “setdesc”
+-  key = setdesc
 -  aliases = []
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2238,14 +2220,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         will be visible to people when they
         look at you.
 
-`open source (general.py)`_
-
 whisper (CmdWhisper)
 ^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (general.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = “whisper”
+-  key = whisper
 -  aliases = []
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2257,12 +2238,10 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Usage:
           whisper <character> = <message>
-          whisper <char1>, <char2> = <message?
+          whisper <char1>, <char2> = <message>
 
         Talk privately to one or more characters in your current location, without
         others in the room being informed.
-
-`open source (general.py)`_
 
 ``help.py``
 ~~~~~~~~~~~
@@ -2273,9 +2252,10 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 @sethelp (CmdSetHelp)
 ^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (help.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@sethelp"
+-  key = @sethelp
 -  aliases = []
 -  `locks`_ = “cmd:perm(Helper)”
 -  `help\_category`_ = “Building”
@@ -2306,14 +2286,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         "General" category will be used. If no lockstring is specified, default
         is to let everyone read the help file.
 
-`open source (help.py)`_
-
 help (CmdHelp)
 ^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (help.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = “help”
+-  key = help
 -  aliases = [‘?’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2331,8 +2310,6 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         This will search for help on commands and other
         topics related to the game.
 
-`open source (help.py)`_
-
 ``system.py``
 ~~~~~~~~~~~~~
 
@@ -2342,9 +2319,10 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 @about (CmdAbout)
 ^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (system.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@about"
+-  key = @about
 -  aliases = ['@version']
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “System”
@@ -2359,14 +2337,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Display info about the game engine.
 
-`open source (system.py)`_
-
 @objects (CmdObjects)
 ^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (system.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@objects"
+-  key = @objects
 -  aliases = ['@listobjects', '@stats', '@db', '@listobjs']
 -  `locks`_ = “cmd:perm(listobjects) or perm(Builder)”
 -  `help\_category`_ = “System”
@@ -2383,14 +2360,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         a list of <nr> latest objects in database. If not
         given, <nr> defaults to 10.
 
-`open source (system.py)`_
-
 @py (CmdPy)
 ^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (system.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@py"
+-  key = @py
 -  aliases = [‘!’]
 -  `locks`_ = “cmd:perm(py) or perm(Developer)”
 -  `help\_category`_ = “System”
@@ -2425,14 +2401,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         |rNote: In the wrong hands this command is a severe security risk.
         It should only be accessible by trusted server admins/superusers.|n
 
-`open source (system.py)`_
-
 @reload (CmdReload)
 ^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (system.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@reload"
+-  key = @reload
 -  aliases = []
 -  `locks`_ = “cmd:perm(reload) or perm(Developer)”
 -  `help\_category`_ = “System”
@@ -2449,14 +2424,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         affected. Non-persistent scripts will survive a @reload (use
         @reset to purge) and at_reload() hooks will be called.
 
-`open source (system.py)`_
-
 @reset (CmdReset)
 ^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (system.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@reset"
+-  key = @reset
 -  aliases = ['@reboot']
 -  `locks`_ = “cmd:perm(reload) or perm(Developer)”
 -  `help\_category`_ = “System”
@@ -2481,14 +2455,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
         be called and any non-database saved scripts, ndb-attributes,
         cmdsets etc will be wiped.
 
-`open source (system.py)`_
-
 @scripts (CmdScripts)
 ^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (system.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@scripts"
+-  key = @scripts
 -  aliases = ['@listscripts', '@globalscript']
 -  `locks`_ = “cmd:perm(listscripts) or perm(Admin)”
 -  `help\_category`_ = “System”
@@ -2515,14 +2488,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Use @script for managing commands on objects.
 
-`open source (system.py)`_
-
 @server (CmdServerLoad)
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (system.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@server"
+-  key = @server
 -  aliases = ['@serverload', '@serverprocess']
 -  `locks`_ = “cmd:perm(list) or perm(Developer)”
 -  `help\_category`_ = “System”
@@ -2535,7 +2507,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Usage:
            @server[/mem]
 
-        Switch:
+        Switches:
             mem - return only a string of the current memory usage
             flushmem - flush the idmapper cache
 
@@ -2563,14 +2535,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         caches may not show you a lower Residual/Virtual memory footprint,
         the released memory will instead be re-used by the program.
 
-`open source (system.py)`_
-
 @service (CmdService)
 ^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (system.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@service"
+-  key = @service
 -  aliases = ['@services']
 -  `locks`_ = “cmd:perm(service) or perm(Developer)”
 -  `help\_category`_ = “System”
@@ -2595,14 +2566,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         service you have to supply the full (green or red) name as given
         in the list.
 
-`open source (system.py)`_
-
 @shutdown (CmdShutdown)
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
+| (`Source (system.py)`_) Belongs
+| to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
--  key = %22@shutdown"
+-  key = @shutdown
 -  aliases = []
 -  `locks`_ = “cmd:perm(shutdown) or perm(Developer)”
 -  `help\_category`_ = “System”
@@ -2617,14 +2587,13 @@ Belongs to the `cmdset`_ DefaultAccount (`AccountCmdSet`_).
 
         Gracefully shut down both Server and Portal.
 
-`open source (system.py)`_
-
 @time (CmdTime)
 ^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
+| (`Source (system.py)`_) Belongs
+| to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = %22@time"
+-  key = @time
 -  aliases = ['@uptime']
 -  `locks`_ = “cmd:perm(time) or perm(Player)”
 -  `help\_category`_ = “System”
@@ -2640,8 +2609,6 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         List Server time statistics such as uptime
         and the current time stamp.
 
-`open source (system.py)`_
-
 ``unloggedin.py``
 ~~~~~~~~~~~~~~~~~
 
@@ -2651,13 +2618,14 @@ Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 \_\_unloggedin\_look\_command (CmdUnconnectedLook)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
+| (`Source (unloggedin.py)`_) Belongs
+| to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
 *OBS: This is a [[System Command\|Commands]] name - it belongs to a
 number of command names the server calls in certain situations or as
 fallbacks.*
 
--  key = “\_\_unloggedin\_look\_command"
+-  key = \_\_unloggedin\_look\_command
 -  aliases = [‘look’, ‘l’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2675,14 +2643,13 @@ fallbacks.*
         This is called by the server and kicks everything in gear.
         All it does is display the connect screen.
 
-`open source (unloggedin.py)`_
-
 connect (CmdUnconnectedConnect)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
+| (`Source (unloggedin.py)`_) Belongs
+| to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
--  key = “connect”
+-  key = connect
 -  aliases = [‘co’, ‘conn’, ‘con’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2700,14 +2667,13 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
         If you have spaces in your name, enclose it in double quotes.
 
-`open source (unloggedin.py)`_
-
 create (CmdUnconnectedCreate)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
+| (`Source (unloggedin.py)`_) Belongs
+| to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
--  key = “create”
+-  key = create
 -  aliases = [‘cr’, ‘cre’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2725,14 +2691,13 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
         If you have spaces in your name, enclose it in double quotes.
 
-`open source (unloggedin.py)`_
-
 help (CmdUnconnectedHelp)
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
+| (`Source (unloggedin.py)`_) Belongs
+| to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
--  key = “help”
+-  key = help
 -  aliases = [‘h’, ‘?’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2748,14 +2713,13 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
         This is an unconnected version of the help command,
         for simplicity. It shows a pane of info.
 
-`open source (unloggedin.py)`_
-
 quit (CmdUnconnectedQuit)
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
+| (`Source (unloggedin.py)`_) Belongs
+| to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
--  key = “quit”
+-  key = quit
 -  aliases = [‘q’, ‘qu’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
@@ -2771,8 +2735,6 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
         We maintain a different version of the quit command
         here for unconnected accounts for the sake of simplicity. The logged in
         version is a bit more complicated.
-
-`open source (unloggedin.py)`_
 
 .. _here: Using-Mux-as-a-Standard
 .. _Commands: Commands.html
@@ -2865,21 +2827,21 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _whisper: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-whisper-cmdwhisper
 .. _who: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-who-cmdwho
 .. _View Source: https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py
+.. _Source (account.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py
 .. _cmdset: Command-Sets.html
 .. _AccountCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py
 .. _locks: Locks.html
 .. _help\_category: Help-System.html
 .. _auto-help: Help-System.html
-.. _open source (account.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py
 .. _SessionCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_session.py
+.. _Source (admin.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py
 .. _CharacterCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py
-.. _open source (admin.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py
-.. _open source (batchprocess.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py
-.. _open source (building.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py
+.. _Source (batchprocess.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py
+.. _Source (building.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py
 .. _: https://github.com/evennia/evennia/tree/master/evennia/commands/default/
-.. _open source (comms.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py
-.. _open source (general.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py
-.. _open source (help.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py
-.. _open source (system.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py
+.. _Source (comms.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py
+.. _Source (general.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py
+.. _Source (help.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py
+.. _Source (system.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py
+.. _Source (unloggedin.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py
 .. _UnloggedinCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py
-.. _open source (unloggedin.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py

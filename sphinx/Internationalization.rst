@@ -61,7 +61,7 @@ right place. From here you run:
 
 ::
 
-     django-admin makemessages -l <language-code>
+     evennia makemessages -l <language-code>
 
 where ``<language-code>`` is the `two-letter locale code`_ for the
 language you want, like ‘sv’ for Swedish or ‘es’ for Spanish. After a
@@ -91,7 +91,7 @@ web (search the web for “po editor” for many free alternatives).
 
 ::
 
-    django-admin compilemessages
+    evennia compilemessages
 
 This will go through all languages and create/update compiled files
 (``**.mo``) for them. This needs to be done whenever a ``**.po`` file is

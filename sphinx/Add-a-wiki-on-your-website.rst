@@ -15,11 +15,6 @@ work quite easily with Django. I have decided to focus on
 actively maintained (at this time, anyway), and isn’t too difficult to
 install in Evennia. You can see a `demonstration of Django-wiki here`_.
 
-    This article was accurate with the current version of Evennia (0.6),
-    Django (1.9) and Django-wiki (0.3) that existed when the article was
-    first published. Please don’t hesitate to update this page if it
-    needs to be.
-
 Basic installation
 ------------------
 
@@ -56,8 +51,7 @@ following at the bottom:
     INSTALLED_APPS += (
             'django.contrib.humanize',
             'django_nyt',
-            'mptt',
-            'sekizai',
+            'mptt',        
             'sorl.thumbnail',
             'wiki',
             'wiki.plugins.attachments',

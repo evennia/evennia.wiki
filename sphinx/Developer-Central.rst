@@ -35,7 +35,7 @@ Core components and protocols
 -  `Sessions`_
 -  `Configuration and module plugins`_
 -  `The message path`_
--  `Client APIs`_
+-  `OOB`_ - Out-of-band communication
 -  `Inputfuncs`_
 -  `Adding new protocols (client APIs) and services`_
 -  `Adding new database models`_
@@ -117,7 +117,7 @@ Developer brainstorms and whitepages
 .. _Sessions: Sessions.html
 .. _Configuration and module plugins: Server-Conf.html
 .. _The message path: Messagepath.html
-.. _Client APIs: Client-APIs.html
+.. _OOB: OOB.html
 .. _Inputfuncs: Inputfuncs.html
 .. _Adding new protocols (client APIs) and services: Custom-Protocols.html
 .. _Adding new database models: New-Models.html

@@ -7,6 +7,14 @@ find a good place to start to learn.
 
 Here are some pointers to get you going.
 
+Python
+~~~~~~
+
+Evennia is developed using Python. Even if you are more of a designer
+than a coder, it is wise to learn how to read and understand basic
+Python code. If you are new to Python, or need a refresher, take a look
+at our two-part `Python introduction`_.
+
 Explore Evennia interactively
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -118,6 +126,7 @@ The most important point
 
 And finally, of course, have fun!
 
+.. _Python introduction: https://github.com/evennia/evennia/wiki/Python-basic-introduction
 .. _ipython: http://ipython.org/
 .. _flat API: evennia-API
 .. _Developer Central: Developer-Central.html

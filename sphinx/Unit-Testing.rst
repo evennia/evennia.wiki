@@ -7,7 +7,7 @@ others. Extensive testing helps avoid new updates causing unexpected
 side effects as well as alleviates general code rot (a more
 comprehensive wikipedia article on unit testing can be found `here`_).
 
-A typical unit test sets calls some function or method with a given
+A typical unit test set calls some function or method with a given
 input, looks at the result and makes sure that this result looks as
 expected. Rather than having lots of stand-alone test programs, Evennia
 makes use of a central *test runner*. This is a program that gathers all
@@ -147,7 +147,7 @@ class in `evennia/utils/test\_resources.py`_.
         def test_object_search(self):
             # char1 and char2 are both created in room1
             self.assertEqual(self.char1.search(self.char2.key), self.char2)
-            self.assertEqual(self.char1.search(self.char1.location.key), char1.location)
+            self.assertEqual(self.char1.search(self.char1.location.key), self.char1.location)
             # ...
 
 Testing in-game Commands
@@ -171,9 +171,14 @@ the command-specific utilities mentioned.
         from evennia.commands.default.tests import CommandTest
         from evennia.commands.default import general
         class TestSet(CommandTest):
-            "tests the look command by simple call"
-            def test_mycmd(self):
-                self.call(general.CmdLook(), "here", "Room\nroom_desc")
+            "tests the look command by simple call, using Char2 as a target"
+            def test_mycmd_char(self):
+                self.call(general.CmdLook(), "Char2", "Char2(#7)")
+            "tests the look command by simple call, with target as room"
+            def test_mycmd_room(self):
+                self.call(general.CmdLook(), "Room", 
+                          "Room(#1)\nroom_desc\nExits: out(#3)\n"
+                          "You see: Obj(#4), Obj2(#5), Char2(#7)")
 
 Unit testing contribs with custom models
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -253,6 +258,35 @@ Evennia codebase is covered by test suites at this point. Writing new
 tests is not hard, it’s more a matter of finding the time to do so. So
 adding new tests is really an area where everyone can contribute, also
 with only limited Python skills.
+
+A note on making the test runner faster
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If you have custom models with a large number of migrations, creating
+the test database can take a very long time. If you don’t require
+migrations to run for your tests, you can disable them with the
+django-test-without-migrations package. To install it, simply:
+
+::
+
+    $ pip install django-test-without-migrations
+
+Then add it to your ``INSTALLED_APPS`` in your
+``server.conf.settings.py``:
+
+.. code:: python
+
+    INSTALLED_APPS = (
+        # ...
+        'test_without_migrations',
+    )
+
+After doing so, you can then run tests without migrations by adding the
+``--nomigrations`` argument:
+
+::
+
+    evennia test --settings settings.py --nomigrations .
 
 Testing for Game development (mini-tutorial)
 --------------------------------------------
@@ -344,7 +378,7 @@ Let’s execute that test to see if it works.
     Destroying test database for alias 'default'...
 
 We specified the ``commands`` package to the evennia test command since
-that’s where we put out test file. In this case we could just as well
+that’s where we put our test file. In this case we could just as well
 just said ``.`` to search all of ``mygame`` for testing files. If we
 have a lot of tests it may be useful to test only a single set at a time
 though. We get an information text telling us we are using our custom
@@ -404,14 +438,14 @@ the ``tests.py`` file we already have in ``commands`` from before.
 -  Line 10-11: our unique testing method. Note its name: it should begin
    by ‘test\_’. Apart from that, the method is quite simple: it’s an
    instance method (so it takes the ‘self’ argument) but no other
-   arguments is needed. The line 11 uses the ‘call’ method, which is
+   arguments are needed. Line 11 uses the ‘call’ method, which is
    defined in ‘CommandTest’. It’s a useful method that compares a
    command against an expected result. It would be like comparing two
    strings with ‘assertEqual’, but the ‘call’ method does more things,
    including testing the command in a realistic way (calling its hooks
    in the right order, so you don’t have to worry about that).
 
-Our line 11 could be understood as: test the ‘abilities’ command (first
+Line 11 can be understood as: test the ‘abilities’ command (first
 parameter), with no argument (second parameter), and check that the
 character using it receives his/her abilities (third parameter).
 

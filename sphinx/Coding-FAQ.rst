@@ -10,16 +10,17 @@ Q&A section.*
 Table of Contents
 -----------------
 
-| `Removing default commands`_
-| `Preventing character from moving based on a condition`_
-| `Reference initiating object in an EvMenu command`_
-| `Adding color to default Evennia Channels`_
-| `Selectively turn off commands in a room`_
-| `Select Command based on a condition`_
-| `Automatically updating code when reloading`_
-| `Changing all exit messages`_
-| `Add parsing with the “to” delimiter`_
-| `Store last used session IP address`_
+-  `Removing default commands`_
+-  `Preventing character from moving based on a condition`_
+-  `Reference initiating object in an EvMenu command`_
+-  `Adding color to default Evennia Channels`_
+-  `Selectively turn off commands in a room`_
+-  `Select Command based on a condition`_
+-  `Automatically updating code when reloading`_
+-  `Changing all exit messages`_
+-  `Add parsing with the “to” delimiter`_
+-  `Store last used session IP address`_
+-  `Use wide characters with EvTable`_
 
 Removing default commands
 -------------------------
@@ -334,41 +335,45 @@ for instance, or other, extra information.
 Add parsing with the “to” delimiter
 -----------------------------------
 
-Parsing with the “to” delimiter in addition to “=” is a quick and easy
-change.
+**Q:** How do I change commands to undestand say ``give obj to target``
+as well as the default ``give obj = target``?
 
-If the Give command’s usage
-
-    ::
-
-        give <inventory obj> = <target>
-
-    seems unnatural or inflexible to you, this additional parsing step
-    to your command is simple to add:
+**A:** You can make change the default ``MuxCommand`` parent with your
+own class making a small change in its ``parse`` method:
 
 .. code:: python
 
-        def parse(self):
-            """Implement an addition parse"""
-            super(CmdGive, self).parse()
-            if " to " in self.args:
-                self.lhs, self.rhs = self.args.split(" to ", 1)
+        # in mygame/commands/command.py
+        from evennia import default_cmds
+        class MuxCommand(default_cmds.MuxCommand):
+            def parse(self):
+                """Implement an additional parsing of 'to'"""
+                super(MuxCommand, self).parse()
+                if " to " in self.args:
+                    self.lhs, self.rhs = self.args.split(" to ", 1)
 
-Place this below the class variables in your ``CmdGive`` class (or
-similar, and be sure to edit ``super`` appropriately), and above the
-``def func`` function section of your command. to *add* the parsing
-feature to split on " to “. This technique can be applied to other
-commands, such as ``CmdTeleport``.
+Next you change the parent of the default commands in settings:
+
+.. code:: python
+
+        COMMAND_DEFAULT_CLASS = "commands.command.MuxCommand"
+
+| Do a ``@reload`` and all default commands will now use your new
+  tweaked parent class. A copy of the
+| MuxCommand class is also found commented-out in the
+  ``mygame/commands/command.py`` file.
 
 Store last used session IP address
 ----------------------------------
 
-| If a user has already logged out of an Evennia “account” account and
-  staff needs to ban that site (instead of the user) with ``@ban/ip``,
-  staff would normally have to review the console/log. To handle it
-  in-game, one approach is to write the IP from the last session onto
-  the “account” account object.
-| ``typeclasses/accounts.py``
+**Q:** If a user has already logged out of an Evennia account, their IP
+is no longer visible to staff that wants to ban-by-ip (instead of the
+user) with ``@ban/ip``?
+
+**A:** One approach is to write the IP from the last session onto the
+“account” account object.
+
+``typeclasses/accounts.py``
 
 .. code:: python
 
@@ -402,7 +407,29 @@ This only stores the data. You may want to interface the ``@ban``
 command or make a menu-driven viewer for staff to browse the list and
 display how long ago the login occurred.
 
-.. _Removing default commands: #remove-default-commands
+Non-latin characters in EvTable
+-------------------------------
+
+**Q:** When using e.g. Chinese characters in EvTable, some lines appear
+to be too wide, for example
+
+::
+
+    +------+------+
+    |      |      |
+    |  测试  |  测试  |
+    |      |      |
+    +~~~~~~+~~~~~~+
+
+**A:** The reason for this is because certain non-latin characters are
+*visually* much wider than their len() suggests. There is little Evennia
+can (reliably) do about this. If you are using such characters, you need
+to make sure to use a suitable mono-spaced font where are width are
+equal. You can set this in your web client and need to recommend it for
+telnet-client users. See `this discussion`_ where some suitable fonts
+are suggested.
+
+.. _Removing default commands: #removing-default-commands
 .. _Preventing character from moving based on a condition: #preventing-character-from-moving-based-on-a-condition
 .. _Reference initiating object in an EvMenu command: #reference-initiating-object-in-an-evmenu-command
 .. _Adding color to default Evennia Channels: #adding-color-to-default-evennia-channels
@@ -412,6 +439,7 @@ display how long ago the login occurred.
 .. _Changing all exit messages: #changing-all-exit-messages
 .. _Add parsing with the “to” delimiter: #add-parsing-with-the-to-delimiter
 .. _Store last used session IP address: #store-last-used-session-ip-address
+.. _Use wide characters with EvTable: #non-latin-characters-in-evtable
 .. _Command: Commands.html
 .. _Command Set: CmdSets
 .. _Adding Commands Tutorial: Adding-Command-Tutorial.html
@@ -422,3 +450,4 @@ display how long ago the login occurred.
 .. _default cmdset as usual: Adding-Command-Tutorial.html
 .. _lock function: https://github.com/evennia/evennia/wiki/Locks#lock-functions
 .. _code of both hooks: https://github.com/evennia/evennia/tree/master/evennia/objects/objects.py
+.. _this discussion: https://github.com/evennia/evennia/issues/1522

@@ -94,8 +94,8 @@ Initializing the menu is done using a call to the
    Commonly used to put a frame around the node and similar.
 -  ``input_parser`` (callable) - this is parsing the input from the user
    in respect to the node currently active and to respond correctly.
-   Changing this can change the entire functionality of EvMenu. It’s not
-   usually needed to modify.
+   Changing this can change the entire functionality of EvMenu. This
+   doesn’t usually need to be modified.
 -  ``persistent`` (bool) - if ``True``, the menu will survive a reload
    (so the user will not be kicked out by the reload - make sure they
    can exit on their own!)
@@ -255,6 +255,12 @@ This will result in the following node display:
 Note that since we didn’t specify the “name” key, EvMenu will let the
 user enter numbers instead. In the following examples we will not
 include the ``EvMenu`` call but just show nodes running inside the menu.
+Also, since ``EvMenu`` also takes a dictionary to describe the menu, we
+could have called it like this instead in the example:
+
+.. code:: python
+
+    EvMenu(caller, {"define_character": define_character}, startnode="define_character")
 
 Example: Set caller properties
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -335,7 +341,7 @@ This will display as
 Entering anything at all (even just pressing the return key) will link
 us back to the ``chargen_select`` node (not shown). But before doing
 that, the ``exec`` option key will fire with the ``_set_name`` helper
-function. This analyses the input we just got and returns error messages
+function. This analyzes the input we just got and returns error messages
 directly to the caller. Also note that we start ``_set_name`` with a
 ``_``. This means it will not be identified as a node in its own right
 if loading this module into EvMenu.
@@ -576,7 +582,7 @@ end of ``evennia/utils/evmenu.py``.
 
         (check it with examine after quitting the menu).
 
-        This node's has only one option, and one of its key aliases is the
+        This node has only one option, and one of its key aliases is the
         string "_default", meaning it will catch any input, in this case
         to return to the main menu.  So you can e.g. press <return> to go
         back now.
@@ -750,6 +756,13 @@ from ``self.caller`` and you cannot abort or time out the pause until
 the player has responded. Under the hood, it is actually just a wrapper
 calling ``get_input`` described in the following section.
 
+    Important Note: In Python you *cannot mix ``yield`` and
+    ``return <value>`` in the same method*. It has to do with ``yield``
+    turning the method into a `generator`_. A ``return`` without an
+    argument works, you can just not do ``return <value>``. This is
+    usually not something you need to do in ``func()`` anyway, but worth
+    keeping in mind.
+
 The ``get_input`` way
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -869,5 +882,6 @@ wait to actually assign it until the exit node.
 .. _Tag: Tags.html
 .. _is much more limited: https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions
 .. _NPC shop tutorial: NPC-shop-Tutorial.html
+.. _generator: https://www.learnpython.org/en/Generators
 .. _this extension suggested on the mailing list: https://groups.google.com/forum/#!category-topic/evennia/evennia-questions/16pi0SfMO5U
 .. _Commands: Commands.html

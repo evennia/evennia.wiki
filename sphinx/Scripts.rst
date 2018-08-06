@@ -5,7 +5,7 @@ Scripts
 `Objects`_. The name “Script” might suggest that they can only be used
 to script the game but this is only part of their usefulness (in the end
 we had to pick a single name for them). Scripts are persistent in the
-database just like Objects and you can attach Attributes to it.
+database just like Objects and you can attach Attributes to them.
 
 Scripts can be used for many different things in Evennia:
 

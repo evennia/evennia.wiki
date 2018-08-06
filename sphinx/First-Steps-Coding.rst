@@ -13,7 +13,8 @@ command. We will in the following assume this folder is called “mygame”.
 
 It might be a good idea to eye through the brief `Coding Introduction`_
 too (especially the recommendations in the section about the evennia
-“flat” API will help you here and in the future).
+“flat” API and about using ``evennia shell`` will help you here and in
+the future).
 
 To follow this tutorial you also need to know the basics of operating
 your computer’s terminal/command line. You also need to have a text
@@ -65,15 +66,22 @@ attributes.
                return self.db.strength, self.db.agility, self.db.magic
 
 #. `Reload`_ the server (you will still be connected to the game after
-   doing this).
+   doing this). Note that if you examine *yourself* you will *not* see
+   any new Attributes appear yet. Read the next section to understand
+   why.
 
 Updating Yourself
 ^^^^^^^^^^^^^^^^^
 
-Note that the new `Attributes`_ will only be stored on *newly* created
-characters (``at_object_creation`` is only called when the object is
-first created). So if you call the ``get_abilities`` hook on yourself at
-this point you will see the Attribute have not been set:
+It’s important to note that the new `Attributes`_ we added above will
+only be stored on *newly* created characters. The reason for this is
+simple: The ``at_object_creation`` method, where we added those
+Attributes, is per definition only called when the object is *first
+created*, then never again. This is usually a good thing since those
+Attributes may change over time - calling that hook would reset them
+back to start values. But it also means that your existing character
+doesn’t have them yet. You can see this by calling the ``get_abilities``
+hook on yourself at this point:
 
 ::
 
@@ -81,25 +89,43 @@ this point you will see the Attribute have not been set:
     @py self.get_abilities()
     <<< (None, None, None) 
 
-This is because your Character was already created before you made your
-changes to the ``Character`` class and thus the ``at_object_creation()``
-hook will not be called again.
-
-This is easily remedied though - you can force re-run the startup hooks
-on yourself with the ``@typeclass`` command:
+This is easily remedied.
 
 ::
 
-    @typeclass/force self
+    @update self
 
-This will re-run ``at_object_creation`` on yourself (in code you can use
-the ``Character.swap_typeclass`` method with the same typeclass set).
-You should henceforth be able to get the abilities successfully:
+This will (only) re-run ``at_object_creation`` on yourself. You should
+henceforth be able to get the abilities successfully:
 
 ::
 
     @py self.get_abilities()
     <<< (5, 4, 2)
+
+This is something to keep in mind if you start building your world
+before your code is stable - startup-hooks will not (and should not)
+automatically run on *existing* objects - you have to update your
+existing objects manually. Luckily this is a one-time thing and pretty
+simple to do. If the typeclass you want to update is in
+``typeclasses.myclass.MyClass``, you can do the following (e.g. from
+``evennia shell``):
+
+.. code:: python
+
+    from typeclasses.myclass import MyClass
+    # loop over all MyClass instances in the database
+    # and call .swap_typeclass on them
+    for obj in MyClass.objects.all():    
+        obj.swap_typeclass(MyClass, run_start_hooks="at_object_creation")
+
+Using ``swap_typeclass`` to the same typeclass we already have will
+re-run the creation hooks (this is what the ``@update`` command does
+under the hood). From in-game you can do the same with ``@py``:
+
+::
+
+    @py typeclasses.myclass import MyClass;[obj.swap_typeclass(MyClass) for obj in MyClass.objects.all()]
 
 See the `Object Typeclass tutorial`_ for more help and the
 `Typeclasses`_ and `Attributes`_ page for detailed documentation about

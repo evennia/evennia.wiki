@@ -405,7 +405,7 @@ Go back to your custom Character typeclass in
 ``mygame/typeclasses/characters.py``. The default implementation of
 ``return appearance`` is found in ``evennia.DefaultCharacter`` (or
 online
-`here <https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1276>`__).
+`here <https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1438>`__).
 If you want to make bigger changes you could copy & paste the whole
 default thing into our overloading method. In our case the change is
 small though:
@@ -766,7 +766,7 @@ determine a result.
 .. _Command Sets: Command-Sets.html
 .. _Commands: Commands.html
 .. _Attribute: Attributes.html
-.. _here: https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L41
+.. _here: https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L44
 .. _Permissions and Locks: Locks#Permissions
 .. _permission: Locks#Permissions
 .. _Locks: Locks.html

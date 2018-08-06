@@ -6,7 +6,9 @@ The `default command`_ definitions coming with Evennia follows a style
 used any such code bases before. If you haven’t, you might be confused
 by the use of ``@`` in places. This is just a naming convention -
 commands related to out-of-character or admin-related actions tend to
-start with ``@``, the symbol has no meaning of its own.
+start with ``@``, the symbol has no meaning of its own. You can actually
+skip putting the ``@`` in front of default commands if you prefer - it’s
+optional.
 
 The default commands have the following style (where ``[...]`` marks
 optional parts):
@@ -97,6 +99,7 @@ Try to ``look`` at the box to see the (default) description.
 ::
 
     look box
+    You see nothing special.
 
 The description you get is not very exciting. Let’s add some flavor.
 
@@ -122,7 +125,7 @@ sure you are quelling your superuser powers and try to get the box now:
 ::
 
     > get box
-    You can't get that
+    You can't get that.
 
 Think thís default error message looks dull? The ``get`` command looks
 for an `Attribute`_ named ``get_err_msg`` for returning a nicer error
@@ -144,8 +147,9 @@ first own Command.
 Get a Personality
 -----------------
 
-`Scripts`_ are powerful things that allows time-dependent effects on
-objects. To try out a first script, let’s put one on ourselves. There is
+`Scripts`_ are powerful out-of-character objects useful for many “under
+the hood” things. One of their optional abilities is to do things on a
+timer. To try out a first script, let’s put one on ourselves. There is
 an example script in
 ``evennia/contrib/tutorial_examples/bodyfunctions.py`` that is called
 ``BodyFunctions``. To add this to us we will use the ``@script``

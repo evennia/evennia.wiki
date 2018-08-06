@@ -54,7 +54,8 @@ install everything in the following sections.
 -  Windows (2000, XP, Vista, Win7, Win8, Win10)
 -  Mac OSX (>=10.5 recommended)
 
--  `Python`_ (v2.7.11+, not supporting v3.x).
+-  `Python`_ (v2.7.11+, not supporting v3.x at this time - `our roadmap
+   for py3 is here`_).
 -  `Pip`_. Python installer, included with Python 2.7.9+ but can also be
    installed separately.
 -  `virtualenv`_ for making isolated Python environments. Installed with
@@ -89,13 +90,14 @@ install the `dependencies`_:
 
 ::
 
+    sudo apt-get update
     sudo apt-get install python python-dev git python-pip python-virtualenv gcc
 
 You should make sure to *not* be ``root`` after this step, running as
 ``root`` is a security risk. If your Linux distro defaults to Python3
-you need to install Python2.7+ explicitly (Evennia does not support
-Python3 at this time). Next create a folder where you want to do all
-your Evennia development and start a
+(check with ``python -V``) you need to install Python2.7+ explicitly
+(Evennia does not support Python3 at this time). Next create a folder
+where you want to do all your Evennia development and start a
 `virtualenv <http://www.pythonforbeginners.com/basics/how-to-use-python-virtualenv/>`__
 inside:
 
@@ -514,6 +516,7 @@ Windows Troubleshooting
 .. _Troubleshooting: #troubleshooting
 .. _Docker images: https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker
 .. _Python: http://www.python.org
+.. _our roadmap for py3 is here: https://groups.google.com/forum/#!category-topic/evennia/evennia-news/GbLh1GF-ZaY
 .. _Pip: https://pypi.python.org/pypi/pip
 .. _virtualenv: http://pypi.python.org/pypi/virtualenv
 .. _MS Visual C++: http://aka.ms/vcpython27

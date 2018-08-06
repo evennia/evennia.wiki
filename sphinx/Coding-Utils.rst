@@ -18,7 +18,7 @@ in the same location and inside the caller:
          obj = self.caller.search(objname)
 
 Give the keyword ``global_search=True`` to extend search to encompass
-entire database. Also aliases with be matched by this search. You will
+entire database. Aliases will also be matched by this search. You will
 find multiple examples of this functionality in the default command set.
 
 If you need to search for objects in a code module you can use the

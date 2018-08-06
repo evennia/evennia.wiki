@@ -38,7 +38,10 @@ General Development tutorials
 
 *General code practices for newbie game developers.*
 
--  `Python basic introduction`_ - Python intro using Evennia.
+-  `Python basic introduction`_ (part 1) - Python intro using Evennia.
+-  `Python basic
+   introduction <https://github.com/evennia/evennia/wiki/Python-basic-tutorial-part-two>`__
+   (part 2) - More on objects, classes and finding where things is
 
 To use Evennia, you will need basic understanding of Python `modules`_,
 `variables`_, `conditional statements`_, `loops`_, `functions`_, `lists,
@@ -50,6 +53,9 @@ what Python `Classes`_ are.
    those not familiar with coding in general or Python in particular.
 -  `Tutorial: Version Control`_ - use GIT to organize your code both for
    your own game project and for contributing to Evennia.
+-  MIT offers free courses in many subjects. Their `Introduction to
+   Computer Science and Programming`_ uses Python as its language of
+   choice. Longer path, but more in-depth. Definitely worth a look.
 
 Coding - First Step tutorials
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -66,6 +72,8 @@ Coding - First Step tutorials
    new commands.
 -  `Tutorial: Adding new objects`_ - focuses specifically on how to add
    new objects.
+-  `Tutorial: Searching objects in the database`_ - how to find existing
+   objects so you can operate on them.
 
 Custom objects and typeclasses
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -74,6 +82,7 @@ Custom objects and typeclasses
 
 -  `Tutorial: Rooms with Weather`_
 -  `Tutorial: Aggressive NPC’s`_
+-  `Tutorial: Listening NPC’s`_
 -  `Tutorial: Creating a vehicle`_
 -  `Tutorial: Making an NPC shop`_ (also advanced `EvMenu`_ usage)
 -  `Tutorial: Implementing a Static In Game Map`_ (also `Batch Code`_
@@ -106,14 +115,15 @@ Miscellaneous system tutorials
 -  `Hints: Show a different message when trying a non-existent exit`_
 -  `Tutorial: Make automatic tweets of game statistics`_
 -  `Tutorial: Handling virtual time in your game`_
+-  `Tutorial: Setting up a coordinate system for rooms`_
 -  `Tutorial: Adding unit tests to your game project`_
 
 Contrib
 ~~~~~~~
 
-This section contains tutorials linked with contribs. These contribs can
-be used in your game, but you’ll need to install them explicitly. They
-add common features that can earn you time in implementation.
+*This section contains tutorials linked with contribs. These contribs
+can be used in your game, but you’ll need to install them explicitly.
+They add common features that can earn you time in implementation.*
 
 -  `In-game Python: dialogues with characters`_.
 -  `In-game Python: a voice-operated elevator`_.
@@ -169,12 +179,15 @@ Evennia for [Engine]-Users
 .. _Classes: http://docs.python.org/tutorial/classes.html
 .. _Python tutorials for beginners: https://wiki.python.org/moin/BeginnersGuide/NonProgrammers
 .. _`Tutorial: Version Control`: Version-Control.html
+.. _Introduction to Computer Science and Programming: https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-00sc-introduction-to-computer-science-and-programming-spring-2011/
 .. _`Tutorial: First Steps Coding`: https://github.com/evennia/evennia/wiki/First%20Steps%20Coding
 .. _`Tutorial: A small first game`: Tutorial-for-basic-MUSH-like-game.html
 .. _`Tutorial: Adding new commands`: Adding-Command-Tutorial.html
 .. _`Tutorial: Adding new objects`: Adding-Object-Typeclass-Tutorial.html
+.. _`Tutorial: Searching objects in the database`: https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects
 .. _`Tutorial: Rooms with Weather`: Weather-Tutorial.html
 .. _`Tutorial: Aggressive NPC’s`: https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs
+.. _`Tutorial: Listening NPC’s`: https://github.com/evennia/evennia/wiki/Tutorial:--NPC's-listening
 .. _`Tutorial: Creating a vehicle`: https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles
 .. _`Tutorial: Making an NPC shop`: NPC-shop-Tutorial.html
 .. _EvMenu: EvMenu.html
@@ -195,6 +208,7 @@ Evennia for [Engine]-Users
 .. _`Hints: Show a different message when trying a non-existent exit`: Default-Exit-Errors.html
 .. _`Tutorial: Make automatic tweets of game statistics`: https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats
 .. _`Tutorial: Handling virtual time in your game`: Gametime-Tutorial.html
+.. _`Tutorial: Setting up a coordinate system for rooms`: Coordinates.html
 .. _`Tutorial: Adding unit tests to your game project`: https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial
 .. _`In-game Python: dialogues with characters`: Dialogues-in-events.html
 .. _`In-game Python: a voice-operated elevator`: A-voice-operated-elevator-using-events.html

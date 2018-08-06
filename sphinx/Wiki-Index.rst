@@ -7,7 +7,7 @@ will be lost.*
 A-Z
 ---
 
-There are 126 entries in the wiki.
+There are 131 entries in the wiki.
 
 -  `A voice operated elevator using events`_ -
    Adding-an-elevator-using-the-in-game-Python-system
@@ -40,13 +40,13 @@ There are 126 entries in the wiki.
 -  `Builder docs`_ -
    Index-for-all-pages-related-to-building-a-game-world.
 -  `Building a mech tutorial`_ - A page about Building a mech tutorial.
+-  `Building menus`_ - Describe-building-menus-in-a-tutorial.
 -  `Building permissions`_ -
    Changing-account’s-access-and-describes-the-permission-hierarchy.
 -  `Building quickstart`_ -
    Introduces-some-basic-commands-and-builds-some-example-objects.
 -  `Choosing an sql server`_ -
    Information-about-the-various-database-systems-which-are-supported.
--  `Client apis`_ - A page about Client apis.
 -  `Client support grid`_ - A page about Client support grid.
 -  `Coding faq`_ - A page about Coding faq.
 -  `Coding introduction`_ -
@@ -70,6 +70,7 @@ There are 126 entries in the wiki.
    Describes-how-to-change-the-connection-screen-you-see-when-first-connecting.
 -  `Continuous integration`_ - A page about Continuous integration.
 -  `Contributing`_ - How-to-help-out-in-the-development-of-Evennia.
+-  `Coordinates`_ - A page about Coordinates.
 -  `Custom protocols`_ - Implementing-new-server-protocols-(advanced).
 -  `Debugging`_ - Debugging-code-with-pdb
 -  `Default command help`_ -
@@ -144,12 +145,15 @@ There are 126 entries in the wiki.
    Describes-the-basic-Object-typeclass,-the-base-for-all-in-game-things.
 -  `Online setup`_ -
    Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.
+-  `Oob`_ - A page about Oob.
 -  `Portal and server`_ -
    The-two-processes-that-make-up-the-running-Evennia-server-are-described.
 -  `Profiling`_ - A page about Profiling.
 -  `Python 3`_ - A page about Python 3.
 -  `Python basic introduction`_ - A page about Python basic
    introduction.
+-  `Python basic tutorial part two`_ - A page about Python basic
+   tutorial part two.
 -  `Quirks`_ -
    Some-less-than-intuitive-things-we-know-people-have-trouble-getting-their-heads-around.
 -  `Roadmap`_ - A-tentative-list-of-future-Evennia-milestones
@@ -185,7 +189,10 @@ There are 126 entries in the wiki.
    This-is-a-small-single-player-quest-with-code-you-can-learn-from.
 -  `Tutorial: aggressive npcs`_ -
    A-tutorial-on-making-NPC’s-do-things-(like-attack)-when-a-character-enters.
+-  `Tutorial: npc’s listening`_ -
+   A-tutorial-on-making-NPC’s-do-things-(like-reply)-when-a-character-says-something.
 -  `Tutorial: vehicles`_ - Creating-vehicles
+-  `Tutorial: searching for objects`_ - Searching-For-Objects.
 -  `Tutorial: tweeting game stats`_ -
    A-tutorial-on-tweeting-game-stats-automatically.
 -  `Tutorials`_ - Overview-of-all-tutorial-type-documentation.
@@ -232,10 +239,10 @@ There are 126 entries in the wiki.
 .. _Bootstrap components and utilities: Bootstrap-Components-and-Utilities.html
 .. _Builder docs: Builder-Docs.html
 .. _Building a mech tutorial: Building-a-mech-tutorial.html
+.. _Building menus: Building-menus.html
 .. _Building permissions: Building-Permissions.html
 .. _Building quickstart: Building-Quickstart.html
 .. _Choosing an sql server: Choosing-An-SQL-Server.html
-.. _Client apis: Client-APIs.html
 .. _Client support grid: Client-Support-Grid.html
 .. _Coding faq: Coding-FAQ.html
 .. _Coding introduction: Coding-Introduction.html
@@ -250,6 +257,7 @@ There are 126 entries in the wiki.
 .. _Connection screen: Connection-Screen.html
 .. _Continuous integration: Continuous-Integration.html
 .. _Contributing: Contributing.html
+.. _Coordinates: Coordinates.html
 .. _Custom protocols: Custom-Protocols.html
 .. _Debugging: Debugging.html
 .. _Default command help: Default-Command-Help.html
@@ -296,10 +304,12 @@ There are 126 entries in the wiki.
 .. _Npc shop tutorial: NPC-shop-Tutorial.html
 .. _Objects: Objects.html
 .. _Online setup: Online-Setup.html
+.. _Oob: OOB.html
 .. _Portal and server: Portal-And-Server.html
 .. _Profiling: Profiling.html
 .. _Python 3: Python-3.html
 .. _Python basic introduction: Python-basic-introduction.html
+.. _Python basic tutorial part two: Python-basic-tutorial-part-two.html
 .. _Quirks: Quirks.html
 .. _Roadmap: Roadmap.html
 .. _Rss: RSS.html
@@ -322,7 +332,9 @@ There are 126 entries in the wiki.
 .. _Tutorial for basic mush like game: Tutorial-for-basic-MUSH-like-game.html
 .. _Tutorial world introduction: Tutorial-World-Introduction.html
 .. _`Tutorial: aggressive npcs`: Tutorial:--Aggressive-NPCs.html
+.. _`Tutorial: npc’s listening`: Tutorial:--NPC's-listening.html
 .. _`Tutorial: vehicles`: Tutorial:--Vehicles.html
+.. _`Tutorial: searching for objects`: Tutorial:-Searching-For-Objects.html
 .. _`Tutorial: tweeting game stats`: Tutorial:-Tweeting-Game-Stats.html
 .. _Tutorials: Tutorials.html
 .. _Typeclasses: Typeclasses.html

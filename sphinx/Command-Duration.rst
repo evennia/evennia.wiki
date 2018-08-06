@@ -41,6 +41,11 @@ clear:
             yield 10
             self.msg("Afterwards.")
 
+    Important: The ``yield`` functionality will *only* work in the
+    ``func`` method of Commands. You can’t use it like this elsewhere in
+    Evennia and expect to pause execution. It only works because Evennia
+    has especially catered for it in Commands.
+
 The important line is the ``yield 10``. It tells Evennia to “pause” the
 command and to wait for 10 seconds to execute the rest. If you add this
 command and run it, you’ll see the first message, then, after a pause of
@@ -87,7 +92,7 @@ finish.
             """
             self.caller.msg("You shout '%s' and wait for an echo ..." % self.args)
             # this waits non-blocking for 10 seconds, then calls self.echo
-            utils.delay(10, callback=self.echo) # call echo after 10 seconds
+            utils.delay(10, self.echo) # call echo after 10 seconds
         
         def echo(self):
             "Called after 10 seconds."
@@ -105,12 +110,18 @@ on as usual. The echo will come back to you in its own time.
 About utils.delay()
 ~~~~~~~~~~~~~~~~~~~
 
-``utils.delay(delay, callback=None, *args, **kwargs)`` is a useful
-function. It will wait ``delay`` seconds, then call a function you give
-it as ``callback(*args, **kwargs)``.
+``utils.delay(delay, callback, persistent=False, *args, **kwargs)`` is a
+useful function. It will wait ``delay`` seconds, then call a function
+you give it as ``callback(*args, **kwargs)``.
 
     If you are not familiar with the syntax\ ``*args`` and ``**kwargs``,
     `see the Python documentation here`_.
+
+    Note that ``callback`` should *not* be called when you assign it.
+    That is, if you send ``callback(arg)`` to ``utils.delay`` it would
+    be called *immediately* rather than after the delay. You must send
+    the function without calling it, passing the arguments and keyword
+    arguments separately.
 
 Looking at it you might think that ``utils.delay(10, callback)`` in the
 code above is just an alternative to some more familiar thing like
@@ -122,11 +133,12 @@ asynchronously, without bothering anyone else (not even you - you can
 continue to do stuff normally while it waits to continue).
 
 The point to remember here is that the ``delay()`` call will not “pause”
-at that point when it is called. The lines after the ``delay()`` call
-will actually execute right away. What you must do is to tell it which
-function to call *after the time has passed* (its “callback”). This may
-sound strange at first, but it is normal practice in asynchronous
-systems. You can also link such calls together as seen below:
+at that point when it is called (the way ``yield`` does in the previous
+section). The lines after the ``delay()`` call will actually execute
+*right away*. What you must do is to tell it which function to call
+*after the time has passed* (its “callback”). This may sound strange at
+first, but it is normal practice in asynchronous systems. You can also
+link such calls together as seen below:
 
 .. code:: python
 
@@ -149,14 +161,14 @@ systems. You can also link such calls together as seen below:
             self.caller.msg("You shout '%s', waiting for an echo ..." % self.args)
 
             # wait 2 seconds before calling self.echo1
-            utils.delay(2, callback=self.echo1)
+            utils.delay(2, self.echo1)
         
         # callback chain, started above
         def echo1(self):
             "First echo"
             self.caller.msg("... %s" % self.args.upper())
             # wait 2 seconds for the next one
-            utils.delay(2, callback=self.echo2)
+            utils.delay(2, self.echo2)
 
         def echo2(self):
             "Second echo"
@@ -235,7 +247,7 @@ when the cooldown has passed:
                 
             # wait 8 seconds before we can recover. During this time 
             # we won't be able to swing again due to the check at the top.        
-            utils.delay(8, callback=self.recover)
+            utils.delay(8, self.recover)
         
         def recover(self):
             "This will be called after 8 secs"
@@ -298,7 +310,7 @@ can be aborted by starting a fight:
             # Start crafting
             self.caller.ndb.is_crafting = True
             self.caller.msg("You start crafting ...")
-            utils.delay(60, callback=self.step1)
+            utils.delay(60, self.step1)
         
         def _is_fighting(self):
             "checks if we are in a fight."
@@ -318,7 +330,7 @@ can be aborted by starting a fight:
             if self._is_fighting(): 
                 return
             self.msg("You create the second part of the armour.")            
-            utils.delay(60, callback=step3)
+            utils.delay(60, step3)
 
         def step3(self):
             "last step of armour construction"
@@ -362,11 +374,10 @@ canceled next time it tries to update.
 Assorted Notes
 --------------
 
-In these examples we only used ``utils.delay()``, which is a very simple
-wrapper around Twisted’s ``reactor.callLater()``. If you know your
-Twisted one might imagine using more advanced features such as
-callback/errback chains to more efficiently handle various command
-states and conditions.
+In the latter examples we used ``.ndb`` storage. This is fast and easy
+but it will reset all cooldowns/blocks/crafting etc if you reload the
+server. If you don’t want that you can replace ``.ndb`` with ``.db`` and
+add the ``persistent=True`` flag to ``delay()``.
 
 .. _the documentation on commands: Commands.html
 .. _see the Python documentation here: https://docs.python.org/2/tutorial/controlflow.html#arbitrary-argument-lists

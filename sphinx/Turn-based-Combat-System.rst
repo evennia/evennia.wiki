@@ -444,7 +444,7 @@ Our rock-paper-scissor setup works like this:
                     if taction == "parry" and ttarget == char:
                         msg = "%s tries to hit %s, but %s parries the attack!"
                         messages.append(msg % (char, tchar, tchar))
-                    elif taction == "defend" and random < 0.5:
+                    elif taction == "defend" and random.random() < 0.5:
                         msg = "%s defends against the attack by %s."
                         messages.append(msg % (tchar, char))
                     elif taction == "flee":
@@ -485,8 +485,8 @@ Our rock-paper-scissor setup works like this:
                         msg = "%s tries to disengage (two subsequent turns needed)"
                         messages.append(msg % char)
 
-                # echo results of each subturn
-                combat_handler.msg_all("\n".join(messages))
+            # echo results of each subturn
+            combat_handler.msg_all("\n".join(messages))
 
         # at the end of both sub-turns, test if anyone fled
         msg = "%s withdraws from combat."
@@ -568,7 +568,7 @@ Expanding the example
 | show others what’s going on.
 
 .. _mailing list: https://groups.google.com/forum/#!msg/evennia/wnJNM2sXSfs/-dbLRrgWnYMJ
-.. _contrib/dice.py: https://github.com/evennia/evennia/blob/master/contrib/dice.py
+.. _contrib/dice.py: https://github.com/evennia/evennia/blob/master/evennia/contrib/dice.py
 .. _commands: Commands.html
 .. _cooldown: Command-Cooldown.html
 .. _game rule module: Implementing-a-game-rule-system.html

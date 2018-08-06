@@ -99,7 +99,7 @@ the ‘look’ command. So we deactivate the look in our default
 
 .. code:: python
 
-    # mygame/typeclasses/character.py
+    # mygame/typeclasses/characters.py
 
         # inside the character class
         def at_after_move(self, source_location):

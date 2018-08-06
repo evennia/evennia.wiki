@@ -37,38 +37,32 @@ the `Evennia game index`_ instead!*
       channel with a bridge to the official Evennina IRC channel.
       :name: slack-evennia-channel---this-is-a-fan-driven-slack-channel-with-a-bridge-to-the-official-evennina-irc-channel.
 
--  `Encarnia sources`_ - An open-source game dir for Evennia with things
-   like races, combat etc. `Summary here`_.
+-  `Evcolor`_ - Optional coloration for Evennia unit-test output.
+-  `Paxboards`_ - Evennia bulletin board system (both for telnet/web).
+-  `Encarnia sources`_ - An open-sourced game dir for Evennia with
+   things like races, combat etc. `Summary here`_.
 -  `The world of Cool battles sources`_ - Open source turn-based battle
    system for Evennia. It also has a `live demo`_.
 -  `nextRPI`_ - A github project for making a toolbox for people to make
    `RPI`_-style Evennia games.
--  `Muddery`_ - A mud framework under development, based on Evennia. It
-   has some specific design goals for building and extending the game
-   based on input files.
--  *`Language Understanding for Text games using Deep reinforcement
-   learning`_* (`PDF`_) - MIT research paper using Evennia to train AIs.
--  `Other Evennia-related repos on github`_
--  .. rubric:: `Paxboards`_ - Evennia bulletin board system (parallel
-      telnet/web)
-      :name: paxboards---evennia-bulletin-board-system-parallel-telnetweb
+-  `Muddery`_ - A mud framework under development, based on an older
+   fork of Evennia. It has some specific design goals for building and
+   extending the game based on input files.
+-  `vim-evennia`_ - A mode for editing batch-build files (``.ev``) files
+   in the `vim`_ text editor (Emacs users can use `evennia-mode.el`_).
+-  .. rubric:: `Other Evennia-related repos on github`_
+      :name: other-evennia-related-repos-on-github
 
 -  `EvCast video series`_ - Tutorial videos explaining installing
    Evennia, basic Python etc.
 -  `Evennia-docker`_ - Evennia in a `Docker container`_ for quick
    install and deployment in just a few commands.
 -  `Evennia’s docs in Chinese`_ - A translated mirror of a slightly
-   older Evennia version. Announcement [here]
-   (https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA).
--  `EvenniaWinPE`_ - An independently maintained ‘portable’ version of
-   Evennia. It is created semi-regularly from the latest sources and
-   ships with all dependencies pre-installed in a zip file (Windows
-   only). *Warning: this is currently over two years out-of-date*.
+   older Evennia version. Announcement `here`_.
 -  `Evennia for MUSHers`_ - An article describing Evennia for those used
    to the MUSH way of doing things.
--  `vim-evennia`_ - A mode for editing batch-build files (``.ev``) files
-   in the `vim`_ text editor (Emacs users can use `evennia-mode.el`_).
--  `notimetoplay post`_ about Evennia
+-  *`Language Understanding for Text games using Deep reinforcement
+   learning`_* (`PDF`_) - MIT research paper using Evennia to train AIs.
 
 Other useful mud development resources
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -79,11 +73,13 @@ Other useful mud development resources
 General MUD forums and discussions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+-  `MUD Coder’s Guild`_ - A blog and `associated Slack channel`_ with
+   discussions on MUD development.
+-  `MuSoapbox`_ - Very active Mu\* game community mainly focused on
+   MUSH-type gaming.
 -  `Imaginary Realities`_ - An e-magazine on game and MUD design that
    has several articles about Evennia. There is also an `archive of
    older issues`_ from 1998-2001 that are still very relevant.
--  `MuSoapbox`_ - Very active Mu\* game community mainly focused on
-   MUSH-type gaming.
 -  `Optional Realities`_ - Mud development discussion forums that has
    regular articles on MUD development focused on roleplay-intensive
    games. After a HD crash it’s not as content-rich as it once was.
@@ -193,6 +189,8 @@ Credits
 .. _Evennia game index: http://games.evennia.com
 .. _Discord Evennia channel: https://discord.gg/NecFePw
 .. _Slack Evennia channel: https://communityinviter.com/apps/evennia/join
+.. _Evcolor: https://github.com/taladan/Pegasus/blob/origin/world/utilities/evcolor
+.. _Paxboards: https://github.com/aurorachain/paxboards
 .. _Encarnia sources: https://github.com/whitehorse-io/encarnia
 .. _Summary here: https://www.reddit.com/r/MUD/comments/6z6s3j/encarnia_an_evennia_python_mud_code_base_with/
 .. _The world of Cool battles sources: https://github.com/FlutterSprite/coolbattles
@@ -200,24 +198,24 @@ Credits
 .. _nextRPI: https://github.com/cluebyte/nextrpi
 .. _RPI: http://www.topmudsites.com/forums/showthread.php?t=4804
 .. _Muddery: https://github.com/muddery/muddery
-.. _Language Understanding for Text games using Deep reinforcement learning: http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1
-.. _PDF: http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf
+.. _vim-evennia: https://github.com/amfl/vim-evennia
+.. _vim: http://www.vim.org/
+.. _evennia-mode.el: https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el
 .. _Other Evennia-related repos on github: https://github.com/search?p=1&q=evennia
-.. _Paxboards: https://github.com/aurorachain/paxboards
 .. _EvCast video series: https://www.youtube.com/playlist?list=PLyYMNttpc-SX1hvaqlUNmcxrhmM64pQXl
 .. _Evennia-docker: https://github.com/gtaylor/evennia-docker
 .. _Docker container: https://www.docker.com/
 .. _Evennia’s docs in Chinese: http://www.evenniacn.com/
-.. _EvenniaWinPE: https://github.com/tajmone/EvenniaWinPE
+.. _here: https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA
 .. _Evennia for MUSHers: http://musoapbox.net/topic/1150/evennia-for-mushers
-.. _vim-evennia: https://github.com/amfl/vim-evennia
-.. _vim: http://www.vim.org/
-.. _evennia-mode.el: https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el
-.. _notimetoplay post: http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/
+.. _Language Understanding for Text games using Deep reinforcement learning: http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1
+.. _PDF: http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf
 .. _ROM area reader: https://github.com/ctoth/area_reader
+.. _MUD Coder’s Guild: https://mudcoders.com/
+.. _associated Slack channel: https://slack.mudcoders.com/
+.. _MuSoapbox: http://www.musoapbox.net/
 .. _Imaginary Realities: http://journal.imaginary-realities.com/
 .. _archive of older issues: http://disinterest.org/resource/imaginary-realities/
-.. _MuSoapbox: http://www.musoapbox.net/
 .. _Optional Realities: http://optionalrealities.com/
 .. _MudLab: http://mudlab.org/
 .. _MudConnector: http://www.mudconnect.com/

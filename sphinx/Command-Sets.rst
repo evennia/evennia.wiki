@@ -8,8 +8,7 @@ split for ease of reading.
 A *Command Set* (often referred to as a CmdSet or cmdset) is the basic
 unit for storing one or more *Commands*. A given Command can go into any
 number of different command sets. Storing Command classes in a command
-set is the *only* way to make the commands available to use in your
-game.
+set is the way to make commands available to use in your game.
 
 When storing a CmdSet on an object, you will make the commands in that
 command set available to the object. An example is the default command

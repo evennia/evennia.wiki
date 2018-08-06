@@ -103,7 +103,7 @@ the client. It is meant to call the ``ssessionhandler.call_inputfuncs``
 with the (potentially processed) data (so this is technically a sort of
 detour back to the sessionhandler).
 
-In ``call_inputtuncs``, the inputcommand’s name is compared against the
+In ``call_inputfuncs``, the inputcommand’s name is compared against the
 names of all the *inputfuncs* registered with the server. The inputfuncs
 are named the same as the inputcommand they are supposed to handle, so
 the (default) inputfunc for handling our “look” command is called
@@ -252,7 +252,7 @@ commands will be displayed in the main window while others may trigger
 changes in the GUI or play a sound etc.
 
 .. _Portal Session: Portal-and-Server
-.. _Protocol: Client-APIs.html
+.. _Protocol: Client-APIs
 .. _Session: Session
 .. _Inputfunc: Inputfuncs.html
 .. _Inlinefuncs: https://github.com/evennia/evennia/wiki/TextTags#inline-functions

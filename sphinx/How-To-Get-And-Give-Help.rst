@@ -52,15 +52,20 @@ to get going:
    asking about what needs doing, along with what your interests and
    skills are.
 -  Take a look at our `issue tracker`_ and see if there’s something you
-   feel like taking on. `here are bugs`_ that need fixes.
+   feel like taking on. `here are bugs`_ that need fixes. At any given
+   time there may also be some `bounties`_ open - these are issues
+   members of the community has put up money to see fixed (if you want
+   to put up a bounty yourself you can do so via our page on
+   `bountysource`_).
 -  Check out the `Contributing`_ page on how to practically contribute
    with code using github.
 
 … And finally, if you want to help motivate and support development you
-*can* also drop some coins in the developer’s cup. You can `make a
+can also drop some coins in the developer’s cup. You can `make a
 donation via PayPal`_ or, even better, `become an Evennia patron on
 Patreon`_! This is a great way to tip your hat and show that you
-appreciate the work done with the server!
+appreciate the work done with the server! Finally, if you want to
+encourage the community to resolve a particular
 
 .. _online documentation: Home.html
 .. _online form: https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0
@@ -72,6 +77,8 @@ appreciate the work done with the server!
 .. _discussion group: http://groups.google.com/group/evennia/
 .. _IRC chat: http://webchat.freenode.net/?channels=evennia
 .. _here are bugs: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3Abug%20label%3Amaster-branch
+.. _bounties: https://github.com/evennia/evennia/labels/bounty
+.. _bountysource: https://www.bountysource.com/teams/evennia
 .. _Contributing: Contributing.html
 .. _make a donation via PayPal: https://www.paypal.com/se/cgi-bin/webscr?cmd=_flow&SESSION=Z-VlOvfGjYq2qvCDOUGpb6C8Due7skT0qOklQEy5EbaD1f0eyEQaYlmCc8O&dispatch=5885d80a13c0db1f8e263663d3faee8d64ad11bbf4d2a5a1a0d303a50933f9b2
 .. _become an Evennia patron on Patreon: https://www.patreon.com/griatch

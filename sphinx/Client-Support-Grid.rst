@@ -81,7 +81,7 @@ Client Grid
 |                          |               | `BeipMU`_\ (Wi |
 |                          |               | n)             |
 |                          |               | \| 3.0.255 \|  |
-|                          |               | No MXP/UTF-8   |
+|                          |               | No MXP         |
 |                          |               | support. Best  |
 |                          |               | to enable “MUD |
 |                          |               | prompt         |

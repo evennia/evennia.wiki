@@ -144,4 +144,4 @@ Next you just add this to your default command set:
 This will automatically replace the default ``look`` command in your
 game with your own version.
 
-.. _OOB: OOB
+.. _OOB: OOB.html

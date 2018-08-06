@@ -350,7 +350,7 @@ on all typeclassed entities:
 .. code:: python
 
     obj_to_change.swap_typeclass(new_typeclass_path, clean_attributes=False,
-                       run_start_hooks=True, no_default=True)
+                       run_start_hooks="all", no_default=True)
 
 The arguments to this method are described `in the API docs here`_.
 

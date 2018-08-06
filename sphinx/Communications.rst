@@ -148,6 +148,11 @@ Properties defined on ``Channel``
 -  ``locks`` - A `lock definition`_. Channels normally use the
    access\_types ``send, admin`` and ``listen``.
 
+For further examples:
+~~~~~~~~~~~~~~~~~~~~~
+
+-  `Object to Object Communications`_
+
 .. _Account: Accounts.html
 .. _Objects: Objects.html
 .. _Accounts: Accounts.html
@@ -155,3 +160,4 @@ Properties defined on ``Channel``
 .. _Typeclassed: Typeclasses.html
 .. _Locks: Locks.html
 .. _Command: Commands.html
+.. _Object to Object Communications: https://github.com/evennia/evennia/wiki/Object-to-Object-Communications

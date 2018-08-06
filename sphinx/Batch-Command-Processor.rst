@@ -220,13 +220,18 @@ access-checks are still performed, a malevolent builder with access to
 the processor should not be able to do all that much damage (this is the
 main drawback of the `Batch Code Processor`_)
 
-`GNU Emacs`_ users might find it interesting to use emacs’ *evennia
-mode*. This is an Emacs major mode found in
-``evennia/utils/evennia-mode.el``. It offers correct syntax highlighting
-and indentation with ``<tab>`` when editing ``.ev`` files in Emacs. See
-the header of that file for installation instructions.
+-  `GNU Emacs`_ users might find it interesting to use emacs’ *evennia
+   mode*. This is an Emacs major mode found in
+   ``evennia/utils/evennia-mode.el``. It offers correct syntax
+   highlighting and indentation with ``<tab>`` when editing ``.ev``
+   files in Emacs. See the header of that file for installation
+   instructions.
+-  `VIM`_ users can use amfl’s `vim-evennia`_ mode instead, see its
+   readme for install instructions.
 
 .. _here: Batch-Processors.html
 .. _Command Set: Command-Sets.html
 .. _Batch Code Processor: batch-code-processor
-.. _GNU Emacs: http://en.wikipedia.org/wiki/Emacs
+.. _GNU Emacs: https://www.gnu.org/software/emacs/
+.. _VIM: http://www.vim.org/
+.. _vim-evennia: https://github.com/amfl/vim-evennia

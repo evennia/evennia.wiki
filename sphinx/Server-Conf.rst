@@ -131,5 +131,5 @@ ServerConf
 .. _Inline functions: TextTags#inlinefuncs
 .. _Input functions: InputFuncs
 .. _Locks: Locks.html
-.. _OOB functions: OOB
+.. _OOB functions: OOB.html
 .. _here: http://code.google.com/p/evennia/wiki/SessionProtocols#Adding_custom_Protocols
