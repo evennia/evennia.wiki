@@ -14,10 +14,12 @@ This folder contains helper scripts for manipulating and creating wiki pages.
 4. api2md.py              - (run from Evennia shell). Builds the API documentation. 
 5. Commit to master branch / push changes upstream
 6. Checkout sphinx branch, merge master
-7. update_rest_docs.py    - (run from pylib dir). Run this to sync the
-                            ReST docs with the rest of the documentation.  ReadTheDocs will pick
-                            this up once committed to the repo. Updates will appear in the sphinx/
-                            directory. 
+7. Update sphinx/index.rst with any new tutorials or links. Update sphinx/conf.py with any version/year changes.
+8. update_rest_docs.py    - (run from pylib dir). Run this to sync the
+                             ReST docs with the rest of the documentation.  ReadTheDocs will pick
+                             this up once committed to the repo. Updates will appear in the sphinx/
+                             directory.
+9. Push sphinx branch, checkout master again
 
 # Don't run 
 
