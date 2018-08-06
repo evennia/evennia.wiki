@@ -75,6 +75,8 @@ Error handling:
 - [clr](evennia.utils.inlinefuncs#clr)
 - [crop](evennia.utils.inlinefuncs#crop)
 - [initialize_nick_templates](evennia.utils.inlinefuncs#initialize_nick_templates)
+- [nomatch](evennia.utils.inlinefuncs#nomatch)
+- [null](evennia.utils.inlinefuncs#null)
 - [pad](evennia.utils.inlinefuncs#pad)
 - [parse_inlinefunc](evennia.utils.inlinefuncs#parse_inlinefunc)
 - [parse_nick_template](evennia.utils.inlinefuncs#parse_nick_template)
@@ -93,7 +95,7 @@ Error handling:
 -------------------
 
 ### clr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L129)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L131)]
 
 ```python
 clr(*args, **kwargs)
@@ -116,7 +118,7 @@ clr(*args, **kwargs)
 
 
 ### crop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L101)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L103)]
 
 ```python
 crop(*args, **kwargs)
@@ -139,7 +141,7 @@ crop(*args, **kwargs)
 
 
 ### initialize_nick_templates
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L411)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L476)]
 
 ```python
 initialize_nick_templates(in_template, out_template)
@@ -163,8 +165,30 @@ initialize_nick_templates(in_template, out_template)
   number of $args.
 
 
+### nomatch
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L166)]
+
+```python
+nomatch(name, *args, **kwargs)
+```
+
+
+ > Default implementation of nomatch returns the function as-is as a string.
+
+
+### null
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L162)]
+
+```python
+null(*args, **kwargs)
+```
+
+
+
+
+
 ### pad
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L70)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L72)]
 
 ```python
 pad(*args, **kwargs)
@@ -188,10 +212,11 @@ pad(*args, **kwargs)
 
 
 ### parse_inlinefunc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L260)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L282)]
 
 ```python
-parse_inlinefunc(string, strip=False, **kwargs)
+parse_inlinefunc(string, strip=False, available_funcs=None, \
+    stacktrace=False, **kwargs)
 ```
 
 
@@ -201,6 +226,9 @@ parse_inlinefunc(string, strip=False, **kwargs)
  - **string** (str):  The incoming string to parse.
  - **strip** (bool, optional):  Whether to strip function calls rather than
   execute them.
+ - **available_funcs** (dict, optional):  Define an alternative source of functions to parse for.
+  If unset, use the functions found through `settings.INLINEFUNC_MODULES`.
+ - **stacktrace** (bool, optional):  If set, print the stacktrace to log.
 #### Kwargs:
  - **session** (Session):  This is sent to this function by Evennia when triggering
   it. It is passed to the inlinefunc.
@@ -208,7 +236,7 @@ parse_inlinefunc(string, strip=False, **kwargs)
 
 
 ### parse_nick_template
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L448)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L512)]
 
 ```python
 parse_nick_template(string, template_regex, outtemplate)
@@ -230,7 +258,7 @@ parse_nick_template(string, template_regex, outtemplate)
 -------------------
 
 ## InlinefuncError
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L256)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L278)]
 
 
 
@@ -246,7 +274,7 @@ parse_nick_template(string, template_regex, outtemplate)
 -------------------
 
 ## NickTemplateInvalid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L407)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L472)]
 
 
 
@@ -262,7 +290,7 @@ parse_nick_template(string, template_regex, outtemplate)
 -------------------
 
 ## ParseStack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L209)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L231)]
 
 
  > Custom stack that always concatenates strings together when the
@@ -281,7 +309,7 @@ parse_nick_template(string, template_regex, outtemplate)
 
 
 ### ParseStack.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L226)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -295,7 +323,7 @@ __init__(self, *args, **kwargs)
 
 
 ### ParseStack.append
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L240)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L262)]
 
 ```python
 append(self, item)

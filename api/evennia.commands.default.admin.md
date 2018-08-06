@@ -39,7 +39,7 @@ Admin commands
 -------------------
 
 ### list_bans
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L103)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L104)]
 
 ```python
 list_bans(banlist)
@@ -54,7 +54,7 @@ list_bans(banlist)
 -------------------
 
 ## CmdBan
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L119)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L120)]
 
 
  > ban an account from the server
@@ -106,7 +106,7 @@ __init__(self, **kwargs)
 
 
 ### CmdBan.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L157)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L158)]
 
 ```python
 func(self)
@@ -163,7 +163,7 @@ __init__(self, **kwargs)
 
 
 ### CmdBoot.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L42)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L43)]
 
 ```python
 func(self)
@@ -177,7 +177,7 @@ func(self)
 -------------------
 
 ## CmdDelAccount
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L252)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L253)]
 
 
  > delete an account from the server
@@ -211,7 +211,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDelAccount.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L271)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L273)]
 
 ```python
 func(self)
@@ -225,7 +225,7 @@ func(self)
 -------------------
 
 ## CmdEmit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L322)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L324)]
 
 
  > admin command for emitting message to multiple objects
@@ -236,9 +236,9 @@ func(self)
   @pemit           [<obj>, <obj>, ... =] <message>
 
  > Switches:
-  room : limit emits to rooms only (default)
-  accounts : limit emits to accounts only
-  contents : send to the contents of matched objects too
+  room     -  limit emits to rooms only (default)
+  accounts -  limit emits to accounts only
+  contents -  send to the contents of matched objects too
 
  > Emits a message to the selected objects or to
  > your immediate surroundings. If the object is a room,
@@ -265,7 +265,7 @@ __init__(self, **kwargs)
 
 
 ### CmdEmit.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L347)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L350)]
 
 ```python
 func(self)
@@ -279,7 +279,7 @@ func(self)
 -------------------
 
 ## CmdNewPassword
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L401)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L404)]
 
 
  > change the password of an account
@@ -308,7 +308,7 @@ __init__(self, **kwargs)
 
 
 ### CmdNewPassword.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L415)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L418)]
 
 ```python
 func(self)
@@ -322,7 +322,7 @@ func(self)
 -------------------
 
 ## CmdPerm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L436)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L439)]
 
 
  > set the permissions of an account/object
@@ -332,8 +332,8 @@ func(self)
   @perm[/switch] *<account> [= <permission>[,<permission>,...]]
 
  > Switches:
-  del : delete the given permission from <object> or <account>.
-  account : set permission on an account (same as adding * to name)
+  del     -  delete the given permission from <object> or <account>.
+  account -  set permission on an account (same as adding * to name)
 
  > This command sets/clears individual permission strings on an object
  > or account. If no permission is given, list all permissions on <object>.
@@ -357,7 +357,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPerm.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L456)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L460)]
 
 ```python
 func(self)
@@ -371,7 +371,7 @@ func(self)
 -------------------
 
 ## CmdUnban
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L207)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L208)]
 
 
  > remove a ban from an account
@@ -403,7 +403,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnban.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L224)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L225)]
 
 ```python
 func(self)
@@ -417,7 +417,7 @@ func(self)
 -------------------
 
 ## CmdWall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L540)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L544)]
 
 
  > make an announcement to all
@@ -425,7 +425,8 @@ func(self)
  > Usage:
   @wall <message>
 
- > Announces a message to all connected accounts.
+ > Announces a message to all connected sessions
+ > including all currently unlogged in.
 
 
 
@@ -446,7 +447,7 @@ __init__(self, **kwargs)
 
 
 ### CmdWall.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L553)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L558)]
 
 ```python
 func(self)

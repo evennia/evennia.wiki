@@ -122,7 +122,7 @@ to_object(inp, objtype="account")
 
 
 ### ChannelDBManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -136,7 +136,7 @@ __init__(self)
 
 
 ### ChannelDBManager.search_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L386)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L387)]
 
 ```python
 search_channel(self, ostring, exact=True)
@@ -181,7 +181,7 @@ get_channel(self, channelkey)
  - **channel** (Channel or None):  A channel match.
 
 ### ChannelDBManager.get_subscriptions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L368)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L369)]
 
 ```python
 get_subscriptions(self, subscriber)
@@ -197,7 +197,7 @@ get_subscriptions(self, subscriber)
  - **subscriptions** (list):  Channel subscribed to.
 
 ### ChannelDBManager.search_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L386)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L387)]
 
 ```python
 search_channel(self, ostring, exact=True)
@@ -216,7 +216,7 @@ search_channel(self, ostring, exact=True)
 -------------------
 
 ## ChannelManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L421)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L416)]
 
 
  > Wrapper to group the typeclass manager to a consistent name.
@@ -228,7 +228,7 @@ search_channel(self, ostring, exact=True)
 
 
 ### ChannelManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -242,7 +242,7 @@ __init__(self)
 
 
 ### ChannelManager.search_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L386)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L387)]
 
 ```python
 search_channel(self, ostring, exact=True)
@@ -287,7 +287,7 @@ get_channel(self, channelkey)
  - **channel** (Channel or None):  A channel match.
 
 ### ChannelManager.get_subscriptions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L368)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L369)]
 
 ```python
 get_subscriptions(self, subscriber)
@@ -303,7 +303,7 @@ get_subscriptions(self, subscriber)
  - **subscriptions** (list):  Channel subscribed to.
 
 ### ChannelManager.search_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L386)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L387)]
 
 ```python
 search_channel(self, ostring, exact=True)
@@ -359,7 +359,7 @@ search_channel(self, ostring, exact=True)
 
 
 ### MsgManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)

@@ -207,6 +207,10 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_home`.
 
+#### BridgeRoom.is_connected
+ 
+
+
 #### BridgeRoom.is_superuser
  
  > Check if user has an account, and if so, if it is a superuser.
@@ -957,6 +961,10 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_home`.
 
+#### DarkRoom.is_connected
+ 
+
+
 #### DarkRoom.is_superuser
  
  > Check if user has an account, and if so, if it is a superuser.
@@ -1208,6 +1216,10 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_home`.
 
+#### IntroRoom.is_connected
+ 
+
+
 #### IntroRoom.is_superuser
  
  > Check if user has an account, and if so, if it is a superuser.
@@ -1420,6 +1432,10 @@ Also available as the `contents` property.
 #### OutroRoom.home
  
  > A wrapper for getting database field `db_home`.
+
+#### OutroRoom.is_connected
+ 
+
 
 #### OutroRoom.is_superuser
  
@@ -1639,6 +1655,10 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_home`.
 
+#### TeleportRoom.is_connected
+ 
+
+
 #### TeleportRoom.is_superuser
  
  > Check if user has an account, and if so, if it is a superuser.
@@ -1850,6 +1870,10 @@ Also available as the `contents` property.
 #### TutorialRoom.home
  
  > A wrapper for getting database field `db_home`.
+
+#### TutorialRoom.is_connected
+ 
+
 
 #### TutorialRoom.is_superuser
  
@@ -2117,6 +2141,10 @@ Also available as the `contents` property.
 #### WeatherRoom.home
  
  > A wrapper for getting database field `db_home`.
+
+#### WeatherRoom.is_connected
+ 
+
 
 #### WeatherRoom.is_superuser
  

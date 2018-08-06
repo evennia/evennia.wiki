@@ -67,7 +67,7 @@ The custom manager for Scripts.
 
 
 ### ScriptDBManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -81,7 +81,7 @@ __init__(self)
 
 
 ### ScriptDBManager.copy_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L256)]
 
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, \
@@ -174,7 +174,7 @@ remove_non_persistent(self, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L217)]
 
 ```python
-search_script(self, ostring, obj=None, only_timed=False)
+search_script(self, ostring, obj=None, only_timed=False, typeclass=None)
 ```
 
 
@@ -186,12 +186,13 @@ search_script(self, ostring, obj=None, only_timed=False)
   this object
  - **only_timed** (bool):  Limit search only to scripts that run
   on a timer.
+ - **typeclass** (class or str):  Typeclass or path to typeclass.
 
 ### ScriptDBManager.search_script
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L217)]
 
 ```python
-search_script(self, ostring, obj=None, only_timed=False)
+search_script(self, ostring, obj=None, only_timed=False, typeclass=None)
 ```
 
 
@@ -203,6 +204,7 @@ search_script(self, ostring, obj=None, only_timed=False)
   this object
  - **only_timed** (bool):  Limit search only to scripts that run
   on a timer.
+ - **typeclass** (class or str):  Typeclass or path to typeclass.
 
 ### ScriptDBManager.validate
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L133)]
@@ -248,7 +250,7 @@ the property 'is_running' set and will be skipped.
 -------------------
 
 ## ScriptManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L274)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L282)]
 
 
 
@@ -260,7 +262,7 @@ the property 'is_running' set and will be skipped.
 
 
 ### ScriptManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -274,7 +276,7 @@ __init__(self)
 
 
 ### ScriptManager.copy_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L256)]
 
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, \
@@ -367,7 +369,7 @@ remove_non_persistent(self, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L217)]
 
 ```python
-search_script(self, ostring, obj=None, only_timed=False)
+search_script(self, ostring, obj=None, only_timed=False, typeclass=None)
 ```
 
 
@@ -379,12 +381,13 @@ search_script(self, ostring, obj=None, only_timed=False)
   this object
  - **only_timed** (bool):  Limit search only to scripts that run
   on a timer.
+ - **typeclass** (class or str):  Typeclass or path to typeclass.
 
 ### ScriptManager.search_script
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L217)]
 
 ```python
-search_script(self, ostring, obj=None, only_timed=False)
+search_script(self, ostring, obj=None, only_timed=False, typeclass=None)
 ```
 
 
@@ -396,6 +399,7 @@ search_script(self, ostring, obj=None, only_timed=False)
   this object
  - **only_timed** (bool):  Limit search only to scripts that run
   on a timer.
+ - **typeclass** (class or str):  Typeclass or path to typeclass.
 
 ### ScriptManager.validate
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L133)]

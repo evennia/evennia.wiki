@@ -45,7 +45,7 @@ respective handlers.
 -------------------
 
 ## AliasHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L407)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L408)]
 
 
  > A handler for the Alias Tag type.
@@ -95,7 +95,7 @@ existing Tag object, this will be re-used and no new Tag
 will be created.
 
 ### AliasHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L347)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L348)]
 
 ```python
 all(self, return_key_and_category=False)
@@ -114,7 +114,7 @@ all(self, return_key_and_category=False)
   `return_key_and_category` is set.
 
 ### AliasHandler.batch_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L370)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L371)]
 
 ```python
 batch_add(self, *args)
@@ -134,7 +134,7 @@ based on the number of categories involved (including
 of a latter tuple with the same category).
 
 ### AliasHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L327)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L328)]
 
 ```python
 clear(self, category=None)
@@ -157,14 +157,15 @@ get(self, key=None, default=None, category=None, return_tagobj=False, \
 ```
 
 
- > Get the tag for the given key or list of tags.
+ > Get the tag for the given key, category or combination of the two.
 
 #### Args:
- - **key** (str or list):  The tag or tags to retrieve.
+ - **key** (str or list, optional):  The tag or tags to retrieve.
  - **default** (any, optional):  The value to return in case of no match.
  - **category** (str, optional):  The Tag category to limit the
   request to. Note that `None` is the valid, default
-  category.
+  category. If no `key` is given, all tags of this category will be
+  returned.
  - **return_tagobj** (bool, optional):  Return the Tag object itself
   instead of a string representation of the Tag.
  - **return_list** (bool, optional):  Always return a list, regardless
@@ -177,7 +178,7 @@ get(self, key=None, default=None, category=None, return_tagobj=False, \
   will be a list with the default value as its only element.
 
 ### AliasHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L301)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L302)]
 
 ```python
 remove(self, key, category=None)
@@ -207,7 +208,7 @@ reset_cache(self)
 -------------------
 
 ## PermissionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L415)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L416)]
 
 
  > A handler for the Permission Tag type.
@@ -257,7 +258,7 @@ existing Tag object, this will be re-used and no new Tag
 will be created.
 
 ### PermissionHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L347)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L348)]
 
 ```python
 all(self, return_key_and_category=False)
@@ -276,7 +277,7 @@ all(self, return_key_and_category=False)
   `return_key_and_category` is set.
 
 ### PermissionHandler.batch_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L370)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L371)]
 
 ```python
 batch_add(self, *args)
@@ -296,7 +297,7 @@ based on the number of categories involved (including
 of a latter tuple with the same category).
 
 ### PermissionHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L327)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L328)]
 
 ```python
 clear(self, category=None)
@@ -319,14 +320,15 @@ get(self, key=None, default=None, category=None, return_tagobj=False, \
 ```
 
 
- > Get the tag for the given key or list of tags.
+ > Get the tag for the given key, category or combination of the two.
 
 #### Args:
- - **key** (str or list):  The tag or tags to retrieve.
+ - **key** (str or list, optional):  The tag or tags to retrieve.
  - **default** (any, optional):  The value to return in case of no match.
  - **category** (str, optional):  The Tag category to limit the
   request to. Note that `None` is the valid, default
-  category.
+  category. If no `key` is given, all tags of this category will be
+  returned.
  - **return_tagobj** (bool, optional):  Return the Tag object itself
   instead of a string representation of the Tag.
  - **return_list** (bool, optional):  Always return a list, regardless
@@ -339,7 +341,7 @@ get(self, key=None, default=None, category=None, return_tagobj=False, \
   will be a list with the default value as its only element.
 
 ### PermissionHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L301)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L302)]
 
 ```python
 remove(self, key, category=None)
@@ -399,7 +401,7 @@ reset_cache(self)
 
 
 ### Tag.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/db/models/base.py#L473)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/base.py#L473)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -467,7 +469,7 @@ existing Tag object, this will be re-used and no new Tag
 will be created.
 
 ### TagHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L347)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L348)]
 
 ```python
 all(self, return_key_and_category=False)
@@ -486,7 +488,7 @@ all(self, return_key_and_category=False)
   `return_key_and_category` is set.
 
 ### TagHandler.batch_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L370)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L371)]
 
 ```python
 batch_add(self, *args)
@@ -506,7 +508,7 @@ based on the number of categories involved (including
 of a latter tuple with the same category).
 
 ### TagHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L327)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L328)]
 
 ```python
 clear(self, category=None)
@@ -529,14 +531,15 @@ get(self, key=None, default=None, category=None, return_tagobj=False, \
 ```
 
 
- > Get the tag for the given key or list of tags.
+ > Get the tag for the given key, category or combination of the two.
 
 #### Args:
- - **key** (str or list):  The tag or tags to retrieve.
+ - **key** (str or list, optional):  The tag or tags to retrieve.
  - **default** (any, optional):  The value to return in case of no match.
  - **category** (str, optional):  The Tag category to limit the
   request to. Note that `None` is the valid, default
-  category.
+  category. If no `key` is given, all tags of this category will be
+  returned.
  - **return_tagobj** (bool, optional):  Return the Tag object itself
   instead of a string representation of the Tag.
  - **return_list** (bool, optional):  Always return a list, regardless
@@ -549,7 +552,7 @@ get(self, key=None, default=None, category=None, return_tagobj=False, \
   will be a list with the default value as its only element.
 
 ### TagHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L301)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L302)]
 
 ```python
 remove(self, key, category=None)

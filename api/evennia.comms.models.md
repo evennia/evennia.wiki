@@ -58,7 +58,7 @@ necessary to easily be able to delete connections on the fly).
 -------------------
 
 ## ChannelDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L612)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L610)]
 
 
  > This is the basis of a comm channel, only implementing
@@ -367,7 +367,7 @@ all(self)
   may be a mix of Accounts and Objects!
 
 ### SubscriptionHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L602)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L600)]
 
 ```python
 clear(self)

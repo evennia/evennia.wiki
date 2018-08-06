@@ -72,7 +72,7 @@ command line. The processing of a command works as follows:
 -------------------
 
 ### cmdhandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1262)]
 
 ```python
 cmdhandler(*args, **kwargs)
@@ -122,7 +122,7 @@ default Evennia.
 
 
 ### get_and_merge_cmdsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1262)]
 
 ```python
 get_and_merge_cmdsets(*args, **kwargs)

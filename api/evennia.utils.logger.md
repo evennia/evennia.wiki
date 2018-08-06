@@ -33,6 +33,7 @@ log_typemsg(). This is for historical, back-compatible reasons.
 - [log_info](evennia.utils.logger#log_info)
 - [log_infomsg](evennia.utils.logger#log_infomsg)
 - [log_msg](evennia.utils.logger#log_msg)
+- [log_server](evennia.utils.logger#log_server)
 - [log_trace](evennia.utils.logger#log_trace)
 - [log_tracemsg](evennia.utils.logger#log_tracemsg)
 - [log_warn](evennia.utils.logger#log_warn)
@@ -46,13 +47,18 @@ log_typemsg(). This is for historical, back-compatible reasons.
 
 - date
   - datetime
+- FileLogObserver
+  - _**[PortalLogObserver](evennia.utils.logger#portallogobserver)**_
+    - _**[ServerLogObserver](evennia.utils.logger#serverlogobserver)**_
+- DailyLogFile
+  - _**[WeeklyLogFile](evennia.utils.logger#weeklylogfile)**_
 - LogFile
   - _**[EvenniaLogFile](evennia.utils.logger#evennialogfile)**_
 
 -------------------
 
 ### log_dep
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L240)]
 
 ```python
 log_dep(depmsg)
@@ -66,7 +72,7 @@ log_dep(depmsg)
 
 
 ### log_dep
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L240)]
 
 ```python
 log_dep(depmsg)
@@ -80,7 +86,7 @@ log_dep(depmsg)
 
 
 ### log_err
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L107)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L169)]
 
 ```python
 log_err(errmsg)
@@ -94,7 +100,7 @@ log_err(errmsg)
 
 
 ### log_err
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L107)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L169)]
 
 ```python
 log_err(errmsg)
@@ -108,7 +114,7 @@ log_err(errmsg)
 
 
 ### log_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L269)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L358)]
 
 ```python
 log_file(msg, filename="game.log")
@@ -125,7 +131,7 @@ log_file(msg, filename="game.log")
 
 
 ### log_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L147)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L223)]
 
 ```python
 log_info(infomsg)
@@ -138,7 +144,7 @@ log_info(infomsg)
 
 
 ### log_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L147)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L223)]
 
 ```python
 log_info(infomsg)
@@ -151,7 +157,7 @@ log_info(infomsg)
 
 
 ### log_msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L62)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L124)]
 
 ```python
 log_msg(msg)
@@ -166,8 +172,20 @@ log_msg(msg)
  - **msg**:  The message that was passed to log.msg
 
 
+### log_server
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L189)]
+
+```python
+log_server(servermsg)
+```
+
+
+ > This is for the Portal to log captured Server stdout messages (it's
+ > usually only used during startup, before Server log is open)
+
+
 ### log_trace
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L78)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L140)]
 
 ```python
 log_trace(errmsg=None)
@@ -183,7 +201,7 @@ log_trace(errmsg=None)
 
 
 ### log_trace
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L78)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L140)]
 
 ```python
 log_trace(errmsg=None)
@@ -199,7 +217,7 @@ log_trace(errmsg=None)
 
 
 ### log_warn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L127)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L203)]
 
 ```python
 log_warn(warnmsg)
@@ -213,7 +231,7 @@ log_warn(warnmsg)
 
 
 ### log_warn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L127)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L203)]
 
 ```python
 log_warn(warnmsg)
@@ -227,7 +245,7 @@ log_warn(warnmsg)
 
 
 ### tail_log_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L299)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L388)]
 
 ```python
 tail_log_file(filename, offset, nlines, callback=None)
@@ -254,7 +272,7 @@ tail_log_file(filename, offset, nlines, callback=None)
 
 
 ### timeformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L32)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L36)]
 
 ```python
 timeformat(when=None)
@@ -262,7 +280,9 @@ timeformat(when=None)
 
 
  > This helper function will format the current time in the same
- > way as twisted's logger does, including time zone info.
+ > way as the twisted logger does, including time zone info. Only
+ > difference from official logger is that we only use two digits
+ > for the year and don't show timezone for CET times.
 
 #### Args:
  - **when** (int, optional):  This is a time in POSIX seconds on the form
@@ -277,7 +297,7 @@ timeformat(when=None)
 -------------------
 
 ## EvenniaLogFile
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L184)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L260)]
 
 
  > A rotating logfile based off Twisted's LogFile. It overrides
@@ -288,7 +308,7 @@ timeformat(when=None)
 
 
 ### EvenniaLogFile.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/twisted/python/logfile.py#L156)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/logfile.py#L156)]
 
 ```python
 __init__(self, name, directory, rotateLength=1000000, defaultMode=None, \
@@ -316,7 +336,7 @@ __init__(self, name, directory, rotateLength=1000000, defaultMode=None, \
 
 
 ### EvenniaLogFile.readlines
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L223)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L299)]
 
 ```python
 readlines(self, *args, **kwargs)
@@ -333,7 +353,7 @@ readlines(self, *args, **kwargs)
  - **lines** (list):  lines from our _file attribute.
 
 ### EvenniaLogFile.rotate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L199)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L275)]
 
 ```python
 rotate(self)
@@ -344,7 +364,7 @@ rotate(self)
  > the previous log to the start of the new one.
 
 ### EvenniaLogFile.seek
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L289)]
 
 ```python
 seek(self, *args, **kwargs)
@@ -356,6 +376,129 @@ seek(self, *args, **kwargs)
 #### Args:
   *args: Same args as file.seek
   **kwargs: Same kwargs as file.seek
+
+
+
+-------------------
+
+## PortalLogObserver
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L93)]
+
+
+ > Reformat logging
+
+
+
+### PortalLogObserver.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/log.py#L486)]
+
+```python
+__init__(self, f)
+```
+
+
+
+
+
+
+
+
+### PortalLogObserver.emit
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L100)]
+
+```python
+emit(self, eventDict)
+```
+
+
+ > Copied from Twisted parent, to change logging output
+
+
+
+-------------------
+
+## ServerLogObserver
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L120)]
+
+
+
+
+
+
+### ServerLogObserver.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/log.py#L486)]
+
+```python
+__init__(self, f)
+```
+
+
+
+
+
+
+
+
+### ServerLogObserver.emit
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L100)]
+
+```python
+emit(self, eventDict)
+```
+
+
+ > Copied from Twisted parent, to change logging output
+
+
+
+-------------------
+
+## WeeklyLogFile
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L73)]
+
+
+ > Log file that rotates once per week
+
+
+
+### WeeklyLogFile.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/logfile.py#L26)]
+
+```python
+__init__(self, name, directory, defaultMode=None)
+```
+
+
+ > Create a log file.
+
+ > @param name: name of the file
+ > @param directory: directory holding the file
+ > @param defaultMode: permissions used to create the file. Default to
+ > current permissions of the file if the file exists.
+
+
+
+
+
+### WeeklyLogFile.shouldRotate
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L80)]
+
+```python
+shouldRotate(self)
+```
+
+
+ > Rotate when the date has changed since last write
+
+### WeeklyLogFile.write
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L87)]
+
+```python
+write(self, data)
+```
+
+
+ > Write data to log file
 
 
 

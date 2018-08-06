@@ -32,7 +32,7 @@ flat structure. For a lot more help on usage, see the
 
 ### Typeclasses
 
-- [evennia.DefaultAccount](evennia.accounts.accounts#defaultaccount) - *player account class ([docs](Accounts))*
+- [evennia.Defaultaccount](evennia.accounts.accounts#defaultaccount) - *account account class ([docs](accounts))*
 - [evennia.DefaultGuest](evennia.accounts.accounts#defaultguest) - *guest account class*
 - [evennia.DefaultObject](evennia.objects.objects#defaultobject) - *base class for all objects ([docs](Objects))*
 - [evennia.DefaultCharacter](evennia.objects.objects#defaultcharacter) - *base class for in-game characters ([docs](Objects#character))*
@@ -132,10 +132,10 @@ want to look up a specific thing.
       - [evennia.commands.default.unloggedin](evennia.commands.default.unloggedin)
     - [evennia.commands.default.cmdset_session](evennia.commands.default.cmdset_session)
     - [evennia.commands.default.cmdset_character](evennia.commands.default.cmdset_character)
-      - [evennia.commands.default.general](evennia.commands.default.general)
     - [evennia.commands.default.cmdset_account](evennia.commands.default.cmdset_account)
       - [evennia.commands.default.system](evennia.commands.default.system)
       - [evennia.commands.default.help](evennia.commands.default.help)
+      - [evennia.commands.default.general](evennia.commands.default.general)
       - [evennia.commands.default.comms](evennia.commands.default.comms)
     - [evennia.commands.default.building](evennia.commands.default.building)
     - [evennia.commands.default.batchprocess](evennia.commands.default.batchprocess)
@@ -158,10 +158,10 @@ want to look up a specific thing.
     - [evennia.commands.default.unloggedin](evennia.commands.default.unloggedin)
   - [evennia.commands.default.cmdset_session](evennia.commands.default.cmdset_session)
   - [evennia.commands.default.cmdset_character](evennia.commands.default.cmdset_character)
-    - [evennia.commands.default.general](evennia.commands.default.general)
   - [evennia.commands.default.cmdset_account](evennia.commands.default.cmdset_account)
     - [evennia.commands.default.system](evennia.commands.default.system)
     - [evennia.commands.default.help](evennia.commands.default.help)
+    - [evennia.commands.default.general](evennia.commands.default.general)
     - [evennia.commands.default.comms](evennia.commands.default.comms)
   - [evennia.commands.default.building](evennia.commands.default.building)
   - [evennia.commands.default.batchprocess](evennia.commands.default.batchprocess)
@@ -180,7 +180,6 @@ want to look up a specific thing.
 - [evennia.utils](evennia.utils)
   - [evennia.utils.utils](evennia.utils.utils)
   - [evennia.utils.text2html](evennia.utils.text2html)
-  - [evennia.utils.spawner](evennia.utils.spawner)
   - [evennia.utils.search](evennia.utils.search)
   - [evennia.utils.picklefield](evennia.utils.picklefield)
   - [evennia.utils.logger](evennia.utils.logger)

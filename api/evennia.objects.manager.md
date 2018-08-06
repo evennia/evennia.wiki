@@ -75,7 +75,7 @@ Custom manager for Objects.
 
 
 ### ObjectDBManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -89,7 +89,7 @@ __init__(self)
 
 
 ### ObjectDBManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L503)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L507)]
 
 ```python
 clear_all_sessids(self)
@@ -100,7 +100,7 @@ clear_all_sessids(self)
  > db_account field set.
 
 ### ObjectDBManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L429)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L433)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
@@ -129,7 +129,7 @@ copy_object(self, original_object, new_key=None, new_location=None, \
   arguments.  `None` if an error was encountered.
 
 ### ObjectDBManager.get_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L218)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L222)]
 
 ```python
 get_contents(self, location, excludeobj=None)
@@ -169,7 +169,7 @@ get_object_with_account(self, ostring, exact=True, candidates=None)
  - **match** (Object or list):  One or more matching results.
 
 ### ObjectDBManager.get_objs_with_attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L112)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L116)]
 
 ```python
 get_objs_with_attr(self, attribute_name, candidates=None)
@@ -186,7 +186,7 @@ get_objs_with_attr(self, attribute_name, candidates=None)
  - **matches** (list):   All objects having the given attribute_name defined at all.
 
 ### ObjectDBManager.get_objs_with_attr_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L129)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L133)]
 
 ```python
 get_objs_with_attr_value(self, attribute_name, attribute_value, \
@@ -211,7 +211,7 @@ the internal representation. This is reasonably effective but since Attribute va
 cannot be indexed, searching by Attribute key is to be preferred whenever possible.
 
 ### ObjectDBManager.get_objs_with_db_property
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L171)]
 
 ```python
 get_objs_with_db_property(self, property_name, candidates=None)
@@ -228,7 +228,7 @@ get_objs_with_db_property(self, property_name, candidates=None)
  - **matches** (list):  The found matches.
 
 ### ObjectDBManager.get_objs_with_db_property_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L192)]
 
 ```python
 get_objs_with_db_property_value(self, property_name, property_value, \
@@ -245,7 +245,7 @@ get_objs_with_db_property_value(self, property_name, property_value, \
  - **typeclasses** (list, optional):  List of typeclass-path strings to restrict matches with
 
 ### ObjectDBManager.get_objs_with_key_and_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L98)]
 
 ```python
 get_objs_with_key_and_typeclass(self, oname, otypeclass_path, \
@@ -264,7 +264,7 @@ get_objs_with_key_and_typeclass(self, oname, otypeclass_path, \
  - **matches** (list):  The matching objects.
 
 ### ObjectDBManager.get_objs_with_key_or_alias
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L233)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L237)]
 
 ```python
 get_objs_with_key_or_alias(self, ostring, exact=True, candidates=None, \
@@ -284,7 +284,7 @@ get_objs_with_key_or_alias(self, ostring, exact=True, candidates=None, \
  - **matches** (list):  A list of matches of length 0, 1 or more.
 
 ### ObjectDBManager.search_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L301)]
 
 ```python
 search_object(self, searchdata, attribute_name=None, typeclass=None, \
@@ -330,7 +330,7 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
  - **matches** (list):  Matching objects
 
 ### ObjectDBManager.search_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L301)]
 
 ```python
 search_object(self, searchdata, attribute_name=None, typeclass=None, \
@@ -376,7 +376,7 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
  - **matches** (list):  Matching objects
 
 ### ObjectDBManager.search_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L301)]
 
 ```python
 search_object(self, searchdata, attribute_name=None, typeclass=None, \
@@ -426,7 +426,7 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
 -------------------
 
 ## ObjectManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L511)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L515)]
 
 
 
@@ -438,7 +438,7 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
 
 
 ### ObjectManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv_master/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -452,7 +452,7 @@ __init__(self)
 
 
 ### ObjectManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L503)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L507)]
 
 ```python
 clear_all_sessids(self)
@@ -463,7 +463,7 @@ clear_all_sessids(self)
  > db_account field set.
 
 ### ObjectManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L429)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L433)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
@@ -492,7 +492,7 @@ copy_object(self, original_object, new_key=None, new_location=None, \
   arguments.  `None` if an error was encountered.
 
 ### ObjectManager.get_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L218)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L222)]
 
 ```python
 get_contents(self, location, excludeobj=None)
@@ -532,7 +532,7 @@ get_object_with_account(self, ostring, exact=True, candidates=None)
  - **match** (Object or list):  One or more matching results.
 
 ### ObjectManager.get_objs_with_attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L112)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L116)]
 
 ```python
 get_objs_with_attr(self, attribute_name, candidates=None)
@@ -549,7 +549,7 @@ get_objs_with_attr(self, attribute_name, candidates=None)
  - **matches** (list):   All objects having the given attribute_name defined at all.
 
 ### ObjectManager.get_objs_with_attr_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L129)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L133)]
 
 ```python
 get_objs_with_attr_value(self, attribute_name, attribute_value, \
@@ -574,7 +574,7 @@ the internal representation. This is reasonably effective but since Attribute va
 cannot be indexed, searching by Attribute key is to be preferred whenever possible.
 
 ### ObjectManager.get_objs_with_db_property
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L171)]
 
 ```python
 get_objs_with_db_property(self, property_name, candidates=None)
@@ -591,7 +591,7 @@ get_objs_with_db_property(self, property_name, candidates=None)
  - **matches** (list):  The found matches.
 
 ### ObjectManager.get_objs_with_db_property_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L192)]
 
 ```python
 get_objs_with_db_property_value(self, property_name, property_value, \
@@ -608,7 +608,7 @@ get_objs_with_db_property_value(self, property_name, property_value, \
  - **typeclasses** (list, optional):  List of typeclass-path strings to restrict matches with
 
 ### ObjectManager.get_objs_with_key_and_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L98)]
 
 ```python
 get_objs_with_key_and_typeclass(self, oname, otypeclass_path, \
@@ -627,7 +627,7 @@ get_objs_with_key_and_typeclass(self, oname, otypeclass_path, \
  - **matches** (list):  The matching objects.
 
 ### ObjectManager.get_objs_with_key_or_alias
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L233)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L237)]
 
 ```python
 get_objs_with_key_or_alias(self, ostring, exact=True, candidates=None, \
@@ -647,7 +647,7 @@ get_objs_with_key_or_alias(self, ostring, exact=True, candidates=None, \
  - **matches** (list):  A list of matches of length 0, 1 or more.
 
 ### ObjectManager.search_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L301)]
 
 ```python
 search_object(self, searchdata, attribute_name=None, typeclass=None, \
@@ -693,7 +693,7 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
  - **matches** (list):  Matching objects
 
 ### ObjectManager.search_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L301)]
 
 ```python
 search_object(self, searchdata, attribute_name=None, typeclass=None, \
@@ -739,7 +739,7 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
  - **matches** (list):  Matching objects
 
 ### ObjectManager.search_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L301)]
 
 ```python
 search_object(self, searchdata, attribute_name=None, typeclass=None, \

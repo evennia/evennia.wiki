@@ -361,7 +361,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultAccount.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L512)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L524)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -387,7 +387,7 @@ access(self, accessing_obj, access_type="read", default=False, \
  - **result** (bool):  Result of access check.
 
 ### DefaultAccount.at_access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L632)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L665)]
 
 ```python
 at_access(self, result, accessing_obj, access_type, **kwargs)
@@ -415,7 +415,7 @@ e.g.  to customize error messages in a central location or
 create other effects based on the access result.
 
 ### DefaultAccount.at_account_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L576)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L588)]
 
 ```python
 at_account_creation(self)
@@ -428,7 +428,7 @@ at_account_creation(self)
  > configuration values etc.
 
 ### DefaultAccount.at_cmdset_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L657)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L690)]
 
 ```python
 at_cmdset_get(self, **kwargs)
@@ -444,7 +444,7 @@ at_cmdset_get(self, **kwargs)
  > cmdset is generated dynamically.
 
 ### DefaultAccount.at_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L783)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L816)]
 
 ```python
 at_disconnect(self, reason=None, **kwargs)
@@ -460,7 +460,7 @@ at_disconnect(self, reason=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultAccount.at_failed_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L770)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L803)]
 
 ```python
 at_failed_login(self, session, **kwargs)
@@ -477,7 +477,7 @@ at_failed_login(self, session, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultAccount.at_first_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L670)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L703)]
 
 ```python
 at_first_login(self, **kwargs)
@@ -495,7 +495,7 @@ at_first_login(self, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultAccount.at_first_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L609)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L621)]
 
 ```python
 at_first_save(self)
@@ -507,7 +507,7 @@ at_first_save(self)
  > don't override this method but the hooks called by it.
 
 ### DefaultAccount.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L590)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L602)]
 
 ```python
 at_init(self)
@@ -523,7 +523,7 @@ at_init(self)
  > reload.
 
 ### DefaultAccount.at_look
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L879)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L912)]
 
 ```python
 at_look(self, target=None, session=None, **kwargs)
@@ -545,7 +545,7 @@ at_look(self, target=None, session=None, **kwargs)
   off to any recipient (usually to ourselves)
 
 ### DefaultAccount.at_msg_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L813)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L846)]
 
 ```python
 at_msg_receive(self, text=None, from_obj=None, **kwargs)
@@ -578,7 +578,7 @@ If this method returns False, the `msg` operation
 will abort without sending the message.
 
 ### DefaultAccount.at_msg_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L843)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L876)]
 
 ```python
 at_msg_send(self, text=None, to_obj=None, **kwargs)
@@ -601,7 +601,7 @@ was passed to `DefaultCharacter.msg` this hook will never
 get called.
 
 ### DefaultAccount.at_post_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L798)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L831)]
 
 ```python
 at_post_disconnect(self, **kwargs)
@@ -619,7 +619,7 @@ at_post_disconnect(self, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultAccount.at_post_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L720)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L753)]
 
 ```python
 at_post_login(self, session=None, **kwargs)
@@ -640,7 +640,7 @@ This is called *before* an eventual Character's
 auto-puppeting based on `MULTISESSION_MODE`.
 
 ### DefaultAccount.at_pre_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L685)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L718)]
 
 ```python
 at_pre_login(self, **kwargs)
@@ -655,7 +655,7 @@ at_pre_login(self, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultAccount.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L863)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L896)]
 
 ```python
 at_server_reload(self)
@@ -668,7 +668,7 @@ at_server_reload(self)
  > to do it.
 
 ### DefaultAccount.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L872)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L905)]
 
 ```python
 at_server_shutdown(self)
@@ -679,7 +679,7 @@ at_server_shutdown(self)
  > (i.e. not for a restart).
 
 ### DefaultAccount.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L561)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L573)]
 
 ```python
 basetype_setup(self)
@@ -720,7 +720,7 @@ disconnect_session_from_account(self, session, reason=None)
  - **reason** (str, optional):  Eventual reason for the disconnect.
 
 ### DefaultAccount.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L429)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L438)]
 
 ```python
 execute_cmd(self, raw_string, session=None, **kwargs)
@@ -820,12 +820,12 @@ puppet_object(self, session, obj)
   `exception.msg` will contain the reason.
 
 ### DefaultAccount.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L459)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L468)]
 
 ```python
 search(self, searchdata, return_puppet=False, search_object=False, \
     typeclass=None, nofound_string=None, multimatch_string=None, \
-    **kwargs)
+    use_nicks=True, **kwargs)
 ```
 
 
@@ -851,6 +851,7 @@ search(self, searchdata, return_puppet=False, search_object=False, \
  - **multimatch_string** (str, optional):  A one-time error
   message to echo if `searchdata` leads to multiple matches.
   If not given, will fall back to the default handler.
+ - **use_nicks** (bool, optional):  Use account-level nick replacement.
 
  > Return:
  - **match** (Account, Object or None):  A single Account or Object match.
@@ -892,7 +893,7 @@ RuntimeError With message about error.
 -------------------
 
 ## DefaultGuest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L957)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L990)]
 
 
  > This class is used for guest logins. Unlike Accounts, Guests and
@@ -1055,7 +1056,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultGuest.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L512)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L524)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -1081,7 +1082,7 @@ access(self, accessing_obj, access_type="read", default=False, \
  - **result** (bool):  Result of access check.
 
 ### DefaultGuest.at_access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L632)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L665)]
 
 ```python
 at_access(self, result, accessing_obj, access_type, **kwargs)
@@ -1109,7 +1110,7 @@ e.g.  to customize error messages in a central location or
 create other effects based on the access result.
 
 ### DefaultGuest.at_account_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L576)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L588)]
 
 ```python
 at_account_creation(self)
@@ -1122,7 +1123,7 @@ at_account_creation(self)
  > configuration values etc.
 
 ### DefaultGuest.at_cmdset_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L657)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L690)]
 
 ```python
 at_cmdset_get(self, **kwargs)
@@ -1138,7 +1139,7 @@ at_cmdset_get(self, **kwargs)
  > cmdset is generated dynamically.
 
 ### DefaultGuest.at_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L783)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L816)]
 
 ```python
 at_disconnect(self, reason=None, **kwargs)
@@ -1154,7 +1155,7 @@ at_disconnect(self, reason=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultGuest.at_failed_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L770)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L803)]
 
 ```python
 at_failed_login(self, session, **kwargs)
@@ -1171,7 +1172,7 @@ at_failed_login(self, session, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultGuest.at_first_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L670)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L703)]
 
 ```python
 at_first_login(self, **kwargs)
@@ -1189,7 +1190,7 @@ at_first_login(self, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultGuest.at_first_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L609)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L621)]
 
 ```python
 at_first_save(self)
@@ -1201,7 +1202,7 @@ at_first_save(self)
  > don't override this method but the hooks called by it.
 
 ### DefaultGuest.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L590)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L602)]
 
 ```python
 at_init(self)
@@ -1217,7 +1218,7 @@ at_init(self)
  > reload.
 
 ### DefaultGuest.at_look
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L879)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L912)]
 
 ```python
 at_look(self, target=None, session=None, **kwargs)
@@ -1239,7 +1240,7 @@ at_look(self, target=None, session=None, **kwargs)
   off to any recipient (usually to ourselves)
 
 ### DefaultGuest.at_msg_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L813)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L846)]
 
 ```python
 at_msg_receive(self, text=None, from_obj=None, **kwargs)
@@ -1272,7 +1273,7 @@ If this method returns False, the `msg` operation
 will abort without sending the message.
 
 ### DefaultGuest.at_msg_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L843)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L876)]
 
 ```python
 at_msg_send(self, text=None, to_obj=None, **kwargs)
@@ -1295,7 +1296,7 @@ was passed to `DefaultCharacter.msg` this hook will never
 get called.
 
 ### DefaultGuest.at_post_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L989)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1022)]
 
 ```python
 at_post_disconnect(self, **kwargs)
@@ -1309,7 +1310,7 @@ at_post_disconnect(self, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultGuest.at_post_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L963)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L996)]
 
 ```python
 at_post_login(self, session=None, **kwargs)
@@ -1325,7 +1326,7 @@ at_post_login(self, session=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultGuest.at_pre_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L685)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L718)]
 
 ```python
 at_pre_login(self, **kwargs)
@@ -1340,7 +1341,7 @@ at_pre_login(self, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultGuest.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L863)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L896)]
 
 ```python
 at_server_reload(self)
@@ -1353,7 +1354,7 @@ at_server_reload(self)
  > to do it.
 
 ### DefaultGuest.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L977)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1010)]
 
 ```python
 at_server_shutdown(self)
@@ -1364,7 +1365,7 @@ at_server_shutdown(self)
  > be on the safe side.
 
 ### DefaultGuest.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L561)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L573)]
 
 ```python
 basetype_setup(self)
@@ -1405,7 +1406,7 @@ disconnect_session_from_account(self, session, reason=None)
  - **reason** (str, optional):  Eventual reason for the disconnect.
 
 ### DefaultGuest.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L429)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L438)]
 
 ```python
 execute_cmd(self, raw_string, session=None, **kwargs)
@@ -1505,12 +1506,12 @@ puppet_object(self, session, obj)
   `exception.msg` will contain the reason.
 
 ### DefaultGuest.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L459)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L468)]
 
 ```python
 search(self, searchdata, return_puppet=False, search_object=False, \
     typeclass=None, nofound_string=None, multimatch_string=None, \
-    **kwargs)
+    use_nicks=True, **kwargs)
 ```
 
 
@@ -1536,6 +1537,7 @@ search(self, searchdata, return_puppet=False, search_object=False, \
  - **multimatch_string** (str, optional):  A one-time error
   message to echo if `searchdata` leads to multiple matches.
   If not given, will fall back to the default handler.
+ - **use_nicks** (bool, optional):  Use account-level nick replacement.
 
  > Return:
  - **match** (Account, Object or None):  A single Account or Object match.

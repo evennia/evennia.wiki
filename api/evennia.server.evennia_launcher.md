@@ -3,13 +3,14 @@
 
 -------------------
 
-EVENNIA SERVER LAUNCHER SCRIPT
+Evennia launcher program
 
 This is the start point for running Evennia.
 
-Sets the appropriate environmental variables and launches the server
-and portal through the evennia_runner. Run without arguments to get a
-menu. Run the script with the -h flag to see usage information.
+Sets the appropriate environmental variables for managing an Evennia game. It will start and connect
+to the Portal, through which the Server is also controlled. This pprogram
+
+Run the script with the -h flag to see usage information.
 
 -------------------
 
@@ -19,9 +20,13 @@ menu. Run the script with the -h flag to see usage information.
 - **SIG**
 - **PORTAL_PIDFILE**
 - **CURRENT_DIR**
+- **PROCESS_ERROR**
+- **SRELOAD**
+- **SPROFILER_LOGFILE**
 - **CMDLINE_HELP**
 - **ENFORCED_SETTING**
 - **ERROR_NOTWISTED**
+- **ERROR_NO_ALT_GAMEDIR**
 - **CREATED_NEW_GAMEDIR**
 - **NOTE_KEYBOARDINTERRUPT**
 - **ERROR_INPUT**
@@ -31,39 +36,48 @@ menu. Run the script with the -h flag to see usage information.
 - **SERVER_LOGFILE**
 - **VERSION_INFO**
 - **MENU**
+- **SERVER_INFO**
 - **PORTAL_LOGFILE**
 - **GAMEDIR**
+- **PPROFILER_LOGFILE**
+- **ARG_OPTIONS**
+- **SSHUTD**
 - **ERROR_DATABASE**
+- **PORTAL_INFO**
+- **ERROR_AMP_UNCONFIGURED**
 - **TEST_MODE**
 - **SERVERDIR**
 - **EVENNIA_SERVER**
-- **SERVER_RESTART**
+- **AMP_PORT**
 - **SETTINGS_PATH**
 - **PORTAL_PY_FILE**
 - **ABOUT_INFO**
 - **EVENNIA_LIB**
-- **PORTAL_RESTART**
-- **NOTE_TEST_DEFAULT**
+- **AMP_HOST**
 - **CTRL_C_EVENT**
 - **ERROR_NO_GAMEDIR**
 - **HTTP_LOGFILE**
+- **PSHUTD**
 - **SERVER_PY_FILE**
 - **ERROR_WINDOWS_WIN32API**
 - **TWISTED_MIN**
 - **EVENNIA_RUNNER**
 - **ERROR_NODJANGO**
 - **NOTE_DJANGO_MIN**
+- **REACTOR_RUN**
 - **WARNING_MOVING_SUPERUSER**
 - **CONFDIR**
 - **ERROR_LOGDIR_MISSING**
 - **NOTE_DJANGO_NEW**
 - **EVENNIA_DUMMYRUNNER**
+- **SSTART**
 - **ERROR_INITSETTINGS**
 - **EVENNIA_ROOT**
 - **DJANGO_REC**
 - **TWISTED_BINARY**
 - **DJANGO_MIN**
 - **ERROR_TWISTED_VERSION**
+- **NO_REACTOR_STOP**
 - **EVENNIA_VERSION**
 - **STDOUT**
 - **RECREATED_SETTINGS**
@@ -72,10 +86,15 @@ menu. Run the script with the -h flag to see usage information.
 - **SETTINGS_DOTPATH**
 - **INFO_WINDOWS_BATFILE**
 - **PYTHON_MIN**
+- **AMP_INTERFACE**
 - **ERROR_PYTHON_VERSION**
 - **ERROR_SETTINGS**
+- **SRESET**
 - **EVENNIA_TEMPLATE**
+- **NOTE_TEST_DEFAULT**
 - **WARNING_RUNSERVER**
+- **PSTATUS**
+- **AMP_CONNECTION**
 
 -------------------
 
@@ -96,11 +115,21 @@ menu. Run the script with the -h flag to see usage information.
 - [kill](evennia.server.evennia_launcher#kill)
 - [list_settings](evennia.server.evennia_launcher#list_settings)
 - [main](evennia.server.evennia_launcher#main)
+- [query_info](evennia.server.evennia_launcher#query_info)
+- [query_status](evennia.server.evennia_launcher#query_status)
+- [reboot_evennia](evennia.server.evennia_launcher#reboot_evennia)
+- [reload_evennia](evennia.server.evennia_launcher#reload_evennia)
 - [run_dummyrunner](evennia.server.evennia_launcher#run_dummyrunner)
 - [run_menu](evennia.server.evennia_launcher#run_menu)
-- [server_operation](evennia.server.evennia_launcher#server_operation)
+- [send_instruction](evennia.server.evennia_launcher#send_instruction)
 - [set_gamedir](evennia.server.evennia_launcher#set_gamedir)
 - [show_version_info](evennia.server.evennia_launcher#show_version_info)
+- [start_evennia](evennia.server.evennia_launcher#start_evennia)
+- [stop_evennia](evennia.server.evennia_launcher#stop_evennia)
+- [stop_server_only](evennia.server.evennia_launcher#stop_server_only)
+- [tail_log_files](evennia.server.evennia_launcher#tail_log_files)
+- [wait_for_status](evennia.server.evennia_launcher#wait_for_status)
+- [wait_for_status_reply](evennia.server.evennia_launcher#wait_for_status_reply)
 
 -------------------
 
@@ -118,11 +147,16 @@ menu. Run the script with the -h flag to see usage information.
   - LooseVersion
 - Exception
   - CalledProcessError
+- AMP
+  - _**[AMPLauncherProtocol](evennia.server.evennia_launcher#amplauncherprotocol)**_
+- Command
+  - _**[MsgLauncher2Portal](evennia.server.evennia_launcher#msglauncher2portal)**_
+  - _**[MsgStatus](evennia.server.evennia_launcher#msgstatus)**_
 
 -------------------
 
 ### check_database
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L594)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1306)]
 
 ```python
 check_database()
@@ -136,7 +170,7 @@ check_database()
 
 
 ### check_main_evennia_dependencies
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L426)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1136)]
 
 ```python
 check_main_evennia_dependencies()
@@ -151,7 +185,7 @@ check_main_evennia_dependencies()
 
 
 ### create_game_directory
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L557)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1269)]
 
 ```python
 create_game_directory(dirname)
@@ -167,7 +201,7 @@ create_game_directory(dirname)
 
 
 ### create_secret_key
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L498)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1210)]
 
 ```python
 create_secret_key()
@@ -178,7 +212,7 @@ create_secret_key()
 
 
 ### create_settings_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L513)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1225)]
 
 ```python
 create_settings_file(init=True, secret_settings=False)
@@ -196,7 +230,7 @@ create_settings_file(init=True, secret_settings=False)
 
 
 ### create_superuser
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L583)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1295)]
 
 ```python
 create_superuser()
@@ -207,7 +241,7 @@ create_superuser()
 
 
 ### del_pid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L684)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1397)]
 
 ```python
 del_pid(pidfile)
@@ -223,7 +257,7 @@ del_pid(pidfile)
 
 
 ### error_check_python_modules
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L775)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1493)]
 
 ```python
 error_check_python_modules()
@@ -238,7 +272,7 @@ error_check_python_modules()
 
 
 ### evennia_version
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L401)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1111)]
 
 ```python
 evennia_version()
@@ -249,10 +283,10 @@ evennia_version()
 
 
 ### get_pid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L666)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1378)]
 
 ```python
-get_pid(pidfile)
+get_pid(pidfile, default=None)
 ```
 
 
@@ -260,13 +294,14 @@ get_pid(pidfile)
 
 #### Args:
  - **pidfile** (str):  The path of the pid file.
+ - **default** (int, optional):  What to return if file does not exist.
 
 #### Returns:
- - **pid** (str or None):  The process id.
+ - **pid** (str):  The process id or `default`.
 
 
 ### getenv
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L652)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1364)]
 
 ```python
 getenv()
@@ -280,7 +315,7 @@ getenv()
 
 
 ### init_game_directory
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L827)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1551)]
 
 ```python
 init_game_directory(path, check_db=True)
@@ -297,29 +332,35 @@ init_game_directory(path, check_db=True)
 
 
 ### kill
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L698)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1411)]
 
 ```python
-kill(pidfile, killsignal=2, succmsg="", errmsg="", restart_file=None, \
-    restart=False)
+kill(pidfile, component="Server", callback=None, errback=None, \
+    killsignal=2)
 ```
 
 
  > Send a kill signal to a process based on PID. A customized
  > success/error message will be returned. If clean=True, the system
- > will attempt to manually remove the pid file.
+ > will attempt to manually remove the pid file. On Windows, no arguments
+ > are useful since Windows has no ability to direct signals except to all
+ > children of a console.
 
 #### Args:
- - **pidfile** (str):  The path of the pidfile to get the PID from.
- - **killsignal** (int, optional):  Signal identifier for signal to send.
- - **succmsg** (str, optional):  Message to log on success.
- - **errmsg** (str, optional):  Message to log on failure.
- - **restart_file** (str, optional):  Restart file location.
- - **restart** (bool, optional):  Are we in restart mode or not.
+ - **pidfile** (str):  The path of the pidfile to get the PID from. This is ignored
+  on Windows.
+ - **component** (str, optional):  Usually one of 'Server' or 'Portal'. This is
+  ignored on Windows.
+ - **errback** (callable, optional):  Called if signal failed to send. This
+  is ignored on Windows.
+ - **callback** (callable, optional):  Called if kill signal was sent successfully.
+  This is ignored on Windows.
+ - **killsignal** (int, optional):  Signal identifier for signal to send. This is
+  Ignored on Windows.
 
 
 ### list_settings
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L972)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1701)]
 
 ```python
 list_settings(keys)
@@ -334,7 +375,7 @@ list_settings(keys)
 
 
 ### main
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1187)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1810)]
 
 ```python
 main()
@@ -344,8 +385,58 @@ main()
  > Run the evennia launcher main program.
 
 
+### query_info
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L984)]
+
+```python
+query_info()
+```
+
+
+ > Display the info strings from the running Evennia
+
+
+### query_status
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L687)]
+
+```python
+query_status(callback=None)
+```
+
+
+ > Send status ping to portal
+
+
+### reboot_evennia
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L919)]
+
+```python
+reboot_evennia(pprofiler=False, sprofiler=False)
+```
+
+
+ > This is essentially an evennia stop && evennia start except we make sure
+ > the system has successfully shut down before starting it again.
+
+ > If evennia was not running, start it.
+
+
+### reload_evennia
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L847)]
+
+```python
+reload_evennia(sprofiler=False, reset=False)
+```
+
+
+ > This will instruct the Portal to reboot the Server component. We
+ > do this manually by telling the server to shutdown (in reload mode)
+ > and wait for the portal to report back, at which point we start the
+ > server again. This way we control the process exactly.
+
+
 ### run_dummyrunner
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L946)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1675)]
 
 ```python
 run_dummyrunner(number_of_dummies)
@@ -364,7 +455,7 @@ directory.
 
 
 ### run_menu
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1003)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1732)]
 
 ```python
 run_menu()
@@ -374,32 +465,19 @@ run_menu()
  > This launches an interactive menu.
 
 
-### server_operation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1067)]
+### send_instruction
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L633)]
 
 ```python
-server_operation(mode, service, interactive, profiler, logserver=False, \
-    doexit=False)
+send_instruction(operation, arguments, callback=None, errback=None)
 ```
 
 
- > Handle argument options given on the command line.
-
-#### Args:
- - **mode** (str):  Start/stop/restart and so on.
- - **service** (str):  "server", "portal" or "all".
-interactive (bool). Use interactive mode or daemon.
- - **profiler** (bool):  Run the service under the profiler.
- - **logserver** (bool, optional):  Log Server data to logfile
-  specified by settings.SERVER_LOG_FILE.
- - **doexit** (bool, optional):  If True, immediately exit the runner after
-  starting the relevant processes. If the runner exits, Evennia
-  cannot be reloaded. This is meant to be used with an external
-  process manager like Linux' start-stop-daemon.
+ > Send instruction and handle the response.
 
 
 ### set_gamedir
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L477)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1187)]
 
 ```python
 set_gamedir(path)
@@ -407,11 +485,12 @@ set_gamedir(path)
 
 
  > Set GAMEDIR based on path, by figuring out where the setting file
- > is inside the directory tree.
+ > is inside the directory tree. This allows for running the launcher
+ > from elsewhere than the top of the gamedir folder.
 
 
 ### show_version_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L754)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1472)]
 
 ```python
 show_version_info(about=False)
@@ -427,6 +506,230 @@ show_version_info(about=False)
  - **version_info** (str):  A complete version info string.
 
 
+### start_evennia
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L794)]
 
-*No classes found*
+```python
+start_evennia(pprofiler=False, sprofiler=False)
+```
+
+
+ > This will start Evennia anew by launching the Evennia Portal (which in turn
+ > will start the Server)
+
+
+### stop_evennia
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L887)]
+
+```python
+stop_evennia()
+```
+
+
+ > This instructs the Portal to stop the Server and then itself.
+
+
+### stop_server_only
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L958)]
+
+```python
+stop_server_only()
+```
+
+
+ > Only stop the Server-component of Evennia (this is not useful except for debug)
+
+
+### tail_log_files
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1003)]
+
+```python
+tail_log_files(filename1, filename2, start_lines1=20, start_lines2=20, \
+    rate=1)
+```
+
+
+ > Tail two logfiles interactively, combining their output to stdout
+
+ > When first starting, this will display the tail of the log files. After
+ > that it will poll the log files repeatedly and display changes.
+
+#### Args:
+ - **filename1** (str):  Path to first log file.
+ - **filename2** (str):  Path to second log file.
+ - **start_lines1** (int):  How many lines to show from existing first log.
+ - **start_lines2** (int):  How many lines to show from existing second log.
+ - **rate** (int, optional):  How often to poll the log file.
+
+
+### wait_for_status
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L725)]
+
+```python
+wait_for_status(portal_running=True, server_running=True, \
+    callback=None, errback=None, rate=0.5, retries=20)
+```
+
+
+ > Repeat the status ping until the desired state combination is achieved.
+
+#### Args:
+ - **portal_running** (bool or None):  Desired portal run-state. If None, any state
+  is accepted.
+ - **server_running** (bool or None):  Desired server run-state. If None, any state
+  is accepted. The portal must be running.
+ - **callback** (callable):  Will be called with portal_state, server_state when
+  condition is fulfilled.
+ - **errback** (callable):  Will be called with portal_state, server_state if the
+  request is timed out.
+ - **rate** (float):  How often to retry.
+ - **retries** (int):  How many times to retry before timing out and calling `errback`.
+
+
+### wait_for_status_reply
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L715)]
+
+```python
+wait_for_status_reply(callback)
+```
+
+
+ > Wait for an explicit STATUS signal to be sent back from Evennia.
+
+
+
+-------------------
+
+## AMPLauncherProtocol
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L601)]
+
+
+ > Defines callbacks to the launcher
+
+
+#### AMPLauncherProtocol.peerCertificate
+ 
+
+
+
+### AMPLauncherProtocol.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L606)]
+
+```python
+__init__(self)
+```
+
+
+
+
+
+
+
+
+### AMPLauncherProtocol.receive_status_from_portal
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L616)]
+
+```python
+receive_status_from_portal(self, status)
+```
+
+
+ > Get a status signal from portal - fire next queued
+ > callback
+
+### AMPLauncherProtocol.wait_for_status
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L609)]
+
+```python
+wait_for_status(self, callback)
+```
+
+
+ > Register a waiter for a status return.
+
+
+
+-------------------
+
+## MsgLauncher2Portal
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L589)]
+
+
+ > Message Launcher -> Portal
+
+
+
+### MsgLauncher2Portal.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/protocols/amp.py#L1807)]
+
+```python
+__init__(self, **kw)
+```
+
+
+ > Create an instance of this command with specified values for its
+ > parameters.
+
+ > In Python 3, keyword arguments MUST be Unicode/native strings whereas
+ > in Python 2 they could be either byte strings or Unicode strings.
+
+ > A L{Command}'s arguments are defined in its schema using C{bytes}
+ > names. The values for those arguments are plucked from the keyword
+ > arguments using the name returned from L{_wireNameToPythonIdentifier}.
+ > In other words, keyword arguments should be named using the
+ > Python-side equivalent of the on-wire (C{bytes}) name.
+
+ > @param kw: a dict containing an appropriate value for each name
+ > specified in the L{arguments} attribute of my class.
+
+ > @raise InvalidSignature: if you forgot any required arguments.
+
+
+
+
+
+
+
+-------------------
+
+## MsgStatus
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L578)]
+
+
+ > Ping between AMP services
+
+
+
+### MsgStatus.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/protocols/amp.py#L1807)]
+
+```python
+__init__(self, **kw)
+```
+
+
+ > Create an instance of this command with specified values for its
+ > parameters.
+
+ > In Python 3, keyword arguments MUST be Unicode/native strings whereas
+ > in Python 2 they could be either byte strings or Unicode strings.
+
+ > A L{Command}'s arguments are defined in its schema using C{bytes}
+ > names. The values for those arguments are plucked from the keyword
+ > arguments using the name returned from L{_wireNameToPythonIdentifier}.
+ > In other words, keyword arguments should be named using the
+ > Python-side equivalent of the on-wire (C{bytes}) name.
+
+ > @param kw: a dict containing an appropriate value for each name
+ > specified in the L{arguments} attribute of my class.
+
+ > @raise InvalidSignature: if you forgot any required arguments.
+
+
+
+
+
+
+
+
 
