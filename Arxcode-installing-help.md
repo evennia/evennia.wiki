@@ -1,0 +1,105 @@
+## Introduction 
+
+[Arx - After the Reckoning](http://play.arxmush.org/) is a big and very popular [Evennia](http://www.evennia.com)-based game. Arx is a heavy-roleplaying centric, relying on game masters to drive the story. Technically it's maybe best described as "MUSH, but with more coded systems". In August of 2018, the game's developer, Tehom, generously released the [source code of Arx on github](https://github.com/Arx-Game/arxcode). This is a treasure-trove for developers wanting to pick ideas or even get a starting game to build on. 
+
+If you are not familiar with what Evennia is, you can read [an introduction here](https://github.com/evennia/evennia/wiki/Evennia-Introduction). 
+
+It's not too hard to run Arx from the sources (of course you'll start with an empty database) but since part of Arx has grown organically, it doesn't follow standard Evennia paradigms everywhere. This page covers one take on installing and setting things up while making your new Arx-based game better match with the vanilla Evennia install. 
+
+## Installing Evennia
+
+Firstly, set aside a folder/directory on your drive for everything to follow. 
+
+You need to start by installing [Evennia](http://www.evennia.com) by following the [Getting Started Instructions](Getting-Started) for your OS (in case you are wondering, Arx uses the default `master` branch of Evennia). It's highly recommended that you run through the instructions in full - including initializing and starting a new empty game and connecting to it. That way you can be sure Evennia works correctly as a base line. If you have trouble, make sure to read the [Troubleshooting instructions](https://github.com/evennia/evennia/wiki/Getting-Started#troubleshooting) for your operating system. You can also drop into our [forums](https://groups.google.com/forum/#%21forum/evennia), join `#evennia` on `irc.freenode.net` or chat from the linked [Discord Server](https://discord.gg/NecFePw). 
+
+After installing you should have a `virtualenv` running and you should have the following file structure in your set-aside folder: 
+
+```
+vienv/
+evennia/
+mygame/
+```
+
+Here `mygame` is the empty game you created during the Evennia install, with `evennia --init`. Go to that and run `evennia stop` to make sure your empty game is not running. We'll instead let Evenna run Arx, so in principle you could erase `mygame` - but it could also be good to have a clean game to compare to. 
+
+## Installing Arxcode
+
+### Clone the arxcode repo
+
+Cd to the root of your directory and clone the released source code from github: 
+
+    git clone https://github.com/Arx-Game/arxcode.git myarx 
+
+A new folder `myarx` should appear next to the ones you already had. You could rename this to something else if you want. 
+
+Cd into `myarx`. If you wonder about the structure of the game dir, you can [read more about it here](Directory-Overview). 
+
+### Clean up settings
+
+Arx has its own solution for managing parts of the settings file. We'll remove that and replace it with the normal Evennia method here. 
+
+Cd into `myarx/server/conf/` and open the file `settings.py` in a text editor. The top part (within `"""..."""`) is just help text. Wipe everything underneath that and make it look like this instead (don't forget to save): 
+
+```
+from base_settings import *
+    
+TELNET_PORTS = [4000]
+SERVERNAME = "MyArx"
+GAME_SLOGAN = "The cool game"
+
+try:
+    from server.conf.secret_settings import *
+except ImportError:
+    print("secret_settings.py file not found or failed to import.")
+```
+
+> Note: Indents and capitalization matter in Python. Make indents 4 spaces (not tabs) for your own sanity. If you want a starter on Python in Evennia, [you can look here](Python-basic-introduction).
+
+This will import Arx' base settings and override them with the Evennia-default telnet port and give the game a name. The slogan is an Arx-specific thing. You can tweak these to your own liking later.
+
+Next, create a new, empty file `secret_settings.py` in the same location as the `settings.py` file. This can just contain the following: 
+
+```python
+SECRET_KEY = "sefsefiwwj3 jnwidufhjw4545_oifej whewiu hwejfpoiwjrpw09&4er43233fwefwfw"
+```
+
+Replace the long random string with random ASCII characters of your own. The secret key should not be shared. 
+
+Next, open `mygame/server/conf/base_settings.py` in your text editor. We want to remove/comment out all mentions of the `decouple` package, which Evennia doesn't use (we use `private_settings.py` to hide away settings that should not be shared). 
+
+Comment out `from decouple import config` by adding a `#` to the start of the line: `# from decouple import config`. Then search for `config(` in the file and comment out all lines where this is used. Many of these are specific to the server environment where the original Arx runs, so is not that relevant to us. 
+
+### Install Arx dependencies 
+
+Arx has some further dependencies beyond vanilla Evennia. Start by `cd`:ing to the root of your `myarx` folder. 
+
+> If you run *Linux* or *Mac*: Edit `myarx/requirements.txt` and comment out the line `pypiwin32==219` - it's only needed on Windows and will give an error on other platforms.  
+
+Make sure your `virtualenv` is active, then run
+
+    pip install -r requirements.txt
+
+The needed Python packages will be installed for you. 
+
+### Adding logs/ folder
+
+The Arx repo does not contain the `myarx/server/logs/` folder Evennia expects for storing server logs. This is simple to add: 
+
+    # linux/mac
+    mkdir server/logs
+    # windows
+    mkdir server\logs
+
+### Setting up the database and starting
+
+From the `myarx` folder, run 
+
+    evennia migrate
+
+This creates the database and will step through all database migrations needed.
+
+    evennia start
+
+If all goes well Evennia will now start up, running Arx! You can connect to it on `localhost`, port `4000` (or `127.0.0.1` if your platform doesn't alias `localhost`)  using telnet. Alternatively you can use your web browser to browse to `http://localhost:4001` to see the game's website and get to the web client. 
+
+When you log in you'll get the standard Evennia greeting (since the database is empty), but you can try `help` to see that it's indeed Arx that is running. 
