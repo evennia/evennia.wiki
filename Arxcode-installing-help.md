@@ -100,6 +100,6 @@ This creates the database and will step through all database migrations needed.
 
     evennia start
 
-If all goes well Evennia will now start up, running Arx! You can connect to it on `localhost`, port `4000` (or `127.0.0.1` if your platform doesn't alias `localhost`)  using telnet. Alternatively you can use your web browser to browse to `http://localhost:4001` to see the game's website and get to the web client. 
+If all goes well Evennia will now start up, running Arx! You can connect to it on `localhost` (or `127.0.0.1` if your platform doesn't alias `localhost`), port `4000` using a Telnet client. Alternatively, you can use your web browser to browse to `http://localhost:4001` to see the game's website and get to the web client. 
 
 When you log in you'll get the standard Evennia greeting (since the database is empty), but you can try `help` to see that it's indeed Arx that is running. 
