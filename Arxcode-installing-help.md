@@ -36,7 +36,7 @@ Cd into `myarx`. If you wonder about the structure of the game dir, you can [rea
 
 ### Clean up settings
 
-Arx has its own solution for managing parts of the settings file. We'll remove that and replace it with the normal Evennia method here. 
+Arx has split evennia's normal settings into `base_settings.py` and `production_settings.py`. It also has its own solution for managing 'secret' parts of the settings file. We'll keep most of Arx way but remove the secret-handling and replace it with the normal Evennia method. 
 
 Cd into `myarx/server/conf/` and open the file `settings.py` in a text editor. The top part (within `"""..."""`) is just help text. Wipe everything underneath that and make it look like this instead (don't forget to save): 
 
