@@ -9,7 +9,7 @@ The game directory is created with `evennia --init <name>`. In the Evennia docum
  - `mygame/`
   - `commands/` - Overload default [Commands](Commands) or add your own Commands/[Command sets](Command-Sets) here.
   - `server`/  - The structure of this folder should not change since Evennia expects it.  
-    - [`conf/`](https://github.com/evennia/evennia/tree/master/evennia/game_template/server) - All server configuration files sits here. The most important file is `server.conf`. 
+    - [`conf/`](https://github.com/evennia/evennia/tree/master/evennia/game_template/server) - All server configuration files sits here. The most important file is `settings.py`. 
     - `logs/` - Portal log files are stored here (Server is logging to the terminal by default)
   - `typeclasses/` - this folder contains empty templates for overloading default game entities of Evennia. Evennia will automatically use the changes in those templates for the game entities it creates. 
   - `web/` - This holds the [Web features](Web-features) of your game. 
