@@ -1,6 +1,6 @@
 ## Introduction 
 
-[Arx - After the Reckoning](http://play.arxmush.org/) is a big and very popular [Evennia](http://www.evennia.com)-based game. Arx is a heavy-roleplaying centric, relying on game masters to drive the story. Technically it's maybe best described as "MUSH, but with more coded systems". In August of 2018, the game's developer, Tehom, generously released the [source code of Arx on github](https://github.com/Arx-Game/arxcode). This is a treasure-trove for developers wanting to pick ideas or even get a starting game to build on. These instructions are based on the Arx-code released as of *Aug 12, 2018*.
+[Arx - After the Reckoning](http://play.arxmush.org/) is a big and very popular [Evennia](http://www.evennia.com)-based game. Arx is heavily roleplaying-centric, relying on game masters to drive the story. Technically it's maybe best described as "a MUSH, but with more coded systems". In August of 2018, the game's developer, Tehom, generously released the [source code of Arx on github](https://github.com/Arx-Game/arxcode). This is a treasure-trove for developers wanting to pick ideas or even get a starting game to build on. These instructions are based on the Arx-code released as of *Aug 12, 2018*.
 
 If you are not familiar with what Evennia is, you can read [an introduction here](https://github.com/evennia/evennia/wiki/Evennia-Introduction). 
 
