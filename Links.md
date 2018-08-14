@@ -42,6 +42,7 @@
 ### Other useful mud development resources
 
 - [ROM area reader](https://github.com/ctoth/area_reader) - Parser for converting ROM area files to Python objects.
+- [Gossip MUD chat network](https://gossip.haus/)
 
 ### General MUD forums and discussions 
 
