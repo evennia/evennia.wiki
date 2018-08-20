@@ -55,7 +55,7 @@ except ImportError:
 
 > Note: Indents and capitalization matter in Python. Make indents 4 spaces (not tabs) for your own sanity. If you want a starter on Python in Evennia, [you can look here](Python-basic-introduction).
 
-This will import Arx' base settings and override them with the Evennia-default telnet port and give the game a name. The slogan is an Arx-specific thing. You can tweak these to your own liking later.
+This will import Arx' base settings and override them with the Evennia-default telnet port and give the game a name. The slogan changes the sub-text shown under the name of your game in the website header. You can tweak these to your own liking later.
 
 Next, create a new, empty file `secret_settings.py` in the same location as the `settings.py` file. This can just contain the following: 
 
