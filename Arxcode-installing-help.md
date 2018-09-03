@@ -115,7 +115,7 @@ Setting up a new Admin/staff account is a rather manual process since Arx does s
 5. Flag account as `Staff` and apply the `Admin` permission group (This assumes you have already set up an Admin Group in Django). 
 6. Add Tags named `player` and `developer`. 
 7. Log into the game using the web client (or a third-party telnet client) using your superuser account. Move to where you want the new staffer character to appear. 
-8. In the game client, run `@create/drop <staffername>:typeclasses.characters.Character`, where `<staffername> is usually the same name you used for the Staffer account you created in the Admin earlier (if you are creating a Character for your superuser, use your superuser account name). This creates a new in-game Character and places it in your current location.
+8. In the game client, run `@create/drop <staffername>:typeclasses.characters.Character`, where `<staffername>` is usually the same name you used for the Staffer account you created in the Admin earlier (if you are creating a Character for your superuser, use your superuser account name). This creates a new in-game Character and places it in your current location.
 9. Have the new Admin player log into the game.
 10. Have the new Admin puppet the character with `@ic StafferName`. 
 11. Have the new Admin change their password - `@password <old password> = <new password>`.
