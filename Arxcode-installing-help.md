@@ -106,7 +106,7 @@ When you log in you'll get the standard Evennia greeting (since the database is 
 
 ### Additional Setup Steps
 
-Setting up a new Admin/staff account is a rather manual process since Arx does some things differently from normal Evennia. Follow all the steps listed below. For the first time Superuser login you may have to run steps 7-9 to create your in-came Character. 
+Setting up a new Admin/staff account is a rather manual process since Arx does some things differently from normal Evennia. Follow all the steps listed below. For the first time Superuser login you may have to run steps 7-8 and 10 to create and connect to your in-came Character. 
 
 1. Login to the game website with your Superuser account.
 2. Press the `Admin` button to get into the (Django-) Admin Interface.
