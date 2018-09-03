@@ -117,4 +117,4 @@ For setting up a new Admin account, follow all the steps listed below. For a fir
 7. In Client - @create StafferName :typeclasses.characters.Character
 8. Have the new Admin log in to their account
 9. Have the new Admin jump in to the character - @ic StafferName
-10. Have the new Admin change their password - @password <old password> = <new password>
+10. Have the new Admin change their password - @password old password = new password
