@@ -106,7 +106,8 @@ When you log in you'll get the standard Evennia greeting (since the database is 
 
 ### Additional Setup Steps
 
-Setting up a new Admin/staff account is a rather manual process since Arx does some things differently from normal Evennia. Follow all the steps listed below. For the first time Superuser login you may have to run steps 7-8 and 10 to create and connect to your in-came Character. 
+The first time you start Evennia after creating the database with the `evennia migrate` step above, it should create a few starting objects for you - your superuser account, which it will prompt you to enter, a starting room (Limbo), and a character object for you. If for some reason this does not occur, you may have to follow the steps below.
+For the first time Superuser login you may have to run steps 7-8 and 10 to create and connect to your in-came Character. 
 
 1. Login to the game website with your Superuser account.
 2. Press the `Admin` button to get into the (Django-) Admin Interface.
@@ -119,3 +120,10 @@ Setting up a new Admin/staff account is a rather manual process since Arx does s
 9. Have the new Admin player log into the game.
 10. Have the new Admin puppet the character with `@ic StafferName`. 
 11. Have the new Admin change their password - `@password <old password> = <new password>`.
+
+Now that you have a Character and an Account object, there's a few additional things you may need to do in order for some commands to function properly. You can either execute these as in-game commands while `@ic` (controlling your character object).
+
+1. `@py from web.character.models import RosterEntry;RosterEntry.objects.create(player=self.player, character=self)`
+2. `@py from world.dominion.models import PlayerOrNpc, AssetOwner;dompc = PlayerOrNpc.objects.create(player = self.player);AssetOwner.objects.create(player=dompc)`
+
+Those steps will give you a 'RosterEntry', 'PlayerOrNpc', and 'AssetOwner' objects. RosterEntry explicitly connects a character and account object together, even while offline, and contains additional information about a character's current presence in game (such as which 'roster' they're in, if you choose to use an active roster of characters). PlayerOrNpc are more character extensions, as well as support for npcs with no in-game presence and just represented by a name which can be offscreen members of a character's family. It also allows for membership in Organizations. AssetOwner holds information about a character or organization's money and resources.
