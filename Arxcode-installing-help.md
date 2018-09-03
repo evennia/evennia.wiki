@@ -102,19 +102,20 @@ This creates the database and will step through all database migrations needed.
 
 If all goes well Evennia will now start up, running Arx! You can connect to it on `localhost` (or `127.0.0.1` if your platform doesn't alias `localhost`), port `4000` using a Telnet client. Alternatively, you can use your web browser to browse to `http://localhost:4001` to see the game's website and get to the web client. 
 
-When you log in you'll get the standard Evennia greeting (since the database is empty), but you can try `help` to see that it's indeed Arx that is running. 
+When you log in you'll get the standard Evennia greeting (since the database is empty), but you can try `help` to see that it's indeed Arx that is running.
 
 ### Additional Setup Steps
 
-For setting up a new Admin account, follow all the steps listed below. For a first time Superuser login, go through steps 7-9 to create your character puppet.
+Setting up a new Admin/staff account is a rather manual process since Arx does some things differently from normal Evennia. Follow all the steps listed below. For the first time Superuser login, your Account and Character is already set up.
 
-1. Login to the website with your Superuser account
-2. Navigate to the Admin Interface ((Django admin))
-3. Navigate to Accounts
-4. Add Account - StafferName, Place holder password, email address
-5. Flag account as 'Staff Status' and apply Admin group ((This assumes you have already set up an Admin Group in Django))
-6. Add tags: player, developer
-7. In Client - @create StafferName :typeclasses.characters.Character
-8. Have the new Admin log in to their account
-9. Have the new Admin jump in to the character - @ic StafferName
-10. Have the new Admin change their password - @password old password = new password
+1. Login to the game website with your Superuser account.
+2. Press the `Admin` button to get into the (Django-) Admin Interface.
+3. Navigate to the `Accounts` section.
+4. Add a new Account named for the new staffer. Use a place holder password and dummy e-mail address.
+5. Flag account as `Staff` and apply the `Admin` permission group (This assumes you have already set up an Admin Group in Django). 
+6. Add Tags named `player` and `developer`. 
+7. Log into the game using the web client (or a third-party telnet client) using your superuser account. Move to where you want the new staffer character to appear. 
+8. In the game client, run `@create/drop <staffername>:typeclasses.characters.Character`, where `<staffername> is usually the same name you used for the Staffer account you created in the Admin earlier. This creates a new in-game Character and places it in your current location.
+9. Have the new Admin player log into the game.
+10. Have the new Admin puppet the character with `@ic StafferName`. 
+11. Have the new Admin change their password - `@password <old password> = <new password>`.
