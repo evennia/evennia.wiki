@@ -33,6 +33,7 @@ Of course you can attach to the `portal` process as well.  If you want to debug 
 > NOTE: Whenever you reload Evennia, the old Server process will die and a new one start. So when you restart you have to detach from the old and then reattach to the new process that was created.
 
 > To make the process less tedious you can apply a filter in settings to show only the server.py process in the list. To do that navigate to: `Settings/Preferences | Build, Execution, Deployment | Python Debugger` and then in `Attach to process` field put in: `twistd.exe" --nodaemon`. This is an example for windows, I don't have a working mac/linux box.
+![Example process filter configuration](https://i.imgur.com/vkSheR8.png)
 
 ## Setting up an Evennia run configuration
 
