@@ -51,6 +51,7 @@ _Examples of designing new objects for your game world_
 - [Tutorial: Making an NPC shop](NPC-shop-Tutorial) (also advanced [EvMenu](EvMenu) usage)
 - [Tutorial: Implementing a Static In Game Map](Static-In-Game-Map) (also [Batch Code](Batch-code-processor) usage)
 - [Tutorial: Implementing a Dynamic In Game Map](Dynamic-In-Game-Map)
+- [Tutorial: Writing your own unit tests](https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial)
 
 ### Game mechanics tutorials
 
