@@ -136,7 +136,7 @@ Now that we are moving onto multi-line Python code, there are some important thi
 - A function name can not have spaces but otherwise we could have called it almost anything. To know what the function does we call it `hello_world`. Evennia follows [Python's standard naming style](https://github.com/evennia/evennia/blob/master/CODING_STYLE.md#a-quick-list-of-code-style-points) with lowercase letters and underscores.
 - `who` is what we call the *argument* to our function. We could have named it anything and we could also have multiple arguments separated by commas. What `who` is depends on what we pass to this function when we *call* it later (hint: we'll pass `me` to it).
 - The colon (`:`) at the end of the first line indicates that the header of the function is complete.
-- The indentation marks the beginning of the actual operating code of the function (the function's *body*). If we wanted more lines to belong to this function those lines would all have to have the same indentation level.
+- The indentation marks the beginning of the actual operating code of the function (the function's *body*). If we wanted more lines to belong to this function those lines would all have to have to start at this indentation level.
 - In the function body we take the `who` argument and treat it as we would have treated `me` earlier - we expect it to have a `.msg` method we can use to send "Hello World" to.
 
 First, `@reload` your game to make it aware of the updated Python module. Now we have defined our first function, let's use it. 
