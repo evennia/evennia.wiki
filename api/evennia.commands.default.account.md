@@ -151,7 +151,7 @@ func(self)
 -------------------
 
 ## CmdColorTest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L682)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L688)]
 
 
  > testing which colors your client support
@@ -184,7 +184,7 @@ __init__(self, **kwargs)
 
 
 ### CmdColorTest.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L726)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L732)]
 
 ```python
 func(self)
@@ -194,7 +194,7 @@ func(self)
  > Show color tables
 
 ### CmdColorTest.table_format
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L710)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L716)]
 
 ```python
 table_format(self, table)
@@ -460,7 +460,7 @@ func(self)
 -------------------
 
 ## CmdQuell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L793)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L799)]
 
 
  > use character's permissions instead of account's
@@ -496,7 +496,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuell.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L829)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L835)]
 
 ```python
 func(self)
@@ -510,7 +510,7 @@ func(self)
 -------------------
 
 ## CmdQuit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L640)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L646)]
 
 
  > quit the game
@@ -543,7 +543,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuit.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L660)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L666)]
 
 ```python
 func(self)

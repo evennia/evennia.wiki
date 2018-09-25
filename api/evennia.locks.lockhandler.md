@@ -134,7 +134,7 @@ to any other identifier you can use.
 -------------------
 
 ### check_lockstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L620)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L621)]
 
 ```python
 check_lockstring(self, accessing_obj, lockstring, \
@@ -165,7 +165,7 @@ check_lockstring(self, accessing_obj, lockstring, \
 
 
 ### get_all_lockfuncs
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L666)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L673)]
 
 ```python
 get_all_lockfuncs()
@@ -179,7 +179,7 @@ get_all_lockfuncs()
 
 
 ### validate_lockstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L650)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L654)]
 
 ```python
 validate_lockstring(lockstring)
@@ -201,7 +201,7 @@ validate_lockstring(lockstring)
 -------------------
 
 ## LockException
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L124)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L127)]
 
 
  > Raised during an error in a lock.
@@ -217,7 +217,7 @@ validate_lockstring(lockstring)
 -------------------
 
 ## LockHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L163)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L166)]
 
 
  > This handler should be attached to all objects implementing
@@ -226,7 +226,7 @@ validate_lockstring(lockstring)
 
 
 ### LockHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L170)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L173)]
 
 ```python
 __init__(self, obj)
@@ -244,7 +244,7 @@ defined.
 
 
 ### LockHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L290)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L293)]
 
 ```python
 add(self, lockstring, validate_only=False)
@@ -266,7 +266,7 @@ add(self, lockstring, validate_only=False)
   (bool, error), for pass/fail and a string error.
 
 ### LockHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L411)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L414)]
 
 ```python
 all(self)
@@ -279,7 +279,7 @@ all(self)
  - **lockstrings** (list):  All separate lockstrings
 
 ### LockHandler.append
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L458)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L461)]
 
 ```python
 append(self, access_type, lockstring, op="or")
@@ -300,7 +300,7 @@ the user can specify their own lockstrings. This method allows
 the system to auto-add things like Admin-override access.
 
 ### LockHandler.cache_lock_bypass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L274)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L277)]
 
 ```python
 cache_lock_bypass(self, obj)
@@ -319,7 +319,7 @@ cache_lock_bypass(self, obj)
  - **obj** (object):  This is checked for the `is_superuser` property.
 
 ### LockHandler.check
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L480)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L483)]
 
 ```python
 check(self, accessing_obj, access_type, default=False, \
@@ -357,7 +357,7 @@ be) no way to sneak in malign code in it. Only "safe" lock
 functions (as defined by your settings) are executed.
 
 ### LockHandler.check_lockstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L555)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L558)]
 
 ```python
 check_lockstring(self, accessing_obj, lockstring, \
@@ -387,7 +387,7 @@ check_lockstring(self, accessing_obj, lockstring, \
  - **access** (bool):  If check is passed or not.
 
 ### LockHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L440)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L443)]
 
 ```python
 clear(self)
@@ -397,7 +397,7 @@ clear(self)
  > Remove all locks in the handler.
 
 ### LockHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L421)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L424)]
 
 ```python
 remove(self, access_type)
@@ -414,7 +414,7 @@ remove(self, access_type)
   in the lock, this returns `False`.
 
 ### LockHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L394)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L397)]
 
 ```python
 get(self, access_type=None)
@@ -432,7 +432,7 @@ get(self, access_type=None)
   lockstring if no access_type was given.
 
 ### LockHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L421)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L424)]
 
 ```python
 remove(self, access_type)
@@ -449,7 +449,7 @@ remove(self, access_type)
   in the lock, this returns `False`.
 
 ### LockHandler.replace
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L371)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L374)]
 
 ```python
 replace(self, lockstring)
@@ -469,7 +469,7 @@ replace(self, lockstring)
   If so, the old string is recovered.
 
 ### LockHandler.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L449)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L452)]
 
 ```python
 reset(self)
@@ -480,7 +480,7 @@ reset(self)
  > checking.  This is usually called by @reload.
 
 ### LockHandler.validate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L359)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L362)]
 
 ```python
 validate(self, lockstring)

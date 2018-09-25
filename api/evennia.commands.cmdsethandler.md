@@ -342,7 +342,7 @@ remove_default(self)
  > This explicitly deletes only the default cmdset.
 
 ### CmdSetHandler.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L609)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L607)]
 
 ```python
 reset(self)

@@ -308,7 +308,7 @@ timeformat(when=None)
 
 
 ### EvenniaLogFile.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/logfile.py#L156)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/logfile.py#L152)]
 
 ```python
 __init__(self, name, directory, rotateLength=1000000, defaultMode=None, \
@@ -390,7 +390,7 @@ seek(self, *args, **kwargs)
 
 
 ### PortalLogObserver.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/log.py#L486)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/log.py#L491)]
 
 ```python
 __init__(self, f)
@@ -426,7 +426,7 @@ emit(self, eventDict)
 
 
 ### ServerLogObserver.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/log.py#L486)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/log.py#L491)]
 
 ```python
 __init__(self, f)
@@ -462,7 +462,7 @@ emit(self, eventDict)
 
 
 ### WeeklyLogFile.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/logfile.py#L26)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/logfile.py#L29)]
 
 ```python
 __init__(self, name, directory, defaultMode=None)

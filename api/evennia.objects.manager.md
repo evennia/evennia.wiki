@@ -89,7 +89,7 @@ __init__(self)
 
 
 ### ObjectDBManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L507)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L511)]
 
 ```python
 clear_all_sessids(self)
@@ -111,7 +111,7 @@ copy_object(self, original_object, new_key=None, new_location=None, \
 
  > Create and return a new object as a copy of the original object. All
  > will be identical to the original except for the arguments given
- > specifically to this method.
+ > specifically to this method. Object contents will not be copied.
 
 #### Args:
  - **original_object** (Object):  The object to make a copy from.
@@ -426,7 +426,7 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
 -------------------
 
 ## ObjectManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L515)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L519)]
 
 
 
@@ -452,7 +452,7 @@ __init__(self)
 
 
 ### ObjectManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L507)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L511)]
 
 ```python
 clear_all_sessids(self)
@@ -474,7 +474,7 @@ copy_object(self, original_object, new_key=None, new_location=None, \
 
  > Create and return a new object as a copy of the original object. All
  > will be identical to the original except for the arguments given
- > specifically to this method.
+ > specifically to this method. Object contents will not be copied.
 
 #### Args:
  - **original_object** (Object):  The object to make a copy from.
