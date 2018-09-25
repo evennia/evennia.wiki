@@ -80,7 +80,7 @@ handle_egd_response(self, response)
 
 
 ### EvenniaGameIndexClient.send_game_details
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1601)]
 
 ```python
 send_game_details(*args, **kwargs)
@@ -103,10 +103,10 @@ send_game_details(*args, **kwargs)
 
 
 ### QuietHTTP11ClientFactory.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/web/client.py#L1104)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/web/client.py#L1153)]
 
 ```python
-__init__(self, quiescentCallback)
+__init__(self, quiescentCallback, metadata)
 ```
 
 

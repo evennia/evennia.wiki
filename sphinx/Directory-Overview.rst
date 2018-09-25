@@ -18,7 +18,7 @@ if you preferred a different code structure for your game.
    Evennia expects it.
 
    -  ```conf/```_ - All server configuration files sits here. The most
-      important file is ``server.conf``.
+      important file is ``settings.py``.
    -  ``logs/`` - Portal log files are stored here (Server is logging to
       the terminal by default)
 

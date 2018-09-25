@@ -241,8 +241,8 @@ important things to remember:
    header of the function is complete.
 -  The indentation marks the beginning of the actual operating code of
    the function (the function’s *body*). If we wanted more lines to
-   belong to this function those lines would all have to have the same
-   indentation level.
+   belong to this function those lines would all have to have to start
+   at this indentation level.
 -  In the function body we take the ``who`` argument and treat it as we
    would have treated ``me`` earlier - we expect it to have a ``.msg``
    method we can use to send “Hello World” to.
@@ -282,13 +282,16 @@ In the second statement we access the module path we imported
 use inside the ``hello_function``.
 
     As an exercise, try to pass something else into ``hello_world``. Try
-    for example the number ``5`` or the string ``"foo"``. You’ll get an
-    error that these things have no attribute ``msg``. If you are
-    familiar with other programming languages you may be tempted to
-    start *validating* ``who`` to make sure it works as expected. This
-    is usually not recommended in Python which suggests it’s better to
-    `handle`_ the error if it happens rather than to make a lot of code
-    to prevent it from happening. See also `duck typing`_.
+    for example to pass *who* as the number ``5`` or the simple string
+    ``"foo"``. You’ll get errors that they don’t have the attribute
+    ``msg``. As we’ve seen, ``me`` *does* make ``msg`` available which
+    is why it works (you’ll learn more about Objects like ``me`` in the
+    next part of this tutorial). If you are familiar with other
+    programming languages you may be tempted to start *validating*
+    ``who`` to make sure it works as expected. This is usually not
+    recommended in Python which suggests it’s better to `handle`_ the
+    error if it happens rather than to make a lot of code to prevent it
+    from happening. See also `duck typing`_.
 
 This tutorial is continued in `Part 2`_, where we’ll start learning
 about objects and to explore the Evennia library.

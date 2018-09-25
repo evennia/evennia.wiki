@@ -434,7 +434,7 @@ suggestions offered by Evennia users:
   for an account, connect with a MUD client to iweb.localecho.net, port
   4201 and ask for “Jarin”.
 | `Digital Ocean`_ \| VPS \| $5/month \| Please consider using the
-  referral link https://m.do.co/c/4044f187216f. You will get a $10
+  referral link https://m.do.co/c/8f64fec2670c. You will get a $10
   credit - and once you have paid $25 we will get that as a referral
   bonus to help Evennia development.
 | `Amazon Web services`_ \| Cloud \| ~$5/month / on-demand \| Free Tier

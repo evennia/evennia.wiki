@@ -281,7 +281,7 @@ Line 11 can be understood as:  test the 'abilities' command (first parameter), w
 
 Let's run our new test:
 
-    > evennia test unit
+    > evennia --settings settings.py test commands
     [...]
     Creating test database for alias 'default'...
     ..

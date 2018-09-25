@@ -88,6 +88,7 @@ Custom objects and typeclasses
 -  `Tutorial: Implementing a Static In Game Map`_ (also `Batch Code`_
    usage)
 -  `Tutorial: Implementing a Dynamic In Game Map`_
+-  `Tutorial: Writing your own unit tests`_
 
 Game mechanics tutorials
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -194,6 +195,7 @@ Evennia for [Engine]-Users
 .. _`Tutorial: Implementing a Static In Game Map`: Static-In-Game-Map.html
 .. _Batch Code: Batch-code-processor
 .. _`Tutorial: Implementing a Dynamic In Game Map`: Dynamic-In-Game-Map.html
+.. _`Tutorial: Writing your own unit tests`: https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial
 .. _`Hints: Implementing a game rule system`: Implementing-a-game-rule-system.html
 .. _`Tutorial: Implementing a Combat system`: Turn-based-Combat-System.html
 .. _`Tutorial: Evennia for running tabletop rpgs`: Evennia-for-roleplaying-sessions.html

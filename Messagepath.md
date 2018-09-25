@@ -107,6 +107,8 @@ For our purposes, what is important to know is that with the exception of `from_
 ```
 Note the form of the `mycommand` outputfunction. This explicitly defines the arguments and keyword arguments for the function. In the case of the `text` and `prompt` calls we just specify a string - this works too: The system will convert this into a single argument for us later in the message path.
 
+> Note: The `msg` method sits on your Object- and Account typeclasses. It means you can easily override `msg` and make custom- or per-object modifications to the flow of data as it passes through.
+
 ### Session 
 
 Nothing is processed on the Session, it just serves as a gathering points for all different `msg`. It immediately passes the data on to ...

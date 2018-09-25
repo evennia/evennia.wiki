@@ -21,8 +21,9 @@
 *For publicly available games running on Evennia, add and find those in the [Evennia game index](http://games.evennia.com) instead!*
 
 - [Discord Evennia channel](https://discord.gg/NecFePw) - This is a fan-driven Discord channel with a bridge to the official Evennia IRC channel.
-- [Slack Evennia channel](https://communityinviter.com/apps/evennia/join) - This is a fan-driven Slack channel with a bridge to the official Evennina IRC channel.
+- ~~[Slack Evennia channel](https://communityinviter.com/apps/evennia/join) - This is a fan-driven Slack channel with a bridge to the official Evennina IRC channel.~~ The bridge is currently non-functional it seems.
 ----
+- [Arx sources](https://github.com/Arx-Game/arxcode) - Open-source code release of the very popular [Arx](http://play.arxmush.org/) Evennia game. [Here are instructions for installing](Arxcode-installing-help)
 - [Evcolor](https://github.com/taladan/Pegasus/blob/origin/world/utilities/evcolor) - Optional coloration for Evennia unit-test output.
 - [Paxboards](https://github.com/aurorachain/paxboards) - Evennia bulletin board system (both for telnet/web).
 - [Encarnia sources](https://github.com/whitehorse-io/encarnia) - An open-sourced game dir for Evennia with things like races, combat etc. [Summary here](https://www.reddit.com/r/MUD/comments/6z6s3j/encarnia_an_evennia_python_mud_code_base_with/).
@@ -41,6 +42,7 @@
 ### Other useful mud development resources
 
 - [ROM area reader](https://github.com/ctoth/area_reader) - Parser for converting ROM area files to Python objects.
+- [Gossip MUD chat network](https://gossip.haus/)
 
 ### General MUD forums and discussions 
 

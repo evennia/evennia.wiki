@@ -186,6 +186,11 @@ case of the ``text`` and ``prompt`` calls we just specify a string -
 this works too: The system will convert this into a single argument for
 us later in the message path.
 
+    Note: The ``msg`` method sits on your Object- and Account
+    typeclasses. It means you can easily override ``msg`` and make
+    custom- or per-object modifications to the flow of data as it passes
+    through.
+
 Session
 ~~~~~~~
 

@@ -48,8 +48,9 @@ more closely:
         <type unicode>
 
     Note: In the Evennia webclient you may not see any return from the
-    above commands. This is becauese there is currently a `bug`_ with
-    returning ``<...>`` through ``@py``.
+    above commands. This is because there is currently a `bug`_ with
+    returning HTML-like tags like ``<...>`` through ``@py`` in the web
+    client.
 
 The ``type`` function is, like ``print``, another in-built function in
 Python. It tells us that we (``me``) are of the *class*

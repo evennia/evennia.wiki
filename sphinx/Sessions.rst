@@ -211,6 +211,6 @@ Sessionhandlers
 .. _Character/Object: Objects.html
 .. _Non-persistent Attribute: Attributes.html
 .. _CmdSetHandler: Command-Sets.html
-.. _original: https://github.com/evennia/evennia/blob/master/src/server/serversession.py
+.. _original: https://github.com/evennia/evennia/blob/master/evennia/server/session.py
 .. _Portal and the Server: Portal-And-Server.html
 .. _protocols: session-protocols

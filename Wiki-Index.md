@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 131 entries in the wiki.
+There are 133 entries in the wiki.
 
 - [A voice operated elevator using events](A-voice-operated-elevator-using-events) - Adding-an-elevator-using-the-in-game-Python-system
 - [Accounts](Accounts) - This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.
@@ -14,6 +14,7 @@ There are 131 entries in the wiki.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes-adding-a-simple-typeclass.
 - [Administrative docs](Administrative-Docs) - Administration-section-index.
 - [Apache config](Apache-Config) - Optional-info-for-using-Apache-as-a-webserver-instead-of-Evennia's-own.
+- [Arxcode installing help](Arxcode-installing-help) - A page about Arxcode installing help.
 - [Async process](Async-Process) - Using-asynchronous-techniques-to-avoid-blocking-the-server-(advanced).
 - [Attributes](Attributes) - Used-for-storing-arbitrary-data,-using-for-example-obj.db.name=value.
 - [Banning](Banning) - How-to-get-rid-of-unwanted-players.
@@ -45,7 +46,7 @@ There are 131 entries in the wiki.
 - [Coordinates](Coordinates) - A page about Coordinates.
 - [Custom protocols](Custom-Protocols) - Implementing-new-server-protocols-(advanced).
 - [Debugging](Debugging) - Debugging-code-with-pdb
-- [Default command help](Default-Command-Help) - Auto-generated-listr-of-default-Evennia-commands
+- [Default command help](Default-Command-Help) - Auto-generated-listing-of-default-Evennia-commands
 - [Default exit errors](Default-Exit-Errors) - A-tutorial-for-changing-what-error-you-get-when-walking-in-a-non-existing-direction.
 - [Developer central](Developer-Central) - Main-hub-for-all-technical-developer-and-coding-information.
 - [Dialogues in events](Dialogues-in-events) - Adding-dialogues-using-the-in-game-Python-system
@@ -132,6 +133,7 @@ There are 131 entries in the wiki.
 - [Weather tutorial](Weather-Tutorial) - A-tutorial-on-using-tickers-to-make-days-go-by.
 - [Web character generation](Web-Character-Generation) - A-tutorial-for-making-a-web-based-chargen-app-for-your-game.
 - [Web character view tutorial](Web-Character-View-Tutorial) - Create-a-new-web-page-displaying-character-info
+- [Web client   wip](Web-Client---WIP) - A page about Web client   wip.
 - [Web features](Web-Features) - Gets-you-started-on-using-Evennia's-web-integration-abilities.
 - [Web tutorial](Web-Tutorial) - Gives-examples-on-how-to-customize-the-the-web-interface.
 - [Webclient brainstorm](Webclient-brainstorm) - A page about Webclient brainstorm.

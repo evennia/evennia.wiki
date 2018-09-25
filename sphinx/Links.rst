@@ -33,10 +33,13 @@ the `Evennia game index`_ instead!*
 
 -  `Discord Evennia channel`_ - This is a fan-driven Discord channel
    with a bridge to the official Evennia IRC channel.
--  .. rubric:: `Slack Evennia channel`_ - This is a fan-driven Slack
-      channel with a bridge to the official Evennina IRC channel.
-      :name: slack-evennia-channel---this-is-a-fan-driven-slack-channel-with-a-bridge-to-the-official-evennina-irc-channel.
+-  .. rubric:: [STRIKEOUT:`Slack Evennia channel`_ - This is a
+      fan-driven Slack channel with a bridge to the official Evennina
+      IRC channel.] The bridge is currently non-functional it seems.
+      :name: slack-evennia-channel---this-is-a-fan-driven-slack-channel-with-a-bridge-to-the-official-evennina-irc-channel.-the-bridge-is-currently-non-functional-it-seems.
 
+-  `Arx sources`_ - Open-source code release of the very popular `Arx`_
+   Evennia game. `Here are instructions for installing`_
 -  `Evcolor`_ - Optional coloration for Evennia unit-test output.
 -  `Paxboards`_ - Evennia bulletin board system (both for telnet/web).
 -  `Encarnia sources`_ - An open-sourced game dir for Evennia with
@@ -69,6 +72,7 @@ Other useful mud development resources
 
 -  `ROM area reader`_ - Parser for converting ROM area files to Python
    objects.
+-  `Gossip MUD chat network`_
 
 General MUD forums and discussions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -189,6 +193,9 @@ Credits
 .. _Evennia game index: http://games.evennia.com
 .. _Discord Evennia channel: https://discord.gg/NecFePw
 .. _Slack Evennia channel: https://communityinviter.com/apps/evennia/join
+.. _Arx sources: https://github.com/Arx-Game/arxcode
+.. _Arx: http://play.arxmush.org/
+.. _Here are instructions for installing: Arxcode-installing-help.html
 .. _Evcolor: https://github.com/taladan/Pegasus/blob/origin/world/utilities/evcolor
 .. _Paxboards: https://github.com/aurorachain/paxboards
 .. _Encarnia sources: https://github.com/whitehorse-io/encarnia
@@ -211,6 +218,7 @@ Credits
 .. _Language Understanding for Text games using Deep reinforcement learning: http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1
 .. _PDF: http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf
 .. _ROM area reader: https://github.com/ctoth/area_reader
+.. _Gossip MUD chat network: https://gossip.haus/
 .. _MUD Coder’s Guild: https://mudcoders.com/
 .. _associated Slack channel: https://slack.mudcoders.com/
 .. _MuSoapbox: http://www.musoapbox.net/

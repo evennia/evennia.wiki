@@ -13,6 +13,7 @@ to connect to the game.
 **Modules**
 
 - [evennia.server](evennia.server)
+  - [evennia.server.throttle](evennia.server.throttle)
   - [evennia.server.sessionhandler](evennia.server.sessionhandler)
   - [evennia.server.profiling](evennia.server.profiling)
   - [evennia.server.portal](evennia.server.portal)

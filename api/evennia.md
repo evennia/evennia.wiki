@@ -209,6 +209,7 @@ want to look up a specific thing.
 - [evennia.utils.text2html](evennia.utils.text2html)
  - [evennia.server](evennia.server)
 - [evennia.server](evennia.server)
+  - [evennia.server.throttle](evennia.server.throttle)
   - [evennia.server.sessionhandler](evennia.server.sessionhandler)
   - [evennia.server.profiling](evennia.server.profiling)
   - [evennia.server.portal](evennia.server.portal)

@@ -322,7 +322,7 @@ func(self)
 -------------------
 
 ## CmdPerm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L439)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L450)]
 
 
  > set the permissions of an account/object
@@ -357,7 +357,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPerm.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L460)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L471)]
 
 ```python
 func(self)
@@ -417,7 +417,7 @@ func(self)
 -------------------
 
 ## CmdWall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L544)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L555)]
 
 
  > make an announcement to all
@@ -447,7 +447,7 @@ __init__(self, **kwargs)
 
 
 ### CmdWall.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L558)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L569)]
 
 ```python
 func(self)

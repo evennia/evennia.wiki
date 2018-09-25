@@ -62,7 +62,6 @@ The managers for the custom Account object and permissions.
  > get_account_from_uid
  > get_account_from_name
  > account_search (equivalent to evennia.search_account)
- > #swap_character
 
 
 #### AccountDBManager.db
@@ -85,7 +84,7 @@ __init__(self)
 
 
 ### AccountDBManager.search_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L142)]
 
 ```python
 search_account(self, ostring, exact=True, typeclass=None)
@@ -105,7 +104,7 @@ search_account(self, ostring, exact=True, typeclass=None)
   accounts of this typeclass.
 
 ### AccountDBManager.get_account_from_email
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L97)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L96)]
 
 ```python
 get_account_from_email(self, uemail)
@@ -122,7 +121,7 @@ get_account_from_email(self, uemail)
  - **account** (Account):  A found account, if found.
 
 ### AccountDBManager.get_account_from_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L127)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L126)]
 
 ```python
 get_account_from_name(self, uname)
@@ -138,7 +137,7 @@ get_account_from_name(self, uname)
  - **account** (Account):  The found account.
 
 ### AccountDBManager.get_account_from_uid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L111)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L110)]
 
 ```python
 get_account_from_uid(self, uid)
@@ -154,7 +153,7 @@ get_account_from_uid(self, uid)
  - **account** (Account):  The result.
 
 ### AccountDBManager.get_connected_accounts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L52)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L51)]
 
 ```python
 get_connected_accounts(self)
@@ -168,7 +167,7 @@ get_connected_accounts(self)
   connected sessions.
 
 ### AccountDBManager.get_recently_connected_accounts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L79)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L78)]
 
 ```python
 get_recently_connected_accounts(self, days=7)
@@ -185,7 +184,7 @@ get_recently_connected_accounts(self, days=7)
   last `days` interval.
 
 ### AccountDBManager.get_recently_created_accounts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L63)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L62)]
 
 ```python
 get_recently_created_accounts(self, days=7)
@@ -201,7 +200,7 @@ get_recently_created_accounts(self, days=7)
  - **accounts** (list):  The Accounts created the last `days` interval.
 
 ### AccountDBManager.num_total_accounts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L42)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L41)]
 
 ```python
 num_total_accounts(self)
@@ -214,7 +213,7 @@ num_total_accounts(self)
  - **count** (int):  The total number of registered accounts.
 
 ### AccountDBManager.search_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L142)]
 
 ```python
 search_account(self, ostring, exact=True, typeclass=None)
@@ -238,7 +237,7 @@ search_account(self, ostring, exact=True, typeclass=None)
 -------------------
 
 ## AccountManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L180)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L179)]
 
 
 
@@ -264,7 +263,7 @@ __init__(self)
 
 
 ### AccountManager.search_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L142)]
 
 ```python
 search_account(self, ostring, exact=True, typeclass=None)
@@ -284,7 +283,7 @@ search_account(self, ostring, exact=True, typeclass=None)
   accounts of this typeclass.
 
 ### AccountManager.get_account_from_email
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L97)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L96)]
 
 ```python
 get_account_from_email(self, uemail)
@@ -301,7 +300,7 @@ get_account_from_email(self, uemail)
  - **account** (Account):  A found account, if found.
 
 ### AccountManager.get_account_from_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L127)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L126)]
 
 ```python
 get_account_from_name(self, uname)
@@ -317,7 +316,7 @@ get_account_from_name(self, uname)
  - **account** (Account):  The found account.
 
 ### AccountManager.get_account_from_uid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L111)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L110)]
 
 ```python
 get_account_from_uid(self, uid)
@@ -333,7 +332,7 @@ get_account_from_uid(self, uid)
  - **account** (Account):  The result.
 
 ### AccountManager.get_connected_accounts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L52)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L51)]
 
 ```python
 get_connected_accounts(self)
@@ -347,7 +346,7 @@ get_connected_accounts(self)
   connected sessions.
 
 ### AccountManager.get_recently_connected_accounts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L79)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L78)]
 
 ```python
 get_recently_connected_accounts(self, days=7)
@@ -364,7 +363,7 @@ get_recently_connected_accounts(self, days=7)
   last `days` interval.
 
 ### AccountManager.get_recently_created_accounts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L63)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L62)]
 
 ```python
 get_recently_created_accounts(self, days=7)
@@ -380,7 +379,7 @@ get_recently_created_accounts(self, days=7)
  - **accounts** (list):  The Accounts created the last `days` interval.
 
 ### AccountManager.num_total_accounts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L42)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L41)]
 
 ```python
 num_total_accounts(self)
@@ -393,7 +392,7 @@ num_total_accounts(self)
  - **count** (int):  The total number of registered accounts.
 
 ### AccountManager.search_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L142)]
 
 ```python
 search_account(self, ostring, exact=True, typeclass=None)

@@ -7,7 +7,7 @@ will be lost.*
 A-Z
 ---
 
-There are 131 entries in the wiki.
+There are 133 entries in the wiki.
 
 -  `A voice operated elevator using events`_ -
    Adding-an-elevator-using-the-in-game-Python-system
@@ -23,6 +23,7 @@ There are 131 entries in the wiki.
 -  `Administrative docs`_ - Administration-section-index.
 -  `Apache config`_ -
    Optional-info-for-using-Apache-as-a-webserver-instead-of-Evennia’s-own.
+-  `Arxcode installing help`_ - A page about Arxcode installing help.
 -  `Async process`_ -
    Using-asynchronous-techniques-to-avoid-blocking-the-server-(advanced).
 -  `Attributes`_ -
@@ -74,7 +75,7 @@ There are 131 entries in the wiki.
 -  `Custom protocols`_ - Implementing-new-server-protocols-(advanced).
 -  `Debugging`_ - Debugging-code-with-pdb
 -  `Default command help`_ -
-   Auto-generated-listr-of-default-Evennia-commands
+   Auto-generated-listing-of-default-Evennia-commands
 -  `Default exit errors`_ -
    A-tutorial-for-changing-what-error-you-get-when-walking-in-a-non-existing-direction.
 -  `Developer central`_ -
@@ -213,6 +214,7 @@ There are 131 entries in the wiki.
    A-tutorial-for-making-a-web-based-chargen-app-for-your-game.
 -  `Web character view tutorial`_ -
    Create-a-new-web-page-displaying-character-info
+-  `Web client wip`_ - A page about Web client wip.
 -  `Web features`_ -
    Gets-you-started-on-using-Evennia’s-web-integration-abilities.
 -  `Web tutorial`_ -
@@ -229,6 +231,7 @@ There are 131 entries in the wiki.
 .. _Adding object typeclass tutorial: Adding-Object-Typeclass-Tutorial.html
 .. _Administrative docs: Administrative-Docs.html
 .. _Apache config: Apache-Config.html
+.. _Arxcode installing help: Arxcode-installing-help.html
 .. _Async process: Async-Process.html
 .. _Attributes: Attributes.html
 .. _Banning: Banning.html
@@ -347,6 +350,7 @@ There are 131 entries in the wiki.
 .. _Weather tutorial: Weather-Tutorial.html
 .. _Web character generation: Web-Character-Generation.html
 .. _Web character view tutorial: Web-Character-View-Tutorial.html
+.. _Web client wip: Web-Client---WIP.html
 .. _Web features: Web-Features.html
 .. _Web tutorial: Web-Tutorial.html
 .. _Webclient brainstorm: Webclient-brainstorm.html
