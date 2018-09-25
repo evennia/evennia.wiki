@@ -32,34 +32,35 @@ Example: To change the utilized plugin list, you need to override base.html by c
 * `log()`
 
 # Plugin Manager API (from webclient_gui.js)
-* `options` Object
-* `plugins` Object
+* `options` Object, Stores key/value 'state' that can be used by plugins to coordinate behavior.
+* `plugins` Object, key/value list of the all the loaded plugins.
 * `plugin_handler` Object
   * `plugin_handler.add("name", plugin)`
   * `plugin_handler.onSend(string)`
-  * `plugin_handler.onSilence()`
 
 # Plugin callbacks API
-* `init()`
-* `onKeydown(event)`
-* `onBeforeUnload()`
-* `onLoggedIn(args, kwargs)`
-* `onGotOptions(args, kwargs)`
-* `onText(args, kwargs)`
-* `onPrompt(args, kwargs)`
-* `onDefault(cmdname, args, kwargs)`
-* `onConnectionClose(args, kwargs)`
+* `init()` -- The only required callback
+* `boolean onKeydown(event)` This plugin listens for Keydown events
+* `onBeforeUnload()` This plugin does something special just before the webclient page/tab is closed.
+* `onLoggedIn(args, kwargs)` This plugin does something when the webclient first logs in.
+* `onGotOptions(args, kwargs)` This plugin does something with options sent from the server.
+* `boolean onText(args, kwargs)` This plugin does something with messages sent from the server.
+* `boolean onPrompt(args, kwargs)` This plugin does something when the server sends a prompt.
+* `boolean onUnknownCmd(cmdname, args, kwargs)` This plugin does something with "unknown commands".
+* `onConnectionClose(args, kwargs)` This plugin does something when the webclient disconnects from the server.
+* `newstring onSend(string)` This plugin examines/alters text that other plugins generate. **Use with caution**
 
-# Default Plugins (plugins/*.js)
-* default_in.js
-* default_out.js
-* default_unload.js
-* history.js
-* notifications.js
-* oob.js
-* options.js
-* popups.js
-* splithandler.js
+The order of the plugins defined in `base.html` is important.  All the callbacks for each plugin will be executed in that order.  Functions marked "boolean" above must return true/false.  Returning true will short-circuit the execution, so no other plugins lower in the base.html list will have their callback for this event called.  This enables things like the up/down arrow keys for the history.js plugin to always occur before the default_in.js plugin adds that key to the current input buffer.
 
+# Example/Default Plugins (plugins/*.js)
+* `default_in.js` Defines onKeydown. <enter> key or mouse clicking the arrow will send the currently typed text.
+* `default_out.js` Defines onText, onPrompt, and onUnknownCmd.  Generates HTML output for the user.
+* `default_unload.js` Defines onBeforeUnload.  Prompts the user to confirm that they meant to leave/close the game.
+* `history.js` Defines onKeydown and onSend. Creates a history of past sent commands, and uses arrow keys to peruse.
+* `notifications.js` Defines onText. Generates browser notification events for each new message while the tab is hidden. 
+* `oob.js` Defines onSend. Allows the user to test/send Out Of Band json messages to the server.
+* `options.js` Defines most callbacks. Provides a popup-based UI to coordinate options settings with the server.
+* `popups.js` Provides default popups/Dialog UI for other plugins to use. 
+* `splithandler.js` Defines onText. Provides a powerful multi-window UI extension to automatically separate out screen real-estate by type of message. 
 
 # Writing your own Plugins
