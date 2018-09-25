@@ -4,7 +4,7 @@
 
 Evennia comes with a MUD client accessible from a normal web browser. During development you can try it at `http://localhost:4001/webclient`. The client consists of several parts, all under `evennia/web/webclient/`:
 
-`templates/webclient/webclient.html` and `templates/base.html` are the very simplistic django html templates describing the webclient layout.
+`templates/webclient/webclient.html` and `templates/webclient/base.html` are the very simplistic django html templates describing the webclient layout.
 
 `static/webclient/js/evennia.js` is the main evennia javascript library. This handles all communication between Evennia and the client over websockets and via AJAX/COMET if the browser can't handle websockets. It will make the Evennia object available to the javascript namespace, which offers methods for sending and receiving data to/from the server transparently. This is intended to be used also if swapping out the gui front end.
 
@@ -23,10 +23,43 @@ Like was the case for the website, you override the webclient from your game dir
 Example: To change the utilized plugin list, you need to override base.html by copying
 `evennia/web/webclient/templates/webclient/base.html` to `mygame/web/template_overrides/webclient/base.html` and  editing it to add your new plugin.
 
-# Evennia Web Client API (evennia.js)
+# Evennia Web Client API (from evennia.js)
+* `Evennia.init( opts )`
+* `Evennia.connect()`
+* `Evennia.isConnected()`
+* `Evennia.msg( cmdname, args, kwargs, callback )`
+* `Evennia.emit( cmdname, args, kwargs )`
+* `log()`
 
-# Plugin Manager (webclient_gui.js)
+# Plugin Manager API (from webclient_gui.js)
+* `options` Object
+* `plugins` Object
+* `plugin_handler` Object
+  * `plugin_handler.add("name", plugin)`
+  * `plugin_handler.onSend(string)`
+  * `plugin_handler.onSilence()`
 
-# Default Plugins (plugins/*)
+# Plugin callbacks API
+* `init()`
+* `onKeydown(event)`
+* `onBeforeUnload()`
+* `onLoggedIn(args, kwargs)`
+* `onGotOptions(args, kwargs)`
+* `onText(args, kwargs)`
+* `onPrompt(args, kwargs)`
+* `onDefault(cmdname, args, kwargs)`
+* `onConnectionClose(args, kwargs)`
+
+# Default Plugins (plugins/*.js)
+* default_in.js
+* default_out.js
+* default_unload.js
+* history.js
+* notifications.js
+* oob.js
+* options.js
+* popups.js
+* splithandler.js
+
 
 # Writing your own Plugins
