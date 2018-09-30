@@ -3,43 +3,53 @@ Coordinates
 
 # Adding room coordinates in your game
 
-This tutorial is moderately difficult in content. You might want to be
-familiar and at ease with some Python concepts (like properties) and
-possibly Django concepts (like queries), although this tutorial will try
-to walk you through the process and give enough explanations each time.
+| This tutorial is moderately difficult in content. You might want to be
+  familiar and at ease with
+| some Python concepts (like properties) and possibly Django concepts
+  (like queries), although this
+| tutorial will try to walk you through the process and give enough
+  explanations each time.
 
-Evennia doesn’t have a coordinate system by default. Rooms and other
-objects are linked by location and content:
+| Evennia doesn’t have a coordinate system by default. Rooms and other
+  objects are linked by location
+| and content:
 
 -  An object can be in a location, that is, another object. Like an exit
    in a room.
 -  An object can access its content. A room can see what objects uses it
-   as location (that would include exits, rooms, characters and so on).
+   as location (that would
+   include exits, rooms, characters and so on).
 
-This system allows for a lot of flexibility and, fortunately, can be
-extended by other systems. Here, I offer you a way to add coordinates to
-every room in a way most compliant with Evennia design. This will also
-show you how to use coordinates, find rooms around a given point for
-instance.
+| This system allows for a lot of flexibility and, fortunately, can be
+  extended by other systems.
+| Here, I offer you a way to add coordinates to every room in a way most
+  compliant with Evennia
+| design. This will also show you how to use coordinates, find rooms
+  around a given point for
+| instance.
 
 Coordinates as tags
 -------------------
 
-The first concept might be the most surprising at first glance: we will
-create coordinates as `tags`_.
+| The first concept might be the most surprising at first glance: we
+  will create coordinates as
+| `tags`_.
 
     Why not attributes, wouldn’t that be easier?
 
-It would. We could just do something like ``room.db.x = 3``. The
-advantage of using tags is that it will be easy and effective to search.
-Although this might not seem like a huge advantage right now, with a
-database of thousands of rooms, it might make a difference, particularly
-if you have a lot of things based on coordinates.
+| It would. We could just do something like ``room.db.x = 3``. The
+  advantage of using tags is that it
+| will be easy and effective to search. Although this might not seem
+  like a huge advantage right now,
+| with a database of thousands of rooms, it might make a difference,
+  particularly if you have a lot of
+| things based on coordinates.
 
-Rather than giving you a step-by-step process, I’ll show you the code.
-Notice that we use properties to easily access and update coordinates.
-This is a Pythonic approach. Here’s our first ``Room`` class, that you
-can modify in ``typeclasses/rooms.py``:
+| Rather than giving you a step-by-step process, I’ll show you the code.
+  Notice that we use
+| properties to easily access and update coordinates. This is a Pythonic
+  approach. Here’s our first
+| ``Room`` class, that you can modify in ``typeclasses/rooms.py``:
 
 .. code:: python
 
@@ -103,10 +113,10 @@ can modify in ``typeclasses/rooms.py``:
             if z is not None:
                 self.tags.add(str(z), category="coordz")
 
-If you aren’t familiar with the concept of properties in Python, I
-encourage you to read a good tutorial on the subject. `This article on
-Python properties`_ is well-explained and should help you understand the
-idea.
+| If you aren’t familiar with the concept of properties in Python, I
+  encourage you to read a good
+| tutorial on the subject. `This article on Python properties`_
+| is well-explained and should help you understand the idea.
 
 Let’s look at our properties for ``x``. First of all is the read
 property.
@@ -122,16 +132,19 @@ property.
 What it does is pretty simple:
 
 #. It gets the tag of category
-   ~“coordx”\ ``.  It's the tag category where we store our X coordinate.  The``\ tags.get\ ``method will return``\ None\`
+   ~“coordx”\ ``.  It's the tag category where we store our X coordinate.    The``\ tags.get\ ``method will return``\ None\`
    if the tag can’t be found.
 #. We convert the value to an integer, if it’s a ``str``. Remember that
-   tags can only contain ``str``, so we’ll need to convert it.
+   tags can only contain ``str``,
+   so we’ll need to convert it.
 
     I thought tags couldn’t contain values?
 
-Well, technically, they can’t: they’re either here or not. But using tag
-categories, as we have done, we get a tag, knowing only its category.
-That’s the basic approach to coordinates in this tutorial.
+| Well, technically, they can’t: they’re either here or not. But using
+  tag categories, as we have
+| done, we get a tag, knowing only its category. That’s the basic
+  approach to coordinates in this
+| tutorial.
 
 Now, let’s look at the method that will be called when we wish to set
 ``x`` in our room:
@@ -148,14 +161,15 @@ Now, let’s look at the method that will be called when we wish to set
                 self.tags.add(str(x), category="coordx")
 
 #. First, we remove the old X coordinate, if it exists. Otherwise, we’d
-   end up with two tags in our room with “coordx” as their category,
-   which wouldn’t do at all.
+   end up with two tags in our
+   room with “coordx” as their category, which wouldn’t do at all.
 #. Then we add the new tag, giving it the proper category.
 
     Now what?
 
-If you add this code and reload your game, once you’re logged in with a
-character in a room as its location, you can play around:
+| If you add this code and reload your game, once you’re logged in with
+  a character in a room as its
+| location, you can play around:
 
 ::
 
@@ -180,16 +194,17 @@ Having coordinates is useful for several reasons:
 #. It can even be great in pathfinding (finding the shortest path
    between two rooms).
 
-So far, our coordinate system can help with 1., but not much else. Here
-are some methods that we could add to the ``Room`` typeclass. These
-methods will just be search methods. Notice that they are class methods,
-since we want to get rooms.
+| So far, our coordinate system can help with 1., but not much else.
+  Here are some methods that we
+| could add to the ``Room`` typeclass. These methods will just be search
+  methods. Notice that they are
+| class methods, since we want to get rooms.
 
 Finding one room
 ~~~~~~~~~~~~~~~~
 
 First, a simple one: how to find a room at a given coordinate? Say, what
-is the room at x=0, y=0, z=0?
+is the room at ``x=0``, ``y=0``, ``z=0``?
 
 .. code:: python
 
@@ -218,10 +233,11 @@ is the room at x=0, y=0, z=0?
 
             return None
 
-This solution includes a bit of `Django queries`_. Basically, what we do
-is reach for the object manager and search for objects with the matching
-tags. Again, don’t spend too much time worrying about the mechanism, the
-method is quite easy to use:
+| This solution includes a bit of `Django queries`_.
+| Basically, what we do is reach for the object manager and search for
+  objects with the matching tags.
+| Again, don’t spend too much time worrying about the mechanism, the
+  method is quite easy to use:
 
 ::
 
@@ -233,11 +249,12 @@ class), not an instance.
 Finding several rooms
 ~~~~~~~~~~~~~~~~~~~~~
 
-Here’s another useful method that allows us to look for rooms around a
-given coordinate. This is more advanced search and doing some
-calculation, beware!
+| Here’s another useful method that allows us to look for rooms around a
+  given coordinate. This is
+| more advanced search and doing some calculation, beware!
 
 .. code:: python
+
 
     from math import sqrt
 
@@ -297,25 +314,27 @@ calculation, beware!
 This gets more serious.
 
 #. We have specified coordinates as parameters. We determine a broad
-   range using the distance. That is, for each coordinate, we create a
-   list of possible matches.
+   range using the distance.
+   That is, for each coordinate, we create a list of possible matches.
 #. We then search for the rooms within this broader range. It gives us
-   something like a square around our location. Some rooms are
-   definitely outside the range.
+   something like a square
+   around our location. Some rooms are definitely outside the range.
 #. We filter down the list and sort it by distance from the specified
    coordinates.
 
-Notice that we only search starting at step 2. Thus, the Django search
-doesn’t look and cache all objects, just a wider range than what would
-be really necessary. This method returns a circle of coordinates around
-a specified point. Django looks for a square. What wouldn’t fit in the
-circle is removed at step 3, which is the only part that includes
-systematic calculation. This method is optimized to be quick and
-efficient.
+| Notice that we only search starting at step 2. Thus, the Django search
+  doesn’t look and cache all
+| objects, just a wider range than what would be really necessary. This
+  method returns a circle of
+| coordinates around a specified point. Django looks for a square. What
+  wouldn’t fit in the circle
+| is removed at step 3, which is the only part that includes systematic
+  calculation. This method is
+| optimized to be quick and efficient.
 
-You can definitely use this system to map other objects, not just rooms.
-You can easily remove the \`Z coordinate too, if you simply need X and
-Y.
+| You can definitely use this system to map other objects, not just
+  rooms. You can easily remove the
+| \`Z coordinate too, if you simply need X and Y.
 
 .. _tags: Tags.html
 .. _This article on Python properties: https://www.programiz.com/python-programming/property

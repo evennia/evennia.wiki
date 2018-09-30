@@ -68,12 +68,12 @@ install everything in the following sections.
    itself
 -  Mac users can use the `git-osx-installer`_ or the `MacPorts
    version`_.
--  `Twisted`_ (v16.0+)
+-  `Twisted`_ (v18.0+)
 -  `ZopeInterface`_ (v3.0+) - usually included in Twisted packages
 -  Windows users need `pypiwin32`_.
 -  Windows users need `MS Visual C++`_.
--  `Django`_ (v1.10 or 1.11), be warned that latest dev version is
-   usually untested with Evennia)
+-  `Django`_ (v1.11, not yet v2.0+), be warned that latest dev version
+   is usually untested with Evennia)
 -  `Pillow`_ (Python Image Library). This is often distributed with
    Django. As a backup you can also try the older `PIL`_, on which
    Pillow is based.
@@ -153,7 +153,7 @@ Your final folder structure should look like this:
     ./muddev
         pyenv/
         evennia/
-        mygame/        
+        mygame/
 
 You can `configure Evennia`_ extensively, for example to use a
 `different database`_. For now we’ll just stick to the defaults though.
@@ -161,8 +161,13 @@ You can `configure Evennia`_ extensively, for example to use a
 ::
 
     cd mygame
-    evennia migrate    # (this creates the database)
-    evennia start      # (make sure to create a superuser when asked. Email is optional.)
+    evennia migrate      # (this creates the database)
+    evennia start        # (make sure to create a superuser when asked. Email is optional.)
+
+    | Server logs are found in ``mygame/server/logs/``. To easily view
+      server logs live in the terminal, you
+    | can run ``evennia -l``, or (in the future) start the server with
+      ``evennia start -l``.
 
 Your game should now be running! Open a web browser at
 ``http://localhost:4001`` or point a telnet client to ``localhost:4000``
@@ -212,6 +217,7 @@ system. Activate the virtual environment:
 
 ::
 
+
     source pyenv/bin/activate
 
 The text ``(pyenv)`` should appear next to your prompt to show the
@@ -255,8 +261,13 @@ You can `configure Evennia`_ extensively, for example to use a
 ::
 
     cd mygame
-    evennia migrate  # (this creates the database) 
+    evennia migrate  # (this creates the database)
     evennia start    # (make sure to create a superuser when asked. Email is optional.)
+
+    | Server logs are found in ``mygame/server/logs/``. To easily view
+      server logs live in the terminal, you
+    | can run ``evennia -l``, or (in the future) start the server with
+      ``evennia start -l``.
 
 Your game should now be running! Open a web browser at
 ``http://localhost:4001`` or point a telnet client to ``localhost:4000``
@@ -321,6 +332,7 @@ system. Activate the virtual environment by running the script:
 
 ::
 
+
     # If you are using a standard command prompt, you can use the following
     .\pyenv\scripts\activate
     # If you are using a PS Shell, Git Bash, or other, you can use the following
@@ -350,6 +362,7 @@ you will be creating your new game:
 
 ::
 
+
     evennia --init mygame
 
 Your final folder structure should look like this:
@@ -359,7 +372,7 @@ Your final folder structure should look like this:
     path\to\muddev
         pyenv\
         evennia\
-        mygame\        
+        mygame\
 
 You can `configure Evennia`_ extensively, for example to use a
 `different database`_. We’ll go with the defaults here.
@@ -369,6 +382,11 @@ You can `configure Evennia`_ extensively, for example to use a
     cd mygame
     evennia migrate    # (this creates the database)
     evennia start      # (make sure to create a superuser when asked. Email is optional.)
+
+    | Server logs are found in ``mygame/server/logs/``. To easily view
+      server logs live in the terminal, you
+    | can run ``evennia -l``, or (in the future) start the server with
+      ``evennia start -l``.
 
 Your game should now be running! Open a web browser at
 ``http://localhost:4001`` or point a telnet client to ``localhost:4000``
@@ -417,6 +435,11 @@ If you have issues with installing or starting Evennia for the first
 time, check the section for your operating system below. If you have an
 issue not covered here, `please report it`_ so it can be fixed or a
 workaround found!
+
+| Remember, the server logs are in ``mygame/server/logs/``. To easily
+  view server logs in the terminal,
+| you can run ``evennia -l``, or (in the future) start the server with
+  ``evennia start -l``.
 
 Linux Troubleshooting
 ~~~~~~~~~~~~~~~~~~~~~

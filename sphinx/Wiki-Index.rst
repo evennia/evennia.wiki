@@ -218,7 +218,7 @@ There are 133 entries in the wiki.
 -  `Web features`_ -
    Gets-you-started-on-using-Evennia’s-web-integration-abilities.
 -  `Web tutorial`_ -
-   Gives-examples-on-how-to-customize-the-the-web-interface.
+   Gives-examples-on-how-to-customize-the-web-interface.
 -  `Webclient brainstorm`_ - A page about Webclient brainstorm.
 -  `Wiki index`_ - This very index.
 -  `Zones`_ - Using-Tags-to-implement-game-Zones.

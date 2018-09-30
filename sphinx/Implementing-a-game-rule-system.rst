@@ -1,49 +1,63 @@
 Implementing a game rule system
 ===============================
 
-The simplest way to create an online roleplaying game (at least from a
-code perspective) is to simply grab a paperback RPG rule book, get a
-staff of game masters together and start to run scenes with whomever
-logs in. Game masters can roll their dice in front of their computers
-and tell the players the results. This is only one step away from a
-traditional tabletop game and puts heavy demands on the staff - it is
-unlikely staff will be able to keep up around the clock even if they are
-very dedicated.
+| The simplest way to create an online roleplaying game (at least from a
+  code perspective) is to
+| simply grab a paperback RPG rule book, get a staff of game masters
+  together and start to run scenes
+| with whomever logs in. Game masters can roll their dice in front of
+  their computers and tell the
+| players the results. This is only one step away from a traditional
+  tabletop game and puts heavy
+| demands on the staff - it is unlikely staff will be able to keep up
+  around the clock even if they
+| are very dedicated.
 
-Many games, even the most roleplay-dedicated, thus tend to allow for
-players to mediate themselves to some extent. A common way to do this is
-to introduce *coded systems* - that is, to let the computer do some of
-the heavy lifting. A basic thing is to add an online dice-roller so
-everyone can make rolls and make sure noone is cheating. Somewhere at
-this level you find the most bare-bones roleplaying MUSHes.
+| Many games, even the most roleplay-dedicated, thus tend to allow for
+  players to mediate themselves
+| to some extent. A common way to do this is to introduce *coded
+  systems* - that is, to let the
+| computer do some of the heavy lifting. A basic thing is to add an
+  online dice-roller so everyone can
+| make rolls and make sure noone is cheating. Somewhere at this level
+  you find the most bare-bones
+| roleplaying MUSHes.
 
-The advantage of a coded system is that as long as the rules are fair
-the computer is too - it makes no judgement calls and holds no personal
-grudges (and cannot be accused of holding any). Also, the computer
-doesn’t need to sleep and can always be online regardless of when a
-player logs on. The drawback is that a coded system is not flexible and
-won’t adapt to the unprogrammed actions human players may come up with
-in role play. For this reason many roleplay-heavy MUDs do a hybrid
-variation - they use coded systems for things like combat and skill
-progression but leave role play to be mostly freeform, overseen by staff
-game masters.
+| The advantage of a coded system is that as long as the rules are fair
+  the computer is too - it makes
+| no judgement calls and holds no personal grudges (and cannot be
+  accused of holding any). Also, the
+| computer doesn’t need to sleep and can always be online regardless of
+  when a player logs on. The
+| drawback is that a coded system is not flexible and won’t adapt to the
+  unprogrammed actions human
+| players may come up with in role play. For this reason many
+  roleplay-heavy MUDs do a hybrid
+| variation - they use coded systems for things like combat and skill
+  progression but leave role play
+| to be mostly freeform, overseen by staff game masters.
 
-Finally, on the other end of the scale are less- or no-roleplay games,
-where game mechanics (and thus player fairness) is the most important
-aspect. In such games the only events with in-game value are those
-resulting from code. Such games are very common and include everything
-from hack-and-slash MUDs to various tactical simulations.
+| Finally, on the other end of the scale are less- or no-roleplay games,
+  where game mechanics (and
+| thus player fairness) is the most important aspect. In such games the
+  only events with in-game value
+| are those resulting from code. Such games are very common and include
+  everything from hack-and-slash
+| MUDs to various tactical simulations.
 
-So your first decision needs to be just what type of system you are
-aiming for. This page will try to give some ideas for how to organize
-the “coded” part of your system, however big that may be.
+| So your first decision needs to be just what type of system you are
+  aiming for. This page will try
+| to give some ideas for how to organize the “coded” part of your
+  system, however big that may be.
 
 Overall system infrastructure
 -----------------------------
 
-We strongly recommend that you code your rule system as stand-alone as
-possible. That is, don’t spread your skill check code, race bonus
-calculation, die modifiers or what have you all over your game.
+| We strongly recommend that you code your rule system as stand-alone as
+  possible. That is, don’t
+| spread your skill check code, race bonus calculation, die modifiers or
+  what have you all over your
+| game.
 
 -  Put everything you would need to look up in a rule book into a module
    in ``mygame/world``. Hide away as much as you can. Think of it as a
@@ -157,7 +171,7 @@ The Character typeclass is simple. It goes in
         """
         def at_object_creation(self):
             "Called only when first created"
-            self.db.level = 1 
+            self.db.level = 1
             self.db.HP = 100
             self.db.XP = 0
             self.db.STR = randint(1, 10)
@@ -206,50 +220,50 @@ This is a module ``mygame/world/rules.py``.
             character.db.STR += 1
             character.db.combat += 2
             character.msg("You are now level %i!" % character.db.level)
-            
+
     def skill_combat(*args):
         """
         This determines outcome of combat. The one who
         rolls under their combat skill AND higher than
-        their opponent's roll hits. 
-        """     
+        their opponent's roll hits.
+        """
         char1, char2 = args
-        roll1, roll2 = roll_hit(), roll_hit()        
+        roll1, roll2 = roll_hit(), roll_hit()
         failtext = "You are hit by %s for %i damage!"
         wintext = "You hit %s for %i damage!"
         xp_gain = randint(1, 3)
         if char1.db.combat >= roll1 > roll2:
             # char 1 hits
             dmg = roll_dmg() + char1.db.STR
-            char1.msg(wintext % (char2, dmg))        
+            char1.msg(wintext % (char2, dmg))
             add_XP(char1, xp_gain)
             char2.msg(failtext % (char1, dmg))
             char2.db.HP -= dmg
-            check_defeat(char2) 
+            check_defeat(char2)
         elif char2.db.combat >= roll2 > roll1:
             # char 2 hits
             dmg = roll_dmg() + char2.db.STR
             char1.msg(failtext % (char2, dmg))
             char1.db.HP -= dmg
             check_defeat(char1)
-            char2.msg(wintext % (char1, dmg))       
-            add_XP(char2, xp_gain) 
+            char2.msg(wintext % (char1, dmg))
+            add_XP(char2, xp_gain)
         else:
             # a draw
             drawtext = "Neither of you can find an opening."
             char1.msg(drawtext)
-            char2.msg(drawtext)    
+            char2.msg(drawtext)
 
     SKILLS = {"combat": skill_combat}
 
     def roll_challenge(character1, character2, skillname):
         """
         Determine the outcome of a skill challenge between
-        two characters based on the skillname given. 
+        two characters based on the skillname given.
         """
         if skillname in SKILLS:
             SKILLS[skillname](character1, character2)
-        else: 
+        else:
             raise RunTimeError("Skillname %s not found." % skillname)
 
 These few functions implement the entirety of our simple rule system. We
@@ -274,12 +288,12 @@ Here is an example of usage in a game command:
     class CmdAttack(Command):
         """
         attack an opponent
-        
+
         Usage:
           attack <target>
 
-        This will attack a target in the same room, dealing 
-        damage with your bare hands. 
+        This will attack a target in the same room, dealing
+        damage with your bare hands.
         """
         def func(self):
             "Implementing combat"
@@ -293,13 +307,15 @@ Here is an example of usage in a game command:
             if target:
                 rules.roll_challenge(caller, target, "combat")
 
-Note how simple the command becomes and how generic you can make it. It
-becomes simple to offer any number of Combat commands by just extending
-this functionality - you can easily roll challenges and pick different
-skills to check. And if you ever decided to, say, change how to
-determine hit chance, you don’t have to change every command, but need
-only change the single ``roll_hit`` function inside your ``rules``
-module.
+| Note how simple the command becomes and how generic you can make it.
+  It becomes simple to offer any
+| number of Combat commands by just extending this functionality - you
+  can easily roll challenges and
+| pick different skills to check. And if you ever decided to, say,
+  change how to determine hit chance,
+| you don’t have to change every command, but need only change the
+  single ``roll_hit`` function inside
+| your ``rules`` module.
 
 .. _Attributes: Attributes.html
 .. _Trait handler: https://github.com/evennia/ainneve/blob/master/world/traits.py

@@ -7,10 +7,11 @@ developers.*
 Introduction
 ------------
 
-Sometimes it can be useful to try to determine just how efficient a
-particular piece of code is, or to figure out if one could speed up
-things more than they are. There are many ways to test the performance
-of Python and the running server.
+| Sometimes it can be useful to try to determine just how efficient a
+  particular piece of code is, or
+| to figure out if one could speed up things more than they are. There
+  are many ways to test the
+| performance of Python and the running server.
 
 Before digging into this section, remember Donald Knuth’s `words of
 wisdom`_:
@@ -18,12 +19,14 @@ wisdom`_:
     *[…]about 97% of the time: Premature optimization is the root of all
     evil*.
 
-That is, don’t start to try to optimize your code until you have
-actually identified a need to do so. This means your code must actually
-be working before you start to consider optimization. Optimization will
-also often make your code more complex and harder to read. Consider
-readability and maintainability and you may find that a small gain in
-speed is just not worth it.
+| That is, don’t start to try to optimize your code until you have
+  actually identified a need to do
+| so. This means your code must actually be working before you start to
+  consider optimization.
+| Optimization will also often make your code more complex and harder to
+  read. Consider readability
+| and maintainability and you may find that a small gain in speed is
+  just not worth it.
 
 Simple timer tests
 ------------------
@@ -154,9 +157,10 @@ file over the default, add the following line to your settings file:
 
 Once you have the dummyrunner running, stop it with ``Ctrl-C``.
 
-Generally, the dummyrunner system makes for a decent test of general
-performance; but it is of course hard to actually mimic human user
-behavior. For this, actual real-game testing is required.
+| Generally, the dummyrunner system makes for a decent test of general
+  performance; but it is of
+| course hard to actually mimic human user behavior. For this, actual
+  real-game testing is required.
 
 .. _words of wisdom: https://en.wikipedia.org/wiki/Program_optimization#When_to_optimize
 .. _start the Server separately: Start-Stop-Reload.html

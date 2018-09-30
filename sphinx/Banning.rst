@@ -1,18 +1,20 @@
 Banning
 =======
 
-Whether due to abuse, blatant breaking of your rules, or some other
-reason you will eventually find no other recourse but to kick out a
-particularly troublesome player. The default command set has admin tools
-to handle this, primarily ``@ban, @unban`` and ``@boot``.
+| Whether due to abuse, blatant breaking of your rules, or some other
+  reason you will eventually find
+| no other recourse but to kick out a particularly troublesome player.
+  The default command set has
+| admin tools to handle this, primarily ``@ban, @unban`` and ``@boot``.
 
 Creating a ban
 --------------
 
-Say we have a troublesome player “YouSuck” - this is a guy that refuse
-common courtesy - an abusive and spammy account that is clearly created
-by some bored internet hooligan only to cause grief. You have tried to
-be nice. Now you just want this troll gone.
+| Say we have a troublesome player “YouSuck” - this is a guy that refuse
+  common courtesy - an abusive
+| and spammy account that is clearly created by some bored internet
+  hooligan only to cause grief. You
+| have tried to be nice. Now you just want this troll gone.
 
 Name ban
 ~~~~~~~~

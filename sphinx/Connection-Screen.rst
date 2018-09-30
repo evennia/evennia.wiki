@@ -24,22 +24,26 @@ this to be more unique for your game. This is simple:
 #. Edit ``mygame/server/conf/connection_screens.py``.
 #. `Reload`_ Evennia.
 
-Evennia will look into this module and locate all *globally defined
-strings* in it. These strings are used as the text in your connection
-screen and are shown to the user at startup. If more than one such
-string/screen is defined in the module, a *random* screen will be picked
-from among those available.
+| Evennia will look into this module and locate all *globally defined
+  strings* in it. These strings
+| are used as the text in your connection screen and are shown to the
+  user at startup. If more than
+| one such string/screen is defined in the module, a *random* screen
+  will be picked from among those
+| available.
 
 Commands available at the Connection Screen
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You can also customize the `Commands`_ available to use while the
-connection screen is shown (``connect``, ``create`` etc). These commands
-are a bit special since when the screen is running the account is not
-yet logged in. A command is made available at the login screen by adding
-them to ``UnloggedinCmdSet`` in ``mygame/commands/default_cmdset.py``.
-See `Commands`_ and the tutorial section on how to add new commands to a
-default command set.
+| You can also customize the `Commands`_ available to use while the
+  connection screen is
+| shown (``connect``, ``create`` etc). These commands are a bit special
+  since when the screen is running
+| the account is not yet logged in. A command is made available at the
+  login screen by adding them to
+| ``UnloggedinCmdSet`` in ``mygame/commands/default_cmdset.py``. See
+  `Commands`_ and the
+| tutorial section on how to add new commands to a default command set.
 
 .. _Reload: Start-Stop-Reload.html
 .. _Commands: Commands.html

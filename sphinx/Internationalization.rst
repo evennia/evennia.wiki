@@ -1,12 +1,14 @@
 Internationalization
 ====================
 
-*Internationalization* (often abbreviated *i18n* since there are 18
-characters between the first “i” and the last “n” in that word) allows
-Evennia’s core server to return texts in other languages than English -
-without anyone having to edit the source code. Take a look at the
-``locale`` directory of the Evennia installation, there you will find
-which languages are currently supported.
+| *Internationalization* (often abbreviated *i18n* since there are 18
+  characters between the first “i”
+| and the last “n” in that word) allows Evennia’s core server to return
+  texts in other languages than
+| English - without anyone having to edit the source code. Take a look
+  at the ``locale`` directory of
+| the Evennia installation, there you will find which languages are
+  currently supported.
 
 Changing server language
 ------------------------
@@ -17,7 +19,7 @@ Change language by adding the following to your
 .. code:: python
 
         USE_I18N = True
-        LANGUAGE_CODE = 'en' 
+        LANGUAGE_CODE = 'en'
 
 Here ``'en'`` should be changed to the abbreviation for one of the
 supported languages found in ``locale/``. Restart the server to activate
@@ -78,13 +80,16 @@ editor but it is easiest if you use a special po-file editor from the
 web (search the web for “po editor” for many free alternatives).
 
 | The concept of translating is simple, it’s just a matter of taking the
-  english strings you find in the ``**.po`` file and add your language’s
-  translation best you can. The ``**.po`` format (and many supporting
-  editors) allow you to mark translations as “fuzzy”. This tells the
-  system (and future translators) that you are unsure about the
-  translation, or that you couldn’t find a translation that exactly
-  matched the intention of the original text. Other translators will see
-  this and might be able to improve it later.
+  english strings you find in
+| the ``**.po`` file and add your language’s translation best you can.
+  The ``**.po`` format (and many
+| supporting editors) allow you to mark translations as “fuzzy”. This
+  tells the system (and future
+| translators) that you are unsure about the translation, or that you
+  couldn’t find a translation that
+| exactly matched the intention of the original text. Other translators
+  will see this and might be
+| able to improve it later.
 | Finally, you need to compile your translation into a more efficient
   form. Do so from the ``evennia`` folder
 | again:

@@ -1,10 +1,6 @@
 Evennia for roleplaying sessions
 ================================
 
-    NOTE: Most of this tutorial is currently untested. Keep this in mind
-    and edit as needed (or create issues if you can’t figure out the
-    problem yourself).
-
 This tutorial will explain how to set up a realtime or play-by-post
 tabletop style game using a fresh Evennia server.
 

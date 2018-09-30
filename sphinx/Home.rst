@@ -3,15 +3,19 @@ Home
 
 # Evennia Documentation
 
-This is the manual of `Evennia`_, the open source Python MU\* creation
-system. You can `Search`_ the documentation as well as browse all pages
-alphabetically in the `Index`_. If you have trouble with unclear
-documentation, please let us know on our `mailing list`_, over `IRC`_ or
-by dropping a note in our quick no-registration `online suggestion
-box`_!
+| This is the manual of `Evennia`_, the open source Python ``MU*``
+  creation system.
+| You can `Search`_ the documentation as well as browse all pages
+  alphabetically in the
+| `Index`_. If you have trouble with unclear documentation, please let
+  us know on our
+| `mailing list`_, over `IRC`_ or by dropping a note in our quick
+  no-registration `online
+  suggestion box`_!
 
-There is `a lengthier introduction`_ to read. You might also want to
-read about `how to get and give help`_.
+| There is `a lengthier introduction`_ to read. You might also want to
+  read about
+| `how to get and give help`_.
 
 +-----------+-------------+---------------+-------------+----------------+------------+
 | |Getting  | |Admin      | |Builder      | |Developer- | |tutorial|     | |API|      |
@@ -37,7 +41,8 @@ read about `how to get and give help`_.
 .. _Index: Wiki-Index.html
 .. _mailing list: https://groups.google.com/forum/#%21forum/evennia
 .. _IRC: http://tinyurl.com/p22oofg
-.. _online suggestion box: http://tinyurl.com/c4tue23
+.. _online
+suggestion box: http://tinyurl.com/c4tue23
 .. _a lengthier introduction: Evennia-Introduction.html
 .. _how to get and give help: how-to-get-and-give-help
 .. _Getting Started: Getting-Started.html

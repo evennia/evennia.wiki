@@ -1,10 +1,12 @@
 EvMore
 ======
 
-When sending a very long text to a user client, it might scroll beyond
-of the height of the client window. The ``evennia.utils.evmore.EvMore``
-class gives the user the in-game ability to only view one page of text
-at a time. It is usually used via its access function, ``evmore.msg``.
+| When sending a very long text to a user client, it might scroll beyond
+  of the height of the client
+| window. The ``evennia.utils.evmore.EvMore`` class gives the user the
+  in-game ability to only view one
+| page of text at a time. It is usually used via its access function,
+  ``evmore.msg``.
 
 The name comes from the famous unix pager utility *more* which performs
 just this function.
@@ -20,10 +22,11 @@ To use the pager, just pass the long text through it:
 
     evmore.msg(receiver, long_text)
 
-Where receiver is an `Object`_ or a `Account`_. If the text is longer
-than the client’s screen height (as determined by the NAWS handshake or
-by ``settings.CLIENT_DEFAULT_HEIGHT``) the pager will show up, something
-like this:
+| Where receiver is an `Object`_ or a `Account`_. If the text is longer
+  than the
+| client’s screen height (as determined by the NAWS handshake or by
+  ``settings.CLIENT_DEFAULT_HEIGHT``)
+| the pager will show up, something like this:
 
     | […]
     | aute irure dolor in reprehenderit in voluptate velit
@@ -34,12 +37,15 @@ like this:
     (**more** [1/6]
     retur\ **n**\ \|\ **b**\ ack\|\ **t**\ op\|\ **e**\ nd\|\ **a**\ bort)
 
-where the user will be able to hit the return key to move to the next
-page, or use the suggested commands to jump to previous pages, to the
-top or bottom of the document as well as abort the paging.
+| where the user will be able to hit the return key to move to the next
+  page, or use the suggested
+| commands to jump to previous pages, to the top or bottom of the
+  document as well as abort the
+| paging.
 
-The pager takes several more keyword arguments for controlling the
-message output. See the `evmore-API`_ for more info.
+| The pager takes several more keyword arguments for controlling the
+  message output. See the
+| `evmore-API`_ for more info.
 
 .. _Object: Objects.html
 .. _Account: Accounts.html

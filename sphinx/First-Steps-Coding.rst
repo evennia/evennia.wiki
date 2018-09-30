@@ -50,7 +50,7 @@ attributes.
                """
                Called only at initial creation. This is a rather silly
                example since ability scores should vary from Character to
-               Character and is usually set during some character 
+               Character and is usually set during some character
                generation step instead.
                """
                #set persistent attributes
@@ -60,7 +60,7 @@ attributes.
 
            def get_abilities(self):
                """
-               Simple access method to return ability 
+               Simple access method to return ability
                scores as a tuple (str,agi,mag)
                """
                return self.db.strength, self.db.agility, self.db.magic
@@ -87,7 +87,7 @@ hook on yourself at this point:
 
     # (you have to be superuser to use @py)
     @py self.get_abilities()
-    <<< (None, None, None) 
+    <<< (None, None, None)
 
 This is easily remedied.
 
@@ -116,7 +116,7 @@ simple to do. If the typeclass you want to update is in
     from typeclasses.myclass import MyClass
     # loop over all MyClass instances in the database
     # and call .swap_typeclass on them
-    for obj in MyClass.objects.all():    
+    for obj in MyClass.objects.all():
         obj.swap_typeclass(MyClass, run_start_hooks="at_object_creation")
 
 Using ``swap_typeclass`` to the same typeclass we already have will
@@ -213,7 +213,7 @@ want any player to be able to see their stats. Let’s add a new
                def func(self):
                    "implements the actual functionality"
 
-                    str, agi, mag = self.caller.get_abilities() 
+                    str, agi, mag = self.caller.get_abilities()
                     string = "STR: %s, AGI: %s, MAG: %s" % (str, agi, mag)
                     self.caller.msg(string)
 
@@ -256,7 +256,7 @@ object that returns some random comment when you look at it, like this:
 
     A very wise stone
 
-    This is a very wise old stone. 
+    This is a very wise old stone.
     It grumbles and says: 'The world is like a rock of chocolate.'
 
 #. Create a new module in ``mygame/typeclasses/``. Name it
@@ -275,7 +275,7 @@ object that returns some random comment when you look at it, like this:
 
        class WiseObject(Object):
            """
-           An object speaking when someone looks at it. We 
+           An object speaking when someone looks at it. We
            assume it looks like a stone in this example.
            """
            def at_object_creation(self):
@@ -290,10 +290,10 @@ object that returns some random comment when you look at it, like this:
                Called by the look command. We want to return
                a wisdom when we get looked at.
                """
-               # first get the base string from the 
+               # first get the base string from the
                # parent's return_appearance.
                string = super(WiseObject, self).return_appearance(looker)
-               wisewords = "\n\nIt grumbles and says: '%s'" 
+               wisewords = "\n\nIt grumbles and says: '%s'"
                wisewords = wisewords % choice(self.db.wise_texts)
                return string + wisewords
 

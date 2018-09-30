@@ -6,82 +6,101 @@ Wanna help out? Great! Here’s how.
 Spreading the word
 ------------------
 
-Even if you are not keen on working on the server code yourself, just
-spreading the word is a big help - it will help attract more people
-which leads to more feedback, motivation and interest. Consider writing
-about Evennia on your blog or in your favorite (relevant) forum. Write a
-review somewhere (good or bad, we like feedback either way). Rate it on
-places like `ohloh`_. Talk about it to your friends … that kind of
-thing.
+| Even if you are not keen on working on the server code yourself, just
+  spreading the word is a big
+| help - it will help attract more people which leads to more feedback,
+  motivation and interest.
+| Consider writing about Evennia on your blog or in your favorite
+  (relevant) forum. Write a review
+| somewhere (good or bad, we like feedback either way). Rate it on
+  places like `ohloh`_. Talk
+| about it to your friends … that kind of thing.
 
 Donations
 ---------
 
-The best way to support Evennia is to become an `Evennia patron`_.
-Evennia is a free, open-source project and any monetary donations you
-want to offer are completely voluntary. See it as a way of announcing
-that you appreciate the work done - a tip of the hat! A patron donates a
-(usually small) sum every month to show continued support. If this is
-not your thing you can also show your appreciation via a `one-time
-donation`_ (this is a PayPal link but you don’t need PayPal yourself).
+| The best way to support Evennia is to become an `Evennia patron`_.
+  Evennia is a free,
+| open-source project and any monetary donations you want to offer are
+  completely voluntary. See it as
+| a way of announcing that you appreciate the work done - a tip of the
+  hat! A patron donates a
+| (usually small) sum every month to show continued support. If this is
+  not your thing you can also
+| show your appreciation via a `one-time donation`_ (this is a PayPal
+  link but you don’t need
+| PayPal yourself).
 
 Help with Documentation
 -----------------------
 
-Evennia depends heavily on good documentation and we are always looking
-for extra eyes and hands to improve it. Even small things such as fixing
-typos are a great help!
+| Evennia depends heavily on good documentation and we are always
+  looking for extra eyes and hands to
+| improve it. Even small things such as fixing typos are a great help!
 
-The documentation is a wiki and as long as you have a GitHub account you
-can edit it. It can be a good idea to discuss in the chat or forums if
-you want to add new pages/tutorials. Otherwise, it goes a long way just
-pointing out wiki errors so we can fix them (in an Issue or just over
-chat/forum).
+| The documentation is a wiki and as long as you have a GitHub account
+  you can edit it. It can be a
+| good idea to discuss in the chat or forums if you want to add new
+  pages/tutorials. Otherwise, it
+| goes a long way just pointing out wiki errors so we can fix them (in
+  an Issue or just over
+| chat/forum).
 
 Contributing through a forked repository
 ----------------------------------------
 
-We always need more eyes and hands on the code. Even if you don’t feel
-confident with tackling a `bug or feature`_, just correcting typos,
-adjusting formatting or simply *using* the thing and reporting when
-stuff doesn’t make sense helps us a lot.
+| We always need more eyes and hands on the code. Even if you don’t feel
+  confident with tackling a
+| `bug or feature`_, just correcting typos, adjusting formatting or
+  simply *using* the thing
+| and reporting when stuff doesn’t make sense helps us a lot.
 
-The most elegant way to contribute code to Evennia is to use GitHub to
-create a *fork* of the Evennia repository and make your changes to that.
-Refer to the `Forking Evennia`_ version control instructions for
-detailed instructions.
+| The most elegant way to contribute code to Evennia is to use GitHub to
+  create a *fork* of the
+| Evennia repository and make your changes to that. Refer to the
+  `Forking Evennia`_ version
+| control instructions for detailed instructions.
 
-Once you have a fork set up, you can not only work on your own game in a
-separate branch, you can also commit your fixes to Evennia itself. Make
-separate branches for all Evennia additions you do - don’t edit your
-local ``master`` or ``develop`` branches directly. It will make your
-life a lot easier. If you have a change that you think is suitable for
-the main Evennia repository, you issue a `Pull Request`_. This will let
-Evennia devs know you have stuff to share. Bug fixes should generally be
-done against the ``master`` branch of Evennia, while new
-features/contribs should go into the ``develop`` branch. If you are
-unsure, just pick one and we’ll figure it out.
+| Once you have a fork set up, you can not only work on your own game in
+  a separate branch, you can
+| also commit your fixes to Evennia itself. Make separate branches for
+  all Evennia additions you do -
+| don’t edit your local ``master`` or ``develop`` branches directly. It
+  will make your life a lot easier.
+| If you have a change that you think is suitable for the main Evennia
+  repository, you issue a `Pull
+  Request`_. This will let Evennia devs know you have stuff to share.
+  Bug fixes should
+| generally be done against the ``master`` branch of Evennia, while new
+  features/contribs should go into
+| the ``develop`` branch. If you are unsure, just pick one and we’ll
+  figure it out.
 
 Contributing with Patches
 -------------------------
 
-To help with Evennia development it’s recommended to do so using a fork
-repository as described above. But for small, well isolated fixes you
-are also welcome to submit your suggested Evennia fixes/addendums as a
-`patch`_.
+| To help with Evennia development it’s recommended to do so using a
+  fork repository as described
+| above. But for small, well isolated fixes you are also welcome to
+  submit your suggested Evennia
+| fixes/addendums as a `patch`_.
 
-You can include your patch in an Issue or a Mailing list post. Please
-avoid pasting the full patch text directly in your post though, best is
-to use a site like `Pastebin`_ and just supply the link.
+| You can include your patch in an Issue or a Mailing list post. Please
+  avoid pasting the full patch
+| text directly in your post though, best is to use a site like
+  `Pastebin`_ and
+| just supply the link.
 
 Contributing with Contribs
 --------------------------
 
-While Evennia’s core is pretty much game-agnostic, it also has a
-``contrib/`` directory. The ``contrib`` directory contains game systems
-that are specialized or useful only to certain types of games. Users are
-welcome to contribute to the ``contrib/`` directory. Such contributions
-should always happen via a Forked repository as described above.
+| While Evennia’s core is pretty much game-agnostic, it also has a
+  ``contrib/`` directory. The ``contrib``
+| directory contains game systems that are specialized or useful only to
+  certain types of games. Users
+| are welcome to contribute to the ``contrib/`` directory. Such
+  contributions should always happen via a
+| Forked repository as described above.
 
 -  If you are unsure if your idea/code is suitable as a contrib, *ask
    the devs before putting any work into it*. This can also be a good
@@ -139,7 +158,8 @@ should always happen via a Forked repository as described above.
 .. _one-time donation: https://www.paypal.com/en/cgi-bin/webscr?cmd=_flow&SESSION=TWy_epDPSWqNr4UJCOtVWxl-pO1X1jbKiv_-UBBFWIuVDEZxC0M_2pM6ywO&dispatch=5885d80a13c0db1f8e263663d3faee8d66f31424b43e9a70645c907a6cbd8fb4
 .. _bug or feature: https://github.com/evennia/evennia/issues
 .. _Forking Evennia: https://github.com/evennia/evennia/wiki/Version-Control#wiki-forking-from-evennia
-.. _Pull Request: https://github.com/evennia/evennia/pulls
+.. _Pull
+Request: https://github.com/evennia/evennia/pulls
 .. _patch: https://secure.wikimedia.org/wikipedia/en/wiki/Patch_%28computing%29
 .. _Pastebin: http://pastebin.com/
 .. _new tutorial: https://github.com/evennia/evennia/wiki/Tutorials
