@@ -135,7 +135,7 @@ There are 133 entries in the wiki.
 - [Web character view tutorial](Web-Character-View-Tutorial) - Create-a-new-web-page-displaying-character-info
 - [Web client   wip](Web-Client---WIP) - A page about Web client   wip.
 - [Web features](Web-Features) - Gets-you-started-on-using-Evennia's-web-integration-abilities.
-- [Web tutorial](Web-Tutorial) - Gives-examples-on-how-to-customize-the-the-web-interface.
+- [Web tutorial](Web-Tutorial) - Gives-examples-on-how-to-customize-the-web-interface.
 - [Webclient brainstorm](Webclient-brainstorm) - A page about Webclient brainstorm.
 - [Wiki index](Wiki-Index) - This very index.
 - [Zones](Zones) - Using-Tags-to-implement-game-Zones.
