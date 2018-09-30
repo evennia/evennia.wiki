@@ -1,7 +1,13 @@
-One of the advantages of Evennia over traditional MUSH development systems is that Evennia is capable of integrating into enterprise level integration environments and source control. Because of this, it can also be the subject of automation for additional convenience, allowing a more streamlined development environment.
+One of the advantages of Evennia over traditional MUSH development systems is that Evennia is
+capable of integrating into enterprise level integration environments and source control. Because of
+this, it can also be the subject of automation for additional convenience, allowing a more
+streamlined development environment.
 
 ## What is Continuous Integration?
-[Continuous Integration (CI)](https://www.thoughtworks.com/continuous-integration) is a development practice that requires developers to integrate code into a shared repository several times a day. Each check-in is then verified by an automated build, allowing teams to detect problems early.
+
+[Continuous Integration (CI)](https://www.thoughtworks.com/continuous-integration) is a development
+practice that requires developers to integrate code into a shared repository several times a day.
+Each check-in is then verified by an automated build, allowing teams to detect problems early.
 
 For Evennia, continuous integration allows an automated build process to:
 * Pull down a latest build from Source Control.
@@ -12,7 +18,7 @@ For Evennia, continuous integration allows an automated build process to:
 * Reload the game.
 
 ## Preparation
-To prepare a CI environment for your MU*, it will be necessary to set up some prerequisite software for your server.
+To prepare a CI environment for your `MU*`, it will be necessary to set up some prerequisite software for your server.
 
 Among those you will need:
 * A Continuous Integration Environment.
@@ -21,19 +27,29 @@ Among those you will need:
   * This could be Git or SVN or any other available SC.
 
 ## Linux TeamCity Setup
-For this part of the guide, an example setup will be provided for administrators running a TeamCity build integration environment on Linux. 
+For this part of the guide, an example setup will be provided for administrators running a TeamCity
+build integration environment on Linux. 
 
-After meeting the preparation steps for your specific environment, log on to your teamcity interface at http://<your server>:8111/.
+After meeting the preparation steps for your specific environment, log on to your teamcity interface
+at http://<your server>:8111/.
 
 Create a new project named "Evennia" and in it construct a new template called continuous-integration.
 
 ### A Quick Overview
-Templates are fancy objects in TeamCity that allow an administrator to define build steps that are shared between one or more build projects. Assigning a VCS Root (Source Control) is unnecessary at this stage, primarily you'll be worrying about the build steps and your default parameters (both visible on the tabs to the left.)
+Templates are fancy objects in TeamCity that allow an administrator to define build steps that are
+shared between one or more build projects. Assigning a VCS Root (Source Control) is unnecessary at
+this stage, primarily you'll be worrying about the build steps and your default parameters (both
+visible on the tabs to the left.)
 
 ### Template Setup
-In this template, you'll be outlining the steps necessary to build your specific game. (A number of sample scripts are provided under this section below!) Click Build Steps and prepare your general flow. For this example, we will be doing a few basic example steps:
+
+In this template, you'll be outlining the steps necessary to build your specific game. (A number of
+sample scripts are provided under this section below!) Click Build Steps and prepare your general
+flow. For this example, we will be doing a few basic example steps:
+
 * Transforming the Settings.py file
-  * We do this to update ports or other information that make your production environment unique from your development environment.
+  * We do this to update ports or other information that make your production environment unique
+    from your development environment.
 * Making migrations and migrating the game database.
 * Publishing the game files.
 * Reloading the server.
@@ -42,7 +58,8 @@ For each step we'll being use the "Command Line Runner" (a fancy name for a shel
 
 * Create a build step with the name: Transform Configuration
 * For the script add:    
-    ````bash
+
+    ```bash
     #!/bin/bash
     # Replaces the game configuration with one 
     # appropriate for this deployment.
@@ -75,14 +92,18 @@ For each step we'll being use the "Command Line Runner" (a fancy name for a shel
     echo "user = %mysql.user%" >> "$MYCONF"
     echo "password = %mysql.pass%" >> "$MYCONF"
     echo "default-character-set = utf8" >> "$MYCONF"
-    ````
+    ```
 
-If you look at the parameters side of the page after saving this script, you'll notice that some new parameters have been populated for you. This is because we've included new teamcity configuration parameters that are populated when the build itself is ran. When creating projects that inherit this template, we'll be able to fill in or override those parameters for project-specific configuration.
+If you look at the parameters side of the page after saving this script, you'll notice that some new
+parameters have been populated for you. This is because we've included new teamcity configuration
+parameters that are populated when the build itself is ran. When creating projects that inherit this
+template, we'll be able to fill in or override those parameters for project-specific configuration.
 
 * Go ahead and create another build step called "Make Database Migration"
   * If you're using SQLLite on your game, it will be prudent to change working directory on this step to: %game.dir%
 * In this script include:
-    ````bash
+
+    ```bash
     #!/bin/bash
     # Update the DB migration
     
@@ -97,11 +118,11 @@ If you look at the parameters side of the page after saving this script, you'll 
     fi
     
     evennia makemigrations
-    ````
+    ```
 
 * Create yet another build step, this time named: "Execute Database Migration":
   * If you're using SQLLite on your game, it will be prudent to change working directory on this step to: %game.dir%
-    ````bash
+    ```bash
     #!/bin/bash
     # Apply the database migration.
     
@@ -116,12 +137,16 @@ If you look at the parameters side of the page after saving this script, you'll 
     fi
     
     evennia migrate
-    ````
 
-Our next build step is where we actually publish our build. Up until now, all work on game has been done in a 'work' directory on TeamCity's build agent. From that directory we will now copy our files to where our game actually exists on the local server.
+    ```
+
+Our next build step is where we actually publish our build. Up until now, all work on game has been
+done in a 'work' directory on TeamCity's build agent. From that directory we will now copy our files
+to where our game actually exists on the local server.
+
 * Create a new build step called "Publish Build":
   * If you're using SQLLite on your game, be sure to order this step ABOVE the Database Migration steps. The build order will matter!
-    ````bash
+    ```bash
     #!/bin/bash
     # Publishes the build to the proper build directory.
     
@@ -135,12 +160,14 @@ Our next build step is where we actually publish our build. Up until now, all wo
     # Copy all the files.
     cp -ruv %teamcity.build.checkoutDir%/* "$DIRECTORY"
     chmod -R 775 "$DIRECTORY"
-    ````
+
+    ```
 
 Finally the last script will reload our game for us.
+
 * Create a new script called "Reload Game":
   * The working directory on this build step will be: %game.dir%
-    ````bash
+    ```bash
     #!/bin/bash
     # Apply the database migration.
     
@@ -160,11 +187,13 @@ Finally the last script will reload our game for us.
       # Control will enter here if the game is running.
       evennia reload
     fi
-    ````
+    ```
 
-Now the template is ready for use! It would be useful this time to revisit the parameters page and set the pyenv parameter to the directory where your pyenv exists: IE "/srv/mush/pyenv".
+Now the template is ready for use! It would be useful this time to revisit the parameters page and
+set the pyenv parameter to the directory where your pyenv exists: IE "/srv/mush/pyenv".
 
 ### Creating the Project
+
 Now it's time for the last few steps to set up a CI environment.
 
 * Return to the Evennia Project overview/administration page. 
@@ -176,4 +205,6 @@ Now it's time for the last few steps to set up a CI environment.
 * Go to the parameters page and fill in the undefined parameters for your specific configuration.
 * If you wish for the CI to run every time a commit is made, go to the VCS triggers and add one for "On Every Commit".
 
-And you're done! At this point, you can return to the project overview page and queue a new build for your game. If everything was set up correctly, the build will complete successfully. Additional build steps could be added or removed at this point, adding some features like Unit Testing or more!
+And you're done! At this point, you can return to the project overview page and queue a new build
+for your game. If everything was set up correctly, the build will complete successfully. Additional
+build steps could be added or removed at this point, adding some features like Unit Testing or more!
