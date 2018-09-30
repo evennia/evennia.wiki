@@ -1,38 +1,55 @@
 [](Debugging-code-with-pdb)
 
-If you've ever created an error in your game, in a command, a typeclass, or some other parts of your code, and if you couldn't understand the error without adding an incredible quantity of `print` statements, debugging will earn you considerable time.  Debugging is a process in which you ask the running program to stop at one point and explain you, in details, what it does, in order to understand why an error occurs.  This tutorial is dedicated to `pdb`, [the Python debugger](https://docs.python.org/2/library/pdb.html) available out-of-the-box, no matter what platform your game runs on.  There's no need to install a fancy IDE to run a good debugger.  `pdb` works with Evennia code, with a few little quirks to keep in mind.
+Sometimes, an error is not trivial to resolve. A few simple `print` statements is not enough to find
+the cause of the issue. Running a *debugger* can then be very helpful and save a lot of time. Debugging
+means running Evennia under control of a special *debugger* program. This allows you to stop the 
+action at a given point, view the current state and step forward through the program to see how its
+logic works. 
 
-## Evennia and pdb
+Evennia supports one of two different debuggers; 
 
-Being [the Python debugger](https://docs.python.org/2/library/pdb.html) available in the standard library, `pdb` works on most projects using Python without problem.  Evennia is no exception.  There are actually two steps to use the debugger in your game (the next step is detailed in the rest of the documentation, since it's the most important one):
+- [Pdb](https://docs.python.org/2/library/pdb.html) is a part of the Python distribution and
+  available out-of-the-box.
+- [PuDB](https://pypi.org/project/pudb/) is a third-party debugger that has a slightly more
+  'graphical', curses-based user interface than pdb. It is installed with `pip install pudb`.
 
-1. Run Evennia in interactive mode (with the `-i` option).  This is a requirement, because `pdb` will try to dialogue with you, the developer, using a prompt not unlike the one you can see in the Python interpreter.  So you need to start Evennia and have Evennia's input directly linked (to your keyboard, in this case):
-   ```evennia start -i```
-2. Choose a breaking point: if you have an error in your code, you'll need to decide at which point you want to start "debugging" and see what happens.  You don't want to watch every single line being executed starting with Evennia's start, not very often anyway.
 
-> DO NOT INSTALL pdb.  It is part of the Python standard library, and as such, you don't need to run `pip` or anything.  To be sure it's there, you can open your Python terminal and type `import pdb`.
+## Debugging Evennia
 
-## A simple line to begin debugging
+To run Evennia with the debugger, follow these steps:
 
-When you get an error and a nice, clean traceback, that will give you some information regarding where the error occurs.  If not, the error itself could help.  You know, for instance, that you have added a command but whenever it runs, it crashes.  Put the following line to start debugging just before the part that, in your opinion, generates an error:
+1. Find the point in the code where you want to have more insight. Add the following line at that
+   point.
+    ```python
+    from evennia import set_trace;set_trace()
+    ```
+2. (Re-)start Evennia in interactive (foreground) mode with `evennia istart`. This is important -
+   without this step the debugger will not start correctly - it will start in this interactive
+   terminal.
+3. Perform the steps that will trigger the line where you added the `set_trace()` call. The debugger
+   will start in the terminal from which Evennia was interactively started.
+
+The `evennia.set_trace` function takes the following arguments: 
+
 
 ```python
-import sys, pdb;dbg = pdb.Pdb(stdout=sys.__stdout__);dbg.set_trace()
+    evennia.set_trace(debugger='auto', term_size=(140, 40))
 ```
 
-The advantage of having everything on a single line is that it's easy to insert when you need it, and easy to remove when you don't need it anymore.  If you're curious, you can read the following paragraph explaining what this line does, but you don't have to, and can skip it to see its result.
+Here, `debugger` is one of `pdb`, `pudb` or `auto`. If `auto`, use `pudb` if available, otherwise
+use `pdb`. The `term_size` tuple sets the viewport size for `pudb` only (it's ignored by `pdb`). 
 
-1. We first import `pdb` and `sys`.  `pdb` is the debugger itself, `sys` is one of the way to reach the system with Python.
-2. We create a debugger instance, named `dbg`.  That's where the steps might differ from another tutorial.  The reason for doing it this way is that we have to create a debugger that will use standard output.  If you don't create the debugger and use `pdb.set_trace()` directly, the `pdb` outputs will be displayed like lines in logs, including the prompt, which doesn't make debugging as easy.
-3. We then use the `set_trace()` method on the debugger, which is one of several ways to set a breaking point at this very line and ask the debugger to show us what will happen afterward.
 
-## A simple example
+## A simple example using pdb
 
-The debugger could be useful in different cases, but to begin with, let's see it working in a command.  You can type or learn from the following simple "test" command:
+The debugger is useful in different cases, but to begin with, let's see it working in a command.
+Add the following test command (which has a range of deliberate errors) and also add it to your
+default cmdset. Then restart Evennia in interactive mode with `evennia istart`. 
+
 
 ```python
-# In commands/command.py
-# ...
+# In file commands/command.py
+
 
 class CmdTest(Command):
 
@@ -47,25 +64,26 @@ class CmdTest(Command):
     key = "test"
 
     def func(self):
-        import sys, pdb;dbg = pdb.Pdb(stdout=sys.__stdout__);dbg.set_trace()
+	from evennia import set_trace; set_trace()   # <--- start of debugger
         obj = self.search(self.args)
         self.msg("You've found {}.".format(obj.get_display_name()))
+
 ```
 
-There are purposefully some errors in this command.  You can add it, however, to your character command set.
-
-If you type `test` in your game, everything will freeze.  You won't get any feedback from the game, and you won't be able to enter any command (nor anyone else).  It's because the debugger has started in your console, and you will find it here.
+If you type `test` in your game, everything will freeze.  You won't get any feedback from the game,
+and you won't be able to enter any command (nor anyone else).  It's because the debugger has started
+in your console, and you will find it here. Below is an example with `pdb`.
 
 ```
 ...
 > .../mygame/commands/command.py(79)func()
 -> obj = self.search(self.args)
 (Pdb)
+
 ```
 
-`pdb` welcomes you to debugging in a pleasant way by reminding you where it has stopped execution, what line is about to be executed (in our case, ```obj = self.search(self.args)```), and ask what you would like to do.  What you would like to do, obviously, is understand the error through examining the code, and `pdb` gives you several commands to do so.
-
-## pdb's main commands
+`pdb` notes where it has stopped execution and, what line is about to be executed (in our case, `obj
+= self.search(self.args)`), and ask what you would like to do. 
 
 ### Listing surrounding lines of code
 
@@ -85,13 +103,18 @@ ce()
 (Pdb) 
 ```
 
-Okay, this didn't do anything spectacular, but when you become more confident with `pdb` and find yourself in lots of different files, you sometimes need to see what's around in code.  Notice that there is a little arrow (`->`) before the line that is about to be executed.
+Okay, this didn't do anything spectacular, but when you become more confident with `pdb` and find
+yourself in lots of different files, you sometimes need to see what's around in code.  Notice that
+there is a little arrow (`->`) before the line that is about to be executed.
 
-This is important: **about to be**, not **has just been**.  You need to tell `pdb` to go on (we'll soon see how).
+This is important: **about to be**, not **has just been**.  You need to tell `pdb` to go on (we'll
+soon see how).
 
 ### Examining variables
 
-`pdb` allows you to examine variables (or really, to run any Python instruction).  It is very useful to know the values of variables at a specific line.  To see a variable, just type its name (as if you were in the Python interpreter, which is not exactly wrong):
+`pdb` allows you to examine variables (or really, to run any Python instruction).  It is very useful
+to know the values of variables at a specific line.  To see a variable, just type its name (as if
+you were in the Python interpreter:
 
 ```
 (Pdb) self
@@ -113,13 +136,15 @@ If you try to see the variable `obj`, you'll get an error:
 
 That figures, since at this point, we haven't created the variable yet.
 
-> Examining variable in this way is quite powerful.  You can even run Python code and keep on executing, which can help to check that your fix is actually working when you have identified an error.  If you have variable names that will conflict with `pdb` commands (like a `list` variable), you can prefix your variable with `!`, to tell `pdb` that what follows is Python code.
+> Examining variable in this way is quite powerful.  You can even run Python code and keep on
+> executing, which can help to check that your fix is actually working when you have identified an
+> error.  If you have variable names that will conflict with `pdb` commands (like a `list`
+> variable), you can prefix your variable with `!`, to tell `pdb` that what follows is Python code.
 
 ### Executing the current line
 
-It's time we asked `pdb` to execute the current line, don't you think?
-
-To do so, use the `next` command.  You can shorten it by just typing `n`:
+It's time we asked `pdb` to execute the current line. To do so, use the `next` command.  You can
+shorten it by just typing `n`:
 
 ```
 (Pdb) n
@@ -129,7 +154,9 @@ AttributeError: "'CmdTest' object has no attribute 'search'"
 (Pdb)
 ```
 
-Hu ho, an error already?  `pdb` is complaining that you try to call the `search` method on a command... whether there's no `search` method on commands.  The character executing the command is in `self.caller`, so we might change our line:
+`Pdb` is complaining that you try to call the `search` method on a command... whether there's no
+`search` method on commands.  The character executing the command is in `self.caller`, so we might
+change our line:
 
 ```python
 obj = self.caller.search(self.args)
@@ -137,24 +164,28 @@ obj = self.caller.search(self.args)
 
 ### Letting the program run
 
-`pdb` is waiting to execute the same instruction... it provoked an error but it's ready to try again, just in case.  We have fixed it in theory, but we need to reload, so we need to enter a command.  To tell `pdb` to terminate and keep on running the program, use the `continue` (or `c`) command:
+`pdb` is waiting to execute the same instruction... it provoked an error but it's ready to try
+again, just in case.  We have fixed it in theory, but we need to reload, so we need to enter a
+command.  To tell `pdb` to terminate and keep on running the program, use the `continue` (or `c`)
+command:
 
 ```
 (Pdb) c
 ...
 ```
 
-You see an error being caught, that's the error we have fixed... or hope to have.  Let's reload the game and try again.
-
-After `@reload`, and entering the `test` command without parameters, you will be again frozen in place, and the debugger will again open in the console.
+You see an error being caught, that's the error we have fixed... or hope to have.  Let's reload the
+game and try again. You need to run `evennia istart` again and then run `test` to get into the
+command again. 
 
 ```
 > .../mygame/commands/command.py(79)func()
 -> obj = self.caller.search(self.args)
 (Pdb)
+
 ```
 
-All right, `pdb` is about to run the right line (at least we hope it will work).  So let's go ahead:
+`pdb` is about to run the line again.
 
 ```
 (Pdb) n
@@ -172,16 +203,19 @@ None
 (Pdb)
 ```
 
-Hu?! Well yeah, we have entered the `test` command without parameter, so no object could be found in the search ( `self.args` is an empty string).
+We have entered the `test` command without parameter, so no object could be found in the search (
+`self.args` is an empty string).
 
-Let's allow the command to continue and try to use an object name as parameter (although, we should fix that bug too, it would be better):
+Let's allow the command to continue and try to use an object name as parameter (although, we should
+fix that bug too, it would be better):
 
 ```
 (Pdb) c
 ...
 ```
 
-Notice that you'll have an error in the game this time.  Let's try with a valid parameter.  I have another character, `barkeep`, in this room:
+Notice that you'll have an error in the game this time.  Let's try with a valid parameter.  I have
+another character, `barkeep`, in this room:
 
 ```test barkeep```
 
@@ -210,7 +244,8 @@ TypeError: 'get_display_name() takes exactly 2 arguments (1 given)'
 (Pdb)
 ```
 
-I'll let you fix this error, reload and run the debugger again.  Nothing better than some experimenting!
+As an exercise, fix this error, reload and run the debugger again.  Nothing better than some
+experimenting!
 
 Your debugging will often follow the same strategy:
 
@@ -222,23 +257,28 @@ Your debugging will often follow the same strategy:
 
 ### Stepping through a function
 
-`n` is useful, but it will avoid stepping inside of functions if it can.  But most of the time, when we have an error we don't understand, it's because we use functions or methods in a way that wasn't intended by the developer of the API.  Perhaps using wrong arguments, or calling the function in a situation that would cause a bug.  When we have a line in the debugger that calls a function or method, we can "step" to examine it further.  For instance, in the previous example, when `pdb` was about to execute `obj = self.caller.search(self.args)`, we may want to see what happens inside of the `search` method.
+`n` is useful, but it will avoid stepping inside of functions if it can.  But most of the time, when
+we have an error we don't understand, it's because we use functions or methods in a way that wasn't
+intended by the developer of the API.  Perhaps using wrong arguments, or calling the function in a
+situation that would cause a bug.  When we have a line in the debugger that calls a function or
+method, we can "step" to examine it further.  For instance, in the previous example, when `pdb` was
+about to execute `obj = self.caller.search(self.args)`, we may want to see what happens inside of
+the `search` method.
 
-To do so, use the `step` (or `s`) command.  This command will show you the definition of the function/method and you can then use `n` as before to see it line-by-line.  In our little example, stepping through a function or method isn't that useful, but when you have an impressive set of commands, functions and so on, it might really be handy to examine some feature and make sure they operate as planned.
+To do so, use the `step` (or `s`) command.  This command will show you the definition of the
+function/method and you can then use `n` as before to see it line-by-line.  In our little example,
+stepping through a function or method isn't that useful, but when you have an impressive set of
+commands, functions and so on, it might really be handy to examine some feature and make sure they
+operate as planned.
 
-## Cheat-sheet of pdb commands
+## Cheat-sheet of pdb/pudb commands
 
-If you already know `pdb` and just need the relevant information, here it is:
+PuDB and Pdb share the same commands. The only real difference is how it's presented. The `look`
+command is not needed much in `pudb` since it displays the code directly in its user interface.
 
-1. Remember to use Evennia in interactive mode (with the `-i` option).
-2. To set a breaking point at this line and run the debugger, use the following line:
-   ```import sys, pdb;dbg = pdb.Pdb(stdout=sys.__stdout__);dbg.set_trace()```
-
-Here are the main `pdb` commands you will need:
-
-| Pdb command | To do what |
+| Pdb/PuDB command | To do what |
 | ----------- | ---------- |
-| list (or l) | List the lines around the point of execution. |
+| list (or l) | List the lines around the point of execution (not needed for `pudb`, it will show this directly). |
 | print (or p) | Display one or several variables. |
 | `!` | Run Python code (using a `!` is often optional). |
 | continue (or c) | Continue execution and terminate the debugger for this time. |

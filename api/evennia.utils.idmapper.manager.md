@@ -58,7 +58,7 @@ __init__(self)
 
 
 ### SharedMemoryManager.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L16)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L12)]
 
 ```python
 get(self, *args, **kwargs)

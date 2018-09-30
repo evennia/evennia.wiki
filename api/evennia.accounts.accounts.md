@@ -935,7 +935,7 @@ validate_password(cls, password, account=None)
 ```
 
 
- > Checks the given password against the list of Django validators enabled 
+ > Checks the given password against the list of Django validators enabled
  > in the server.conf file.
 
 #### Args:
@@ -944,7 +944,7 @@ validate_password(cls, password, account=None)
 #### Kwargs:
  - **account** (DefaultAccount, optional):  Account object to validate the
   password for. Optional, but Django includes some validators to
-  do things like making sure users aren't setting passwords to the 
+  do things like making sure users aren't setting passwords to the
   same value as their username. If left blank, these user-specific
   checks are skipped.
 
@@ -1684,7 +1684,7 @@ validate_password(cls, password, account=None)
 ```
 
 
- > Checks the given password against the list of Django validators enabled 
+ > Checks the given password against the list of Django validators enabled
  > in the server.conf file.
 
 #### Args:
@@ -1693,7 +1693,7 @@ validate_password(cls, password, account=None)
 #### Kwargs:
  - **account** (DefaultAccount, optional):  Account object to validate the
   password for. Optional, but Django includes some validators to
-  do things like making sure users aren't setting passwords to the 
+  do things like making sure users aren't setting passwords to the
   same value as their username. If left blank, these user-specific
   checks are skipped.
 
