@@ -42,16 +42,18 @@ In Evennia there are three types of objects that may call the command.  It is im
     * `session` - a reference to the [Session](Sessions) object itself. 
     * `sessid` - `sessid.id`, a unique integer identifier of the session.
     * `account` - the [Account](Accounts) object connected to this Session. None if not logged in. 
-* A [Account](Accounts). This only happens if `account.execute_cmd()` was used. No Session information can be obtained in this case. 
+* An [Account](Accounts). This only happens if `account.execute_cmd()` was used. No Session information can be obtained in this case. 
     * `caller` - this is set to the puppeted Object if such an object can be determined (without Session info this can only be determined in `MULTISESSION_MODE=0` or `1`). If no puppet is found, this is equal to `account`.
-    * `session` - `None`
-    * `sessid` - `None`
+    * `session` - `None*` 
+    * `sessid` - `None*`
     * `account` - Set to the Account object.
 * An [Object](Objects). This only happens if `object.execute_cmd()` was used (for example by an NPC). 
     * `caller` - This is set to the calling Object in question.
-    * `session` - `None`
-    * `sessid` - `None`
+    * `session` - `None*`
+    * `sessid` - `None*`
     * `account` - `None`
+
+> `*)`: There is a way to make the Session available also inside tests run directly on Accounts and Objects, and that is to pass it to `execute_cmd` like so: `account.execute_cmd("...", session=<Session>)`. Doing so *will* make the `.session` and `.sessid` properties available in the command. 
 
 ### Properties assigned to the command instance at run-time
 
