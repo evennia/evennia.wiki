@@ -85,7 +85,7 @@ Deprecated as of Evennia 0.8:
 
 The prototype supports values of several different types.
 
-It can be a hard-coded valuei:
+It can be a hard-coded value:
 
 ```python
     {"key": "An ugly goblin", ...}
