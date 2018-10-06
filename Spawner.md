@@ -169,6 +169,8 @@ You can also specify the prototype directly as a valid Python dictionary:
             "weapon": "wooden staff", \
             "health": 20}
 
+> Note: The `@spawn` command is more lenient about the prototype dictionary than shown here. So you can for example skip the `prototype_key` if you are just testing a throw-away prototype. A random hash will be used to please the validation. You could also skip  `prototype_parent/typeclass` - then the typeclass given by `settings.BASE_OBJECT_TYPECLASS` will be used. 
+
 ## Using evennia.utils.spawner()
 
 In code you access the spawner mechanism directly via the call
@@ -184,6 +186,7 @@ matching list of created objects. Example:
     obj1, obj2 = evennia.utils.spawner.spawn({"key": "Obj1", "desc": "A test"},
                                              {"key": "Obj2", "desc": "Another test"})
 ```
+> Hin: Same as when using `@spawn`, when spawning from a one-time prototype dict like this, you can skip otherwise required keys, like `prototype_key` or `typeclass`/`prototype_parent`. Defaults will be used.
 
 Note that no `location` will be set automatically when using `evennia.utils.spawner.spawn()`, you
 have to specify `location` explicitly in the prototype dict.
