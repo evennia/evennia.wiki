@@ -39,19 +39,22 @@ for more information. Below are further details about how prototypes work and ho
 ## The prototype
 
 The prototype dictionary defines all possible database-properties of an Object. It has a fixed set
-of allowed keys:
+of allowed keys. When preparing to store the prototype in the database (or when using the OLC), some 
+of these keys are mandatory. When just passing a one-time prototype-dict to the spawner the system is
+more lenient and will use defaults for keys not explicitly provided. 
 
 ### Prototype keys
 
 All keys starting with `prototype_` are for book keeping.
 
  - `prototype_key` - the 'name' of the prototype. While this can sometimes be skipped (such as when
-    defining a prototype in a module), it's generally best to *always* include this. It is used for
-    book-keeping and storing of the prototype so you can find it later.
+    defining a prototype in a module or feeding a prototype-dict manually to the spawner function), it's good 
+    practice to try to include this. It is used for book-keeping and storing of the prototype so you  
+    can find it later.
  - `prototype_parent` - If given, this should be the `prototype_key` of another prototype stored in
     the system or available in a module. This makes this prototype *inherit* the keys from the
     parent and only override what is needed. Give a tuple `(parent1, parent2, ...)` for multiple
-    left-right inheritance.
+    left-right inheritance. If this is not given, a `typeclass` should usually be defined (below). 
  - `prototype_desc` - this is optional and used when listing the prototype in in-game listings.
  - `protototype_tags` - this is optional and allows for tagging the prototype in order to find it
    easier later.
@@ -62,7 +65,9 @@ All keys starting with `prototype_` are for book keeping.
 The remaining keys determine actual aspects of the objects to spawn from this prototype:
 
  - `key` - the main object identifier. Defaults to "Spawned Object *X*", where *X* is a random integer.
- - `typeclass` - python-path to the typeclass to use, if not set, will use `settings.BASE_OBJECT_TYPECLASS`.
+ - `typeclass` - python-path to the typeclass to use. If not set, the `prototype_parent` should be 
+   defined, with `typeclass` defined somewhere in the parent chain. When creating a one-time prototype
+   dict just for spawning, one could omit this - `settings.BASE_OBJECT_TYPECLASS` will be used instead.
  - `location` - this should be a `#dbref`.
  - `home` - a valid `#dbref`. Defaults to `location` or `settings.DEFAULT_HOME` if location does not exist.
  - `destination` - a valid `#dbref`. Only used by exits.
