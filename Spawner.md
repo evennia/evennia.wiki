@@ -186,7 +186,7 @@ matching list of created objects. Example:
     obj1, obj2 = evennia.utils.spawner.spawn({"key": "Obj1", "desc": "A test"},
                                              {"key": "Obj2", "desc": "Another test"})
 ```
-> Hin: Same as when using `@spawn`, when spawning from a one-time prototype dict like this, you can skip otherwise required keys, like `prototype_key` or `typeclass`/`prototype_parent`. Defaults will be used.
+> Hint: Same as when using `@spawn`, when spawning from a one-time prototype dict like this, you can skip otherwise required keys, like `prototype_key` or `typeclass`/`prototype_parent`. Defaults will be used.
 
 Note that no `location` will be set automatically when using `evennia.utils.spawner.spawn()`, you
 have to specify `location` explicitly in the prototype dict.
