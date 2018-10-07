@@ -6,13 +6,12 @@ means running Evennia under control of a special *debugger* program. This allows
 action at a given point, view the current state and step forward through the program to see how its
 logic works. 
 
-Evennia supports one of two different debuggers; 
+Evennia natively supports these debuggers: 
 
 - [Pdb](https://docs.python.org/2/library/pdb.html) is a part of the Python distribution and
   available out-of-the-box.
 - [PuDB](https://pypi.org/project/pudb/) is a third-party debugger that has a slightly more
   'graphical', curses-based user interface than pdb. It is installed with `pip install pudb`.
-
 
 ## Debugging Evennia
 
