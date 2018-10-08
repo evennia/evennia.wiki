@@ -45,7 +45,7 @@ respective handlers.
 -------------------
 
 ## AliasHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L408)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L411)]
 
 
  > A handler for the Alias Tag type.
@@ -98,7 +98,7 @@ will be created.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L348)]
 
 ```python
-all(self, return_key_and_category=False)
+all(self, return_key_and_category=False, return_objs=False)
 ```
 
 
@@ -107,6 +107,7 @@ all(self, return_key_and_category=False)
 #### Args:
  - **return_key_and_category** (bool, optional):  Return a list of
   tuples `[(key, category), ...]`.
+ - **return_objs** (bool, optional):  Return tag objects.
 
 #### Returns:
  - **tags** (list):  A list of tag keys `[tagkey, tagkey, ...]` or
@@ -114,7 +115,7 @@ all(self, return_key_and_category=False)
   `return_key_and_category` is set.
 
 ### AliasHandler.batch_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L371)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L374)]
 
 ```python
 batch_add(self, *args)
@@ -208,7 +209,7 @@ reset_cache(self)
 -------------------
 
 ## PermissionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L416)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L419)]
 
 
  > A handler for the Permission Tag type.
@@ -261,7 +262,7 @@ will be created.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L348)]
 
 ```python
-all(self, return_key_and_category=False)
+all(self, return_key_and_category=False, return_objs=False)
 ```
 
 
@@ -270,6 +271,7 @@ all(self, return_key_and_category=False)
 #### Args:
  - **return_key_and_category** (bool, optional):  Return a list of
   tuples `[(key, category), ...]`.
+ - **return_objs** (bool, optional):  Return tag objects.
 
 #### Returns:
  - **tags** (list):  A list of tag keys `[tagkey, tagkey, ...]` or
@@ -277,7 +279,7 @@ all(self, return_key_and_category=False)
   `return_key_and_category` is set.
 
 ### PermissionHandler.batch_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L371)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L374)]
 
 ```python
 batch_add(self, *args)
@@ -472,7 +474,7 @@ will be created.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L348)]
 
 ```python
-all(self, return_key_and_category=False)
+all(self, return_key_and_category=False, return_objs=False)
 ```
 
 
@@ -481,6 +483,7 @@ all(self, return_key_and_category=False)
 #### Args:
  - **return_key_and_category** (bool, optional):  Return a list of
   tuples `[(key, category), ...]`.
+ - **return_objs** (bool, optional):  Return tag objects.
 
 #### Returns:
  - **tags** (list):  A list of tag keys `[tagkey, tagkey, ...]` or
@@ -488,7 +491,7 @@ all(self, return_key_and_category=False)
   `return_key_and_category` is set.
 
 ### TagHandler.batch_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L371)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L374)]
 
 ```python
 batch_add(self, *args)

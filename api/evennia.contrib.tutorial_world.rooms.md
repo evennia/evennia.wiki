@@ -408,7 +408,7 @@ func(self)
 -------------------
 
 ## CmdDarkHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L764)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L771)]
 
 
  > Help command for the dark state.
@@ -432,7 +432,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDarkHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L772)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L779)]
 
 ```python
 func(self)
@@ -446,7 +446,7 @@ func(self)
 -------------------
 
 ## CmdDarkNoMatch
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L781)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L788)]
 
 
  > This is a system command. Commands with special keys are used to
@@ -474,7 +474,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDarkNoMatch.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L792)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L799)]
 
 ```python
 func(self)
@@ -829,7 +829,7 @@ func(self)
 -------------------
 
 ## DarkCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L797)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L805)]
 
 
  > Groups the commands of the dark room together.  We also import the
@@ -865,7 +865,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### DarkCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L811)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L819)]
 
 ```python
 at_cmdset_creation(self)
@@ -879,7 +879,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## DarkRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L820)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L830)]
 
 
  > A dark room. This tries to start the DarkState script on all
@@ -1046,7 +1046,7 @@ __init__(self, *args, **kwargs)
 
 
 ### DarkRoom.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L845)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L855)]
 
 ```python
 at_init(self)
@@ -1056,7 +1056,7 @@ at_init(self)
  > Called when room is first recached (such as after a reload)
 
 ### DarkRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L835)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L845)]
 
 ```python
 at_object_creation(self)
@@ -1066,7 +1066,7 @@ at_object_creation(self)
  > Called when object is first created.
 
 ### DarkRoom.at_object_leave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L909)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L919)]
 
 ```python
 at_object_leave(self, obj, target_location)
@@ -1078,7 +1078,7 @@ at_object_leave(self, obj, target_location)
  > teleported away.
 
 ### DarkRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L899)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L909)]
 
 ```python
 at_object_receive(self, obj, source_location)
@@ -1088,7 +1088,7 @@ at_object_receive(self, obj, source_location)
  > Called when an object enters the room.
 
 ### DarkRoom.check_light_state
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L870)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L880)]
 
 ```python
 check_light_state(self, exclude=None)
@@ -1357,7 +1357,7 @@ set_detail(self, detailkey, description)
 -------------------
 
 ## OutroRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1006)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1016)]
 
 
  > Outro room.
@@ -1518,7 +1518,7 @@ __init__(self, *args, **kwargs)
 
 
 ### OutroRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1015)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1025)]
 
 ```python
 at_object_creation(self)
@@ -1528,7 +1528,7 @@ at_object_creation(self)
  > Called when the room is first created.
 
 ### OutroRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1025)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1035)]
 
 ```python
 at_object_receive(self, character, source_location)
@@ -1574,7 +1574,7 @@ set_detail(self, detailkey, description)
 -------------------
 
 ## TeleportRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L937)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L947)]
 
 
  > Teleporter - puzzle room.
@@ -1740,7 +1740,7 @@ __init__(self, *args, **kwargs)
 
 
 ### TeleportRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L951)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L961)]
 
 ```python
 at_object_creation(self)
@@ -1750,7 +1750,7 @@ at_object_creation(self)
  > Called at first creation
 
 ### TeleportRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L964)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L974)]
 
 ```python
 at_object_receive(self, character, source_location)

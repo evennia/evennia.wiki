@@ -156,7 +156,7 @@ _FLAT_API = """
 - [evennia.gametime](evennia.utils.gametime) - *server run- and game time ([docs](Coding-Utils#gametime))*
 - [evennia.logger](evennia.utils.logger) - *logging tools*
 - [evennia.ansi](evennia.utils.ansi) - *ansi coloring tools*
-- [evennia.spawn](evennia.utils.spawner#spawn) - *spawn/prototype system ([docs](Spawner))*
+- [evennia.spawn](evennia.prototypes.spawner#spawn) - *spawn/prototype system ([docs](Spawner))*
 - [evennia.lockfuncs](evennia.locks.lockfuncs) - *default lock functions for access control ([docs](Locks))*
 - [evennia.EvMenu](evennia.utils.evmenu#evmenu) - *menu system ([docs](EvMenu))*
 - [evennia.EvTable](evennia.utils.evtable#evtable) - *text table creater*
@@ -192,7 +192,7 @@ from sources. Manual changes will be lost.*
 
 ## The 'flat' API
 
-The [flat API](Evennia API) is a set of shortcuts accessible directly from the `evennia`
+The [flat API](Evennia-API) is a set of shortcuts accessible directly from the `evennia`
 top-level import. They allow easy access to the most commonly used parts of Evennia in one
 flat structure. For a lot more help on usage, see the
 [Developer central](Developer Central) and the [Tutorials](Tutorials).
@@ -669,6 +669,7 @@ def api2md():
                 evennia.web.website,
                 webutils,
                 evennia.typeclasses,
+                evennia.prototypes,
                 evennia.contrib,
                 tutorial_examples,
                 tutorial_world,

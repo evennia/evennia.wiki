@@ -958,7 +958,7 @@ validate_password(cls, password, account=None)
 -------------------
 
 ## DefaultGuest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1062)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1065)]
 
 
  > This class is used for guest logins. Unlike Accounts, Guests and
@@ -1375,7 +1375,7 @@ at_password_change(self, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultGuest.at_post_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1094)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1097)]
 
 ```python
 at_post_disconnect(self, **kwargs)
@@ -1389,7 +1389,7 @@ at_post_disconnect(self, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultGuest.at_post_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1068)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1071)]
 
 ```python
 at_post_login(self, session=None, **kwargs)
@@ -1433,7 +1433,7 @@ at_server_reload(self)
  > to do it.
 
 ### DefaultGuest.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1082)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1085)]
 
 ```python
 at_server_shutdown(self)
