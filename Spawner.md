@@ -199,6 +199,6 @@ have to specify `location` explicitly in the prototype dict.
 If the prototypes you supply are using `parent` keywords, the spawner will look to
 `settings.PROTOTYPE_MODULES` to determine which modules contain parents available to use. You can
 use the `prototype_modules` keyword to change the list of available parent modules only for this
-particular call. Finally, calling `spawn(return_prototypes=True)` will return a dictionary of all
-the available prototypes from all available modules. In this case, no objects will be created or
+particular call. Finally, calling `spawn(return_parents=True)` will return a dictionary of all
+the available parent prototypes from all available modules. In this case, no objects will be created or
 returned - this is meant to be used for compiling help information for an end user.
