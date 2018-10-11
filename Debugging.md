@@ -63,7 +63,7 @@ class CmdTest(Command):
     key = "test"
 
     def func(self):
-	from evennia import set_trace; set_trace()   # <--- start of debugger
+        from evennia import set_trace; set_trace()   # <--- start of debugger
         obj = self.search(self.args)
         self.msg("You've found {}.".format(obj.get_display_name()))
 
