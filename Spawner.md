@@ -196,9 +196,5 @@ matching list of created objects. Example:
 Note that no `location` will be set automatically when using `evennia.utils.spawner.spawn()`, you
 have to specify `location` explicitly in the prototype dict.
 
-If the prototypes you supply are using `parent` keywords, the spawner will look to
-`settings.PROTOTYPE_MODULES` to determine which modules contain parents available to use. You can
-use the `prototype_modules` keyword to change the list of available parent modules only for this
-particular call. Finally, calling `spawn(return_parents=True)` will return a dictionary of all
-the available parent prototypes from all available modules. In this case, no objects will be created or
-returned - this is meant to be used for compiling help information for an end user.
+If the prototypes you supply are using `prototype_parent` keywords, the spawner will read prototypes from modules 
+in `settings.PROTOTYPE_MODULES` as well as those saved to the database to determine the body of available parents. The `spawn` command takes many optional keywords, you can find its definition [in the api docs](https://github.com/evennia/evennia/wiki/evennia.prototypes.spawner#spawn).
