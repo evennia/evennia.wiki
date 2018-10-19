@@ -30,7 +30,7 @@ For the impatient. If you have trouble with a step, you should jump on to the mo
 10. `evennia start` (make sure to make a  superuser when asked)
 Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:4001` or a MUD telnet client to `localhost:4000` (use `127.0.0.1` if your OS does not recognize `localhost`).
 
-We also release [Docker images](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker) based on `master` branch.
+We also release [Docker images](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker) based on `master` and `develop` branches.
 
 ## Requirements
 
