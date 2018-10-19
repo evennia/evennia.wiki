@@ -37,7 +37,7 @@ Will start following the logs of an already running server. When starting Evenni
 
      evennia start -l
 
-> To stop viewing the log files, press `Ctrl-C.
+> To stop viewing the log files, press `Ctrl-C`.
 
 ## Foreground mode
 
