@@ -104,7 +104,7 @@ Next, install Evennia into your active virtualenv. Make sure you are standing at
 pip install -e evennia
 ```
 
-For more info about `pip`, see the [Glossary entry on pip](Glossary#pip) entry. If install failed with any issues, see [Linux Troubleshooting](#linux-troubleshooting).
+For more info about `pip`, see the [Glossary entry on pip](Glossary#pip). If install failed with any issues, see [Linux Troubleshooting](#linux-troubleshooting).
 
 Next we'll start our new game, here called "mygame". This will create yet another new folder where you will be creating your new game:
 
@@ -183,7 +183,7 @@ Next, install Evennia into your active virtualenv. Make sure you are standing at
 pip install -e evennia
 ```
 
-For more info about `pip`, see the [Glossary entry on pip](Glossary#pip) entry. If install failed with any issues, see [Mac Troubleshooting](#mac-troubleshooting).
+For more info about `pip`, see the [Glossary entry on pip](Glossary#pip). If install failed with any issues, see [Mac Troubleshooting](#mac-troubleshooting).
 
 Next we'll start our new game. We'll call it "mygame" here. This creates a new folder where you will be creating your new game:
 
@@ -268,7 +268,7 @@ Next, install Evennia into your active virtualenv. Make sure you are standing at
 ```
 pip install -e evennia
 ```
-For more info about `pip`, see the [Glossary entry on pip](Glossary#pip) entry. If the install failed with any issues, see [Windows Troubleshooting](#windows-troubleshooting). Next we'll start our new game, we'll call it "mygame" here. This creates a new folder where you will be creating your new game:
+For more info about `pip`, see the [Glossary entry on pip](Glossary#pip). If the install failed with any issues, see [Windows Troubleshooting](#windows-troubleshooting). Next we'll start our new game, we'll call it "mygame" here. This creates a new folder where you will be creating your new game:
 
 ```
 evennia --init mygame
