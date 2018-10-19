@@ -2,16 +2,36 @@
 
 This explains common recurring terms seen around the Evennia documentation. It will be expanded as needed. 
 
+- _[admin-site](#admin-site)_ - the Django web page for manipulating the database
+- _[django](#django)_ - web framework Evennia uses for database access and web integration
 - _[git](#git)_ - the version-control system we use
 - _[github](#github)_ - the online hosting of our source code
 - _[pip](#pip)_ - the Python installer
 - _pyenv_ - see _[virtualenv](#virtualenv)_
 - _[repository](#repository)_ - a store of source code + source history
 - _upstream_ - see [github](#github)
+- _[twisted](#twisted)_ - networking engine responsible for Evennia's event loop and communications
 - _[virtualenv](#virtualenv)_ - a Python program and way to make an isolated Python install
 
 
 ---
+
+### _admin-site_
+
+This usually refers to [Django's](#django) *Admin site* or database-administration web page ([link to Django docs](https://docs.djangoproject.com/en/2.1/ref/contrib/admin/)). The admin site is an automatically generated web interface to the database (it can be customized extensively). It's reachable from the `admin` link on the default Evennia website you get with your server. 
+
+### _django_
+
+[Django](https://www.djangoproject.com/) is a professional and very popular Python web framework, similar to Rails for the Ruby language. It is one of Evennia's central library dependencies (the other one is [Twisted](#twisted)).
+
+Evennia uses Django for two main things - to operate on the database in Python and to structure our web site. 
+Through Django, we can work with any supported database (SQlite3, Postgres, MySQL ...) using generic Python instead of database-sensitive SQL: A database table is in Django defined as a Python class (called a *model* in Django's terms). An instance of such a class is then a row in that table. 
+
+There is usually no need to know Django in order to use Evennia - Evennia 'hides' away much of the complexity of Django - for example it further extends the database-model concept with what we refer to as a [typeclass](#typeclass). But should you need the power of Django you can always get it. The most common time for this is when wanting to make a more advanced database query than Evennia's default search functions and utilities allow. One will then need to read about [Django Querysets](https://docs.djangoproject.com/en/2.1/ref/models/querysets/). These are function calls on a special form that lets you build complex queries. They get converted into optimized SQL queries under the hood, suitable for your current database. 
+
+> By the way, Django (and Evennia) does allow you to fall through and send raw SQL if you really want to. So far in Evennia's development no one ever found a need for that though. The Django database abstraction is very, very powerful.
+
+The other aspect where Evennia uses Django is for web integration. This means for example that you specify which Python code to run when a user connects to a given URL with their browser and what to return to them. Django also supply HTML templating (to make dynamic web pages where parts of the HTML is replaced on-the-fly by the value from Python variables). Django also comes with the [admin site](#admin-site), which automatically maps the database into a form accessible from a web browser. 
 
 ### _git_
 
@@ -58,6 +78,10 @@ A _repository_ is a version control/[git](#git) term. It represents a folder con
 > In Git's case, that history is stored in a hidden folder `.git`. If you ever need to look into this folder you already know Git enough to know why. 
 
 The `evennia` folder you download from us with `git clone` is a repository. The code on [GitHub](#github) we refer to the 'online repository' (or the _upstream_ repository). If you put your game dir under version control, that then becomes a repository as well. 
+
+### _twisted_
+
+[Twisted](https://twistedmatrix.com/trac/) is a heavy-duty asynchronous networking engine. It is one of Evennia's two major library dependencies (the other one is [Django](#django)). Twisted is what "runs" Evennia - it handles Evennia's event loop. Twisted also has the building blocks we need to construct network protocols and communicate with the outside world; such as our MUD-custom version of Telnet, Telnet+SSL, SSH, webclient-websockets etc. Twisted also runs our integrated web server, serving the Django-based website for your game. 
 
 ### _virtualenv_
 
