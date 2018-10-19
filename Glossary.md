@@ -88,7 +88,7 @@ The `evennia` folder you download from us with `git clone` is a repository. The 
 The standard [virtualenv](https://virtualenv.pypa.io/en/stable/) program comes with Python. It is used to isolate all Python packages installed/needed for a given Python project into one folder (we call that folder `pyenv` but it could be called anything). A package environment created this way is usually referred to as "a virtualenv". 
 
 Usage: 
-- `virtualenv <name>` - initialize a new virtualenv `<name>` in a new folder `<name>` in the current location. The `<name> we use is `pyenv` in these docs.
+- `virtualenv <name>` - initialize a new virtualenv `<name>` in a new folder `<name>` in the current location. Called `pyenv` in these docs.
 - `virtualenv -p path/to/alternate/python_executable <name>` - create a virtualenv using another Python version than default.
 - `source <folder_name>/bin/activate`(linux/mac) - activate the virtualenv in `<folder_name>`.
 - `<folder_name>\Scripts\activate` (windows) 
@@ -96,13 +96,13 @@ Usage:
 
 A virtualenv is 'activated' only for that one console/terminal. Closing the console/terminal deactivates the virtualenv, same as using `deactivate`. Only one virtualenv can be active at a time in each console/terminal, but it's safe to activate the same virtualenv in multiple windows.
 
-Once activated, all Python packages installed with [pip](#pip) will install to `pyenv` rather than to the computer's global install location (like `/usr/local/bin` or `C:\Program Files`). 
+Once activated, all Python packages installed with [pip](#pip) will install to `pyenv` rather than to the computer's global install location, like `/usr/local/bin` or `C:\Program Files`. It's strongly discouraged though.
 
-> Prolific Python developers often create one virtualenv per project they are working on, to keep the varying installs of needed versions and dependencies cleanly separated from one another. 
+> Note that if you have root/admin access you *could* install Evennia globally just fine, without using a virtualenv. It's strongly discouraged and considered bad practice though. Prolific Python developers rather create one new virtualenv per project they are working on, to keep the varying installs cleanly separated from one another. 
 
-When you execute Python code within this activated virtualenv, *only* those packages installed within will be possible to `import` in your source code. So if you installed a Python package globally on your computer, you'll need to install it again in your virtualenv.
+When you execute Python code within this activated virtualenv, *only* those packages installed within will be possible to `import` from your Python code. So if you installed a Python package globally on your computer, you'll need to install it again in your virtualenv.
 
-> Note that virtualenvs *only* deal with Python programs/packages. Other programs on your computer know and care nothing about if your virtualenv is active or not. 
+> Virtualenvs *only* deal with Python programs/packages. Other programs on your computer couldn't care less if your virtualenv is active or not. So you could use `git` without the virtualenv being active, for example.
 
 When your virtualenv is active you should see your console/terminal prompt change to 
 
@@ -110,8 +110,6 @@ When your virtualenv is active you should see your console/terminal prompt chang
 
 ... or whatever name you gave the virtualenv when you initialized it. 
 
-> We sometimes sloppily refer to an activated virtualenv as being "in" the virtualenv. Note however that you never have to actually `cd` into the `pyenv` folder. You can activate it from anywhere and will still be considered "in" the virtualenv wherever you go, until you `deactivate` or close the terminal. 
+> We sometimes say that we are "in" the virtualenv when it's active. But just to be clear - you never have to actually `cd` into the `pyenv` folder. You can activate it from anywhere and will still be considered "in" the virtualenv wherever you go until you `deactivate` or close the console/terminal. 
 
-So, when do I need to have an activated virtualenv? As a simple rule, it needs to be activated *whenever you want to use the `evennia` command* in any capacity. If you get an error to the effect of "the command 'evennia' is not available", the problem is likely because you opened a new console/terminal and forgot to activate the virtualenv there. Simply put, if the virtualenv is not active, none of the Python packages/programs you installed in it will be available. 
-
-> To be clear, [git](#git) is not a Python program. It is installed globally on your computer and you don't need to activate any virtualenv to use the `git` command to update code etc. That said, activating your virtualenv, even when not really needed, is harmless. 
+So, when do I *need* to activate my virtualenv? If the virtualenv is not active, none of the Python packages/programs you installed in it will be available to you. So at a minimum, *it needs to be activated whenever you want to use the `evennia` command* for any reason. If you get an error saying something like "the command 'evennia' is not available" it's probably because your virtualenv is not active yet.
