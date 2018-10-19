@@ -12,6 +12,7 @@ This will help you download, install and start Evennia for the first time.
 - [Running in Docker](https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker)
 - [Where to Go Next](#where-to-go-next)
 - [Troubleshooting](#troubleshooting)
+- [Glossary of terms](Glossary)
 
 ## Quick Start
 
