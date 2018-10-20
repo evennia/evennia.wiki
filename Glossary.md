@@ -43,7 +43,7 @@ Evennia's source code + its source history is jointly called a [repository](#rep
 
 Git allows multiple users from around the world to efficiently collaborate on Evennia's code: People can make local commits on their cloned code. The commits they do can then be uploaded to GitHub and reviewed by the Evennia lead devs - and if the changes look ok they can be safely *merged* into the central Evennia code - and everyone can *pull* those changes to update their local copies. 
 
-Developers using Evennia often uses Git on their own games in the same way - to track their changes and to help collaboration. This can be done completely independently of Evennia's Git usage. 
+Developers using Evennia often uses Git on their own games in the same way - to track their changes and to help collaboration with team mates. This is done completely independently of Evennia's Git usage. 
 
 Common usage (for non-Evennia developers): 
 - `git clone <github-url>` - clone an online repository to your computer. This is what you do when you 'download' Evennia. You only need to do this once. 
@@ -75,9 +75,9 @@ For development, `pip` is usually used together with [virtualenv](#virtualenv) t
 
 A _repository_ is a version control/[git](#git) term. It represents a folder containing source code plus its versioning history. 
 
-> In Git's case, that history is stored in a hidden folder `.git`. If you ever need to look into this folder you already know Git enough to know why. 
+> In Git's case, that history is stored in a hidden folder `.git`. If you ever feel the need to look into this folder you probably already know enough Git to know why. 
 
-The `evennia` folder you download from us with `git clone` is a repository. The code on [GitHub](#github) we refer to the 'online repository' (or the _upstream_ repository). If you put your game dir under version control, that then becomes a repository as well. 
+The `evennia` folder you download from us with `git clone` is a repository. The code on [GitHub](#github) is often referred to as the 'online repository' (or the _upstream_ repository). If you put your game dir under version control, that of course becomes a repository as well. 
 
 ### _twisted_
 
