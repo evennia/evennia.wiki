@@ -85,7 +85,7 @@ The `evennia` folder you download from us with `git clone` is a repository. The 
 
 ### _virtualenv_
 
-The standard [virtualenv](https://virtualenv.pypa.io/en/stable/) program comes with Python. It is used to isolate all Python packages installed/needed for a given Python project into one folder (we call that folder `pyenv` but it could be called anything). A package environment created this way is usually referred to as "a virtualenv". 
+The standard [virtualenv](https://virtualenv.pypa.io/en/stable/) program comes with Python. It is used to isolate all Python packages needed by a given Python project into one folder (we call that folder `pyenv` but it could be called anything). A package environment created this way is usually referred to as "a virtualenv". 
 
 Usage: 
 - `virtualenv <name>` - initialize a new virtualenv `<name>` in a new folder `<name>` in the current location. Called `pyenv` in these docs.
@@ -96,9 +96,9 @@ Usage:
 
 A virtualenv is 'activated' only for that one console/terminal. Closing the console/terminal deactivates the virtualenv, same as using `deactivate`. Only one virtualenv can be active at a time in each console/terminal, but it's safe to activate the same virtualenv in multiple windows.
 
-Once activated, all Python packages installed with [pip](#pip) will install to `pyenv` rather than to the computer's global install location, like `/usr/local/bin` or `C:\Program Files`. It's strongly discouraged though.
+Once activated, all Python packages now installed with [pip](#pip) will install to `pyenv` rather than to a global location like `/usr/local/bin` or `C:\Program Files`.
 
-> Note that if you have root/admin access you *could* install Evennia globally just fine, without using a virtualenv. It's strongly discouraged and considered bad practice though. Prolific Python developers rather create one new virtualenv per project they are working on, to keep the varying installs cleanly separated from one another. 
+> Note that if you have root/admin access you *could* install Evennia globally just fine, without using a virtualenv. It's strongly discouraged and considered bad practice though. Experienced Python developers tend to rather create one new virtualenv per project they are working on, to keep the varying installs cleanly separated from one another. 
 
 When you execute Python code within this activated virtualenv, *only* those packages installed within will be possible to `import` from your Python code. So if you installed a Python package globally on your computer, you'll need to install it again in your virtualenv.
 
