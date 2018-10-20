@@ -2,23 +2,44 @@
 
 This explains common recurring terms used in the Evennia docs. It will be expanded as needed. 
 
+- _[account](#account)_ - the player account 
 - _[admin-site](#admin-site)_ - the Django web page for manipulating the database
+- _[character](#character)_ - the player's avatar in the game
 - _[django](#django)_ - web framework Evennia uses for database access and web integration
+- _[core](#core)_ - a term used for the code distributed with Evennia proper
 - _[git](#git)_ - the version-control system we use
 - _[github](#github)_ - the online hosting of our source code
+- _[object](#object)_ - the difference between `object` and `Object` ...
 - _[pip](#pip)_ - the Python installer
 - _pyenv_ - see _[virtualenv](#virtualenv)_
 - _[repository](#repository)_ - a store of source code + source history
 - _[twisted](#twisted)_ - networking engine responsible for Evennia's event loop and communications
+- _typeclass(#typeclass)_ - Evennia's database-connected Python class
 - _upstream_ - see [github](#github)
 - _[virtualenv](#virtualenv)_ - a Python program and way to make an isolated Python install
 
 
 ---
 
+### _account_
+
+The term 'account' refers to the [player's](#player) unique account on the game. It is represented by the `Account` [typeclass](#typeclass) and holds things like email, password, configuration etc. 
+
+When a player connects to the game, they connect to their account. The account has *no* representation in the game world. Through their Account they can instead choose to [puppet](#puppet) one (or more, depending on game mode) [Characters](#character) in the game. 
+
+In the default [multisession mode](https://github.com/evennia/evennia/wiki/Sessions#multisession-mode) of Evennia, you immediately start puppeting a Character with the same name as your Account when you log in - mimicking how older servers used to work. 
+
 ### _admin-site_
 
 This usually refers to [Django's](#django) *Admin site* or database-administration web page ([link to Django docs](https://docs.djangoproject.com/en/2.1/ref/contrib/admin/)). The admin site is an automatically generated web interface to the database (it can be customized extensively). It's reachable from the `admin` link on the default Evennia website you get with your server. 
+
+### _channel_
+
+A _Channel_ refers to an in-game communication channel. It's an entity that people subscribe to and which re-distributes messages between all subscribers. Such subscribers default to being [Accounts](#account), for out-of-game communication but could also be [Objects (usually Characters)](#character) if one wanted to adopt Channels for things like in-game walkie-talkies or phone systems. It is represented by the `Channel` typeclass. [You can read more about the comm system here](Communications#channels).
+
+### _character_
+
+The _Character_ is the term we use for the default avatar being [puppeted](#puppet) by the [account](#account) in the game world. It is represented by the `Character` typeclass (which is a child of [Object](#object)). Many developers use children of this class to represent monsters and other NPCs. You can [read more about it here](https://github.com/evennia/evennia/wiki/Objects#subclasses-of-object).
 
 ### _django_
 
@@ -31,6 +52,12 @@ There is usually no need to know the details of Django's database handling in or
 > By the way, Django (and Evennia) does allow you to fall through and send raw SQL if you really want to. It's highly unlikely to be needed though; the Django database abstraction is very, very powerful.
 
 The other aspect where Evennia uses Django is for web integration. On one end Django gives an infrastructure for wiring Python functions (called *views*) to URLs: the view/function is called when a user goes that URL in their browser, enters data into a form etc. The return is the web page to show. Django also offers templating with features such as being able to add special markers in HTML where it will insert the values of Python variables on the fly (like showing the current player count on the web page). [Here is one of our tutorials on wiring up such a web page](https://github.com/evennia/evennia/wiki/Add-a-simple-new-web-page). Django also comes with the [admin site](#admin-site), which automatically maps the database into a form accessible from a web browser. 
+
+### _core_
+
+This term is sometimes used to represent the main Evennia library code suite, *excluding* its [contrib](#contrib) directory. It can sometimes come up in code reviews, such as
+
+> Evennia is game-agnostic but this feature is for a particular game genre. So it does not belong in core. Better make it a contrib. 
 
 ### _git_
 
@@ -56,6 +83,12 @@ Common usage (for non-Evennia developers):
 
 GitHub is a business, offering free hosting to Open-source projects like Evennia. Despite the similarity in name, don't confuse GitHub the website with [Git](#git), the versioning system. Github hosts Git [repositories](#repository) online and helps with collaboration and infrastructure. Git itself is a separate project.
 
+### _object_
+
+In general Python (and other [object-oriented languages](https://en.wikipedia.org/wiki/Object-oriented_programming)), an `object` is what we call the instance of a *class*. But one of Evennia's core [typeclasses](#typeclasss) is also called "Object". To separate these in the docs we try to use `object` to refer to the general term and capitalized `Object` when we refer to the typeclass. 
+
+The `Object` is a typeclass that represents all *in-game* entities, including [Characters](#character), rooms, trees, weapons etc. [Read more about Objects here](https://github.com/evennia/evennia/wiki/Objects). 
+
 ### _pip_
 
 _[pip](https://pypi.org/project/pip/)_ comes with Python and is the main tool for installing third-party Python packages from the web. Once a python package is installed you can do `import <packagename>` in your Python code.
@@ -70,6 +103,10 @@ Common usage:
 
 For development, `pip` is usually used together with [virtualenv](#virtualenv) to install all packages and dependencies needed for a project in one, isolated location on the hard drive. 
 
+### _puppet_
+
+An [account](#account) can take control and "play as" any [Object](#object). When doing so, we call this _puppeting_, (like [puppeteering](https://en.wikipedia.org/wiki/Puppeteer)). Normally the entity being puppeted is of the [Character](#character) subclass but it does not have to be. 
+
 ### _repository_
 
 A _repository_ is a version control/[git](#git) term. It represents a folder containing source code plus its versioning history. 
@@ -77,6 +114,18 @@ A _repository_ is a version control/[git](#git) term. It represents a folder con
 > In Git's case, that history is stored in a hidden folder `.git`. If you ever feel the need to look into this folder you probably already know enough Git to know why. 
 
 The `evennia` folder you download from us with `git clone` is a repository. The code on [GitHub](#github) is often referred to as the 'online repository' (or the _upstream_ repository). If you put your game dir under version control, that of course becomes a repository as well. 
+
+### _script_
+
+When we refer to _Scripts_, we generally refer to the `Script` [typeclass](typeclass). Scripts are the mavericks of Evennia - they are like [Objects](#object) but without any in-game existence. They are useful as custom places to store data but also as building blocks in persistent game systems. Since the can be initialized with timing capabilities they can also be used for long-time persistent time keeping (for fast updates other types of timers may be better though). [Read more about Scripts here](Scripts)
+
+### _typeclass_
+
+The [typeclass](Typeclasses) is an Evennia-specific term. A typeclass allows developers to work with database-persistent objects as if they were normal Python objects. It makes use of specific [Django](#django) features to link a Python class to a database table. Sometimes we refer to such code entities as _being typeclassed_. 
+
+Evennia's main typeclasses are [Account](#account), [Object](#object), [Script](#script) and [Channel](#channel).  Children of the base class (such as [Character](#character)) will use the same database table as the parent, but can have vastly different Python capabilities (and persistent features through [Attributes](#attributes) and [Tags](#tags). A typeclass can be coded and treated pretty much like any other Python class except it must inherit (at any distance) from one of the base typeclasses. Also, creating a new instance of a typeclass will add a new row to the database table to which it is linked. 
+
+The [core](#core) typeclasses in the Evennia library are all named `DefaultAccount`, `DefaultObject` etc. When you initialize your [game dir] you automatically get empty children of these, called `Account`, `Object` etc that you can start working with. 
 
 ### _twisted_
 
