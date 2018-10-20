@@ -9,8 +9,8 @@ This explains common recurring terms used in the Evennia docs. It will be expand
 - _[pip](#pip)_ - the Python installer
 - _pyenv_ - see _[virtualenv](#virtualenv)_
 - _[repository](#repository)_ - a store of source code + source history
-- _upstream_ - see [github](#github)
 - _[twisted](#twisted)_ - networking engine responsible for Evennia's event loop and communications
+- _upstream_ - see [github](#github)
 - _[virtualenv](#virtualenv)_ - a Python program and way to make an isolated Python install
 
 
