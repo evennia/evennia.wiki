@@ -23,6 +23,7 @@ This explains common recurring terms used in the Evennia docs. It will be expand
 - _[twisted](#twisted)_ - networking engine responsible for Evennia's event loop and communications
 - _[typeclass](#typeclass)_ - Evennia's database-connected Python class
 - _upstream_ - see _[github](#github)_
+- _[session](#session)_ - represents one client connection
 - _[virtualenv](#virtualenv)_ - a Python program and way to make an isolated Python install
 
 
@@ -159,6 +160,12 @@ The [core](#core) typeclasses in the Evennia library are all named `DefaultAccou
 ### _twisted_
 
 [Twisted](https://twistedmatrix.com/trac/) is a heavy-duty asynchronous networking engine. It is one of Evennia's two major library dependencies (the other one is [Django](#django)). Twisted is what "runs" Evennia - it handles Evennia's event loop. Twisted also has the building blocks we need to construct network protocols and communicate with the outside world; such as our MUD-custom version of Telnet, Telnet+SSL, SSH, webclient-websockets etc. Twisted also runs our integrated web server, serving the Django-based website for your game. 
+
+### _session_
+
+A [Session](Sessions) is a Python object representing a single client connection to the server. A given human player could connect to the game from different clients and each would get a Session (even if you did not allow them to actually log in and get access to an [account](#account)). 
+
+Sessions are _not_ [typeclassed](#typeclass) and has no database persistence. But since they always exist (also when not logged in), they share some common functionality with typeclasses that can be useful for certain game states.
 
 ### _virtualenv_
 
