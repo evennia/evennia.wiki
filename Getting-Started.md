@@ -143,7 +143,7 @@ The Evennia server is a terminal program. Open the terminal e.g. from *Applicati
 * Fetch virtualenv with `pip install virtualenv`.
 * If you run into issues with installing `Twisted` later you may need to install gcc and the python headers.
 
-After this point you should *not be root*. 
+After this point you should not need `sudo` or any higher privileges to install anything. 
 
 Now create a folder where you want to do all your Evennia development:
 
