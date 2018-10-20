@@ -62,9 +62,9 @@ GitHub is a business, offering free hosting to Open-source projects like Evennia
 _[pip](https://pypi.org/project/pip/)_ comes with Python and is the main tool for installing third-party Python packages from the web. Once a python package is installed you can do `import <packagename>` in your Python code.
 
 Common usage:
-- `pip install <package-name>` - this will install the given package along with all its dependencies.
-- `pip search <name>` - will search Python's central package repository [PyPi](https://pypi.org/) for a package of that name (no,there is no downloadable `evennia` package at this time - we will probably add one in the future though but we rely on people reading our source code so it's not clear how best to do this). 
-- `pip install --upgrade <package_name> - to upgrade a package you already have to the latest version.
+- `pip install <package-name>` - install the given package along with all its dependencies.
+- `pip search <name>` - search Python's central package repository [PyPi](https://pypi.org/) for a package of that name.
+- `pip install --upgrade <package_name> - upgrade a package you already have to the latest version.
 - `pip install <packagename>==1.5` - install exactly a specific package version.
 - `pip install <folder>` - install a Python package you have downloaded earlier (or cloned using git).
 - `pip install -e <folder>` - install a local package by just making a soft link to the folder. This means that if the code in `<folder>` changes, the installed Python package is immediately updated. If not using `-e`, one would need to run `pip install --upgrade <folder>` every time to make the changes available when you import this package into your code. Evennia is installed this way. 
