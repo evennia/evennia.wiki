@@ -94,9 +94,7 @@ Usage:
 - `<folder_name>\Scripts\activate` (windows) 
 - `deactivate` - turn off the currently activated virtualenv.
 
-A virtualenv is 'activated' only for that one console/terminal. Closing the console/terminal deactivates the virtualenv, same as using `deactivate`. Only one virtualenv can be active at a time in each console/terminal, but it's safe to activate the same virtualenv in multiple windows.
-
-Once activated, all Python packages now installed with [pip](#pip) will install to `pyenv` rather than to a global location like `/usr/local/bin` or `C:\Program Files`.
+A virtualenv is 'activated' only for the console/terminal it was started in, but it's safe to activate the same virtualenv many times in different windows if you want. Once activated, all Python packages now installed with [pip](#pip) will install to `pyenv` rather than to a global location like `/usr/local/bin` or `C:\Program Files`.
 
 > Note that if you have root/admin access you *could* install Evennia globally just fine, without using a virtualenv. It's strongly discouraged and considered bad practice though. Experienced Python developers tend to rather create one new virtualenv per project they are working on, to keep the varying installs cleanly separated from one another. 
 
