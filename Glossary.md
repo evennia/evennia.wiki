@@ -6,13 +6,13 @@ This explains common recurring terms used in the Evennia docs. It will be expand
 - _[admin-site](#admin-site)_ - the Django web page for manipulating the database
 - _[attribute](#attribute)_ - persistent, custom data stored on typeclasses
 - _[channel](#channel)_ - game communication channels
-- _[character](#character)_ - the player's avatar in the game, controlled from [account](#account)
+- _[character](#character)_ - the player's avatar in the game, controlled from _[account](#account)_
 - _[core](#core)_ - a term used for the code distributed with Evennia proper
 - _[django](#django)_ - web framework Evennia uses for database access and web integration
-- _[field](#field)_ - a [typeclass](#typeclass) property representing a database column
+- _[field](#field)_ - a _[typeclass](#typeclass)_ property representing a database column
 - _[git](#git)_ - the version-control system we use
 - _[github](#github)_ - the online hosting of our source code
-- _[object](#object)_ - Python instance, general term or in-game [typeclass](#typeclass)
+- _[object](#object)_ - Python instance, general term or in-game _[typeclass](#typeclass)_
 - _[pip](#pip)_ - the Python installer
 - _player_ - the human connecting to the game with their client
 - _[puppet](#puppet)_ - when an [account](#account) controls an in-game [object](#object)
@@ -21,7 +21,7 @@ This explains common recurring terms used in the Evennia docs. It will be expand
 - _[repository](#repository)_ - a store of source code + source history
 - _[twisted](#twisted)_ - networking engine responsible for Evennia's event loop and communications
 - _[typeclass](#typeclass)_ - Evennia's database-connected Python class
-- _upstream_ - see [github](#github)
+- _upstream_ - see _[github](#github)_
 - _[virtualenv](#virtualenv)_ - a Python program and way to make an isolated Python install
 
 
