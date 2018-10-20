@@ -20,10 +20,12 @@ This explains common recurring terms used in the Evennia docs. It will be expand
 - _[property](#property)_ - a python property
 - _pyenv_ - see _[virtualenv](#virtualenv)_
 - _[repository](#repository)_ - a store of source code + source history
+- _[script](#script) - a building block for custom storage, systems and time-keepint
+- _[session](#session)_ - represents one client connection
+- _[ticker](#ticker)_ - Allows to run events on a steady 'tick'
 - _[twisted](#twisted)_ - networking engine responsible for Evennia's event loop and communications
 - _[typeclass](#typeclass)_ - Evennia's database-connected Python class
 - _upstream_ - see _[github](#github)_
-- _[session](#session)_ - represents one client connection
 - _[virtualenv](#virtualenv)_ - a Python program and way to make an isolated Python install
 
 
@@ -149,6 +151,16 @@ The `evennia` folder you download from us with `git clone` is a repository. The 
 
 When we refer to _Scripts_, we generally refer to the `Script` [typeclass](typeclass). Scripts are the mavericks of Evennia - they are like [Objects](#object) but without any in-game existence. They are useful as custom places to store data but also as building blocks in persistent game systems. Since the can be initialized with timing capabilities they can also be used for long-time persistent time keeping (for fast updates other types of timers may be better though). [Read more about Scripts here](Scripts)
 
+### _session_
+
+A [Session](Sessions) is a Python object representing a single client connection to the server. A given human player could connect to the game from different clients and each would get a Session (even if you did not allow them to actually log in and get access to an [account](#account)). 
+
+Sessions are _not_ [typeclassed](#typeclass) and has no database persistence. But since they always exist (also when not logged in), they share some common functionality with typeclasses that can be useful for certain game states.
+
+### _ticker_
+
+The [Ticker handler](TickerHandler) runs Evennia's optional 'ticker' system. In other engines, such as [DIKU](https://en.wikipedia.org/wiki/DikuMUD), all game events are processed only at specific intervals called 'ticks'. Evennia has no such technical limitation (events are processed whenever needed) but using a fixed tick can still be useful for certain types of game systems, like combat. Ticker Handler allows you to emulate any number of tick rates (not just one) and subscribe actions to be called when those ticks come around.
+
 ### _typeclass_
 
 The [typeclass](Typeclasses) is an Evennia-specific term. A typeclass allows developers to work with database-persistent objects as if they were normal Python objects. It makes use of specific [Django](#django) features to link a Python class to a database table. Sometimes we refer to such code entities as _being typeclassed_. 
@@ -160,12 +172,6 @@ The [core](#core) typeclasses in the Evennia library are all named `DefaultAccou
 ### _twisted_
 
 [Twisted](https://twistedmatrix.com/trac/) is a heavy-duty asynchronous networking engine. It is one of Evennia's two major library dependencies (the other one is [Django](#django)). Twisted is what "runs" Evennia - it handles Evennia's event loop. Twisted also has the building blocks we need to construct network protocols and communicate with the outside world; such as our MUD-custom version of Telnet, Telnet+SSL, SSH, webclient-websockets etc. Twisted also runs our integrated web server, serving the Django-based website for your game. 
-
-### _session_
-
-A [Session](Sessions) is a Python object representing a single client connection to the server. A given human player could connect to the game from different clients and each would get a Session (even if you did not allow them to actually log in and get access to an [account](#account)). 
-
-Sessions are _not_ [typeclassed](#typeclass) and has no database persistence. But since they always exist (also when not logged in), they share some common functionality with typeclasses that can be useful for certain game states.
 
 ### _virtualenv_
 
