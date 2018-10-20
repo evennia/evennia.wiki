@@ -1,6 +1,6 @@
 [](Indexed-explanations-of-common-terms)
 
-This explains common recurring terms seen around the Evennia documentation. It will be expanded as needed. 
+This explains common recurring terms used in the Evennia docs. It will be expanded as needed. 
 
 - _[admin-site](#admin-site)_ - the Django web page for manipulating the database
 - _[django](#django)_ - web framework Evennia uses for database access and web integration
