@@ -114,8 +114,6 @@ That should be it (see [virtualenv](#virtualenv) if you get a warning that the `
 
 > Technically, migrations are shipped as little Python snippets of code that explains which database actions must be taken to upgrade from one version of the schema to the next. When you run the command above, those snippets are run in sequence. 
 
-
-
 ### _pip_
 
 _[pip](https://pypi.org/project/pip/)_ comes with Python and is the main tool for installing third-party Python packages from the web. Once a python package is installed you can do `import <packagename>` in your Python code.
@@ -123,12 +121,12 @@ _[pip](https://pypi.org/project/pip/)_ comes with Python and is the main tool fo
 Common usage:
 - `pip install <package-name>` - install the given package along with all its dependencies.
 - `pip search <name>` - search Python's central package repository [PyPi](https://pypi.org/) for a package of that name.
-- `pip install --upgrade <package_name> - upgrade a package you already have to the latest version.
+- `pip install --upgrade <package_name>` - upgrade a package you already have to the latest version.
 - `pip install <packagename>==1.5` - install exactly a specific package version.
 - `pip install <folder>` - install a Python package you have downloaded earlier (or cloned using git).
 - `pip install -e <folder>` - install a local package by just making a soft link to the folder. This means that if the code in `<folder>` changes, the installed Python package is immediately updated. If not using `-e`, one would need to run `pip install --upgrade <folder>` every time to make the changes available when you import this package into your code. Evennia is installed this way. 
 
-For development, `pip` is usually used together with [virtualenv](#virtualenv) to install all packages and dependencies needed for a project in one, isolated location on the hard drive. 
+For development, `pip` is usually used together with a [virtualenv](#virtualenv) to install all packages and dependencies needed for a project in one, isolated location on the hard drive. 
 
 ### _puppet_
 
