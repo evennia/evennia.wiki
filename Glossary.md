@@ -2,19 +2,25 @@
 
 This explains common recurring terms used in the Evennia docs. It will be expanded as needed. 
 
-- _[account](#account)_ - the player account 
+- _[account](#account)_ - the player's account on the game
 - _[admin-site](#admin-site)_ - the Django web page for manipulating the database
-- _[character](#character)_ - the player's avatar in the game
-- _[django](#django)_ - web framework Evennia uses for database access and web integration
+- _[attribute](#attribute)_ - persistent, custom data stored on typeclasses
+- _[channel](#channel)_ - game communication channels
+- _[character](#character)_ - the player's avatar in the game, controlled from [account](#account)
 - _[core](#core)_ - a term used for the code distributed with Evennia proper
+- _[django](#django)_ - web framework Evennia uses for database access and web integration
+- _[field](#field)_ - a [typeclass](#typeclass) property representing a database column
 - _[git](#git)_ - the version-control system we use
 - _[github](#github)_ - the online hosting of our source code
-- _[object](#object)_ - the difference between `object` and `Object` ...
+- _[object](#object)_ - Python instance, general term or in-game [typeclass](#typeclass)
 - _[pip](#pip)_ - the Python installer
+- _player_ - the human connecting to the game with their client
+- _[puppet](#puppet)_ - when an [account](#account) controls an in-game [object](#object)
+- _[property](#property)_ - a python property
 - _pyenv_ - see _[virtualenv](#virtualenv)_
 - _[repository](#repository)_ - a store of source code + source history
 - _[twisted](#twisted)_ - networking engine responsible for Evennia's event loop and communications
-- _typeclass(#typeclass)_ - Evennia's database-connected Python class
+- _[typeclass](#typeclass)_ - Evennia's database-connected Python class
 - _upstream_ - see [github](#github)
 - _[virtualenv](#virtualenv)_ - a Python program and way to make an isolated Python install
 
@@ -32,6 +38,10 @@ In the default [multisession mode](https://github.com/evennia/evennia/wiki/Sessi
 ### _admin-site_
 
 This usually refers to [Django's](#django) *Admin site* or database-administration web page ([link to Django docs](https://docs.djangoproject.com/en/2.1/ref/contrib/admin/)). The admin site is an automatically generated web interface to the database (it can be customized extensively). It's reachable from the `admin` link on the default Evennia website you get with your server. 
+
+### _attribute_
+
+The term _Attribute_ should not be confused with ([properties](#property) or [fields](#field). The `Attribute` represents arbitrary pieces of data that can be attached to any [typeclassed](#typeclass) entity in Evennia. Attributes allows storing new persistent data on typeclasses without changing their underlying database schemas. [Read more about Attributes here](Attributes). 
 
 ### _channel_
 
@@ -58,6 +68,10 @@ The other aspect where Evennia uses Django is for web integration. On one end Dj
 This term is sometimes used to represent the main Evennia library code suite, *excluding* its [contrib](#contrib) directory. It can sometimes come up in code reviews, such as
 
 > Evennia is game-agnostic but this feature is for a particular game genre. So it does not belong in core. Better make it a contrib. 
+
+### _field_
+
+A _field_ or _database field_ in Evennia refers to a [property](#property) on a [typeclass](#typeclass) directly linked to an underlying database column. Only a few fixed properties per typeclass are database fields but they are often tied to the core functionality of that base typeclass (for example [Objects](#object) store its location as a field). In all other cases, [attributes](#attribute) are used to add new persistent data to the typeclass. [Read more about typeclass properties here](https://github.com/evennia/evennia/wiki/Typeclasses#about-typeclass-properties). 
 
 ### _git_
 
@@ -106,6 +120,10 @@ For development, `pip` is usually used together with [virtualenv](#virtualenv) t
 ### _puppet_
 
 An [account](#account) can take control and "play as" any [Object](#object). When doing so, we call this _puppeting_, (like [puppeteering](https://en.wikipedia.org/wiki/Puppeteer)). Normally the entity being puppeted is of the [Character](#character) subclass but it does not have to be. 
+
+### _property_
+
+A _property_ is a general term used for properties on any Python object. The term also sometimes refers to the `property` built-in function of Python ([read more here](https://www.python-course.eu/python3_properties.php)). Note the distinction between properties, [fields](#field) and [Attributes](#attribute).
 
 ### _repository_
 
