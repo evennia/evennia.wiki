@@ -177,7 +177,7 @@ A virtualenv is 'activated' only for the console/terminal it was started in, but
 
 > Note that if you have root/admin access you *could* install Evennia globally just fine, without using a virtualenv. It's strongly discouraged and considered bad practice though. Experienced Python developers tend to rather create one new virtualenv per project they are working on, to keep the varying installs cleanly separated from one another. 
 
-When you execute Python code within this activated virtualenv, *only* those packages installed within will be possible to `import` from your Python code. So if you installed a Python package globally on your computer, you'll need to install it again in your virtualenv.
+When you execute Python code within this activated virtualenv, *only* those packages installed within will be possible to `import` into your code. So if you installed a Python package globally on your computer, you'll need to install it again in your virtualenv.
 
 > Virtualenvs *only* deal with Python programs/packages. Other programs on your computer couldn't care less if your virtualenv is active or not. So you could use `git` without the virtualenv being active, for example.
 
