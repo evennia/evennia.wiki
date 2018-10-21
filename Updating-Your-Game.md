@@ -22,6 +22,7 @@ When the database schema changes, you just go to your game folder and run
 
      evennia migrate
 
+> Hint: If the `evennia` command is not found, you most likely need to activate your [virtualenv](Glossary#virtualenv).
 
 ## Resetting your database
 
