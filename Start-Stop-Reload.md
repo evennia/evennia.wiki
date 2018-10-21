@@ -4,6 +4,8 @@ You control Evennia from your game folder (we refer to it as `mygame/` here), us
 program. If the `evennia` program is not available on the command line you must first install
 Evennia as described in the [Getting Started](Getting-Started) page.
 
+> Hint: If you ever try the `evennia` command and get an error complaining that the command is not available, make sure your [virtualenv](Glossary#virtualenv) is active. 
+
 Below are described the various management options. Run
 
     evennia -h
@@ -13,8 +15,6 @@ to give you a brief help and
     evennia menu
 
 to give you a menu with options.
-
-> Hint: If you try the `evennia` command and get an error complaining that the command is not available, make sure your [virtualenv](Glossary#virtualenv) is active. 
 
 ## Starting Evennia
 
