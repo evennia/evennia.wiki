@@ -180,7 +180,7 @@ The [core](#core) typeclasses in the Evennia library are all named `DefaultAccou
 
 ### _virtualenv_
 
-The standard [virtualenv](https://virtualenv.pypa.io/en/stable/) program comes with Python. It is used to isolate all Python packages needed by a given Python project into one folder (we call that folder `pyenv` but it could be called anything). A package environment created this way is usually referred to as "a virtualenv". 
+The standard [virtualenv](https://virtualenv.pypa.io/en/stable/) program comes with Python. It is used to isolate all Python packages needed by a given Python project into one folder (we call that folder `pyenv` but it could be called anything). A package environment created this way is usually referred to as "a virtualenv". If you ever try to run the `evennia` program and get an error saying something like "the command 'evennia' is not available" - it's probably because your virtualenv is not 'active' yet (see below).
 
 Usage: 
 - `virtualenv <name>` - initialize a new virtualenv `<name>` in a new folder `<name>` in the current location. Called `pyenv` in these docs.
@@ -205,4 +205,4 @@ When your virtualenv is active you should see your console/terminal prompt chang
 
 > We sometimes say that we are "in" the virtualenv when it's active. But just to be clear - you never have to actually `cd` into the `pyenv` folder. You can activate it from anywhere and will still be considered "in" the virtualenv wherever you go until you `deactivate` or close the console/terminal. 
 
-So, when do I *need* to activate my virtualenv? If the virtualenv is not active, none of the Python packages/programs you installed in it will be available to you. So at a minimum, *it needs to be activated whenever you want to use the `evennia` command* for any reason. If you get an error saying something like "the command 'evennia' is not available" it's probably because your virtualenv is not active yet.
+So, when do I *need* to activate my virtualenv? If the virtualenv is not active, none of the Python packages/programs you installed in it will be available to you. So at a minimum, *it needs to be activated whenever you want to use the `evennia` command* for any reason. 
