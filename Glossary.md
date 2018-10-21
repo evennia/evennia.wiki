@@ -13,6 +13,7 @@ This explains common recurring terms used in the Evennia docs. It will be expand
 - _[git](#git)_ - the version-control system we use
 - _[github](#github)_ - the online hosting of our source code
 - _[migrate](#migrate)_ - updating the database schema
+- _[multisession mode`](#multisession-mode)_ - a setting defining how users connect to Evennia
 - _[object](#object)_ - Python instance, general term or in-game _[typeclass](#typeclass)_
 - _[pip](#pip)_ - the Python installer
 - _player_ - the human connecting to the game with their client
@@ -95,6 +96,20 @@ Common usage (for non-Evennia developers):
 
 > Full usage of Git is way beyond the scope of this glossary. See [Tutorial - version control](Version-Control) for more info and links to the Git documentation.
 
+### _migrate_
+
+This term is used for upgrading the database structure (it's _schema_ )to a new version. Most often this is due to Evennia's [upstream](#github) schema changing. When that happens you need to migrate that schema to the new version as well. Once you have used [git](#git) to pull the latest changes, just `cd` into your game dir and run
+
+    evennia migrate 
+
+That should be it (see [virtualenv](#virtualenv) if you get a warning that the `evennia` command is not available). See also [Updating your game](Updating-Your-Game) for more details. 
+
+> Technically, migrations are shipped as little Python snippets of code that explains which database actions must be taken to upgrade from one version of the schema to the next. When you run the command above, those snippets are run in sequence. 
+
+### _multisession mode_
+
+This term refers to the `MULTISESSION_MODE` setting, which has a value of 0 to 3. The mode alters how players can connect to the game, such as how many Sessions a player can start with one account and how many Characters they can control at the same time. It is [described in detail here](Sessions#multisession-mode).
+
 ### _github_
 
 [Github](https://github.com/evennia) is where Evennia's source code and documentation is hosted. This online [repository](#repository) of code we also sometimes refer to as _upstream_. 
@@ -106,16 +121,6 @@ GitHub is a business, offering free hosting to Open-source projects like Evennia
 In general Python (and other [object-oriented languages](https://en.wikipedia.org/wiki/Object-oriented_programming)), an `object` is what we call the instance of a *class*. But one of Evennia's core [typeclasses](#typeclasss) is also called "Object". To separate these in the docs we try to use `object` to refer to the general term and capitalized `Object` when we refer to the typeclass. 
 
 The `Object` is a typeclass that represents all *in-game* entities, including [Characters](#character), rooms, trees, weapons etc. [Read more about Objects here](https://github.com/evennia/evennia/wiki/Objects). 
-
-### _migrate_
-
-This term is used for upgrading the database structure (it's _schema_ )to a new version. Most often this is due to Evennia's [upstream](#github) schema changing. When that happens you need to migrate that schema to the new version as well. Once you have used [git](#git) to pull the latest changes, just `cd` into your game dir and run
-
-    evennia migrate 
-
-That should be it (see [virtualenv](#virtualenv) if you get a warning that the `evennia` command is not available). See also [Updating your game](Updating-Your-Game) for more details. 
-
-> Technically, migrations are shipped as little Python snippets of code that explains which database actions must be taken to upgrade from one version of the schema to the next. When you run the command above, those snippets are run in sequence. 
 
 ### _pip_
 
