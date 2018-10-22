@@ -19,7 +19,7 @@ This explains common recurring terms used in the Evennia docs. It will be expand
 - _player_ - the human connecting to the game with their client
 - _[puppet](#puppet)_ - when an [account](#account) controls an in-game [object](#object)
 - _[property](#property)_ - a python property
-- _pyenv_ - see _[virtualenv](#virtualenv)_
+- _evenv_ - see _[virtualenv](#virtualenv)_
 - _[repository](#repository)_ - a store of source code + source history
 - _[script](#script) - a building block for custom storage, systems and time-keepint
 - _[session](#session)_ - represents one client connection
@@ -180,16 +180,16 @@ The [core](#core) typeclasses in the Evennia library are all named `DefaultAccou
 
 ### _virtualenv_
 
-The standard [virtualenv](https://virtualenv.pypa.io/en/stable/) program comes with Python. It is used to isolate all Python packages needed by a given Python project into one folder (we call that folder `pyenv` but it could be called anything). A package environment created this way is usually referred to as "a virtualenv". If you ever try to run the `evennia` program and get an error saying something like "the command 'evennia' is not available" - it's probably because your virtualenv is not 'active' yet (see below).
+The standard [virtualenv](https://virtualenv.pypa.io/en/stable/) program comes with Python. It is used to isolate all Python packages needed by a given Python project into one folder (we call that folder `evenv` but it could be called anything). A package environment created this way is usually referred to as "a virtualenv". If you ever try to run the `evennia` program and get an error saying something like "the command 'evennia' is not available" - it's probably because your virtualenv is not 'active' yet (see below).
 
 Usage: 
-- `virtualenv <name>` - initialize a new virtualenv `<name>` in a new folder `<name>` in the current location. Called `pyenv` in these docs.
+- `virtualenv <name>` - initialize a new virtualenv `<name>` in a new folder `<name>` in the current location. Called `evenv` in these docs.
 - `virtualenv -p path/to/alternate/python_executable <name>` - create a virtualenv using another Python version than default.
 - `source <folder_name>/bin/activate`(linux/mac) - activate the virtualenv in `<folder_name>`.
 - `<folder_name>\Scripts\activate` (windows) 
 - `deactivate` - turn off the currently activated virtualenv.
 
-A virtualenv is 'activated' only for the console/terminal it was started in, but it's safe to activate the same virtualenv many times in different windows if you want. Once activated, all Python packages now installed with [pip](#pip) will install to `pyenv` rather than to a global location like `/usr/local/bin` or `C:\Program Files`.
+A virtualenv is 'activated' only for the console/terminal it was started in, but it's safe to activate the same virtualenv many times in different windows if you want. Once activated, all Python packages now installed with [pip](#pip) will install to `evenv` rather than to a global location like `/usr/local/bin` or `C:\Program Files`.
 
 > Note that if you have root/admin access you *could* install Evennia globally just fine, without using a virtualenv. It's strongly discouraged and considered bad practice though. Experienced Python developers tend to rather create one new virtualenv per project they are working on, to keep the varying installs cleanly separated from one another. 
 
@@ -199,10 +199,10 @@ When you execute Python code within this activated virtualenv, *only* those pack
 
 When your virtualenv is active you should see your console/terminal prompt change to 
 
-    (pyenv) ...
+    (evenv) ...
 
 ... or whatever name you gave the virtualenv when you initialized it. 
 
-> We sometimes say that we are "in" the virtualenv when it's active. But just to be clear - you never have to actually `cd` into the `pyenv` folder. You can activate it from anywhere and will still be considered "in" the virtualenv wherever you go until you `deactivate` or close the console/terminal. 
+> We sometimes say that we are "in" the virtualenv when it's active. But just to be clear - you never have to actually `cd` into the `evenv` folder. You can activate it from anywhere and will still be considered "in" the virtualenv wherever you go until you `deactivate` or close the console/terminal. 
 
 So, when do I *need* to activate my virtualenv? If the virtualenv is not active, none of the Python packages/programs you installed in it will be available to you. So at a minimum, *it needs to be activated whenever you want to use the `evennia` command* for any reason. 

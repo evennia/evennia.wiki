@@ -21,8 +21,8 @@ For the impatient. If you have trouble with a step, you should jump on to the mo
 1. Install Python, GIT and python-virtualenv. Start a Console/Terminal.
 2. `cd` to some place you want to do your development (like a folder `/home/anna/muddev/` on Linux or a folder in your personal user directory on Windows).
 3. `git clone https://github.com/evennia/evennia.git`
-4. `virtualenv pyenv`
-5. `source pyenv/bin/activate` (Linux, Mac), `pyenv\Scripts\activate` (Windows) 
+4. `virtualenv evenv`
+5. `source evenv/bin/activate` (Linux, Mac), `evenv\Scripts\activate` (Windows) 
 6. `pip install -e evennia`
 7. `evennia --init mygame`
 8. `cd mygame`
@@ -83,18 +83,18 @@ A new folder `evennia` will appear containing the Evennia library. This only con
 
 ```
 # if your linux defaults to python2:
-virtualenv pyenv
+virtualenv evenv
 # if your linux defaults to python3, you must instead point to python2 explicitly:
-virtualenv -p /usr/bin/python2.7 pyenv
+virtualenv -p /usr/bin/python2.7 evenv
 ```
 
-A new folder `pyenv` will appear (we could have called it anything). This folder will hold a self-contained setup of Python packages without interfering with default Python packages on your system (or the Linux distro lagging behind on Python package versions). Activate the virtualenv:
+A new folder `evenv` will appear (we could have called it anything). This folder will hold a self-contained setup of Python packages without interfering with default Python packages on your system (or the Linux distro lagging behind on Python package versions). Activate the virtualenv:
 
 ```
-source pyenv/bin/activate
+source evenv/bin/activate
 ```
 
-The text `(pyenv)` should appear next to your prompt to show that the virtual environment is active. 
+The text `(evenv)` should appear next to your prompt to show that the virtual environment is active. 
 
 > Remember that you need to activate the virtualenv like this *every time* you start a new terminal to get access to the Python packages (notably the important `evennia` program) we are about to install.
 
@@ -115,7 +115,7 @@ evennia --init mygame
 Your final folder structure should look like this:
 ```
 ./muddev
-    pyenv/
+    evenv/
     evennia/
     mygame/
 ```
@@ -162,18 +162,18 @@ A new folder `evennia` will appear containing the Evennia library. This only con
 
 ```
 # if your mac defaults to python2:
-virtualenv pyenv
+virtualenv evenv
 # if your mac defaults to python3 you need to specify the python2 binary explicitly:
-virtualenv -p /path/to/your/python2.7 pyenv
+virtualenv -p /path/to/your/python2.7 evenv
 ```
 
-A new folder `pyenv` will appear (we could have called it anything). This folder will hold a self-contained setup of Python packages without interfering with default Python packages on your system. Activate the virtualenv:
+A new folder `evenv` will appear (we could have called it anything). This folder will hold a self-contained setup of Python packages without interfering with default Python packages on your system. Activate the virtualenv:
 
 ```
-source pyenv/bin/activate
+source evenv/bin/activate
 ```
 
-The text `(pyenv)` should appear next to your prompt to show the virtual environment is active. 
+The text `(evenv)` should appear next to your prompt to show the virtual environment is active. 
 
 > Remember that you need to activate the virtualenv like this *every time* you start a new terminal to get access to the Python packages (notably the important `evennia` program) we are about to install.
 
@@ -195,7 +195,7 @@ Your final folder structure should look like this:
 
 ```
 ./muddev
-    pyenv/
+    evenv/
     evennia/
     mygame/
 ```
@@ -244,22 +244,22 @@ A new folder `evennia` will appear containing the Evennia library. This only con
 pip install virtualenv
 
 # if your setup defaults to Python2.x (most likely)
-virtualenv pyenv
+virtualenv evenv
 
 # if your setup defaults to Python3, specify path to python2 exe explicitly
-virtualenv -p C:\Python27\python.exe pyenv
+virtualenv -p C:\Python27\python.exe evenv
 
 ```
-A new folder `pyenv` will appear (we could have called it anything). This folder will hold a self-contained setup of Python packages without interfering with default Python packages on your system. Activate the virtualenv:
+A new folder `evenv` will appear (we could have called it anything). This folder will hold a self-contained setup of Python packages without interfering with default Python packages on your system. Activate the virtualenv:
 ```
 
 # If you are using a standard command prompt, you can use the following
-.\pyenv\scripts\activate
+.\evenv\scripts\activate
 # If you are using a PS Shell, Git Bash, or other, you can use the following
-pyenv/scripts/activate.bat
+evenv/scripts/activate.bat
 
 ```
-The text `(pyenv)` should appear next to your prompt to show the virtual environment is active. 
+The text `(evenv)` should appear next to your prompt to show the virtual environment is active. 
 
 > Remember that you need to activate the virtualenv like this *every time* you start a new console window if you want to get access to the Python packages (notably the important `evennia` program) we are about to install.
 
@@ -278,7 +278,7 @@ Your final folder structure should look like this:
 
 ```
 path\to\muddev
-    pyenv\
+    evenv\
     evennia\
     mygame\
 ```
@@ -326,7 +326,7 @@ you can run `evennia -l`, or (in the future) start the server with `evennia star
 
 - If you get an error when installing Evennia (especially with lines mentioning failing to include `Python.h`) then try `sudo apt-get install python-setuptools`. Once installed, run `pip install -e evennia` again.
 - Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install evennia` again.
-- A common error on Ubuntu 16 and others is that you can't start the server but get an error saying "*Twisted requires zope.interface 3.6.0 or later: no module named zope.interface.*". This happens even though a much later version of `zope.interface` is clearly installed in the virtualenv (as verified with `pip list`). This appears to be due to a bug in the zope installer; it fails to install an empty `__init__.py` file. To fix this, issue the following command: `touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py`. That creates the file and things should then work correctly henceforth.
+- A common error on Ubuntu 16 and others is that you can't start the server but get an error saying "*Twisted requires zope.interface 3.6.0 or later: no module named zope.interface.*". This happens even though a much later version of `zope.interface` is clearly installed in the virtualenv (as verified with `pip list`). This appears to be due to a bug in the zope installer; it fails to install an empty `__init__.py` file. To fix this, issue the following command: `touch evenv/local/lib/python2.7/site-packages/zope/__init__.py`. That creates the file and things should then work correctly henceforth.
     - If creating a blank file doesn't fix the error, you can copy the `__init__.py` file from the `zope/interfaces` folder to the top `zope` folder, overwriting as necessary.
 - One user reported a rare issue on Ubuntu 16 is an install error on installing Twisted; `Command "python setup.py egg_info" failed with error code 1 in /tmp/pip-build-vnIFTg/twisted/` with errors like `distutils.errors.DistutilsError: Could not find suitable distribution for Requirement.parse('incremental>=16.10.1')`. This appears possible to solve by simply updating Ubuntu with `sudo apt-get update && sudo apt-get dist-upgrade`.
 - Users of Fedora (notably Fedora 24) has reported a `gcc` error saying the directory `/usr/lib/rpm/redhat/redhat-hardened-cc1` is missing, despite `gcc` itself being installed. [The confirmed work-around](https://gist.github.com/yograterol/99c8e123afecc828cb8c) seems to be to install the `redhat-rpm-config` package with e.g. `sudo dnf install redhat-rpm-config`.
@@ -340,7 +340,7 @@ you can run `evennia -l`, or (in the future) start the server with `evennia star
 
 - If you installed Python but the `python` command is not available (even in a new console), then you might have missed installing Python on the path. In the Windows Python installer you get a list of options for what to install. Most or all options are pre-checked except this one, and you may even have to scroll down to see it. Reinstall Python and make sure it's checked.
 - If your MUD client cannot connect to `localhost:4000`, try the equivalent `127.0.0.1:4000` instead. Some MUD clients on Windows does not appear to understand the alias `localhost`.
-- If you run `virtualenv pyenv` and get a `'virtualenv' is not recognized as an internal or external command,
-operable program or batch file.` error, you can `mkdir pyenv` then `python -m virtualenv .` as a workaround.
+- If you run `virtualenv evenv` and get a `'virtualenv' is not recognized as an internal or external command,
+operable program or batch file.` error, you can `mkdir evenv` then `python -m virtualenv .` as a workaround.
 - If you are using an older version of Twisted than 16.x or if you are using an older version of Evennia with the latest version of Twisted you may get an error at startup. The error is due to the Twisted executable changing names on Windows from `twistd.py` to `twistd.exe`. Easiest is to upgrade Evennia with `pip install --upgrade -e evennia`. If you don't want that you can instead edit `evennia\evennia\server\twistd.bat`. This is a file containing a single line of text. Change the single occurrence of `twistd.py` to instead read `twistd.exe`. Save. Evennia should now start correctly.
-- Some Windows users get an error installing the Twisted 'wheel'. A wheel is a pre-compiled binary package for Python. A common reason for this error is that you are using a 32-bit version of Python, but Twisted has not yet uploaded the latest 32-bit wheel. Easiest way to fix this is to install a slightly older Twisted version. So if, say, version `16.1` failed, install `16.0` manually with `pip install twisted==16.0`. Alternatively you could try to get a 64-bit version of Python (uninstall the 32bit one). If so, you must then `deactivate` the virtualenv, delete the `pyenv` folder and recreate it anew (it will then use the new Python executable).
+- Some Windows users get an error installing the Twisted 'wheel'. A wheel is a pre-compiled binary package for Python. A common reason for this error is that you are using a 32-bit version of Python, but Twisted has not yet uploaded the latest 32-bit wheel. Easiest way to fix this is to install a slightly older Twisted version. So if, say, version `16.1` failed, install `16.0` manually with `pip install twisted==16.0`. Alternatively you could try to get a 64-bit version of Python (uninstall the 32bit one). If so, you must then `deactivate` the virtualenv, delete the `evenv` folder and recreate it anew (it will then use the new Python executable).

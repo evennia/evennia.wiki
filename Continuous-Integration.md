@@ -109,7 +109,7 @@ template, we'll be able to fill in or override those parameters for project-spec
     
     LOGDIR="server/logs"
     
-    . %pyenv.dir%/bin/activate
+    . %evenv.dir%/bin/activate
     
     # Check that the logs directory exists.
     if [ ! -d "$LOGDIR" ]; then
@@ -128,7 +128,7 @@ template, we'll be able to fill in or override those parameters for project-spec
     
     LOGDIR="server/logs"
     
-    . %pyenv.dir%/bin/activate
+    . %evenv.dir%/bin/activate
     
     # Check that the logs directory exists.
     if [ ! -d "$LOGDIR" ]; then
@@ -174,7 +174,7 @@ Finally the last script will reload our game for us.
     LOGDIR="server/logs"
     PIDDIR="server/server.pid"
     
-    . %pyenv.dir%/bin/activate
+    . %evenv.dir%/bin/activate
     
     # Check that the logs directory exists.
     if [ ! -d "$LOGDIR" ]; then
@@ -190,7 +190,7 @@ Finally the last script will reload our game for us.
     ```
 
 Now the template is ready for use! It would be useful this time to revisit the parameters page and
-set the pyenv parameter to the directory where your pyenv exists: IE "/srv/mush/pyenv".
+set the evenv parameter to the directory where your virtualenv exists: IE "/srv/mush/evenv".
 
 ### Creating the Project
 

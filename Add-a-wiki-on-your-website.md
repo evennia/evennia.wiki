@@ -21,11 +21,11 @@ one you use to run the `evennia` command.
 
 * On Linux:
     ```
-    source pyenv/bin/activate
+    source evenv/bin/activate
     ```
 * Or Windows:
     ```
-    pyenv\bin\activate
+    evenv\bin\activate
     ```
 
 ### Installing with pip
