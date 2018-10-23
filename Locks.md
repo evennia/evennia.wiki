@@ -65,38 +65,38 @@ If you want to make sure the lock is used however, you should pick `access_type`
 Below are the access_types checked by the default commandset.
 
 - [Commands](Commands) 
- - `cmd` - this defines who may call this command at all.
+  - `cmd` - this defines who may call this command at all.
 - [Objects](Objects):
- - `control` - who is the "owner" of the object. Can set locks, delete it etc. Defaults to the creator of the object.
- - `call` - who may call Object-commands stored on this Object except for the Object itself. By default, Objects share their Commands with anyone in the same location (e.g. so you can 'press' a `Button` object in the room). For Characters and Mobs (who likely only use those Commands for themselves and don't want to share them) this should usually be turned off completely, using something like `call:false()`. 
- - `examine` - who may examine this object's properties.
- - `delete` - who may delete the object.
- - `edit` - who may edit properties and attributes of the object.
- - `view` - if the `look` command will display/list this object
- - `get`- who may pick up the object and carry it around.
- - `puppet` - who may "become" this object and control it as their "character".
- - `attrcreate` - who may create new attributes on the object (default True)
+  - `control` - who is the "owner" of the object. Can set locks, delete it etc. Defaults to the creator of the object.
+  - `call` - who may call Object-commands stored on this Object except for the Object itself. By default, Objects share their Commands with anyone in the same location (e.g. so you can 'press' a `Button` object in the room). For Characters and Mobs (who likely only use those Commands for themselves and don't want to share them) this should usually be turned off completely, using something like `call:false()`. 
+  - `examine` - who may examine this object's properties.
+  - `delete` - who may delete the object.
+  - `edit` - who may edit properties and attributes of the object.
+  - `view` - if the `look` command will display/list this object
+  - `get`- who may pick up the object and carry it around.
+  - `puppet` - who may "become" this object and control it as their "character".
+  - `attrcreate` - who may create new attributes on the object (default True)
 - [Characters](Objects#Characters): 
- - Same as for Objects
+  - Same as for Objects
 - [Exits](Objects#Exits): 
- - Same as for Objects 
- - `traverse` - who may pass the exit.
+  - Same as for Objects 
+  - `traverse` - who may pass the exit.
 - [Accounts](Accounts):
- - `examine` - who may examine the account's properties.
- - `delete` - who may delete the account.
- - `edit` - who may edit the account's attributes and properties.
- - `msg` - who may send messages to the account.
- - `boot` - who may boot the account.
+  - `examine` - who may examine the account's properties.
+  - `delete` - who may delete the account.
+  - `edit` - who may edit the account's attributes and properties.
+  - `msg` - who may send messages to the account.
+  - `boot` - who may boot the account.
 - [Attributes](Attributes): (only checked by `obj.secure_attr`)
- - `attrread` - see/access attribute
- - `attredit` - change/delete attribute
+  - `attrread` - see/access attribute
+  - `attredit` - change/delete attribute
 - [Channels](Communications#Channels):
- - `control` - who is administrating the channel. This means the ability to delete the channel, boot listeners etc.
- - `send` - who may send to the channel.
- - `listen` - who may subscribe and listen to the channel.
+  - `control` - who is administrating the channel. This means the ability to delete the channel, boot listeners etc.
+  - `send` - who may send to the channel.
+  - `listen` - who may subscribe and listen to the channel.
 - [HelpEntry](Help-System):
- - `examine` - who may view this help entry (usually everyone)
- - `edit` - who may edit this help entry.
+  - `examine` - who may view this help entry (usually everyone)
+  - `edit` - who may edit this help entry.
 
 So to take an example, whenever an exit is to be traversed, a lock of the type *traverse* will be checked. Defining a suitable lock type for an exit object would thus involve a lockstring `traverse: <lock functions>`. 
 
