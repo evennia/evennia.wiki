@@ -20,6 +20,5 @@ to connect to the game.
   - [evennia.server.models](evennia.server.models)
   - [evennia.server.manager](evennia.server.manager)
   - [evennia.server.inputfuncs](evennia.server.inputfuncs)
-  - [evennia.server.evennia_launcher](evennia.server.evennia_launcher)
   - [evennia.server.admin](evennia.server.admin)
 

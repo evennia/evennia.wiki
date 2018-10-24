@@ -108,7 +108,7 @@ func(self)
 -------------------
 
 ## CmdCharDelete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L176)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L177)]
 
 
  > delete a character - this cannot be undone!
@@ -137,7 +137,7 @@ __init__(self, **kwargs)
 
 
 ### CmdCharDelete.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L189)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L190)]
 
 ```python
 func(self)
@@ -151,7 +151,7 @@ func(self)
 -------------------
 
 ## CmdColorTest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L688)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L693)]
 
 
  > testing which colors your client support
@@ -184,7 +184,7 @@ __init__(self, **kwargs)
 
 
 ### CmdColorTest.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L732)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L737)]
 
 ```python
 func(self)
@@ -194,7 +194,7 @@ func(self)
  > Show color tables
 
 ### CmdColorTest.table_format
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L716)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L721)]
 
 ```python
 table_format(self, table)
@@ -209,7 +209,7 @@ table_format(self, table)
 -------------------
 
 ## CmdIC
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L229)]
 
 
  > control an object you have permission to puppet
@@ -246,7 +246,7 @@ __init__(self, **kwargs)
 
 
 ### CmdIC.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L254)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L256)]
 
 ```python
 func(self)
@@ -260,7 +260,7 @@ func(self)
 -------------------
 
 ## CmdOOC
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L288)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L292)]
 
 
  > stop puppeting and go ooc
@@ -291,7 +291,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOOC.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L308)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L312)]
 
 ```python
 func(self)
@@ -368,7 +368,7 @@ parse(self)
 -------------------
 
 ## CmdOption
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L451)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L455)]
 
 
  > Set an account option
@@ -403,7 +403,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOption.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L476)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L480)]
 
 ```python
 func(self)
@@ -417,7 +417,7 @@ func(self)
 -------------------
 
 ## CmdPassword
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L606)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L610)]
 
 
  > change your password
@@ -446,7 +446,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPassword.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L621)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L625)]
 
 ```python
 func(self)
@@ -460,7 +460,7 @@ func(self)
 -------------------
 
 ## CmdQuell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L799)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L804)]
 
 
  > use character's permissions instead of account's
@@ -496,7 +496,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuell.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L835)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L840)]
 
 ```python
 func(self)
@@ -510,7 +510,7 @@ func(self)
 -------------------
 
 ## CmdQuit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L646)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L651)]
 
 
  > quit the game
@@ -543,7 +543,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuit.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L666)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L671)]
 
 ```python
 func(self)
@@ -557,7 +557,7 @@ func(self)
 -------------------
 
 ## CmdSessions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L338)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L342)]
 
 
  > check your connected session(s)
@@ -586,7 +586,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSessions.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L355)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L359)]
 
 ```python
 func(self)
@@ -600,7 +600,7 @@ func(self)
 -------------------
 
 ## CmdWho
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L373)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L377)]
 
 
  > list who is currently online
@@ -631,7 +631,7 @@ __init__(self, **kwargs)
 
 
 ### CmdWho.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L392)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L396)]
 
 ```python
 func(self)

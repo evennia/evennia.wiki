@@ -56,7 +56,7 @@ entities.
 -------------------
 
 ## DefaultCharacter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1818)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1889)]
 
 
  > This implements an Object puppeted by a Session - that is,
@@ -185,7 +185,7 @@ Also available as the `contents` property.
 
 
 ### DefaultCharacter.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -233,7 +233,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultCharacter.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L936)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1007)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -255,7 +255,7 @@ access(self, accessing_obj, access_type="read", default=False, \
 Passed on to the at_access hook along with the result of the access check.
 
 ### DefaultCharacter.announce_move_from
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1228)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1299)]
 
 ```python
 announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
@@ -282,7 +282,7 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
  - **destination**:  the location of the object after moving.
 
 ### DefaultCharacter.announce_move_to
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1271)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1342)]
 
 ```python
 announce_move_to(self, source_location, msg=None, mapping=None, **kwargs)
@@ -309,7 +309,7 @@ you can use the following as mappings (between braces):
  - **destination**:  the location of the object after moving.
 
 ### DefaultCharacter.at_access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1185)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1256)]
 
 ```python
 at_access(self, result, accessing_obj, access_type, **kwargs)
@@ -332,7 +332,7 @@ Not used by default, added for possible expandability in a
 game.
 
 ### DefaultCharacter.at_after_move
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1841)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1989)]
 
 ```python
 at_after_move(self, source_location, **kwargs)
@@ -342,7 +342,7 @@ at_after_move(self, source_location, **kwargs)
  > We make sure to look around after a move.
 
 ### DefaultCharacter.at_after_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1387)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1458)]
 
 ```python
 at_after_traverse(self, traversing_object, source_location, **kwargs)
@@ -363,7 +363,7 @@ at_after_traverse(self, traversing_object, source_location, **kwargs)
 The target location should normally be available as `self.destination`.
 
 ### DefaultCharacter.at_before_drop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1640)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1711)]
 
 ```python
 at_before_drop(self, dropper, **kwargs)
@@ -386,7 +386,7 @@ If this method returns False/None, the dropping is cancelled
 before it is even started.
 
 ### DefaultCharacter.at_before_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1565)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1636)]
 
 ```python
 at_before_get(self, getter, **kwargs)
@@ -409,7 +409,7 @@ If this method returns False/None, the getting is cancelled
 before it is even started.
 
 ### DefaultCharacter.at_before_give
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1601)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1672)]
 
 ```python
 at_before_give(self, giver, getter, **kwargs)
@@ -433,7 +433,7 @@ If this method returns False/None, the giving is cancelled
 before it is even started.
 
 ### DefaultCharacter.at_before_move
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1207)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1278)]
 
 ```python
 at_before_move(self, destination, **kwargs)
@@ -456,7 +456,7 @@ If this method returns False/None, the move is cancelled
 before it is even started.
 
 ### DefaultCharacter.at_before_say
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1677)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1748)]
 
 ```python
 at_before_say(self, message, **kwargs)
@@ -483,7 +483,7 @@ at_before_say(self, message, **kwargs)
  - **message** (str):  The (possibly modified) text to be spoken.
 
 ### DefaultCharacter.at_cmdset_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1089)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1160)]
 
 ```python
 at_cmdset_get(self, **kwargs)
@@ -501,7 +501,7 @@ at_cmdset_get(self, **kwargs)
   this cmdset.
 
 ### DefaultCharacter.at_desc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1553)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1624)]
 
 ```python
 at_desc(self, looker=None, **kwargs)
@@ -516,7 +516,7 @@ at_desc(self, looker=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultCharacter.at_drop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1660)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1731)]
 
 ```python
 at_drop(self, dropper, **kwargs)
@@ -536,7 +536,7 @@ This hook cannot stop the drop from happening. Use
 permissions or the at_before_drop() hook for that.
 
 ### DefaultCharacter.at_failed_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1404)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1475)]
 
 ```python
 at_failed_traverse(self, traversing_object, **kwargs)
@@ -557,7 +557,7 @@ Attribute `err_traverse` is defined - this will in that case be
 read for an error string instead.
 
 ### DefaultCharacter.at_first_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L961)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1032)]
 
 ```python
 at_first_save(self)
@@ -571,7 +571,7 @@ at_first_save(self)
  > overload the hooks called by this method.
 
 ### DefaultCharacter.at_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1584)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1655)]
 
 ```python
 at_get(self, getter, **kwargs)
@@ -591,7 +591,7 @@ This hook cannot stop the pickup from happening. Use
 permissions or the at_before_get() hook for that.
 
 ### DefaultCharacter.at_give
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1622)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1693)]
 
 ```python
 at_give(self, giver, getter, **kwargs)
@@ -612,7 +612,7 @@ This hook cannot stop the give from happening. Use
 permissions or the at_before_give() hook for that.
 
 ### DefaultCharacter.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1078)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1149)]
 
 ```python
 at_init(self)
@@ -626,7 +626,7 @@ at_init(self)
  > restart or reload.
 
 ### DefaultCharacter.at_look
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1521)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1592)]
 
 ```python
 at_look(self, target, **kwargs)
@@ -649,7 +649,7 @@ at_look(self, target, **kwargs)
   potentially ready to return to the looker.
 
 ### DefaultCharacter.at_msg_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1422)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1493)]
 
 ```python
 at_msg_receive(self, text=None, from_obj=None, **kwargs)
@@ -682,7 +682,7 @@ If this method returns False, the `msg` operation
 will abort without sending the message.
 
 ### DefaultCharacter.at_msg_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1452)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1523)]
 
 ```python
 at_msg_send(self, text=None, to_obj=None, **kwargs)
@@ -705,7 +705,7 @@ was passed to `DefaultCharacter.msg` this hook will never
 get called.
 
 ### DefaultCharacter.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1061)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1132)]
 
 ```python
 at_object_creation(self)
@@ -716,7 +716,7 @@ at_object_creation(self)
  > normal hook to overload for most object types.
 
 ### DefaultCharacter.at_object_delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1069)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1140)]
 
 ```python
 at_object_delete(self)
@@ -728,7 +728,7 @@ at_object_delete(self)
  > deletion is aborted.
 
 ### DefaultCharacter.at_object_leave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1341)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1412)]
 
 ```python
 at_object_leave(self, moved_obj, target_location, **kwargs)
@@ -744,7 +744,7 @@ at_object_leave(self, moved_obj, target_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultCharacter.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1354)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1425)]
 
 ```python
 at_object_receive(self, moved_obj, source_location, **kwargs)
@@ -761,7 +761,7 @@ at_object_receive(self, moved_obj, source_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultCharacter.at_post_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1865)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2013)]
 
 ```python
 at_post_puppet(self, **kwargs)
@@ -781,7 +781,7 @@ at_post_puppet(self, **kwargs)
   puppeting this Object.
 
 ### DefaultCharacter.at_post_unpuppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1887)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2035)]
 
 ```python
 at_post_unpuppet(self, account, session=None, **kwargs)
@@ -801,7 +801,7 @@ at_post_unpuppet(self, account, session=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultCharacter.at_pre_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1849)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1997)]
 
 ```python
 at_pre_puppet(self, account, session=None, **kwargs)
@@ -814,7 +814,7 @@ at_pre_puppet(self, account, session=None, **kwargs)
  - **session** (Session):  Session controlling the connection.
 
 ### DefaultCharacter.at_pre_unpuppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1135)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1206)]
 
 ```python
 at_pre_unpuppet(self, **kwargs)
@@ -834,7 +834,7 @@ at_pre_unpuppet(self, **kwargs)
   puppeting this Object.
 
 ### DefaultCharacter.at_say
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1701)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1772)]
 
 ```python
 at_say(self, message, msg_self=None, msg_location=None, receivers=None, \
@@ -885,7 +885,7 @@ Supported markers by default:
   {location}: the location where object is.
 
 ### DefaultCharacter.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1168)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1239)]
 
 ```python
 at_server_reload(self)
@@ -897,7 +897,7 @@ at_server_reload(self)
  > properties across a restart, this is the place to do it.
 
 ### DefaultCharacter.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1177)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1248)]
 
 ```python
 at_server_shutdown(self)
@@ -908,7 +908,7 @@ at_server_shutdown(self)
  > (i.e. not for a restart).
 
 ### DefaultCharacter.at_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1368)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1439)]
 
 ```python
 at_traverse(self, traversing_object, target_location, **kwargs)
@@ -930,7 +930,7 @@ at_traverse(self, traversing_object, target_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultCharacter.basetype_posthook_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1049)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1120)]
 
 ```python
 basetype_posthook_setup(self)
@@ -945,7 +945,7 @@ basetype_posthook_setup(self)
  > their exit-cmdsets.
 
 ### DefaultCharacter.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1825)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1973)]
 
 ```python
 basetype_setup(self)
@@ -960,7 +960,7 @@ basetype_setup(self)
  > Character object works).
 
 ### DefaultCharacter.clear_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L817)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L823)]
 
 ```python
 clear_contents(self)
@@ -971,7 +971,7 @@ clear_contents(self)
  > to default home.
 
 ### DefaultCharacter.clear_exits
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L807)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L813)]
 
 ```python
 clear_exits(self)
@@ -982,7 +982,7 @@ clear_exits(self)
  > object as a destination.
 
 ### DefaultCharacter.contents_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L240)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L245)]
 
 ```python
 contents_get(self, exclude=None)
@@ -1004,7 +1004,7 @@ contents_get(self, exclude=None)
 Also available as the `contents` property.
 
 ### DefaultCharacter.copy
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L861)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L928)]
 
 ```python
 copy(self, new_key=None)
@@ -1022,8 +1022,35 @@ copy(self, new_key=None)
 #### Returns:
  - **copy** (Object):  A copy of this object.
 
+### DefaultCharacter.create
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1899)]
+
+```python
+create(cls, key, account, **kwargs)
+```
+
+
+ > Creates a basic Character with default parameters, unless otherwise
+ > specified or extended.
+
+ > Provides a friendlier interface to the utils.create_character() function.
+
+#### Args:
+ - **key** (str):  Name of the new Character.
+ - **account** (obj):  Account to associate this Character with. Required as
+  an argument, but one can fake it out by supplying None-- it will
+  change the default lockset and skip creator attribution.
+
+#### Kwargs:
+ - **description** (str):  Brief description for this object.
+ - **ip** (str):  IP address of creator (for object auditing).
+
+#### Returns:
+ - **character** (Object):  A newly created Character of the given typeclass.
+ - **errors** (list):  A list of errors in string form, if any.
+
 ### DefaultCharacter.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L889)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L956)]
 
 ```python
 delete(self)
@@ -1039,7 +1066,7 @@ delete(self)
   successfully or not.
 
 ### DefaultCharacter.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L494)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L500)]
 
 ```python
 execute_cmd(self, raw_string, session=None, **kwargs)
@@ -1074,7 +1101,7 @@ change operating paramaters for commands at run-time.
   command structure.
 
 ### DefaultCharacter.for_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L589)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L595)]
 
 ```python
 for_contents(self, func, exclude=None, **kwargs)
@@ -1095,7 +1122,7 @@ for_contents(self, func, exclude=None, **kwargs)
 Keyword arguments will be passed to the function for all objects.
 
 ### DefaultCharacter.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L272)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L277)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -1121,7 +1148,7 @@ searching, and is expected to produce something useful for
 builders.
 
 ### DefaultCharacter.get_numbered_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L302)]
 
 ```python
 get_numbered_name(self, count, looker, **kwargs)
@@ -1144,7 +1171,7 @@ get_numbered_name(self, count, looker, **kwargs)
  - **plural** (str):  The determined plural form of the key, including the count.
 
 ### DefaultCharacter.move_to
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L677)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L683)]
 
 ```python
 move_to(self, destination, quiet=False, emit_to_obj=None, \
@@ -1194,7 +1221,7 @@ The `DefaultObject` hooks called (if `move_hooks=True`) are, in order:
   7. `self.at_after_move(source_location)`
 
 ### DefaultCharacter.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L530)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L536)]
 
 ```python
 msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
@@ -1228,7 +1255,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 All extra kwargs will be passed on to the protocol.
 
 ### DefaultCharacter.msg_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L611)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L617)]
 
 ```python
 msg_contents(self, text=None, exclude=None, from_obj=None, mapping=None, \
@@ -1281,7 +1308,7 @@ depending on the results of `char.get_display_name(looker)` and
 `npc.get_display_name(looker)` for each particular onlooker
 
 ### DefaultCharacter.return_appearance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1474)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1545)]
 
 ```python
 return_appearance(self, looker, **kwargs)
@@ -1297,7 +1324,7 @@ return_appearance(self, looker, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultCharacter.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L328)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L333)]
 
 ```python
 search(self, searchdata, global_search=False, use_nicks=True, \
@@ -1372,7 +1399,7 @@ error, return will be `None`). If `quiet=True`, the error
 messaging is assumed to be handled by the caller.
 
 ### DefaultCharacter.search_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L459)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L465)]
 
 ```python
 search_account(self, searchdata, quiet=False)
@@ -1405,7 +1432,7 @@ search_account(self, searchdata, quiet=False)
 -------------------
 
 ## DefaultExit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2005)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2219)]
 
 
  > This is the base exit object - it connects a location to another.
@@ -1529,7 +1556,7 @@ Also available as the `contents` property.
 
 
 ### DefaultExit.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1577,7 +1604,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultExit.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L936)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1007)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -1599,7 +1626,7 @@ access(self, accessing_obj, access_type="read", default=False, \
 Passed on to the at_access hook along with the result of the access check.
 
 ### DefaultExit.announce_move_from
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1228)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1299)]
 
 ```python
 announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
@@ -1626,7 +1653,7 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
  - **destination**:  the location of the object after moving.
 
 ### DefaultExit.announce_move_to
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1271)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1342)]
 
 ```python
 announce_move_to(self, source_location, msg=None, mapping=None, **kwargs)
@@ -1653,7 +1680,7 @@ you can use the following as mappings (between braces):
  - **destination**:  the location of the object after moving.
 
 ### DefaultExit.at_access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1185)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1256)]
 
 ```python
 at_access(self, result, accessing_obj, access_type, **kwargs)
@@ -1676,7 +1703,7 @@ Not used by default, added for possible expandability in a
 game.
 
 ### DefaultExit.at_after_move
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1327)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1398)]
 
 ```python
 at_after_move(self, source_location, **kwargs)
@@ -1693,7 +1720,7 @@ at_after_move(self, source_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultExit.at_after_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1387)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1458)]
 
 ```python
 at_after_traverse(self, traversing_object, source_location, **kwargs)
@@ -1714,7 +1741,7 @@ at_after_traverse(self, traversing_object, source_location, **kwargs)
 The target location should normally be available as `self.destination`.
 
 ### DefaultExit.at_before_drop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1640)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1711)]
 
 ```python
 at_before_drop(self, dropper, **kwargs)
@@ -1737,7 +1764,7 @@ If this method returns False/None, the dropping is cancelled
 before it is even started.
 
 ### DefaultExit.at_before_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1565)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1636)]
 
 ```python
 at_before_get(self, getter, **kwargs)
@@ -1760,7 +1787,7 @@ If this method returns False/None, the getting is cancelled
 before it is even started.
 
 ### DefaultExit.at_before_give
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1601)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1672)]
 
 ```python
 at_before_give(self, giver, getter, **kwargs)
@@ -1784,7 +1811,7 @@ If this method returns False/None, the giving is cancelled
 before it is even started.
 
 ### DefaultExit.at_before_move
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1207)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1278)]
 
 ```python
 at_before_move(self, destination, **kwargs)
@@ -1807,7 +1834,7 @@ If this method returns False/None, the move is cancelled
 before it is even started.
 
 ### DefaultExit.at_before_say
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1677)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1748)]
 
 ```python
 at_before_say(self, message, **kwargs)
@@ -1834,7 +1861,7 @@ at_before_say(self, message, **kwargs)
  - **message** (str):  The (possibly modified) text to be spoken.
 
 ### DefaultExit.at_cmdset_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2076)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2364)]
 
 ```python
 at_cmdset_get(self, **kwargs)
@@ -1852,7 +1879,7 @@ at_cmdset_get(self, **kwargs)
   (for example to update aliases).
 
 ### DefaultExit.at_desc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1553)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1624)]
 
 ```python
 at_desc(self, looker=None, **kwargs)
@@ -1867,7 +1894,7 @@ at_desc(self, looker=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultExit.at_drop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1660)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1731)]
 
 ```python
 at_drop(self, dropper, **kwargs)
@@ -1887,7 +1914,7 @@ This hook cannot stop the drop from happening. Use
 permissions or the at_before_drop() hook for that.
 
 ### DefaultExit.at_failed_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2125)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2413)]
 
 ```python
 at_failed_traverse(self, traversing_object, **kwargs)
@@ -1907,7 +1934,7 @@ Attribute `err_traverse` is defined - this will in that case be
 read for an error string instead.
 
 ### DefaultExit.at_first_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L961)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1032)]
 
 ```python
 at_first_save(self)
@@ -1921,7 +1948,7 @@ at_first_save(self)
  > overload the hooks called by this method.
 
 ### DefaultExit.at_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1584)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1655)]
 
 ```python
 at_get(self, getter, **kwargs)
@@ -1941,7 +1968,7 @@ This hook cannot stop the pickup from happening. Use
 permissions or the at_before_get() hook for that.
 
 ### DefaultExit.at_give
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1622)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1693)]
 
 ```python
 at_give(self, giver, getter, **kwargs)
@@ -1962,7 +1989,7 @@ This hook cannot stop the give from happening. Use
 permissions or the at_before_give() hook for that.
 
 ### DefaultExit.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2094)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2382)]
 
 ```python
 at_init(self)
@@ -1974,7 +2001,7 @@ at_init(self)
  > (this most commonly occurs when renaming an existing exit)
 
 ### DefaultExit.at_look
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1521)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1592)]
 
 ```python
 at_look(self, target, **kwargs)
@@ -1997,7 +2024,7 @@ at_look(self, target, **kwargs)
   potentially ready to return to the looker.
 
 ### DefaultExit.at_msg_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1422)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1493)]
 
 ```python
 at_msg_receive(self, text=None, from_obj=None, **kwargs)
@@ -2030,7 +2057,7 @@ If this method returns False, the `msg` operation
 will abort without sending the message.
 
 ### DefaultExit.at_msg_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1452)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1523)]
 
 ```python
 at_msg_send(self, text=None, to_obj=None, **kwargs)
@@ -2053,7 +2080,7 @@ was passed to `DefaultCharacter.msg` this hook will never
 get called.
 
 ### DefaultExit.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1061)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1132)]
 
 ```python
 at_object_creation(self)
@@ -2064,7 +2091,7 @@ at_object_creation(self)
  > normal hook to overload for most object types.
 
 ### DefaultExit.at_object_delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1069)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1140)]
 
 ```python
 at_object_delete(self)
@@ -2076,7 +2103,7 @@ at_object_delete(self)
  > deletion is aborted.
 
 ### DefaultExit.at_object_leave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1341)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1412)]
 
 ```python
 at_object_leave(self, moved_obj, target_location, **kwargs)
@@ -2092,7 +2119,7 @@ at_object_leave(self, moved_obj, target_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultExit.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1354)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1425)]
 
 ```python
 at_object_receive(self, moved_obj, source_location, **kwargs)
@@ -2109,7 +2136,7 @@ at_object_receive(self, moved_obj, source_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultExit.at_post_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1118)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1189)]
 
 ```python
 at_post_puppet(self, **kwargs)
@@ -2129,7 +2156,7 @@ at_post_puppet(self, **kwargs)
   puppeting this Object.
 
 ### DefaultExit.at_post_unpuppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1223)]
 
 ```python
 at_post_unpuppet(self, account, session=None, **kwargs)
@@ -2148,7 +2175,7 @@ at_post_unpuppet(self, account, session=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultExit.at_pre_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1104)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1175)]
 
 ```python
 at_pre_puppet(self, account, session=None, **kwargs)
@@ -2165,7 +2192,7 @@ at_pre_puppet(self, account, session=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultExit.at_pre_unpuppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1135)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1206)]
 
 ```python
 at_pre_unpuppet(self, **kwargs)
@@ -2185,7 +2212,7 @@ at_pre_unpuppet(self, **kwargs)
   puppeting this Object.
 
 ### DefaultExit.at_say
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1701)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1772)]
 
 ```python
 at_say(self, message, msg_self=None, msg_location=None, receivers=None, \
@@ -2236,7 +2263,7 @@ Supported markers by default:
   {location}: the location where object is.
 
 ### DefaultExit.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1168)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1239)]
 
 ```python
 at_server_reload(self)
@@ -2248,7 +2275,7 @@ at_server_reload(self)
  > properties across a restart, this is the place to do it.
 
 ### DefaultExit.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1177)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1248)]
 
 ```python
 at_server_shutdown(self)
@@ -2259,7 +2286,7 @@ at_server_shutdown(self)
  > (i.e. not for a restart).
 
 ### DefaultExit.at_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2102)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2390)]
 
 ```python
 at_traverse(self, traversing_object, target_location, **kwargs)
@@ -2276,7 +2303,7 @@ at_traverse(self, traversing_object, target_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultExit.basetype_posthook_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1049)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1120)]
 
 ```python
 basetype_posthook_setup(self)
@@ -2291,7 +2318,7 @@ basetype_posthook_setup(self)
  > their exit-cmdsets.
 
 ### DefaultExit.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2057)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2345)]
 
 ```python
 basetype_setup(self)
@@ -2304,7 +2331,7 @@ basetype_setup(self)
  > sure you include all the functionality in this method.
 
 ### DefaultExit.clear_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L817)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L823)]
 
 ```python
 clear_contents(self)
@@ -2315,7 +2342,7 @@ clear_contents(self)
  > to default home.
 
 ### DefaultExit.clear_exits
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L807)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L813)]
 
 ```python
 clear_exits(self)
@@ -2326,7 +2353,7 @@ clear_exits(self)
  > object as a destination.
 
 ### DefaultExit.contents_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L240)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L245)]
 
 ```python
 contents_get(self, exclude=None)
@@ -2348,7 +2375,7 @@ contents_get(self, exclude=None)
 Also available as the `contents` property.
 
 ### DefaultExit.copy
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L861)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L928)]
 
 ```python
 copy(self, new_key=None)
@@ -2366,8 +2393,36 @@ copy(self, new_key=None)
 #### Returns:
  - **copy** (Object):  A copy of this object.
 
+### DefaultExit.create
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2278)]
+
+```python
+create(cls, key, account, source, dest, **kwargs)
+```
+
+
+ > Creates a basic Exit with default parameters, unless otherwise
+ > specified or extended.
+
+ > Provides a friendlier interface to the utils.create_object() function.
+
+#### Args:
+ - **key** (str):  Name of the new Exit, as it should appear from the
+  source room.
+ - **account** (obj):  Account to associate this Exit with.
+ - **source** (Room):  The room to create this exit in.
+ - **dest** (Room):  The room to which this exit should go.
+
+#### Kwargs:
+ - **description** (str):  Brief description for this object.
+ - **ip** (str):  IP address of creator (for object auditing).
+
+#### Returns:
+ - **exit** (Object):  A newly created Room of the given typeclass.
+ - **errors** (list):  A list of errors in string form, if any.
+
 ### DefaultExit.create_exit_cmdset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2023)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2244)]
 
 ```python
 create_exit_cmdset(self, exidbobj)
@@ -2384,7 +2439,7 @@ create_exit_cmdset(self, exidbobj)
  - **exidbobj** (Object):  The DefaultExit object to base the command on.
 
 ### DefaultExit.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L889)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L956)]
 
 ```python
 delete(self)
@@ -2400,7 +2455,7 @@ delete(self)
   successfully or not.
 
 ### DefaultExit.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L494)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L500)]
 
 ```python
 execute_cmd(self, raw_string, session=None, **kwargs)
@@ -2435,7 +2490,7 @@ change operating paramaters for commands at run-time.
   command structure.
 
 ### DefaultExit.for_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L589)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L595)]
 
 ```python
 for_contents(self, func, exclude=None, **kwargs)
@@ -2456,7 +2511,7 @@ for_contents(self, func, exclude=None, **kwargs)
 Keyword arguments will be passed to the function for all objects.
 
 ### DefaultExit.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L272)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L277)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -2482,7 +2537,7 @@ searching, and is expected to produce something useful for
 builders.
 
 ### DefaultExit.get_numbered_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L302)]
 
 ```python
 get_numbered_name(self, count, looker, **kwargs)
@@ -2505,7 +2560,7 @@ get_numbered_name(self, count, looker, **kwargs)
  - **plural** (str):  The determined plural form of the key, including the count.
 
 ### DefaultExit.move_to
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L677)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L683)]
 
 ```python
 move_to(self, destination, quiet=False, emit_to_obj=None, \
@@ -2555,7 +2610,7 @@ The `DefaultObject` hooks called (if `move_hooks=True`) are, in order:
   7. `self.at_after_move(source_location)`
 
 ### DefaultExit.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L530)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L536)]
 
 ```python
 msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
@@ -2589,7 +2644,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 All extra kwargs will be passed on to the protocol.
 
 ### DefaultExit.msg_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L611)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L617)]
 
 ```python
 msg_contents(self, text=None, exclude=None, from_obj=None, mapping=None, \
@@ -2642,7 +2697,7 @@ depending on the results of `char.get_display_name(looker)` and
 `npc.get_display_name(looker)` for each particular onlooker
 
 ### DefaultExit.return_appearance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1474)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1545)]
 
 ```python
 return_appearance(self, looker, **kwargs)
@@ -2658,7 +2713,7 @@ return_appearance(self, looker, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultExit.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L328)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L333)]
 
 ```python
 search(self, searchdata, global_search=False, use_nicks=True, \
@@ -2733,7 +2788,7 @@ error, return will be `None`). If `quiet=True`, the error
 messaging is assumed to be handled by the caller.
 
 ### DefaultExit.search_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L459)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L465)]
 
 ```python
 search_account(self, searchdata, quiet=False)
@@ -2766,7 +2821,7 @@ search_account(self, searchdata, quiet=False)
 -------------------
 
 ## DefaultObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L181)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L182)]
 
 
  > This is the root typeclass object, representing all entities that
@@ -2892,7 +2947,7 @@ Also available as the `contents` property.
 
 
 ### DefaultObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -2940,7 +2995,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L936)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1007)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -2962,7 +3017,7 @@ access(self, accessing_obj, access_type="read", default=False, \
 Passed on to the at_access hook along with the result of the access check.
 
 ### DefaultObject.announce_move_from
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1228)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1299)]
 
 ```python
 announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
@@ -2989,7 +3044,7 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
  - **destination**:  the location of the object after moving.
 
 ### DefaultObject.announce_move_to
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1271)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1342)]
 
 ```python
 announce_move_to(self, source_location, msg=None, mapping=None, **kwargs)
@@ -3016,7 +3071,7 @@ you can use the following as mappings (between braces):
  - **destination**:  the location of the object after moving.
 
 ### DefaultObject.at_access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1185)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1256)]
 
 ```python
 at_access(self, result, accessing_obj, access_type, **kwargs)
@@ -3039,7 +3094,7 @@ Not used by default, added for possible expandability in a
 game.
 
 ### DefaultObject.at_after_move
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1327)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1398)]
 
 ```python
 at_after_move(self, source_location, **kwargs)
@@ -3056,7 +3111,7 @@ at_after_move(self, source_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultObject.at_after_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1387)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1458)]
 
 ```python
 at_after_traverse(self, traversing_object, source_location, **kwargs)
@@ -3077,7 +3132,7 @@ at_after_traverse(self, traversing_object, source_location, **kwargs)
 The target location should normally be available as `self.destination`.
 
 ### DefaultObject.at_before_drop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1640)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1711)]
 
 ```python
 at_before_drop(self, dropper, **kwargs)
@@ -3100,7 +3155,7 @@ If this method returns False/None, the dropping is cancelled
 before it is even started.
 
 ### DefaultObject.at_before_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1565)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1636)]
 
 ```python
 at_before_get(self, getter, **kwargs)
@@ -3123,7 +3178,7 @@ If this method returns False/None, the getting is cancelled
 before it is even started.
 
 ### DefaultObject.at_before_give
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1601)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1672)]
 
 ```python
 at_before_give(self, giver, getter, **kwargs)
@@ -3147,7 +3202,7 @@ If this method returns False/None, the giving is cancelled
 before it is even started.
 
 ### DefaultObject.at_before_move
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1207)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1278)]
 
 ```python
 at_before_move(self, destination, **kwargs)
@@ -3170,7 +3225,7 @@ If this method returns False/None, the move is cancelled
 before it is even started.
 
 ### DefaultObject.at_before_say
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1677)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1748)]
 
 ```python
 at_before_say(self, message, **kwargs)
@@ -3197,7 +3252,7 @@ at_before_say(self, message, **kwargs)
  - **message** (str):  The (possibly modified) text to be spoken.
 
 ### DefaultObject.at_cmdset_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1089)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1160)]
 
 ```python
 at_cmdset_get(self, **kwargs)
@@ -3215,7 +3270,7 @@ at_cmdset_get(self, **kwargs)
   this cmdset.
 
 ### DefaultObject.at_desc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1553)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1624)]
 
 ```python
 at_desc(self, looker=None, **kwargs)
@@ -3230,7 +3285,7 @@ at_desc(self, looker=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultObject.at_drop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1660)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1731)]
 
 ```python
 at_drop(self, dropper, **kwargs)
@@ -3250,7 +3305,7 @@ This hook cannot stop the drop from happening. Use
 permissions or the at_before_drop() hook for that.
 
 ### DefaultObject.at_failed_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1404)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1475)]
 
 ```python
 at_failed_traverse(self, traversing_object, **kwargs)
@@ -3271,7 +3326,7 @@ Attribute `err_traverse` is defined - this will in that case be
 read for an error string instead.
 
 ### DefaultObject.at_first_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L961)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1032)]
 
 ```python
 at_first_save(self)
@@ -3285,7 +3340,7 @@ at_first_save(self)
  > overload the hooks called by this method.
 
 ### DefaultObject.at_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1584)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1655)]
 
 ```python
 at_get(self, getter, **kwargs)
@@ -3305,7 +3360,7 @@ This hook cannot stop the pickup from happening. Use
 permissions or the at_before_get() hook for that.
 
 ### DefaultObject.at_give
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1622)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1693)]
 
 ```python
 at_give(self, giver, getter, **kwargs)
@@ -3326,7 +3381,7 @@ This hook cannot stop the give from happening. Use
 permissions or the at_before_give() hook for that.
 
 ### DefaultObject.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1078)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1149)]
 
 ```python
 at_init(self)
@@ -3340,7 +3395,7 @@ at_init(self)
  > restart or reload.
 
 ### DefaultObject.at_look
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1521)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1592)]
 
 ```python
 at_look(self, target, **kwargs)
@@ -3363,7 +3418,7 @@ at_look(self, target, **kwargs)
   potentially ready to return to the looker.
 
 ### DefaultObject.at_msg_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1422)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1493)]
 
 ```python
 at_msg_receive(self, text=None, from_obj=None, **kwargs)
@@ -3396,7 +3451,7 @@ If this method returns False, the `msg` operation
 will abort without sending the message.
 
 ### DefaultObject.at_msg_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1452)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1523)]
 
 ```python
 at_msg_send(self, text=None, to_obj=None, **kwargs)
@@ -3419,7 +3474,7 @@ was passed to `DefaultCharacter.msg` this hook will never
 get called.
 
 ### DefaultObject.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1061)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1132)]
 
 ```python
 at_object_creation(self)
@@ -3430,7 +3485,7 @@ at_object_creation(self)
  > normal hook to overload for most object types.
 
 ### DefaultObject.at_object_delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1069)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1140)]
 
 ```python
 at_object_delete(self)
@@ -3442,7 +3497,7 @@ at_object_delete(self)
  > deletion is aborted.
 
 ### DefaultObject.at_object_leave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1341)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1412)]
 
 ```python
 at_object_leave(self, moved_obj, target_location, **kwargs)
@@ -3458,7 +3513,7 @@ at_object_leave(self, moved_obj, target_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultObject.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1354)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1425)]
 
 ```python
 at_object_receive(self, moved_obj, source_location, **kwargs)
@@ -3475,7 +3530,7 @@ at_object_receive(self, moved_obj, source_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultObject.at_post_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1118)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1189)]
 
 ```python
 at_post_puppet(self, **kwargs)
@@ -3495,7 +3550,7 @@ at_post_puppet(self, **kwargs)
   puppeting this Object.
 
 ### DefaultObject.at_post_unpuppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1223)]
 
 ```python
 at_post_unpuppet(self, account, session=None, **kwargs)
@@ -3514,7 +3569,7 @@ at_post_unpuppet(self, account, session=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultObject.at_pre_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1104)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1175)]
 
 ```python
 at_pre_puppet(self, account, session=None, **kwargs)
@@ -3531,7 +3586,7 @@ at_pre_puppet(self, account, session=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultObject.at_pre_unpuppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1135)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1206)]
 
 ```python
 at_pre_unpuppet(self, **kwargs)
@@ -3551,7 +3606,7 @@ at_pre_unpuppet(self, **kwargs)
   puppeting this Object.
 
 ### DefaultObject.at_say
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1701)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1772)]
 
 ```python
 at_say(self, message, msg_self=None, msg_location=None, receivers=None, \
@@ -3602,7 +3657,7 @@ Supported markers by default:
   {location}: the location where object is.
 
 ### DefaultObject.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1168)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1239)]
 
 ```python
 at_server_reload(self)
@@ -3614,7 +3669,7 @@ at_server_reload(self)
  > properties across a restart, this is the place to do it.
 
 ### DefaultObject.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1177)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1248)]
 
 ```python
 at_server_shutdown(self)
@@ -3625,7 +3680,7 @@ at_server_shutdown(self)
  > (i.e. not for a restart).
 
 ### DefaultObject.at_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1368)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1439)]
 
 ```python
 at_traverse(self, traversing_object, target_location, **kwargs)
@@ -3647,7 +3702,7 @@ at_traverse(self, traversing_object, target_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultObject.basetype_posthook_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1049)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1120)]
 
 ```python
 basetype_posthook_setup(self)
@@ -3662,7 +3717,7 @@ basetype_posthook_setup(self)
  > their exit-cmdsets.
 
 ### DefaultObject.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1024)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1095)]
 
 ```python
 basetype_setup(self)
@@ -3676,7 +3731,7 @@ basetype_setup(self)
  > fundamental things like names of permission groups.
 
 ### DefaultObject.clear_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L817)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L823)]
 
 ```python
 clear_contents(self)
@@ -3687,7 +3742,7 @@ clear_contents(self)
  > to default home.
 
 ### DefaultObject.clear_exits
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L807)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L813)]
 
 ```python
 clear_exits(self)
@@ -3698,7 +3753,7 @@ clear_exits(self)
  > object as a destination.
 
 ### DefaultObject.contents_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L240)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L245)]
 
 ```python
 contents_get(self, exclude=None)
@@ -3720,7 +3775,7 @@ contents_get(self, exclude=None)
 Also available as the `contents` property.
 
 ### DefaultObject.copy
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L861)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L928)]
 
 ```python
 copy(self, new_key=None)
@@ -3738,8 +3793,33 @@ copy(self, new_key=None)
 #### Returns:
  - **copy** (Object):  A copy of this object.
 
+### DefaultObject.create
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L867)]
+
+```python
+create(cls, key, account=None, **kwargs)
+```
+
+
+ > Creates a basic object with default parameters, unless otherwise
+ > specified or extended.
+
+ > Provides a friendlier interface to the utils.create_object() function.
+
+#### Args:
+ - **key** (str):  Name of the new object.
+ - **account** (Account):  Account to attribute this object to.
+
+#### Kwargs:
+ - **description** (str):  Brief description for this object.
+ - **ip** (str):  IP address of creator (for object auditing).
+
+#### Returns:
+ - **object** (Object):  A newly created object of the given typeclass.
+ - **errors** (list):  A list of errors in string form, if any.
+
 ### DefaultObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L889)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L956)]
 
 ```python
 delete(self)
@@ -3755,7 +3835,7 @@ delete(self)
   successfully or not.
 
 ### DefaultObject.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L494)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L500)]
 
 ```python
 execute_cmd(self, raw_string, session=None, **kwargs)
@@ -3790,7 +3870,7 @@ change operating paramaters for commands at run-time.
   command structure.
 
 ### DefaultObject.for_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L589)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L595)]
 
 ```python
 for_contents(self, func, exclude=None, **kwargs)
@@ -3811,7 +3891,7 @@ for_contents(self, func, exclude=None, **kwargs)
 Keyword arguments will be passed to the function for all objects.
 
 ### DefaultObject.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L272)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L277)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -3837,7 +3917,7 @@ searching, and is expected to produce something useful for
 builders.
 
 ### DefaultObject.get_numbered_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L302)]
 
 ```python
 get_numbered_name(self, count, looker, **kwargs)
@@ -3860,7 +3940,7 @@ get_numbered_name(self, count, looker, **kwargs)
  - **plural** (str):  The determined plural form of the key, including the count.
 
 ### DefaultObject.move_to
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L677)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L683)]
 
 ```python
 move_to(self, destination, quiet=False, emit_to_obj=None, \
@@ -3910,7 +3990,7 @@ The `DefaultObject` hooks called (if `move_hooks=True`) are, in order:
   7. `self.at_after_move(source_location)`
 
 ### DefaultObject.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L530)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L536)]
 
 ```python
 msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
@@ -3944,7 +4024,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 All extra kwargs will be passed on to the protocol.
 
 ### DefaultObject.msg_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L611)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L617)]
 
 ```python
 msg_contents(self, text=None, exclude=None, from_obj=None, mapping=None, \
@@ -3997,7 +4077,7 @@ depending on the results of `char.get_display_name(looker)` and
 `npc.get_display_name(looker)` for each particular onlooker
 
 ### DefaultObject.return_appearance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1474)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1545)]
 
 ```python
 return_appearance(self, looker, **kwargs)
@@ -4013,7 +4093,7 @@ return_appearance(self, looker, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultObject.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L328)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L333)]
 
 ```python
 search(self, searchdata, global_search=False, use_nicks=True, \
@@ -4088,7 +4168,7 @@ error, return will be `None`). If `quiet=True`, the error
 messaging is assumed to be handled by the caller.
 
 ### DefaultObject.search_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L459)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L465)]
 
 ```python
 search_account(self, searchdata, quiet=False)
@@ -4121,7 +4201,7 @@ search_account(self, searchdata, quiet=False)
 -------------------
 
 ## DefaultRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1936)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2084)]
 
 
  > This is the base room object. It's just like any Object except its
@@ -4240,7 +4320,7 @@ Also available as the `contents` property.
 
 
 ### DefaultRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -4288,7 +4368,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultRoom.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L936)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1007)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -4310,7 +4390,7 @@ access(self, accessing_obj, access_type="read", default=False, \
 Passed on to the at_access hook along with the result of the access check.
 
 ### DefaultRoom.announce_move_from
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1228)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1299)]
 
 ```python
 announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
@@ -4337,7 +4417,7 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
  - **destination**:  the location of the object after moving.
 
 ### DefaultRoom.announce_move_to
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1271)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1342)]
 
 ```python
 announce_move_to(self, source_location, msg=None, mapping=None, **kwargs)
@@ -4364,7 +4444,7 @@ you can use the following as mappings (between braces):
  - **destination**:  the location of the object after moving.
 
 ### DefaultRoom.at_access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1185)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1256)]
 
 ```python
 at_access(self, result, accessing_obj, access_type, **kwargs)
@@ -4387,7 +4467,7 @@ Not used by default, added for possible expandability in a
 game.
 
 ### DefaultRoom.at_after_move
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1327)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1398)]
 
 ```python
 at_after_move(self, source_location, **kwargs)
@@ -4404,7 +4484,7 @@ at_after_move(self, source_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultRoom.at_after_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1387)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1458)]
 
 ```python
 at_after_traverse(self, traversing_object, source_location, **kwargs)
@@ -4425,7 +4505,7 @@ at_after_traverse(self, traversing_object, source_location, **kwargs)
 The target location should normally be available as `self.destination`.
 
 ### DefaultRoom.at_before_drop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1640)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1711)]
 
 ```python
 at_before_drop(self, dropper, **kwargs)
@@ -4448,7 +4528,7 @@ If this method returns False/None, the dropping is cancelled
 before it is even started.
 
 ### DefaultRoom.at_before_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1565)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1636)]
 
 ```python
 at_before_get(self, getter, **kwargs)
@@ -4471,7 +4551,7 @@ If this method returns False/None, the getting is cancelled
 before it is even started.
 
 ### DefaultRoom.at_before_give
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1601)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1672)]
 
 ```python
 at_before_give(self, giver, getter, **kwargs)
@@ -4495,7 +4575,7 @@ If this method returns False/None, the giving is cancelled
 before it is even started.
 
 ### DefaultRoom.at_before_move
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1207)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1278)]
 
 ```python
 at_before_move(self, destination, **kwargs)
@@ -4518,7 +4598,7 @@ If this method returns False/None, the move is cancelled
 before it is even started.
 
 ### DefaultRoom.at_before_say
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1677)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1748)]
 
 ```python
 at_before_say(self, message, **kwargs)
@@ -4545,7 +4625,7 @@ at_before_say(self, message, **kwargs)
  - **message** (str):  The (possibly modified) text to be spoken.
 
 ### DefaultRoom.at_cmdset_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1089)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1160)]
 
 ```python
 at_cmdset_get(self, **kwargs)
@@ -4563,7 +4643,7 @@ at_cmdset_get(self, **kwargs)
   this cmdset.
 
 ### DefaultRoom.at_desc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1553)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1624)]
 
 ```python
 at_desc(self, looker=None, **kwargs)
@@ -4578,7 +4658,7 @@ at_desc(self, looker=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultRoom.at_drop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1660)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1731)]
 
 ```python
 at_drop(self, dropper, **kwargs)
@@ -4598,7 +4678,7 @@ This hook cannot stop the drop from happening. Use
 permissions or the at_before_drop() hook for that.
 
 ### DefaultRoom.at_failed_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1404)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1475)]
 
 ```python
 at_failed_traverse(self, traversing_object, **kwargs)
@@ -4619,7 +4699,7 @@ Attribute `err_traverse` is defined - this will in that case be
 read for an error string instead.
 
 ### DefaultRoom.at_first_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L961)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1032)]
 
 ```python
 at_first_save(self)
@@ -4633,7 +4713,7 @@ at_first_save(self)
  > overload the hooks called by this method.
 
 ### DefaultRoom.at_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1584)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1655)]
 
 ```python
 at_get(self, getter, **kwargs)
@@ -4653,7 +4733,7 @@ This hook cannot stop the pickup from happening. Use
 permissions or the at_before_get() hook for that.
 
 ### DefaultRoom.at_give
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1622)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1693)]
 
 ```python
 at_give(self, giver, getter, **kwargs)
@@ -4674,7 +4754,7 @@ This hook cannot stop the give from happening. Use
 permissions or the at_before_give() hook for that.
 
 ### DefaultRoom.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1078)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1149)]
 
 ```python
 at_init(self)
@@ -4688,7 +4768,7 @@ at_init(self)
  > restart or reload.
 
 ### DefaultRoom.at_look
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1521)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1592)]
 
 ```python
 at_look(self, target, **kwargs)
@@ -4711,7 +4791,7 @@ at_look(self, target, **kwargs)
   potentially ready to return to the looker.
 
 ### DefaultRoom.at_msg_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1422)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1493)]
 
 ```python
 at_msg_receive(self, text=None, from_obj=None, **kwargs)
@@ -4744,7 +4824,7 @@ If this method returns False, the `msg` operation
 will abort without sending the message.
 
 ### DefaultRoom.at_msg_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1452)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1523)]
 
 ```python
 at_msg_send(self, text=None, to_obj=None, **kwargs)
@@ -4767,7 +4847,7 @@ was passed to `DefaultCharacter.msg` this hook will never
 get called.
 
 ### DefaultRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1061)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1132)]
 
 ```python
 at_object_creation(self)
@@ -4778,7 +4858,7 @@ at_object_creation(self)
  > normal hook to overload for most object types.
 
 ### DefaultRoom.at_object_delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1069)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1140)]
 
 ```python
 at_object_delete(self)
@@ -4790,7 +4870,7 @@ at_object_delete(self)
  > deletion is aborted.
 
 ### DefaultRoom.at_object_leave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1341)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1412)]
 
 ```python
 at_object_leave(self, moved_obj, target_location, **kwargs)
@@ -4806,7 +4886,7 @@ at_object_leave(self, moved_obj, target_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1354)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1425)]
 
 ```python
 at_object_receive(self, moved_obj, source_location, **kwargs)
@@ -4823,7 +4903,7 @@ at_object_receive(self, moved_obj, source_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultRoom.at_post_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1118)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1189)]
 
 ```python
 at_post_puppet(self, **kwargs)
@@ -4843,7 +4923,7 @@ at_post_puppet(self, **kwargs)
   puppeting this Object.
 
 ### DefaultRoom.at_post_unpuppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1223)]
 
 ```python
 at_post_unpuppet(self, account, session=None, **kwargs)
@@ -4862,7 +4942,7 @@ at_post_unpuppet(self, account, session=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultRoom.at_pre_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1104)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1175)]
 
 ```python
 at_pre_puppet(self, account, session=None, **kwargs)
@@ -4879,7 +4959,7 @@ at_pre_puppet(self, account, session=None, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultRoom.at_pre_unpuppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1135)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1206)]
 
 ```python
 at_pre_unpuppet(self, **kwargs)
@@ -4899,7 +4979,7 @@ at_pre_unpuppet(self, **kwargs)
   puppeting this Object.
 
 ### DefaultRoom.at_say
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1701)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1772)]
 
 ```python
 at_say(self, message, msg_self=None, msg_location=None, receivers=None, \
@@ -4950,7 +5030,7 @@ Supported markers by default:
   {location}: the location where object is.
 
 ### DefaultRoom.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1168)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1239)]
 
 ```python
 at_server_reload(self)
@@ -4962,7 +5042,7 @@ at_server_reload(self)
  > properties across a restart, this is the place to do it.
 
 ### DefaultRoom.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1177)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1248)]
 
 ```python
 at_server_shutdown(self)
@@ -4973,7 +5053,7 @@ at_server_shutdown(self)
  > (i.e. not for a restart).
 
 ### DefaultRoom.at_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1368)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1439)]
 
 ```python
 at_traverse(self, traversing_object, target_location, **kwargs)
@@ -4995,7 +5075,7 @@ at_traverse(self, traversing_object, target_location, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultRoom.basetype_posthook_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1049)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1120)]
 
 ```python
 basetype_posthook_setup(self)
@@ -5010,7 +5090,7 @@ basetype_posthook_setup(self)
  > their exit-cmdsets.
 
 ### DefaultRoom.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1942)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2156)]
 
 ```python
 basetype_setup(self)
@@ -5021,7 +5101,7 @@ basetype_setup(self)
  > cannot be picked up.
 
 ### DefaultRoom.clear_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L817)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L823)]
 
 ```python
 clear_contents(self)
@@ -5032,7 +5112,7 @@ clear_contents(self)
  > to default home.
 
 ### DefaultRoom.clear_exits
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L807)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L813)]
 
 ```python
 clear_exits(self)
@@ -5043,7 +5123,7 @@ clear_exits(self)
  > object as a destination.
 
 ### DefaultRoom.contents_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L240)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L245)]
 
 ```python
 contents_get(self, exclude=None)
@@ -5065,7 +5145,7 @@ contents_get(self, exclude=None)
 Also available as the `contents` property.
 
 ### DefaultRoom.copy
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L861)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L928)]
 
 ```python
 copy(self, new_key=None)
@@ -5083,8 +5163,33 @@ copy(self, new_key=None)
 #### Returns:
  - **copy** (Object):  A copy of this object.
 
+### DefaultRoom.create
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2095)]
+
+```python
+create(cls, key, account, **kwargs)
+```
+
+
+ > Creates a basic Room with default parameters, unless otherwise
+ > specified or extended.
+
+ > Provides a friendlier interface to the utils.create_object() function.
+
+#### Args:
+ - **key** (str):  Name of the new Room.
+ - **account** (obj):  Account to associate this Room with.
+
+#### Kwargs:
+ - **description** (str):  Brief description for this object.
+ - **ip** (str):  IP address of creator (for object auditing).
+
+#### Returns:
+ - **room** (Object):  A newly created Room of the given typeclass.
+ - **errors** (list):  A list of errors in string form, if any.
+
 ### DefaultRoom.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L889)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L956)]
 
 ```python
 delete(self)
@@ -5100,7 +5205,7 @@ delete(self)
   successfully or not.
 
 ### DefaultRoom.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L494)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L500)]
 
 ```python
 execute_cmd(self, raw_string, session=None, **kwargs)
@@ -5135,7 +5240,7 @@ change operating paramaters for commands at run-time.
   command structure.
 
 ### DefaultRoom.for_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L589)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L595)]
 
 ```python
 for_contents(self, func, exclude=None, **kwargs)
@@ -5156,7 +5261,7 @@ for_contents(self, func, exclude=None, **kwargs)
 Keyword arguments will be passed to the function for all objects.
 
 ### DefaultRoom.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L272)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L277)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -5182,7 +5287,7 @@ searching, and is expected to produce something useful for
 builders.
 
 ### DefaultRoom.get_numbered_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L302)]
 
 ```python
 get_numbered_name(self, count, looker, **kwargs)
@@ -5205,7 +5310,7 @@ get_numbered_name(self, count, looker, **kwargs)
  - **plural** (str):  The determined plural form of the key, including the count.
 
 ### DefaultRoom.move_to
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L677)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L683)]
 
 ```python
 move_to(self, destination, quiet=False, emit_to_obj=None, \
@@ -5255,7 +5360,7 @@ The `DefaultObject` hooks called (if `move_hooks=True`) are, in order:
   7. `self.at_after_move(source_location)`
 
 ### DefaultRoom.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L530)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L536)]
 
 ```python
 msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
@@ -5289,7 +5394,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 All extra kwargs will be passed on to the protocol.
 
 ### DefaultRoom.msg_contents
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L611)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L617)]
 
 ```python
 msg_contents(self, text=None, exclude=None, from_obj=None, mapping=None, \
@@ -5342,7 +5447,7 @@ depending on the results of `char.get_display_name(looker)` and
 `npc.get_display_name(looker)` for each particular onlooker
 
 ### DefaultRoom.return_appearance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1474)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1545)]
 
 ```python
 return_appearance(self, looker, **kwargs)
@@ -5358,7 +5463,7 @@ return_appearance(self, looker, **kwargs)
   overriding the call (unused by default).
 
 ### DefaultRoom.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L328)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L333)]
 
 ```python
 search(self, searchdata, global_search=False, use_nicks=True, \
@@ -5433,7 +5538,7 @@ error, return will be `None`). If `quiet=True`, the error
 messaging is assumed to be handled by the caller.
 
 ### DefaultRoom.search_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L459)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L465)]
 
 ```python
 search_account(self, searchdata, quiet=False)
@@ -5466,7 +5571,7 @@ search_account(self, searchdata, quiet=False)
 -------------------
 
 ## ExitCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1959)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2173)]
 
 
  > This is a command that simply cause the caller to traverse
@@ -5491,7 +5596,7 @@ __init__(self, **kwargs)
 
 
 ### ExitCommand.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1967)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2181)]
 
 ```python
 func(self)
@@ -5501,7 +5606,7 @@ func(self)
  > Default exit traverse if no syscommand is defined.
 
 ### ExitCommand.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1984)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2198)]
 
 ```python
 get_extra_info(self, caller, **kwargs)
@@ -5523,7 +5628,7 @@ A string with identifying information to disambiguate the command, conventionall
 -------------------
 
 ## ObjectSessionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L43)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L44)]
 
 
  > Handles the get/setting of the sessid
@@ -5532,7 +5637,7 @@ A string with identifying information to disambiguate the command, conventionall
 
 
 ### ObjectSessionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L49)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L50)]
 
 ```python
 __init__(self, obj)
@@ -5549,7 +5654,7 @@ __init__(self, obj)
 
 
 ### ObjectSessionHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L110)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L111)]
 
 ```python
 add(self, session)
@@ -5566,7 +5671,7 @@ We will only add a session/sessid if this actually also exists
 in the the core sessionhandler.
 
 ### ObjectSessionHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L100)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L101)]
 
 ```python
 all(self)
@@ -5579,7 +5684,7 @@ all(self)
  - **sessions** (list):  All sessions.
 
 ### ObjectSessionHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L157)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L158)]
 
 ```python
 clear(self)
@@ -5589,7 +5694,7 @@ clear(self)
  > Clear all handled sessids.
 
 ### ObjectSessionHandler.count
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L166)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L167)]
 
 ```python
 count(self)
@@ -5602,7 +5707,7 @@ count(self)
  - **sesslen** (int):  Number of sessions handled.
 
 ### ObjectSessionHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L72)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L73)]
 
 ```python
 get(self, sessid=None)
@@ -5622,7 +5727,7 @@ get(self, sessid=None)
 Aliased to `self.all()`.
 
 ### ObjectSessionHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L138)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L139)]
 
 ```python
 remove(self, session)

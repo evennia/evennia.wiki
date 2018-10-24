@@ -85,7 +85,7 @@ the ansi mapping.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L469)]
 
 ```python
-parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7f86d65ec590>, \
+parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7fe6375f3c90>, \
     xterm256=False, mxp=False)
 ```
 
@@ -122,7 +122,7 @@ raw(string)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L487)]
 
 ```python
-strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f86d65ec590>)
+strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7fe6375f3c90>)
 ```
 
 
@@ -141,7 +141,7 @@ strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f86d65ec59
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L503)]
 
 ```python
-strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f86d65ec590>)
+strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7fe6375f3c90>)
 ```
 
 

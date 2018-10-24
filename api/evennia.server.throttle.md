@@ -34,10 +34,10 @@
 -------------------
 
 ## Throttle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L4)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L6)]
 
 
- > Keeps a running count of failed actions per IP address. 
+ > Keeps a running count of failed actions per IP address.
 
  > Available methods indicate whether or not the number of failures exceeds a
  > particular threshold.
@@ -50,7 +50,7 @@
 
 
 ### Throttle.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L19)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L21)]
 
 ```python
 __init__(self, **kwargs)
@@ -72,7 +72,7 @@ __init__(self, **kwargs)
 
 
 ### Throttle.check
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L70)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L84)]
 
 ```python
 check(self, ip)
@@ -80,7 +80,7 @@ check(self, ip)
 
 
  > This will check the session's address against the
- > storage dictionary to check they haven't spammed too many 
+ > storage dictionary to check they haven't spammed too many
  > fails recently.
 
 #### Args:
@@ -91,7 +91,7 @@ check(self, ip)
   False otherwise.
 
 ### Throttle.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L35)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L37)]
 
 ```python
 get(self, ip=None)
@@ -104,24 +104,26 @@ get(self, ip=None)
  - **ip** (str, optional):  IP address of requestor
 
 #### Returns:
- - **storage** (dict):  When no IP is provided, returns a dict of all 
-  current IPs being tracked and the timestamps of their recent 
+ - **storage** (dict):  When no IP is provided, returns a dict of all
+  current IPs being tracked and the timestamps of their recent
   failures.
- - **timestamps** (deque):  When an IP is provided, returns a deque of 
+ - **timestamps** (deque):  When an IP is provided, returns a deque of
   timestamps of recent failures only for that IP.
 
 ### Throttle.update
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L53)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L55)]
 
 ```python
-update(self, ip)
+update(self, ip, failmsg="Exceeded threshold.")
 ```
 
 
- > Store the time of the latest failure/
+ > Store the time of the latest failure.
 
 #### Args:
  - **ip** (str):  IP address of requestor
+ - **failmsg** (str, optional):  Message to display in logs upon activation
+  of throttle.
 
 #### Returns:
 None

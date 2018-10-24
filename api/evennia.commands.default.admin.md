@@ -27,8 +27,8 @@ Admin commands
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
     - _**[CmdBan](evennia.commands.default.admin#cmdban)**_
     - _**[CmdBoot](evennia.commands.default.admin#cmdboot)**_
-    - _**[CmdDelAccount](evennia.commands.default.admin#cmddelaccount)**_
     - _**[CmdEmit](evennia.commands.default.admin#cmdemit)**_
+    - _**[CmdForce](evennia.commands.default.admin#cmdforce)**_
     - _**[CmdNewPassword](evennia.commands.default.admin#cmdnewpassword)**_
     - _**[CmdPerm](evennia.commands.default.admin#cmdperm)**_
     - _**[CmdUnban](evennia.commands.default.admin#cmdunban)**_
@@ -39,7 +39,7 @@ Admin commands
 -------------------
 
 ### list_bans
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L104)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L107)]
 
 ```python
 list_bans(banlist)
@@ -54,7 +54,7 @@ list_bans(banlist)
 -------------------
 
 ## CmdBan
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L120)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L123)]
 
 
  > ban an account from the server
@@ -68,7 +68,7 @@ list_bans(banlist)
  > reason to be able to later remember why the ban was put in place.
 
  > It is often preferable to ban an account from the server than to
- > delete an account with @delaccount. If banned by name, that account
+ > delete an account with @accounts/delete. If banned by name, that account
  > account can no longer be logged into.
 
  > IP (Internet Protocol) address banning allows blocking all access
@@ -106,7 +106,7 @@ __init__(self, **kwargs)
 
 
 ### CmdBan.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L158)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L161)]
 
 ```python
 func(self)
@@ -176,56 +176,8 @@ func(self)
 
 -------------------
 
-## CmdDelAccount
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L253)]
-
-
- > delete an account from the server
-
- > Usage:
-  @delaccount[/switch] <name> [: reason]
-
- > Switch:
-  delobj - also delete the account's currently
-  assigned in-game object.
-
- > Completely deletes a user from the server database,
- > making their nick and e-mail again available.
-
-
-
-### CmdDelAccount.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
-
-```python
-__init__(self, **kwargs)
-```
-
-
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
-
-
-
-
-
-### CmdDelAccount.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L273)]
-
-```python
-func(self)
-```
-
-
- > Implements the command.
-
-
-
--------------------
-
 ## CmdEmit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L324)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L259)]
 
 
  > admin command for emitting message to multiple objects
@@ -265,7 +217,7 @@ __init__(self, **kwargs)
 
 
 ### CmdEmit.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L350)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L285)]
 
 ```python
 func(self)
@@ -278,8 +230,52 @@ func(self)
 
 -------------------
 
+## CmdForce
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L518)]
+
+
+ > forces an object to execute a command
+
+ > Usage:
+  @force <object>=<command string>
+
+#### Example:
+  @force bob=get stick
+
+
+
+### CmdForce.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+
+```python
+__init__(self, **kwargs)
+```
+
+
+ > The lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
+
+
+
+### CmdForce.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L533)]
+
+```python
+func(self)
+```
+
+
+ > Implements the force command
+
+
+
+-------------------
+
 ## CmdNewPassword
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L404)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L339)]
 
 
  > change the password of an account
@@ -308,7 +304,7 @@ __init__(self, **kwargs)
 
 
 ### CmdNewPassword.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L418)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L353)]
 
 ```python
 func(self)
@@ -322,7 +318,7 @@ func(self)
 -------------------
 
 ## CmdPerm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L450)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L386)]
 
 
  > set the permissions of an account/object
@@ -357,7 +353,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPerm.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L471)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L407)]
 
 ```python
 func(self)
@@ -371,7 +367,7 @@ func(self)
 -------------------
 
 ## CmdUnban
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L208)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L212)]
 
 
  > remove a ban from an account
@@ -403,7 +399,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnban.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L225)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L229)]
 
 ```python
 func(self)
@@ -417,7 +413,7 @@ func(self)
 -------------------
 
 ## CmdWall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L555)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L494)]
 
 
  > make an announcement to all
@@ -447,7 +443,7 @@ __init__(self, **kwargs)
 
 
 ### CmdWall.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L569)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L508)]
 
 ```python
 func(self)

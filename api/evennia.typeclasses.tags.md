@@ -403,7 +403,7 @@ reset_cache(self)
 
 
 ### Tag.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/base.py#L473)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/base.py#L473)]
 
 ```python
 __init__(self, *args, **kwargs)

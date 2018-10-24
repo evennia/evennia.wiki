@@ -44,7 +44,7 @@ OLC Prototype menu nodes
 -------------------
 
 ### node_apply_diff
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2037)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2049)]
 
 ```python
 node_apply_diff(caller, **kwargs)
@@ -55,7 +55,7 @@ node_apply_diff(caller, **kwargs)
 
 
 ### node_destination
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L1676)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L1688)]
 
 ```python
 node_destination(caller)
@@ -78,7 +78,7 @@ node_examine_entity(caller, raw_string, **kwargs)
 
 
 ### node_home
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L1640)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L1652)]
 
 ```python
 node_home(caller)
@@ -100,7 +100,7 @@ node_index(caller)
 
 
 ### node_key
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L916)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L928)]
 
 ```python
 node_key(caller)
@@ -111,7 +111,7 @@ node_key(caller)
 
 
 ### node_location
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L1609)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L1621)]
 
 ```python
 node_location(caller)
@@ -122,7 +122,7 @@ node_location(caller)
 
 
 ### node_prototype_desc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L1706)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L1718)]
 
 ```python
 node_prototype_desc(caller)
@@ -133,7 +133,7 @@ node_prototype_desc(caller)
 
 
 ### node_prototype_key
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L670)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L682)]
 
 ```python
 node_prototype_key(caller)
@@ -144,7 +144,7 @@ node_prototype_key(caller)
 
 
 ### node_prototype_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2118)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2130)]
 
 ```python
 node_prototype_save(caller, **kwargs)
@@ -155,7 +155,7 @@ node_prototype_save(caller, **kwargs)
 
 
 ### node_prototype_spawn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2253)]
 
 ```python
 node_prototype_spawn(caller, **kwargs)
@@ -177,7 +177,7 @@ node_validate_prototype(caller, raw_string, **kwargs)
 
 
 ### start_olc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2426)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2438)]
 
 ```python
 start_olc(caller, session=None, prototype=None)
@@ -197,7 +197,7 @@ start_olc(caller, session=None, prototype=None)
 -------------------
 
 ## OLCMenu
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2378)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2390)]
 
 
  > A custom EvMenu with a different formatting for the options.
@@ -307,7 +307,7 @@ non-persistent mode no such restrictions exist.
 
 
 ### OLCMenu.display_helptext
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2422)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2434)]
 
 ```python
 display_helptext(self)
@@ -317,7 +317,7 @@ display_helptext(self)
 
 
 ### OLCMenu.helptext_formatter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2416)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2428)]
 
 ```python
 helptext_formatter(self, helptext)
@@ -327,7 +327,7 @@ helptext_formatter(self, helptext)
  > Show help text
 
 ### OLCMenu.nodetext_formatter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2383)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2395)]
 
 ```python
 nodetext_formatter(self, nodetext)
@@ -337,7 +337,7 @@ nodetext_formatter(self, nodetext)
  > Format the node text itself.
 
 ### OLCMenu.options_formatter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2390)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2402)]
 
 ```python
 options_formatter(self, optionlist)
