@@ -105,15 +105,15 @@ information about how commands work can be found in the documentation for [Comma
 
 ## A-Z by source file
 
+- [account.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#accountpy)
 - [admin.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#adminpy)
+- [batchprocess.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#batchprocesspy)
 - [building.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#buildingpy)
 - [comms.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#commspy)
+- [general.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#generalpy)
+- [help.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#helppy)
 - [system.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#systempy)
 - [unloggedin.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#unloggedinpy)
-- [help.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#helppy)
-- [batchprocess.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#batchprocesspy)
-- [account.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#accountpy)
-- [general.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#generalpy)
 
 ## Command details
 

@@ -196,7 +196,7 @@ def create_toc_files(cmddict):
     """
     toc = []
     wikilink = "https://github.com/evennia/evennia/wiki/Default-Command-Help#{}"
-    for fname in cmddict:
+    for fname in sorted(cmddict):
         shortfile = fname.split(sep)[-1]
         wlink = wikilink.format(shortfile.replace(".", ""))
         toc.append("- [{}]({})".format(shortfile, wlink))
