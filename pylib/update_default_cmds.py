@@ -47,7 +47,7 @@ from evennia.utils.utils import all_from_module, mod_import  # noqa
 HEADER = """
 [](Auto-generated-listing-of-default-Evennia-commands)
 
-*This page is auto-generated. Do not modify - your changes will be lost. Report problems to the
+> *This page is auto-generated. Do not modify - your changes will be lost. Report problems to the
 [issue tracker](https://github.com/evennia/evennia/issues).*
 
 The full set of default Evennia commands currently contains {ncommands} commands in {nfiles} source

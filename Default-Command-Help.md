@@ -1,7 +1,7 @@
 
 [](Auto-generated-listing-of-default-Evennia-commands)
 
-*This page is auto-generated. Do not modify - your changes will be lost. Report problems to the
+> *This page is auto-generated. Do not modify - your changes will be lost. Report problems to the
 [issue tracker](https://github.com/evennia/evennia/issues).*
 
 The full set of default Evennia commands currently contains 90 commands in 9 source
