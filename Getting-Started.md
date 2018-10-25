@@ -334,6 +334,7 @@ you can run `evennia -l`, or (in the future) start the server with `evennia star
 
 ### Mac Troubleshooting
 
+- Mac users have reported a critical `MemoryError` when trying to start Evennia on Mac with a Python version below `2.7.12`. If you get this error, update to the latest XCode and Python 2 version. 
 - Some mac users have reported not being able to connect to `localhost` (i.e. your own computer). If so, try to connect to `127.0.0.1` instead, which is the same thing. Use port 4000 from mud clients and port 4001 from the web browser as usual.
 
 ### Windows Troubleshooting
