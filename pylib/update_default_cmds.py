@@ -88,8 +88,8 @@ ENTRY = """
 - **aliases:** {aliases}
 - **[locks](Locks):** *"{locks}"*
 - **[`help_category`](Help-System):** *"{help_category}"*
-- **Source:** class {cmdclassname} in [{cmdfile}](https://github.com/evennia/evennia/tree/master/evennia/commands/default/{cmdfile}).
-Belongs to command set '{cmdsetname}' of class {cmdsetclassname} in [{cmdsetfilename}](https://github.com/evennia/evennia/tree/master/evennia/commands/default/{cmdsetfile}).
+- **Source:** class `{cmdclassname}` in [{cmdfile}](https://github.com/evennia/evennia/tree/master/evennia/commands/default/{cmdfile}).
+Belongs to command set *'{cmdsetname}'* of class `{cmdsetclassname}` in [{cmdsetfilename}](https://github.com/evennia/evennia/tree/master/evennia/commands/default/{cmdsetfile}).
 {extra}
 """
 
