@@ -18,6 +18,7 @@ SRC_ROOT = "https://github.com/evennia/evennia/tree/master/evennia"
 
 # evennia setup --------
 
+OUT_DIR = dirname(dirname(abspath(__file__)))
 EV_ROOT = pathjoin(dirname(dirname(dirname(abspath(__file__)))), "evennia")
 GAME_DIR = pathjoin(dirname(dirname(dirname(abspath(__file__)))), "mygame")
 
@@ -60,37 +61,37 @@ TOC = """
 
 {toc}
 
+## A-Z by source file
+
+{toc_files}
+
 ## Command details
 
 These are generated from the auto-documentation and are ordered by their source file location in
-`evennia/commands/default/`.
+[evennia/commands/default/](https://github.com/evennia/evennia/tree/master/evennia/commands/default/)
 
 """
 
 FILE_CATEGORY = """
 ### `{filename}`
 
-[View Source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/{filename})
+[View {filename} source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/{filename})
 
 """
 
 ENTRY = """
 #### {cmdkey} ({cmdclassname})
-
-([Source ({cmdfile})](https://github.com/evennia/evennia/tree/master/evennia/commands/default/{cmdfile})) Belongs
-to the [cmdset](Command-Sets) {cmdsetname} ([{cmdsetclassname}](https://github.com/evennia/evennia/tree/master/evennia/commands/default/{cmdsetfile})).
-{extra}
-
-- key = {cmdkey}
-- aliases = {aliases}
-- [locks](Locks) = "{locks}"
-- [help_category](Help-System) = "{help_category}"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     {docstring}
 ```
+- **key:** *{cmdkey}*
+- **aliases:** {aliases}
+- **[locks](Locks):** *"{locks}"*
+- **[`help_category`](Help-System):** *"{help_category}"*
 
+**Source:** class {cmdclassname} in [{cmdfile}](https://github.com/evennia/evennia/tree/master/evennia/commands/default/{cmdfile}).
+Belongs to command set '{cmdsetname}' of class {cmdsetclassname} in [{cmdsetfilename}](https://github.com/evennia/evennia/tree/master/evennia/commands/default/{cmdsetfile}).
+{extra}
 """
 
 
@@ -129,9 +130,9 @@ def get_command_docs(directory="commands/default/"):
             help_category = cls.__dict__.get("help_category", "General").capitalize()
             extra = ""
             if key.startswith("__"):
-                extra = ("\n*OBS: This is a [[System Command|Commands]] name - it belongs "
-                         "to a number of command names the server calls in certain situations "
-                         "or as fallbacks.*")
+                extra = ("\n*OBS: This is a [[System Command|Commands]]. System "
+                         "commands have fixed keys and are called by the server "
+                         "in specific situations.")
 
             cmddict[filename].append({"key": key,
                                       "clsname": clsname,
@@ -176,6 +177,7 @@ def create_toc(cmddict):
     for fname, cmdlist in cmddict.items():
         for cmdinfo in cmdlist:
             cmdkey = cmdinfo["key"]
+            cmdkey = "`{}`".format(cmdkey) if cmdkey.startswith("_") else cmdkey
             keylink = cmdkey.lower().strip("@").replace("_", "-").replace(" ", "-")
             clsname = cmdinfo["clsname"].lower().replace("_", "-").replace(" ", "-")
             wlink = wikilink % (keylink, clsname)
@@ -184,11 +186,21 @@ def create_toc(cmddict):
             toc.append((cmdkey, wlink, shortdoc))
     # restructure into a sorted list
     toc = sorted(toc, key=lambda info: info[0])
-    tocstring = ""
-    for (cmdkey, wlink, shortdoc) in toc:
-        # build toc entry
-        tocstring += "- [%s](%s)%s\n" % (cmdkey, wlink, shortdoc)
+    tocstring = "\n".join("- [{}]({}){}".format(*tup) for tup in toc)
     return tocstring
+
+
+def create_toc_files(cmddict):
+    """
+    Create a TOC of file categories
+    """
+    toc = []
+    wikilink = "https://github.com/evennia/evennia/wiki/Default-Command-Help#{}"
+    for fname in cmddict:
+        shortfile = fname.split(sep)[-1]
+        wlink = wikilink.format(shortfile.replace(".", ""))
+        toc.append("- [{}]({})".format(shortfile, wlink))
+    return "\n".join(toc)
 
 
 def write_wiki_page(cmddict, setdict, filename="Default-Command-Help.md"):
@@ -199,7 +211,8 @@ def write_wiki_page(cmddict, setdict, filename="Default-Command-Help.md"):
     string = HEADER.format(ncommands=(sum([len(clist) for clist in cmddict.values()])),
                            nfiles=len(cmddict))
     # create list of commands with brief explanation
-    string += TOC.format(toc=create_toc(cmddict))
+    string += TOC.format(toc=create_toc(cmddict),
+                         toc_files=create_toc_files(cmddict))
 
     # create long list of commands with details
     for fname, cmdlist in sorted(cmddict.items()):
@@ -212,15 +225,21 @@ def write_wiki_page(cmddict, setdict, filename="Default-Command-Help.md"):
                                      {"key": "<Unknown>",
                                       "clsname": "<Unknown>",
                                       "fname": ""})
+            aliases = ", ".join("*{}*".format(alias)
+                                for alias in cmdinfo["aliases"]),
+            aliases = aliases if aliases else ""
+
             string += ENTRY.format(cmdkey=cmdinfo["key"],
                                    cmdclassname=cmdinfo["clsname"],
                                    cmdsetname=cmdsetinfo["key"],
                                    cmdsetclassname=cmdsetinfo["clsname"],
-                                   aliases=cmdinfo["aliases"],
+                                   aliases=", ".join("*{}*".format(alias)
+                                                     for alias in cmdinfo["aliases"]),
                                    locks=cmdinfo["locks"],
                                    help_category=cmdinfo["help_category"],
-                                   docstring=cmdinfo["doc"],
+                                   docstring=cmdinfo["doc"].strip(),
                                    cmdfile=shortfile,
+                                   cmdsetfilename=cmdsetinfo["fname"].split(sep)[-1],
                                    cmdsetfile=cmdsetinfo["fname"],
                                    extra=cmdinfo["extra"])
     with open(filename, 'w') as f:
@@ -229,7 +248,7 @@ def write_wiki_page(cmddict, setdict, filename="Default-Command-Help.md"):
 
 
 def run_update():
-    fname = "../Default-Command-Help.md"
+    fname = pathjoin(OUT_DIR, "Default-Command-Help.md")
 
     cmd_dict = get_command_docs()
     print("... obtained command docs.")

@@ -4,9 +4,11 @@ README
 
 Griatch 2013 -
 
-This folder contains helper scripts for manipulating and creating wiki pages.
+This folder contains helper scripts for manipulating and creating wiki pages. For functions to work,
+the wiki repo folder must be stored together with the `evennia` repo and an initialized
+game folder (could have a dummy database) named `mygame`. 
 
-1. Checkout master branch, pull
+1. From the wiki repo, check out master branch, pull
 2. create_index.py        - (run from pylib dir). Creates the
                             Wiki-Index.md page from the wiki sources.
 3. update_default_cmds.py - (run from pylib dir) Creates the Default-Command-Help.md page from the Evennia sources.
