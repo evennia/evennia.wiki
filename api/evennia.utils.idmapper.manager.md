@@ -65,7 +65,7 @@ get(self, *args, **kwargs)
 ```
 
 
- > Data entity lookup.
+ *Data entity lookup.*
 
 
 

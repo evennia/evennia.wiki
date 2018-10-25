@@ -42,26 +42,26 @@ The managers for the custom Account object and permissions.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L16)]
 
 
- > This AccountManager implements methods for searching
- > and manipulating Accounts directly from the database.
+ *This AccountManager implements methods for searching*
+ *and manipulating Accounts directly from the database.*
 
- > Evennia-specific search methods (will return Characters if
- > possible or a Typeclass/list of Typeclassed objects, whereas
- > Django-general methods will return Querysets or database objects):
+ *Evennia-specific search methods (will return Characters if*
+ *possible or a Typeclass/list of Typeclassed objects, whereas*
+ *Django-general methods will return Querysets or database objects):*
 
- > dbref (converter)
- > dbref_search
- > get_dbref_range
- > object_totals
- > typeclass_search
- > num_total_accounts
- > get_connected_accounts
- > get_recently_created_accounts
- > get_recently_connected_accounts
- > get_account_from_email
- > get_account_from_uid
- > get_account_from_name
- > account_search (equivalent to evennia.search_account)
+ *dbref (converter)*
+ *dbref_search*
+ *get_dbref_range*
+ *object_totals*
+ *typeclass_search*
+ *num_total_accounts*
+ *get_connected_accounts*
+ *get_recently_created_accounts*
+ *get_recently_connected_accounts*
+ *get_account_from_email*
+ *get_account_from_uid*
+ *get_account_from_name*
+ *account_search (equivalent to evennia.search_account)*
 
 
 #### AccountDBManager.db
@@ -91,8 +91,8 @@ search_account(self, ostring, exact=True, typeclass=None)
 ```
 
 
- > Searches for a particular account by name or
- > database id.
+ *Searches for a particular account by name or*
+ *database id.*
 
 #### Args:
  - **ostring** (str or int):  A key string or database id.
@@ -111,8 +111,8 @@ get_account_from_email(self, uemail)
 ```
 
 
- > Search account by
- > Returns an account object based on email address.
+ *Search account by*
+ *Returns an account object based on email address.*
 
 #### Args:
  - **uemail** (str):  An email address to search for.
@@ -128,7 +128,7 @@ get_account_from_name(self, uname)
 ```
 
 
- > Get account object based on name.
+ *Get account object based on name.*
 
 #### Args:
  - **uname** (str):  The Account name to search for.
@@ -144,7 +144,7 @@ get_account_from_uid(self, uid)
 ```
 
 
- > Get an account by id.
+ *Get an account by id.*
 
 #### Args:
  - **uid** (int):  Account database id.
@@ -160,7 +160,7 @@ get_connected_accounts(self)
 ```
 
 
- > Get all currently connected accounts.
+ *Get all currently connected accounts.*
 
 #### Returns:
  - **count** (list):  Account objects with currently
@@ -174,7 +174,7 @@ get_recently_connected_accounts(self, days=7)
 ```
 
 
- > Get accounts recently connected to the game.
+ *Get accounts recently connected to the game.*
 
 #### Args:
  - **days** (int, optional):  Number of days backwards to check
@@ -191,7 +191,7 @@ get_recently_created_accounts(self, days=7)
 ```
 
 
- > Get accounts recently created.
+ *Get accounts recently created.*
 
 #### Args:
  - **days** (int, optional):  How many days in the past "recently" means.
@@ -207,7 +207,7 @@ num_total_accounts(self)
 ```
 
 
- > Get total number of accounts.
+ *Get total number of accounts.*
 
 #### Returns:
  - **count** (int):  The total number of registered accounts.
@@ -220,8 +220,8 @@ search_account(self, ostring, exact=True, typeclass=None)
 ```
 
 
- > Searches for a particular account by name or
- > database id.
+ *Searches for a particular account by name or*
+ *database id.*
 
 #### Args:
  - **ostring** (str or int):  A key string or database id.
@@ -270,8 +270,8 @@ search_account(self, ostring, exact=True, typeclass=None)
 ```
 
 
- > Searches for a particular account by name or
- > database id.
+ *Searches for a particular account by name or*
+ *database id.*
 
 #### Args:
  - **ostring** (str or int):  A key string or database id.
@@ -290,8 +290,8 @@ get_account_from_email(self, uemail)
 ```
 
 
- > Search account by
- > Returns an account object based on email address.
+ *Search account by*
+ *Returns an account object based on email address.*
 
 #### Args:
  - **uemail** (str):  An email address to search for.
@@ -307,7 +307,7 @@ get_account_from_name(self, uname)
 ```
 
 
- > Get account object based on name.
+ *Get account object based on name.*
 
 #### Args:
  - **uname** (str):  The Account name to search for.
@@ -323,7 +323,7 @@ get_account_from_uid(self, uid)
 ```
 
 
- > Get an account by id.
+ *Get an account by id.*
 
 #### Args:
  - **uid** (int):  Account database id.
@@ -339,7 +339,7 @@ get_connected_accounts(self)
 ```
 
 
- > Get all currently connected accounts.
+ *Get all currently connected accounts.*
 
 #### Returns:
  - **count** (list):  Account objects with currently
@@ -353,7 +353,7 @@ get_recently_connected_accounts(self, days=7)
 ```
 
 
- > Get accounts recently connected to the game.
+ *Get accounts recently connected to the game.*
 
 #### Args:
  - **days** (int, optional):  Number of days backwards to check
@@ -370,7 +370,7 @@ get_recently_created_accounts(self, days=7)
 ```
 
 
- > Get accounts recently created.
+ *Get accounts recently created.*
 
 #### Args:
  - **days** (int, optional):  How many days in the past "recently" means.
@@ -386,7 +386,7 @@ num_total_accounts(self)
 ```
 
 
- > Get total number of accounts.
+ *Get total number of accounts.*
 
 #### Returns:
  - **count** (int):  The total number of registered accounts.
@@ -399,8 +399,8 @@ search_account(self, ostring, exact=True, typeclass=None)
 ```
 
 
- > Searches for a particular account by name or
- > database id.
+ *Searches for a particular account by name or*
+ *database id.*
 
 #### Args:
  - **ostring** (str or int):  A key string or database id.

@@ -41,7 +41,7 @@
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L22)]
 
 
- > Inline attribute tags.
+ *Inline attribute tags.*
 
 
 #### ScriptAttributeInline.media
@@ -71,7 +71,7 @@ __init__(self, parent_model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L31)]
 
 
- > Displaying the main Script page.
+ *Displaying the main Script page.*
 
 
 #### ScriptDBAdmin.media
@@ -105,7 +105,7 @@ save_model(self, request, obj, form, change)
 ```
 
 
- > Model-save hook.
+ *Model-save hook.*
 
 #### Args:
  - **request** (Request):  Incoming request.
@@ -121,7 +121,7 @@ save_model(self, request, obj, form, change)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L13)]
 
 
- > Inline script tags.
+ *Inline script tags.*
 
 
 #### ScriptTagInline.media

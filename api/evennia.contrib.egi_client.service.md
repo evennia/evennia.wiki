@@ -37,8 +37,8 @@
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/service.py#L14)]
 
 
- > Twisted Service that contains a LoopingCall for sending details on a
- > game to the Evennia Game Index.
+ *Twisted Service that contains a LoopingCall for sending details on a*
+ *game to the Evennia Game Index.*
 
 
 

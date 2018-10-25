@@ -48,13 +48,13 @@ General Character commands usually available to all characters
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L635)]
 
 
- > show your current game access
+ *show your current game access*
 
- > Usage:
+ *Usage:*
   access
 
- > This command shows you the permission hierarchy and
- > which permission groups you are a member of.
+ *This command shows you the permission hierarchy and*
+ *which permission groups you are a member of.*
 
 
 
@@ -66,9 +66,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -82,7 +82,7 @@ func(self)
 ```
 
 
- > Load the permission groups
+ *Load the permission groups*
 
 
 
@@ -92,13 +92,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L396)]
 
 
- > drop something
+ *drop something*
 
- > Usage:
+ *Usage:*
   drop <obj>
 
- > Lets you drop an object from your inventory into the
- > location you are currently in.
+ *Lets you drop an object from your inventory into the*
+ *location you are currently in.*
 
 
 
@@ -110,9 +110,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -126,7 +126,7 @@ func(self)
 ```
 
 
- > Implement command
+ *Implement command*
 
 
 
@@ -136,13 +136,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L346)]
 
 
- > pick up something
+ *pick up something*
 
- > Usage:
+ *Usage:*
   get <obj>
 
- > Picks up an object from your location and puts it in
- > your inventory.
+ *Picks up an object from your location and puts it in*
+ *your inventory.*
 
 
 
@@ -154,9 +154,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -170,7 +170,7 @@ func(self)
 ```
 
 
- > implements the command.
+ *implements the command.*
 
 
 
@@ -180,13 +180,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L440)]
 
 
- > give away something to someone
+ *give away something to someone*
 
- > Usage:
+ *Usage:*
   give <inventory obj> <to||=> <target>
 
- > Gives an items from your inventory to another character,
- > placing it in their inventory.
+ *Gives an items from your inventory to another character,*
+ *placing it in their inventory.*
 
 
 
@@ -198,9 +198,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -214,7 +214,7 @@ func(self)
 ```
 
 
- > Implement give
+ *Implement give*
 
 
 
@@ -224,12 +224,12 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L17)]
 
 
- > move to your character's home location
+ *move to your character's home location*
 
- > Usage:
+ *Usage:*
   home
 
- > Teleports you to your home location.
+ *Teleports you to your home location.*
 
 
 
@@ -241,9 +241,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -257,7 +257,7 @@ func(self)
 ```
 
 
- > Implement the command
+ *Implement the command*
 
 
 
@@ -267,13 +267,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L318)]
 
 
- > view inventory
+ *view inventory*
 
- > Usage:
+ *Usage:*
   inventory
   inv
 
- > Shows your inventory.
+ *Shows your inventory.*
 
 
 
@@ -285,9 +285,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -301,7 +301,7 @@ func(self)
 ```
 
 
- > check inventory
+ *check inventory*
 
 
 
@@ -311,14 +311,14 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L44)]
 
 
- > look at location or object
+ *look at location or object*
 
- > Usage:
+ *Usage:*
   look
   look <obj>
   look *<account>
 
- > Observes your location or objects in your vicinity.
+ *Observes your location or objects in your vicinity.*
 
 
 
@@ -330,9 +330,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -346,7 +346,7 @@ func(self)
 ```
 
 
- > Handle the looking.
+ *Handle the looking.*
 
 
 
@@ -356,16 +356,16 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L77)]
 
 
- > define a personal alias/nick by defining a string to
- > match and replace it with another on the fly
+ *define a personal alias/nick by defining a string to*
+ *match and replace it with another on the fly*
 
- > Usage:
+ *Usage:*
   nick[/switches] <string> [= [replacement_string]]
   nick[/switches] <template> = <replacement_template>
   nick/delete <string> or number
   nicks
 
- > Switches:
+ *Switches:*
   inputline - replace on the inputline (default)
   object    - replace on object-lookup
   account   - replace on account-lookup
@@ -381,9 +381,9 @@ func(self)
   nick tm?$1=@page tallman=$1
   nick tm\=$1=@page tallman=$1
 
- > A 'nick' is a personal string replacement. Use $1, $2, ... to catch arguments.
- > Put the last $-marker without an ending space to catch all remaining text. You
- > can also use unix-glob matching for the left-hand side <string>:
+ *A 'nick' is a personal string replacement. Use $1, $2, ... to catch arguments.*
+ *Put the last $-marker without an ending space to catch all remaining text. You*
+ *can also use unix-glob matching for the left-hand side <string>:*
 
   * - matches everything
   ? - matches 0 or 1 single characters
@@ -391,9 +391,9 @@ func(self)
   [!abcd] - matches everything not among these chars
   \= - escape literal '=' you want in your <string>
 
- > Note that no objects are actually renamed or changed by this command - your nicks
- > are only available to you. If you want to permanently add keywords to an object
- > for everyone to use, you need build privileges and the @alias command.
+ *Note that no objects are actually renamed or changed by this command - your nicks*
+ *are only available to you. If you want to permanently add keywords to an object*
+ *for everyone to use, you need build privileges and the @alias command.*
 
 
 
@@ -405,9 +405,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -421,7 +421,7 @@ func(self)
 ```
 
 
- > Create the nickname
+ *Create the nickname*
 
 ### CmdNick.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L124)]
@@ -431,7 +431,7 @@ parse(self)
 ```
 
 
- > Support escaping of = with \=
+ *Support escaping of = with \=*
 
 
 
@@ -441,9 +441,9 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L591)]
 
 
- > strike a pose
+ *strike a pose*
 
- > Usage:
+ *Usage:*
   pose <pose text>
   pose's <pose text>
 
@@ -452,8 +452,8 @@ parse(self)
   -> others will see:
   Tom is standing by the wall, smiling.
 
- > Describe an action being taken. The pose text will
- > automatically begin with your name.
+ *Describe an action being taken. The pose text will*
+ *automatically begin with your name.*
 
 
 
@@ -465,9 +465,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -481,7 +481,7 @@ func(self)
 ```
 
 
- > Hook function
+ *Hook function*
 
 ### CmdPose.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L611)]
@@ -491,11 +491,11 @@ parse(self)
 ```
 
 
- > Custom parse the cases where the emote
- > starts with some special letter, such
- > as 's, at which we don't want to separate
- > the caller's name and the emote with a
- > space.
+ *Custom parse the cases where the emote*
+ *starts with some special letter, such*
+ *as 's, at which we don't want to separate*
+ *the caller's name and the emote with a*
+ *space.*
 
 
 
@@ -505,12 +505,12 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L513)]
 
 
- > speak as your character
+ *speak as your character*
 
- > Usage:
+ *Usage:*
   say <message>
 
- > Talk to those in your current location.
+ *Talk to those in your current location.*
 
 
 
@@ -522,9 +522,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -538,7 +538,7 @@ func(self)
 ```
 
 
- > Run the say command
+ *Run the say command*
 
 
 
@@ -548,14 +548,14 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L487)]
 
 
- > describe yourself
+ *describe yourself*
 
- > Usage:
+ *Usage:*
   setdesc <description>
 
- > Add a description to yourself. This
- > will be visible to people when they
- > look at you.
+ *Add a description to yourself. This*
+ *will be visible to people when they*
+ *look at you.*
 
 
 
@@ -567,9 +567,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -583,7 +583,7 @@ func(self)
 ```
 
 
- > add the description
+ *add the description*
 
 
 
@@ -593,14 +593,14 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L549)]
 
 
- > Speak privately as your character to another
+ *Speak privately as your character to another*
 
- > Usage:
+ *Usage:*
   whisper <character> = <message>
   whisper <char1>, <char2> = <message>
 
- > Talk privately to one or more characters in your current location, without
- > others in the room being informed.
+ *Talk privately to one or more characters in your current location, without*
+ *others in the room being informed.*
 
 
 
@@ -612,9 +612,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -628,7 +628,7 @@ func(self)
 ```
 
 
- > Run the whisper command
+ *Run the whisper command*
 
 
 

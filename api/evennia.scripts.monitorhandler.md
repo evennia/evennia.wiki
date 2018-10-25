@@ -47,8 +47,8 @@ functionality:
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L27)]
 
 
- > This is a resource singleton that allows for registering
- > callbacks for when a field or Attribute is updated (saved).
+ *This is a resource singleton that allows for registering*
+ *callbacks for when a field or Attribute is updated (saved).*
 
 
 
@@ -60,7 +60,7 @@ __init__(self)
 ```
 
 
- > Initialize the handler.
+ *Initialize the handler.*
 
 
 
@@ -74,9 +74,9 @@ add(self, obj, fieldname, callback, idstring="", persistent=False, **kwargs)
 ```
 
 
- > Add monitoring to a given field or Attribute. A field must
- > be specified with the full db_* name or it will be assumed
- > to be an Attribute (so `db_key`, not just `key`).
+ *Add monitoring to a given field or Attribute. A field must*
+ *be specified with the full db_* name or it will be assumed*
+ *to be an Attribute (so `db_key`, not just `key`).*
 
 #### Args:
  - **obj** (Typeclassed Entity):  The entity on which to monitor a
@@ -104,7 +104,7 @@ all(self)
 ```
 
 
- > List all monitors.
+ *List all monitors.*
 
 #### Returns:
  - **monitors** (list):  The handled monitors.
@@ -117,7 +117,7 @@ at_update(self, obj, fieldname)
 ```
 
 
- > Called by the field as it saves.
+ *Called by the field as it saves.*
 
 ### MonitorHandler.clear
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L169)]
@@ -127,7 +127,7 @@ clear(self)
 ```
 
 
- > Delete all monitors.
+ *Delete all monitors.*
 
 ### MonitorHandler.remove
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L155)]
@@ -137,7 +137,7 @@ remove(self, obj, fieldname, idstring="")
 ```
 
 
- > Remove a monitor.
+ *Remove a monitor.*
 
 ### MonitorHandler.restore
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L59)]
@@ -147,8 +147,8 @@ restore(self, server_reload=True)
 ```
 
 
- > Restore our monitors after a reload. This is called
- > by the server process.
+ *Restore our monitors after a reload. This is called*
+ *by the server process.*
 
 #### Args:
  - **server_reload** (bool, optional):  If this is False, it means
@@ -163,11 +163,11 @@ save(self)
 ```
 
 
- > Store our monitors to the database. This is called
- > by the server process.
+ *Store our monitors to the database. This is called*
+ *by the server process.*
 
- > Since dbserialize can't handle defaultdicts, we convert to an
- > intermediary save format ((obj,fieldname, idstring, callback, kwargs), ...)
+ *Since dbserialize can't handle defaultdicts, we convert to an*
+ *intermediary save format ((obj,fieldname, idstring, callback, kwargs), ...)*
 
 
 

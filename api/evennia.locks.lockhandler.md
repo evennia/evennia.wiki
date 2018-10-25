@@ -142,8 +142,8 @@ check_lockstring(self, accessing_obj, lockstring, \
 ```
 
 
- > Do a direct check against a lockstring ('atype:func()..'),
- > without any intermediary storage on the accessed object.
+ *Do a direct check against a lockstring ('atype:func()..'),*
+ *without any intermediary storage on the accessed object.*
 
 #### Args:
  - **accessing_obj** (object or None):  The object seeking access.
@@ -160,7 +160,7 @@ check_lockstring(self, accessing_obj, lockstring, \
  - **access_type** (str, bool):  If set, only this access_type will be looked up
   among the locks defined by `lockstring`.
 
- > Return:
+ *Return:*
  - **access** (bool):  If check is passed or not.
 
 
@@ -172,7 +172,7 @@ get_all_lockfuncs()
 ```
 
 
- > Get a dict of available lock funcs.
+ *Get a dict of available lock funcs.*
 
 #### Returns:
  - **lockfuncs** (dict):  Mapping {lockfuncname:func}.
@@ -186,7 +186,7 @@ validate_lockstring(lockstring)
 ```
 
 
- > Validate so lockstring is on a valid form.
+ *Validate so lockstring is on a valid form.*
 
 #### Args:
  - **lockstring** (str):  Lockstring to validate.
@@ -204,7 +204,7 @@ validate_lockstring(lockstring)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L127)]
 
 
- > Raised during an error in a lock.
+ *Raised during an error in a lock.*
 
 
 
@@ -220,8 +220,8 @@ validate_lockstring(lockstring)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L166)]
 
 
- > This handler should be attached to all objects implementing
- > permission checks, under the property 'lockhandler'.
+ *This handler should be attached to all objects implementing*
+ *permission checks, under the property 'lockhandler'.*
 
 
 
@@ -233,7 +233,7 @@ __init__(self, obj)
 ```
 
 
- > Loads and pre-caches all relevant locks and their functions.
+ *Loads and pre-caches all relevant locks and their functions.*
 
 #### Args:
  - **obj** (object):  The object on which the lockhandler is
@@ -251,7 +251,7 @@ add(self, lockstring, validate_only=False)
 ```
 
 
- > Add a new lockstring to handler.
+ *Add a new lockstring to handler.*
 
 #### Args:
  - **lockstring** (str or list):  A string on the form
@@ -273,7 +273,7 @@ all(self)
 ```
 
 
- > Return all lockstrings
+ *Return all lockstrings*
 
 #### Returns:
  - **lockstrings** (list):  All separate lockstrings
@@ -286,7 +286,7 @@ append(self, access_type, lockstring, op="or")
 ```
 
 
- > Append a lock definition to access_type if it doesn't already exist.
+ *Append a lock definition to access_type if it doesn't already exist.*
 
 #### Args:
  - **access_type** (str):  Access type.
@@ -307,13 +307,13 @@ cache_lock_bypass(self, obj)
 ```
 
 
- > We cache superuser bypass checks here for efficiency. This
- > needs to be re-run when an account is assigned to a character.
- > We need to grant access to superusers. We need to check both
- > directly on the object (accounts), through obj.account and using
- > the get_account() method (this sits on serversessions, in some
- > rare cases where a check is done before the login process has
- > yet been fully finalized)
+ *We cache superuser bypass checks here for efficiency. This*
+ *needs to be re-run when an account is assigned to a character.*
+ *We need to grant access to superusers. We need to check both*
+ *directly on the object (accounts), through obj.account and using*
+ *the get_account() method (this sits on serversessions, in some*
+ *rare cases where a check is done before the login process has*
+ *yet been fully finalized)*
 
 #### Args:
  - **obj** (object):  This is checked for the `is_superuser` property.
@@ -327,8 +327,8 @@ check(self, accessing_obj, access_type, default=False, \
 ```
 
 
- > Checks a lock of the correct type by passing execution off to
- > the lock function(s).
+ *Checks a lock of the correct type by passing execution off to*
+ *the lock function(s).*
 
 #### Args:
  - **accessing_obj** (object):  The object seeking access.
@@ -365,8 +365,8 @@ check_lockstring(self, accessing_obj, lockstring, \
 ```
 
 
- > Do a direct check against a lockstring ('atype:func()..'),
- > without any intermediary storage on the accessed object.
+ *Do a direct check against a lockstring ('atype:func()..'),*
+ *without any intermediary storage on the accessed object.*
 
 #### Args:
  - **accessing_obj** (object or None):  The object seeking access.
@@ -383,7 +383,7 @@ check_lockstring(self, accessing_obj, lockstring, \
  - **access_type** (str, bool):  If set, only this access_type will be looked up
   among the locks defined by `lockstring`.
 
- > Return:
+ *Return:*
  - **access** (bool):  If check is passed or not.
 
 ### LockHandler.clear
@@ -394,7 +394,7 @@ clear(self)
 ```
 
 
- > Remove all locks in the handler.
+ *Remove all locks in the handler.*
 
 ### LockHandler.remove
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L424)]
@@ -404,7 +404,7 @@ remove(self, access_type)
 ```
 
 
- > Remove a particular lock from the handler
+ *Remove a particular lock from the handler*
 
 #### Args:
  - **access_type** (str):  The type of lock to remove.
@@ -421,8 +421,8 @@ get(self, access_type=None)
 ```
 
 
- > Get the full lockstring or the lockstring of a particular
- > access type.
+ *Get the full lockstring or the lockstring of a particular*
+ *access type.*
 
 #### Args:
  - **access_type** (str, optional): 
@@ -439,7 +439,7 @@ remove(self, access_type)
 ```
 
 
- > Remove a particular lock from the handler
+ *Remove a particular lock from the handler*
 
 #### Args:
  - **access_type** (str):  The type of lock to remove.
@@ -456,12 +456,12 @@ replace(self, lockstring)
 ```
 
 
- > Replaces the lockstring entirely.
+ *Replaces the lockstring entirely.*
 
 #### Args:
  - **lockstring** (str):  The new lock definition.
 
- > Return:
+ *Return:*
  - **success** (bool):  False if an error occurred.
 
 #### Raises:
@@ -476,8 +476,8 @@ reset(self)
 ```
 
 
- > Set the reset flag, so the the lock will be re-cached at next
- > checking.  This is usually called by @reload.
+ *Set the reset flag, so the the lock will be re-cached at next*
+ *checking.  This is usually called by @reload.*
 
 ### LockHandler.validate
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L362)]
@@ -487,7 +487,7 @@ validate(self, lockstring)
 ```
 
 
- > Validate lockstring syntactically, without saving it.
+ *Validate lockstring syntactically, without saving it.*
 
 #### Args:
  - **lockstring** (str):  Lockstring to validate.

@@ -44,9 +44,9 @@ manager's conf() method.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L30)]
 
 
- > On-the fly storage of global settings.
+ *On-the fly storage of global settings.*
 
- > Properties defined on ServerConfig:
+ *Properties defined on ServerConfig:*
 
   - key: Main identifier
   - value: Value stored in key. This is a pickled storage.
@@ -54,7 +54,7 @@ manager's conf() method.
 
 #### ServerConfig.key
  
- > Getter. Allows for value = self.key
+ *Getter. Allows for value = self.key*
 
 #### ServerConfig.pk
  
@@ -62,7 +62,7 @@ manager's conf() method.
 
 #### ServerConfig.value
  
- > Getter. Allows for value = self.value
+ *Getter. Allows for value = self.value*
 
 
 ### ServerConfig.`__init__`
@@ -87,7 +87,7 @@ store(self, key, value)
 ```
 
 
- > Wrap the storage.
+ *Wrap the storage.*
 
 #### Args:
  - **key** (str):  The name of this store.

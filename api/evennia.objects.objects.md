@@ -59,28 +59,28 @@ entities.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1889)]
 
 
- > This implements an Object puppeted by a Session - that is,
- > a character avatar controlled by an account.
+ *This implements an Object puppeted by a Session - that is,*
+ *a character avatar controlled by an account.*
 
 
 #### DefaultCharacter.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### DefaultCharacter.cmdset_storage
  
- > getter
+ *getter*
 
 #### DefaultCharacter.connection_time
  
- > Returns the maximum connection time of all connected sessions
- > in seconds. Returns nothing if there are no sessions.
+ *Returns the maximum connection time of all connected sessions*
+ *in seconds. Returns nothing if there are no sessions.*
 
 #### DefaultCharacter.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -94,11 +94,11 @@ Also available as the `contents` property.
 
 #### DefaultCharacter.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### DefaultCharacter.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -110,35 +110,35 @@ Also available as the `contents` property.
 
 #### DefaultCharacter.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### DefaultCharacter.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### DefaultCharacter.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### DefaultCharacter.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### DefaultCharacter.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### DefaultCharacter.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### DefaultCharacter.idle_time
  
- > Returns the idle time of the least idle session in seconds. If
- > no sessions are connected it returns nothing.
+ *Returns the idle time of the least idle session in seconds. If*
+ *no sessions are connected it returns nothing.*
 
 #### DefaultCharacter.is_connected
  
@@ -146,7 +146,7 @@ Also available as the `contents` property.
 
 #### DefaultCharacter.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### DefaultCharacter.key
  
@@ -154,11 +154,11 @@ Also available as the `contents` property.
 
 #### DefaultCharacter.location
  
- > Get location
+ *Get location*
 
 #### DefaultCharacter.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### DefaultCharacter.name
  
@@ -166,10 +166,10 @@ Also available as the `contents` property.
 
 #### DefaultCharacter.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### DefaultCharacter.pk
  
@@ -177,11 +177,11 @@ Also available as the `contents` property.
 
 #### DefaultCharacter.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### DefaultCharacter.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### DefaultCharacter.`__init__`
@@ -192,10 +192,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -241,8 +241,8 @@ access(self, accessing_obj, access_type="read", default=False, \
 ```
 
 
- > Determines if another object has permission to access this object
- > in whatever way.
+ *Determines if another object has permission to access this object*
+ *in whatever way.*
 
 #### Args:
  - **accessing_obj** (Object):  Object trying to access this one.
@@ -262,9 +262,9 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
 ```
 
 
- > Called if the move is to be announced. This is
- > called while we are still standing in the old
- > location.
+ *Called if the move is to be announced. This is*
+ *called while we are still standing in the old*
+ *location.*
 
 #### Args:
  - **destination** (Object):  The place we are going to.
@@ -273,9 +273,9 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
 **kwargs (dict): Arbitrary, optional arguments for users
   overriding the call (unused by default).
 
- > You can override this method and call its parent with a
- > message to simply change the default message.  In the string,
- > you can use the following as mappings (between braces):
+ *You can override this method and call its parent with a*
+ *message to simply change the default message.  In the string,*
+ *you can use the following as mappings (between braces):*
  - **object**:  the object which is moving.
  - **exit**:  the exit from which the object is moving (if found).
  - **origin**:  the location of the object before the move.
@@ -289,8 +289,8 @@ announce_move_to(self, source_location, msg=None, mapping=None, **kwargs)
 ```
 
 
- > Called after the move if the move was not quiet. At this point
- > we are standing in the new location.
+ *Called after the move if the move was not quiet. At this point*
+ *we are standing in the new location.*
 
 #### Args:
  - **source_location** (Object):  The place we came from
@@ -316,11 +316,11 @@ at_access(self, result, accessing_obj, access_type, **kwargs)
 ```
 
 
- > This is called with the result of an access call, along with
- > any kwargs used for that call. The return of this method does
- > not affect the result of the lock check. It can be used e.g. to
- > customize error messages in a central location or other effects
- > based on the access result.
+ *This is called with the result of an access call, along with*
+ *any kwargs used for that call. The return of this method does*
+ *not affect the result of the lock check. It can be used e.g. to*
+ *customize error messages in a central location or other effects*
+ *based on the access result.*
 
 #### Args:
  - **result** (bool):  The outcome of the access call.
@@ -339,7 +339,7 @@ at_after_move(self, source_location, **kwargs)
 ```
 
 
- > We make sure to look around after a move.
+ *We make sure to look around after a move.*
 
 ### DefaultCharacter.at_after_traverse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1458)]
@@ -349,9 +349,9 @@ at_after_traverse(self, traversing_object, source_location, **kwargs)
 ```
 
 
- > Called just after an object successfully used this object to
- > traverse to another object (i.e. this object is a type of
- > Exit)
+ *Called just after an object successfully used this object to*
+ *traverse to another object (i.e. this object is a type of*
+ *Exit)*
 
 #### Args:
  - **traversing_object** (Object):  The object traversing us.
@@ -370,8 +370,8 @@ at_before_drop(self, dropper, **kwargs)
 ```
 
 
- > Called by the default `drop` command before this object has been
- > dropped.
+ *Called by the default `drop` command before this object has been*
+ *dropped.*
 
 #### Args:
  - **dropper** (Object):  The object which will drop this object.
@@ -393,8 +393,8 @@ at_before_get(self, getter, **kwargs)
 ```
 
 
- > Called by the default `get` command before this object has been
- > picked up.
+ *Called by the default `get` command before this object has been*
+ *picked up.*
 
 #### Args:
  - **getter** (Object):  The object about to get this object.
@@ -416,8 +416,8 @@ at_before_give(self, giver, getter, **kwargs)
 ```
 
 
- > Called by the default `give` command before this object has been
- > given.
+ *Called by the default `give` command before this object has been*
+ *given.*
 
 #### Args:
  - **giver** (Object):  The object about to give this object.
@@ -440,8 +440,8 @@ at_before_move(self, destination, **kwargs)
 ```
 
 
- > Called just before starting to move this object to
- > destination.
+ *Called just before starting to move this object to*
+ *destination.*
 
 #### Args:
  - **destination** (Object):  The object we are moving to
@@ -463,12 +463,12 @@ at_before_say(self, message, **kwargs)
 ```
 
 
- > Before the object says something.
+ *Before the object says something.*
 
- > This hook is by default used by the 'say' and 'whisper'
- > commands as used by this command it is called before the text
- > is said/whispered and can be used to customize the outgoing
- > text from the object. Returning `None` aborts the command.
+ *This hook is by default used by the 'say' and 'whisper'*
+ *commands as used by this command it is called before the text*
+ *is said/whispered and can be used to customize the outgoing*
+ *text from the object. Returning `None` aborts the command.*
 
 #### Args:
  - **message** (str):  The suggested say/whisper text spoken by self.
@@ -490,11 +490,11 @@ at_cmdset_get(self, **kwargs)
 ```
 
 
- > Called just before cmdsets on this object are requested by the
- > command handler. If changes need to be done on the fly to the
- > cmdset before passing them on to the cmdhandler, this is the
- > place to do it. This is called also if the object currently
- > have no cmdsets.
+ *Called just before cmdsets on this object are requested by the*
+ *command handler. If changes need to be done on the fly to the*
+ *cmdset before passing them on to the cmdhandler, this is the*
+ *place to do it. This is called also if the object currently*
+ *have no cmdsets.*
 
 #### Kwargs:
  - **caller** (Session, Object or Account):  The caller requesting
@@ -508,7 +508,7 @@ at_desc(self, looker=None, **kwargs)
 ```
 
 
- > This is called whenever someone looks at this object.
+ *This is called whenever someone looks at this object.*
 
 #### Args:
  - **looker** (Object, optional):  The object requesting the description.
@@ -523,8 +523,8 @@ at_drop(self, dropper, **kwargs)
 ```
 
 
- > Called by the default `drop` command when this object has been
- > dropped.
+ *Called by the default `drop` command when this object has been*
+ *dropped.*
 
 #### Args:
  - **dropper** (Object):  The object which just dropped this object.
@@ -543,8 +543,8 @@ at_failed_traverse(self, traversing_object, **kwargs)
 ```
 
 
- > This is called if an object fails to traverse this object for
- > some reason.
+ *This is called if an object fails to traverse this object for*
+ *some reason.*
 
 #### Args:
  - **traversing_object** (Object):  The object that failed traversing us.
@@ -564,11 +564,11 @@ at_first_save(self)
 ```
 
 
- > This is called by the typeclass system whenever an instance of
- > this class is saved for the first time. It is a generic hook
- > for calling the startup hooks for the various game entities.
- > When overloading you generally don't overload this but
- > overload the hooks called by this method.
+ *This is called by the typeclass system whenever an instance of*
+ *this class is saved for the first time. It is a generic hook*
+ *for calling the startup hooks for the various game entities.*
+ *When overloading you generally don't overload this but*
+ *overload the hooks called by this method.*
 
 ### DefaultCharacter.at_get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1655)]
@@ -578,8 +578,8 @@ at_get(self, getter, **kwargs)
 ```
 
 
- > Called by the default `get` command when this object has been
- > picked up.
+ *Called by the default `get` command when this object has been*
+ *picked up.*
 
 #### Args:
  - **getter** (Object):  The object getting this object.
@@ -598,8 +598,8 @@ at_give(self, giver, getter, **kwargs)
 ```
 
 
- > Called by the default `give` command when this object has been
- > given.
+ *Called by the default `give` command when this object has been*
+ *given.*
 
 #### Args:
  - **giver** (Object):  The object giving this object.
@@ -619,11 +619,11 @@ at_init(self)
 ```
 
 
- > This is always called whenever this object is initiated --
- > that is, whenever it its typeclass is cached from memory. This
- > happens on-demand first time the object is used or activated
- > in some way after being created but also after each server
- > restart or reload.
+ *This is always called whenever this object is initiated --*
+ *that is, whenever it its typeclass is cached from memory. This*
+ *happens on-demand first time the object is used or activated*
+ *in some way after being created but also after each server*
+ *restart or reload.*
 
 ### DefaultCharacter.at_look
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1592)]
@@ -633,9 +633,9 @@ at_look(self, target, **kwargs)
 ```
 
 
- > Called when this object performs a look. It allows to
- > customize just what this means. It will not itself
- > send any data.
+ *Called when this object performs a look. It allows to*
+ *customize just what this means. It will not itself*
+ *send any data.*
 
 #### Args:
  - **target** (Object):  The target being looked at. This is
@@ -656,16 +656,16 @@ at_msg_receive(self, text=None, from_obj=None, **kwargs)
 ```
 
 
- > This hook is called whenever someone sends a message to this
- > object using the `msg` method.
+ *This hook is called whenever someone sends a message to this*
+ *object using the `msg` method.*
 
- > Note that from_obj may be None if the sender did not include
- > itself as an argument to the obj.msg() call - so you have to
- > check for this. .
+ *Note that from_obj may be None if the sender did not include*
+ *itself as an argument to the obj.msg() call - so you have to*
+ *check for this. .*
 
- > Consider this a pre-processing method before msg is passed on
- > to the user session. If this method returns False, the msg
- > will not be passed on.
+ *Consider this a pre-processing method before msg is passed on*
+ *to the user session. If this method returns False, the msg*
+ *will not be passed on.*
 
 #### Args:
  - **text** (str, optional):  The message received.
@@ -689,8 +689,8 @@ at_msg_send(self, text=None, to_obj=None, **kwargs)
 ```
 
 
- > This is a hook that is called when *this* object sends a
- > message to another object with `obj.msg(text, to_obj=obj)`.
+ *This is a hook that is called when *this* object sends a*
+ *message to another object with `obj.msg(text, to_obj=obj)`.*
 
 #### Args:
  - **text** (str, optional):  Text to send.
@@ -712,8 +712,8 @@ at_object_creation(self)
 ```
 
 
- > Called once, when this object is first created. This is the
- > normal hook to overload for most object types.
+ *Called once, when this object is first created. This is the*
+ *normal hook to overload for most object types.*
 
 ### DefaultCharacter.at_object_delete
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1140)]
@@ -723,9 +723,9 @@ at_object_delete(self)
 ```
 
 
- > Called just before the database object is permanently
- > delete()d from the database. If this method returns False,
- > deletion is aborted.
+ *Called just before the database object is permanently*
+ *delete()d from the database. If this method returns False,*
+ *deletion is aborted.*
 
 ### DefaultCharacter.at_object_leave
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1412)]
@@ -735,7 +735,7 @@ at_object_leave(self, moved_obj, target_location, **kwargs)
 ```
 
 
- > Called just before an object leaves from inside this object
+ *Called just before an object leaves from inside this object*
 
 #### Args:
  - **moved_obj** (Object):  The object leaving
@@ -751,7 +751,7 @@ at_object_receive(self, moved_obj, source_location, **kwargs)
 ```
 
 
- > Called after an object has been moved into this object.
+ *Called after an object has been moved into this object.*
 
 #### Args:
  - **moved_obj** (Object):  The object moved into this one
@@ -768,8 +768,8 @@ at_post_puppet(self, **kwargs)
 ```
 
 
- > Called just after puppeting has been completed and all
- > Account<->Object links have been established.
+ *Called just after puppeting has been completed and all*
+ *Account<->Object links have been established.*
 
 #### Args:
   **kwargs (dict): Arbitrary, optional arguments for users
@@ -788,9 +788,9 @@ at_post_unpuppet(self, account, session=None, **kwargs)
 ```
 
 
- > We stove away the character when the account goes ooc/logs off,
- > otherwise the character object will remain in the room also
- > after the account logged off ("headless", so to say).
+ *We stove away the character when the account goes ooc/logs off,*
+ *otherwise the character object will remain in the room also*
+ *after the account logged off ("headless", so to say).*
 
 #### Args:
  - **account** (Account):  The account object that just disconnected
@@ -808,7 +808,7 @@ at_pre_puppet(self, account, session=None, **kwargs)
 ```
 
 
- > Return the character from storage in None location in `at_post_unpuppet`.
+ *Return the character from storage in None location in `at_post_unpuppet`.*
 #### Args:
  - **account** (Account):  This is the connecting account.
  - **session** (Session):  Session controlling the connection.
@@ -821,8 +821,8 @@ at_pre_unpuppet(self, **kwargs)
 ```
 
 
- > Called just before beginning to un-connect a puppeting from
- > this Account.
+ *Called just before beginning to un-connect a puppeting from*
+ *this Account.*
 
 #### Args:
   **kwargs (dict): Arbitrary, optional arguments for users
@@ -842,13 +842,13 @@ at_say(self, message, msg_self=None, msg_location=None, receivers=None, \
 ```
 
 
- > Display the actual say (or whisper) of self.
+ *Display the actual say (or whisper) of self.*
 
- > This hook should display the actual say/whisper of the object in its
- > location.  It should both alert the object (self) and its
- > location that some text is spoken.  The overriding of messages or
- > `mapping` allows for simple customization of the hook without
- > re-writing it completely.
+ *This hook should display the actual say/whisper of the object in its*
+ *location.  It should both alert the object (self) and its*
+ *location that some text is spoken.  The overriding of messages or*
+ *`mapping` allows for simple customization of the hook without*
+ *re-writing it completely.*
 
 #### Args:
  - **message** (str):  The message to convey.
@@ -892,9 +892,9 @@ at_server_reload(self)
 ```
 
 
- > This hook is called whenever the server is shutting down for
- > restart/reboot. If you want to, for example, save non-persistent
- > properties across a restart, this is the place to do it.
+ *This hook is called whenever the server is shutting down for*
+ *restart/reboot. If you want to, for example, save non-persistent*
+ *properties across a restart, this is the place to do it.*
 
 ### DefaultCharacter.at_server_shutdown
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1248)]
@@ -904,8 +904,8 @@ at_server_shutdown(self)
 ```
 
 
- > This hook is called whenever the server is shutting down fully
- > (i.e. not for a restart).
+ *This hook is called whenever the server is shutting down fully*
+ *(i.e. not for a restart).*
 
 ### DefaultCharacter.at_traverse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1439)]
@@ -915,13 +915,13 @@ at_traverse(self, traversing_object, target_location, **kwargs)
 ```
 
 
- > This hook is responsible for handling the actual traversal,
- > normally by calling
- > `traversing_object.move_to(target_location)`. It is normally
- > only implemented by Exit objects. If it returns False (usually
- > because `move_to` returned False), `at_after_traverse` below
- > should not be called and instead `at_failed_traverse` should be
- > called.
+ *This hook is responsible for handling the actual traversal,*
+ *normally by calling*
+ *`traversing_object.move_to(target_location)`. It is normally*
+ *only implemented by Exit objects. If it returns False (usually*
+ *because `move_to` returned False), `at_after_traverse` below*
+ *should not be called and instead `at_failed_traverse` should be*
+ *called.*
 
 #### Args:
  - **traversing_object** (Object):  Object traversing us.
@@ -937,12 +937,12 @@ basetype_posthook_setup(self)
 ```
 
 
- > Called once, after basetype_setup and at_object_creation. This
- > should generally not be overloaded unless you are redefining
- > how a room/exit/object works. It allows for basetype-like
- > setup after the object is created. An example of this is
- > EXITs, who need to know keys, aliases, locks etc to set up
- > their exit-cmdsets.
+ *Called once, after basetype_setup and at_object_creation. This*
+ *should generally not be overloaded unless you are redefining*
+ *how a room/exit/object works. It allows for basetype-like*
+ *setup after the object is created. An example of this is*
+ *EXITs, who need to know keys, aliases, locks etc to set up*
+ *their exit-cmdsets.*
 
 ### DefaultCharacter.basetype_setup
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1973)]
@@ -952,12 +952,12 @@ basetype_setup(self)
 ```
 
 
- > Setup character-specific security.
+ *Setup character-specific security.*
 
- > You should normally not need to overload this, but if you do,
- > make sure to reproduce at least the two last commands in this
- > method (unless you want to fundamentally change how a
- > Character object works).
+ *You should normally not need to overload this, but if you do,*
+ *make sure to reproduce at least the two last commands in this*
+ *method (unless you want to fundamentally change how a*
+ *Character object works).*
 
 ### DefaultCharacter.clear_contents
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L823)]
@@ -967,8 +967,8 @@ clear_contents(self)
 ```
 
 
- > Moves all objects (accounts/things) to their home location or
- > to default home.
+ *Moves all objects (accounts/things) to their home location or*
+ *to default home.*
 
 ### DefaultCharacter.clear_exits
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L813)]
@@ -978,8 +978,8 @@ clear_exits(self)
 ```
 
 
- > Destroys all of the exits and any exits pointing to this
- > object as a destination.
+ *Destroys all of the exits and any exits pointing to this*
+ *object as a destination.*
 
 ### DefaultCharacter.contents_get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L245)]
@@ -989,9 +989,9 @@ contents_get(self, exclude=None)
 ```
 
 
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 #### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -1011,10 +1011,10 @@ copy(self, new_key=None)
 ```
 
 
- > Makes an identical copy of this object, identical except for a
- > new dbref in the database. If you want to customize the copy
- > by changing some settings, use ObjectDB.object.copy_object()
- > directly.
+ *Makes an identical copy of this object, identical except for a*
+ *new dbref in the database. If you want to customize the copy*
+ *by changing some settings, use ObjectDB.object.copy_object()*
+ *directly.*
 
 #### Args:
  - **new_key** (string):  New key/name of copied object. If new_key is not
@@ -1030,10 +1030,10 @@ create(cls, key, account, **kwargs)
 ```
 
 
- > Creates a basic Character with default parameters, unless otherwise
- > specified or extended.
+ *Creates a basic Character with default parameters, unless otherwise*
+ *specified or extended.*
 
- > Provides a friendlier interface to the utils.create_character() function.
+ *Provides a friendlier interface to the utils.create_character() function.*
 
 #### Args:
  - **key** (str):  Name of the new Character.
@@ -1057,9 +1057,9 @@ delete(self)
 ```
 
 
- > Deletes this object.  Before deletion, this method makes sure
- > to move all contained objects to their respective home
- > locations, as well as clean up all exits to/from the object.
+ *Deletes this object.  Before deletion, this method makes sure*
+ *to move all contained objects to their respective home*
+ *locations, as well as clean up all exits to/from the object.*
 
 #### Returns:
  - **noerror** (bool):  Returns whether or not the delete completed
@@ -1073,10 +1073,10 @@ execute_cmd(self, raw_string, session=None, **kwargs)
 ```
 
 
- > Do something as this object. This is never called normally,
- > it's only used when wanting specifically to let an object be
- > the caller of a command. It makes use of nicks of eventual
- > connected accounts as well.
+ *Do something as this object. This is never called normally,*
+ *it's only used when wanting specifically to let an object be*
+ *the caller of a command. It makes use of nicks of eventual*
+ *connected accounts as well.*
 
 #### Args:
  - **raw_string** (string):  Raw command input
@@ -1108,7 +1108,7 @@ for_contents(self, func, exclude=None, **kwargs)
 ```
 
 
- > Runs a function on every object contained within this one.
+ *Runs a function on every object contained within this one.*
 
 #### Args:
  - **func** (callable):  Function to call. This must have the
@@ -1129,7 +1129,7 @@ get_display_name(self, looker, **kwargs)
 ```
 
 
- > Displays the name of the object in a viewer-aware manner.
+ *Displays the name of the object in a viewer-aware manner.*
 
 #### Args:
  - **looker** (TypedObject):  The object or account that is looking
@@ -1155,11 +1155,11 @@ get_numbered_name(self, count, looker, **kwargs)
 ```
 
 
- > Return the numbered (singular, plural) forms of this object's key. This is by default called
- > by return_appearance and is used for grouping multiple same-named of this object. Note that
- > this will be called on *every* member of a group even though the plural name will be only
- > shown once. Also the singular display version, such as 'an apple', 'a tree' is determined
- > from this method.
+ *Return the numbered (singular, plural) forms of this object's key. This is by default called*
+ *by return_appearance and is used for grouping multiple same-named of this object. Note that*
+ *this will be called on *every* member of a group even though the plural name will be only*
+ *shown once. Also the singular display version, such as 'an apple', 'a tree' is determined*
+ *from this method.*
 
 #### Args:
  - **count** (int):  Number of objects of this type
@@ -1179,7 +1179,7 @@ move_to(self, destination, quiet=False, emit_to_obj=None, \
 ```
 
 
- > Moves this object to a new location.
+ *Moves this object to a new location.*
 
 #### Args:
  - **destination** (Object):  Reference to the object to move to. This
@@ -1228,7 +1228,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 ```
 
 
- > Emits something to a session attached to the object.
+ *Emits something to a session attached to the object.*
 
 #### Args:
  - **text** (str or tuple, optional):  The message to send. This
@@ -1263,7 +1263,7 @@ msg_contents(self, text=None, exclude=None, from_obj=None, mapping=None, \
 ```
 
 
- > Emits a message to all objects inside this object.
+ *Emits a message to all objects inside this object.*
 
 #### Args:
  - **text** (str or tuple):  Message to send. If a tuple, this should be
@@ -1315,8 +1315,8 @@ return_appearance(self, looker, **kwargs)
 ```
 
 
- > This formats a description. It is the hook a 'look' command
- > should call.
+ *This formats a description. It is the hook a 'look' command*
+ *should call.*
 
 #### Args:
  - **looker** (Object):  Object doing the looking.
@@ -1334,11 +1334,11 @@ search(self, searchdata, global_search=False, use_nicks=True, \
 ```
 
 
- > Returns an Object matching a search string/condition
+ *Returns an Object matching a search string/condition*
 
- > Perform a standard object search in the database, handling
- > multiple results and lack thereof gracefully. By default, only
- > objects in the current `location` of `self` or its inventory are searched for.
+ *Perform a standard object search in the database, handling*
+ *multiple results and lack thereof gracefully. By default, only*
+ *objects in the current `location` of `self` or its inventory are searched for.*
 
 #### Args:
  - **searchdata** (str or obj):  Primary search criterion. Will be matched
@@ -1406,7 +1406,7 @@ search_account(self, searchdata, quiet=False)
 ```
 
 
- > Simple shortcut wrapper to search for accounts, not characters.
+ *Simple shortcut wrapper to search for accounts, not characters.*
 
 #### Args:
  - **searchdata** (str):  Search criterion - the key or dbref of the account
@@ -1435,28 +1435,28 @@ search_account(self, searchdata, quiet=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2219)]
 
 
- > This is the base exit object - it connects a location to another.
- > This is done by the exit assigning a "command" on itself with the
- > same name as the exit object (to do this we need to remember to
- > re-create the command when the object is cached since it must be
- > created dynamically depending on what the exit is called). This
- > command (which has a high priority) will thus allow us to traverse
- > exits simply by giving the exit-object's name on its own.
+ *This is the base exit object - it connects a location to another.*
+ *This is done by the exit assigning a "command" on itself with the*
+ *same name as the exit object (to do this we need to remember to*
+ *re-create the command when the object is cached since it must be*
+ *created dynamically depending on what the exit is called). This*
+ *command (which has a high priority) will thus allow us to traverse*
+ *exits simply by giving the exit-object's name on its own.*
 
 
 #### DefaultExit.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### DefaultExit.cmdset_storage
  
- > getter
+ *getter*
 
 #### DefaultExit.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -1470,11 +1470,11 @@ Also available as the `contents` property.
 
 #### DefaultExit.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### DefaultExit.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -1486,30 +1486,30 @@ Also available as the `contents` property.
 
 #### DefaultExit.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### DefaultExit.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### DefaultExit.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### DefaultExit.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### DefaultExit.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### DefaultExit.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### DefaultExit.is_connected
  
@@ -1517,7 +1517,7 @@ Also available as the `contents` property.
 
 #### DefaultExit.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### DefaultExit.key
  
@@ -1525,11 +1525,11 @@ Also available as the `contents` property.
 
 #### DefaultExit.location
  
- > Get location
+ *Get location*
 
 #### DefaultExit.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### DefaultExit.name
  
@@ -1537,10 +1537,10 @@ Also available as the `contents` property.
 
 #### DefaultExit.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### DefaultExit.pk
  
@@ -1548,11 +1548,11 @@ Also available as the `contents` property.
 
 #### DefaultExit.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### DefaultExit.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### DefaultExit.`__init__`
@@ -1563,10 +1563,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -1612,8 +1612,8 @@ access(self, accessing_obj, access_type="read", default=False, \
 ```
 
 
- > Determines if another object has permission to access this object
- > in whatever way.
+ *Determines if another object has permission to access this object*
+ *in whatever way.*
 
 #### Args:
  - **accessing_obj** (Object):  Object trying to access this one.
@@ -1633,9 +1633,9 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
 ```
 
 
- > Called if the move is to be announced. This is
- > called while we are still standing in the old
- > location.
+ *Called if the move is to be announced. This is*
+ *called while we are still standing in the old*
+ *location.*
 
 #### Args:
  - **destination** (Object):  The place we are going to.
@@ -1644,9 +1644,9 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
 **kwargs (dict): Arbitrary, optional arguments for users
   overriding the call (unused by default).
 
- > You can override this method and call its parent with a
- > message to simply change the default message.  In the string,
- > you can use the following as mappings (between braces):
+ *You can override this method and call its parent with a*
+ *message to simply change the default message.  In the string,*
+ *you can use the following as mappings (between braces):*
  - **object**:  the object which is moving.
  - **exit**:  the exit from which the object is moving (if found).
  - **origin**:  the location of the object before the move.
@@ -1660,8 +1660,8 @@ announce_move_to(self, source_location, msg=None, mapping=None, **kwargs)
 ```
 
 
- > Called after the move if the move was not quiet. At this point
- > we are standing in the new location.
+ *Called after the move if the move was not quiet. At this point*
+ *we are standing in the new location.*
 
 #### Args:
  - **source_location** (Object):  The place we came from
@@ -1687,11 +1687,11 @@ at_access(self, result, accessing_obj, access_type, **kwargs)
 ```
 
 
- > This is called with the result of an access call, along with
- > any kwargs used for that call. The return of this method does
- > not affect the result of the lock check. It can be used e.g. to
- > customize error messages in a central location or other effects
- > based on the access result.
+ *This is called with the result of an access call, along with*
+ *any kwargs used for that call. The return of this method does*
+ *not affect the result of the lock check. It can be used e.g. to*
+ *customize error messages in a central location or other effects*
+ *based on the access result.*
 
 #### Args:
  - **result** (bool):  The outcome of the access call.
@@ -1710,9 +1710,9 @@ at_after_move(self, source_location, **kwargs)
 ```
 
 
- > Called after move has completed, regardless of quiet mode or
- > not.  Allows changes to the object due to the location it is
- > now in.
+ *Called after move has completed, regardless of quiet mode or*
+ *not.  Allows changes to the object due to the location it is*
+ *now in.*
 
 #### Args:
  - **source_location** (Object):  Wwhere we came from. This may be `None`.
@@ -1727,9 +1727,9 @@ at_after_traverse(self, traversing_object, source_location, **kwargs)
 ```
 
 
- > Called just after an object successfully used this object to
- > traverse to another object (i.e. this object is a type of
- > Exit)
+ *Called just after an object successfully used this object to*
+ *traverse to another object (i.e. this object is a type of*
+ *Exit)*
 
 #### Args:
  - **traversing_object** (Object):  The object traversing us.
@@ -1748,8 +1748,8 @@ at_before_drop(self, dropper, **kwargs)
 ```
 
 
- > Called by the default `drop` command before this object has been
- > dropped.
+ *Called by the default `drop` command before this object has been*
+ *dropped.*
 
 #### Args:
  - **dropper** (Object):  The object which will drop this object.
@@ -1771,8 +1771,8 @@ at_before_get(self, getter, **kwargs)
 ```
 
 
- > Called by the default `get` command before this object has been
- > picked up.
+ *Called by the default `get` command before this object has been*
+ *picked up.*
 
 #### Args:
  - **getter** (Object):  The object about to get this object.
@@ -1794,8 +1794,8 @@ at_before_give(self, giver, getter, **kwargs)
 ```
 
 
- > Called by the default `give` command before this object has been
- > given.
+ *Called by the default `give` command before this object has been*
+ *given.*
 
 #### Args:
  - **giver** (Object):  The object about to give this object.
@@ -1818,8 +1818,8 @@ at_before_move(self, destination, **kwargs)
 ```
 
 
- > Called just before starting to move this object to
- > destination.
+ *Called just before starting to move this object to*
+ *destination.*
 
 #### Args:
  - **destination** (Object):  The object we are moving to
@@ -1841,12 +1841,12 @@ at_before_say(self, message, **kwargs)
 ```
 
 
- > Before the object says something.
+ *Before the object says something.*
 
- > This hook is by default used by the 'say' and 'whisper'
- > commands as used by this command it is called before the text
- > is said/whispered and can be used to customize the outgoing
- > text from the object. Returning `None` aborts the command.
+ *This hook is by default used by the 'say' and 'whisper'*
+ *commands as used by this command it is called before the text*
+ *is said/whispered and can be used to customize the outgoing*
+ *text from the object. Returning `None` aborts the command.*
 
 #### Args:
  - **message** (str):  The suggested say/whisper text spoken by self.
@@ -1868,11 +1868,11 @@ at_cmdset_get(self, **kwargs)
 ```
 
 
- > Called just before cmdsets on this object are requested by the
- > command handler. If changes need to be done on the fly to the
- > cmdset before passing them on to the cmdhandler, this is the
- > place to do it. This is called also if the object currently
- > has no cmdsets.
+ *Called just before cmdsets on this object are requested by the*
+ *command handler. If changes need to be done on the fly to the*
+ *cmdset before passing them on to the cmdhandler, this is the*
+ *place to do it. This is called also if the object currently*
+ *has no cmdsets.*
 
 #### Kwargs:
  - **force_init** (bool):  If `True`, force a re-build of the cmdset
@@ -1886,7 +1886,7 @@ at_desc(self, looker=None, **kwargs)
 ```
 
 
- > This is called whenever someone looks at this object.
+ *This is called whenever someone looks at this object.*
 
 #### Args:
  - **looker** (Object, optional):  The object requesting the description.
@@ -1901,8 +1901,8 @@ at_drop(self, dropper, **kwargs)
 ```
 
 
- > Called by the default `drop` command when this object has been
- > dropped.
+ *Called by the default `drop` command when this object has been*
+ *dropped.*
 
 #### Args:
  - **dropper** (Object):  The object which just dropped this object.
@@ -1921,7 +1921,7 @@ at_failed_traverse(self, traversing_object, **kwargs)
 ```
 
 
- > Overloads the default hook to implement a simple default error message.
+ *Overloads the default hook to implement a simple default error message.*
 
 #### Args:
  - **traversing_object** (Object):  The object that failed traversing us.
@@ -1941,11 +1941,11 @@ at_first_save(self)
 ```
 
 
- > This is called by the typeclass system whenever an instance of
- > this class is saved for the first time. It is a generic hook
- > for calling the startup hooks for the various game entities.
- > When overloading you generally don't overload this but
- > overload the hooks called by this method.
+ *This is called by the typeclass system whenever an instance of*
+ *this class is saved for the first time. It is a generic hook*
+ *for calling the startup hooks for the various game entities.*
+ *When overloading you generally don't overload this but*
+ *overload the hooks called by this method.*
 
 ### DefaultExit.at_get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1655)]
@@ -1955,8 +1955,8 @@ at_get(self, getter, **kwargs)
 ```
 
 
- > Called by the default `get` command when this object has been
- > picked up.
+ *Called by the default `get` command when this object has been*
+ *picked up.*
 
 #### Args:
  - **getter** (Object):  The object getting this object.
@@ -1975,8 +1975,8 @@ at_give(self, giver, getter, **kwargs)
 ```
 
 
- > Called by the default `give` command when this object has been
- > given.
+ *Called by the default `give` command when this object has been*
+ *given.*
 
 #### Args:
  - **giver** (Object):  The object giving this object.
@@ -1996,9 +1996,9 @@ at_init(self)
 ```
 
 
- > This is called when this objects is re-loaded from cache. When
- > that happens, we make sure to remove any old ExitCmdSet cmdset
- > (this most commonly occurs when renaming an existing exit)
+ *This is called when this objects is re-loaded from cache. When*
+ *that happens, we make sure to remove any old ExitCmdSet cmdset*
+ *(this most commonly occurs when renaming an existing exit)*
 
 ### DefaultExit.at_look
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1592)]
@@ -2008,9 +2008,9 @@ at_look(self, target, **kwargs)
 ```
 
 
- > Called when this object performs a look. It allows to
- > customize just what this means. It will not itself
- > send any data.
+ *Called when this object performs a look. It allows to*
+ *customize just what this means. It will not itself*
+ *send any data.*
 
 #### Args:
  - **target** (Object):  The target being looked at. This is
@@ -2031,16 +2031,16 @@ at_msg_receive(self, text=None, from_obj=None, **kwargs)
 ```
 
 
- > This hook is called whenever someone sends a message to this
- > object using the `msg` method.
+ *This hook is called whenever someone sends a message to this*
+ *object using the `msg` method.*
 
- > Note that from_obj may be None if the sender did not include
- > itself as an argument to the obj.msg() call - so you have to
- > check for this. .
+ *Note that from_obj may be None if the sender did not include*
+ *itself as an argument to the obj.msg() call - so you have to*
+ *check for this. .*
 
- > Consider this a pre-processing method before msg is passed on
- > to the user session. If this method returns False, the msg
- > will not be passed on.
+ *Consider this a pre-processing method before msg is passed on*
+ *to the user session. If this method returns False, the msg*
+ *will not be passed on.*
 
 #### Args:
  - **text** (str, optional):  The message received.
@@ -2064,8 +2064,8 @@ at_msg_send(self, text=None, to_obj=None, **kwargs)
 ```
 
 
- > This is a hook that is called when *this* object sends a
- > message to another object with `obj.msg(text, to_obj=obj)`.
+ *This is a hook that is called when *this* object sends a*
+ *message to another object with `obj.msg(text, to_obj=obj)`.*
 
 #### Args:
  - **text** (str, optional):  Text to send.
@@ -2087,8 +2087,8 @@ at_object_creation(self)
 ```
 
 
- > Called once, when this object is first created. This is the
- > normal hook to overload for most object types.
+ *Called once, when this object is first created. This is the*
+ *normal hook to overload for most object types.*
 
 ### DefaultExit.at_object_delete
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1140)]
@@ -2098,9 +2098,9 @@ at_object_delete(self)
 ```
 
 
- > Called just before the database object is permanently
- > delete()d from the database. If this method returns False,
- > deletion is aborted.
+ *Called just before the database object is permanently*
+ *delete()d from the database. If this method returns False,*
+ *deletion is aborted.*
 
 ### DefaultExit.at_object_leave
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1412)]
@@ -2110,7 +2110,7 @@ at_object_leave(self, moved_obj, target_location, **kwargs)
 ```
 
 
- > Called just before an object leaves from inside this object
+ *Called just before an object leaves from inside this object*
 
 #### Args:
  - **moved_obj** (Object):  The object leaving
@@ -2126,7 +2126,7 @@ at_object_receive(self, moved_obj, source_location, **kwargs)
 ```
 
 
- > Called after an object has been moved into this object.
+ *Called after an object has been moved into this object.*
 
 #### Args:
  - **moved_obj** (Object):  The object moved into this one
@@ -2143,8 +2143,8 @@ at_post_puppet(self, **kwargs)
 ```
 
 
- > Called just after puppeting has been completed and all
- > Account<->Object links have been established.
+ *Called just after puppeting has been completed and all*
+ *Account<->Object links have been established.*
 
 #### Args:
   **kwargs (dict): Arbitrary, optional arguments for users
@@ -2163,8 +2163,8 @@ at_post_unpuppet(self, account, session=None, **kwargs)
 ```
 
 
- > Called just after the Account successfully disconnected from
- > this object, severing all connections.
+ *Called just after the Account successfully disconnected from*
+ *this object, severing all connections.*
 
 #### Args:
  - **account** (Account):  The account object that just disconnected
@@ -2182,8 +2182,8 @@ at_pre_puppet(self, account, session=None, **kwargs)
 ```
 
 
- > Called just before an Account connects to this object to puppet
- > it.
+ *Called just before an Account connects to this object to puppet*
+ *it.*
 
 #### Args:
  - **account** (Account):  This is the connecting account.
@@ -2199,8 +2199,8 @@ at_pre_unpuppet(self, **kwargs)
 ```
 
 
- > Called just before beginning to un-connect a puppeting from
- > this Account.
+ *Called just before beginning to un-connect a puppeting from*
+ *this Account.*
 
 #### Args:
   **kwargs (dict): Arbitrary, optional arguments for users
@@ -2220,13 +2220,13 @@ at_say(self, message, msg_self=None, msg_location=None, receivers=None, \
 ```
 
 
- > Display the actual say (or whisper) of self.
+ *Display the actual say (or whisper) of self.*
 
- > This hook should display the actual say/whisper of the object in its
- > location.  It should both alert the object (self) and its
- > location that some text is spoken.  The overriding of messages or
- > `mapping` allows for simple customization of the hook without
- > re-writing it completely.
+ *This hook should display the actual say/whisper of the object in its*
+ *location.  It should both alert the object (self) and its*
+ *location that some text is spoken.  The overriding of messages or*
+ *`mapping` allows for simple customization of the hook without*
+ *re-writing it completely.*
 
 #### Args:
  - **message** (str):  The message to convey.
@@ -2270,9 +2270,9 @@ at_server_reload(self)
 ```
 
 
- > This hook is called whenever the server is shutting down for
- > restart/reboot. If you want to, for example, save non-persistent
- > properties across a restart, this is the place to do it.
+ *This hook is called whenever the server is shutting down for*
+ *restart/reboot. If you want to, for example, save non-persistent*
+ *properties across a restart, this is the place to do it.*
 
 ### DefaultExit.at_server_shutdown
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1248)]
@@ -2282,8 +2282,8 @@ at_server_shutdown(self)
 ```
 
 
- > This hook is called whenever the server is shutting down fully
- > (i.e. not for a restart).
+ *This hook is called whenever the server is shutting down fully*
+ *(i.e. not for a restart).*
 
 ### DefaultExit.at_traverse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2390)]
@@ -2293,8 +2293,8 @@ at_traverse(self, traversing_object, target_location, **kwargs)
 ```
 
 
- > This implements the actual traversal. The traverse lock has
- > already been checked (in the Exit command) at this point.
+ *This implements the actual traversal. The traverse lock has*
+ *already been checked (in the Exit command) at this point.*
 
 #### Args:
  - **traversing_object** (Object):  Object traversing us.
@@ -2310,12 +2310,12 @@ basetype_posthook_setup(self)
 ```
 
 
- > Called once, after basetype_setup and at_object_creation. This
- > should generally not be overloaded unless you are redefining
- > how a room/exit/object works. It allows for basetype-like
- > setup after the object is created. An example of this is
- > EXITs, who need to know keys, aliases, locks etc to set up
- > their exit-cmdsets.
+ *Called once, after basetype_setup and at_object_creation. This*
+ *should generally not be overloaded unless you are redefining*
+ *how a room/exit/object works. It allows for basetype-like*
+ *setup after the object is created. An example of this is*
+ *EXITs, who need to know keys, aliases, locks etc to set up*
+ *their exit-cmdsets.*
 
 ### DefaultExit.basetype_setup
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2345)]
@@ -2325,10 +2325,10 @@ basetype_setup(self)
 ```
 
 
- > Setup exit-security
+ *Setup exit-security*
 
- > You should normally not need to overload this - if you do make
- > sure you include all the functionality in this method.
+ *You should normally not need to overload this - if you do make*
+ *sure you include all the functionality in this method.*
 
 ### DefaultExit.clear_contents
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L823)]
@@ -2338,8 +2338,8 @@ clear_contents(self)
 ```
 
 
- > Moves all objects (accounts/things) to their home location or
- > to default home.
+ *Moves all objects (accounts/things) to their home location or*
+ *to default home.*
 
 ### DefaultExit.clear_exits
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L813)]
@@ -2349,8 +2349,8 @@ clear_exits(self)
 ```
 
 
- > Destroys all of the exits and any exits pointing to this
- > object as a destination.
+ *Destroys all of the exits and any exits pointing to this*
+ *object as a destination.*
 
 ### DefaultExit.contents_get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L245)]
@@ -2360,9 +2360,9 @@ contents_get(self, exclude=None)
 ```
 
 
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 #### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -2382,10 +2382,10 @@ copy(self, new_key=None)
 ```
 
 
- > Makes an identical copy of this object, identical except for a
- > new dbref in the database. If you want to customize the copy
- > by changing some settings, use ObjectDB.object.copy_object()
- > directly.
+ *Makes an identical copy of this object, identical except for a*
+ *new dbref in the database. If you want to customize the copy*
+ *by changing some settings, use ObjectDB.object.copy_object()*
+ *directly.*
 
 #### Args:
  - **new_key** (string):  New key/name of copied object. If new_key is not
@@ -2401,10 +2401,10 @@ create(cls, key, account, source, dest, **kwargs)
 ```
 
 
- > Creates a basic Exit with default parameters, unless otherwise
- > specified or extended.
+ *Creates a basic Exit with default parameters, unless otherwise*
+ *specified or extended.*
 
- > Provides a friendlier interface to the utils.create_object() function.
+ *Provides a friendlier interface to the utils.create_object() function.*
 
 #### Args:
  - **key** (str):  Name of the new Exit, as it should appear from the
@@ -2429,11 +2429,11 @@ create_exit_cmdset(self, exidbobj)
 ```
 
 
- > Helper function for creating an exit command set + command.
+ *Helper function for creating an exit command set + command.*
 
- > The command of this cmdset has the same name as the Exit
- > object and allows the exit to react when the account enter the
- > exit's name, triggering the movement between rooms.
+ *The command of this cmdset has the same name as the Exit*
+ *object and allows the exit to react when the account enter the*
+ *exit's name, triggering the movement between rooms.*
 
 #### Args:
  - **exidbobj** (Object):  The DefaultExit object to base the command on.
@@ -2446,9 +2446,9 @@ delete(self)
 ```
 
 
- > Deletes this object.  Before deletion, this method makes sure
- > to move all contained objects to their respective home
- > locations, as well as clean up all exits to/from the object.
+ *Deletes this object.  Before deletion, this method makes sure*
+ *to move all contained objects to their respective home*
+ *locations, as well as clean up all exits to/from the object.*
 
 #### Returns:
  - **noerror** (bool):  Returns whether or not the delete completed
@@ -2462,10 +2462,10 @@ execute_cmd(self, raw_string, session=None, **kwargs)
 ```
 
 
- > Do something as this object. This is never called normally,
- > it's only used when wanting specifically to let an object be
- > the caller of a command. It makes use of nicks of eventual
- > connected accounts as well.
+ *Do something as this object. This is never called normally,*
+ *it's only used when wanting specifically to let an object be*
+ *the caller of a command. It makes use of nicks of eventual*
+ *connected accounts as well.*
 
 #### Args:
  - **raw_string** (string):  Raw command input
@@ -2497,7 +2497,7 @@ for_contents(self, func, exclude=None, **kwargs)
 ```
 
 
- > Runs a function on every object contained within this one.
+ *Runs a function on every object contained within this one.*
 
 #### Args:
  - **func** (callable):  Function to call. This must have the
@@ -2518,7 +2518,7 @@ get_display_name(self, looker, **kwargs)
 ```
 
 
- > Displays the name of the object in a viewer-aware manner.
+ *Displays the name of the object in a viewer-aware manner.*
 
 #### Args:
  - **looker** (TypedObject):  The object or account that is looking
@@ -2544,11 +2544,11 @@ get_numbered_name(self, count, looker, **kwargs)
 ```
 
 
- > Return the numbered (singular, plural) forms of this object's key. This is by default called
- > by return_appearance and is used for grouping multiple same-named of this object. Note that
- > this will be called on *every* member of a group even though the plural name will be only
- > shown once. Also the singular display version, such as 'an apple', 'a tree' is determined
- > from this method.
+ *Return the numbered (singular, plural) forms of this object's key. This is by default called*
+ *by return_appearance and is used for grouping multiple same-named of this object. Note that*
+ *this will be called on *every* member of a group even though the plural name will be only*
+ *shown once. Also the singular display version, such as 'an apple', 'a tree' is determined*
+ *from this method.*
 
 #### Args:
  - **count** (int):  Number of objects of this type
@@ -2568,7 +2568,7 @@ move_to(self, destination, quiet=False, emit_to_obj=None, \
 ```
 
 
- > Moves this object to a new location.
+ *Moves this object to a new location.*
 
 #### Args:
  - **destination** (Object):  Reference to the object to move to. This
@@ -2617,7 +2617,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 ```
 
 
- > Emits something to a session attached to the object.
+ *Emits something to a session attached to the object.*
 
 #### Args:
  - **text** (str or tuple, optional):  The message to send. This
@@ -2652,7 +2652,7 @@ msg_contents(self, text=None, exclude=None, from_obj=None, mapping=None, \
 ```
 
 
- > Emits a message to all objects inside this object.
+ *Emits a message to all objects inside this object.*
 
 #### Args:
  - **text** (str or tuple):  Message to send. If a tuple, this should be
@@ -2704,8 +2704,8 @@ return_appearance(self, looker, **kwargs)
 ```
 
 
- > This formats a description. It is the hook a 'look' command
- > should call.
+ *This formats a description. It is the hook a 'look' command*
+ *should call.*
 
 #### Args:
  - **looker** (Object):  Object doing the looking.
@@ -2723,11 +2723,11 @@ search(self, searchdata, global_search=False, use_nicks=True, \
 ```
 
 
- > Returns an Object matching a search string/condition
+ *Returns an Object matching a search string/condition*
 
- > Perform a standard object search in the database, handling
- > multiple results and lack thereof gracefully. By default, only
- > objects in the current `location` of `self` or its inventory are searched for.
+ *Perform a standard object search in the database, handling*
+ *multiple results and lack thereof gracefully. By default, only*
+ *objects in the current `location` of `self` or its inventory are searched for.*
 
 #### Args:
  - **searchdata** (str or obj):  Primary search criterion. Will be matched
@@ -2795,7 +2795,7 @@ search_account(self, searchdata, quiet=False)
 ```
 
 
- > Simple shortcut wrapper to search for accounts, not characters.
+ *Simple shortcut wrapper to search for accounts, not characters.*
 
 #### Args:
  - **searchdata** (str):  Search criterion - the key or dbref of the account
@@ -2824,30 +2824,30 @@ search_account(self, searchdata, quiet=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L182)]
 
 
- > This is the root typeclass object, representing all entities that
- > have an actual presence in-game. DefaultObjects generally have a
- > location. They can also be manipulated and looked at. Game
- > entities you define should inherit from DefaultObject at some distance.
+ *This is the root typeclass object, representing all entities that*
+ *have an actual presence in-game. DefaultObjects generally have a*
+ *location. They can also be manipulated and looked at. Game*
+ *entities you define should inherit from DefaultObject at some distance.*
 
- > It is recommended to create children of this class using the
- > `evennia.create_object()` function rather than to initialize the class
- > directly - this will both set things up and efficiently save the object
- > without `obj.save()` having to be called explicitly.
+ *It is recommended to create children of this class using the*
+ *`evennia.create_object()` function rather than to initialize the class*
+ *directly - this will both set things up and efficiently save the object*
+ *without `obj.save()` having to be called explicitly.*
 
 
 #### DefaultObject.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### DefaultObject.cmdset_storage
  
- > getter
+ *getter*
 
 #### DefaultObject.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -2861,11 +2861,11 @@ Also available as the `contents` property.
 
 #### DefaultObject.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### DefaultObject.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -2877,30 +2877,30 @@ Also available as the `contents` property.
 
 #### DefaultObject.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### DefaultObject.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### DefaultObject.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### DefaultObject.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### DefaultObject.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### DefaultObject.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### DefaultObject.is_connected
  
@@ -2908,7 +2908,7 @@ Also available as the `contents` property.
 
 #### DefaultObject.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### DefaultObject.key
  
@@ -2916,11 +2916,11 @@ Also available as the `contents` property.
 
 #### DefaultObject.location
  
- > Get location
+ *Get location*
 
 #### DefaultObject.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### DefaultObject.name
  
@@ -2928,10 +2928,10 @@ Also available as the `contents` property.
 
 #### DefaultObject.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### DefaultObject.pk
  
@@ -2939,11 +2939,11 @@ Also available as the `contents` property.
 
 #### DefaultObject.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### DefaultObject.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### DefaultObject.`__init__`
@@ -2954,10 +2954,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -3003,8 +3003,8 @@ access(self, accessing_obj, access_type="read", default=False, \
 ```
 
 
- > Determines if another object has permission to access this object
- > in whatever way.
+ *Determines if another object has permission to access this object*
+ *in whatever way.*
 
 #### Args:
  - **accessing_obj** (Object):  Object trying to access this one.
@@ -3024,9 +3024,9 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
 ```
 
 
- > Called if the move is to be announced. This is
- > called while we are still standing in the old
- > location.
+ *Called if the move is to be announced. This is*
+ *called while we are still standing in the old*
+ *location.*
 
 #### Args:
  - **destination** (Object):  The place we are going to.
@@ -3035,9 +3035,9 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
 **kwargs (dict): Arbitrary, optional arguments for users
   overriding the call (unused by default).
 
- > You can override this method and call its parent with a
- > message to simply change the default message.  In the string,
- > you can use the following as mappings (between braces):
+ *You can override this method and call its parent with a*
+ *message to simply change the default message.  In the string,*
+ *you can use the following as mappings (between braces):*
  - **object**:  the object which is moving.
  - **exit**:  the exit from which the object is moving (if found).
  - **origin**:  the location of the object before the move.
@@ -3051,8 +3051,8 @@ announce_move_to(self, source_location, msg=None, mapping=None, **kwargs)
 ```
 
 
- > Called after the move if the move was not quiet. At this point
- > we are standing in the new location.
+ *Called after the move if the move was not quiet. At this point*
+ *we are standing in the new location.*
 
 #### Args:
  - **source_location** (Object):  The place we came from
@@ -3078,11 +3078,11 @@ at_access(self, result, accessing_obj, access_type, **kwargs)
 ```
 
 
- > This is called with the result of an access call, along with
- > any kwargs used for that call. The return of this method does
- > not affect the result of the lock check. It can be used e.g. to
- > customize error messages in a central location or other effects
- > based on the access result.
+ *This is called with the result of an access call, along with*
+ *any kwargs used for that call. The return of this method does*
+ *not affect the result of the lock check. It can be used e.g. to*
+ *customize error messages in a central location or other effects*
+ *based on the access result.*
 
 #### Args:
  - **result** (bool):  The outcome of the access call.
@@ -3101,9 +3101,9 @@ at_after_move(self, source_location, **kwargs)
 ```
 
 
- > Called after move has completed, regardless of quiet mode or
- > not.  Allows changes to the object due to the location it is
- > now in.
+ *Called after move has completed, regardless of quiet mode or*
+ *not.  Allows changes to the object due to the location it is*
+ *now in.*
 
 #### Args:
  - **source_location** (Object):  Wwhere we came from. This may be `None`.
@@ -3118,9 +3118,9 @@ at_after_traverse(self, traversing_object, source_location, **kwargs)
 ```
 
 
- > Called just after an object successfully used this object to
- > traverse to another object (i.e. this object is a type of
- > Exit)
+ *Called just after an object successfully used this object to*
+ *traverse to another object (i.e. this object is a type of*
+ *Exit)*
 
 #### Args:
  - **traversing_object** (Object):  The object traversing us.
@@ -3139,8 +3139,8 @@ at_before_drop(self, dropper, **kwargs)
 ```
 
 
- > Called by the default `drop` command before this object has been
- > dropped.
+ *Called by the default `drop` command before this object has been*
+ *dropped.*
 
 #### Args:
  - **dropper** (Object):  The object which will drop this object.
@@ -3162,8 +3162,8 @@ at_before_get(self, getter, **kwargs)
 ```
 
 
- > Called by the default `get` command before this object has been
- > picked up.
+ *Called by the default `get` command before this object has been*
+ *picked up.*
 
 #### Args:
  - **getter** (Object):  The object about to get this object.
@@ -3185,8 +3185,8 @@ at_before_give(self, giver, getter, **kwargs)
 ```
 
 
- > Called by the default `give` command before this object has been
- > given.
+ *Called by the default `give` command before this object has been*
+ *given.*
 
 #### Args:
  - **giver** (Object):  The object about to give this object.
@@ -3209,8 +3209,8 @@ at_before_move(self, destination, **kwargs)
 ```
 
 
- > Called just before starting to move this object to
- > destination.
+ *Called just before starting to move this object to*
+ *destination.*
 
 #### Args:
  - **destination** (Object):  The object we are moving to
@@ -3232,12 +3232,12 @@ at_before_say(self, message, **kwargs)
 ```
 
 
- > Before the object says something.
+ *Before the object says something.*
 
- > This hook is by default used by the 'say' and 'whisper'
- > commands as used by this command it is called before the text
- > is said/whispered and can be used to customize the outgoing
- > text from the object. Returning `None` aborts the command.
+ *This hook is by default used by the 'say' and 'whisper'*
+ *commands as used by this command it is called before the text*
+ *is said/whispered and can be used to customize the outgoing*
+ *text from the object. Returning `None` aborts the command.*
 
 #### Args:
  - **message** (str):  The suggested say/whisper text spoken by self.
@@ -3259,11 +3259,11 @@ at_cmdset_get(self, **kwargs)
 ```
 
 
- > Called just before cmdsets on this object are requested by the
- > command handler. If changes need to be done on the fly to the
- > cmdset before passing them on to the cmdhandler, this is the
- > place to do it. This is called also if the object currently
- > have no cmdsets.
+ *Called just before cmdsets on this object are requested by the*
+ *command handler. If changes need to be done on the fly to the*
+ *cmdset before passing them on to the cmdhandler, this is the*
+ *place to do it. This is called also if the object currently*
+ *have no cmdsets.*
 
 #### Kwargs:
  - **caller** (Session, Object or Account):  The caller requesting
@@ -3277,7 +3277,7 @@ at_desc(self, looker=None, **kwargs)
 ```
 
 
- > This is called whenever someone looks at this object.
+ *This is called whenever someone looks at this object.*
 
 #### Args:
  - **looker** (Object, optional):  The object requesting the description.
@@ -3292,8 +3292,8 @@ at_drop(self, dropper, **kwargs)
 ```
 
 
- > Called by the default `drop` command when this object has been
- > dropped.
+ *Called by the default `drop` command when this object has been*
+ *dropped.*
 
 #### Args:
  - **dropper** (Object):  The object which just dropped this object.
@@ -3312,8 +3312,8 @@ at_failed_traverse(self, traversing_object, **kwargs)
 ```
 
 
- > This is called if an object fails to traverse this object for
- > some reason.
+ *This is called if an object fails to traverse this object for*
+ *some reason.*
 
 #### Args:
  - **traversing_object** (Object):  The object that failed traversing us.
@@ -3333,11 +3333,11 @@ at_first_save(self)
 ```
 
 
- > This is called by the typeclass system whenever an instance of
- > this class is saved for the first time. It is a generic hook
- > for calling the startup hooks for the various game entities.
- > When overloading you generally don't overload this but
- > overload the hooks called by this method.
+ *This is called by the typeclass system whenever an instance of*
+ *this class is saved for the first time. It is a generic hook*
+ *for calling the startup hooks for the various game entities.*
+ *When overloading you generally don't overload this but*
+ *overload the hooks called by this method.*
 
 ### DefaultObject.at_get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1655)]
@@ -3347,8 +3347,8 @@ at_get(self, getter, **kwargs)
 ```
 
 
- > Called by the default `get` command when this object has been
- > picked up.
+ *Called by the default `get` command when this object has been*
+ *picked up.*
 
 #### Args:
  - **getter** (Object):  The object getting this object.
@@ -3367,8 +3367,8 @@ at_give(self, giver, getter, **kwargs)
 ```
 
 
- > Called by the default `give` command when this object has been
- > given.
+ *Called by the default `give` command when this object has been*
+ *given.*
 
 #### Args:
  - **giver** (Object):  The object giving this object.
@@ -3388,11 +3388,11 @@ at_init(self)
 ```
 
 
- > This is always called whenever this object is initiated --
- > that is, whenever it its typeclass is cached from memory. This
- > happens on-demand first time the object is used or activated
- > in some way after being created but also after each server
- > restart or reload.
+ *This is always called whenever this object is initiated --*
+ *that is, whenever it its typeclass is cached from memory. This*
+ *happens on-demand first time the object is used or activated*
+ *in some way after being created but also after each server*
+ *restart or reload.*
 
 ### DefaultObject.at_look
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1592)]
@@ -3402,9 +3402,9 @@ at_look(self, target, **kwargs)
 ```
 
 
- > Called when this object performs a look. It allows to
- > customize just what this means. It will not itself
- > send any data.
+ *Called when this object performs a look. It allows to*
+ *customize just what this means. It will not itself*
+ *send any data.*
 
 #### Args:
  - **target** (Object):  The target being looked at. This is
@@ -3425,16 +3425,16 @@ at_msg_receive(self, text=None, from_obj=None, **kwargs)
 ```
 
 
- > This hook is called whenever someone sends a message to this
- > object using the `msg` method.
+ *This hook is called whenever someone sends a message to this*
+ *object using the `msg` method.*
 
- > Note that from_obj may be None if the sender did not include
- > itself as an argument to the obj.msg() call - so you have to
- > check for this. .
+ *Note that from_obj may be None if the sender did not include*
+ *itself as an argument to the obj.msg() call - so you have to*
+ *check for this. .*
 
- > Consider this a pre-processing method before msg is passed on
- > to the user session. If this method returns False, the msg
- > will not be passed on.
+ *Consider this a pre-processing method before msg is passed on*
+ *to the user session. If this method returns False, the msg*
+ *will not be passed on.*
 
 #### Args:
  - **text** (str, optional):  The message received.
@@ -3458,8 +3458,8 @@ at_msg_send(self, text=None, to_obj=None, **kwargs)
 ```
 
 
- > This is a hook that is called when *this* object sends a
- > message to another object with `obj.msg(text, to_obj=obj)`.
+ *This is a hook that is called when *this* object sends a*
+ *message to another object with `obj.msg(text, to_obj=obj)`.*
 
 #### Args:
  - **text** (str, optional):  Text to send.
@@ -3481,8 +3481,8 @@ at_object_creation(self)
 ```
 
 
- > Called once, when this object is first created. This is the
- > normal hook to overload for most object types.
+ *Called once, when this object is first created. This is the*
+ *normal hook to overload for most object types.*
 
 ### DefaultObject.at_object_delete
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1140)]
@@ -3492,9 +3492,9 @@ at_object_delete(self)
 ```
 
 
- > Called just before the database object is permanently
- > delete()d from the database. If this method returns False,
- > deletion is aborted.
+ *Called just before the database object is permanently*
+ *delete()d from the database. If this method returns False,*
+ *deletion is aborted.*
 
 ### DefaultObject.at_object_leave
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1412)]
@@ -3504,7 +3504,7 @@ at_object_leave(self, moved_obj, target_location, **kwargs)
 ```
 
 
- > Called just before an object leaves from inside this object
+ *Called just before an object leaves from inside this object*
 
 #### Args:
  - **moved_obj** (Object):  The object leaving
@@ -3520,7 +3520,7 @@ at_object_receive(self, moved_obj, source_location, **kwargs)
 ```
 
 
- > Called after an object has been moved into this object.
+ *Called after an object has been moved into this object.*
 
 #### Args:
  - **moved_obj** (Object):  The object moved into this one
@@ -3537,8 +3537,8 @@ at_post_puppet(self, **kwargs)
 ```
 
 
- > Called just after puppeting has been completed and all
- > Account<->Object links have been established.
+ *Called just after puppeting has been completed and all*
+ *Account<->Object links have been established.*
 
 #### Args:
   **kwargs (dict): Arbitrary, optional arguments for users
@@ -3557,8 +3557,8 @@ at_post_unpuppet(self, account, session=None, **kwargs)
 ```
 
 
- > Called just after the Account successfully disconnected from
- > this object, severing all connections.
+ *Called just after the Account successfully disconnected from*
+ *this object, severing all connections.*
 
 #### Args:
  - **account** (Account):  The account object that just disconnected
@@ -3576,8 +3576,8 @@ at_pre_puppet(self, account, session=None, **kwargs)
 ```
 
 
- > Called just before an Account connects to this object to puppet
- > it.
+ *Called just before an Account connects to this object to puppet*
+ *it.*
 
 #### Args:
  - **account** (Account):  This is the connecting account.
@@ -3593,8 +3593,8 @@ at_pre_unpuppet(self, **kwargs)
 ```
 
 
- > Called just before beginning to un-connect a puppeting from
- > this Account.
+ *Called just before beginning to un-connect a puppeting from*
+ *this Account.*
 
 #### Args:
   **kwargs (dict): Arbitrary, optional arguments for users
@@ -3614,13 +3614,13 @@ at_say(self, message, msg_self=None, msg_location=None, receivers=None, \
 ```
 
 
- > Display the actual say (or whisper) of self.
+ *Display the actual say (or whisper) of self.*
 
- > This hook should display the actual say/whisper of the object in its
- > location.  It should both alert the object (self) and its
- > location that some text is spoken.  The overriding of messages or
- > `mapping` allows for simple customization of the hook without
- > re-writing it completely.
+ *This hook should display the actual say/whisper of the object in its*
+ *location.  It should both alert the object (self) and its*
+ *location that some text is spoken.  The overriding of messages or*
+ *`mapping` allows for simple customization of the hook without*
+ *re-writing it completely.*
 
 #### Args:
  - **message** (str):  The message to convey.
@@ -3664,9 +3664,9 @@ at_server_reload(self)
 ```
 
 
- > This hook is called whenever the server is shutting down for
- > restart/reboot. If you want to, for example, save non-persistent
- > properties across a restart, this is the place to do it.
+ *This hook is called whenever the server is shutting down for*
+ *restart/reboot. If you want to, for example, save non-persistent*
+ *properties across a restart, this is the place to do it.*
 
 ### DefaultObject.at_server_shutdown
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1248)]
@@ -3676,8 +3676,8 @@ at_server_shutdown(self)
 ```
 
 
- > This hook is called whenever the server is shutting down fully
- > (i.e. not for a restart).
+ *This hook is called whenever the server is shutting down fully*
+ *(i.e. not for a restart).*
 
 ### DefaultObject.at_traverse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1439)]
@@ -3687,13 +3687,13 @@ at_traverse(self, traversing_object, target_location, **kwargs)
 ```
 
 
- > This hook is responsible for handling the actual traversal,
- > normally by calling
- > `traversing_object.move_to(target_location)`. It is normally
- > only implemented by Exit objects. If it returns False (usually
- > because `move_to` returned False), `at_after_traverse` below
- > should not be called and instead `at_failed_traverse` should be
- > called.
+ *This hook is responsible for handling the actual traversal,*
+ *normally by calling*
+ *`traversing_object.move_to(target_location)`. It is normally*
+ *only implemented by Exit objects. If it returns False (usually*
+ *because `move_to` returned False), `at_after_traverse` below*
+ *should not be called and instead `at_failed_traverse` should be*
+ *called.*
 
 #### Args:
  - **traversing_object** (Object):  Object traversing us.
@@ -3709,12 +3709,12 @@ basetype_posthook_setup(self)
 ```
 
 
- > Called once, after basetype_setup and at_object_creation. This
- > should generally not be overloaded unless you are redefining
- > how a room/exit/object works. It allows for basetype-like
- > setup after the object is created. An example of this is
- > EXITs, who need to know keys, aliases, locks etc to set up
- > their exit-cmdsets.
+ *Called once, after basetype_setup and at_object_creation. This*
+ *should generally not be overloaded unless you are redefining*
+ *how a room/exit/object works. It allows for basetype-like*
+ *setup after the object is created. An example of this is*
+ *EXITs, who need to know keys, aliases, locks etc to set up*
+ *their exit-cmdsets.*
 
 ### DefaultObject.basetype_setup
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1095)]
@@ -3724,11 +3724,11 @@ basetype_setup(self)
 ```
 
 
- > This sets up the default properties of an Object, just before
- > the more general at_object_creation.
+ *This sets up the default properties of an Object, just before*
+ *the more general at_object_creation.*
 
- > You normally don't need to change this unless you change some
- > fundamental things like names of permission groups.
+ *You normally don't need to change this unless you change some*
+ *fundamental things like names of permission groups.*
 
 ### DefaultObject.clear_contents
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L823)]
@@ -3738,8 +3738,8 @@ clear_contents(self)
 ```
 
 
- > Moves all objects (accounts/things) to their home location or
- > to default home.
+ *Moves all objects (accounts/things) to their home location or*
+ *to default home.*
 
 ### DefaultObject.clear_exits
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L813)]
@@ -3749,8 +3749,8 @@ clear_exits(self)
 ```
 
 
- > Destroys all of the exits and any exits pointing to this
- > object as a destination.
+ *Destroys all of the exits and any exits pointing to this*
+ *object as a destination.*
 
 ### DefaultObject.contents_get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L245)]
@@ -3760,9 +3760,9 @@ contents_get(self, exclude=None)
 ```
 
 
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 #### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -3782,10 +3782,10 @@ copy(self, new_key=None)
 ```
 
 
- > Makes an identical copy of this object, identical except for a
- > new dbref in the database. If you want to customize the copy
- > by changing some settings, use ObjectDB.object.copy_object()
- > directly.
+ *Makes an identical copy of this object, identical except for a*
+ *new dbref in the database. If you want to customize the copy*
+ *by changing some settings, use ObjectDB.object.copy_object()*
+ *directly.*
 
 #### Args:
  - **new_key** (string):  New key/name of copied object. If new_key is not
@@ -3801,10 +3801,10 @@ create(cls, key, account=None, **kwargs)
 ```
 
 
- > Creates a basic object with default parameters, unless otherwise
- > specified or extended.
+ *Creates a basic object with default parameters, unless otherwise*
+ *specified or extended.*
 
- > Provides a friendlier interface to the utils.create_object() function.
+ *Provides a friendlier interface to the utils.create_object() function.*
 
 #### Args:
  - **key** (str):  Name of the new object.
@@ -3826,9 +3826,9 @@ delete(self)
 ```
 
 
- > Deletes this object.  Before deletion, this method makes sure
- > to move all contained objects to their respective home
- > locations, as well as clean up all exits to/from the object.
+ *Deletes this object.  Before deletion, this method makes sure*
+ *to move all contained objects to their respective home*
+ *locations, as well as clean up all exits to/from the object.*
 
 #### Returns:
  - **noerror** (bool):  Returns whether or not the delete completed
@@ -3842,10 +3842,10 @@ execute_cmd(self, raw_string, session=None, **kwargs)
 ```
 
 
- > Do something as this object. This is never called normally,
- > it's only used when wanting specifically to let an object be
- > the caller of a command. It makes use of nicks of eventual
- > connected accounts as well.
+ *Do something as this object. This is never called normally,*
+ *it's only used when wanting specifically to let an object be*
+ *the caller of a command. It makes use of nicks of eventual*
+ *connected accounts as well.*
 
 #### Args:
  - **raw_string** (string):  Raw command input
@@ -3877,7 +3877,7 @@ for_contents(self, func, exclude=None, **kwargs)
 ```
 
 
- > Runs a function on every object contained within this one.
+ *Runs a function on every object contained within this one.*
 
 #### Args:
  - **func** (callable):  Function to call. This must have the
@@ -3898,7 +3898,7 @@ get_display_name(self, looker, **kwargs)
 ```
 
 
- > Displays the name of the object in a viewer-aware manner.
+ *Displays the name of the object in a viewer-aware manner.*
 
 #### Args:
  - **looker** (TypedObject):  The object or account that is looking
@@ -3924,11 +3924,11 @@ get_numbered_name(self, count, looker, **kwargs)
 ```
 
 
- > Return the numbered (singular, plural) forms of this object's key. This is by default called
- > by return_appearance and is used for grouping multiple same-named of this object. Note that
- > this will be called on *every* member of a group even though the plural name will be only
- > shown once. Also the singular display version, such as 'an apple', 'a tree' is determined
- > from this method.
+ *Return the numbered (singular, plural) forms of this object's key. This is by default called*
+ *by return_appearance and is used for grouping multiple same-named of this object. Note that*
+ *this will be called on *every* member of a group even though the plural name will be only*
+ *shown once. Also the singular display version, such as 'an apple', 'a tree' is determined*
+ *from this method.*
 
 #### Args:
  - **count** (int):  Number of objects of this type
@@ -3948,7 +3948,7 @@ move_to(self, destination, quiet=False, emit_to_obj=None, \
 ```
 
 
- > Moves this object to a new location.
+ *Moves this object to a new location.*
 
 #### Args:
  - **destination** (Object):  Reference to the object to move to. This
@@ -3997,7 +3997,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 ```
 
 
- > Emits something to a session attached to the object.
+ *Emits something to a session attached to the object.*
 
 #### Args:
  - **text** (str or tuple, optional):  The message to send. This
@@ -4032,7 +4032,7 @@ msg_contents(self, text=None, exclude=None, from_obj=None, mapping=None, \
 ```
 
 
- > Emits a message to all objects inside this object.
+ *Emits a message to all objects inside this object.*
 
 #### Args:
  - **text** (str or tuple):  Message to send. If a tuple, this should be
@@ -4084,8 +4084,8 @@ return_appearance(self, looker, **kwargs)
 ```
 
 
- > This formats a description. It is the hook a 'look' command
- > should call.
+ *This formats a description. It is the hook a 'look' command*
+ *should call.*
 
 #### Args:
  - **looker** (Object):  Object doing the looking.
@@ -4103,11 +4103,11 @@ search(self, searchdata, global_search=False, use_nicks=True, \
 ```
 
 
- > Returns an Object matching a search string/condition
+ *Returns an Object matching a search string/condition*
 
- > Perform a standard object search in the database, handling
- > multiple results and lack thereof gracefully. By default, only
- > objects in the current `location` of `self` or its inventory are searched for.
+ *Perform a standard object search in the database, handling*
+ *multiple results and lack thereof gracefully. By default, only*
+ *objects in the current `location` of `self` or its inventory are searched for.*
 
 #### Args:
  - **searchdata** (str or obj):  Primary search criterion. Will be matched
@@ -4175,7 +4175,7 @@ search_account(self, searchdata, quiet=False)
 ```
 
 
- > Simple shortcut wrapper to search for accounts, not characters.
+ *Simple shortcut wrapper to search for accounts, not characters.*
 
 #### Args:
  - **searchdata** (str):  Search criterion - the key or dbref of the account
@@ -4204,23 +4204,23 @@ search_account(self, searchdata, quiet=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2084)]
 
 
- > This is the base room object. It's just like any Object except its
- > location is always `None`.
+ *This is the base room object. It's just like any Object except its*
+ *location is always `None`.*
 
 
 #### DefaultRoom.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### DefaultRoom.cmdset_storage
  
- > getter
+ *getter*
 
 #### DefaultRoom.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -4234,11 +4234,11 @@ Also available as the `contents` property.
 
 #### DefaultRoom.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### DefaultRoom.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -4250,30 +4250,30 @@ Also available as the `contents` property.
 
 #### DefaultRoom.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### DefaultRoom.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### DefaultRoom.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### DefaultRoom.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### DefaultRoom.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### DefaultRoom.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### DefaultRoom.is_connected
  
@@ -4281,7 +4281,7 @@ Also available as the `contents` property.
 
 #### DefaultRoom.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### DefaultRoom.key
  
@@ -4289,11 +4289,11 @@ Also available as the `contents` property.
 
 #### DefaultRoom.location
  
- > Get location
+ *Get location*
 
 #### DefaultRoom.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### DefaultRoom.name
  
@@ -4301,10 +4301,10 @@ Also available as the `contents` property.
 
 #### DefaultRoom.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### DefaultRoom.pk
  
@@ -4312,11 +4312,11 @@ Also available as the `contents` property.
 
 #### DefaultRoom.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### DefaultRoom.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### DefaultRoom.`__init__`
@@ -4327,10 +4327,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -4376,8 +4376,8 @@ access(self, accessing_obj, access_type="read", default=False, \
 ```
 
 
- > Determines if another object has permission to access this object
- > in whatever way.
+ *Determines if another object has permission to access this object*
+ *in whatever way.*
 
 #### Args:
  - **accessing_obj** (Object):  Object trying to access this one.
@@ -4397,9 +4397,9 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
 ```
 
 
- > Called if the move is to be announced. This is
- > called while we are still standing in the old
- > location.
+ *Called if the move is to be announced. This is*
+ *called while we are still standing in the old*
+ *location.*
 
 #### Args:
  - **destination** (Object):  The place we are going to.
@@ -4408,9 +4408,9 @@ announce_move_from(self, destination, msg=None, mapping=None, **kwargs)
 **kwargs (dict): Arbitrary, optional arguments for users
   overriding the call (unused by default).
 
- > You can override this method and call its parent with a
- > message to simply change the default message.  In the string,
- > you can use the following as mappings (between braces):
+ *You can override this method and call its parent with a*
+ *message to simply change the default message.  In the string,*
+ *you can use the following as mappings (between braces):*
  - **object**:  the object which is moving.
  - **exit**:  the exit from which the object is moving (if found).
  - **origin**:  the location of the object before the move.
@@ -4424,8 +4424,8 @@ announce_move_to(self, source_location, msg=None, mapping=None, **kwargs)
 ```
 
 
- > Called after the move if the move was not quiet. At this point
- > we are standing in the new location.
+ *Called after the move if the move was not quiet. At this point*
+ *we are standing in the new location.*
 
 #### Args:
  - **source_location** (Object):  The place we came from
@@ -4451,11 +4451,11 @@ at_access(self, result, accessing_obj, access_type, **kwargs)
 ```
 
 
- > This is called with the result of an access call, along with
- > any kwargs used for that call. The return of this method does
- > not affect the result of the lock check. It can be used e.g. to
- > customize error messages in a central location or other effects
- > based on the access result.
+ *This is called with the result of an access call, along with*
+ *any kwargs used for that call. The return of this method does*
+ *not affect the result of the lock check. It can be used e.g. to*
+ *customize error messages in a central location or other effects*
+ *based on the access result.*
 
 #### Args:
  - **result** (bool):  The outcome of the access call.
@@ -4474,9 +4474,9 @@ at_after_move(self, source_location, **kwargs)
 ```
 
 
- > Called after move has completed, regardless of quiet mode or
- > not.  Allows changes to the object due to the location it is
- > now in.
+ *Called after move has completed, regardless of quiet mode or*
+ *not.  Allows changes to the object due to the location it is*
+ *now in.*
 
 #### Args:
  - **source_location** (Object):  Wwhere we came from. This may be `None`.
@@ -4491,9 +4491,9 @@ at_after_traverse(self, traversing_object, source_location, **kwargs)
 ```
 
 
- > Called just after an object successfully used this object to
- > traverse to another object (i.e. this object is a type of
- > Exit)
+ *Called just after an object successfully used this object to*
+ *traverse to another object (i.e. this object is a type of*
+ *Exit)*
 
 #### Args:
  - **traversing_object** (Object):  The object traversing us.
@@ -4512,8 +4512,8 @@ at_before_drop(self, dropper, **kwargs)
 ```
 
 
- > Called by the default `drop` command before this object has been
- > dropped.
+ *Called by the default `drop` command before this object has been*
+ *dropped.*
 
 #### Args:
  - **dropper** (Object):  The object which will drop this object.
@@ -4535,8 +4535,8 @@ at_before_get(self, getter, **kwargs)
 ```
 
 
- > Called by the default `get` command before this object has been
- > picked up.
+ *Called by the default `get` command before this object has been*
+ *picked up.*
 
 #### Args:
  - **getter** (Object):  The object about to get this object.
@@ -4558,8 +4558,8 @@ at_before_give(self, giver, getter, **kwargs)
 ```
 
 
- > Called by the default `give` command before this object has been
- > given.
+ *Called by the default `give` command before this object has been*
+ *given.*
 
 #### Args:
  - **giver** (Object):  The object about to give this object.
@@ -4582,8 +4582,8 @@ at_before_move(self, destination, **kwargs)
 ```
 
 
- > Called just before starting to move this object to
- > destination.
+ *Called just before starting to move this object to*
+ *destination.*
 
 #### Args:
  - **destination** (Object):  The object we are moving to
@@ -4605,12 +4605,12 @@ at_before_say(self, message, **kwargs)
 ```
 
 
- > Before the object says something.
+ *Before the object says something.*
 
- > This hook is by default used by the 'say' and 'whisper'
- > commands as used by this command it is called before the text
- > is said/whispered and can be used to customize the outgoing
- > text from the object. Returning `None` aborts the command.
+ *This hook is by default used by the 'say' and 'whisper'*
+ *commands as used by this command it is called before the text*
+ *is said/whispered and can be used to customize the outgoing*
+ *text from the object. Returning `None` aborts the command.*
 
 #### Args:
  - **message** (str):  The suggested say/whisper text spoken by self.
@@ -4632,11 +4632,11 @@ at_cmdset_get(self, **kwargs)
 ```
 
 
- > Called just before cmdsets on this object are requested by the
- > command handler. If changes need to be done on the fly to the
- > cmdset before passing them on to the cmdhandler, this is the
- > place to do it. This is called also if the object currently
- > have no cmdsets.
+ *Called just before cmdsets on this object are requested by the*
+ *command handler. If changes need to be done on the fly to the*
+ *cmdset before passing them on to the cmdhandler, this is the*
+ *place to do it. This is called also if the object currently*
+ *have no cmdsets.*
 
 #### Kwargs:
  - **caller** (Session, Object or Account):  The caller requesting
@@ -4650,7 +4650,7 @@ at_desc(self, looker=None, **kwargs)
 ```
 
 
- > This is called whenever someone looks at this object.
+ *This is called whenever someone looks at this object.*
 
 #### Args:
  - **looker** (Object, optional):  The object requesting the description.
@@ -4665,8 +4665,8 @@ at_drop(self, dropper, **kwargs)
 ```
 
 
- > Called by the default `drop` command when this object has been
- > dropped.
+ *Called by the default `drop` command when this object has been*
+ *dropped.*
 
 #### Args:
  - **dropper** (Object):  The object which just dropped this object.
@@ -4685,8 +4685,8 @@ at_failed_traverse(self, traversing_object, **kwargs)
 ```
 
 
- > This is called if an object fails to traverse this object for
- > some reason.
+ *This is called if an object fails to traverse this object for*
+ *some reason.*
 
 #### Args:
  - **traversing_object** (Object):  The object that failed traversing us.
@@ -4706,11 +4706,11 @@ at_first_save(self)
 ```
 
 
- > This is called by the typeclass system whenever an instance of
- > this class is saved for the first time. It is a generic hook
- > for calling the startup hooks for the various game entities.
- > When overloading you generally don't overload this but
- > overload the hooks called by this method.
+ *This is called by the typeclass system whenever an instance of*
+ *this class is saved for the first time. It is a generic hook*
+ *for calling the startup hooks for the various game entities.*
+ *When overloading you generally don't overload this but*
+ *overload the hooks called by this method.*
 
 ### DefaultRoom.at_get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1655)]
@@ -4720,8 +4720,8 @@ at_get(self, getter, **kwargs)
 ```
 
 
- > Called by the default `get` command when this object has been
- > picked up.
+ *Called by the default `get` command when this object has been*
+ *picked up.*
 
 #### Args:
  - **getter** (Object):  The object getting this object.
@@ -4740,8 +4740,8 @@ at_give(self, giver, getter, **kwargs)
 ```
 
 
- > Called by the default `give` command when this object has been
- > given.
+ *Called by the default `give` command when this object has been*
+ *given.*
 
 #### Args:
  - **giver** (Object):  The object giving this object.
@@ -4761,11 +4761,11 @@ at_init(self)
 ```
 
 
- > This is always called whenever this object is initiated --
- > that is, whenever it its typeclass is cached from memory. This
- > happens on-demand first time the object is used or activated
- > in some way after being created but also after each server
- > restart or reload.
+ *This is always called whenever this object is initiated --*
+ *that is, whenever it its typeclass is cached from memory. This*
+ *happens on-demand first time the object is used or activated*
+ *in some way after being created but also after each server*
+ *restart or reload.*
 
 ### DefaultRoom.at_look
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1592)]
@@ -4775,9 +4775,9 @@ at_look(self, target, **kwargs)
 ```
 
 
- > Called when this object performs a look. It allows to
- > customize just what this means. It will not itself
- > send any data.
+ *Called when this object performs a look. It allows to*
+ *customize just what this means. It will not itself*
+ *send any data.*
 
 #### Args:
  - **target** (Object):  The target being looked at. This is
@@ -4798,16 +4798,16 @@ at_msg_receive(self, text=None, from_obj=None, **kwargs)
 ```
 
 
- > This hook is called whenever someone sends a message to this
- > object using the `msg` method.
+ *This hook is called whenever someone sends a message to this*
+ *object using the `msg` method.*
 
- > Note that from_obj may be None if the sender did not include
- > itself as an argument to the obj.msg() call - so you have to
- > check for this. .
+ *Note that from_obj may be None if the sender did not include*
+ *itself as an argument to the obj.msg() call - so you have to*
+ *check for this. .*
 
- > Consider this a pre-processing method before msg is passed on
- > to the user session. If this method returns False, the msg
- > will not be passed on.
+ *Consider this a pre-processing method before msg is passed on*
+ *to the user session. If this method returns False, the msg*
+ *will not be passed on.*
 
 #### Args:
  - **text** (str, optional):  The message received.
@@ -4831,8 +4831,8 @@ at_msg_send(self, text=None, to_obj=None, **kwargs)
 ```
 
 
- > This is a hook that is called when *this* object sends a
- > message to another object with `obj.msg(text, to_obj=obj)`.
+ *This is a hook that is called when *this* object sends a*
+ *message to another object with `obj.msg(text, to_obj=obj)`.*
 
 #### Args:
  - **text** (str, optional):  Text to send.
@@ -4854,8 +4854,8 @@ at_object_creation(self)
 ```
 
 
- > Called once, when this object is first created. This is the
- > normal hook to overload for most object types.
+ *Called once, when this object is first created. This is the*
+ *normal hook to overload for most object types.*
 
 ### DefaultRoom.at_object_delete
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1140)]
@@ -4865,9 +4865,9 @@ at_object_delete(self)
 ```
 
 
- > Called just before the database object is permanently
- > delete()d from the database. If this method returns False,
- > deletion is aborted.
+ *Called just before the database object is permanently*
+ *delete()d from the database. If this method returns False,*
+ *deletion is aborted.*
 
 ### DefaultRoom.at_object_leave
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1412)]
@@ -4877,7 +4877,7 @@ at_object_leave(self, moved_obj, target_location, **kwargs)
 ```
 
 
- > Called just before an object leaves from inside this object
+ *Called just before an object leaves from inside this object*
 
 #### Args:
  - **moved_obj** (Object):  The object leaving
@@ -4893,7 +4893,7 @@ at_object_receive(self, moved_obj, source_location, **kwargs)
 ```
 
 
- > Called after an object has been moved into this object.
+ *Called after an object has been moved into this object.*
 
 #### Args:
  - **moved_obj** (Object):  The object moved into this one
@@ -4910,8 +4910,8 @@ at_post_puppet(self, **kwargs)
 ```
 
 
- > Called just after puppeting has been completed and all
- > Account<->Object links have been established.
+ *Called just after puppeting has been completed and all*
+ *Account<->Object links have been established.*
 
 #### Args:
   **kwargs (dict): Arbitrary, optional arguments for users
@@ -4930,8 +4930,8 @@ at_post_unpuppet(self, account, session=None, **kwargs)
 ```
 
 
- > Called just after the Account successfully disconnected from
- > this object, severing all connections.
+ *Called just after the Account successfully disconnected from*
+ *this object, severing all connections.*
 
 #### Args:
  - **account** (Account):  The account object that just disconnected
@@ -4949,8 +4949,8 @@ at_pre_puppet(self, account, session=None, **kwargs)
 ```
 
 
- > Called just before an Account connects to this object to puppet
- > it.
+ *Called just before an Account connects to this object to puppet*
+ *it.*
 
 #### Args:
  - **account** (Account):  This is the connecting account.
@@ -4966,8 +4966,8 @@ at_pre_unpuppet(self, **kwargs)
 ```
 
 
- > Called just before beginning to un-connect a puppeting from
- > this Account.
+ *Called just before beginning to un-connect a puppeting from*
+ *this Account.*
 
 #### Args:
   **kwargs (dict): Arbitrary, optional arguments for users
@@ -4987,13 +4987,13 @@ at_say(self, message, msg_self=None, msg_location=None, receivers=None, \
 ```
 
 
- > Display the actual say (or whisper) of self.
+ *Display the actual say (or whisper) of self.*
 
- > This hook should display the actual say/whisper of the object in its
- > location.  It should both alert the object (self) and its
- > location that some text is spoken.  The overriding of messages or
- > `mapping` allows for simple customization of the hook without
- > re-writing it completely.
+ *This hook should display the actual say/whisper of the object in its*
+ *location.  It should both alert the object (self) and its*
+ *location that some text is spoken.  The overriding of messages or*
+ *`mapping` allows for simple customization of the hook without*
+ *re-writing it completely.*
 
 #### Args:
  - **message** (str):  The message to convey.
@@ -5037,9 +5037,9 @@ at_server_reload(self)
 ```
 
 
- > This hook is called whenever the server is shutting down for
- > restart/reboot. If you want to, for example, save non-persistent
- > properties across a restart, this is the place to do it.
+ *This hook is called whenever the server is shutting down for*
+ *restart/reboot. If you want to, for example, save non-persistent*
+ *properties across a restart, this is the place to do it.*
 
 ### DefaultRoom.at_server_shutdown
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1248)]
@@ -5049,8 +5049,8 @@ at_server_shutdown(self)
 ```
 
 
- > This hook is called whenever the server is shutting down fully
- > (i.e. not for a restart).
+ *This hook is called whenever the server is shutting down fully*
+ *(i.e. not for a restart).*
 
 ### DefaultRoom.at_traverse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1439)]
@@ -5060,13 +5060,13 @@ at_traverse(self, traversing_object, target_location, **kwargs)
 ```
 
 
- > This hook is responsible for handling the actual traversal,
- > normally by calling
- > `traversing_object.move_to(target_location)`. It is normally
- > only implemented by Exit objects. If it returns False (usually
- > because `move_to` returned False), `at_after_traverse` below
- > should not be called and instead `at_failed_traverse` should be
- > called.
+ *This hook is responsible for handling the actual traversal,*
+ *normally by calling*
+ *`traversing_object.move_to(target_location)`. It is normally*
+ *only implemented by Exit objects. If it returns False (usually*
+ *because `move_to` returned False), `at_after_traverse` below*
+ *should not be called and instead `at_failed_traverse` should be*
+ *called.*
 
 #### Args:
  - **traversing_object** (Object):  Object traversing us.
@@ -5082,12 +5082,12 @@ basetype_posthook_setup(self)
 ```
 
 
- > Called once, after basetype_setup and at_object_creation. This
- > should generally not be overloaded unless you are redefining
- > how a room/exit/object works. It allows for basetype-like
- > setup after the object is created. An example of this is
- > EXITs, who need to know keys, aliases, locks etc to set up
- > their exit-cmdsets.
+ *Called once, after basetype_setup and at_object_creation. This*
+ *should generally not be overloaded unless you are redefining*
+ *how a room/exit/object works. It allows for basetype-like*
+ *setup after the object is created. An example of this is*
+ *EXITs, who need to know keys, aliases, locks etc to set up*
+ *their exit-cmdsets.*
 
 ### DefaultRoom.basetype_setup
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2156)]
@@ -5097,8 +5097,8 @@ basetype_setup(self)
 ```
 
 
- > Simple room setup setting locks to make sure the room
- > cannot be picked up.
+ *Simple room setup setting locks to make sure the room*
+ *cannot be picked up.*
 
 ### DefaultRoom.clear_contents
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L823)]
@@ -5108,8 +5108,8 @@ clear_contents(self)
 ```
 
 
- > Moves all objects (accounts/things) to their home location or
- > to default home.
+ *Moves all objects (accounts/things) to their home location or*
+ *to default home.*
 
 ### DefaultRoom.clear_exits
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L813)]
@@ -5119,8 +5119,8 @@ clear_exits(self)
 ```
 
 
- > Destroys all of the exits and any exits pointing to this
- > object as a destination.
+ *Destroys all of the exits and any exits pointing to this*
+ *object as a destination.*
 
 ### DefaultRoom.contents_get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L245)]
@@ -5130,9 +5130,9 @@ contents_get(self, exclude=None)
 ```
 
 
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 #### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -5152,10 +5152,10 @@ copy(self, new_key=None)
 ```
 
 
- > Makes an identical copy of this object, identical except for a
- > new dbref in the database. If you want to customize the copy
- > by changing some settings, use ObjectDB.object.copy_object()
- > directly.
+ *Makes an identical copy of this object, identical except for a*
+ *new dbref in the database. If you want to customize the copy*
+ *by changing some settings, use ObjectDB.object.copy_object()*
+ *directly.*
 
 #### Args:
  - **new_key** (string):  New key/name of copied object. If new_key is not
@@ -5171,10 +5171,10 @@ create(cls, key, account, **kwargs)
 ```
 
 
- > Creates a basic Room with default parameters, unless otherwise
- > specified or extended.
+ *Creates a basic Room with default parameters, unless otherwise*
+ *specified or extended.*
 
- > Provides a friendlier interface to the utils.create_object() function.
+ *Provides a friendlier interface to the utils.create_object() function.*
 
 #### Args:
  - **key** (str):  Name of the new Room.
@@ -5196,9 +5196,9 @@ delete(self)
 ```
 
 
- > Deletes this object.  Before deletion, this method makes sure
- > to move all contained objects to their respective home
- > locations, as well as clean up all exits to/from the object.
+ *Deletes this object.  Before deletion, this method makes sure*
+ *to move all contained objects to their respective home*
+ *locations, as well as clean up all exits to/from the object.*
 
 #### Returns:
  - **noerror** (bool):  Returns whether or not the delete completed
@@ -5212,10 +5212,10 @@ execute_cmd(self, raw_string, session=None, **kwargs)
 ```
 
 
- > Do something as this object. This is never called normally,
- > it's only used when wanting specifically to let an object be
- > the caller of a command. It makes use of nicks of eventual
- > connected accounts as well.
+ *Do something as this object. This is never called normally,*
+ *it's only used when wanting specifically to let an object be*
+ *the caller of a command. It makes use of nicks of eventual*
+ *connected accounts as well.*
 
 #### Args:
  - **raw_string** (string):  Raw command input
@@ -5247,7 +5247,7 @@ for_contents(self, func, exclude=None, **kwargs)
 ```
 
 
- > Runs a function on every object contained within this one.
+ *Runs a function on every object contained within this one.*
 
 #### Args:
  - **func** (callable):  Function to call. This must have the
@@ -5268,7 +5268,7 @@ get_display_name(self, looker, **kwargs)
 ```
 
 
- > Displays the name of the object in a viewer-aware manner.
+ *Displays the name of the object in a viewer-aware manner.*
 
 #### Args:
  - **looker** (TypedObject):  The object or account that is looking
@@ -5294,11 +5294,11 @@ get_numbered_name(self, count, looker, **kwargs)
 ```
 
 
- > Return the numbered (singular, plural) forms of this object's key. This is by default called
- > by return_appearance and is used for grouping multiple same-named of this object. Note that
- > this will be called on *every* member of a group even though the plural name will be only
- > shown once. Also the singular display version, such as 'an apple', 'a tree' is determined
- > from this method.
+ *Return the numbered (singular, plural) forms of this object's key. This is by default called*
+ *by return_appearance and is used for grouping multiple same-named of this object. Note that*
+ *this will be called on *every* member of a group even though the plural name will be only*
+ *shown once. Also the singular display version, such as 'an apple', 'a tree' is determined*
+ *from this method.*
 
 #### Args:
  - **count** (int):  Number of objects of this type
@@ -5318,7 +5318,7 @@ move_to(self, destination, quiet=False, emit_to_obj=None, \
 ```
 
 
- > Moves this object to a new location.
+ *Moves this object to a new location.*
 
 #### Args:
  - **destination** (Object):  Reference to the object to move to. This
@@ -5367,7 +5367,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 ```
 
 
- > Emits something to a session attached to the object.
+ *Emits something to a session attached to the object.*
 
 #### Args:
  - **text** (str or tuple, optional):  The message to send. This
@@ -5402,7 +5402,7 @@ msg_contents(self, text=None, exclude=None, from_obj=None, mapping=None, \
 ```
 
 
- > Emits a message to all objects inside this object.
+ *Emits a message to all objects inside this object.*
 
 #### Args:
  - **text** (str or tuple):  Message to send. If a tuple, this should be
@@ -5454,8 +5454,8 @@ return_appearance(self, looker, **kwargs)
 ```
 
 
- > This formats a description. It is the hook a 'look' command
- > should call.
+ *This formats a description. It is the hook a 'look' command*
+ *should call.*
 
 #### Args:
  - **looker** (Object):  Object doing the looking.
@@ -5473,11 +5473,11 @@ search(self, searchdata, global_search=False, use_nicks=True, \
 ```
 
 
- > Returns an Object matching a search string/condition
+ *Returns an Object matching a search string/condition*
 
- > Perform a standard object search in the database, handling
- > multiple results and lack thereof gracefully. By default, only
- > objects in the current `location` of `self` or its inventory are searched for.
+ *Perform a standard object search in the database, handling*
+ *multiple results and lack thereof gracefully. By default, only*
+ *objects in the current `location` of `self` or its inventory are searched for.*
 
 #### Args:
  - **searchdata** (str or obj):  Primary search criterion. Will be matched
@@ -5545,7 +5545,7 @@ search_account(self, searchdata, quiet=False)
 ```
 
 
- > Simple shortcut wrapper to search for accounts, not characters.
+ *Simple shortcut wrapper to search for accounts, not characters.*
 
 #### Args:
  - **searchdata** (str):  Search criterion - the key or dbref of the account
@@ -5574,8 +5574,8 @@ search_account(self, searchdata, quiet=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2173)]
 
 
- > This is a command that simply cause the caller to traverse
- > the object it is attached to.
+ *This is a command that simply cause the caller to traverse*
+ *the object it is attached to.*
 
 
 
@@ -5587,9 +5587,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -5603,7 +5603,7 @@ func(self)
 ```
 
 
- > Default exit traverse if no syscommand is defined.
+ *Default exit traverse if no syscommand is defined.*
 
 ### ExitCommand.get_extra_info
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2198)]
@@ -5613,7 +5613,7 @@ get_extra_info(self, caller, **kwargs)
 ```
 
 
- > Shows a bit of information on where the exit leads.
+ *Shows a bit of information on where the exit leads.*
 
 #### Args:
  - **caller** (Object):  The object (usually a character) that entered an ambiguous command.
@@ -5631,8 +5631,8 @@ A string with identifying information to disambiguate the command, conventionall
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L44)]
 
 
- > Handles the get/setting of the sessid
- > comma-separated integer field
+ *Handles the get/setting of the sessid*
+ *comma-separated integer field*
 
 
 
@@ -5644,7 +5644,7 @@ __init__(self, obj)
 ```
 
 
- > Initializes the handler.
+ *Initializes the handler.*
 
 #### Args:
  - **obj** (Object):  The object on which the handler is defined.
@@ -5661,7 +5661,7 @@ add(self, session)
 ```
 
 
- > Add session to handler.
+ *Add session to handler.*
 
 #### Args:
  - **session** (Session or int):  Session or session id to add.
@@ -5678,7 +5678,7 @@ all(self)
 ```
 
 
- > Alias to get(), returning all sessions.
+ *Alias to get(), returning all sessions.*
 
 #### Returns:
  - **sessions** (list):  All sessions.
@@ -5691,7 +5691,7 @@ clear(self)
 ```
 
 
- > Clear all handled sessids.
+ *Clear all handled sessids.*
 
 ### ObjectSessionHandler.count
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L167)]
@@ -5701,7 +5701,7 @@ count(self)
 ```
 
 
- > Get amount of sessions connected.
+ *Get amount of sessions connected.*
 
 #### Returns:
  - **sesslen** (int):  Number of sessions handled.
@@ -5714,7 +5714,7 @@ get(self, sessid=None)
 ```
 
 
- > Get the sessions linked to this Object.
+ *Get the sessions linked to this Object.*
 
 #### Args:
  - **sessid** (int, optional):  A specific session id.
@@ -5734,7 +5734,7 @@ remove(self, session)
 ```
 
 
- > Remove session from handler.
+ *Remove session from handler.*
 
 #### Args:
  - **session** (Session or int):  Session or session id to remove.

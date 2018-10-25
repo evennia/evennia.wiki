@@ -80,8 +80,8 @@ add(*args, **kwargs)
 ```
 
 
- > Usage: $add(val1, val2)
- > Returns the result of val1 + val2. Values must be
+ *Usage: $add(val1, val2)*
+ *Returns the result of val1 + val2. Values must be*
   valid simple Python structures possible to add,
   such as numbers, lists etc.
 
@@ -94,8 +94,8 @@ center_justify(*args, **kwargs)
 ```
 
 
- > Usage: $center_justify(<text>)
- > Returns <text> centered in screen width.
+ *Usage: $center_justify(<text>)*
+ *Returns <text> centered in screen width.*
 
 
 ### choice
@@ -106,8 +106,8 @@ choice(*args, **kwargs)
 ```
 
 
- > Usage: $choice(val, val, val, ...)
- > Returns one of the values randomly
+ *Usage: $choice(val, val, val, ...)*
+ *Returns one of the values randomly*
 
 
 ### div
@@ -118,8 +118,8 @@ div(*args, **kwargs)
 ```
 
 
- > Usage: $div(val1, val2)
- > Returns the value of val1 / val2. Values must be numbers and
+ *Usage: $div(val1, val2)*
+ *Returns the value of val1 / val2. Values must be numbers and*
   the result is always a float.
 
 
@@ -131,8 +131,8 @@ eval(*args, **kwargs)
 ```
 
 
- > Usage $eval(<expression>)
- > Returns evaluation of a simple Python expression. The string may *only* consist of the following
+ *Usage $eval(<expression>)*
+ *Returns evaluation of a simple Python expression. The string may *only* consist of the following*
   Python literal structures: strings, numbers, tuples, lists, dicts, booleans,
   and None. The strings can also contain #dbrefs. Escape embedded protfuncs as $$protfunc(..)
   - those will then be evaluated *after* $eval.
@@ -146,8 +146,8 @@ full_justify(*args, **kwargs)
 ```
 
 
- > Usage: $full_justify(<text>)
- > Returns <text> filling up screen width by adding extra space.
+ *Usage: $full_justify(<text>)*
+ *Returns <text> filling up screen width by adding extra space.*
 
 
 ### left_justify
@@ -158,8 +158,8 @@ left_justify(*args, **kwargs)
 ```
 
 
- > Usage: $left_justify(<text>)
- > Returns <text> left-justified.
+ *Usage: $left_justify(<text>)*
+ *Returns <text> left-justified.*
 
 
 ### mult
@@ -170,8 +170,8 @@ mult(*args, **kwargs)
 ```
 
 
- > Usage: $mul(val1, val2)
- > Returns the value of val1 * val2. The values must be
+ *Usage: $mul(val1, val2)*
+ *Returns the value of val1 * val2. The values must be*
   valid simple Python structures possible to
   multiply, like strings and/or numbers.
 
@@ -184,8 +184,8 @@ obj(*args, **kwargs)
 ```
 
 
- > Usage $obj(<query>)
- > Returns one Object searched globally by key, alias or #dbref. Error if more than one.
+ *Usage $obj(<query>)*
+ *Returns one Object searched globally by key, alias or #dbref. Error if more than one.*
 
 
 ### objlist
@@ -196,8 +196,8 @@ objlist(*args, **kwargs)
 ```
 
 
- > Usage $objlist(<query>)
- > Returns list with one or more Objects searched globally by key, alias or #dbref.
+ *Usage $objlist(<query>)*
+ *Returns list with one or more Objects searched globally by key, alias or #dbref.*
 
 
 ### protkey
@@ -208,8 +208,8 @@ protkey(*args, **kwargs)
 ```
 
 
- > Usage: $protkey(<key>)
- > Returns the value of another key in this prototoype. Will raise an error if
+ *Usage: $protkey(<key>)*
+ *Returns the value of another key in this prototoype. Will raise an error if*
   the key is not found in this prototype.
 
 
@@ -221,8 +221,8 @@ randint(*args, **kwargs)
 ```
 
 
- > Usage: $randint(start, end)
- > Returns random integer in interval [start, end]
+ *Usage: $randint(start, end)*
+ *Returns random integer in interval [start, end]*
 
 
 ### random
@@ -233,8 +233,8 @@ random(*args, **kwargs)
 ```
 
 
- > Usage: $random()
- > Returns a random value in the interval [0, 1)
+ *Usage: $random()*
+ *Returns a random value in the interval [0, 1)*
 
 
 ### right_justify
@@ -245,8 +245,8 @@ right_justify(*args, **kwargs)
 ```
 
 
- > Usage: $right_justify(<text>)
- > Returns <text> right-justified across screen width.
+ *Usage: $right_justify(<text>)*
+ *Returns <text> right-justified across screen width.*
 
 
 ### sub
@@ -257,8 +257,8 @@ sub(*args, **kwargs)
 ```
 
 
- > Usage: $del(val1, val2)
- > Returns the value of val1 - val2. Values must be
+ *Usage: $del(val1, val2)*
+ *Returns the value of val1 - val2. Values must be*
   valid simple Python structures possible to
   subtract.
 
@@ -271,8 +271,8 @@ toint(*args, **kwargs)
 ```
 
 
- > Usage: $toint(<number>)
- > Returns <number> as an integer.
+ *Usage: $toint(<number>)*
+ *Returns <number> as an integer.*
 
 
 

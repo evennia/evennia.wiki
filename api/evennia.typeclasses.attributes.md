@@ -52,7 +52,7 @@ initialize_nick_templates(in_template, out_template)
 ```
 
 
- > Initialize the nick templates for matching and remapping a string.
+ *Initialize the nick templates for matching and remapping a string.*
 
 #### Args:
  - **in_template** (str):  The template to be used for nick recognition.
@@ -77,7 +77,7 @@ parse_nick_template(string, template_regex, outtemplate)
 ```
 
 
- > Parse a text using a template and map it to another template
+ *Parse a text using a template and map it to another template*
 
 #### Args:
  - **string** (str):  The input string to processj
@@ -95,14 +95,14 @@ parse_nick_template(string, template_regex, outtemplate)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L35)]
 
 
- > Attributes are things that are specific to different types of objects. For
- > example, a drink container needs to store its fill level, whereas an exit
- > needs to store its open/closed/locked/unlocked state. These are done via
- > attributes, rather than making different classes for each object type and
- > storing them directly. The added benefit is that we can add/remove
- > attributes on the fly as we like.
+ *Attributes are things that are specific to different types of objects. For*
+ *example, a drink container needs to store its fill level, whereas an exit*
+ *needs to store its open/closed/locked/unlocked state. These are done via*
+ *attributes, rather than making different classes for each object type and*
+ *storing them directly. The added benefit is that we can add/remove*
+ *attributes on the fly as we like.*
 
- > The Attribute class defines the following properties:
+ *The Attribute class defines the following properties:*
 - key (str): Primary identifier.
 - lock_storage (str): Perm strings.
 - model (str): A string defining the model this is connected to. This
@@ -150,10 +150,10 @@ parse_nick_template(string, template_regex, outtemplate)
 
 #### Attribute.value
  
- > Getter. Allows for `value = self.value`.
- > We cannot cache here since it makes certain cases (such
- > as storing a dbobj which is then deleted elsewhere) out-of-sync.
- > The overhead of unpickling seems hard to avoid.
+ *Getter. Allows for `value = self.value`.*
+ *We cannot cache here since it makes certain cases (such*
+ *as storing a dbobj which is then deleted elsewhere) out-of-sync.*
+ *The overhead of unpickling seems hard to avoid.*
 
 
 ### Attribute.`__init__`
@@ -180,7 +180,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 ```
 
 
- > Determines if another object has permission to access.
+ *Determines if another object has permission to access.*
 
 #### Args:
  - **accessing_obj** (object):  Entity trying to access this one.
@@ -203,7 +203,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L199)]
 
 
- > Handler for adding Attributes to the object.
+ *Handler for adding Attributes to the object.*
 
 
 
@@ -215,7 +215,7 @@ __init__(self, obj)
 ```
 
 
- > Initialize handler.
+ *Initialize handler.*
 
 
 
@@ -230,7 +230,7 @@ add(self, key, value, category=None, lockstring="", strattr=False, \
 ```
 
 
- > Add attribute to object, with optional `lockstring`.
+ *Add attribute to object, with optional `lockstring`.*
 
 #### Args:
  - **key** (str):  An Attribute name to add.
@@ -257,7 +257,7 @@ all(self, accessing_obj=None, default_access=True)
 ```
 
 
- > Return all Attribute objects on this object, regardless of category.
+ *Return all Attribute objects on this object, regardless of category.*
 
 #### Args:
  - **accessing_obj** (object, optional):  Check the `attrread`
@@ -279,8 +279,8 @@ batch_add(self, *args, **kwargs)
 ```
 
 
- > Batch-version of `add()`. This is more efficient than
- > repeat-calling add when having many Attributes to add.
+ *Batch-version of `add()`. This is more efficient than*
+ *repeat-calling add when having many Attributes to add.*
 
 #### Args:
  - **indata** (list):  List of tuples of varying length representing the
@@ -315,7 +315,7 @@ clear(self, category=None, accessing_obj=None, default_access=True)
 ```
 
 
- > Remove all Attributes on this object.
+ *Remove all Attributes on this object.*
 
 #### Args:
  - **category** (str, optional):  If given, clear only Attributes
@@ -336,7 +336,7 @@ get(self, key=None, default=None, category=None, return_obj=False, \
 ```
 
 
- > Get the Attribute.
+ *Get the Attribute.*
 
 #### Args:
  - **key** (str or list, optional):  the attribute identifier or
@@ -380,8 +380,8 @@ has(self, key=None, category=None)
 ```
 
 
- > Checks if the given Attribute (or list of Attributes) exists on
- > the object.
+ *Checks if the given Attribute (or list of Attributes) exists on*
+ *the object.*
 
 #### Args:
  - **key** (str or iterable):  The Attribute key or keys to check for.
@@ -403,7 +403,7 @@ remove(self, key, raise_exception=False, category=None, \
 ```
 
 
- > Remove attribute or a list of attributes from object.
+ *Remove attribute or a list of attributes from object.*
 
 #### Args:
  - **key** (str):  An Attribute key to remove.
@@ -431,7 +431,7 @@ reset_cache(self)
 ```
 
 
- > Reset cache from the outside.
+ *Reset cache from the outside.*
 
 
 
@@ -441,10 +441,10 @@ reset_cache(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L922)]
 
 
- > This stand-alone handler manages non-database saving.
- > It is similar to `AttributeHandler` and is used
- > by the `.ndb` handler in the same way as `.db` does
- > for the `AttributeHandler`.
+ *This stand-alone handler manages non-database saving.*
+ *It is similar to `AttributeHandler` and is used*
+ *by the `.ndb` handler in the same way as `.db` does*
+ *for the `AttributeHandler`.*
 
 
 
@@ -456,7 +456,7 @@ __init__(self, obj)
 ```
 
 
- > Initialized on the object
+ *Initialized on the object*
 
 
 
@@ -470,7 +470,7 @@ add(self, key, value)
 ```
 
 
- > Add new key and value.
+ *Add new key and value.*
 
 #### Args:
  - **key** (str):  The name of Nattribute to add.
@@ -484,7 +484,7 @@ all(self, return_tuples=False)
 ```
 
 
- > List the contents of the handler.
+ *List the contents of the handler.*
 
 #### Args:
  - **return_tuples** (bool, optional):  Defines if the Nattributes
@@ -503,7 +503,7 @@ clear(self)
 ```
 
 
- > Remove all NAttributes from handler.
+ *Remove all NAttributes from handler.*
 
 ### NAttributeHandler.get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L950)]
@@ -513,7 +513,7 @@ get(self, key)
 ```
 
 
- > Get the named key value.
+ *Get the named key value.*
 
 #### Args:
  - **key** (str):  The Nattribute key to get.
@@ -529,7 +529,7 @@ has(self, key)
 ```
 
 
- > Check if object has this attribute or not.
+ *Check if object has this attribute or not.*
 
 #### Args:
  - **key** (str):  The Nattribute key to check.
@@ -545,7 +545,7 @@ remove(self, key)
 ```
 
 
- > Remove Nattribute from storage.
+ *Remove Nattribute from storage.*
 
 #### Args:
  - **key** (str):  The name of the Nattribute to remove.
@@ -558,9 +558,9 @@ remove(self, key)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L794)]
 
 
- > Handles the addition and removal of Nicks. Nicks are special
- > versions of Attributes with an `_attrtype` hardcoded to `nick`.
- > They also always use the `strvalue` fields for their data.
+ *Handles the addition and removal of Nicks. Nicks are special*
+ *versions of Attributes with an `_attrtype` hardcoded to `nick`.*
+ *They also always use the `strvalue` fields for their data.*
 
 
 
@@ -586,7 +586,7 @@ add(self, key, replacement, category="inputline", **kwargs)
 ```
 
 
- > Add a new nick.
+ *Add a new nick.*
 
 #### Args:
  - **key** (str):  A key (or template) for the nick to match for.
@@ -604,7 +604,7 @@ all(self, accessing_obj=None, default_access=True)
 ```
 
 
- > Return all Attribute objects on this object, regardless of category.
+ *Return all Attribute objects on this object, regardless of category.*
 
 #### Args:
  - **accessing_obj** (object, optional):  Check the `attrread`
@@ -626,8 +626,8 @@ batch_add(self, *args, **kwargs)
 ```
 
 
- > Batch-version of `add()`. This is more efficient than
- > repeat-calling add when having many Attributes to add.
+ *Batch-version of `add()`. This is more efficient than*
+ *repeat-calling add when having many Attributes to add.*
 
 #### Args:
  - **indata** (list):  List of tuples of varying length representing the
@@ -662,7 +662,7 @@ clear(self, category=None, accessing_obj=None, default_access=True)
 ```
 
 
- > Remove all Attributes on this object.
+ *Remove all Attributes on this object.*
 
 #### Args:
  - **category** (str, optional):  If given, clear only Attributes
@@ -681,7 +681,7 @@ get(self, key=None, category="inputline", return_tuple=False, **kwargs)
 ```
 
 
- > Get the replacement value matching the given key and category
+ *Get the replacement value matching the given key and category*
 
 #### Args:
  - **key** (str or list, optional):  the attribute identifier or
@@ -722,7 +722,7 @@ nickreplace(self, raw_string, categories=('inputline', 'channel'), \
 ```
 
 
- > Apply nick replacement of entries in raw_string with nick replacement.
+ *Apply nick replacement of entries in raw_string with nick replacement.*
 
 #### Args:
  - **raw_string** (str):  The string in which to perform nick
@@ -746,7 +746,7 @@ remove(self, key, category="inputline", **kwargs)
 ```
 
 
- > Remove Nick with matching category.
+ *Remove Nick with matching category.*
 
 #### Args:
  - **key** (str):  A key for the nick to match for.
@@ -763,7 +763,7 @@ reset_cache(self)
 ```
 
 
- > Reset cache from the outside.
+ *Reset cache from the outside.*
 
 
 

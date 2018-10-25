@@ -46,7 +46,7 @@
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L15)]
 
 
- > Defines inline descriptions of Attributes (experimental)
+ *Defines inline descriptions of Attributes (experimental)*
 
 
 #### ObjectAttributeInline.media
@@ -76,12 +76,12 @@ __init__(self, parent_model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L33)]
 
 
- > This form details the look of the fields.
+ *This form details the look of the fields.*
 
 
 #### ObjectCreateForm.errors
  
- > Returns an ErrorDict for the data provided for the form
+ *Returns an ErrorDict for the data provided for the form*
 
 #### ObjectCreateForm.media
  
@@ -114,7 +114,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L77)]
 
 
- > Describes the admin page for Objects.
+ *Describes the admin page for Objects.*
 
 
 #### ObjectDBAdmin.media
@@ -148,7 +148,7 @@ get_fieldsets(self, request, obj=None)
 ```
 
 
- > Return fieldsets.
+ *Return fieldsets.*
 
 #### Args:
  - **request** (Request):  Incoming request.
@@ -162,7 +162,7 @@ get_form(self, request, obj=None, **kwargs)
 ```
 
 
- > Use special form during creation.
+ *Use special form during creation.*
 
 #### Args:
  - **request** (Request):  Incoming request.
@@ -186,7 +186,7 @@ save_model(self, request, obj, form, change)
 ```
 
 
- > Model-save hook.
+ *Model-save hook.*
 
 #### Args:
  - **request** (Request):  Incoming request.
@@ -202,12 +202,12 @@ save_model(self, request, obj, form, change)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L61)]
 
 
- > Form used for editing. Extends the create one with more fields
+ *Form used for editing. Extends the create one with more fields*
 
 
 #### ObjectEditForm.errors
  
- > Returns an ErrorDict for the data provided for the form
+ *Returns an ErrorDict for the data provided for the form*
 
 #### ObjectEditForm.media
  
@@ -240,7 +240,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L24)]
 
 
- > Defines inline descriptions of Tags (experimental)
+ *Defines inline descriptions of Tags (experimental)*
 
 
 #### ObjectTagInline.media

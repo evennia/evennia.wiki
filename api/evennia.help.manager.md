@@ -35,19 +35,19 @@ Custom manager for HelpEntry objects.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L10)]
 
 
- > This HelpEntryManager implements methods for searching
- > and manipulating HelpEntries directly from the database.
+ *This HelpEntryManager implements methods for searching*
+ *and manipulating HelpEntries directly from the database.*
 
- > These methods will all return database objects
- > (or QuerySets) directly.
+ *These methods will all return database objects*
+ *(or QuerySets) directly.*
 
- > Evennia-specific:
- > find_topicmatch
- > find_apropos
- > find_topicsuggestions
- > find_topics_with_category
- > all_to_category
- > search_help (equivalent to evennia.search_helpentry)
+ *Evennia-specific:*
+ *find_topicmatch*
+ *find_apropos*
+ *find_topicsuggestions*
+ *find_topics_with_category*
+ *all_to_category*
+ *search_help (equivalent to evennia.search_helpentry)*
 
 
 #### HelpEntryManager.db
@@ -77,10 +77,10 @@ all_to_category(self, default_category)
 ```
 
 
- > Shifts all help entries in database to default_category.  This
- > action cannot be reverted. It is used primarily by the engine
- > when importing a default help database, making sure this ends
- > up in one easily separated category.
+ *Shifts all help entries in database to default_category.  This*
+ *action cannot be reverted. It is used primarily by the engine*
+ *when importing a default help database, making sure this ends*
+ *up in one easily separated category.*
 
 #### Args:
  - **default_category** (str):  Category to move entries to.
@@ -93,8 +93,8 @@ find_apropos(self, topicstr)
 ```
 
 
- > Do a very loose search, returning all help entries containing
- > the search criterion in their titles.
+ *Do a very loose search, returning all help entries containing*
+ *the search criterion in their titles.*
 
 #### Args:
  - **topicstr** (str):  Search criterion.
@@ -110,8 +110,8 @@ find_topicmatch(self, topicstr, exact=False)
 ```
 
 
- > Searches for matching topics or aliases based on player's
- > input.
+ *Searches for matching topics or aliases based on player's*
+ *input.*
 
 #### Args:
  - **topcistr** (str):  Help topic to search for.
@@ -130,7 +130,7 @@ find_topics_with_category(self, help_category)
 ```
 
 
- > Search topics having a particular category.
+ *Search topics having a particular category.*
 
 #### Args:
  - **help_category** (str):  Category query criterion.
@@ -146,8 +146,8 @@ find_topicsuggestions(self, topicstr)
 ```
 
 
- > Do a fuzzy match, preferably within the category of the
- > current topic.
+ *Do a fuzzy match, preferably within the category of the*
+ *current topic.*
 
 #### Args:
  - **topicstr** (str):  Search criterion.
@@ -163,8 +163,8 @@ get_all_categories(self)
 ```
 
 
- > Return all defined category names with at least one topic in
- > them.
+ *Return all defined category names with at least one topic in*
+ *them.*
 
 #### Returns:
  - **matches** (list):  Unique list of category names across all
@@ -178,7 +178,7 @@ get_all_topics(self)
 ```
 
 
- > Get all topics.
+ *Get all topics.*
 
 #### Returns:
  - **all** (HelpEntries):  All topics.
@@ -191,7 +191,7 @@ search_help(self, ostring, help_category=None)
 ```
 
 
- > Retrieve a search entry object.
+ *Retrieve a search entry object.*
 
 #### Args:
  - **ostring** (str):  The help topic to look for.

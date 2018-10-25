@@ -63,9 +63,9 @@ Common examples of uses of Scripts:
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L47)]
 
 
- > The Script database representation.
+ *The Script database representation.*
 
- > The TypedObject supplies the following (inherited) properties:
+ *The TypedObject supplies the following (inherited) properties:*
   key - main name
   name - alias for key
   typeclass_path - the path to the decorating typeclass
@@ -76,7 +76,7 @@ Common examples of uses of Scripts:
   db - persistent attribute storage
   ndb - non-persistent attribute storage
 
- > The ScriptDB adds the following properties:
+ *The ScriptDB adds the following properties:*
   desc - optional description of script
   obj - the object the script is linked to, if any
   account - the account the script is linked to (exclusive with obj)
@@ -89,15 +89,15 @@ Common examples of uses of Scripts:
 
 #### ScriptDB.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### ScriptDB.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### ScriptDB.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -109,24 +109,24 @@ Common examples of uses of Scripts:
 
 #### ScriptDB.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### ScriptDB.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### ScriptDB.desc
  
- > A wrapper for getting database field `db_desc`.
+ *A wrapper for getting database field `db_desc`.*
 
 #### ScriptDB.interval
  
- > A wrapper for getting database field `db_interval`.
+ *A wrapper for getting database field `db_interval`.*
 
 #### ScriptDB.is_active
  
- > A wrapper for getting database field `db_is_active`.
+ *A wrapper for getting database field `db_is_active`.*
 
 #### ScriptDB.key
  
@@ -134,7 +134,7 @@ Common examples of uses of Scripts:
 
 #### ScriptDB.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### ScriptDB.name
  
@@ -142,26 +142,26 @@ Common examples of uses of Scripts:
 
 #### ScriptDB.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### ScriptDB.obj
  
- > Property wrapper that homogenizes access to either the
- > db_account or db_obj field, using the same object property
- > name.
+ *Property wrapper that homogenizes access to either the*
+ *db_account or db_obj field, using the same object property*
+ *name.*
 
 #### ScriptDB.object
  
- > Property wrapper that homogenizes access to either the
- > db_account or db_obj field, using the same object property
- > name.
+ *Property wrapper that homogenizes access to either the*
+ *db_account or db_obj field, using the same object property*
+ *name.*
 
 #### ScriptDB.persistent
  
- > A wrapper for getting database field `db_persistent`.
+ *A wrapper for getting database field `db_persistent`.*
 
 #### ScriptDB.pk
  
@@ -169,15 +169,15 @@ Common examples of uses of Scripts:
 
 #### ScriptDB.repeats
  
- > A wrapper for getting database field `db_repeats`.
+ *A wrapper for getting database field `db_repeats`.*
 
 #### ScriptDB.start_delay
  
- > A wrapper for getting database field `db_start_delay`.
+ *A wrapper for getting database field `db_start_delay`.*
 
 #### ScriptDB.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### ScriptDB.`__init__`
@@ -188,10 +188,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.

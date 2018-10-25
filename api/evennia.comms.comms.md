@@ -43,17 +43,17 @@ Base typeclass for in-game Channels.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L14)]
 
 
- > This is the base class for all Channel Comms. Inherit from this to
- > create different types of communication channels.
+ *This is the base class for all Channel Comms. Inherit from this to*
+ *create different types of communication channels.*
 
 
 #### DefaultChannel.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### DefaultChannel.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -65,12 +65,12 @@ Base typeclass for in-game Channels.
 
 #### DefaultChannel.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### DefaultChannel.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### DefaultChannel.key
  
@@ -78,7 +78,7 @@ Base typeclass for in-game Channels.
 
 #### DefaultChannel.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### DefaultChannel.mutelist
  
@@ -90,10 +90,10 @@ Base typeclass for in-game Channels.
 
 #### DefaultChannel.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### DefaultChannel.pk
  
@@ -101,7 +101,7 @@ Base typeclass for in-game Channels.
 
 #### DefaultChannel.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 #### DefaultChannel.wholist
  
@@ -116,10 +116,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -157,7 +157,7 @@ access(self, accessing_obj, access_type="listen", default=False, \
 ```
 
 
- > Determines if another object has permission to access.
+ *Determines if another object has permission to access.*
 
 #### Args:
  - **accessing_obj** (Object):  Object trying to access this one.
@@ -179,7 +179,7 @@ at_channel_creation(self)
 ```
 
 
- > Called once, when the channel is first created.
+ *Called once, when the channel is first created.*
 
 ### DefaultChannel.at_first_save
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L22)]
@@ -189,9 +189,9 @@ at_first_save(self)
 ```
 
 
- > Called by the typeclass system the very first time the channel
- > is saved to the database. Generally, don't overload this but
- > the hooks called by this method.
+ *Called by the typeclass system the very first time the channel*
+ *is saved to the database. Generally, don't overload this but*
+ *the hooks called by this method.*
 
 ### DefaultChannel.at_init
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L615)]
@@ -201,11 +201,11 @@ at_init(self)
 ```
 
 
- > Hook method. This is always called whenever this channel is
- > initiated -- that is, whenever it its typeclass is cached from
- > memory. This happens on-demand first time the channel is used
- > or activated in some way after being created but also after
- > each server restart or reload.
+ *Hook method. This is always called whenever this channel is*
+ *initiated -- that is, whenever it its typeclass is cached from*
+ *memory. This happens on-demand first time the channel is used*
+ *or activated in some way after being created but also after*
+ *each server restart or reload.*
 
 ### DefaultChannel.basetype_setup
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L50)]
@@ -225,7 +225,7 @@ channel_prefix(self, msg=None, emit=False, **kwargs)
 ```
 
 
- > Hook method. How the channel should prefix itself for users.
+ *Hook method. How the channel should prefix itself for users.*
 
 #### Args:
  - **msg** (str, optional):  Prefix text
@@ -245,7 +245,7 @@ connect(self, subscriber, **kwargs)
 ```
 
 
- > Connect the user to this channel. This checks access.
+ *Connect the user to this channel. This checks access.*
 
 #### Args:
  - **subscriber** (Account or Object):  the entity to subscribe
@@ -265,10 +265,10 @@ create(cls, key, account=None, *args, **kwargs)
 ```
 
 
- > Creates a basic Channel with default parameters, unless otherwise
- > specified or extended.
+ *Creates a basic Channel with default parameters, unless otherwise*
+ *specified or extended.*
 
- > Provides a friendlier interface to the utils.create_channel() function.
+ *Provides a friendlier interface to the utils.create_channel() function.*
 
 #### Args:
  - **key** (str):  This must be unique.
@@ -296,7 +296,7 @@ delete(self)
 ```
 
 
- > Deletes channel while also cleaning up channelhandler.
+ *Deletes channel while also cleaning up channelhandler.*
 
 ### DefaultChannel.disconnect
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L176)]
@@ -306,7 +306,7 @@ disconnect(self, subscriber, **kwargs)
 ```
 
 
- > Disconnect entity from this channel.
+ *Disconnect entity from this channel.*
 
 #### Args:
  - **subscriber** (Account of Object):  the
@@ -326,8 +326,8 @@ distribute_message(self, msgobj, online=False, **kwargs)
 ```
 
 
- > Method for grabbing all listeners that a message should be
- > sent to on this channel, and sending them a message.
+ *Method for grabbing all listeners that a message should be*
+ *sent to on this channel, and sending them a message.*
 
 #### Args:
  - **msgobj** (Msg or TempMsg):  Message to distribute.
@@ -347,10 +347,10 @@ format_external(self, msgobj, senders, emit=False, **kwargs)
 ```
 
 
- > Hook method. Used for formatting external messages. This is
- > needed as a separate operation because the senders of external
- > messages may not be in-game objects/accounts, and so cannot
- > have things like custom user preferences.
+ *Hook method. Used for formatting external messages. This is*
+ *needed as a separate operation because the senders of external*
+ *messages may not be in-game objects/accounts, and so cannot*
+ *have things like custom user preferences.*
 
 #### Args:
  - **msgobj** (Msg or TempMsg):  The message to send.
@@ -370,7 +370,7 @@ format_message(self, msgobj, emit=False, **kwargs)
 ```
 
 
- > Hook method. Formats a message body for display.
+ *Hook method. Formats a message body for display.*
 
 #### Args:
  - **msgobj** (Msg or TempMsg):  The message object to send.
@@ -389,7 +389,7 @@ format_senders(self, senders=None, **kwargs)
 ```
 
 
- > Hook method. Function used to format a list of sender names.
+ *Hook method. Function used to format a list of sender names.*
 
 #### Args:
  - **senders** (list):  Sender object names.
@@ -412,8 +412,8 @@ has_connection(self, subscriber)
 ```
 
 
- > Checks so this account is actually listening
- > to this channel.
+ *Checks so this account is actually listening*
+ *to this channel.*
 
 #### Args:
  - **subscriber** (Account or Object):  Entity to check.
@@ -435,7 +435,7 @@ message_transform(self, msgobj, emit=False, prefix=True, \
 ```
 
 
- > Generates the formatted string sent to listeners on a channel.
+ *Generates the formatted string sent to listeners on a channel.*
 
 #### Args:
  - **msgobj** (Msg):  Message object to send.
@@ -456,10 +456,10 @@ msg(self, msgobj, header=None, senders=None, sender_strings=None, \
 ```
 
 
- > Send the given message to all accounts connected to channel. Note that
- > no permission-checking is done here; it is assumed to have been
- > done before calling this method. The optional keywords are not used if
- > persistent is False.
+ *Send the given message to all accounts connected to channel. Note that*
+ *no permission-checking is done here; it is assumed to have been*
+ *done before calling this method. The optional keywords are not used if*
+ *persistent is False.*
 
 #### Args:
  - **msgobj** (Msg, TempMsg or str):  If a Msg/TempMsg, the remaining
@@ -499,9 +499,9 @@ mute(self, subscriber, **kwargs)
 ```
 
 
- > Adds an entity to the list of muted subscribers.
- > A muted subscriber will no longer see channel messages,
- > but may use channel commands.
+ *Adds an entity to the list of muted subscribers.*
+ *A muted subscriber will no longer see channel messages,*
+ *but may use channel commands.*
 
 #### Args:
  - **subscriber** (Object or Account):  Subscriber to mute.
@@ -516,8 +516,8 @@ pose_transform(self, msgobj, sender_string, **kwargs)
 ```
 
 
- > Hook method. Detects if the sender is posing, and modifies the
- > message accordingly.
+ *Hook method. Detects if the sender is posing, and modifies the*
+ *message accordingly.*
 
 #### Args:
  - **msgobj** (Msg or TempMsg):  The message to analyze for a pose.
@@ -539,7 +539,7 @@ post_join_channel(self, joiner, **kwargs)
 ```
 
 
- > Hook method. Runs right after an object or account joins a channel.
+ *Hook method. Runs right after an object or account joins a channel.*
 
 #### Args:
  - **joiner** (object):  The joining object.
@@ -554,7 +554,7 @@ post_leave_channel(self, leaver, **kwargs)
 ```
 
 
- > Hook method. Runs right after an object or account leaves a channel.
+ *Hook method. Runs right after an object or account leaves a channel.*
 
 #### Args:
  - **leaver** (object):  The leaving object.
@@ -569,7 +569,7 @@ post_send_message(self, msg, **kwargs)
 ```
 
 
- > Hook method. Run after a message is sent to the channel.
+ *Hook method. Run after a message is sent to the channel.*
 
 #### Args:
  - **msg** (Msg or TempMsg):  Message sent.
@@ -584,8 +584,8 @@ pre_join_channel(self, joiner, **kwargs)
 ```
 
 
- > Hook method. Runs right before a channel is joined. If this
- > returns a false value, channel joining is aborted.
+ *Hook method. Runs right before a channel is joined. If this*
+ *returns a false value, channel joining is aborted.*
 
 #### Args:
  - **joiner** (object):  The joining object.
@@ -603,8 +603,8 @@ pre_leave_channel(self, leaver, **kwargs)
 ```
 
 
- > Hook method. Runs right before a user leaves a channel. If this returns a false
- > value, leaving the channel will be aborted.
+ *Hook method. Runs right before a user leaves a channel. If this returns a false*
+ *value, leaving the channel will be aborted.*
 
 #### Args:
  - **leaver** (object):  The leaving object.
@@ -622,9 +622,9 @@ pre_send_message(self, msg, **kwargs)
 ```
 
 
- > Hook method.  Runs before a message is sent to the channel and
- > should return the message object, after any transformations.
- > If the message is to be discarded, return a false value.
+ *Hook method.  Runs before a message is sent to the channel and*
+ *should return the message object, after any transformations.*
+ *If the message is to be discarded, return a false value.*
 
 #### Args:
  - **msg** (Msg or TempMsg):  Message to send.
@@ -642,7 +642,7 @@ tempmsg(self, message, header=None, senders=None)
 ```
 
 
- > A wrapper for sending non-persistent messages.
+ *A wrapper for sending non-persistent messages.*
 
 #### Args:
  - **message** (str):  Message to send.
@@ -657,8 +657,8 @@ unmute(self, subscriber, **kwargs)
 ```
 
 
- > Removes an entity to the list of muted subscribers.  A muted subscriber will no longer see channel messages,
- > but may use channel commands.
+ *Removes an entity to the list of muted subscribers.  A muted subscriber will no longer see channel messages,*
+ *but may use channel commands.*
 
 #### Args:
  - **subscriber** (Object or Account):  The subscriber to unmute.

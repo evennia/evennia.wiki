@@ -1,14 +1,7 @@
 """
 Parse a module and output correct Markdown autodocs for github wiki
 
-To use, import this module from an evennia-aware shell.
-With ipython:
-
-cd <initialized game folder>
-evennia shell
-cd <evennia.wiki>/pylib
-import api2md
-api2md.api2md()
+Run simply as `python api2md` from the `pylib` folder.
 
 The updated *.md files will appear in <evennia.wiki>/api/.
 
@@ -432,7 +425,7 @@ def doc2md(func, depth=4):
                 out.append("\n" + line)
         elif line:
             # free text
-            out.append("\n > " + line)
+            out.append("\n *{}*".format(line))
         else:
             # append empty lines without markers
             out.append("\n" + line)

@@ -43,7 +43,7 @@ This defines how to edit help entries in Admin.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L29)]
 
 
- > Sets up the admin manaager for help entries
+ *Sets up the admin manaager for help entries*
 
 
 #### HelpEntryAdmin.media
@@ -77,12 +77,12 @@ __init__(self, model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L17)]
 
 
- > Defines how to display the help entry
+ *Defines how to display the help entry*
 
 
 #### HelpEntryForm.errors
  
- > Returns an ErrorDict for the data provided for the form
+ *Returns an ErrorDict for the data provided for the form*
 
 #### HelpEntryForm.media
  

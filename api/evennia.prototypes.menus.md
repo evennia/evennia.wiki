@@ -51,7 +51,7 @@ node_apply_diff(caller, **kwargs)
 ```
 
 
- > Offer options for updating objects
+ *Offer options for updating objects*
 
 
 ### node_destination
@@ -73,8 +73,8 @@ node_examine_entity(caller, raw_string, **kwargs)
 ```
 
 
- > General node to view a text and then return to previous node.  Kwargs should contain "text" for
- > the text to show and 'back" pointing to the node to return to.
+ *General node to view a text and then return to previous node.  Kwargs should contain "text" for*
+ *the text to show and 'back" pointing to the node to return to.*
 
 
 ### node_home
@@ -151,7 +151,7 @@ node_prototype_save(caller, **kwargs)
 ```
 
 
- > Save prototype to disk 
+ *Save prototype to disk *
 
 
 ### node_prototype_spawn
@@ -162,7 +162,7 @@ node_prototype_spawn(caller, **kwargs)
 ```
 
 
- > Submenu for spawning the prototype
+ *Submenu for spawning the prototype*
 
 
 ### node_validate_prototype
@@ -173,7 +173,7 @@ node_validate_prototype(caller, raw_string, **kwargs)
 ```
 
 
- > General node to view and validate a protototype
+ *General node to view and validate a protototype*
 
 
 ### start_olc
@@ -184,7 +184,7 @@ start_olc(caller, session=None, prototype=None)
 ```
 
 
- > Start menu-driven olc system for prototypes.
+ *Start menu-driven olc system for prototypes.*
 
 #### Args:
  - **caller** (Object or Account):  The entity starting the menu.
@@ -200,7 +200,7 @@ start_olc(caller, session=None, prototype=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2390)]
 
 
- > A custom EvMenu with a different formatting for the options.
+ *A custom EvMenu with a different formatting for the options.*
 
 
 
@@ -216,7 +216,7 @@ __init__(self, caller, menudata, startnode="start", \
 ```
 
 
- > Initialize the menu tree and start the caller onto the first node.
+ *Initialize the menu tree and start the caller onto the first node.*
 
 #### Args:
  - **caller** (Object, Account or Session):  The user of the menu.
@@ -324,7 +324,7 @@ helptext_formatter(self, helptext)
 ```
 
 
- > Show help text
+ *Show help text*
 
 ### OLCMenu.nodetext_formatter
 [[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2395)]
@@ -334,7 +334,7 @@ nodetext_formatter(self, nodetext)
 ```
 
 
- > Format the node text itself.
+ *Format the node text itself.*
 
 ### OLCMenu.options_formatter
 [[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/menus.py#L2402)]
@@ -344,7 +344,7 @@ options_formatter(self, optionlist)
 ```
 
 
- > Split the options into two blocks - olc options and normal options
+ *Split the options into two blocks - olc options and normal options*
 
 
 

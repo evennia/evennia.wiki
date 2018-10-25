@@ -79,7 +79,7 @@ cmdhandler(*args, **kwargs)
 ```
 
 
- > This is the main mechanism that handles any string sent to the engine.
+ *This is the main mechanism that handles any string sent to the engine.*
 
 #### Args:
  - **called_by** (Session, Account or Object):  Object from which this
@@ -129,7 +129,7 @@ get_and_merge_cmdsets(*args, **kwargs)
 ```
 
 
- > Gather all relevant cmdsets and merge them.
+ *Gather all relevant cmdsets and merge them.*
 
 #### Args:
  - **caller** (Session, Account or Object):  The entity executing the command. Which
@@ -161,7 +161,7 @@ over same-named and same-prio commands on Account and Session).
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L244)]
 
 
- > Re-raised when a subsructure already reported the error
+ *Re-raised when a subsructure already reported the error*
 
 
 
@@ -187,7 +187,7 @@ __init__(self, raw_string)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L235)]
 
 
- > Run a system command
+ *Run a system command*
 
 
 
@@ -213,7 +213,7 @@ __init__(self, syscmd, sysarg)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L230)]
 
 
- > No cmdsets found. Critical error.
+ *No cmdsets found. Critical error.*
 
 
 

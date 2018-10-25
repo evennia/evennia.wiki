@@ -166,9 +166,9 @@ batch_create_object(*objparams)
 ```
 
 
- > This is a cut-down version of the create_object() function,
- > optimized for speed. It does NOT check and convert various input
- > so make sure the spawned Typeclass works before using this!
+ *This is a cut-down version of the create_object() function,*
+ *optimized for speed. It does NOT check and convert various input*
+ *so make sure the spawned Typeclass works before using this!*
 
 #### Args:
  - **objsparams** (tuple):  Each paremter tuple will create one object instance using the parameters
@@ -208,7 +208,7 @@ batch_update_objects_with_prototype(prototype, diff=None, \
 ```
 
 
- > Update existing objects with the latest version of the prototype.
+ *Update existing objects with the latest version of the prototype.*
 
 #### Args:
  - **prototype** (str or dict):  Either the `prototype_key` to use or the
@@ -229,8 +229,8 @@ flatten_diff(diff)
 ```
 
 
- > For spawning, a 'detailed' diff is not necessary, rather we just want instructions on how to
- > handle each root key.
+ *For spawning, a 'detailed' diff is not necessary, rather we just want instructions on how to*
+ *handle each root key.*
 
 #### Args:
  - **diff** (dict):  Diff produced by `prototype_diff` and
@@ -263,8 +263,8 @@ flatten_prototype(prototype, validate=False)
 ```
 
 
- > Produce a 'flattened' prototype, where all prototype parents in the inheritance tree have been
- > merged into a final prototype.
+ *Produce a 'flattened' prototype, where all prototype parents in the inheritance tree have been*
+ *merged into a final prototype.*
 
 #### Args:
  - **prototype** (dict):  Prototype to flatten. Its `prototype_parent` field will be parsed.
@@ -282,9 +282,9 @@ prototype_diff(prototype1, prototype2, maxdepth=2)
 ```
 
 
- > A 'detailed' diff specifies differences down to individual sub-sectiions
- > of the prototype, like individual attributes, permissions etc. It is used
- > by the menu to allow a user to customize what should be kept.
+ *A 'detailed' diff specifies differences down to individual sub-sectiions*
+ *of the prototype, like individual attributes, permissions etc. It is used*
+ *by the menu to allow a user to customize what should be kept.*
 
 #### Args:
  - **prototype1** (dict):  Original prototype.
@@ -310,9 +310,9 @@ prototype_diff_from_object(prototype, obj)
 ```
 
 
- > Get a simple diff for a prototype compared to an object which may or may not already have a
- > prototype (or has one but changed locally). For more complex migratations a manual diff may be
- > needed.
+ *Get a simple diff for a prototype compared to an object which may or may not already have a*
+ *prototype (or has one but changed locally). For more complex migratations a manual diff may be*
+ *needed.*
 
 #### Args:
  - **prototype** (dict):  New prototype.
@@ -341,7 +341,7 @@ prototype_from_object(obj)
 ```
 
 
- > Guess a minimal prototype from an existing object.
+ *Guess a minimal prototype from an existing object.*
 
 #### Args:
  - **obj** (Object):  An object to analyze.
@@ -358,7 +358,7 @@ spawn(*prototypes, **kwargs)
 ```
 
 
- > Spawn a number of prototyped objects.
+ *Spawn a number of prototyped objects.*
 
 #### Args:
  - **prototypes** (dict):  Each argument should be a prototype

@@ -86,7 +86,7 @@ dbserialize(data)
 ```
 
 
- > Serialize to pickled form in one step
+ *Serialize to pickled form in one step*
 
 
 ### dbunserialize
@@ -97,7 +97,7 @@ dbunserialize(data, db_obj=None)
 ```
 
 
- > Un-serialize in one step. See from_pickle for help db_obj.
+ *Un-serialize in one step. See from_pickle for help db_obj.*
 
 
 ### deserialize
@@ -108,8 +108,8 @@ deserialize(obj)
 ```
 
 
- > Make sure to *fully* decouple a structure from the database, by turning all _Saver*-mutables
- > inside it back into their normal Python forms.
+ *Make sure to *fully* decouple a structure from the database, by turning all _Saver*-mutables*
+ *inside it back into their normal Python forms.*
 
 
 ### do_pickle
@@ -120,7 +120,7 @@ do_pickle(data)
 ```
 
 
- > Perform pickle to string
+ *Perform pickle to string*
 
 
 ### do_unpickle
@@ -131,7 +131,7 @@ do_unpickle(data)
 ```
 
 
- > Retrieve pickle from pickled string
+ *Retrieve pickle from pickled string*
 
 
 ### from_pickle
@@ -142,12 +142,12 @@ from_pickle(data, db_obj=None)
 ```
 
 
- > This should be fed a just de-pickled data object. It will be converted back
- > to a form that may contain database objects again. Note that if a database
- > object was removed (or changed in-place) in the database, None will be
- > returned.
+ *This should be fed a just de-pickled data object. It will be converted back*
+ *to a form that may contain database objects again. Note that if a database*
+ *object was removed (or changed in-place) in the database, None will be*
+ *returned.*
 
- > Args_
+ *Args_*
  - **data** (any):  Pickled data to unpickle.
  - **db_obj** (Atribute, any):  This is the model instance (normally
   an Attribute) that _Saver*-type iterables (_SaverList etc)
@@ -169,7 +169,7 @@ pack_dbobj(item)
 ```
 
 
- > Check and convert django database objects to an internal representation.
+ *Check and convert django database objects to an internal representation.*
 
 #### Args:
  - **item** (any):  A database entity to pack
@@ -187,9 +187,9 @@ pack_session(item)
 ```
 
 
- > Handle the safe serializion of Sessions objects (these contain
- > hidden references to database objects (accounts, puppets) so they
- > can't be safely serialized).
+ *Handle the safe serializion of Sessions objects (these contain*
+ *hidden references to database objects (accounts, puppets) so they*
+ *can't be safely serialized).*
 
 #### Args:
  - **item** (Session)):  This item must have all properties of a session
@@ -209,11 +209,11 @@ to_pickle(data)
 ```
 
 
- > This prepares data on arbitrary form to be pickled. It handles any
- > nested structure and returns data on a form that is safe to pickle
- > (including having converted any database models to their internal
- > representation).  We also convert any Saver*-type objects back to
- > their normal representations, they are not pickle-safe.
+ *This prepares data on arbitrary form to be pickled. It handles any*
+ *nested structure and returns data on a form that is safe to pickle*
+ *(including having converted any database models to their internal*
+ *representation).  We also convert any Saver*-type objects back to*
+ *their normal representations, they are not pickle-safe.*
 
 #### Args:
  - **data** (any):  Data to pickle.
@@ -230,8 +230,8 @@ unpack_dbobj(item)
 ```
 
 
- > Check and convert internal representations back to Django database
- > models.
+ *Check and convert internal representations back to Django database*
+ *models.*
 
 #### Args:
  - **item** (packed_dbobj):  The fact that item is a packed dbobj
@@ -251,7 +251,7 @@ unpack_session(item)
 ```
 
 
- > Check and convert internal representations back to Sessions.
+ *Check and convert internal representations back to Sessions.*
 
 #### Args:
  - **item** (packed_session):  The fact that item is a packed session

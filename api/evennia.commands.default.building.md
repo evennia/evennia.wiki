@@ -73,19 +73,19 @@ Building and world design commands
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L201)]
 
 
- > copy an object and its properties
+ *copy an object and its properties*
 
- > Usage:
+ *Usage:*
   @copy[/reset] <original obj> [= <new_name>][;alias;alias..]
   [:<new_location>] [,<new_name2> ...]
 
- > switch:
+ *switch:*
   reset - make a 'clean' copy off the object, thus
   removing any changes that might have been made to the original
   since it was first created.
 
- > Create one or more copies of an object. If you don't supply any targets,
- > one exact copy of the original object will be created with the name *_copy.
+ *Create one or more copies of an object. If you don't supply any targets,*
+ *one exact copy of the original object will be created with the name *_copy.*
 
 
 
@@ -97,9 +97,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -113,7 +113,7 @@ func(self)
 ```
 
 
- > Uses ObjManipCommand.parse()
+ *Uses ObjManipCommand.parse()*
 
 ### CmdCopy.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
@@ -123,8 +123,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 
 
@@ -134,15 +134,15 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L278)]
 
 
- > copy attributes between objects
+ *copy attributes between objects*
 
- > Usage:
+ *Usage:*
   @cpattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
   @cpattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
   @cpattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
   @cpattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
 
- > Switches:
+ *Switches:*
   move - delete the attribute from the source object after copying.
 
 #### Example:
@@ -151,8 +151,8 @@ parse(self)
   copies the coolness attribute (defined on yourself), to attributes
   on Anna and Tom.
 
- > Copy the attribute one object to one or more attributes on another object.
- > If you don't supply a source object, yourself is used.
+ *Copy the attribute one object to one or more attributes on another object.*
+ *If you don't supply a source object, yourself is used.*
 
 
 
@@ -164,9 +164,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -180,12 +180,12 @@ check_from_attr(self, obj, attr, clear=False)
 ```
 
 
- > Hook for overriding on subclassed commands. Checks to make sure a
- > caller can copy the attr from the object in question. If not, return a
- > false value and the command will abort. An error message should be
- > provided by this function.
+ *Hook for overriding on subclassed commands. Checks to make sure a*
+ *caller can copy the attr from the object in question. If not, return a*
+ *false value and the command will abort. An error message should be*
+ *provided by this function.*
 
- > If clear is True, user is attempting to move the attribute.
+ *If clear is True, user is attempting to move the attribute.*
 
 ### CmdCpAttr.check_has_attr
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L325)]
@@ -195,8 +195,8 @@ check_has_attr(self, obj, attr)
 ```
 
 
- > Hook for overriding on subclassed commands. Do any preprocessing
- > required and verify an object has an attribute.
+ *Hook for overriding on subclassed commands. Do any preprocessing*
+ *required and verify an object has an attribute.*
 
 ### CmdCpAttr.check_to_attr
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L316)]
@@ -206,10 +206,10 @@ check_to_attr(self, obj, attr)
 ```
 
 
- > Hook for overriding on subclassed commands. Checks to make sure a
- > caller can write to the specified attribute on the specified object.
- > If not, return a false value and the attribute will be skipped. An
- > error message should be provided by this function.
+ *Hook for overriding on subclassed commands. Checks to make sure a*
+ *caller can write to the specified attribute on the specified object.*
+ *If not, return a false value and the attribute will be skipped. An*
+ *error message should be provided by this function.*
 
 ### CmdCpAttr.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L343)]
@@ -219,7 +219,7 @@ func(self)
 ```
 
 
- > Do the copying.
+ *Do the copying.*
 
 ### CmdCpAttr.get_attr
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L336)]
@@ -229,8 +229,8 @@ get_attr(self, obj, attr)
 ```
 
 
- > Hook for overriding on subclassed commands. Do any preprocessing
- > required and get the attribute from the object.
+ *Hook for overriding on subclassed commands. Do any preprocessing*
+ *required and get the attribute from the object.*
 
 ### CmdCpAttr.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
@@ -240,8 +240,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 
 
@@ -251,23 +251,23 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L467)]
 
 
- > create new objects
+ *create new objects*
 
- > Usage:
+ *Usage:*
   @create[/drop] <objname>[;alias;alias...][:typeclass], <objname>...
 
- > switch:
+ *switch:*
   drop - automatically drop the new object into your current
   location (this is not echoed). This also sets the new
   object's home to the current location rather than to you.
 
- > Creates one or more new objects. If typeclass is given, the object
- > is created as a child of this typeclass. The typeclass script is
- > assumed to be located under types/ and any further
- > directory structure is given in Python notation. So if you have a
- > correct typeclass 'RedButton' defined in
- > types/examples/red_button.py, you could create a new
- > object of this type like this:
+ *Creates one or more new objects. If typeclass is given, the object*
+ *is created as a child of this typeclass. The typeclass script is*
+ *assumed to be located under types/ and any further*
+ *directory structure is given in Python notation. So if you have a*
+ *correct typeclass 'RedButton' defined in*
+ *types/examples/red_button.py, you could create a new*
+ *object of this type like this:*
 
   @create/drop button;red : examples.red_button.RedButton
 
@@ -281,9 +281,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -297,7 +297,7 @@ func(self)
 ```
 
 
- > Creates the object.
+ *Creates the object.*
 
 ### CmdCreate.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
@@ -307,8 +307,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 
 
@@ -318,16 +318,16 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L563)]
 
 
- > describe an object or the current room.
+ *describe an object or the current room.*
 
- > Usage:
+ *Usage:*
   @desc [<obj> =] <description>
 
- > Switches:
+ *Switches:*
   edit - Open up a line editor for more advanced editing.
 
- > Sets the "desc" attribute on an object. If an object is not given,
- > describe the current room.
+ *Sets the "desc" attribute on an object. If an object is not given,*
+ *describe the current room.*
 
 
 
@@ -339,9 +339,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -365,7 +365,7 @@ func(self)
 ```
 
 
- > Define command
+ *Define command*
 
 
 
@@ -375,12 +375,12 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L633)]
 
 
- > permanently delete objects
+ *permanently delete objects*
 
- > Usage:
+ *Usage:*
   @destroy[/switches] [obj, obj2, obj3, [dbref-dbref], ...]
 
- > Switches:
+ *Switches:*
   override - The @destroy command will usually avoid accidentally
   destroying account objects. This switch overrides this safety.
   force - destroy without confirmation.
@@ -389,10 +389,10 @@ func(self)
   @destroy 5-10, flower, 45
   @destroy/force north
 
- > Destroys one or many objects. If dbrefs are used, a range to delete can be
- > given, e.g. 4-10. Also the end points will be deleted. This command
- > displays a confirmation before destroying, to make sure of your choice.
- > You can specify the /force switch to bypass this confirmation.
+ *Destroys one or many objects. If dbrefs are used, a range to delete can be*
+ *given, e.g. 4-10. Also the end points will be deleted. This command*
+ *displays a confirmation before destroying, to make sure of your choice.*
+ *You can specify the /force switch to bypass this confirmation.*
 
 
 
@@ -404,9 +404,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -420,7 +420,7 @@ func(self)
 ```
 
 
- > Implements the command.
+ *Implements the command.*
 
 
 
@@ -430,14 +430,14 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L756)]
 
 
- > build new rooms and connect them to the current location
+ *build new rooms and connect them to the current location*
 
- > Usage:
+ *Usage:*
   @dig[/switches] <roomname>[;alias;alias...][:typeclass]
   [= <exit_to_there>[;alias][:typeclass]]
   [, <exit_to_here>[;alias][:typeclass]]
 
- > Switches:
+ *Switches:*
   tel or teleport - move yourself to the new room
 
 #### Examples:
@@ -445,11 +445,11 @@ func(self)
   @dig house:myrooms.MyHouseTypeclass
   @dig sheer cliff;cliff;sheer = climb up, climb down
 
- > This command is a convenient way to build rooms quickly; it creates the
- > new room and you can optionally set up exits back and forth between your
- > current room and the new one. You can add as many aliases as you
- > like to the name of the room and the exits in question; an example
- > would be 'north;no;n'.
+ *This command is a convenient way to build rooms quickly; it creates the*
+ *new room and you can optionally set up exits back and forth between your*
+ *current room and the new one. You can add as many aliases as you*
+ *like to the name of the room and the exits in question; an example*
+ *would be 'north;no;n'.*
 
 
 
@@ -461,9 +461,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -477,7 +477,7 @@ func(self)
 ```
 
 
- > Do the digging. Inherits variables from ObjManipCommand.parse()
+ *Do the digging. Inherits variables from ObjManipCommand.parse()*
 
 ### CmdDig.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
@@ -487,8 +487,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 
 
@@ -498,21 +498,21 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2047)]
 
 
- > get detailed information about an object
+ *get detailed information about an object*
 
- > Usage:
+ *Usage:*
   examine [<object>[/attrname]]
   examine [*<account>[/attrname]]
 
- > Switch:
+ *Switch:*
   account - examine an Account (same as adding *)
   object - examine an Object (useful when OOC)
 
- > The examine command shows detailed game info about an
- > object and optionally a specific attribute on it.
- > If object is not specified, the current location is examined.
+ *The examine command shows detailed game info about an*
+ *object and optionally a specific attribute on it.*
+ *If object is not specified, the current location is examined.*
 
- > Append a * before the search string to examine an account.
+ *Append a * before the search string to examine an account.*
 
 
 
@@ -524,9 +524,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -540,8 +540,8 @@ format_attributes(self, obj, attrname=None, crop=True)
 ```
 
 
- > Helper function that returns info about attributes and/or
- > non-persistent data stored on object
+ *Helper function that returns info about attributes and/or*
+ *non-persistent data stored on object*
 
 ### CmdExamine.format_output
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2117)]
@@ -551,9 +551,9 @@ format_output(self, obj, avail_cmdset)
 ```
 
 
- > Helper function that creates a nice report about an object.
+ *Helper function that creates a nice report about an object.*
 
- > returns a string.
+ *returns a string.*
 
 ### CmdExamine.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2249)]
@@ -563,7 +563,7 @@ func(self)
 ```
 
 
- > Process command
+ *Process command*
 
 ### CmdExamine.list_attribute
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2074)]
@@ -573,7 +573,7 @@ list_attribute(self, crop, attr, value)
 ```
 
 
- > Formats a single attribute line.
+ *Formats a single attribute line.*
 
 ### CmdExamine.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
@@ -583,8 +583,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 
 
@@ -594,13 +594,13 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2321)]
 
 
- > search the database for objects
+ *search the database for objects*
 
- > Usage:
+ *Usage:*
   @find[/switches] <name or dbref or *account> [= dbrefmin[-dbrefmax]]
   @locate - this is a shorthand for using the /loc switch.
 
- > Switches:
+ *Switches:*
   room       - only look for rooms (location=None)
   exit       - only look for exits (destination!=None)
   char       - only look for characters (BASE_CHARACTER_TYPECLASS)
@@ -608,11 +608,11 @@ parse(self)
   loc        - display object location if exists and match has one result
   startswith - search for names starting with the string, rather than containing
 
- > Searches the database for an object of a particular name or exact #dbref.
- > Use *accountname to search for an account. The switches allows for
- > limiting object matches to certain game entities. Dbrefmin and dbrefmax
- > limits matches to within the given dbrefs range, or above/below if only
- > one is given.
+ *Searches the database for an object of a particular name or exact #dbref.*
+ *Use *accountname to search for an account. The switches allows for*
+ *limiting object matches to certain game entities. Dbrefmin and dbrefmax*
+ *limits matches to within the given dbrefs range, or above/below if only*
+ *one is given.*
 
 
 
@@ -624,9 +624,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -640,7 +640,7 @@ func(self)
 ```
 
 
- > Search functionality
+ *Search functionality*
 
 
 
@@ -650,23 +650,23 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L990)]
 
 
- > link existing rooms together with exits
+ *link existing rooms together with exits*
 
- > Usage:
+ *Usage:*
   @link[/switches] <object> = <target>
   @link[/switches] <object> =
   @link[/switches] <object>
 
- > Switch:
+ *Switch:*
   twoway - connect two exits. For this to work, BOTH <object>
   and <target> must be exit objects.
 
- > If <object> is an exit, set its destination to <target>. Two-way operation
- > instead sets the destination to the *locations* of the respective given
- > arguments.
- > The second form (a lone =) sets the destination to None (same as
- > the @unlink command) and the third form (without =) just shows the
- > currently set destination.
+ *If <object> is an exit, set its destination to <target>. Two-way operation*
+ *instead sets the destination to the *locations* of the respective given*
+ *arguments.*
+ *The second form (a lone =) sets the destination to None (same as*
+ *the @unlink command) and the third form (without =) just shows the*
+ *currently set destination.*
 
 
 
@@ -678,9 +678,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -694,7 +694,7 @@ func(self)
 ```
 
 
- > Perform the link
+ *Perform the link*
 
 
 
@@ -704,13 +704,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1172)]
 
 
- > list command sets defined on an object
+ *list command sets defined on an object*
 
- > Usage:
+ *Usage:*
   @cmdsets <obj>
 
- > This displays all cmdsets assigned
- > to a user. Defaults to yourself.
+ *This displays all cmdsets assigned*
+ *to a user. Defaults to yourself.*
 
 
 
@@ -722,9 +722,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -738,7 +738,7 @@ func(self)
 ```
 
 
- > list the cmdsets
+ *list the cmdsets*
 
 
 
@@ -748,33 +748,33 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1919)]
 
 
- > assign a lock definition to an object
+ *assign a lock definition to an object*
 
- > Usage:
+ *Usage:*
   @lock <object or *account>[ = <lockstring>]
   or
   @lock[/switch] <object or *account>/<access_type>
 
- > Switch:
+ *Switch:*
   del - delete given access type
   view - view lock associated with given access type (default)
 
- > If no lockstring is given, shows all locks on
- > object.
+ *If no lockstring is given, shows all locks on*
+ *object.*
 
- > Lockstring is of the form
+ *Lockstring is of the form*
  - **access_type**: [NOT] func1(args)[ AND|OR][ NOT] func2(args) ...]
- > Where func1, func2 ... valid lockfuncs with or without arguments.
- > Separator expressions need not be capitalized.
+ *Where func1, func2 ... valid lockfuncs with or without arguments.*
+ *Separator expressions need not be capitalized.*
 
- > For example:
+ *For example:*
 'get: id(25) or perm(Admin)'
- > The 'get' lock access_type is checked e.g. by the 'get' command.
- > An object locked with this example lock will only be possible to pick up
- > by Admins or by an object with id=25.
+ *The 'get' lock access_type is checked e.g. by the 'get' command.*
+ *An object locked with this example lock will only be possible to pick up*
+ *by Admins or by an object with id=25.*
 
- > You can add several access_types after one another by separating
- > them by ';', i.e:
+ *You can add several access_types after one another by separating*
+ *them by ';', i.e:*
 'get:id(25); delete:perm(Builder)'
 
 
@@ -787,9 +787,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -803,7 +803,7 @@ func(self)
 ```
 
 
- > Sets up the command
+ *Sets up the command*
 
 ### CmdLock.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
@@ -813,8 +813,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 
 
@@ -824,19 +824,19 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L426)]
 
 
- > move attributes between objects
+ *move attributes between objects*
 
- > Usage:
+ *Usage:*
   @mvattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
   @mvattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
   @mvattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
   @mvattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
 
- > Switches:
+ *Switches:*
   copy - Don't delete the original after moving.
 
- > Move an attribute from one object to one or more attributes on another
- > object. If you don't supply a source object, yourself is used.
+ *Move an attribute from one object to one or more attributes on another*
+ *object. If you don't supply a source object, yourself is used.*
 
 
 
@@ -848,9 +848,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -864,7 +864,7 @@ func(self)
 ```
 
 
- > Do the moving
+ *Do the moving*
 
 ### CmdMvAttr.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
@@ -874,8 +874,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 
 
@@ -885,13 +885,13 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1201)]
 
 
- > change the name and/or aliases of an object
+ *change the name and/or aliases of an object*
 
- > Usage:
+ *Usage:*
   @name <obj> = <newname>;alias1;alias2
 
- > Rename an object to something new. Use *obj to
- > rename an account.
+ *Rename an object to something new. Use *obj to*
+ *rename an account.*
 
 
 
@@ -903,9 +903,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -919,7 +919,7 @@ func(self)
 ```
 
 
- > change the name
+ *change the name*
 
 ### CmdName.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
@@ -929,8 +929,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 
 
@@ -940,16 +940,16 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1276)]
 
 
- > open a new exit from the current room
+ *open a new exit from the current room*
 
- > Usage:
+ *Usage:*
   @open <new exit>[;alias;alias..][:typeclass] [,<return exit>[;alias;..][:typeclass]]] = <destination>
 
- > Handles the creation of exits. If a destination is given, the exit
- > will point there. The <return exit> argument sets up an exit at the
- > destination leading back to the current room. Destination name
- > can be given both as a #dbref and a name, if that name is globally
- > unique.
+ *Handles the creation of exits. If a destination is given, the exit*
+ *will point there. The <return exit> argument sets up an exit at the*
+ *destination leading back to the current room. Destination name*
+ *can be given both as a #dbref and a name, if that name is globally*
+ *unique.*
 
 
 
@@ -961,9 +961,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -978,8 +978,8 @@ create_exit(self, exit_name, location, destination, exit_aliases=None, \
 ```
 
 
- > Helper function to avoid code duplication.
- > At this point we know destination is a valid location
+ *Helper function to avoid code duplication.*
+ *At this point we know destination is a valid location*
 
 ### CmdOpen.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1356)]
@@ -989,9 +989,9 @@ func(self)
 ```
 
 
- > This is where the processing starts.
- > Uses the ObjManipCommand.parser() for pre-processing
- > as well as the self.create_exit() method.
+ *This is where the processing starts.*
+ *Uses the ObjManipCommand.parser() for pre-processing*
+ *as well as the self.create_exit() method.*
 
 ### CmdOpen.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
@@ -1001,8 +1001,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 
 
@@ -1012,22 +1012,22 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2578)]
 
 
- > attach a script to an object
+ *attach a script to an object*
 
- > Usage:
+ *Usage:*
   @script[/switch] <obj> [= script_path or <scriptkey>]
 
- > Switches:
+ *Switches:*
   start - start all non-running scripts on object, or a given script only
   stop - stop all scripts on objects, or a given script only
 
- > If no script path/key is given, lists all scripts active on the given
- > object.
- > Script path can be given from the base location for scripts as given in
- > settings. If adding a new script, it will be started automatically
- > (no /start switch is needed). Using the /start or /stop switches on an
- > object without specifying a script key/path will start/stop ALL scripts on
- > the object.
+ *If no script path/key is given, lists all scripts active on the given*
+ *object.*
+ *Script path can be given from the base location for scripts as given in*
+ *settings. If adding a new script, it will be started automatically*
+ *(no /start switch is needed). Using the /start or /stop switches on an*
+ *object without specifying a script key/path will start/stop ALL scripts on*
+ *the object.*
 
 
 
@@ -1039,9 +1039,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1055,7 +1055,7 @@ func(self)
 ```
 
 
- > Do stuff
+ *Do stuff*
 
 
 
@@ -1065,15 +1065,15 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1480)]
 
 
- > set attribute on an object or account
+ *set attribute on an object or account*
 
- > Usage:
+ *Usage:*
   @set <obj>/<attr> = <value>
   @set <obj>/<attr> =
   @set <obj>/<attr>
   @set *<account>/attr = <value>
 
- > Switch:
+ *Switch:*
  - **edit**:  Open the line editor (string values only)
  - **script**:  If we're trying to set an attribute on a script
  - **channel**:  If we're trying to set an attribute on a channel
@@ -1083,22 +1083,22 @@ func(self)
  - **char**:  Setting an attribute on a character (global search)
  - **character**:  Alias for char, as above.
 
- > Sets attributes on objects. The second form clears
- > a previously set attribute while the last form
- > inspects the current value of the attribute
- > (if any).
+ *Sets attributes on objects. The second form clears*
+ *a previously set attribute while the last form*
+ *inspects the current value of the attribute*
+ *(if any).*
 
- > The most common data to save with this command are strings and
- > numbers. You can however also set Python primitives such as lists,
- > dictionaries and tuples on objects (this might be important for
- > the functionality of certain custom objects).  This is indicated
- > by you starting your value with one of |c'|n, |c"|n, |c(|n, |c[|n
- > or |c{ |n.
- > Note that you should leave a space after starting a dictionary ('{ ')
- > so as to not confuse the dictionary start with a colour code like \{g.
- > Remember that if you use Python primitives like this, you must
- > write proper Python syntax too - notably you must include quotes
- > around your strings or you will get an error.
+ *The most common data to save with this command are strings and*
+ *numbers. You can however also set Python primitives such as lists,*
+ *dictionaries and tuples on objects (this might be important for*
+ *the functionality of certain custom objects).  This is indicated*
+ *by you starting your value with one of |c'|n, |c"|n, |c(|n, |c[|n*
+ *or |c{ |n.*
+ *Note that you should leave a space after starting a dictionary ('{ ')*
+ *so as to not confuse the dictionary start with a colour code like \{g.*
+ *Remember that if you use Python primitives like this, you must*
+ *write proper Python syntax too - notably you must include quotes*
+ *around your strings or you will get an error.*
 
 
 
@@ -1110,9 +1110,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1126,12 +1126,12 @@ check_attr(self, obj, attr_name)
 ```
 
 
- > This may be overridden by subclasses in case restrictions need to be
- > placed on what attributes can be set by who beyond the normal lock.
+ *This may be overridden by subclasses in case restrictions need to be*
+ *placed on what attributes can be set by who beyond the normal lock.*
 
- > This functions is expected to display its own error message. It is
- > run once for every attribute that is checked, blocking only those
- > attributes which are not permitted and letting the others through.
+ *This functions is expected to display its own error message. It is*
+ *run once for every attribute that is checked, blocking only those*
+ *attributes which are not permitted and letting the others through.*
 
 ### CmdSetAttribute.check_obj
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1523)]
@@ -1141,13 +1141,13 @@ check_obj(self, obj)
 ```
 
 
- > This may be overridden by subclasses in case restrictions need to be
- > placed on whether certain objects can have attributes set by certain
- > accounts.
+ *This may be overridden by subclasses in case restrictions need to be*
+ *placed on whether certain objects can have attributes set by certain*
+ *accounts.*
 
- > This function is expected to display its own error message.
+ *This function is expected to display its own error message.*
 
- > Returning False will abort the command.
+ *Returning False will abort the command.*
 
 ### CmdSetAttribute.edit_handler
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1580)]
@@ -1157,7 +1157,7 @@ edit_handler(self, obj, attr)
 ```
 
 
- > Activate the line editor
+ *Activate the line editor*
 
 ### CmdSetAttribute.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1631)]
@@ -1167,7 +1167,7 @@ func(self)
 ```
 
 
- > Implement the set attribute - a limited form of @py.
+ *Implement the set attribute - a limited form of @py.*
 
 ### CmdSetAttribute.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
@@ -1177,8 +1177,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 ### CmdSetAttribute.rm_attr
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1556)]
@@ -1188,7 +1188,7 @@ rm_attr(self, obj, attr)
 ```
 
 
- > Remove an attribute from the object, and report back.
+ *Remove an attribute from the object, and report back.*
 
 ### CmdSetAttribute.search_for_obj
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1599)]
@@ -1198,7 +1198,7 @@ search_for_obj(self, objname)
 ```
 
 
- > Searches for an object matching objname. The object may be of different typeclasses.
+ *Searches for an object matching objname. The object may be of different typeclasses.*
 #### Args:
  - **objname**:  Name of the object we're looking for
 
@@ -1223,7 +1223,7 @@ view_attr(self, obj, attr)
 ```
 
 
- > Look up the value of an attribute and return a string displaying it.
+ *Look up the value of an attribute and return a string displaying it.*
 
 
 
@@ -1233,17 +1233,17 @@ view_attr(self, obj, attr)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1120)]
 
 
- > set an object's home location
+ *set an object's home location*
 
- > Usage:
+ *Usage:*
   @sethome <obj> [= <home_location>]
 
- > The "home" location is a "safety" location for objects; they
- > will be moved there if their current location ceases to exist. All
- > objects should always have a home location for this reason.
- > It is also a convenient target of the "home" command.
+ *The "home" location is a "safety" location for objects; they*
+ *will be moved there if their current location ceases to exist. All*
+ *objects should always have a home location for this reason.*
+ *It is also a convenient target of the "home" command.*
 
- > If no location is given, just view the object's home location.
+ *If no location is given, just view the object's home location.*
 
 
 
@@ -1255,9 +1255,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1271,7 +1271,7 @@ func(self)
 ```
 
 
- > implement the command
+ *implement the command*
 
 
 
@@ -1281,25 +1281,25 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L99)]
 
 
- > adding permanent aliases for object
+ *adding permanent aliases for object*
 
- > Usage:
+ *Usage:*
   @alias <obj> [= [alias[,alias,alias,...]]]
   @alias <obj> =
   @alias/category <obj> = [alias[,alias,...]:<category>
 
- > Switches:
+ *Switches:*
   category - requires ending input with :category, to store the
   given aliases with the given category.
 
- > Assigns aliases to an object so it can be referenced by more
- > than one name. Assign empty to remove all aliases from object. If
- > assigning a category, all aliases given will be using this category.
+ *Assigns aliases to an object so it can be referenced by more*
+ *than one name. Assign empty to remove all aliases from object. If*
+ *assigning a category, all aliases given will be using this category.*
 
- > Observe that this is not the same thing as personal aliases
- > created with the 'nick' command! Aliases set with @alias are
- > changing the object in question, making those aliases usable
- > by everyone.
+ *Observe that this is not the same thing as personal aliases*
+ *created with the 'nick' command! Aliases set with @alias are*
+ *changing the object in question, making those aliases usable*
+ *by everyone.*
 
 
 
@@ -1311,9 +1311,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1327,7 +1327,7 @@ func(self)
 ```
 
 
- > Set the aliases.
+ *Set the aliases.*
 
 
 
@@ -1337,9 +1337,9 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2799)]
 
 
- > spawn objects from prototype
+ *spawn objects from prototype*
 
- > Usage:
+ *Usage:*
   @spawn[/noloc] <prototype_key>
   @spawn[/noloc] <prototype_dict>
 
@@ -1352,7 +1352,7 @@ func(self)
   @spawn/edit [<prototype_key>]
   @olc     - equivalent to @spawn/edit
 
- > Switches:
+ *Switches:*
   noloc - allow location to be None if not specified explicitly. Otherwise,
   location will default to caller's current location.
   search - search prototype by name or tags.
@@ -1371,7 +1371,7 @@ func(self)
   @spawn {"key":"goblin", "typeclass":"monster.Monster", "location":"#2"}
   @spawn/save {"key": "grunt", prototype: "goblin"};;mobs;edit:all()
 
- > Dictionary keys:
+ *Dictionary keys:*
   |wprototype_parent  |n - name of parent prototype to use. Required if typeclass is
   not set. Can be a path or a list for multiple inheritance (inherits
   left to right). If set one of the parents must have a typeclass.
@@ -1393,9 +1393,9 @@ func(self)
 
   any other keywords are interpreted as Attributes and their values.
 
- > The available prototypes are defined globally in modules set in
- > settings.PROTOTYPE_MODULES. If @spawn is used without arguments it
- > displays a list of available prototypes.
+ *The available prototypes are defined globally in modules set in*
+ *settings.PROTOTYPE_MODULES. If @spawn is used without arguments it*
+ *displays a list of available prototypes.*
 
 
 
@@ -1407,9 +1407,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1423,7 +1423,7 @@ func(self)
 ```
 
 
- > Implements the spawner
+ *Implements the spawner*
 
 
 
@@ -1433,24 +1433,24 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2676)]
 
 
- > handles the tags of an object
+ *handles the tags of an object*
 
- > Usage:
+ *Usage:*
   @tag[/del] <obj> [= <tag>[:<category>]]
   @tag/search <tag>[:<category]
 
- > Switches:
+ *Switches:*
   search - return all objects with a given Tag
   del - remove the given tag. If no tag is specified,
   clear all tags on object.
 
- > Manipulates and lists tags on objects. Tags allow for quick
- > grouping of and searching for objects.  If only <obj> is given,
- > list all tags on the object.  If /search is used, list objects
- > with the given tag.
- > The category can be used for grouping tags themselves, but it
- > should be used with restrain - tags on their own are usually
- > enough to for most grouping schemes.
+ *Manipulates and lists tags on objects. Tags allow for quick*
+ *grouping of and searching for objects.  If only <obj> is given,*
+ *list all tags on the object.  If /search is used, list objects*
+ *with the given tag.*
+ *The category can be used for grouping tags themselves, but it*
+ *should be used with restrain - tags on their own are usually*
+ *enough to for most grouping schemes.*
 
 
 
@@ -1462,9 +1462,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1478,7 +1478,7 @@ func(self)
 ```
 
 
- > Implement the @tag functionality
+ *Implement the @tag functionality*
 
 
 
@@ -1488,9 +1488,9 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2462)]
 
 
- > teleport object to another location
+ *teleport object to another location*
 
- > Usage:
+ *Usage:*
   @tel/switch [<object> to||=] <target location>
 
 #### Examples:
@@ -1498,7 +1498,7 @@ func(self)
   @tel/quiet box = Limbo
   @tel/tonone box
 
- > Switches:
+ *Switches:*
   quiet  - don't echo leave/arrive messages to the source/target
   locations for the move.
   intoexit - if target is an exit, teleport INTO
@@ -1510,8 +1510,8 @@ func(self)
   reference. A puppeted object cannot be moved to None.
   loc - teleport object to the target's location instead of its contents
 
- > Teleports an object somewhere. If no object is given, you yourself
- > is teleported to the target location.
+ *Teleports an object somewhere. If no object is given, you yourself*
+ *is teleported to the target location.*
 
 
 
@@ -1523,9 +1523,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1539,7 +1539,7 @@ func(self)
 ```
 
 
- > Performs the teleport
+ *Performs the teleport*
 
 
 
@@ -1549,12 +1549,12 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L894)]
 
 
- > create new rooms in cardinal directions only
+ *create new rooms in cardinal directions only*
 
- > Usage:
+ *Usage:*
   @tunnel[/switch] <direction>[:typeclass] [= <roomname>[;alias;alias;...][:typeclass]]
 
- > Switches:
+ *Switches:*
   oneway - do not create an exit back to the current location
   tel - teleport to the newly created room
 
@@ -1562,16 +1562,16 @@ func(self)
   @tunnel n
   @tunnel n = house;mike's place;green building
 
- > This is a simple way to build using pre-defined directions:
+ *This is a simple way to build using pre-defined directions:*
 |wn,ne,e,se,s,sw,w,nw|n (north, northeast etc)
 |wu,d|n (up and down)
 |wi,o|n (in and out)
- > The full names (north, in, southwest, etc) will always be put as
- > main name for the exit, using the abbreviation as an alias (so an
- > exit will always be able to be used with both "north" as well as
- > "n" for example). Opposite directions will automatically be
- > created back from the new room unless the /oneway switch is given.
- > For more flexibility and power in creating rooms, use @dig.
+ *The full names (north, in, southwest, etc) will always be put as*
+ *main name for the exit, using the abbreviation as an alias (so an*
+ *exit will always be able to be used with both "north" as well as*
+ *"n" for example). Opposite directions will automatically be*
+ *created back from the new room unless the /oneway switch is given.*
+ *For more flexibility and power in creating rooms, use @dig.*
 
 
 
@@ -1583,9 +1583,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1599,7 +1599,7 @@ func(self)
 ```
 
 
- > Implements the tunnel command
+ *Implements the tunnel command*
 
 
 
@@ -1609,9 +1609,9 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1699)]
 
 
- > set or change an object's typeclass
+ *set or change an object's typeclass*
 
- > Usage:
+ *Usage:*
   @typeclass[/switch] <object> [= typeclass.path]
   @type                     ''
   @parent                   ''
@@ -1619,7 +1619,7 @@ func(self)
   @swap - this is a shorthand for using /force/reset flags.
   @update - this is a shorthand for using the /force/reload flag.
 
- > Switch:
+ *Switch:*
   show, examine - display the current typeclass of object (default) or, if
   given a typeclass path, show the docstring of that typeclass.
   update - *only* re-run at_object_creation on this object
@@ -1634,21 +1634,21 @@ func(self)
 #### Example:
   @type button = examples.red_button.RedButton
 
- > If the typeclass_path is not given, the current object's
- > typeclass is assumed.
+ *If the typeclass_path is not given, the current object's*
+ *typeclass is assumed.*
 
- > View or set an object's typeclass. If setting, the creation hooks
- > of the new typeclass will be run on the object. If you have
- > clashing properties on the old class, use /reset. By default you
- > are protected from changing to a typeclass of the same name as the
- > one you already have - use /force to override this protection.
+ *View or set an object's typeclass. If setting, the creation hooks*
+ *of the new typeclass will be run on the object. If you have*
+ *clashing properties on the old class, use /reset. By default you*
+ *are protected from changing to a typeclass of the same name as the*
+ *one you already have - use /force to override this protection.*
 
- > The given typeclass must be identified by its location using
- > python dot-notation pointing to the correct module and class. If
- > no typeclass is given (or a wrong typeclass is given). Errors in
- > the path or new typeclass will lead to the old typeclass being
- > kept. The location of the typeclass module is searched from the
- > default typeclass directory, as defined in the server settings.
+ *The given typeclass must be identified by its location using*
+ *python dot-notation pointing to the correct module and class. If*
+ *no typeclass is given (or a wrong typeclass is given). Errors in*
+ *the path or new typeclass will lead to the old typeclass being*
+ *kept. The location of the typeclass module is searched from the*
+ *default typeclass directory, as defined in the server settings.*
 
 
 
@@ -1660,9 +1660,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1676,7 +1676,7 @@ func(self)
 ```
 
 
- > Implements command
+ *Implements command*
 
 
 
@@ -1686,13 +1686,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1085)]
 
 
- > remove exit-connections between rooms
+ *remove exit-connections between rooms*
 
- > Usage:
+ *Usage:*
   @unlink <Object>
 
- > Unlinks an object, for example an exit, disconnecting
- > it from whatever it was connected to.
+ *Unlinks an object, for example an exit, disconnecting*
+ *it from whatever it was connected to.*
 
 
 
@@ -1704,9 +1704,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1720,8 +1720,8 @@ func(self)
 ```
 
 
- > All we need to do here is to set the right command
- > and call func in CmdLink
+ *All we need to do here is to set the right command*
+ *and call func in CmdLink*
 
 
 
@@ -1731,17 +1731,17 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1868)]
 
 
- > clear all attributes from an object
+ *clear all attributes from an object*
 
- > Usage:
+ *Usage:*
   @wipe <object>[/<attr>[/<attr>...]]
 
 #### Example:
   @wipe box
   @wipe box/colour
 
- > Wipes all of an object's attributes, or optionally only those
- > matching the given attribute-wildcard search string.
+ *Wipes all of an object's attributes, or optionally only those*
+ *matching the given attribute-wildcard search string.*
 
 
 
@@ -1753,9 +1753,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1769,7 +1769,7 @@ func(self)
 ```
 
 
- > inp is the dict produced in ObjManipCommand.parse()
+ *inp is the dict produced in ObjManipCommand.parse()*
 
 ### CmdWipe.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
@@ -1779,8 +1779,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 
 
@@ -1790,20 +1790,20 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L42)]
 
 
- > This is a parent class for some of the defining objmanip commands
- > since they tend to have some more variables to define new objects.
+ *This is a parent class for some of the defining objmanip commands*
+ *since they tend to have some more variables to define new objects.*
 
- > Each object definition can have several components. First is
- > always a name, followed by an optional alias list and finally an
- > some optional data, such as a typeclass or a location. A comma ','
- > separates different objects. Like this:
+ *Each object definition can have several components. First is*
+ *always a name, followed by an optional alias list and finally an*
+ *some optional data, such as a typeclass or a location. A comma ','*
+ *separates different objects. Like this:*
 
   name1;alias;alias;alias:option, name2;alias;alias ...
 
- > Spaces between all components are stripped.
+ *Spaces between all components are stripped.*
 
- > A second situation is attribute manipulation. Such commands
- > are simpler and offer combinations
+ *A second situation is attribute manipulation. Such commands*
+ *are simpler and offer combinations*
 
   objname/attr/attr/attr, objname/attr, ...
 
@@ -1817,9 +1817,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -1833,8 +1833,8 @@ parse(self)
 ```
 
 
- > We need to expand the default parsing to get all
- > the cases, see the module doc.
+ *We need to expand the default parsing to get all*
+ *the cases, see the module doc.*
 
 
 

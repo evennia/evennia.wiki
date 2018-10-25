@@ -37,15 +37,15 @@
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L6)]
 
 
- > Keeps a running count of failed actions per IP address.
+ *Keeps a running count of failed actions per IP address.*
 
- > Available methods indicate whether or not the number of failures exceeds a
- > particular threshold.
+ *Available methods indicate whether or not the number of failures exceeds a*
+ *particular threshold.*
 
- > This version of the throttle is usable by both the terminal server as well
- > as the web server, imposes limits on memory consumption by using deques
- > with length limits instead of open-ended lists, and removes sparse keys when
- > no recent failures have been recorded.
+ *This version of the throttle is usable by both the terminal server as well*
+ *as the web server, imposes limits on memory consumption by using deques*
+ *with length limits instead of open-ended lists, and removes sparse keys when*
+ *no recent failures have been recorded.*
 
 
 
@@ -57,7 +57,7 @@ __init__(self, **kwargs)
 ```
 
 
- > Allows setting of throttle parameters.
+ *Allows setting of throttle parameters.*
 
 #### Kwargs:
  - **limit** (int):  Max number of failures before imposing limiter
@@ -79,9 +79,9 @@ check(self, ip)
 ```
 
 
- > This will check the session's address against the
- > storage dictionary to check they haven't spammed too many
- > fails recently.
+ *This will check the session's address against the*
+ *storage dictionary to check they haven't spammed too many*
+ *fails recently.*
 
 #### Args:
  - **ip** (str):  IP address of requestor
@@ -98,7 +98,7 @@ get(self, ip=None)
 ```
 
 
- > Convenience function that returns the storage table, or part of.
+ *Convenience function that returns the storage table, or part of.*
 
 #### Args:
  - **ip** (str, optional):  IP address of requestor
@@ -118,7 +118,7 @@ update(self, ip, failmsg="Exceeded threshold.")
 ```
 
 
- > Store the time of the latest failure.
+ *Store the time of the latest failure.*
 
 #### Args:
  - **ip** (str):  IP address of requestor

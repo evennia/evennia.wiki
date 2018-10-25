@@ -37,7 +37,7 @@ of the state instance in this module.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L10)]
 
 
- > Sets up the unlogged cmdset.
+ *Sets up the unlogged cmdset.*
 
 
 
@@ -49,7 +49,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -71,7 +71,7 @@ at_cmdset_creation(self)
 ```
 
 
- > Populate the cmdset
+ *Populate the cmdset*
 
 
 

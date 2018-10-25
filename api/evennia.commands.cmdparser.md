@@ -36,8 +36,8 @@ cmdparser(raw_string, cmdset, caller, match_index=None)
 ```
 
 
- > This function is called by the cmdhandler once it has
- > gathered and merged all valid cmdsets valid for this particular parsing.
+ *This function is called by the cmdhandler once it has*
+ *gathered and merged all valid cmdsets valid for this particular parsing.*
 
 #### Args:
  - **raw_string** (str):  The unparsed text entered by the caller.

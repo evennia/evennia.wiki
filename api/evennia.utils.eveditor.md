@@ -83,7 +83,7 @@ and offers basic handling of indentation.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L214)]
 
 
- > Base parent for editor commands
+ *Base parent for editor commands*
 
 
 
@@ -95,9 +95,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -111,12 +111,12 @@ parse(self)
 ```
 
 
- > Handles pre-parsing
+ *Handles pre-parsing*
 
- > Editor commands are on the form
+ *Editor commands are on the form*
  - ****: cmd [li] [w] [txt]
 
- > Where all arguments are optional.
+ *Where all arguments are optional.*
 li  - line number (int), starting from 1. This could also
   be a range given as <l>:<l>.
 w   - word(s) (string), could be encased in quotes.
@@ -130,7 +130,7 @@ txt - extra text (string), could be encased in quotes.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L386)]
 
 
- > Commands for the editor
+ *Commands for the editor*
 
 
 
@@ -142,9 +142,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -158,9 +158,9 @@ func(self)
 ```
 
 
- > This command handles all the in-editor :-style commands. Since
- > each command is small and very limited, this makes for a more
- > efficient presentation.
+ *This command handles all the in-editor :-style commands. Since*
+ *each command is small and very limited, this makes for a more*
+ *efficient presentation.*
 
 ### CmdEditorGroup.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L223)]
@@ -170,12 +170,12 @@ parse(self)
 ```
 
 
- > Handles pre-parsing
+ *Handles pre-parsing*
 
- > Editor commands are on the form
+ *Editor commands are on the form*
  - ****: cmd [li] [w] [txt]
 
- > Where all arguments are optional.
+ *Where all arguments are optional.*
 li  - line number (int), starting from 1. This could also
   be a range given as <l>:<l>.
 w   - word(s) (string), could be encased in quotes.
@@ -189,7 +189,7 @@ txt - extra text (string), could be encased in quotes.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L346)]
 
 
- > No command match - Inputs line of text into buffer.
+ *No command match - Inputs line of text into buffer.*
 
 
 
@@ -201,9 +201,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -217,10 +217,10 @@ func(self)
 ```
 
 
- > Adds the line without any formatting changes.
+ *Adds the line without any formatting changes.*
 
- > If the editor handles code, it might add automatic
- > indentation.
+ *If the editor handles code, it might add automatic*
+ *indentation.*
 
 ### CmdLineInput.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L223)]
@@ -230,12 +230,12 @@ parse(self)
 ```
 
 
- > Handles pre-parsing
+ *Handles pre-parsing*
 
- > Editor commands are on the form
+ *Editor commands are on the form*
  - ****: cmd [li] [w] [txt]
 
- > Where all arguments are optional.
+ *Where all arguments are optional.*
 li  - line number (int), starting from 1. This could also
   be a range given as <l>:<l>.
 w   - word(s) (string), could be encased in quotes.
@@ -249,9 +249,9 @@ txt - extra text (string), could be encased in quotes.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L171)]
 
 
- > Save the editor state on quit. This catches
- > nomatches (defaults to Yes), and avoid saves only if
- > command was given specifically as "no" or "n".
+ *Save the editor state on quit. This catches*
+ *nomatches (defaults to Yes), and avoid saves only if*
+ *command was given specifically as "no" or "n".*
 
 
 
@@ -263,9 +263,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -279,7 +279,7 @@ func(self)
 ```
 
 
- > Implement the yes/no choice.
+ *Implement the yes/no choice.*
 
 
 
@@ -289,9 +289,9 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L692)]
 
 
- > This defines a line editor object. It creates all relevant commands
- > and tracks the current state of the buffer. It also cleans up after
- > itself.
+ *This defines a line editor object. It creates all relevant commands*
+ *and tracks the current state of the buffer. It also cleans up after*
+ *itself.*
 
 
 
@@ -304,7 +304,7 @@ __init__(self, caller, loadfunc=None, savefunc=None, quitfunc=None, key="", \
 ```
 
 
- > Launches a full in-game line editor, mimicking the functionality of VIM.
+ *Launches a full in-game line editor, mimicking the functionality of VIM.*
 
 #### Args:
  - **caller** (Object):  Who is using the editor.
@@ -348,7 +348,7 @@ decrease_indent(self)
 ```
 
 
- > Decrease automatic indentation by 1 level.
+ *Decrease automatic indentation by 1 level.*
 
 ### EvEditor.deduce_indent
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L953)]
@@ -358,7 +358,7 @@ deduce_indent(self, line, buffer)
 ```
 
 
- > Try to deduce the level of indentation of the given line.
+ *Try to deduce the level of indentation of the given line.*
 
 ### EvEditor.display_buffer
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L907)]
@@ -369,7 +369,7 @@ display_buffer(self, buf=None, offset=0, linenums=True, \
 ```
 
 
- > This displays the line editor buffer, or selected parts of it.
+ *This displays the line editor buffer, or selected parts of it.*
 
 #### Args:
  - **buf** (str, optional):  The buffer or part of buffer to display.
@@ -388,7 +388,7 @@ display_help(self)
 ```
 
 
- > Shows the help entry for the editor.
+ *Shows the help entry for the editor.*
 
 ### EvEditor.get_buffer
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L811)]
@@ -398,7 +398,7 @@ get_buffer(self)
 ```
 
 
- > Return:
+ *Return:*
  - **buffer** (str):  The current buffer.
 
 ### EvEditor.increase_indent
@@ -409,7 +409,7 @@ increase_indent(self)
 ```
 
 
- > Increase automatic indentation by 1 level.
+ *Increase automatic indentation by 1 level.*
 
 ### EvEditor.load_buffer
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L797)]
@@ -419,7 +419,7 @@ load_buffer(self)
 ```
 
 
- > Load the buffer using the load function hook.
+ *Load the buffer using the load function hook.*
 
 ### EvEditor.quit
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L840)]
@@ -429,7 +429,7 @@ quit(self)
 ```
 
 
- > Cleanly exit the editor.
+ *Cleanly exit the editor.*
 
 ### EvEditor.save_buffer
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L856)]
@@ -439,7 +439,7 @@ save_buffer(self)
 ```
 
 
- > Saves the content of the buffer.
+ *Saves the content of the buffer.*
 
 ### EvEditor.swap_autoindent
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L1003)]
@@ -449,7 +449,7 @@ swap_autoindent(self)
 ```
 
 
- > Swap automatic indentation on or off.
+ *Swap automatic indentation on or off.*
 
 ### EvEditor.update_buffer
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L819)]
@@ -459,8 +459,8 @@ update_buffer(self, buf)
 ```
 
 
- > This should be called when the buffer has been changed
- > somehow.  It will handle unsaved flag and undo updating.
+ *This should be called when the buffer has been changed*
+ *somehow.  It will handle unsaved flag and undo updating.*
 
 #### Args:
  - **buf** (str):  The text to update the buffer with.
@@ -473,7 +473,7 @@ update_undo(self, step=None)
 ```
 
 
- > This updates the undo position.
+ *This updates the undo position.*
 
 #### Args:
  - **step** (int, optional):  The amount of steps
@@ -489,7 +489,7 @@ update_undo(self, step=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L676)]
 
 
- > CmdSet for the editor commands
+ *CmdSet for the editor commands*
 
 
 
@@ -501,7 +501,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -533,7 +533,7 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L197)]
 
 
- > Stores the yesno question
+ *Stores the yesno question*
 
 
 
@@ -545,7 +545,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -567,7 +567,7 @@ at_cmdset_creation(self)
 ```
 
 
- > at cmdset creation
+ *at cmdset creation*
 
 
 

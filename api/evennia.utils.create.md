@@ -66,7 +66,7 @@ create_account(key, email, password, typeclass=None, is_superuser=False, \
 ```
 
 
- > This creates a new account.
+ *This creates a new account.*
 
 #### Args:
  - **key** (str):  The account's name. This should be unique.
@@ -101,12 +101,12 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 ```
 
 
- > Create A communication Channel. A Channel serves as a central hub
- > for distributing Msgs to groups of people without specifying the
- > receivers explicitly. Instead accounts may 'connect' to the channel
- > and follow the flow of messages. By default the channel allows
- > access to all old messages, but this can be turned off with the
- > keep_log switch.
+ *Create A communication Channel. A Channel serves as a central hub*
+ *for distributing Msgs to groups of people without specifying the*
+ *receivers explicitly. Instead accounts may 'connect' to the channel*
+ *and follow the flow of messages. By default the channel allows*
+ *access to all old messages, but this can be turned off with the*
+ *keep_log switch.*
 
 #### Args:
  - **key** (str):  This must be unique.
@@ -132,7 +132,7 @@ create_account(key, email, password, typeclass=None, is_superuser=False, \
 ```
 
 
- > This creates a new account.
+ *This creates a new account.*
 
 #### Args:
  - **key** (str):  The account's name. This should be unique.
@@ -167,12 +167,12 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 ```
 
 
- > Create A communication Channel. A Channel serves as a central hub
- > for distributing Msgs to groups of people without specifying the
- > receivers explicitly. Instead accounts may 'connect' to the channel
- > and follow the flow of messages. By default the channel allows
- > access to all old messages, but this can be turned off with the
- > keep_log switch.
+ *Create A communication Channel. A Channel serves as a central hub*
+ *for distributing Msgs to groups of people without specifying the*
+ *receivers explicitly. Instead accounts may 'connect' to the channel*
+ *and follow the flow of messages. By default the channel allows*
+ *access to all old messages, but this can be turned off with the*
+ *keep_log switch.*
 
 #### Args:
  - **key** (str):  This must be unique.
@@ -198,11 +198,11 @@ create_help_entry(key, entrytext, category="General", locks=None, \
 ```
 
 
- > Create a static help entry in the help database. Note that Command
- > help entries are dynamic and directly taken from the __doc__
- > entries of the command. The database-stored help entries are
- > intended for more general help on the game, more extensive info,
- > in-game setting information and so on.
+ *Create a static help entry in the help database. Note that Command*
+ *help entries are dynamic and directly taken from the __doc__*
+ *entries of the command. The database-stored help entries are*
+ *intended for more general help on the game, more extensive info,*
+ *in-game setting information and so on.*
 
 #### Args:
  - **key** (str):  The name of the help entry.
@@ -224,8 +224,8 @@ create_message(senderobj, message, channels=None, receivers=None, \
 ```
 
 
- > Create a new communication Msg. Msgs represent a unit of
- > database-persistent communication between entites.
+ *Create a new communication Msg. Msgs represent a unit of*
+ *database-persistent communication between entites.*
 
 #### Args:
  - **senderobj** (Object or Account):  The entity sending the Msg.
@@ -258,7 +258,7 @@ create_object(typeclass=None, key=None, location=None, home=None, \
 ```
 
 
- > Create a new in-game object.
+ *Create a new in-game object.*
 
 #### Kwargs:
  - **typeclass** (class or str):  Class or python path to a typeclass.
@@ -301,11 +301,11 @@ create_script(typeclass=None, key=None, obj=None, account=None, \
 ```
 
 
- > Create a new script. All scripts are a combination of a database
- > object that communicates with the database, and an typeclass that
- > 'decorates' the database object into being different types of
- > scripts.  It's behaviour is similar to the game objects except
- > scripts has a time component and are more limited in scope.
+ *Create a new script. All scripts are a combination of a database*
+ *object that communicates with the database, and an typeclass that*
+ *'decorates' the database object into being different types of*
+ *scripts.  It's behaviour is similar to the game objects except*
+ *scripts has a time component and are more limited in scope.*
 
 #### Kwargs:
  - **typeclass** (class or str):  Class or python path to a typeclass.
@@ -333,8 +333,8 @@ create_script(typeclass=None, key=None, obj=None, account=None, \
  - **attributes** (list):  List if tuples (key, value) or (key, value, category)
   (key, value, lockstring) or (key, value, lockstring, default_access).
 
- > See evennia.scripts.manager for methods to manipulate existing
- > scripts in the database.
+ *See evennia.scripts.manager for methods to manipulate existing*
+ *scripts in the database.*
 
 
 ### create_help_entry
@@ -346,11 +346,11 @@ create_help_entry(key, entrytext, category="General", locks=None, \
 ```
 
 
- > Create a static help entry in the help database. Note that Command
- > help entries are dynamic and directly taken from the __doc__
- > entries of the command. The database-stored help entries are
- > intended for more general help on the game, more extensive info,
- > in-game setting information and so on.
+ *Create a static help entry in the help database. Note that Command*
+ *help entries are dynamic and directly taken from the __doc__*
+ *entries of the command. The database-stored help entries are*
+ *intended for more general help on the game, more extensive info,*
+ *in-game setting information and so on.*
 
 #### Args:
  - **key** (str):  The name of the help entry.
@@ -372,8 +372,8 @@ create_message(senderobj, message, channels=None, receivers=None, \
 ```
 
 
- > Create a new communication Msg. Msgs represent a unit of
- > database-persistent communication between entites.
+ *Create a new communication Msg. Msgs represent a unit of*
+ *database-persistent communication between entites.*
 
 #### Args:
  - **senderobj** (Object or Account):  The entity sending the Msg.
@@ -406,7 +406,7 @@ create_object(typeclass=None, key=None, location=None, home=None, \
 ```
 
 
- > Create a new in-game object.
+ *Create a new in-game object.*
 
 #### Kwargs:
  - **typeclass** (class or str):  Class or python path to a typeclass.
@@ -449,11 +449,11 @@ create_script(typeclass=None, key=None, obj=None, account=None, \
 ```
 
 
- > Create a new script. All scripts are a combination of a database
- > object that communicates with the database, and an typeclass that
- > 'decorates' the database object into being different types of
- > scripts.  It's behaviour is similar to the game objects except
- > scripts has a time component and are more limited in scope.
+ *Create a new script. All scripts are a combination of a database*
+ *object that communicates with the database, and an typeclass that*
+ *'decorates' the database object into being different types of*
+ *scripts.  It's behaviour is similar to the game objects except*
+ *scripts has a time component and are more limited in scope.*
 
 #### Kwargs:
  - **typeclass** (class or str):  Class or python path to a typeclass.
@@ -481,8 +481,8 @@ create_script(typeclass=None, key=None, obj=None, account=None, \
  - **attributes** (list):  List if tuples (key, value) or (key, value, category)
   (key, value, lockstring) or (key, value, lockstring, default_access).
 
- > See evennia.scripts.manager for methods to manipulate existing
- > scripts in the database.
+ *See evennia.scripts.manager for methods to manipulate existing*
+ *scripts in the database.*
 
 
 

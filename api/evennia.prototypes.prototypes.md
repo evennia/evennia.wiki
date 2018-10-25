@@ -64,7 +64,7 @@ check_permission(prototype_key, action, default=True)
 ```
 
 
- > Helper function to check access to actions on given prototype.
+ *Helper function to check access to actions on given prototype.*
 
 #### Args:
  - **prototype_key** (str):  The prototype to affect.
@@ -83,7 +83,7 @@ save_prototype(**kwargs)
 ```
 
 
- > Create/Store a prototype persistently.
+ *Create/Store a prototype persistently.*
 
 #### Kwargs:
  - **prototype_key** (str):  This is required for any storage.
@@ -108,7 +108,7 @@ delete_prototype(prototype_key, caller=None)
 ```
 
 
- > Delete a stored prototype
+ *Delete a stored prototype*
 
 #### Args:
  - **key** (str):  The persistent prototype to delete.
@@ -128,7 +128,7 @@ format_available_protfuncs()
 ```
 
 
- > Get all protfuncs in a pretty-formatted form.
+ *Get all protfuncs in a pretty-formatted form.*
 
 #### Args:
  - **clr** (str, optional):  What coloration tag to use.
@@ -142,7 +142,7 @@ homogenize_prototype(prototype, custom_keys=None)
 ```
 
 
- > Homogenize the more free-form prototype supported pre Evennia 0.7 into the stricter form.
+ *Homogenize the more free-form prototype supported pre Evennia 0.7 into the stricter form.*
 
 
 #### Args:
@@ -163,7 +163,7 @@ init_spawn_value(value, validator=None)
 ```
 
 
- > Analyze the prototype value and produce a value useful at the point of spawning.
+ *Analyze the prototype value and produce a value useful at the point of spawning.*
 
 #### Args:
  - **value** (any):  This can be:
@@ -186,7 +186,7 @@ list_prototypes(caller, key=None, tags=None, show_non_use=False, \
 ```
 
 
- > Collate a list of found prototypes based on search criteria and access.
+ *Collate a list of found prototypes based on search criteria and access.*
 
 #### Args:
  - **caller** (Account or Object):  The object requesting the list.
@@ -208,10 +208,10 @@ protfunc_parser(value, available_functions=None, testing=False, \
 ```
 
 
- > Parse a prototype value string for a protfunc and process it.
+ *Parse a prototype value string for a protfunc and process it.*
 
- > Available protfuncs are specified as callables in one of the modules of
- > `settings.PROTFUNC_MODULES`, or specified on the command line.
+ *Available protfuncs are specified as callables in one of the modules of*
+ *`settings.PROTFUNC_MODULES`, or specified on the command line.*
 
 #### Args:
  - **value** (any):  The value to test for a parseable protfunc. Only strings will be parsed for
@@ -247,7 +247,7 @@ prototype_to_str(prototype)
 ```
 
 
- > Format a prototype to a nice string representation.
+ *Format a prototype to a nice string representation.*
 
 #### Args:
  - **prototype** (dict):  The prototype.
@@ -261,7 +261,7 @@ save_prototype(**kwargs)
 ```
 
 
- > Create/Store a prototype persistently.
+ *Create/Store a prototype persistently.*
 
 #### Kwargs:
  - **prototype_key** (str):  This is required for any storage.
@@ -286,7 +286,7 @@ search_objects_with_prototype(prototype_key)
 ```
 
 
- > Retrieve all object instances created by a given prototype.
+ *Retrieve all object instances created by a given prototype.*
 
 #### Args:
  - **prototype_key** (str):  The exact (and unique) prototype identifier to query for.
@@ -303,7 +303,7 @@ search_prototype(key=None, tags=None)
 ```
 
 
- > Find prototypes based on key and/or tags, or all prototypes.
+ *Find prototypes based on key and/or tags, or all prototypes.*
 
 #### Kwargs:
  - **key** (str):  An exact or partial key to query for.
@@ -311,7 +311,7 @@ search_prototype(key=None, tags=None)
   will always be applied with the 'db_protototype'
   tag category.
 
- > Return:
+ *Return:*
  - **matches** (list):  All found prototype dicts. If no keys
   or tags are given, all available prototypes will be returned.
 
@@ -331,7 +331,7 @@ validate_prototype(prototype, protkey=None, protparents=None, \
 ```
 
 
- > Run validation on a prototype, checking for inifinite regress.
+ *Run validation on a prototype, checking for inifinite regress.*
 
 #### Args:
  - **prototype** (dict):  Prototype to validate.
@@ -359,7 +359,7 @@ value_to_obj(value, force=True)
 ```
 
 
- > Always convert value(s) to Object, or None
+ *Always convert value(s) to Object, or None*
 
 
 ### value_to_obj_or_any
@@ -370,7 +370,7 @@ value_to_obj_or_any(value)
 ```
 
 
- > Convert value(s) to Object if possible, otherwise keep original value
+ *Convert value(s) to Object if possible, otherwise keep original value*
 
 
 
@@ -380,20 +380,20 @@ value_to_obj_or_any(value)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L131)]
 
 
- > This stores a single prototype, in an Attribute `prototype`.
+ *This stores a single prototype, in an Attribute `prototype`.*
 
 
 #### DbPrototype.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### DbPrototype.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### DbPrototype.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -405,24 +405,24 @@ value_to_obj_or_any(value)
 
 #### DbPrototype.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### DbPrototype.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### DbPrototype.desc
  
- > A wrapper for getting database field `db_desc`.
+ *A wrapper for getting database field `db_desc`.*
 
 #### DbPrototype.interval
  
- > A wrapper for getting database field `db_interval`.
+ *A wrapper for getting database field `db_interval`.*
 
 #### DbPrototype.is_active
  
- > A wrapper for getting database field `db_is_active`.
+ *A wrapper for getting database field `db_is_active`.*
 
 #### DbPrototype.key
  
@@ -430,7 +430,7 @@ value_to_obj_or_any(value)
 
 #### DbPrototype.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### DbPrototype.name
  
@@ -438,26 +438,26 @@ value_to_obj_or_any(value)
 
 #### DbPrototype.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### DbPrototype.obj
  
- > Property wrapper that homogenizes access to either the
- > db_account or db_obj field, using the same object property
- > name.
+ *Property wrapper that homogenizes access to either the*
+ *db_account or db_obj field, using the same object property*
+ *name.*
 
 #### DbPrototype.object
  
- > Property wrapper that homogenizes access to either the
- > db_account or db_obj field, using the same object property
- > name.
+ *Property wrapper that homogenizes access to either the*
+ *db_account or db_obj field, using the same object property*
+ *name.*
 
 #### DbPrototype.persistent
  
- > A wrapper for getting database field `db_persistent`.
+ *A wrapper for getting database field `db_persistent`.*
 
 #### DbPrototype.pk
  
@@ -465,19 +465,19 @@ value_to_obj_or_any(value)
 
 #### DbPrototype.prototype
  
- > Make sure to decouple from db!
+ *Make sure to decouple from db!*
 
 #### DbPrototype.repeats
  
- > A wrapper for getting database field `db_repeats`.
+ *A wrapper for getting database field `db_repeats`.*
 
 #### DbPrototype.start_delay
  
- > A wrapper for getting database field `db_start_delay`.
+ *A wrapper for getting database field `db_start_delay`.*
 
 #### DbPrototype.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### DbPrototype.`__init__`
@@ -488,10 +488,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -554,7 +554,7 @@ at_script_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L43)]
 
 
- > Raised on prototype validation errors
+ *Raised on prototype validation errors*
 
 
 

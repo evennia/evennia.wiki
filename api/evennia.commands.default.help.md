@@ -48,15 +48,15 @@ creation of other help topics such as RP help or game-world aides.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L28)]
 
 
- > View help or a list of topics
+ *View help or a list of topics*
 
- > Usage:
+ *Usage:*
   help <topic or command>
   help list
   help all
 
- > This will search for help on commands and other
- > topics related to the game.
+ *This will search for help on commands and other*
+ *topics related to the game.*
 
 
 
@@ -68,9 +68,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -84,11 +84,11 @@ check_show_help(self, cmd, caller)
 ```
 
 
- > Helper method. If this return True, the given cmd
- > auto-help will be viewable in the help listing.
- > Override this to easily select what is shown to
- > the account. Note that only commands available
- > in the caller's merged cmdset are available.
+ *Helper method. If this return True, the given cmd*
+ *auto-help will be viewable in the help listing.*
+ *Override this to easily select what is shown to*
+ *the account. Note that only commands available*
+ *in the caller's merged cmdset are available.*
 
 #### Args:
  - **cmd** (Command):  Command class from the merged cmdset
@@ -103,7 +103,7 @@ func(self)
 ```
 
 
- > Run the dynamic help entry creator.
+ *Run the dynamic help entry creator.*
 
 ### CmdHelp.msg_help
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L60)]
@@ -113,9 +113,9 @@ msg_help(self, text)
 ```
 
 
- > messages text to the caller, adding an extra oob argument to indicate
- > that this is a help command result and could be rendered in a separate
- > help window
+ *messages text to the caller, adding an extra oob argument to indicate*
+ *that this is a help command result and could be rendered in a separate*
+ *help window*
 
 ### CmdHelp.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L175)]
@@ -125,7 +125,7 @@ parse(self)
 ```
 
 
- > input is a string containing the command or topic to match.
+ *input is a string containing the command or topic to match.*
 
 ### CmdHelp.should_list_cmd
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L151)]
@@ -135,22 +135,22 @@ should_list_cmd(self, cmd, caller)
 ```
 
 
- > Should the specified command appear in the help table?
+ *Should the specified command appear in the help table?*
 
- > This method only checks whether a specified command should
- > appear in the table of topics/commands.  The command can be
- > used by the caller (see the 'check_show_help' method) and
- > the command will still be available, for instance, if a
- > character type 'help name of the command'.  However, if
- > you return False, the specified command will not appear in
- > the table.  This is sometimes useful to "hide" commands in
- > the table, but still access them through the help system.
+ *This method only checks whether a specified command should*
+ *appear in the table of topics/commands.  The command can be*
+ *used by the caller (see the 'check_show_help' method) and*
+ *the command will still be available, for instance, if a*
+ *character type 'help name of the command'.  However, if*
+ *you return False, the specified command will not appear in*
+ *the table.  This is sometimes useful to "hide" commands in*
+ *the table, but still access them through the help system.*
 
 #### Args:
  - **cmd**:  the command to be tested.
  - **caller**:  the caller of the help system.
 
- > Return:
+ *Return:*
  - **True**:  the command should appear in the table.
  - **False**:  the command shouldn't appear in the table.
 
@@ -162,12 +162,12 @@ should_list_cmd(self, cmd, caller)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L293)]
 
 
- > Edit the help database.
+ *Edit the help database.*
 
- > Usage:
+ *Usage:*
   @help[/switches] <topic>[[;alias;alias][,category[,locks]] [= <text>]
 
- > Switches:
+ *Switches:*
   edit - open a line editor to edit the topic's help text.
   replace - overwrite existing help topic.
   append - add text to the end of existing topic with a newline between.
@@ -180,10 +180,10 @@ should_list_cmd(self, cmd, caller)
   @sethelp/replace pickpocketing, ,attr(is_thief) = This steals ...
   @sethelp/edit thievery
 
- > This command manipulates the help database. A help entry can be created,
- > appended/merged to and deleted. If you don't assign a category, the
- > "General" category will be used. If no lockstring is specified, default
- > is to let everyone read the help file.
+ *This command manipulates the help database. A help entry can be created,*
+ *appended/merged to and deleted. If you don't assign a category, the*
+ *"General" category will be used. If no lockstring is specified, default*
+ *is to let everyone read the help file.*
 
 
 
@@ -195,9 +195,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -211,7 +211,7 @@ func(self)
 ```
 
 
- > Implement the function
+ *Implement the function*
 
 
 

@@ -59,17 +59,17 @@ does this for you.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L38)]
 
 
- > {channelkey} channel
+ *{channelkey} channel*
 
- > {channeldesc}
+ *{channeldesc}*
 
- > Usage:
+ *Usage:*
   {lower_channelkey}  <message>
   {lower_channelkey}/history [start]
   {lower_channelkey} off - mutes the channel
   {lower_channelkey} on  - unmutes the channel
 
- > Switch:
+ *Switch:*
  - **history**:  View 20 previous messages, either from the end or
   from <start> number of messages from the end.
 
@@ -88,9 +88,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -104,8 +104,8 @@ func(self)
 ```
 
 
- > Create a new message and send it to channel, using
- > the already formatted input.
+ *Create a new message and send it to channel, using*
+ *the already formatted input.*
 
 ### ChannelCommand.get_extra_info
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L145)]
@@ -115,7 +115,7 @@ get_extra_info(self, caller, **kwargs)
 ```
 
 
- > Let users know that this command is for communicating on a channel.
+ *Let users know that this command is for communicating on a channel.*
 
 #### Args:
  - **caller** (TypedObject):  A Character or Account who has entered an ambiguous command.
@@ -131,7 +131,7 @@ parse(self)
 ```
 
 
- > Simple parser
+ *Simple parser*
 
 
 
@@ -141,13 +141,13 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L158)]
 
 
- > The ChannelHandler manages all active in-game channels and
- > dynamically creates channel commands for users so that they can
- > just give the channel's key or alias to write to it. Whenever a
- > new channel is created in the database, the update() method on
- > this handler must be called to sync it with the database (this is
- > done automatically if creating the channel with
- > evennia.create_channel())
+ *The ChannelHandler manages all active in-game channels and*
+ *dynamically creates channel commands for users so that they can*
+ *just give the channel's key or alias to write to it. Whenever a*
+ *new channel is created in the database, the update() method on*
+ *this handler must be called to sync it with the database (this is*
+ *done automatically if creating the channel with*
+ *evennia.create_channel())*
 
 
 
@@ -159,7 +159,7 @@ __init__(self)
 ```
 
 
- > Initializes the channel handler's internal state.
+ *Initializes the channel handler's internal state.*
 
 
 
@@ -173,8 +173,8 @@ add(self, channel)
 ```
 
 
- > Add an individual channel to the handler. This is called
- > whenever a new channel is created.
+ *Add an individual channel to the handler. This is called*
+ *whenever a new channel is created.*
 
 #### Args:
  - **channel** (Channel):  The channel to add.
@@ -193,8 +193,8 @@ add(self, channel)
 ```
 
 
- > Add an individual channel to the handler. This is called
- > whenever a new channel is created.
+ *Add an individual channel to the handler. This is called*
+ *whenever a new channel is created.*
 
 #### Args:
  - **channel** (Channel):  The channel to add.
@@ -213,7 +213,7 @@ clear(self)
 ```
 
 
- > Reset the cache storage.
+ *Reset the cache storage.*
 
 ### ChannelHandler.get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L260)]
@@ -223,11 +223,11 @@ get(self, channelname=None)
 ```
 
 
- > Get a channel from the handler, or all channels
+ *Get a channel from the handler, or all channels*
 
 #### Args:
  - **channelame** (str, optional):  Channel key, case insensitive.
- > Returns
+ *Returns*
  - **channels** (list):  The matching channels in a list, or all
   channels in the handler.
 
@@ -239,8 +239,8 @@ get_cmdset(self, source_object)
 ```
 
 
- > Retrieve cmdset for channels this source_object has
- > access to send to.
+ *Retrieve cmdset for channels this source_object has*
+ *access to send to.*
 
 #### Args:
  - **source_object** (Object):  An object subscribing to one
@@ -258,7 +258,7 @@ remove(self, channel)
 ```
 
 
- > Remove channel from channelhandler. This will also delete it.
+ *Remove channel from channelhandler. This will also delete it.*
 
 #### Args:
  - **channel** (Channel):  Channel to remove/delete.
@@ -271,8 +271,8 @@ update(self)
 ```
 
 
- > Updates the handler completely, including removing old removed
- > Channel objects. This must be called after deleting a Channel.
+ *Updates the handler completely, including removing old removed*
+ *Channel objects. This must be called after deleting a Channel.*
 
 
 

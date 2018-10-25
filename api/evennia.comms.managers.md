@@ -46,8 +46,8 @@ dbref(inp, reqhash=True)
 ```
 
 
- > Valid forms of dbref (database reference number) are either a
- > string '#N' or an integer N.
+ *Valid forms of dbref (database reference number) are either a*
+ *string '#N' or an integer N.*
 
 #### Args:
  - **inp** (int or str):  A possible dbref to check syntactically.
@@ -66,8 +66,8 @@ identify_object(inp)
 ```
 
 
- > Helper function. Identifies if an object is an account or an object;
- > return its database model
+ *Helper function. Identifies if an object is an account or an object;*
+ *return its database model*
 
 #### Args:
  - **inp** (any):  Entity to be idtified.
@@ -86,8 +86,8 @@ to_object(inp, objtype="account")
 ```
 
 
- > Locates the object related to the given accountname or channel key.
- > If input was already the correct object, return it.
+ *Locates the object related to the given accountname or channel key.*
+ *If input was already the correct object, return it.*
 
 #### Args:
  - **inp** (any):  The input object/string
@@ -104,16 +104,16 @@ to_object(inp, objtype="account")
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L321)]
 
 
- > This ChannelManager implements methods for searching and
- > manipulating Channels directly from the database.
+ *This ChannelManager implements methods for searching and*
+ *manipulating Channels directly from the database.*
 
- > These methods will all return database objects (or QuerySets)
- > directly.
+ *These methods will all return database objects (or QuerySets)*
+ *directly.*
 
- > A Channel is an in-game venue for communication. It's essentially
- > representation of a re-sender: Users sends Messages to the
- > Channel, and the Channel re-sends those messages to all users
- > subscribed to the Channel.
+ *A Channel is an in-game venue for communication. It's essentially*
+ *representation of a re-sender: Users sends Messages to the*
+ *Channel, and the Channel re-sends those messages to all users*
+ *subscribed to the Channel.*
 
 
 #### ChannelDBManager.db
@@ -143,7 +143,7 @@ search_channel(self, ostring, exact=True)
 ```
 
 
- > Search the channel database for a particular channel.
+ *Search the channel database for a particular channel.*
 
 #### Args:
  - **ostring** (str):  The key or database id of the channel.
@@ -158,7 +158,7 @@ get_all_channels(self)
 ```
 
 
- > Get all channels.
+ *Get all channels.*
 
 #### Returns:
  - **channels** (list):  All channels in game.
@@ -171,8 +171,8 @@ get_channel(self, channelkey)
 ```
 
 
- > Return the channel object if given its key.
- > Also searches its aliases.
+ *Return the channel object if given its key.*
+ *Also searches its aliases.*
 
 #### Args:
  - **channelkey** (str):  Channel key to search for.
@@ -188,7 +188,7 @@ get_subscriptions(self, subscriber)
 ```
 
 
- > Return all channels a given entity is subscribed to.
+ *Return all channels a given entity is subscribed to.*
 
 #### Args:
  - **subscriber** (Object or Account):  The one subscribing.
@@ -204,7 +204,7 @@ search_channel(self, ostring, exact=True)
 ```
 
 
- > Search the channel database for a particular channel.
+ *Search the channel database for a particular channel.*
 
 #### Args:
  - **ostring** (str):  The key or database id of the channel.
@@ -219,7 +219,7 @@ search_channel(self, ostring, exact=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L416)]
 
 
- > Wrapper to group the typeclass manager to a consistent name.
+ *Wrapper to group the typeclass manager to a consistent name.*
 
 
 #### ChannelManager.db
@@ -249,7 +249,7 @@ search_channel(self, ostring, exact=True)
 ```
 
 
- > Search the channel database for a particular channel.
+ *Search the channel database for a particular channel.*
 
 #### Args:
  - **ostring** (str):  The key or database id of the channel.
@@ -264,7 +264,7 @@ get_all_channels(self)
 ```
 
 
- > Get all channels.
+ *Get all channels.*
 
 #### Returns:
  - **channels** (list):  All channels in game.
@@ -277,8 +277,8 @@ get_channel(self, channelkey)
 ```
 
 
- > Return the channel object if given its key.
- > Also searches its aliases.
+ *Return the channel object if given its key.*
+ *Also searches its aliases.*
 
 #### Args:
  - **channelkey** (str):  Channel key to search for.
@@ -294,7 +294,7 @@ get_subscriptions(self, subscriber)
 ```
 
 
- > Return all channels a given entity is subscribed to.
+ *Return all channels a given entity is subscribed to.*
 
 #### Args:
  - **subscriber** (Object or Account):  The one subscribing.
@@ -310,7 +310,7 @@ search_channel(self, ostring, exact=True)
 ```
 
 
- > Search the channel database for a particular channel.
+ *Search the channel database for a particular channel.*
 
 #### Args:
  - **ostring** (str):  The key or database id of the channel.
@@ -325,7 +325,7 @@ search_channel(self, ostring, exact=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L21)]
 
 
- > Raised by comm system, to allow feedback to player when caught.
+ *Raised by comm system, to allow feedback to player when caught.*
 
 
 
@@ -341,16 +341,16 @@ search_channel(self, ostring, exact=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L137)]
 
 
- > This MsgManager implements methods for searching and manipulating
- > Messages directly from the database.
+ *This MsgManager implements methods for searching and manipulating*
+ *Messages directly from the database.*
 
- > These methods will all return database objects (or QuerySets)
- > directly.
+ *These methods will all return database objects (or QuerySets)*
+ *directly.*
 
- > A Message represents one unit of communication, be it over a
- > Channel or via some form of in-game mail system. Like an e-mail,
- > it always has a sender and can have any number of receivers (some
- > of which may be Channels).
+ *A Message represents one unit of communication, be it over a*
+ *Channel or via some form of in-game mail system. Like an e-mail,*
+ *it always has a sender and can have any number of receivers (some*
+ *of which may be Channels).*
 
 
 #### MsgManager.db
@@ -380,7 +380,7 @@ get_message_by_id(self, idnum)
 ```
 
 
- > Retrieve message by its id.
+ *Retrieve message by its id.*
 
 #### Args:
  - **idnum** (int or str):  The dbref to retrieve.
@@ -396,7 +396,7 @@ get_messages_by_channel(self, channel)
 ```
 
 
- > Get all persistent messages sent to one channel.
+ *Get all persistent messages sent to one channel.*
 
 #### Args:
  - **channel** (Channel):  The channel to find messages for.
@@ -412,7 +412,7 @@ get_messages_by_receiver(self, recipient)
 ```
 
 
- > Get all messages sent to one given recipient.
+ *Get all messages sent to one given recipient.*
 
 #### Args:
  - **recipient** (Object, Account or Channel):  The recipient of the messages to search for.
@@ -431,8 +431,8 @@ get_messages_by_sender(self, sender, exclude_channel_messages=False)
 ```
 
 
- > Get all messages sent by one entity - this could be either a
- > account or an object
+ *Get all messages sent by one entity - this could be either a*
+ *account or an object*
 
 #### Args:
  - **sender** (Account or Object):  The sender of the message.
@@ -453,7 +453,7 @@ identify_object(self, inp)
 ```
 
 
- > Wrapper to identify_object if accessing via the manager directly.
+ *Wrapper to identify_object if accessing via the manager directly.*
 
 #### Args:
  - **inp** (any):  Entity to be idtified.
@@ -472,8 +472,8 @@ search_message(self, sender=None, receiver=None, freetext=None, \
 ```
 
 
- > Search the message database for particular messages. At least
- > one of the arguments must be given to do a search.
+ *Search the message database for particular messages. At least*
+ *one of the arguments must be given to do a search.*
 
 #### Args:
  - **sender** (Object or Account, optional):  Get messages sent by a particular account or object
@@ -498,8 +498,8 @@ search_message(self, sender=None, receiver=None, freetext=None, \
 ```
 
 
- > Search the message database for particular messages. At least
- > one of the arguments must be given to do a search.
+ *Search the message database for particular messages. At least*
+ *one of the arguments must be given to do a search.*
 
 #### Args:
  - **sender** (Object or Account, optional):  Get messages sent by a particular account or object

@@ -44,29 +44,29 @@ Custom manager for Objects.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L24)]
 
 
- > This ObjectManager implements methods for searching
- > and manipulating Objects directly from the database.
+ *This ObjectManager implements methods for searching*
+ *and manipulating Objects directly from the database.*
 
- > Evennia-specific search methods (will return Typeclasses or
- > lists of Typeclasses, whereas Django-general methods will return
- > Querysets or database objects).
+ *Evennia-specific search methods (will return Typeclasses or*
+ *lists of Typeclasses, whereas Django-general methods will return*
+ *Querysets or database objects).*
 
- > dbref (converter)
- > get_id (alias: dbref_search)
- > get_dbref_range
- > object_totals
- > typeclass_search
- > get_object_with_account
- > get_objs_with_key_and_typeclass
- > get_objs_with_attr
- > get_objs_with_attr_match
- > get_objs_with_db_property
- > get_objs_with_db_property_match
- > get_objs_with_key_or_alias
- > get_contents
- > object_search (interface to many of the above methods,
+ *dbref (converter)*
+ *get_id (alias: dbref_search)*
+ *get_dbref_range*
+ *object_totals*
+ *typeclass_search*
+ *get_object_with_account*
+ *get_objs_with_key_and_typeclass*
+ *get_objs_with_attr*
+ *get_objs_with_attr_match*
+ *get_objs_with_db_property*
+ *get_objs_with_db_property_match*
+ *get_objs_with_key_or_alias*
+ *get_contents*
+ *object_search (interface to many of the above methods,*
   equivalent to evennia.search_object)
- > copy_object
+ *copy_object*
 
 
 #### ObjectDBManager.db
@@ -96,8 +96,8 @@ clear_all_sessids(self)
 ```
 
 
- > Clear the db_sessid field of all objects having also the
- > db_account field set.
+ *Clear the db_sessid field of all objects having also the*
+ *db_account field set.*
 
 ### ObjectDBManager.copy_object
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L433)]
@@ -109,9 +109,9 @@ copy_object(self, original_object, new_key=None, new_location=None, \
 ```
 
 
- > Create and return a new object as a copy of the original object. All
- > will be identical to the original except for the arguments given
- > specifically to this method. Object contents will not be copied.
+ *Create and return a new object as a copy of the original object. All*
+ *will be identical to the original except for the arguments given*
+ *specifically to this method. Object contents will not be copied.*
 
 #### Args:
  - **original_object** (Object):  The object to make a copy from.
@@ -136,7 +136,7 @@ get_contents(self, location, excludeobj=None)
 ```
 
 
- > Get all objects that has a location set to this one.
+ *Get all objects that has a location set to this one.*
 
 #### Args:
  - **location** (Object):  Where to get contents from.
@@ -154,7 +154,7 @@ get_object_with_account(self, ostring, exact=True, candidates=None)
 ```
 
 
- > Search for an object based on its account's name or dbref.
+ *Search for an object based on its account's name or dbref.*
 
 #### Args:
  - **ostring** (str or int):  Search criterion or dbref. Searching
@@ -165,7 +165,7 @@ get_object_with_account(self, ostring, exact=True, candidates=None)
  - **candidates** (list, optional):  Only search among this list of possible
   object candidates.
 
- > Return:
+ *Return:*
  - **match** (Object or list):  One or more matching results.
 
 ### ObjectDBManager.get_objs_with_attr
@@ -176,7 +176,7 @@ get_objs_with_attr(self, attribute_name, candidates=None)
 ```
 
 
- > Get objects based on having a certain Attribute defined.
+ *Get objects based on having a certain Attribute defined.*
 
 #### Args:
  - **attribute_name** (str):  Attribute name to search for.
@@ -194,7 +194,7 @@ get_objs_with_attr_value(self, attribute_name, attribute_value, \
 ```
 
 
- > Get all objects having the given attrname set to the given value.
+ *Get all objects having the given attrname set to the given value.*
 
 #### Args:
  - **attribute_name** (str):  Attribute key to search for.
@@ -218,7 +218,7 @@ get_objs_with_db_property(self, property_name, candidates=None)
 ```
 
 
- > Get all objects having a given db field property.
+ *Get all objects having a given db field property.*
 
 #### Args:
  - **property_name** (str):  The name of the field to match for.
@@ -236,7 +236,7 @@ get_objs_with_db_property_value(self, property_name, property_value, \
 ```
 
 
- > Get objects with a specific field name and value.
+ *Get objects with a specific field name and value.*
 
 #### Args:
  - **property_name** (str):  Field name to search for.
@@ -253,7 +253,7 @@ get_objs_with_key_and_typeclass(self, oname, otypeclass_path, \
 ```
 
 
- > Returns objects based on simultaneous key and typeclass match.
+ *Returns objects based on simultaneous key and typeclass match.*
 
 #### Args:
  - **oname** (str):  Object key to search for
@@ -292,9 +292,9 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
 ```
 
 
- > Search as an object globally or in a list of candidates and
- > return results. The result is always an Object. Always returns
- > a list.
+ *Search as an object globally or in a list of candidates and*
+ *return results. The result is always an Object. Always returns*
+ *a list.*
 
 #### Args:
  - **searchdata** (str or Object):  The entity to match for. This is
@@ -338,9 +338,9 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
 ```
 
 
- > Search as an object globally or in a list of candidates and
- > return results. The result is always an Object. Always returns
- > a list.
+ *Search as an object globally or in a list of candidates and*
+ *return results. The result is always an Object. Always returns*
+ *a list.*
 
 #### Args:
  - **searchdata** (str or Object):  The entity to match for. This is
@@ -384,9 +384,9 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
 ```
 
 
- > Search as an object globally or in a list of candidates and
- > return results. The result is always an Object. Always returns
- > a list.
+ *Search as an object globally or in a list of candidates and*
+ *return results. The result is always an Object. Always returns*
+ *a list.*
 
 #### Args:
  - **searchdata** (str or Object):  The entity to match for. This is
@@ -459,8 +459,8 @@ clear_all_sessids(self)
 ```
 
 
- > Clear the db_sessid field of all objects having also the
- > db_account field set.
+ *Clear the db_sessid field of all objects having also the*
+ *db_account field set.*
 
 ### ObjectManager.copy_object
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L433)]
@@ -472,9 +472,9 @@ copy_object(self, original_object, new_key=None, new_location=None, \
 ```
 
 
- > Create and return a new object as a copy of the original object. All
- > will be identical to the original except for the arguments given
- > specifically to this method. Object contents will not be copied.
+ *Create and return a new object as a copy of the original object. All*
+ *will be identical to the original except for the arguments given*
+ *specifically to this method. Object contents will not be copied.*
 
 #### Args:
  - **original_object** (Object):  The object to make a copy from.
@@ -499,7 +499,7 @@ get_contents(self, location, excludeobj=None)
 ```
 
 
- > Get all objects that has a location set to this one.
+ *Get all objects that has a location set to this one.*
 
 #### Args:
  - **location** (Object):  Where to get contents from.
@@ -517,7 +517,7 @@ get_object_with_account(self, ostring, exact=True, candidates=None)
 ```
 
 
- > Search for an object based on its account's name or dbref.
+ *Search for an object based on its account's name or dbref.*
 
 #### Args:
  - **ostring** (str or int):  Search criterion or dbref. Searching
@@ -528,7 +528,7 @@ get_object_with_account(self, ostring, exact=True, candidates=None)
  - **candidates** (list, optional):  Only search among this list of possible
   object candidates.
 
- > Return:
+ *Return:*
  - **match** (Object or list):  One or more matching results.
 
 ### ObjectManager.get_objs_with_attr
@@ -539,7 +539,7 @@ get_objs_with_attr(self, attribute_name, candidates=None)
 ```
 
 
- > Get objects based on having a certain Attribute defined.
+ *Get objects based on having a certain Attribute defined.*
 
 #### Args:
  - **attribute_name** (str):  Attribute name to search for.
@@ -557,7 +557,7 @@ get_objs_with_attr_value(self, attribute_name, attribute_value, \
 ```
 
 
- > Get all objects having the given attrname set to the given value.
+ *Get all objects having the given attrname set to the given value.*
 
 #### Args:
  - **attribute_name** (str):  Attribute key to search for.
@@ -581,7 +581,7 @@ get_objs_with_db_property(self, property_name, candidates=None)
 ```
 
 
- > Get all objects having a given db field property.
+ *Get all objects having a given db field property.*
 
 #### Args:
  - **property_name** (str):  The name of the field to match for.
@@ -599,7 +599,7 @@ get_objs_with_db_property_value(self, property_name, property_value, \
 ```
 
 
- > Get objects with a specific field name and value.
+ *Get objects with a specific field name and value.*
 
 #### Args:
  - **property_name** (str):  Field name to search for.
@@ -616,7 +616,7 @@ get_objs_with_key_and_typeclass(self, oname, otypeclass_path, \
 ```
 
 
- > Returns objects based on simultaneous key and typeclass match.
+ *Returns objects based on simultaneous key and typeclass match.*
 
 #### Args:
  - **oname** (str):  Object key to search for
@@ -655,9 +655,9 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
 ```
 
 
- > Search as an object globally or in a list of candidates and
- > return results. The result is always an Object. Always returns
- > a list.
+ *Search as an object globally or in a list of candidates and*
+ *return results. The result is always an Object. Always returns*
+ *a list.*
 
 #### Args:
  - **searchdata** (str or Object):  The entity to match for. This is
@@ -701,9 +701,9 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
 ```
 
 
- > Search as an object globally or in a list of candidates and
- > return results. The result is always an Object. Always returns
- > a list.
+ *Search as an object globally or in a list of candidates and*
+ *return results. The result is always an Object. Always returns*
+ *a list.*
 
 #### Args:
  - **searchdata** (str or Object):  The entity to match for. This is
@@ -747,9 +747,9 @@ search_object(self, searchdata, attribute_name=None, typeclass=None, \
 ```
 
 
- > Search as an object globally or in a list of candidates and
- > return results. The result is always an Object. Always returns
- > a list.
+ *Search as an object globally or in a list of candidates and*
+ *return results. The result is always an Object. Always returns*
+ *a list.*
 
 #### Args:
  - **searchdata** (str or Object):  The entity to match for. This is

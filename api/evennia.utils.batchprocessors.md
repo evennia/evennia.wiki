@@ -209,12 +209,12 @@ read_batchfile(pythonpath, file_ending=".py")
 ```
 
 
- > This reads the contents of a batch-file.  Filename is considered
- > to be a python path to a batch file relative the directory
- > specified in `settings.py`.
+ *This reads the contents of a batch-file.  Filename is considered*
+ *to be a python path to a batch file relative the directory*
+ *specified in `settings.py`.*
 
- > file_ending specify which batchfile ending should be assumed (.ev
- > or .py). The ending should not be included in the python path.
+ *file_ending specify which batchfile ending should be assumed (.ev*
+ *or .py). The ending should not be included in the python path.*
 
 #### Args:
  - **pythonpath** (str):  A dot-python path to a file.
@@ -235,7 +235,7 @@ tb_filename(tb)
 ```
 
 
- > Helper to get filename from traceback
+ *Helper to get filename from traceback*
 
 
 ### tb_iter
@@ -246,7 +246,7 @@ tb_iter(tb)
 ```
 
 
- > Traceback iterator.
+ *Traceback iterator.*
 
 
 
@@ -256,7 +256,7 @@ tb_iter(tb)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L304)]
 
 
- > This implements a batch-code processor
+ *This implements a batch-code processor*
 
 
 
@@ -272,8 +272,8 @@ code_exec(self, code, extra_environ=None, debug=False)
 ```
 
 
- > Execute a single code block, including imports and appending
- > global vars.
+ *Execute a single code block, including imports and appending*
+ *global vars.*
 
 #### Args:
  - **code** (str):  Code to run.
@@ -292,8 +292,8 @@ parse_file(self, pythonpath)
 ```
 
 
- > This parses the lines of a batchfile according to the following
- > rules:
+ *This parses the lines of a batchfile according to the following*
+ *rules:*
 
 #### Args:
  - **pythonpath** (str):  The dot-python path to the file.
@@ -323,7 +323,7 @@ parse_file(self, pythonpath)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L246)]
 
 
- > This class implements a batch-command processor.
+ *This class implements a batch-command processor.*
 
 
 
@@ -339,8 +339,8 @@ parse_file(self, pythonpath)
 ```
 
 
- > This parses the lines of a batchfile according to the following
- > rules:
+ *This parses the lines of a batchfile according to the following*
+ *rules:*
   1) # at the beginning of a line marks the end of the command before
   it. It is also a comment and any number of # can exist on
   subsequent lines (but not inside comments).

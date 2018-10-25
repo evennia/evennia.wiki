@@ -54,7 +54,7 @@
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L179)]
 
 
- > Inline Account Attributes.
+ *Inline Account Attributes.*
 
 
 #### AccountAttributeInline.media
@@ -84,7 +84,7 @@ __init__(self, parent_model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L188)]
 
 
- > This is the main creation screen for Users/accounts
+ *This is the main creation screen for Users/accounts*
 
 
 #### AccountDBAdmin.media
@@ -128,7 +128,7 @@ save_model(self, request, obj, form, change)
 ```
 
 
- > Custom save actions.
+ *Custom save actions.*
 
 #### Args:
  - **request** (Request):  Incoming request.
@@ -144,12 +144,12 @@ save_model(self, request, obj, form, change)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L18)]
 
 
- > Modify the accountdb class.
+ *Modify the accountdb class.*
 
 
 #### AccountDBChangeForm.errors
  
- > Returns an ErrorDict for the data provided for the form
+ *Returns an ErrorDict for the data provided for the form*
 
 #### AccountDBChangeForm.media
  
@@ -178,7 +178,7 @@ clean_username(self)
 ```
 
 
- > Clean the username and check its existence.
+ *Clean the username and check its existence.*
 
 
 
@@ -188,12 +188,12 @@ clean_username(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L53)]
 
 
- > Create a new AccountDB instance.
+ *Create a new AccountDB instance.*
 
 
 #### AccountDBCreationForm.errors
  
- > Returns an ErrorDict for the data provided for the form
+ *Returns an ErrorDict for the data provided for the form*
 
 #### AccountDBCreationForm.media
  
@@ -222,7 +222,7 @@ clean_username(self)
 ```
 
 
- > Cleanup username.
+ *Cleanup username.*
 
 
 
@@ -232,12 +232,12 @@ clean_username(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L85)]
 
 
- > Defines how to display Accounts
+ *Defines how to display Accounts*
 
 
 #### AccountForm.errors
  
- > Returns an ErrorDict for the data provided for the form
+ *Returns an ErrorDict for the data provided for the form*
 
 #### AccountForm.media
  
@@ -270,7 +270,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L147)]
 
 
- > Inline creation of Account
+ *Inline creation of Account*
 
 
 #### AccountInline.media
@@ -300,7 +300,7 @@ __init__(self, parent_model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L170)]
 
 
- > Inline Account Tags.
+ *Inline Account Tags.*
 
 
 #### AccountTagInline.media

@@ -42,7 +42,7 @@ This defines how Comm models are displayed in the web admin interface.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L47)]
 
 
- > Defines display for Channel objects
+ *Defines display for Channel objects*
 
 
 #### ChannelAdmin.media
@@ -86,7 +86,7 @@ save_model(self, request, obj, form, change)
 ```
 
 
- > Model-save hook.
+ *Model-save hook.*
 
 #### Args:
  - **request** (Request):  Incoming request.
@@ -102,7 +102,7 @@ subscriptions(self, obj)
 ```
 
 
- > Helper method to get subs from a channel.
+ *Helper method to get subs from a channel.*
 
 #### Args:
  - **obj** (Channel):  The channel to get subs from.
@@ -115,7 +115,7 @@ subscriptions(self, obj)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L12)]
 
 
- > Inline display of Channel Attribute - experimental
+ *Inline display of Channel Attribute - experimental*
 
 
 #### ChannelAttributeInline.media
@@ -145,7 +145,7 @@ __init__(self, parent_model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L21)]
 
 
- > Inline display of Channel Tags - experimental
+ *Inline display of Channel Tags - experimental*
 
 
 #### ChannelTagInline.media
@@ -175,7 +175,7 @@ __init__(self, parent_model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L30)]
 
 
- > Defines display for Msg objects
+ *Defines display for Msg objects*
 
 
 #### MsgAdmin.media

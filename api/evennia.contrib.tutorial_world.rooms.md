@@ -74,7 +74,7 @@ in a separate module (e.g. if they could have been re-used elsewhere.)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L580)]
 
 
- > This groups the bridge commands. We will store it on the room.
+ *This groups the bridge commands. We will store it on the room.*
 
 
 
@@ -86,7 +86,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -108,7 +108,7 @@ at_cmdset_creation(self)
 ```
 
 
- > Called at first cmdset creation
+ *Called at first cmdset creation*
 
 
 
@@ -118,8 +118,8 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L607)]
 
 
- > The bridge room implements an unsafe bridge. It also enters the player into
- > a state where they get new commands so as to try to cross the bridge.
+ *The bridge room implements an unsafe bridge. It also enters the player into*
+ *a state where they get new commands so as to try to cross the bridge.*
 
 We want this to result in the account getting a special set of
 commands related to crossing the bridge. The result is that it
@@ -142,17 +142,17 @@ the CmdLookBridge command).
 
 #### BridgeRoom.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### BridgeRoom.cmdset_storage
  
- > getter
+ *getter*
 
 #### BridgeRoom.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -166,11 +166,11 @@ Also available as the `contents` property.
 
 #### BridgeRoom.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### BridgeRoom.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -182,30 +182,30 @@ Also available as the `contents` property.
 
 #### BridgeRoom.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### BridgeRoom.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### BridgeRoom.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### BridgeRoom.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### BridgeRoom.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### BridgeRoom.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### BridgeRoom.is_connected
  
@@ -213,7 +213,7 @@ Also available as the `contents` property.
 
 #### BridgeRoom.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### BridgeRoom.key
  
@@ -221,11 +221,11 @@ Also available as the `contents` property.
 
 #### BridgeRoom.location
  
- > Get location
+ *Get location*
 
 #### BridgeRoom.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### BridgeRoom.name
  
@@ -233,10 +233,10 @@ Also available as the `contents` property.
 
 #### BridgeRoom.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### BridgeRoom.pk
  
@@ -244,11 +244,11 @@ Also available as the `contents` property.
 
 #### BridgeRoom.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### BridgeRoom.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### BridgeRoom.`__init__`
@@ -259,10 +259,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -299,7 +299,7 @@ at_object_creation(self)
 ```
 
 
- > Setups the room
+ *Setups the room*
 
 ### BridgeRoom.at_object_leave
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L685)]
@@ -309,7 +309,7 @@ at_object_leave(self, character, target_location)
 ```
 
 
- > This is triggered when the player leaves the bridge room.
+ *This is triggered when the player leaves the bridge room.*
 
 ### BridgeRoom.at_object_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L661)]
@@ -319,8 +319,8 @@ at_object_receive(self, character, source_location)
 ```
 
 
- > This hook is called by the engine whenever the player is moved
- > into this room.
+ *This hook is called by the engine whenever the player is moved*
+ *into this room.*
 
 ### BridgeRoom.return_detail
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
@@ -330,8 +330,8 @@ return_detail(self, detailkey)
 ```
 
 
- > This looks for an Attribute "obj_details" and possibly
- > returns the value of it.
+ *This looks for an Attribute "obj_details" and possibly*
+ *returns the value of it.*
 
 #### Args:
  - **detailkey** (str):  The detail being looked at. This is
@@ -345,7 +345,7 @@ set_detail(self, detailkey, description)
 ```
 
 
- > This sets a new detail, using an Attribute "details".
+ *This sets a new detail, using an Attribute "details".*
 
 #### Args:
  - **detailkey** (str):  The detail identifier to add (for
@@ -362,8 +362,8 @@ update_weather(self, *args, **kwargs)
 ```
 
 
- > This is called at irregular intervals and makes the passage
- > over the bridge a little more interesting.
+ *This is called at irregular intervals and makes the passage*
+ *over the bridge a little more interesting.*
 
 
 
@@ -373,7 +373,7 @@ update_weather(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L563)]
 
 
- > Overwritten help command while on the bridge.
+ *Overwritten help command while on the bridge.*
 
 
 
@@ -385,9 +385,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -401,7 +401,7 @@ func(self)
 ```
 
 
- > Implements the command.
+ *Implements the command.*
 
 
 
@@ -411,7 +411,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L771)]
 
 
- > Help command for the dark state.
+ *Help command for the dark state.*
 
 
 
@@ -423,9 +423,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -439,7 +439,7 @@ func(self)
 ```
 
 
- > Replace the the help command with a not-so-useful help
+ *Replace the the help command with a not-so-useful help*
 
 
 
@@ -449,11 +449,11 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L788)]
 
 
- > This is a system command. Commands with special keys are used to
- > override special sitations in the game. The CMD_NOMATCH is used
- > when the given command is not found in the current command set (it
- > replaces Evennia's default behavior or offering command
- > suggestions)
+ *This is a system command. Commands with special keys are used to*
+ *override special sitations in the game. The CMD_NOMATCH is used*
+ *when the given command is not found in the current command set (it*
+ *replaces Evennia's default behavior or offering command*
+ *suggestions)*
 
 
 
@@ -465,9 +465,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -481,7 +481,7 @@ func(self)
 ```
 
 
- > Implements the command.
+ *Implements the command.*
 
 
 
@@ -491,9 +491,9 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L404)]
 
 
- > Go eastwards across the bridge.
+ *Go eastwards across the bridge.*
 
- > Tutorial info:
+ *Tutorial info:*
   This command relies on the caller having two Attributes
  - **** (assigned by the room when entering): 
   - east_exit: a unique name or dbref to the room to go to
@@ -514,9 +514,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -530,7 +530,7 @@ func(self)
 ```
 
 
- > move one step eastwards
+ *move one step eastwards*
 
 
 
@@ -540,9 +540,9 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L518)]
 
 
- > looks around at the bridge.
+ *looks around at the bridge.*
 
- > Tutorial info:
+ *Tutorial info:*
   This command assumes that the room has an Attribute
   "fall_exit", a unique name or dbref to the place they end upp
   if they fall off the bridge.
@@ -557,9 +557,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -573,7 +573,7 @@ func(self)
 ```
 
 
- > Looking around, including a chance to fall.
+ *Looking around, including a chance to fall.*
 
 
 
@@ -583,13 +583,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L726)]
 
 
- > Look around in darkness
+ *Look around in darkness*
 
- > Usage:
+ *Usage:*
   look
 
- > Look around in the darkness, trying
- > to find something.
+ *Look around in the darkness, trying*
+ *to find something.*
 
 
 
@@ -601,9 +601,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -617,10 +617,10 @@ func(self)
 ```
 
 
- > Implement the command.
+ *Implement the command.*
 
- > This works both as a look and a search command; there is a
- > random chance of eventually finding a light source.
+ *This works both as a look and a search command; there is a*
+ *random chance of eventually finding a light source.*
 
 
 
@@ -630,13 +630,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L40)]
 
 
- > Get help during the tutorial
+ *Get help during the tutorial*
 
- > Usage:
+ *Usage:*
   tutorial [obj]
 
- > This command allows you to get behind-the-scenes info
- > about an object or the current location.
+ *This command allows you to get behind-the-scenes info*
+ *about an object or the current location.*
 
 
 
@@ -648,9 +648,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -664,8 +664,8 @@ func(self)
 ```
 
 
- > All we do is to scan the current location for an Attribute
- > called `tutorial_info` and display that.
+ *All we do is to scan the current location for an Attribute*
+ *called `tutorial_info` and display that.*
 
 
 
@@ -675,21 +675,21 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L122)]
 
 
- > looks at the room and on details
+ *looks at the room and on details*
 
- > Usage:
+ *Usage:*
   look <obj>
   look <room detail>
   look *<account>
 
- > Observes your location, details at your location or objects
- > in your vicinity.
+ *Observes your location, details at your location or objects*
+ *in your vicinity.*
 
- > Tutorial: This is a child of the default Look command, that also
- > allows us to look at "details" in the room.  These details are
- > things to examine and offers some extra description without
- > actually having to be actual database objects. It uses the
- > return_detail() hook on TutorialRooms for this.
+ *Tutorial: This is a child of the default Look command, that also*
+ *allows us to look at "details" in the room.  These details are*
+ *things to examine and offers some extra description without*
+ *actually having to be actual database objects. It uses the*
+ *return_detail() hook on TutorialRooms for this.*
 
 
 
@@ -701,9 +701,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -717,8 +717,8 @@ func(self)
 ```
 
 
- > Handle the looking. This is a copy of the default look
- > code except for adding in the details.
+ *Handle the looking. This is a copy of the default look*
+ *code except for adding in the details.*
 
 
 
@@ -728,9 +728,9 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L80)]
 
 
- > sets a detail on a room
+ *sets a detail on a room*
 
- > Usage:
+ *Usage:*
   @detail <key> = <description>
   @detail <key>;<alias>;... = description
 
@@ -738,13 +738,13 @@ func(self)
   @detail walls = The walls are covered in ...
   @detail castle;ruin;tower = The distant ruin ...
 
- > This sets a "detail" on the object this command is defined on
- > (TutorialRoom for this tutorial). This detail can be accessed with
- > the TutorialRoomLook command sitting on TutorialRoom objects (details
- > are set as a simple dictionary on the room). This is a Builder command.
+ *This sets a "detail" on the object this command is defined on*
+ *(TutorialRoom for this tutorial). This detail can be accessed with*
+ *the TutorialRoomLook command sitting on TutorialRoom objects (details*
+ *are set as a simple dictionary on the room). This is a Builder command.*
 
- > We custom parse the key for the ;-separator in order to create
- > multiple aliases to the detail all at once.
+ *We custom parse the key for the ;-separator in order to create*
+ *multiple aliases to the detail all at once.*
 
 
 
@@ -756,9 +756,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -772,8 +772,8 @@ func(self)
 ```
 
 
- > All this does is to check if the object has
- > the set_detail method and uses it.
+ *All this does is to check if the object has*
+ *the set_detail method and uses it.*
 
 
 
@@ -783,9 +783,9 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L448)]
 
 
- > Go westwards across the bridge.
+ *Go westwards across the bridge.*
 
- > Tutorial info:
+ *Tutorial info:*
   This command relies on the caller having two Attributes
  - **** (assigned by the room when entering): 
   - east_exit: a unique name or dbref to the room to go to
@@ -806,9 +806,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -822,7 +822,7 @@ func(self)
 ```
 
 
- > move one step westwards
+ *move one step westwards*
 
 
 
@@ -832,13 +832,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L805)]
 
 
- > Groups the commands of the dark room together.  We also import the
- > default say command here so that players can still talk in the
- > darkness.
+ *Groups the commands of the dark room together.  We also import the*
+ *default say command here so that players can still talk in the*
+ *darkness.*
 
- > We give the cmdset the mergetype "Replace" to make sure it
- > completely replaces whichever command set it is merged onto
- > (usually the default cmdset)
+ *We give the cmdset the mergetype "Replace" to make sure it*
+ *completely replaces whichever command set it is merged onto*
+ *(usually the default cmdset)*
 
 
 
@@ -850,7 +850,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -872,7 +872,7 @@ at_cmdset_creation(self)
 ```
 
 
- > populate the cmdset.
+ *populate the cmdset.*
 
 
 
@@ -882,31 +882,31 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L830)]
 
 
- > A dark room. This tries to start the DarkState script on all
- > objects entering. The script is responsible for making sure it is
- > valid (that is, that there is no light source shining in the room).
+ *A dark room. This tries to start the DarkState script on all*
+ *objects entering. The script is responsible for making sure it is*
+ *valid (that is, that there is no light source shining in the room).*
 
- > The is_lit Attribute is used to define if the room is currently lit
- > or not, so as to properly echo state changes.
+ *The is_lit Attribute is used to define if the room is currently lit*
+ *or not, so as to properly echo state changes.*
 
- > Since this room (in the tutorial) is meant as a sort of catch-all,
- > we also make sure to heal characters ending up here, since they
- > may have been beaten up by the ghostly apparition at this point.
+ *Since this room (in the tutorial) is meant as a sort of catch-all,*
+ *we also make sure to heal characters ending up here, since they*
+ *may have been beaten up by the ghostly apparition at this point.*
 
 
 #### DarkRoom.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### DarkRoom.cmdset_storage
  
- > getter
+ *getter*
 
 #### DarkRoom.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -920,11 +920,11 @@ Also available as the `contents` property.
 
 #### DarkRoom.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### DarkRoom.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -936,30 +936,30 @@ Also available as the `contents` property.
 
 #### DarkRoom.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### DarkRoom.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### DarkRoom.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### DarkRoom.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### DarkRoom.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### DarkRoom.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### DarkRoom.is_connected
  
@@ -967,7 +967,7 @@ Also available as the `contents` property.
 
 #### DarkRoom.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### DarkRoom.key
  
@@ -975,11 +975,11 @@ Also available as the `contents` property.
 
 #### DarkRoom.location
  
- > Get location
+ *Get location*
 
 #### DarkRoom.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### DarkRoom.name
  
@@ -987,10 +987,10 @@ Also available as the `contents` property.
 
 #### DarkRoom.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### DarkRoom.pk
  
@@ -998,11 +998,11 @@ Also available as the `contents` property.
 
 #### DarkRoom.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### DarkRoom.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### DarkRoom.`__init__`
@@ -1013,10 +1013,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -1053,7 +1053,7 @@ at_init(self)
 ```
 
 
- > Called when room is first recached (such as after a reload)
+ *Called when room is first recached (such as after a reload)*
 
 ### DarkRoom.at_object_creation
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L845)]
@@ -1063,7 +1063,7 @@ at_object_creation(self)
 ```
 
 
- > Called when object is first created.
+ *Called when object is first created.*
 
 ### DarkRoom.at_object_leave
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L919)]
@@ -1073,9 +1073,9 @@ at_object_leave(self, obj, target_location)
 ```
 
 
- > In case people leave with the light, we make sure to clear the
- > DarkCmdSet if necessary.  This also works if they are
- > teleported away.
+ *In case people leave with the light, we make sure to clear the*
+ *DarkCmdSet if necessary.  This also works if they are*
+ *teleported away.*
 
 ### DarkRoom.at_object_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L909)]
@@ -1085,7 +1085,7 @@ at_object_receive(self, obj, source_location)
 ```
 
 
- > Called when an object enters the room.
+ *Called when an object enters the room.*
 
 ### DarkRoom.check_light_state
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L880)]
@@ -1095,10 +1095,10 @@ check_light_state(self, exclude=None)
 ```
 
 
- > This method checks if there are any light sources in the room.
- > If there isn't it makes sure to add the dark cmdset to all
- > characters in the room. It is called whenever characters enter
- > the room and also by the Light sources when they turn on.
+ *This method checks if there are any light sources in the room.*
+ *If there isn't it makes sure to add the dark cmdset to all*
+ *characters in the room. It is called whenever characters enter*
+ *the room and also by the Light sources when they turn on.*
 
 #### Args:
  - **exclude** (Object):  An object to not include in the light check.
@@ -1111,8 +1111,8 @@ return_detail(self, detailkey)
 ```
 
 
- > This looks for an Attribute "obj_details" and possibly
- > returns the value of it.
+ *This looks for an Attribute "obj_details" and possibly*
+ *returns the value of it.*
 
 #### Args:
  - **detailkey** (str):  The detail being looked at. This is
@@ -1126,7 +1126,7 @@ set_detail(self, detailkey, description)
 ```
 
 
- > This sets a new detail, using an Attribute "details".
+ *This sets a new detail, using an Attribute "details".*
 
 #### Args:
  - **detailkey** (str):  The detail identifier to add (for
@@ -1143,25 +1143,25 @@ set_detail(self, detailkey, description)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L353)]
 
 
- > Intro room
+ *Intro room*
 
- > properties to customize:
+ *properties to customize:*
 char_health - integer > 0 (default 20)
 
 
 #### IntroRoom.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### IntroRoom.cmdset_storage
  
- > getter
+ *getter*
 
 #### IntroRoom.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -1175,11 +1175,11 @@ Also available as the `contents` property.
 
 #### IntroRoom.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### IntroRoom.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -1191,30 +1191,30 @@ Also available as the `contents` property.
 
 #### IntroRoom.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### IntroRoom.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### IntroRoom.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### IntroRoom.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### IntroRoom.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### IntroRoom.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### IntroRoom.is_connected
  
@@ -1222,7 +1222,7 @@ Also available as the `contents` property.
 
 #### IntroRoom.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### IntroRoom.key
  
@@ -1230,11 +1230,11 @@ Also available as the `contents` property.
 
 #### IntroRoom.location
  
- > Get location
+ *Get location*
 
 #### IntroRoom.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### IntroRoom.name
  
@@ -1242,10 +1242,10 @@ Also available as the `contents` property.
 
 #### IntroRoom.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### IntroRoom.pk
  
@@ -1253,11 +1253,11 @@ Also available as the `contents` property.
 
 #### IntroRoom.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### IntroRoom.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### IntroRoom.`__init__`
@@ -1268,10 +1268,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -1308,7 +1308,7 @@ at_object_creation(self)
 ```
 
 
- > Called when the room is first created.
+ *Called when the room is first created.*
 
 ### IntroRoom.at_object_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L370)]
@@ -1318,7 +1318,7 @@ at_object_receive(self, character, source_location)
 ```
 
 
- > Assign properties on characters
+ *Assign properties on characters*
 
 ### IntroRoom.return_detail
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
@@ -1328,8 +1328,8 @@ return_detail(self, detailkey)
 ```
 
 
- > This looks for an Attribute "obj_details" and possibly
- > returns the value of it.
+ *This looks for an Attribute "obj_details" and possibly*
+ *returns the value of it.*
 
 #### Args:
  - **detailkey** (str):  The detail being looked at. This is
@@ -1343,7 +1343,7 @@ set_detail(self, detailkey, description)
 ```
 
 
- > This sets a new detail, using an Attribute "details".
+ *This sets a new detail, using an Attribute "details".*
 
 #### Args:
  - **detailkey** (str):  The detail identifier to add (for
@@ -1360,25 +1360,25 @@ set_detail(self, detailkey, description)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1016)]
 
 
- > Outro room.
+ *Outro room.*
 
- > Called when exiting the tutorial, cleans the
- > character of tutorial-related attributes.
+ *Called when exiting the tutorial, cleans the*
+ *character of tutorial-related attributes.*
 
 
 #### OutroRoom.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### OutroRoom.cmdset_storage
  
- > getter
+ *getter*
 
 #### OutroRoom.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -1392,11 +1392,11 @@ Also available as the `contents` property.
 
 #### OutroRoom.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### OutroRoom.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -1408,30 +1408,30 @@ Also available as the `contents` property.
 
 #### OutroRoom.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### OutroRoom.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### OutroRoom.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### OutroRoom.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### OutroRoom.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### OutroRoom.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### OutroRoom.is_connected
  
@@ -1439,7 +1439,7 @@ Also available as the `contents` property.
 
 #### OutroRoom.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### OutroRoom.key
  
@@ -1447,11 +1447,11 @@ Also available as the `contents` property.
 
 #### OutroRoom.location
  
- > Get location
+ *Get location*
 
 #### OutroRoom.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### OutroRoom.name
  
@@ -1459,10 +1459,10 @@ Also available as the `contents` property.
 
 #### OutroRoom.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### OutroRoom.pk
  
@@ -1470,11 +1470,11 @@ Also available as the `contents` property.
 
 #### OutroRoom.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### OutroRoom.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### OutroRoom.`__init__`
@@ -1485,10 +1485,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -1525,7 +1525,7 @@ at_object_creation(self)
 ```
 
 
- > Called when the room is first created.
+ *Called when the room is first created.*
 
 ### OutroRoom.at_object_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1035)]
@@ -1535,7 +1535,7 @@ at_object_receive(self, character, source_location)
 ```
 
 
- > Do cleanup.
+ *Do cleanup.*
 
 ### OutroRoom.return_detail
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
@@ -1545,8 +1545,8 @@ return_detail(self, detailkey)
 ```
 
 
- > This looks for an Attribute "obj_details" and possibly
- > returns the value of it.
+ *This looks for an Attribute "obj_details" and possibly*
+ *returns the value of it.*
 
 #### Args:
  - **detailkey** (str):  The detail being looked at. This is
@@ -1560,7 +1560,7 @@ set_detail(self, detailkey, description)
 ```
 
 
- > This sets a new detail, using an Attribute "details".
+ *This sets a new detail, using an Attribute "details".*
 
 #### Args:
  - **detailkey** (str):  The detail identifier to add (for
@@ -1577,9 +1577,9 @@ set_detail(self, detailkey, description)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L947)]
 
 
- > Teleporter - puzzle room.
+ *Teleporter - puzzle room.*
 
- > Important attributes (set at creation):
+ *Important attributes (set at creation):*
   puzzle_key    - which attr to look for on character
   puzzle_value  - what char.db.puzzle_key must be set to
   success_teleport_to -  where to teleport in case if success
@@ -1590,17 +1590,17 @@ set_detail(self, detailkey, description)
 
 #### TeleportRoom.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### TeleportRoom.cmdset_storage
  
- > getter
+ *getter*
 
 #### TeleportRoom.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -1614,11 +1614,11 @@ Also available as the `contents` property.
 
 #### TeleportRoom.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### TeleportRoom.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -1630,30 +1630,30 @@ Also available as the `contents` property.
 
 #### TeleportRoom.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### TeleportRoom.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### TeleportRoom.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### TeleportRoom.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### TeleportRoom.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### TeleportRoom.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### TeleportRoom.is_connected
  
@@ -1661,7 +1661,7 @@ Also available as the `contents` property.
 
 #### TeleportRoom.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### TeleportRoom.key
  
@@ -1669,11 +1669,11 @@ Also available as the `contents` property.
 
 #### TeleportRoom.location
  
- > Get location
+ *Get location*
 
 #### TeleportRoom.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### TeleportRoom.name
  
@@ -1681,10 +1681,10 @@ Also available as the `contents` property.
 
 #### TeleportRoom.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### TeleportRoom.pk
  
@@ -1692,11 +1692,11 @@ Also available as the `contents` property.
 
 #### TeleportRoom.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### TeleportRoom.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### TeleportRoom.`__init__`
@@ -1707,10 +1707,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -1747,7 +1747,7 @@ at_object_creation(self)
 ```
 
 
- > Called at first creation
+ *Called at first creation*
 
 ### TeleportRoom.at_object_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L974)]
@@ -1757,8 +1757,8 @@ at_object_receive(self, character, source_location)
 ```
 
 
- > This hook is called by the engine whenever the player is moved into
- > this room.
+ *This hook is called by the engine whenever the player is moved into*
+ *this room.*
 
 ### TeleportRoom.return_detail
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
@@ -1768,8 +1768,8 @@ return_detail(self, detailkey)
 ```
 
 
- > This looks for an Attribute "obj_details" and possibly
- > returns the value of it.
+ *This looks for an Attribute "obj_details" and possibly*
+ *returns the value of it.*
 
 #### Args:
  - **detailkey** (str):  The detail being looked at. This is
@@ -1783,7 +1783,7 @@ set_detail(self, detailkey, description)
 ```
 
 
- > This sets a new detail, using an Attribute "details".
+ *This sets a new detail, using an Attribute "details".*
 
 #### Args:
  - **detailkey** (str):  The detail identifier to add (for
@@ -1800,23 +1800,23 @@ set_detail(self, detailkey, description)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L213)]
 
 
- > This is the base room type for all rooms in the tutorial world.
- > It defines a cmdset on itself for reading tutorial info about the location.
+ *This is the base room type for all rooms in the tutorial world.*
+ *It defines a cmdset on itself for reading tutorial info about the location.*
 
 
 #### TutorialRoom.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### TutorialRoom.cmdset_storage
  
- > getter
+ *getter*
 
 #### TutorialRoom.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -1830,11 +1830,11 @@ Also available as the `contents` property.
 
 #### TutorialRoom.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### TutorialRoom.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -1846,30 +1846,30 @@ Also available as the `contents` property.
 
 #### TutorialRoom.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### TutorialRoom.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### TutorialRoom.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### TutorialRoom.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### TutorialRoom.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### TutorialRoom.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### TutorialRoom.is_connected
  
@@ -1877,7 +1877,7 @@ Also available as the `contents` property.
 
 #### TutorialRoom.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### TutorialRoom.key
  
@@ -1885,11 +1885,11 @@ Also available as the `contents` property.
 
 #### TutorialRoom.location
  
- > Get location
+ *Get location*
 
 #### TutorialRoom.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### TutorialRoom.name
  
@@ -1897,10 +1897,10 @@ Also available as the `contents` property.
 
 #### TutorialRoom.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### TutorialRoom.pk
  
@@ -1908,11 +1908,11 @@ Also available as the `contents` property.
 
 #### TutorialRoom.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### TutorialRoom.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### TutorialRoom.`__init__`
@@ -1923,10 +1923,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -1963,7 +1963,7 @@ at_object_creation(self)
 ```
 
 
- > Called when room is first created
+ *Called when room is first created*
 
 ### TutorialRoom.at_object_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L224)]
@@ -1973,10 +1973,10 @@ at_object_receive(self, new_arrival, source_location)
 ```
 
 
- > When an object enter a tutorial room we tell other objects in
- > the room about it by trying to call a hook on them. The Mob object
- > uses this to cheaply get notified of enemies without having
- > to constantly scan for them.
+ *When an object enter a tutorial room we tell other objects in*
+ *the room about it by trying to call a hook on them. The Mob object*
+ *uses this to cheaply get notified of enemies without having*
+ *to constantly scan for them.*
 
 #### Args:
  - **new_arrival** (Object):  the object that just entered this room.
@@ -1990,8 +1990,8 @@ return_detail(self, detailkey)
 ```
 
 
- > This looks for an Attribute "obj_details" and possibly
- > returns the value of it.
+ *This looks for an Attribute "obj_details" and possibly*
+ *returns the value of it.*
 
 #### Args:
  - **detailkey** (str):  The detail being looked at. This is
@@ -2005,7 +2005,7 @@ set_detail(self, detailkey, description)
 ```
 
 
- > This sets a new detail, using an Attribute "details".
+ *This sets a new detail, using an Attribute "details".*
 
 #### Args:
  - **detailkey** (str):  The detail identifier to add (for
@@ -2022,9 +2022,9 @@ set_detail(self, detailkey, description)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L197)]
 
 
- > Implements the simple tutorial cmdset. This will overload the look
- > command in the default CharacterCmdSet since it has a higher
- > priority (ChracterCmdSet has prio 0)
+ *Implements the simple tutorial cmdset. This will overload the look*
+ *command in the default CharacterCmdSet since it has a higher*
+ *priority (ChracterCmdSet has prio 0)*
 
 
 
@@ -2036,7 +2036,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -2058,7 +2058,7 @@ at_cmdset_creation(self)
 ```
 
 
- > add the tutorial-room commands
+ *add the tutorial-room commands*
 
 
 
@@ -2068,26 +2068,26 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L295)]
 
 
- > This should probably better be called a rainy room...
+ *This should probably better be called a rainy room...*
 
- > This sets up an outdoor room typeclass. At irregular intervals,
- > the effects of weather will show in the room. Outdoor rooms should
- > inherit from this.
+ *This sets up an outdoor room typeclass. At irregular intervals,*
+ *the effects of weather will show in the room. Outdoor rooms should*
+ *inherit from this.*
 
 
 #### WeatherRoom.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### WeatherRoom.cmdset_storage
  
- > getter
+ *getter*
 
 #### WeatherRoom.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -2101,11 +2101,11 @@ Also available as the `contents` property.
 
 #### WeatherRoom.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### WeatherRoom.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -2117,30 +2117,30 @@ Also available as the `contents` property.
 
 #### WeatherRoom.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### WeatherRoom.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### WeatherRoom.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### WeatherRoom.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### WeatherRoom.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### WeatherRoom.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### WeatherRoom.is_connected
  
@@ -2148,7 +2148,7 @@ Also available as the `contents` property.
 
 #### WeatherRoom.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### WeatherRoom.key
  
@@ -2156,11 +2156,11 @@ Also available as the `contents` property.
 
 #### WeatherRoom.location
  
- > Get location
+ *Get location*
 
 #### WeatherRoom.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### WeatherRoom.name
  
@@ -2168,10 +2168,10 @@ Also available as the `contents` property.
 
 #### WeatherRoom.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### WeatherRoom.pk
  
@@ -2179,11 +2179,11 @@ Also available as the `contents` property.
 
 #### WeatherRoom.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### WeatherRoom.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### WeatherRoom.`__init__`
@@ -2194,10 +2194,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -2234,12 +2234,12 @@ at_object_creation(self)
 ```
 
 
- > Called when object is first created.
- > We set up a ticker to update this room regularly.
+ *Called when object is first created.*
+ *We set up a ticker to update this room regularly.*
 
- > Note that we could in principle also use a Script to manage
- > the ticking of the room; the TickerHandler works fine for
- > simple things like this though.
+ *Note that we could in principle also use a Script to manage*
+ *the ticking of the room; the TickerHandler works fine for*
+ *simple things like this though.*
 
 ### WeatherRoom.at_object_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L224)]
@@ -2249,10 +2249,10 @@ at_object_receive(self, new_arrival, source_location)
 ```
 
 
- > When an object enter a tutorial room we tell other objects in
- > the room about it by trying to call a hook on them. The Mob object
- > uses this to cheaply get notified of enemies without having
- > to constantly scan for them.
+ *When an object enter a tutorial room we tell other objects in*
+ *the room about it by trying to call a hook on them. The Mob object*
+ *uses this to cheaply get notified of enemies without having*
+ *to constantly scan for them.*
 
 #### Args:
  - **new_arrival** (Object):  the object that just entered this room.
@@ -2266,8 +2266,8 @@ return_detail(self, detailkey)
 ```
 
 
- > This looks for an Attribute "obj_details" and possibly
- > returns the value of it.
+ *This looks for an Attribute "obj_details" and possibly*
+ *returns the value of it.*
 
 #### Args:
  - **detailkey** (str):  The detail being looked at. This is
@@ -2281,7 +2281,7 @@ set_detail(self, detailkey, description)
 ```
 
 
- > This sets a new detail, using an Attribute "details".
+ *This sets a new detail, using an Attribute "details".*
 
 #### Args:
  - **detailkey** (str):  The detail identifier to add (for
@@ -2298,11 +2298,11 @@ update_weather(self, *args, **kwargs)
 ```
 
 
- > Called by the tickerhandler at regular intervals. Even so, we
- > only update 20% of the time, picking a random weather message
- > when we do. The tickerhandler requires that this hook accepts
- > any arguments and keyword arguments (hence the *args, **kwargs
- > even though we don't actually use them in this example)
+ *Called by the tickerhandler at regular intervals. Even so, we*
+ *only update 20% of the time, picking a random weather message*
+ *when we do. The tickerhandler requires that this hook accepts*
+ *any arguments and keyword arguments (hence the *args, **kwargs*
+ *even though we don't actually use them in this example)*
 
 
 
