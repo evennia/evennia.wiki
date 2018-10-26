@@ -180,6 +180,7 @@ The text `(evenv)` should appear next to your prompt to show the virtual environ
 Next, install Evennia into your active virtualenv. Make sure you are standing at the top of your mud directory tree (so you see the `evennia/` and `pydev/` folders) and run
 
 ```
+pip install --upgrade pip   # old pip versions may be an issue on mac
 pip install -e evennia
 ```
 
