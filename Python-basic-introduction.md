@@ -84,6 +84,7 @@ Don't forget to save the file. A file with the ending `.py` is referred to as a 
 ```python
 > @py import world.test
 ```
+If you make some error (we'll cover how to handle errors below) you may need to run the `@reload` command to get your changes to the file to bear.
 
 Think of the period `.` as replacing `/` (or `\` for Windows) in your path. The `.py` ending of `test.py` is never included in this "Python-path", but only files with that ending can be imported this way. Where is `mygame` in that Python-path? The answer is that Evennia has already told Python that your `mygame` folder is a good place to look for imports. So we don't include `mygame` in the path - Evennia handles this for us.
 
