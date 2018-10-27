@@ -78,6 +78,15 @@ the game. Use `help echo` to see the documentation for the command.
 If you have trouble, make sure to check the log for error messages (probably due to syntax errors in
 your command definition).
 
+> Note: Typing `echotest` will also work and pass the text 'test' to `self.args`.
+> 
+> If you don't like this behavior, edit your game's `server/conf/settings.py`
+> and under `Evennia base server config` add the line:
+> 
+> `COMMAND_DEFAULT_ARG_REGEX = r"\s+.*"`
+> 
+> Don't forget to reload your game if it's running.
+
 If you want to overload existing default commands (such as `look` or `get`), just add your new
 command with the same key as the old one - it will then replace it. Just remember that you must use
 `@reload` to see any changes. 
