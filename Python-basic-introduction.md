@@ -30,7 +30,7 @@ To understand what is going on: some extra info: The `print(...)` *function* is 
 
 > Note: In Python 2 (which is what Evennia currently supports), `print` is sort of special and you can actually skip the parenthesis and just write `print "Hello world!"`. It's a good idea to get used to `print(...)` though, that's the only way to print in later Python versions.
 
-The first return line (with `>>>`) is just `@py` echoing what you input (we won't include that in the examples henceforth) and the last line just says the `@py` command finished. Where is our hello world? In Evennia, `print` does not print in-game. Instead it prints to the console or terminal you ran Evennia from. If you look at that window you will find it next to the log time stamp: 
+The first return line (with `>>>`) is just `@py` echoing what you input (we won't include that in the examples henceforth) and the last line just says the `@py` command finished. Where is our hello world? In Evennia, `print` does not print in-game. Instead it prints to the log. Open a terminal (or go back to the terminal you started Evennia in, activate the `virtualenv` and enter `evennia -l` to see the log. If you look there you will find the print output next to the log time stamp: 
 
 ```
 2017-05-07T20:20:16+0000 [stdout#info] Hello world!
