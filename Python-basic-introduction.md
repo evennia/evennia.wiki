@@ -32,7 +32,14 @@ To understand what is going on: some extra info: The `print(...)` *function* is 
 
 The first return line (with `>>>`) is just `@py` echoing what you input (we won't include that in the examples henceforth) and the last line just says the `@py` command finished. 
 
-Where is our hello world? In Evennia, `print` does not print in-game. Instead it prints to the log. Open a terminal (or go back to the terminal you started Evennia in), make sure your `virtualenv` is active and that you are standing in your game directory (the one created with `evennia --init` during installation). Enter `evennia -l` to see the log. If you look there you will find the print output next to the log time stamp: 
+Where is our hello world? In Evennia, `print` does not print in-game. Instead it prints to the log. Open a terminal (or go back to the terminal you started Evennia in), make sure your `virtualenv` is active and that you are standing in your game directory (the one created with `evennia --init` during installation). Enter 
+
+```
+evennia -l
+```
+
+to start tailing the log in the terminal (use `Ctrl-C` if you need to exit later). If you look towards the end you will find the print output next to the log time stamp: 
+
 
 ```
 2017-05-07T20:20:16+0000 [stdout#info] Hello world!
