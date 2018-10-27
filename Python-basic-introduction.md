@@ -92,6 +92,14 @@ When you import the module, the top "level" of it will execute. In this case, it
 
 > If you look in the folder you'll also often find new files ending with `.pyc`. These are compiled Python binaries that Python auto-creates when running code. Just ignore them, you should never edit those anyway.
 
+Now try to run this a second time: 
+
+```python
+> @py import world.test
+```
+You will *not* see any output in the log this second time or any subsequent times! This is not a bug. Rather it is because Python is being clever - it stores all imported modules and to be efficient it will avoid importing them more than once. So your `print` will only run the first time. To see it again you need to `@reload` first, so Python forgets about the module and has to import it again. 
+
+
 We'll get back to importing code in the second part of this tutorial. For now, let's press on. 
 
 ### Parsing Python errors
