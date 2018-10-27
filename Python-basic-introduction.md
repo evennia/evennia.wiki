@@ -38,7 +38,7 @@ Where is our hello world? In Evennia, `print` does not print in-game. Instead it
 evennia -l
 ```
 
-to start tailing the log in the terminal (use `Ctrl-C` if you need to exit later). If you look towards the end you will find the print output next to the log time stamp: 
+to start tailing the log in the terminal (use `Ctrl-C` (or `Cmd-C` on Mac) if you need to exit later). If you look towards the end you will find the print output next to the log time stamp: 
 
 
 ```
