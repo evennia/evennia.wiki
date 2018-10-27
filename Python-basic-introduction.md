@@ -38,7 +38,7 @@ Where is our hello world? In Evennia, `print` does not print in-game. Instead it
 evennia -l
 ```
 
-to start tailing the log in the terminal (use `Ctrl-C` (or `Cmd-C` on Mac) if you need to exit later). If you look towards the end you will find the print output next to the log time stamp: 
+to start tailing the log in the terminal (use `Ctrl-C` if you need to exit later). If you look towards the end you will find the print output next to the log time stamp: 
 
 
 ```
@@ -84,7 +84,7 @@ Don't forget to save the file. A file with the ending `.py` is referred to as a 
 ```python
 > @py import world.test
 ```
-If you make some error (we'll cover how to handle errors below) you may need to run the `@reload` command to get your changes to the file to bear.
+If you make some error (we'll cover how to handle errors below) you may need to run the `@reload` command for your changes to take effect.
 
 Think of the period `.` as replacing `/` (or `\` for Windows) in your path. The `.py` ending of `test.py` is never included in this "Python-path", but only files with that ending can be imported this way. Where is `mygame` in that Python-path? The answer is that Evennia has already told Python that your `mygame` folder is a good place to look for imports. So we don't include `mygame` in the path - Evennia handles this for us.
 
