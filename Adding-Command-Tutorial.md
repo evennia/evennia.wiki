@@ -83,7 +83,7 @@ your command definition).
 > If you don't like this behavior, edit your game's `server/conf/settings.py`
 > and under `Evennia base server config` add the line:
 > 
-> `COMMAND_DEFAULT_ARG_REGEX = r"^(?:\s+.*|/.*|)$"
+> `COMMAND_DEFAULT_ARG_REGEX = r"^(?:\s+.*|/.*|)$"`
 > 
 > That is, commands must be followed by a space or a switch or nothing.
 > Don't forget to reload your game if it's running.
