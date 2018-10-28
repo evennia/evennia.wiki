@@ -147,7 +147,7 @@ The power of having commands as classes and to separate `parse()` and `func()` l
 
 Before you can actually use the command in your game, you must now store it within a *command set*. See the [Command Sets](Command-Sets) page. 
 
-## On arg_regex
+### On arg_regex
 
 The command parser is very general and does not require a space to end your command name. This means that the alias `:` to `emote` can be used like `:smiles` without modification. It also means `getstone` will get you the stone (unless there is a command specifically named `getstone`, then that will be used). If you want to tell the parser to require a certain separator between the command name and its arguments (so that `get stone` works but `getstone` gives you a 'command not found' error) you can do so with the `arg_regex` property. 
 
