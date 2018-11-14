@@ -9,7 +9,20 @@ In case of emergency, check your logs! By default they are located in the `serve
 
 * `http_requests.log` will show you what HTTP requests have been made against your webserver/webclient. This is a good way to see if people are innocuously browsing your site or attempting to inject code and compromise your site.
 * `portal.log` will show you various networking-related information. This is a good place to check for odd or unusual types or amounts of connections to your game, or other networking-related issues.
-* `server.log` is the MUX administrator's best friend. Here is where you'll find information pertaining to who's trying to break into your system by guessing at passwords, who created what objects, and more. Security-related events are prefixed with an `[SS]` so when there's a problem you might want to pay special attention to those.
+* `server.log` is the MUX administrator's best friend. Here is where you'll find information pertaining to who's trying to break into your system by guessing at passwords, who created what objects, and more. If your game fails to start and you can't tell why, this is the first place you should look for answers. Security-related events are prefixed with an `[SS]` so when there's a problem you might want to pay special attention to those.
+
+### Disable development/debugging options
+There are a few Evennia/Django options that are set when you first create your game to help you debug problems. These options should be disabled before you push your game into production-- leaving them on can expose variables or code someone with malicious intent can easily abuse to compromise your environment.
+
+In `server/conf/settings.py`:
+
+    # Disable Django's debug mode
+    DEBUG = False
+    # Disable the in-game equivalent
+    IN_GAME_ERRORS = False
+    # If you've registered a domain name, force Django to check host headers. Otherwise leave this as-is.
+    # Note the leading period-- it is not a typo!
+    ALLOWED_HOSTS = ['.example.com']
 
 ### Disable the web interface
 The web interface allows visitors to see an informational page as well as log into a browser-based
