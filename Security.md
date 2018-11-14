@@ -1,24 +1,33 @@
-Hackers these days aren't discriminating. Most attacks are automated so if they can find a
-vulnerable server, it doesn't matter if it belongs to you or to the Pentagon. Here are a few tips to
-increase the security of your Evennia install.
+Hackers these days aren't discriminating, and their backgrounds range from bored teenagers to international intelligence agencies. Their scripts and bots endlessly crawl the web, looking for vulnerable systems they can break into. Who owns the system is irrelevant-- it doesn't matter if it belongs to you or the Pentagon, the goal is to take advantage of poorly-secured systems and see what resources can be controlled or stolen from them.
 
-### disable the web interface
-the web interface allows visitors to see an informational page as well as log into a browser-based
-telnet client with which to access evennia. django's security is robust, but if you don't want/need
-these features, and you don't mind forcing your accounts to use standard mud clients like it's 1996,
-just disable them to eliminate the possibility of future vulnerabilities being exploited.
+If you're considering deploying to a cloud-based host, you have a vested interest in securing your applications-- hackers pegging your CPU to mine cryptocurrency or saturating your network connection to participate in a botnet or send spam can run up your hosting bill, get your service suspended or get your address/site blacklisted by ISPs. It can be a difficult political battle to undo this damage after the fact.
 
-Add the following line to server/conf/settings.py:
+As a developer about to expose a web application to the threat landscape of the modern internet, here are a few tips to consider to increase the security of your Evennia install.
 
+### Know your logs
+In case of emergency, check your logs! By default they are located in the `server/logs/` folder. Here are some of the more important ones and why you should care:
+
+* `http_requests.log` will show you what HTTP requests have been made against your webserver/webclient. This is a good way to see if people are innocuously browsing your site or attempting to inject code and compromise your site.
+* `portal.log` will show you various networking-related information. This is a good place to check for odd or unusual types or amounts of connections to your game, or other networking-related issues.
+* `server.log` is the MUX administrator's best friend. Here is where you'll find information pertaining to who's trying to break into your system by guessing at passwords, who created what objects, and more. Security-related events are prefixed with an `[SS]` so when there's a problem you might want to pay special attention to those.
+
+### Disable the web interface
+The web interface allows visitors to see an informational page as well as log into a browser-based
+telnet client with which to access Evennia. It also provides authentication endpoints against which an attacker can attempt to validate stolen lists of credentials to see which ones might be shared by your users. Django's security is robust, but if you don't want/need these features and fully intend to force your users to use traditional clients to access your game, you might consider disabling either/both to minimize your attack surface.
+
+In `server/conf/settings.py`:
+
+    # Disable the Javascript webclient
+    WEBCLIENT_ENABLED = False
+    # Disable the website altogether
     WEBSERVER_ENABLED = False
 
 ### Change your ssh port
-Automated attacks will target port 22 seeing as how it's the standard port for SSH traffic. Also,
+Automated attacks will often target port 22 seeing as how it's the standard port for SSH traffic. Also,
 many public wifi hotspots block ssh traffic over port 22 so you might not be able to access your
-server from these locations.
+server from these locations if you like to work remotely or don't have a home internet connection.
 
-You can mitigate both problems by changing the port used for ssh to 443, which everybody assumes is
-HTTPS traffic and allows through.
+If you don't intend on running a website or securing it with TLS, you can mitigate both problems by changing the port used for ssh to 443, which most/all hotspot providers assume is HTTPS traffic and allows through.
 
 (Ubuntu) In /etc/ssh/sshd_config, change the following variable:
 
@@ -32,9 +41,16 @@ Save, close, then run the following command:
 ### Set up a firewall
 
 Ubuntu users can make use of the simple ufw utility. Anybody else can use iptables.
-
+    
+    # Install ufw (if not already)
     sudo apt-get install ufw
+
+UFW's default policy is to deny everything. We must specify what we want to allow through our firewall.
+
+    # Allow terminal connections to your game
     sudo ufw allow 4000/tcp
+    # Allow browser connections to your website
+    sudo ufw allow 4001/tcp
 
 Use ONE of the next two commands depending on which port your ssh daemon is listening on:
 
@@ -43,7 +59,6 @@ Use ONE of the next two commands depending on which port your ssh daemon is list
 
 Finally:
 
-    sudo ufw logging on
     sudo ufw enable
 
-Now the only two ports open will be ssh on 22 and evennia on 4000.
+Now the only ports open will be your administrative ssh port (whichever you chose), and Evennia on 4000-4001.
