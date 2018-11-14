@@ -75,3 +75,12 @@ Finally:
     sudo ufw enable
 
 Now the only ports open will be your administrative ssh port (whichever you chose), and Evennia on 4000-4001.
+
+### Use an external webserver
+Though not officially supported, there are some benefits to [deploying a webserver](https://github.com/evennia/evennia/wiki/Apache-Config) to handle/proxy traffic to your Evennia instance.
+
+For example, Evennia's game engine and webservice are tightly integrated. If you bring your game down for maintenance (or if it simply crashes) your website will go down with it. In these cases a standalone webserver can still be used to display a maintenance page or otherwise communicate to your users the reason for the downtime, instead of disappearing off the face of the earth and returning opaque `SERVER NOT FOUND` error messages.
+
+Proper webservers are also written in more efficient programming languages than Python, and while Twisted can handle its own, putting a webserver in front of it is like hiring a bouncer to deal with nuisances so Evennia/Twisted doesn't *have to*.
+
+Many of the popular webservers also let you plug in additional modules (like [mod_security](https://en.wikipedia.org/wiki/ModSecurity) for Apache) that can be used to detect (and block!) malicious users or requests before they even touch your game or site. There are also automated solutions for installing and configuring TLS (via [Certbot/Let's Encrypt](https://en.wikipedia.org/wiki/Let%27s_Encrypt)) to secure your website against hotspot and ISP snooping.
