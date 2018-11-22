@@ -53,7 +53,7 @@ Any system that supports Python should work. We'll describe how to install every
   - Windows users need [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
   - Windows users need [MS Visual C++](http://aka.ms/vcpython27).
 - [Django](http://www.djangoproject.com) (v1.11, not yet v2.0+), be warned that latest dev version is usually untested with Evennia)
-  - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
+  - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based. Rasbian-Linux users also need to install 'sudo libjpeg62-turbo-dev' as missing dependency to build Pillow.
 
 
 ## Linux Install
