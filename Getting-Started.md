@@ -126,7 +126,7 @@ You can [configure Evennia](Server-Conf#settings-file) extensively, for example 
 ```
 cd mygame
 evennia migrate      # (this creates the database)
-evennia start        # (make sure to create a superuser when asked. Email is optional.)
+evennia start        # (create a superuser when asked. Email is optional.)
 ```
 
 > Note: In many linux distros you may get an error about a missing `zope.interface` module here. The solution for this is found in the [Linux Troubleshooting](#linux-troubleshooting) section. 
@@ -209,7 +209,7 @@ You can [configure Evennia](Server-Conf#settings-file) extensively, for example 
 ```
 cd mygame
 evennia migrate  # (this creates the database)
-evennia start    # (make sure to create a superuser when asked. Email is optional.)
+evennia start    # (create a superuser when asked. Email is optional.)
 ```
 
 > Server logs are found in `mygame/server/logs/`. To easily view server logs live in the terminal, use `evennia -l` (exit the log-view with Ctrl-C).
@@ -292,7 +292,7 @@ You can [configure Evennia](Server-Conf#settings-file) extensively, for example 
 ```
 cd mygame
 evennia migrate    # (this creates the database)
-evennia start      # (make sure to create a superuser when asked. Email is optional.)
+evennia start      # (create a superuser when asked. Email is optional.)
 ```
 
 > Server logs are found in `mygame/server/logs/`. To easily view server logs live in the terminal, use `evennia -l` (exit the log-view with Ctrl-C).
