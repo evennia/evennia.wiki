@@ -129,11 +129,12 @@ evennia migrate      # (this creates the database)
 evennia start        # (make sure to create a superuser when asked. Email is optional.)
 ```
 
+> Note: In many linux distros you may get an error about a missing `zope.interface` module here. The solution for this is found in the [Linux Troubleshooting](#linux-troubleshooting) section. 
+
 > Server logs are found in `mygame/server/logs/`. To easily view server logs live in the terminal, use `evennia -l` (exit the log-view with Ctrl-C).
 
 Your game should now be running! Open a web browser at `http://localhost:4001` or point a telnet client to `localhost:4000` and log in with the user you created. Check out [where to go next](#where-to-go-next).
 
-> In case of ImportError: No module named zope.interface check [Troubleshooting](https://github.com/evennia/evennia/wiki/Getting-Started#linux-troubleshooting)
 
 ## Mac Install
 
