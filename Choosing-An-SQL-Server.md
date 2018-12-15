@@ -64,7 +64,7 @@ If you in the future wanted to completely wipe the database, an easy way to do i
 
 ### Evennia PostgreSQL configuration
 
-Edit `mygame/server/conf/settings.py and add the following section: 
+Edit `mygame/server/conf/secret_settings.py and add the following section: 
 
 ```python
 #
