@@ -40,7 +40,7 @@ This will bring you into the sqlite command line. Use `.help` for instructions a
 
 First, install the posgresql server. Version `9.6` is tested with Evennia. Packages are readily available for all distributions. You need to also get the `psql` client (this is called `postgresql-client` on debian-derived systems). Windows/Mac users can [find what they need on the postgresql download page](https://www.postgresql.org/download/). You should be setting up a password for your database-superuser (always called `postgres`) when you install. 
 
-For interaction with Evennia you need to also install `psycopg2` to your Evennia install (`pip install psycopg2` in your virtualenv). This acts as the python bridge to the database server.
+For interaction with Evennia you need to also install `psycopg2` to your Evennia install (`pip install psycopg2-binary` in your virtualenv). This acts as the python bridge to the database server.
 
 Next, start the postgres client
 
@@ -60,7 +60,7 @@ GRANT ALL PRIVILEGES ON DATABASE evennia TO evennia;
 [Here](https://gist.github.com/Kartones/dd3ff5ec5ea238d4c546) is a cheat-sheet for psql commands.
 
 We create a database user 'evennia' and a new database named `evennia` (you can call them whatever you want though). We then grant the 'evennia' user full privileges to the new database so it can read/write etc to it. 
-If you in the future wanted to completely wipe the database, an easy way to do is to log in as the `postgres` superuser again, then do `CREATE` and `GRANT` steps above again to recreate the database and grant privileges.
+If you in the future wanted to completely wipe the database, an easy way to do is to log in as the `postgres` superuser again, then do `DROP DATABASE evennia;`, then `CREATE` and `GRANT` steps above again to recreate the database and grant privileges.
 
 ### Evennia PostgreSQL configuration
 
