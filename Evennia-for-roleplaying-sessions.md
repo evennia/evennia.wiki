@@ -517,7 +517,7 @@ class CmdGMsheet(MuxCommand):
     def func(self):
         caller = self.caller
         if not self.args:
-            caller.msg("Usage: @gmsheet character [= fieldname value])
+            caller.msg("Usage: @gmsheet character [= fieldname value]")
              
         if self.rhs:
             # rhs (right-hand-side) is set only if a '=' 
