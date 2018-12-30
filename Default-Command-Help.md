@@ -32,13 +32,13 @@ information about how commands work can be found in the documentation for [Comma
 - [@cpattr](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cpattr-cmdcpattr) - copy attributes between objects
 - [@create](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdcreate) - create new objects
 - [@cwho](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cwho-cmdcwho) - show who is listening to a channel
+- [@delaccount](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-delaccount-cmddelaccount) - delete an account from the server
 - [@desc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-desc-cmddesc) - describe an object or the current room.
 - [@destroy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-destroy-cmddestroy) - permanently delete objects
 - [@dig](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-dig-cmddig) - build new rooms and connect them to the current location
 - [@emit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit) - admin command for emitting message to multiple objects
 - [@examine](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-examine-cmdexamine) - get detailed information about an object
 - [@find](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-find-cmdfind) - search the database for objects
-- [@force](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-force-cmdforce) - forces an object to execute a command
 - [@ic](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ic-cmdic) - control an object you have permission to puppet
 - [@irc2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-irc2chan-cmdirc2chan) - link an evennia channel to an external IRC channel
 - [@link](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-link-cmdlink) - link existing rooms together with exits
@@ -367,7 +367,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     reason to be able to later remember why the ban was put in place.
 
     It is often preferable to ban an account from the server than to
-    delete an account with @accounts/delete. If banned by name, that account
+    delete an account with @delaccount. If banned by name, that account
     account can no longer be logged into.
 
     IP (Internet Protocol) address banning allows blocking all access
@@ -416,6 +416,28 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
 Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
 
 
+#### @delaccount (CmdDelAccount)
+```
+    delete an account from the server
+
+    Usage:
+      @delaccount[/switch] <name> [: reason]
+
+    Switch:
+      delobj - also delete the account's currently
+               assigned in-game object.
+
+    Completely deletes a user from the server database,
+    making their nick and e-mail again available.
+```
+- **key:** *@delaccount*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(delaccount) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"Admin"*
+- **Source:** class `CmdDelAccount` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
+
 #### @emit (CmdEmit)
 ```
     admin command for emitting message to multiple objects
@@ -441,24 +463,6 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
 - **[locks](Locks):** *"cmd:perm(emit) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"Admin"*
 - **Source:** class `CmdEmit` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
-Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
-
-
-#### @force (CmdForce)
-```
-    forces an object to execute a command
-
-    Usage:
-        @force <object>=<command string>
-
-    Example:
-        @force bob=get stick
-```
-- **key:** *@force*
-- **aliases:** 
-- **[locks](Locks):** *"cmd:perm(spawn) or perm(Builder)"*
-- **[`help_category`](Help-System):** *"Building"*
-- **Source:** class `CmdForce` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
 Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
 
 
