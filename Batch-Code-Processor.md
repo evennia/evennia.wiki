@@ -103,7 +103,7 @@ To take a look at the full code snippet you are about to run, use `ll` (a batch-
 ```python
     from evennia.utils import create, search
     from evennia.contrib.tutorial_examples import red_button
-    from typeclasses.objects Object
+    from typeclasses.objects import Object
     
     limbo = search.objects(caller, 'Limbo', global_search=True)[0]
 
