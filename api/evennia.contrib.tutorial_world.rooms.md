@@ -252,7 +252,7 @@ Also available as the `contents` property.
 
 
 ### BridgeRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1006,7 +1006,7 @@ Also available as the `contents` property.
 
 
 ### DarkRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1261,7 +1261,7 @@ Also available as the `contents` property.
 
 
 ### IntroRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1478,7 +1478,7 @@ Also available as the `contents` property.
 
 
 ### OutroRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1700,7 +1700,7 @@ Also available as the `contents` property.
 
 
 ### TeleportRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1916,7 +1916,7 @@ Also available as the `contents` property.
 
 
 ### TutorialRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -2187,7 +2187,7 @@ Also available as the `contents` property.
 
 
 ### WeatherRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)

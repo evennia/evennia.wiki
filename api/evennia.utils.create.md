@@ -58,7 +58,7 @@ Models covered:
 -------------------
 
 ### create_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L395)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L401)]
 
 ```python
 create_account(key, email, password, typeclass=None, is_superuser=False, \
@@ -93,7 +93,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L342)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L348)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -124,7 +124,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L395)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L401)]
 
 ```python
 create_account(key, email, password, typeclass=None, is_superuser=False, \
@@ -159,7 +159,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L342)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L348)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -190,7 +190,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L243)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L249)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None, \
@@ -216,7 +216,7 @@ create_help_entry(key, entrytext, category="General", locks=None, \
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L293)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L299)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -338,7 +338,7 @@ create_script(typeclass=None, key=None, obj=None, account=None, \
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L243)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L249)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None, \
@@ -364,7 +364,7 @@ create_help_entry(key, entrytext, category="General", locks=None, \
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L293)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L299)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \

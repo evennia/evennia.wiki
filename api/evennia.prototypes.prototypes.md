@@ -57,7 +57,7 @@ Handling storage of prototypes, both database-based ones (DBPrototypes) and thos
 -------------------
 
 ### check_permission
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L688)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L682)]
 
 ```python
 check_permission(prototype_key, action, default=True)
@@ -76,7 +76,7 @@ check_permission(prototype_key, action, default=True)
 
 
 ### save_prototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L150)]
 
 ```python
 save_prototype(**kwargs)
@@ -101,7 +101,7 @@ is expected to have valid permissions.
 
 
 ### delete_prototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L234)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L231)]
 
 ```python
 delete_prototype(prototype_key, caller=None)
@@ -121,7 +121,7 @@ delete_prototype(prototype_key, caller=None)
 
 
 ### format_available_protfuncs
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L600)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L594)]
 
 ```python
 format_available_protfuncs()
@@ -135,7 +135,7 @@ format_available_protfuncs()
 
 
 ### homogenize_prototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L50)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L47)]
 
 ```python
 homogenize_prototype(prototype, custom_keys=None)
@@ -156,7 +156,7 @@ homogenize_prototype(prototype, custom_keys=None)
 
 
 ### init_spawn_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L720)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L715)]
 
 ```python
 init_spawn_value(value, validator=None)
@@ -178,7 +178,7 @@ init_spawn_value(value, validator=None)
 
 
 ### list_prototypes
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L352)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L349)]
 
 ```python
 list_prototypes(caller, key=None, tags=None, show_non_use=False, \
@@ -200,7 +200,7 @@ list_prototypes(caller, key=None, tags=None, show_non_use=False, \
 
 
 ### protfunc_parser
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L537)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L534)]
 
 ```python
 protfunc_parser(value, available_functions=None, testing=False, \
@@ -240,7 +240,7 @@ protfunc_parser(value, available_functions=None, testing=False, \
 
 
 ### prototype_to_str
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L614)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L608)]
 
 ```python
 prototype_to_str(prototype)
@@ -254,7 +254,7 @@ prototype_to_str(prototype)
 
 
 ### save_prototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L150)]
 
 ```python
 save_prototype(**kwargs)
@@ -279,7 +279,7 @@ is expected to have valid permissions.
 
 
 ### search_objects_with_prototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L338)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L335)]
 
 ```python
 search_objects_with_prototype(prototype_key)
@@ -296,7 +296,7 @@ search_objects_with_prototype(prototype_key)
 
 
 ### search_prototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L267)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L264)]
 
 ```python
 search_prototype(key=None, tags=None)
@@ -323,7 +323,7 @@ be found as a match.
 
 
 ### validate_prototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L418)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L415)]
 
 ```python
 validate_prototype(prototype, protkey=None, protparents=None, \
@@ -352,7 +352,7 @@ validate_prototype(prototype, protkey=None, protparents=None, \
 
 
 ### value_to_obj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L761)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L756)]
 
 ```python
 value_to_obj(value, force=True)
@@ -363,7 +363,7 @@ value_to_obj(value, force=True)
 
 
 ### value_to_obj_or_any
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L748)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L743)]
 
 ```python
 value_to_obj_or_any(value)
@@ -377,7 +377,7 @@ value_to_obj_or_any(value)
 -------------------
 
 ## DbPrototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L131)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L128)]
 
 
  *This stores a single prototype, in an Attribute `prototype`.*
@@ -481,7 +481,7 @@ value_to_obj_or_any(value)
 
 
 ### DbPrototype.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -521,7 +521,7 @@ __init__(self, *args, **kwargs)
 
 
 ### DbPrototype.at_script_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L135)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L132)]
 
 ```python
 at_script_creation(self)
@@ -535,7 +535,7 @@ at_script_creation(self)
 -------------------
 
 ## PermissionError
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L36)]
 
 
 
@@ -551,7 +551,7 @@ at_script_creation(self)
 -------------------
 
 ## ValidationError
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L43)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L40)]
 
 
  *Raised on prototype validation errors*

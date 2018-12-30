@@ -52,7 +52,7 @@ Also adds `cache_size()` for monitoring the size of the cache.
 -------------------
 
 ### cache_size
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L572)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L578)]
 
 ```python
 cache_size(mb=True)
@@ -73,7 +73,7 @@ cache_size(mb=True)
 
 
 ### conditional_flush
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L504)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L510)]
 
 ```python
 conditional_flush(max_rmem, force=False)
@@ -95,7 +95,7 @@ conditional_flush(max_rmem, force=False)
 
 
 ### flush_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L445)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L451)]
 
 ```python
 flush_cache(**kwargs)
@@ -110,7 +110,7 @@ flush_cache(**kwargs)
 
 
 ### flush_cached_instance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L474)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L480)]
 
 ```python
 flush_cached_instance(sender, instance, **kwargs)
@@ -121,7 +121,7 @@ flush_cached_instance(sender, instance, **kwargs)
 
 
 ### update_cached_instance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L488)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L494)]
 
 ```python
 update_cached_instance(sender, instance, **kwargs)
@@ -297,7 +297,7 @@ save(self, *args, **kwargs)
 -------------------
 
 ## WeakSharedMemoryModel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L436)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L442)]
 
 
  *Uses a WeakValue dictionary for caching instead of a regular one*
@@ -443,7 +443,7 @@ save(self, *args, **kwargs)
 -------------------
 
 ## WeakSharedMemoryModelBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L426)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L432)]
 
 
  *Uses a WeakValue dictionary for caching instead of a regular one.*

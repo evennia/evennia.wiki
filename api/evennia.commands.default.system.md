@@ -62,7 +62,7 @@ format_script_list(scripts)
 -------------------
 
 ## CmdAbout
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L653)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L598)]
 
 
  *show Evennia info*
@@ -91,7 +91,7 @@ __init__(self, **kwargs)
 
 
 ### CmdAbout.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L668)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L613)]
 
 ```python
 func(self)
@@ -108,16 +108,12 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L461)]
 
 
- *Manage registered accounts*
+ *list all registered accounts*
 
  *Usage:*
   @accounts [nr]
-  @accounts/delete <name or #id> [: reason]
 
- *Switches:*
-  delete    - delete an account from the server
-
- *By default, lists statistics about the Accounts registered with the game.*
+ *Lists statistics about the Accounts registered with the game.*
  *It will list the <nr> amount of latest registered accounts*
  *If not given, <nr> defaults to 10.*
 
@@ -140,7 +136,7 @@ __init__(self, **kwargs)
 
 
 ### CmdAccounts.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L482)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L477)]
 
 ```python
 func(self)
@@ -415,7 +411,7 @@ func(self)
 -------------------
 
 ## CmdServerLoad
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L727)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L671)]
 
 
  *show server load and memory statistics*
@@ -470,7 +466,7 @@ __init__(self, **kwargs)
 
 
 ### CmdServerLoad.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L769)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L713)]
 
 ```python
 func(self)
@@ -484,7 +480,7 @@ func(self)
 -------------------
 
 ## CmdService
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L559)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L504)]
 
 
  *manage system services*
@@ -523,7 +519,7 @@ __init__(self, **kwargs)
 
 
 ### CmdService.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L585)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L530)]
 
 ```python
 func(self)
@@ -580,7 +576,7 @@ func(self)
 -------------------
 
 ## CmdTickers
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L873)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L817)]
 
 
  *View running tickers*
@@ -611,7 +607,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTickers.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L889)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L833)]
 
 ```python
 func(self)
@@ -625,7 +621,7 @@ func(self)
 -------------------
 
 ## CmdTime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L694)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L639)]
 
 
  *show server time statistics*
@@ -655,7 +651,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTime.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L709)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L654)]
 
 ```python
 func(self)

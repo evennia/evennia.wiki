@@ -60,7 +60,6 @@ these to create custom managers.
     - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
       - _**[TypeclassBase](evennia.typeclasses.models#typeclassbase)**_
 - Model
-  - ContentType
   - [Tag](evennia.typeclasses.tags#tag)
   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
     - [Attribute](evennia.typeclasses.attributes#attribute)
@@ -75,7 +74,7 @@ these to create custom managers.
 -------------------
 
 ## DbHolder
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L108)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L105)]
 
 
  *Holder for allowing property access of attributes*
@@ -87,7 +86,7 @@ these to create custom managers.
 
 
 ### DbHolder.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L111)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L108)]
 
 ```python
 __init__(self, obj, name, manager_name="attributes")
@@ -101,7 +100,7 @@ __init__(self, obj, name, manager_name="attributes")
 
 
 ### DbHolder.get_all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L128)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L125)]
 
 ```python
 get_all(self)
@@ -115,7 +114,7 @@ get_all(self)
 -------------------
 
 ## TypeclassBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L75)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L72)]
 
 
  *Metaclass which should be set for the root of model proxies*
@@ -133,7 +132,7 @@ get_all(self)
 -------------------
 
 ## TypedObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L137)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L134)]
 
 
  *Abstract Django model.*
@@ -207,7 +206,7 @@ get_all(self)
 
 
 ### TypedObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -259,7 +258,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L529)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L526)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -283,7 +282,7 @@ access(self, accessing_obj, access_type="read", default=False, \
   use it to feed to its hook methods.
 
 ### TypedObject.at_idmapper_flush
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L377)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L374)]
 
 ```python
 at_idmapper_flush(self)
@@ -307,7 +306,7 @@ If Django were to change this name internally, we need to
 update here (unlikely, but marking just in case).
 
 ### TypedObject.at_rename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L729)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L726)]
 
 ```python
 at_rename(self, oldname, newname)
@@ -321,7 +320,7 @@ at_rename(self, oldname, newname)
  - **newname** (str):  The new name for the instance.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L550)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L547)]
 
 ```python
 check_permstring(self, permstring)
@@ -338,7 +337,7 @@ check_permstring(self, permstring)
  - **result** (bool):  If the permstring is passed or not.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L597)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L594)]
 
 ```python
 delete(self)
@@ -347,39 +346,8 @@ delete(self)
 
  *Cleaning up handlers on the typeclass level*
 
-### TypedObject.web_get_detail_url
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L789)]
-
-```python
-web_get_detail_url(self)
-```
-
-
- *Returns the URI path for a View that allows users to view details for*
- *this object.*
-
- *ex. Oscar (Character) = '/characters/oscar/1/'*
-
- *For this to work, the developer must have defined a named view somewhere*
- *in urls.py that follows the format 'modelname-action', so in this case*
- *a named view of 'character-detail' would be referenced by this method.*
-
- *ex.*
- *url(r'characters/(?P<slug>[\w\d\-]+)/(?P<pk>[0-9]+)/$',*
-  CharDetailView.as_view(), name='character-detail')
-
- *If no View has been created and defined in urls.py, returns an*
- *HTML anchor.*
-
- *This method is naive and simply returns a path. Securing access to*
- *the actual view and limiting who can view this object is the developer's*
- *responsibility.*
-
-#### Returns:
- - **path** (str):  URI path to object detail page, if defined.
-
 ### TypedObject.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L679)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L676)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -406,7 +374,7 @@ searching, and is expected to produce something useful for
 builders.
 
 ### TypedObject.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L705)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L702)]
 
 ```python
 get_extra_info(self, looker, **kwargs)
@@ -430,7 +398,7 @@ get_extra_info(self, looker, **kwargs)
   conventionally with a leading space.
 
 ### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L416)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L413)]
 
 ```python
 is_typeclass(self, typeclass, exact=True)
@@ -455,7 +423,7 @@ is_typeclass(self, typeclass, exact=True)
   typeclass.
 
 ### TypedObject.set_class_from_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L191)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
 
 ```python
 set_class_from_typeclass(self, typeclass_path=None)
@@ -465,7 +433,7 @@ set_class_from_typeclass(self, typeclass_path=None)
 
 
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L449)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L446)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \
@@ -505,143 +473,6 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, \
   given one fails for some reason. Instead the old one will
   be preserved.
  - **clean_cmdsets** (bool, optional):  Delete all cmdsets on the object.
-
-### TypedObject.web_get_admin_url
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L744)]
-
-```python
-web_get_admin_url(self)
-```
-
-
- *Returns the URI path for the Django Admin page for this object.*
-
- *ex. Account#1 = '/admin/accounts/accountdb/1/change/'*
-
-#### Returns:
- - **path** (str):  URI path to Django Admin page for object.
-
-### TypedObject.web_get_create_url
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L758)]
-
-```python
-web_get_create_url(cls)
-```
-
-
- *Returns the URI path for a View that allows users to create new*
- *instances of this object.*
-
- *ex. Chargen = '/characters/create/'*
-
- *For this to work, the developer must have defined a named view somewhere*
- *in urls.py that follows the format 'modelname-action', so in this case*
- *a named view of 'character-create' would be referenced by this method.*
-
- *ex.*
- *url(r'characters/create/', ChargenView.as_view(), name='character-create')*
-
- *If no View has been created and defined in urls.py, returns an*
- *HTML anchor.*
-
- *This method is naive and simply returns a path. Securing access to*
- *the actual view and limiting who can create new objects is the*
- *developer's responsibility.*
-
-#### Returns:
- - **path** (str):  URI path to object creation page, if defined.
-
-### TypedObject.web_get_delete_url
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L853)]
-
-```python
-web_get_delete_url(self)
-```
-
-
- *Returns the URI path for a View that allows users to delete this object.*
-
- *ex. Oscar (Character) = '/characters/oscar/1/delete/'*
-
- *For this to work, the developer must have defined a named view somewhere*
- *in urls.py that follows the format 'modelname-action', so in this case*
- *a named view of 'character-detail' would be referenced by this method.*
-
- *ex.*
- *url(r'characters/(?P<slug>[\w\d\-]+)/(?P<pk>[0-9]+)/delete/$',*
-  CharDeleteView.as_view(), name='character-delete')
-
- *If no View has been created and defined in urls.py, returns an*
- *HTML anchor.*
-
- *This method is naive and simply returns a path. Securing access to*
- *the actual view and limiting who can delete this object is the developer's*
- *responsibility.*
-
-#### Returns:
- - **path** (str):  URI path to object deletion page, if defined.
-
-### TypedObject.web_get_detail_url
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L789)]
-
-```python
-web_get_detail_url(self)
-```
-
-
- *Returns the URI path for a View that allows users to view details for*
- *this object.*
-
- *ex. Oscar (Character) = '/characters/oscar/1/'*
-
- *For this to work, the developer must have defined a named view somewhere*
- *in urls.py that follows the format 'modelname-action', so in this case*
- *a named view of 'character-detail' would be referenced by this method.*
-
- *ex.*
- *url(r'characters/(?P<slug>[\w\d\-]+)/(?P<pk>[0-9]+)/$',*
-  CharDetailView.as_view(), name='character-detail')
-
- *If no View has been created and defined in urls.py, returns an*
- *HTML anchor.*
-
- *This method is naive and simply returns a path. Securing access to*
- *the actual view and limiting who can view this object is the developer's*
- *responsibility.*
-
-#### Returns:
- - **path** (str):  URI path to object detail page, if defined.
-
-### TypedObject.web_get_update_url
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L821)]
-
-```python
-web_get_update_url(self)
-```
-
-
- *Returns the URI path for a View that allows users to update this*
- *object.*
-
- *ex. Oscar (Character) = '/characters/oscar/1/change/'*
-
- *For this to work, the developer must have defined a named view somewhere*
- *in urls.py that follows the format 'modelname-action', so in this case*
- *a named view of 'character-update' would be referenced by this method.*
-
- *ex.*
- *url(r'characters/(?P<slug>[\w\d\-]+)/(?P<pk>[0-9]+)/change/$',*
-  CharUpdateView.as_view(), name='character-update')
-
- *If no View has been created and defined in urls.py, returns an*
- *HTML anchor.*
-
- *This method is naive and simply returns a path. Securing access to*
- *the actual view and limiting who can modify objects is the developer's*
- *responsibility.*
-
-#### Returns:
- - **path** (str):  URI path to object update page, if defined.
 
 
 
