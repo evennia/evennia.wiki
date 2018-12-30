@@ -161,7 +161,7 @@ class ChargenRoom(Room):
         "this is called only at first creation"
         self.cmdset.add(ChargenCmdset, permanent=True)
 ```
-Note how new rooms created with this typeclass will always start with `ChargenCmdset` on themselves. Don't forget the `permanent=True` keyword or you will loose the cmdset after a server reload. For more information about [Command Sets](Command-Sets) and [Commands](Commands), see the respective links. 
+Note how new rooms created with this typeclass will always start with `ChargenCmdset` on themselves. Don't forget the `permanent=True` keyword or you will lose the cmdset after a server reload. For more information about [Command Sets](Command-Sets) and [Commands](Commands), see the respective links. 
 
 ### Testing chargen
 

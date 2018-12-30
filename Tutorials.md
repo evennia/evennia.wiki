@@ -77,6 +77,7 @@ _Design various game systems and achieve particular effects._
 - [Tutorial: Make automatic tweets of game statistics](https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats)
 - [Tutorial: Handling virtual time in your game](Gametime-Tutorial)
 - [Tutorial: Setting up a coordinate system for rooms](Coordinates)
+- [Tutorial: customize the way channels and channel commands work in your game](Customize-channels)
 - [Tutorial: Adding unit tests to your game project](https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial)
 
 ### Contrib

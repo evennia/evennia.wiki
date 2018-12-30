@@ -54,6 +54,7 @@ Any system that supports Python should work. We'll describe how to install every
   - Windows users need [MS Visual C++](http://aka.ms/vcpython27).
 - [Django](http://www.djangoproject.com) (v1.11, not yet v2.0+), be warned that latest dev version is usually untested with Evennia)
   - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
+    - Rasbian-Linux users also need to install 'libjpeg62-turbo-dev' as missing dependency to build Pillow.
 
 
 ## Linux Install
@@ -125,8 +126,10 @@ You can [configure Evennia](Server-Conf#settings-file) extensively, for example 
 ```
 cd mygame
 evennia migrate      # (this creates the database)
-evennia start        # (make sure to create a superuser when asked. Email is optional.)
+evennia start        # (create a superuser when asked. Email is optional.)
 ```
+
+> Note: In many linux distros you may get an error about a missing `zope.interface` module here. The solution for this is found in the [Linux Troubleshooting](#linux-troubleshooting) section. 
 
 > Server logs are found in `mygame/server/logs/`. To easily view server logs live in the terminal, use `evennia -l` (exit the log-view with Ctrl-C).
 
@@ -180,6 +183,7 @@ The text `(evenv)` should appear next to your prompt to show the virtual environ
 Next, install Evennia into your active virtualenv. Make sure you are standing at the top of your mud directory tree (so you see the `evennia/` and `pydev/` folders) and run
 
 ```
+pip install --upgrade pip   # old pip versions may be an issue on mac
 pip install -e evennia
 ```
 
@@ -205,7 +209,7 @@ You can [configure Evennia](Server-Conf#settings-file) extensively, for example 
 ```
 cd mygame
 evennia migrate  # (this creates the database)
-evennia start    # (make sure to create a superuser when asked. Email is optional.)
+evennia start    # (create a superuser when asked. Email is optional.)
 ```
 
 > Server logs are found in `mygame/server/logs/`. To easily view server logs live in the terminal, use `evennia -l` (exit the log-view with Ctrl-C).
@@ -288,7 +292,7 @@ You can [configure Evennia](Server-Conf#settings-file) extensively, for example 
 ```
 cd mygame
 evennia migrate    # (this creates the database)
-evennia start      # (make sure to create a superuser when asked. Email is optional.)
+evennia start      # (create a superuser when asked. Email is optional.)
 ```
 
 > Server logs are found in `mygame/server/logs/`. To easily view server logs live in the terminal, use `evennia -l` (exit the log-view with Ctrl-C).
@@ -345,3 +349,4 @@ you can run `evennia -l`, or (in the future) start the server with `evennia star
 operable program or batch file.` error, you can `mkdir evenv` then `python -m virtualenv .` as a workaround.
 - If you are using an older version of Twisted than 16.x or if you are using an older version of Evennia with the latest version of Twisted you may get an error at startup. The error is due to the Twisted executable changing names on Windows from `twistd.py` to `twistd.exe`. Easiest is to upgrade Evennia with `pip install --upgrade -e evennia`. If you don't want that you can instead edit `evennia\evennia\server\twistd.bat`. This is a file containing a single line of text. Change the single occurrence of `twistd.py` to instead read `twistd.exe`. Save. Evennia should now start correctly.
 - Some Windows users get an error installing the Twisted 'wheel'. A wheel is a pre-compiled binary package for Python. A common reason for this error is that you are using a 32-bit version of Python, but Twisted has not yet uploaded the latest 32-bit wheel. Easiest way to fix this is to install a slightly older Twisted version. So if, say, version `16.1` failed, install `16.0` manually with `pip install twisted==16.0`. Alternatively you could try to get a 64-bit version of Python (uninstall the 32bit one). If so, you must then `deactivate` the virtualenv, delete the `evenv` folder and recreate it anew (it will then use the new Python executable).
+- If your server won't start, with no error messages (and indeed no log files at all when starting from scratch), try to start with `evennia ipstart` instead. If you then see an error about 'system cannot find the path specified`, it may be that the file `evennia/evennia/server/twistd.bat` has the wrong path to the `twistd` executable. This file is auto-generated, so try to delete it and then run `evennia start` to rebuild it and see if it works. If it still doesn't work you need to open it in a text editor like Notepad. It's just one line containing within quotes the path to the `twistd.exe` executable as determined by Evennia. If you installed Twisted in a non-standard location this might be wrong and you should update the line to the real location. 

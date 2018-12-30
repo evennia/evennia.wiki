@@ -76,5 +76,5 @@ x = not ported to Python 3
 * twisted.words.protocols.irc x
  * https://twistedmatrix.com/trac/ticket/6320
   * "Python 3 support for twisted.words.protocols.irc"
- * https://twistedmatrix.com/trac/ticket/6564
+ * ~https://twistedmatrix.com/trac/ticket/6564~
   * "Replace usage of builtin reduce in twisted.words"
