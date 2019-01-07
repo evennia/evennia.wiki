@@ -403,6 +403,113 @@ In `glance`, we also use `{obj.key}` to indicate we want to show the room's key.
 
 ### Everything can be a function
 
+The keyword arguments of `add_choice` are often strings (type `str`).  But each of these arguments can also be a function.  This allows for a lot of customization, since we define the callbacks that will be executed to achieve such and such an operation.
+
+To demonstrate, we will try to add a new feature.  Our building menu for rooms isn't that bad, but it would be great to be able to edit exits too.  So we can add a new menu choice below description... but how to actually edit exits?  Exits are not just an attribute to set: exits are objects (of type `Exit` by default) which stands between two rooms (object of type `Room`).  So how can we show that?
+
+First let's add a couple of exits in limbo, so we have something to work with:
+
+```
+@tunnel n
+@tunnel s
+```
+
+This should create two new rooms, exits leading to them from limbo and back to limbo.
+
+```
+> look
+A beautiful meadow(#2)
+This is a beautiful meadow.  But so beautiful I can't describe it.
+Exits: north(#4) and south(#7)
+```
+
+We can access room exits with the `exits` property:
+
+```
+> @py here.exits
+[<Exit: north>, <Exit: south>]
+```
+
+So what we need is to display this list in our building menu... and to allow to edit it would be great.  Perhaps even add new exits?
+
+First of all, let's write a function to display the `glance` on existing exits.  Here's the code, it's explained below:
+
+```python
+class RoomBuildingMenu(BuildingMenu):
+
+    """
+    Building menu to edit a room.
+
+    """
+
+    def init(self, room):
+        self.add_choice("title", key="t", attr="key", glance="{obj.key}", text="""
+                -------------------------------------------------------------------------------
+                Editing the title of {{obj.key}}(#{{obj.id}})
+
+                You can change the title simply by entering it.
+                Use |y{back}|n to go back to the main menu.
+
+                Current title: |c{{obj.key}}|n
+        """.format(back="|n or |y".join(self.keys_go_back)))
+        self.add_choice_edit("description", "d")
+        self.add_choice("exits", "e", glance=glance_exits, attr="exits")
+
+
+# Menu functions
+def glance_exits(room):
+    """Show the room exits."""
+    if room.exits:
+        glance = ""
+        for exit in room.exits:
+            glance += "\n  |y{exit}|n".format(exit=exit.key)
+
+        return glance
+
+    return "\n  |gNo exit yet|n"
+```
+
+When the building menu opens, it displays each choice to the caller.  A choice is displayed with its title (rendered a bit nicely to show the key as well) and the glance.  In the case of the `exits` choice, the glance is a function, so the building menu calls this function giving it the object being edited (the room here).  The function should return the text to see.
+
+```
+> @edit here
+Building menu: A beautiful meadow
+
+ [T]itle: A beautiful meadow
+ [D]escription: 
+   This is a beautiful meadow.  But so beautiful I can't describe it.
+ [E]xits: 
+  north
+  south
+ [Q]uit the menu
+
+> q
+Closing the editor.
+```
+
+> How do I know the parameters of the function to give?
+
+The function you give can accept a lot of different parameters.  This allows for a flexible approach but might seem complicated at first.  Basically, your function can accept any parameter, and the building menu will send only the parameter based on their names.  If your function defines an argument named `caller` for instance (like `def func(caller):` ), then the building menu knows that the first argument should contain the caller of the building menu.  Here are the arguments, you don't have to specify them (if you do, they need to have the same name):
+
+- `menu`: if your function defines an argument named `menu`, it will contain the building menu itself.
+- `choice`: if your function defines an argument named `choice`, it will contain the `Choice` object representing this menu choice.
+- `string`: if your function defines an argument named `string`, it will contain the user input to reach this menu choice.  This is not very useful, except on `nomatch` callbacks which we'll see later.
+- `obj`: if your function defines an argument named `obj`, it will contain the building menu edited object.
+- `caller`: if your function defines an argument named `caller`, it will contain the caller of the building menu.
+- Anything else: any other argument will contain the object being edited by the building menu.
+
+So in our case:
+
+```python
+def glance_exits(room):
+```
+
+The only argument we need is `room`.  It's not present in the list of possible arguments, so the editing object of the building menu (the room, here) is given.
+
+> Why is it useful to get the menu or choice object?
+
+Most of the time, you will not need these arguments.  In very rare cases, you will use either to get to specific data (like the default attribute that was set).  This tutorial will not elaborate on these possibilities, however, just know that they exist.
+
 ### Sub-menus for complex menus
 
 ### Generic menu options
