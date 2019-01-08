@@ -2,15 +2,15 @@
 
 # The building_menu contrib
 
-This contrib allows you to write custom and easy to use building menu.  As the name implies, these menus are most useful for building things, that is, your builders might appreciate them, although you can use them for your players as well.
+This contrib allows you to write custom and easy to use building menus.  As the name implies, these menus are most useful for building things, that is, your builders might appreciate them, although you can use them for your players as well.
 
-Building menus are somewhat similar to `EvMenu` although they don't use the same system at all, and make building easier, more specifically.  They attempt to replicate what other engines refer to "building editors", which allow to build in a menu instead of having to enter a lot of complex commands.  Builders might appreciate this simplicity, and if the code that was used to create them is simple as well, coders could find this contrib useful.
+Building menus are somewhat similar to `EvMenu` although they don't use the same system at all and are intended to make building easier.  They replicate what other engines refer to as "building editors", which allow to you to build in a menu instead of having to enter a lot of complex commands.  Builders might appreciate this simplicity, and if the code that was used to create them is simple as well, coders could find this contrib useful.
 
 ## A simple menu
 
 Before diving in, there are some things to point out:
 
-- Building menus require to work on an object.  This object will be edited by manipulations in the menu.  So that you could create a menu to add/edit a room, an exit, a character and so on.
+- Building menus work on an object.  This object will be edited by manipulations in the menu.  So you can create a menu to add/edit a room, an exit, a character and so on.
 - Building menus are arranged in layers of choices.  A choice gives access to an option or to a sub-menu.  Choices are linked to commands (usually very short).  For instance, in the example shown below, to edit the room key, after opening the building menu, you can type `k`.  That will lead you to the key choice where you can enter a new key for the room.  Then you can enter `@` to leave this choice and go back to the entire menu.  (All of this can be changed).
 - To open the menu, you will need something like a command.  This contrib offers a basic command for demonstration, but we will override it in this example, using the same code with more flexibility.
 
@@ -68,7 +68,7 @@ class EditCmd(Command):
 
 This command is rather simple in itself:
 
-1. It has key `@edit` and a lock to only allow builders to use it.
+1. It has a key `@edit` and a lock to only allow builders to use it.
 2. In its `func` method, it begins by checking the arguments, returning an error if no argument is specified.
 3. It then searches for the given argument.  We search globally.  The `search` method used in this way will return the found object or `None`.  It will also send the error message to the caller if necessary.
 4. Assuming we have found an object, we check the object `typename`.  This will be used later when we want to display several building menus.  For the time being, we only handle `Room`.  If the caller specified something else, we'll display an error.
@@ -235,19 +235,19 @@ class RoomBuildingMenu(BuildingMenu):
 
 > We've added the menu choice for `key` here, why is another menu choice defined for `quit`?
 
-Our building menu creates a choice at the end of our choice list if it's a top-level menu (sub-menus don't have this feature).  You can, however, override it, to provide a different "quit" message, or to perform some actions.
+Our building menu creates a choice at the end of our choice list if it's a top-level menu (sub-menus don't have this feature).  You can, however, override it to provide a different "quit" message or to perform some actions.
 
 I encourage you to play with this code.  As simple as it is, it offers some functionalities already.
 
 ## Customizing building menus
 
-This somewhat long section explains how to customize building menus.  There are different ways, depending on what to achieve.  We'll go from specific to more advanced here.
+This somewhat long section explains how to customize building menus.  There are different ways depending on what you would like to achieve.  We'll go from specific to more advanced here.
 
 ### Generic choices
 
 In the previous example, we've used `add_choice`.  This is one of three methods you can use to add choices.  The other two are to handle more generic actions:
 
-- `add_choice_edit`: this is called to add a choice which points to the `EvEditor`.  This is used to edit a description in most cases, though, again, you could edit other things.  We'll see an example shortly.  `add_choice_edit` uses most of the `add_choice` keyword arguments we'll then see, but usually, we specify only two (sometimes three):
+- `add_choice_edit`: this is called to add a choice which points to the `EvEditor`.  It is used to edit a description in most cases, although you could edit other things.  We'll see an example shortly.  `add_choice_edit` uses most of the `add_choice` keyword arguments we'll see, but usually we specify only two (sometimes three):
     - The choice title as usual.
     - The choice key (command key) as usual.
     - Optionally, the attribute of the object to edit, with the `attr` keyword argument.  By default, `attr` contains `db.desc`.  It means that this persistent data attribute will be edited by the `EvEditor`.  You can change that to whatever you want though.
@@ -508,7 +508,7 @@ The only argument we need is `room`.  It's not present in the list of possible a
 
 > Why is it useful to get the menu or choice object?
 
-Most of the time, you will not need these arguments.  In very rare cases, you will use either to get to specific data (like the default attribute that was set).  This tutorial will not elaborate on these possibilities, however, just know that they exist.
+Most of the time, you will not need these arguments.  In very rare cases, you will use them to get specific data (like the default attribute that was set).  This tutorial will not elaborate on these possibilities. Just know that they exist.
 
 ### Sub-menus for complex menus
 
