@@ -508,8 +508,557 @@ The only argument we need is `room`.  It's not present in the list of possible a
 
 > Why is it useful to get the menu or choice object?
 
-Most of the time, you will not need these arguments.  In very rare cases, you will use them to get specific data (like the default attribute that was set).  This tutorial will not elaborate on these possibilities. Just know that they exist.
+Most of the time, you will not need these arguments.  In very rare cases, you will use them to get specific data (like the default attribute that was set).  This tutorial will not elaborate on these possibilities.  Just know that they exist.
+
+We should also define a text callback, so that we can enter our menu to see the room exits.  We'll see how to edit them in the next section but this is a good opportunity to show a more complete callback.  To see it in action, as usual, replace the class and functions in `commands/building.py`:
+
+```python
+# Our building menu
+
+class RoomBuildingMenu(BuildingMenu):
+
+    """
+    Building menu to edit a room.
+
+    """
+
+    def init(self, room):
+        self.add_choice("title", key="t", attr="key", glance="{obj.key}", text="""
+                -------------------------------------------------------------------------------
+                Editing the title of {{obj.key}}(#{{obj.id}})
+
+                You can change the title simply by entering it.
+                Use |y{back}|n to go back to the main menu.
+
+                Current title: |c{{obj.key}}|n
+        """.format(back="|n or |y".join(self.keys_go_back)))
+        self.add_choice_edit("description", "d")
+        self.add_choice("exits", "e", glance=glance_exits, attr="exits", text=text_exits)
+
+
+# Menu functions
+def glance_exits(room):
+    """Show the room exits."""
+    if room.exits:
+        glance = ""
+        for exit in room.exits:
+            glance += "\n  |y{exit}|n".format(exit=exit.key)
+
+        return glance
+
+    return "\n  |gNo exit yet|n"
+
+def text_exits(caller, room):
+    """Show the room exits in the choice itself."""
+    text = "-" * 79
+    text += "\n\nRoom exits:"
+    text += "\n Use |y@c|n to create a new exit."
+    text += "\n\nExisting exits:"
+    if room.exits:
+        for exit in room.exits:
+            text += "\n  |y@e {exit}|n".format(exit=exit.key)
+            if exit.aliases.all():
+                text += " (|y{aliases}|n)".format(aliases="|n, |y".join(
+                        alias for alias in exit.aliases.all()))
+            if exit.destination:
+                text += " toward {destination}".format(destination=exit.get_display_name(caller))
+    else:
+        text += "\n\n |gNo exit has yet been defined.|n"
+
+    return text
+```
+
+Look at the second callback in particular.  It takes an additional argument, the caller (remember, the argument names are important, their order is not relevant).  This is useful for displaying destination of exits accurately.  Here is a demonstration of this menu:
+
+```
+> @edit here
+Building menu: A beautiful meadow
+
+ [T]itle: A beautiful meadow
+ [D]escription: 
+   This is a beautiful meadow.  But so beautiful I can't describe it.
+ [E]xits: 
+  north
+  south
+ [Q]uit the menu
+
+> e
+-------------------------------------------------------------------------------
+
+Room exits:
+ Use @c to create a new exit.
+
+Existing exits:
+  @e north (n) toward north(#4)
+  @e south (s) toward south(#7)
+
+> @
+Building menu: A beautiful meadow
+
+ [T]itle: A beautiful meadow
+ [D]escription: 
+   This is a beautiful meadow.  But so beautiful I can't describe it.
+ [E]xits: 
+  north
+  south
+ [Q]uit the menu
+
+> q
+Closing the building menu.
+```
+
+Using callbacks allows a great flexibility.  We'll now see how to handle sub-menus.
 
 ### Sub-menus for complex menus
 
+A menu is relatively flat: it has a root (where you see all the menu choices) and individual choices you can go to using the menu choice keys.  Once in a choice you can type some input or go back to the root menu by entering the return command (usually `@`).
+
+Why shouldn't individual exits have their own menu though?  Say, you edit an exit and can change its key, description or aliases... perhaps even destination?  Why ever not?  It would make building much easier!
+
+The building menu system offers two ways to do that.  The first is nested keys: nested keys allow to go beyond just one menu/choice, to have menus with more layers.  Using them is quick but might feel a bit counter-intuitive at first.  Another option is to create a different menu class and redirect from the first to the second.  This option might require more lines but is more explicit and can be re-used for multiple menus.  Adopt one of them depending of your taste.
+
+#### Nested menu keys
+
+So far, we've only used menu keys with one letter.  We can add more, of course, but menu keys in their simple shape are just command keys.  Press "e" to go to the "exits" choice.
+
+But menu keys can be nested.  Nested keys allow to add choices with sub-menus.  For instance, type "e" to go to the "exits" choice, and then you can type "c" to open a menu to create a new exit, or "d" to open a menu to delete an exit.  The first menu would have the "e.c" key (first e, then c), the second menu would have key as "e.d".
+
+That's more advanced and, if the following code doesn't sound very friendly to you, try the next section which provides a different approach of the same problem.
+
+So we would like to edit exits.  That is, you can type "e" to go into the choice of exits, then enter `@e` followed by the exit name to edit it... which will open another menu.  In this sub-menu you could change the exit key or description.
+
+So we have a menu hierarchy similar to that:
+
+```
+t                       Change the room title
+d                       Change the room description
+e                       Access the room exits
+  [exit name]           Access the exit name sub-menu
+                 [text] Change the exit key
+```
+
+Or, if you prefer an example output:
+
+```
+> look
+A beautiful meadow(#2)
+This is a beautiful meadow.  But so beautiful I can't describe it.
+Exits: north(#4) and south(#7)
+
+> @edit here
+Building menu: A beautiful meadow
+
+ [T]itle: A beautiful meadow
+ [D]escription: 
+   This is a beautiful meadow.  But so beautiful I can't describe it.
+ [E]xits: 
+  north
+  south
+ [Q]uit the menu
+
+> e
+-------------------------------------------------------------------------------
+
+Room exits :
+ Use @c to create a new exit.
+
+Existing exits:
+  @e north (n) toward north(#4)
+  @e south (s) toward south(#7)
+
+> @e north
+Editing: north
+Exit north:
+Enter the exit key to change it, or @ to go back.
+
+New exit key:
+
+> door
+
+Exit door:
+Enter the exit key to change it, or @ to go back.
+
+New exit key:
+
+> @
+
+-------------------------------------------------------------------------------
+
+Room exits :
+ Use @c to create a new exit.
+
+Existing exits:
+  @e door (n) toward door(#4)
+  @e south (s) toward south(#7)
+
+> @
+Building menu: A beautiful meadow
+
+ [T]itle: A beautiful meadow
+ [D]escription: 
+   This is a beautiful meadow.  But so beautiful I can't describe it.
+ [E]xits: 
+  door
+  south
+ [Q]uit the menu
+
+> q
+Closing the building menu.
+```
+
+This needs a bit of code and a bit of explanation.  So here we go... the code first, the explanations next!
+
+```python
+# ... from commands/building.py
+# Our building menu
+
+class RoomBuildingMenu(BuildingMenu):
+
+    """
+    Building menu to edit a room.
+
+    For the time being, we have only one choice: key, to edit the room key.
+
+    """
+
+    def init(self, room):
+        self.add_choice("title", key="t", attr="key", glance="{obj.key}", text="""
+                -------------------------------------------------------------------------------
+                Editing the title of {{obj.key}}(#{{obj.id}})
+
+                You can change the title simply by entering it.
+                Use |y{back}|n to go back to the main menu.
+
+                Current title: |c{{obj.key}}|n
+        """.format(back="|n or |y".join(self.keys_go_back)))
+        self.add_choice_edit("description", "d")
+        self.add_choice("exits", "e", glance=glance_exits, text=text_exits, on_nomatch=nomatch_exits)
+
+        # Exit sub-menu
+        self.add_choice("exit", "e.*", text=text_single_exit, on_nomatch=nomatch_single_exit)
+
+
+
+# Menu functions
+def glance_exits(room):
+    """Show the room exits."""
+    if room.exits:
+        glance = ""
+        for exit in room.exits:
+            glance += "\n  |y{exit}|n".format(exit=exit.key)
+
+        return glance
+
+    return "\n  |gNo exit yet|n"
+
+def text_exits(caller, room):
+    """Show the room exits in the choice itself."""
+    text = "-" * 79
+    text += "\n\nRoom exits:"
+    text += "\n Use |y@c|n to create a new exit."
+    text += "\n\nExisting exits:"
+    if room.exits:
+        for exit in room.exits:
+            text += "\n  |y@e {exit}|n".format(exit=exit.key)
+            if exit.aliases.all():
+                text += " (|y{aliases}|n)".format(aliases="|n, |y".join(
+                        alias for alias in exit.aliases.all()))
+            if exit.destination:
+                text += " toward {destination}".format(destination=exit.get_display_name(caller))
+    else:
+        text += "\n\n |gNo exit has yet been defined.|n"
+
+    return text
+
+def nomatch_exits(menu, caller, room, string):
+    """
+    The user typed something in the list of exits.  Maybe an exit name?
+    """
+    string = string[3:]
+    exit = caller.search(string, candidates=room.exits)
+    if exit is None:
+        return
+
+    # Open a sub-menu, using nested keys
+    caller.msg("Editing: {}".format(exit.key))
+    menu.move(exit)
+    return False
+
+# Exit sub-menu
+def text_single_exit(menu, caller):
+    """Show the text to edit single exits."""
+    exit = menu.keys[1]
+    if exit is None:
+        return ""
+
+    return """
+        Exit {exit}:
+
+        Enter the exit key to change it, or |y@|n to go back.
+
+        New exit key:
+    """.format(exit=exit.key)
+
+def nomatch_single_exit(menu, caller, room, string):
+    """The user entered something in the exit sub-menu.  Replace the exit key."""
+    # exit is the second key element: keys should contain ['e', <Exit object>]
+    exit = menu.keys[1]
+    if exit is None:
+        caller.msg("|rCannot find the exit.|n")
+        menu.move(back=True)
+        return False
+
+    exit.key = string
+    return True
+```
+
+> That's a lot of code!  And we only handle editing the exit key!
+
+That's why at some point you might want to write a real sub-menu, instead of using simple nested keys.  But you might need both to build pretty menus too!
+
+1. The first thing new is in our menu class.  After creating a `on_nomatch` callback for the exits menu (that shouldn't be a surprised), we need to add a nested key.  We give this menu a key of `"e.*"`.  That's a bit odd!  "e" is our key to the exits menu, . is the separator to indicate a nested menu, and * means anything.  So basically, we create a nested menu that is contains within the exits menu and anything.  We'll see what this "anything" is in practice.
+2. The `glance_exits` and `text_exits` are basically the same.
+3. The `nomatch_exits` is short but interesting.  It's called when we enter some text in the "exits" menu (that is, in the list of exits).  We have said that the user should enter `@e` followed by the exit name to edit it.  So in the `nomatch_exits` callbac, we check for that input.  If the entered text begins by `@e`, we try to find the exit in the room.  If we do...
+4. We call the `menu.move` method.  That's where things get a bit complicated with nested menus: we need to use `menu.move` to change from layer to layer.  Here, we are in the choice of exits (the exits menu, of key "e").  We need to go down one layer to edit an exit.  So we call `menu.move` and give it an exit object.  The menu system remembers what position the user is based on the keys she has entered: when the user opens the menu, there is no key.  If she selects the exits choice, the menu key being "e", the position of the user is `["e"]` (a list with the menu keys).  If we call `menu.move`, whatever we give to this method will be appended to the list of keys, so that the user position becomes `["e", <Exit object>]`.
+5. In the menu class, we have defined the menu "e.*", meaning "the menu contained in the exits choice plus anything".  The "anything" here is an exit:  we have called `menu.move(exit)`, so the `"e.*"` menu choice is chosen.
+6. In this menu, the text is set to a callback.  There is also a `on_nomatch` callback that is called whenever the user enters some text.  If so, we change the exit name.
+
+Using `menu.move` like this is a bit confusing at first.  Sometimes it's useful.  In this case, if we want a more complex menu for exits, it makes sense to use a real sub-menu, not nested keys like this.  But sometimes, you will find yourself in a situation where you don't need a full menu to handle a choice.
+
+#### Full sub-menu as separate classes
+
+The best way to handle individual exits is to create two separate classes:
+
+- One for the room menu.
+- One for the individual exit menu.
+
+The first one will have to redirect on the second.  This might be more intuitive and flexible, depending on what you want to achieve.  So let's build two menus:
+
+```python
+# Still in commands/building.py, replace the menu class and functions by...
+# Our building menus
+
+class RoomBuildingMenu(BuildingMenu):
+
+    """
+    Building menu to edit a room.
+    """
+
+    def init(self, room):
+        self.add_choice("title", key="t", attr="key", glance="{obj.key}", text="""
+                -------------------------------------------------------------------------------
+                Editing the title of {{obj.key}}(#{{obj.id}})
+
+                You can change the title simply by entering it.
+                Use |y{back}|n to go back to the main menu.
+
+                Current title: |c{{obj.key}}|n
+        """.format(back="|n or |y".join(self.keys_go_back)))
+        self.add_choice_edit("description", "d")
+        self.add_choice("exits", "e", glance=glance_exits, text=text_exits, on_nomatch=nomatch_exits)
+
+
+# Menu functions
+def glance_exits(room):
+    """Show the room exits."""
+    if room.exits:
+        glance = ""
+        for exit in room.exits:
+            glance += "\n  |y{exit}|n".format(exit=exit.key)
+
+        return glance
+
+    return "\n  |gNo exit yet|n"
+
+def text_exits(caller, room):
+    """Show the room exits in the choice itself."""
+    text = "-" * 79
+    text += "\n\nRoom exits:"
+    text += "\n Use |y@c|n to create a new exit."
+    text += "\n\nExisting exits:"
+    if room.exits:
+        for exit in room.exits:
+            text += "\n  |y@e {exit}|n".format(exit=exit.key)
+            if exit.aliases.all():
+                text += " (|y{aliases}|n)".format(aliases="|n, |y".join(
+                        alias for alias in exit.aliases.all()))
+            if exit.destination:
+                text += " toward {destination}".format(destination=exit.get_display_name(caller))
+    else:
+        text += "\n\n |gNo exit has yet been defined.|n"
+
+    return text
+
+def nomatch_exits(menu, caller, room, string):
+    """
+    The user typed something in the list of exits.  Maybe an exit name?
+    """
+    string = string[3:]
+    exit = caller.search(string, candidates=room.exits)
+    if exit is None:
+        return
+
+    # Open a sub-menu, using nested keys
+    caller.msg("Editing: {}".format(exit.key))
+    menu.open_submenu("commands.building.ExitBuildingMenu", exit, parent_keys=["e"])
+    return False
+
+class ExitBuildingMenu(BuildingMenu):
+
+    """
+    Building menu to edit an exit.
+
+    """
+
+    def init(self, exit):
+        self.add_choice("key", key="k", attr="key", glance="{obj.key}")
+        self.add_choice_edit("description", "d")
+```
+
+The code might be much easier to read.  But before detailing it, let's see how it behaves in the game:
+
+```
+> @edit here
+Building menu: A beautiful meadow
+
+ [T]itle: A beautiful meadow
+ [D]escription: 
+   This is a beautiful meadow.  But so beautiful I can't describe it.
+ [E]xits: 
+  door
+  south
+ [Q]uit the menu
+
+> e
+-------------------------------------------------------------------------------
+
+Room exits:
+ Use @c to create a new exit.
+
+Existing exits:
+  @e door (n) toward door(#4)
+  @e south (s) toward south(#7)
+
+Editing: door
+
+> @e door
+Building menu: door
+
+ [K]ey: door
+ [D]escription: 
+   None
+
+> k
+-------------------------------------------------------------------------------
+key for door(#4)
+
+You can change this value simply by entering it.
+
+Use @ to go back to the main menu.
+
+Current value: door
+
+> north
+
+-------------------------------------------------------------------------------
+key for north(#4)
+
+You can change this value simply by entering it.
+
+Use @ to go back to the main menu.
+
+Current value: north
+
+> @
+Building menu: north
+
+ [K]ey: north
+ [D]escription: 
+   None
+
+> d
+----------Line Editor [editor]----------------------------------------------------
+01| None
+----------[l:01 w:001 c:0004]------------(:h for help)----------------------------
+
+> :DD
+Cleared 1 lines from buffer.
+
+> This is the northern exit. Cool huh?
+01| This is the northern exit. Cool huh?
+
+> :wq
+Building menu: north
+ [K]ey: north
+ [D]escription: 
+   This is the northern exit.  Cool huh?
+
+> @
+-------------------------------------------------------------------------------
+Room exits:
+ Use @c to create a new exit.
+
+Existing exits:
+  @e north (n) toward north(#4)
+  @e south (s) toward south(#7)
+
+> @
+Building menu: A beautiful meadow
+
+ [T]itle: A beautiful meadow
+ [D]escription: 
+   This is a beautiful meadow.  But so beautiful I can't describe it.
+ [E]xits: 
+  north
+  south
+ [Q]uit the menu
+
+> q
+Closing the building menu.
+
+> look
+A beautiful meadow(#2)
+This is a beautiful meadow.  But so beautiful I can't describe it.
+Exits: north(#4) and south(#7)
+> @py here.exits[0]
+>>> here.exits[0]
+north
+> @py here.exits[0].db.desc
+>>> here.exits[0].db.desc
+This is the northern exit.  Cool huh?
+```
+
+Very simply, we created two menus and bridged them together.  This needs much less callbacks.  There is only one line in the `nomatch_exits` to add:
+
+```python
+    menu.open_submenu("commands.building.ExitBuildingMenu", exit, parent_keys=["e"])
+```
+
+We have to call `open_submenu` on the menu object (which opens, as its name implies, a sub menu) with three arguments:
+
+- The path of the menu class to create.  It's the Python class leading to the menu (notice the dots).
+- The object that will be edited by the menu.  Here, it's our exit, so we give it to the sub-menu.
+- The keys of the parent to open when the sub-menu closes.  Basically, when we're in the root of the sub-menu and press `@`, we'll open the parent menu, with the parent keys.  So we specify `["e"]`, since the parent menus is the "exits" choice.
+
+And that's it.  The new class will be automatically created.  As you can see, we have to create a `on_nomatch` callback to open the sub-menu, but once opened, it automatically close whenever needed.
+
 ### Generic menu options
+
+There are some options that can be set on any menu class.  These options allow for greater customization.  They are class attributes (see the example below), so just set them in the class body:
+
+- `keys_go_back` (default to `["@"]`): the keys to use to go back in the menu hierarchy, from choice to root menu, from sub-menu to parent-menu.  By default, only a `@` is used.  You can change this key for one menu or all of them.  You can define multiple return commands if you want.
+- `sep_keys` (default `"."`): this is the separator for nested keys.  There is no real need to redefine it except if you really need the dot as a key, and need nested keys in your menu.
+- `joker_key` (default to `"*"`): used for nested keys to indicate "any key".  Again, you shouldn't need to change it unless you want to be able to use the @*@ in a command key, and also need nested keys in your menu.
+- `min_shortcut` (default to `1`): although we didn't see it here, one can create a menu choice without giving it a key.  If so, the menu system will try to "guess" the key.  This option allows to change the minimum length of any key for security reasons.
+
+To set one of them just do so in your menu class(es):
+
+```python
+class RoomBuildingMenu(BuildingMenu):
+    keys_go_back = ["/"]
+    min_shortcut = 2
+```
+
+## Conclusion
+
+Building menus mean to save you time and create a rich yet simple interface.  But they can be complicated to learn and require reading the source code to find out how to do such and such a thing.  This documentation, however long, is an attempt at describing this system, but chances are you'll still have questions about it after reading it, especially if you try to push this system to a great extent.  Do not hesitate to read the documentation of this contrib, it's meant to be exhaustive but user-friendly.
