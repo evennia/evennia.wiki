@@ -21,7 +21,7 @@ This explains common recurring terms used in the Evennia docs. It will be expand
 - _[property](#property)_ - a python property
 - _evenv_ - see _[virtualenv](#virtualenv)_
 - _[repository](#repository)_ - a store of source code + source history
-- _[script](#script) - a building block for custom storage, systems and time-keepint
+- _[script](#script)_ - a building block for custom storage, systems and time-keepint
 - _[session](#session)_ - represents one client connection
 - _[ticker](#ticker)_ - Allows to run events on a steady 'tick'
 - _[twisted](#twisted)_ - networking engine responsible for Evennia's event loop and communications
