@@ -176,24 +176,24 @@ You can also specify the prototype directly as a valid Python dictionary:
 
 > Note: The `@spawn` command is more lenient about the prototype dictionary than shown here. So you can for example skip the `prototype_key` if you are just testing a throw-away prototype. A random hash will be used to please the validation. You could also skip  `prototype_parent/typeclass` - then the typeclass given by `settings.BASE_OBJECT_TYPECLASS` will be used. 
 
-## Using evennia.utils.spawner()
+## Using evennia.prototypes.spawner()
 
 In code you access the spawner mechanism directly via the call
 
 ```python
-    new_objects = evennia.utils.spawner.spawn(*prototypes)
+    new_objects = evennia.prototypes.spawner.spawn(*prototypes)
 ```
 
 All arguments are prototype dictionaries. The function will return a
 matching list of created objects. Example:
 
 ```python
-    obj1, obj2 = evennia.utils.spawner.spawn({"key": "Obj1", "desc": "A test"},
-                                             {"key": "Obj2", "desc": "Another test"})
+    obj1, obj2 = evennia.prototypes.spawner.spawn({"key": "Obj1", "desc": "A test"},
+                                                  {"key": "Obj2", "desc": "Another test"})
 ```
 > Hint: Same as when using `@spawn`, when spawning from a one-time prototype dict like this, you can skip otherwise required keys, like `prototype_key` or `typeclass`/`prototype_parent`. Defaults will be used.
 
-Note that no `location` will be set automatically when using `evennia.utils.spawner.spawn()`, you
+Note that no `location` will be set automatically when using `evennia.prototypes.spawner.spawn()`, you
 have to specify `location` explicitly in the prototype dict.
 
 If the prototypes you supply are using `prototype_parent` keywords, the spawner will read prototypes from modules 
