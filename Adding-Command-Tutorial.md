@@ -10,11 +10,11 @@ it just `mygame` here). Now you want to try to add a new command. This is the fa
 1. Create a new class in `command.py` inheriting from `default_cmds.MuxCommand`. Let's call it
    `CmdEcho` in this example.
 1. Set the class variable `key` to a good command name, like  `echo`.
-1. Give your class a useful `__doc__` string, this will become the help entry for the Command (see
+1. Give your class a useful _docstring_. A docstring is the string at the very top of a class or function/method. The docstring at the top of the command class is read by Evennia to become the help entry for the Command (see
    [Command Auto-help](Help-System#command-auto-help-system)).
-1. Define a class method `func()` that does stuff. 
+1. Define a class method `func(self)` that echoes your input back to you. 
 
-Below is an example how this all could look:
+Below is an example how this all could look for the echo command:
 
 ```python
         # file mygame/commands/command.py
