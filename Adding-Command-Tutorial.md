@@ -6,7 +6,7 @@ it just `mygame` here). Now you want to try to add a new command. This is the fa
 
 ## Step 1: Creating a custom command
 
-1. Open `mygame/commands/command.py` in a text editor. It already contains some example code.
+1. Open `mygame/commands/command.py` in a text editor. This is just one place commands could be placed but you get it setup from the onset as an easy place to start. It also already contains some example code.
 1. Create a new class in `command.py` inheriting from `default_cmds.MuxCommand`. Let's call it
    `CmdEcho` in this example.
 1. Set the class variable `key` to a good command name, like  `echo`.
