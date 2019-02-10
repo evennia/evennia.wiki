@@ -15,7 +15,7 @@ All the commands in the default command sets should have their doc-strings forma
       Short header
     
       Usage:
-        key[/switches, if any] <mandatory args> [<optional args or types>]
+        key[/switches, if any] <mandatory args> [optional] choice1||choice2||choice3
     
       Switches:
         switch1    - description
@@ -29,7 +29,11 @@ All the commands in the default command sets should have their doc-strings forma
       """
 ```
 
-Two spaces are used for indentation in all default commands. As per standard computer convention, square brackets `[ ]` surround *optional arguments* whereas angled brackets `< >` surround a _description_ of what to write rather than the exact syntax. The `Switches` and `Examples` blocks are added as required by the Command.  
+- Two spaces are used for *indentation* in all default commands. 
+- Square brackets `[ ]` surround *optional, skippable arguments*. 
+- Angled brackets `< >` surround a _description_ of what to write rather than the exact syntax. 
+- *Explicit choices are separated by `|`. To avoid this being parsed as a color code, use `||` (this will come out as a single `|`) or put spaces around the character ("` | `") if there's plenty of room. 
+- The `Switches` and `Examples` blocks are optional based on the Command.  
 
 Here is the `nick` command as an example: 
 
