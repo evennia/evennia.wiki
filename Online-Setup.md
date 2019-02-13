@@ -273,7 +273,7 @@ LOCKDOWN_MODE = True
 # Have clients communicate via wss after connecting with https to port 4001.
 # Without this, you may get DOMException errors when the browser tries
 # to create an insecure websocket from a secure webpage.
-WEBSOCKET_CLIENT_URL = "wss://fqdn:4005"
+WEBSOCKET_CLIENT_URL = "wss://fqdn:4002"
 ```
 
 ### Let's Encrypt
