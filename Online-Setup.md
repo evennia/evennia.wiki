@@ -9,7 +9,7 @@ It's actually very easy to get Evennia itself online if you just want to try hos
 Out of the box, Evennia uses three ports for outward communication. If your computer has a firewall, these should be open for in/out communication (and only these, other ports used by Evennia are internal to your computer only). 
  - `4000`, telnet, for traditional mud clients
  - `4001`, HTTP for the website)
- - `4005`, websocket, for the web client
+ - `4002`, websocket, for the web client
 
 Evennia will by default accept incoming connections on all interfaces (`0.0.0.0`) so in principle anyone knowing the ports to use and has the IP address to your machine should be able to connect to your game. To get your current internet-facing IP-address, [Google for "my ip"](https://www.google.se/search?q=my+ip) or use any of the countless online services that shows this. 
 
@@ -32,11 +32,11 @@ Below is an example of a simple set of settings, mostly using the defaults. Even
 
 SERVERNAME = "MyGame"
 
-# open to the internet: 4000, 4001, 4005
-# closed to the internet (internal use): 4002, 4006
+# open to the internet: 4000, 4001, 4002
+# closed to the internet (internal use): 4005, 4006
 TELNET_PORTS = [4000]
-WEBSOCKET_CLIENT_PORT = 4005
-WEBSERVER_PORTS = [(4001, 4002)]
+WEBSOCKET_CLIENT_PORT = 4002
+WEBSERVER_PORTS = [(4001, 4005)]
 AMP_PORT = 4006
 
 # Optional - security measures limiting interface access
@@ -86,7 +86,7 @@ The `TELNET_*` settings are the most important ones for getting a traditional ba
 # port should be open to the world! 
 # set outgoing port to 80 if you want to run Evennia
 # as the only web server on your machine (if available).
-WEBSERVER_PORTS = [(4001, 4002)]
+WEBSERVER_PORTS = [(4001, 4005)]
 # Optional for security. Change this to the IP your 
 # server can be reached at (normally the same 
 # as TELNET_INTERFACES)
@@ -98,7 +98,7 @@ ALLOWED_HOSTS = ['*']
 ```
 
 The web server is always configured with two ports at a time. The *outgoing* port (`4001` by default) is the port external connections can use. If you don't want users to have to specify the port when they connect, you should set this to `80` - this however only works if you are not running any other web server on the machine. 
-The *internal* port (`4002` by default) is used internally by Evennia to communicate between the Server and the Portal. It should not be available to the outside world. You usually only need to change the outgoing port unless the default internal port is clashing with some other program. 
+The *internal* port (`4005` by default) is used internally by Evennia to communicate between the Server and the Portal. It should not be available to the outside world. You usually only need to change the outgoing port unless the default internal port is clashing with some other program. 
 
 ### Web client
 
@@ -113,7 +113,7 @@ WEBSOCKET_CLIENT_URL = ""
 # Required. Change to a free port for the websocket client to reach
 # the server on. This will be automatically appended 
 # to WEBSOCKET_CLIENT_URL by the web client.  
-WEBSOCKET_CLIENT_PORT = 4005
+WEBSOCKET_CLIENT_PORT = 4002
 ```
 
 The websocket-based web client needs to be able to call back to the server, and these settings must be changed for it to find where to look. If it cannot find the server you will get an warning in your browser's Console (in the dev tools of the browser), and the client will revert to the AJAX-based of the client instead, which tends to be slower. 
@@ -121,16 +121,16 @@ The websocket-based web client needs to be able to call back to the server, and 
 ### Other ports
 
 ```python
-# Required. But you should only change this if there is a clash
+# Optional public facing. Only allows SSL connections (off by default).
+SSL_PORTS = [4003]
+SSL_INTERFACES = ['0.0.0.0']
+# Optional public facing. Only if you allow SSH connections (off by default).
+SSH_PORTS = [4004]
+SSH_INTERFACES = ['0.0.0.0'] 
+# Required private. You should only change this if there is a clash
 # with other services on your host. Should NOT be open to the 
 # outside world. 
 AMP_PORT = 4006
-# Optional, only if you allow SSH connections (off by default).
-SSH_PORTS = [4004]
-SSH_INTERFACES = ['0.0.0.0'] 
-# Optional, only allow SSL connections (off by default).
-SSL_PORTS = [4003]
-SSL_INTERFACES = ['0.0.0.0']
 ```
 
 The `AMP_PORT` is required to work, since this is the internal port linking Evennia's [Server and Portal](Portal-and-Server) components together. The other ports are encrypted ports that may be useful for custom protocols but are otherwise not used. 
