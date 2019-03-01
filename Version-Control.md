@@ -63,7 +63,7 @@ When working on your code or fix bugs in your local branches you may end up crea
 git add <filename>
 ```
 
-You can check the current status of version control with `git status`.  This will show if you have any modified, added or otherwise changed files. Some files, like database files, logs and temporary PID files are usually *not* tracked in version control. These should have a question mark in front of them. 
+You can check the current status of version control with `git status`.  This will show if you have any modified, added or otherwise changed files. Some files, like database files, logs and temporary PID files are usually *not* tracked in version control. These should either not show up or have a question mark in front of them. 
 
 ### Controlling tracking
 
