@@ -109,9 +109,7 @@ So far your code is only located on your private machine. A good idea is to back
 
 You can commit your work locally (`git commit -all -m "Make a change that ..."`) as many times as you want. When you want to push those changes to your online repo, you do `git push`. You can also `git clone <url_to_online_repo>` from your online repo to somewhere else (like your production server) and henceforth do `git pull` to update that to the latest thing you pushed. 
 
-Note that GitHub's repos are, by default publicly visible by all. Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
-
-GitHub offers private repositories [at a cost](https://github.com/pricing). Alternatively you could host your code on [BitBucket](https://bitbucket.org/), which offers free private repositories as long as your development team is [not too big](https://bitbucket.org/plans).
+Note that GitHub's repos are, by default publicly visible by all. Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team. If that's the case you can change your repository to "Private" in the github settings. Then your code will only be visible to those you specifically grant access. 
 
 
 ## Forking Evennia
@@ -203,7 +201,7 @@ Up to this point your `myfix` branch only exists on your local computer. No one 
 git push -u origin myfix
 ```
 
-This will create a new _remote branch_ named "myfix" in your online repository (which is refered to as "origin" by default); the `-u` flag makes sure to set this to the default push location. Henceforth you can just use `git push` from your myfix branch to push your changes online. This is a great way to keep your source backed-up and accessible. Remember though that unless you have paid for a "private" repository at GitHub everyone will be able to browse and download your code (same way as you can with Evennia itself). 
+This will create a new _remote branch_ named "myfix" in your online repository (which is refered to as "origin" by default); the `-u` flag makes sure to set this to the default push location. Henceforth you can just use `git push` from your myfix branch to push your changes online. This is a great way to keep your source backed-up and accessible. Remember though that by default your repository will be public so everyone will be able to browse and download your code (same way as you can with Evennia itself). If you want secrecy you can change your repository to "Private" in the Github settings. Note though that if you do, you might have trouble contributing to Evennia (since we can't see the code you want to share). 
 
 *Note: If you hadn't setup a public key on GitHub or aren't asked for a username/password, you might get an error `403: Forbidden Access` at this stage. In that case, some users have reported that the workaround is to create a file `.netrc` under your home directory and add your credentials there:*
 
