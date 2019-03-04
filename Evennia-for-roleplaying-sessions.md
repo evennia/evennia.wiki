@@ -382,8 +382,7 @@ class Character(DefaultCharacter):
         """
         Call this to update the sheet after any of the ingoing data
         has changed.
-        """
-        sheet = self.db.charsheet 
+        """        
         data = self.db.chardata
         table = evtable.EvTable("Attr", "Value",
                         table = [
@@ -391,10 +390,10 @@ class Character(DefaultCharacter):
                            [data["str"], data["con"], data["dex"], 
                             data["int"], data["wis"], data["cha"]]],
                            align='r', border="incols")
-        self.db.charsheet = sheet.map(tables={"2": table},
-                                      cells={"1":self.key,
-                                             "3":data["advantages"],
-                                             "4":data["disadvantages"]})
+        self.db.charsheet.map(tables={"2": table},
+                              cells={"1":self.key,
+                                     "3":data["advantages"],
+                                     "4":data["disadvantages"]})
 
 ```
 
