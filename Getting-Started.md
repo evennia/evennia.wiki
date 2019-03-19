@@ -258,9 +258,9 @@ A new folder `evenv` will appear (we could have called it anything). This folder
 ```
 
 # If you are using a standard command prompt, you can use the following
-.\evenv\scripts\activate
-# If you are using a PS Shell, Git Bash, or other, you can use the following
 evenv/scripts/activate.bat
+# If you are using a PS Shell, Git Bash, or other, you can use the following
+.\evenv\scripts\activate
 
 ```
 The text `(evenv)` should appear next to your prompt to show the virtual environment is active. 
