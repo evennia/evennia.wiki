@@ -78,7 +78,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [Text Line Editor](EvEditor) (EvEditor)
 - [Text Tables](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) (EvTable)
 - [Text Form generation](https://github.com/evennia/evennia/wiki/evennia.utils.evform) (EvForm)
-- [Spawner](Spawner) (and prototypes)
+- [Spawner](Spawner-and-Prototypes) (and prototypes)
 - [Inlinefuncs](TextTags#inline-functions)
 - [Asynchronous execution](Async-Process)
 
