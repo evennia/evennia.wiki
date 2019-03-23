@@ -159,6 +159,25 @@ The `arg_regex` is a [raw regular expression string](http://docs.python.org/libr
 
 The `arg_regex` allows you to customize the behavior of your commands. You can put it in the parent class of your command to customize all children of your Commands. However, you can also change the base default behavior for all Commands by modifying `settings.COMMAND_DEFAULT_ARG_REGEX`. 
 
+## Exiting a command 
+
+Normally you just use `return` in one of your Command class' hook methods to exit that method. That will however still fire the other hook methods of the Command in sequence. That's usually what you want but sometimes it may be useful to just abort the command, for example if you find some unacceptable input in your parse method. To exit the command this way you can raise `evennia.commands.command.InterruptCommand`:
+
+```python
+from evennia.commands.command import InterruptCommand
+
+class MyCommand(Command):
+
+   # ...
+
+   def parse(self): 
+       # ...
+       # if this fires, `func()` and `at_post_cmd` will not
+       # be called at all
+       raise InterruptCommand()
+
+``` 
+
 ## Pauses in commands
 
 Sometimes you want to pause the execution of your command for a little while before continuing - maybe you want to simulate a heavy swing taking some time to finish, maybe you want the echo of your voice to return to you with an ever-longer delay. Since Evennia is running asynchronously, you cannot use `time.sleep()` in your commands (or anywhere, really).  If you do, the *entire game* will be frozen for everyone! So don't do that. Fortunately, Evennia offers a really quick syntax for making pauses in commands.
