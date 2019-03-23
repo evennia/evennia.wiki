@@ -161,10 +161,10 @@ The `arg_regex` allows you to customize the behavior of your commands. You can p
 
 ## Exiting a command 
 
-Normally you just use `return` in one of your Command class' hook methods to exit that method. That will however still fire the other hook methods of the Command in sequence. That's usually what you want but sometimes it may be useful to just abort the command, for example if you find some unacceptable input in your parse method. To exit the command this way you can raise `evennia.commands.command.InterruptCommand`:
+Normally you just use `return` in one of your Command class' hook methods to exit that method. That will however still fire the other hook methods of the Command in sequence. That's usually what you want but sometimes it may be useful to just abort the command, for example if you find some unacceptable input in your parse method. To exit the command this way you can raise `evennia.InterruptCommand`:
 
 ```python
-from evennia.commands.command import InterruptCommand
+from evennia import InterruptCommand
 
 class MyCommand(Command):
 
