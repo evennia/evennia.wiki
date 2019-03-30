@@ -42,12 +42,12 @@ Adding a new tag will either create a new Tag or re-use an already existing one.
 
 ## Searching for objects with a given tag
 
-Most usually tags are used as a quick way to find tagged database entities. You can retrieve all objects with a given Tag like this in code: 
+Usually tags are used as a quick way to find tagged database entities. You can retrieve all objects with a given Tag like this in code: 
 
 ```python
      import evennia
      
-     # all methods reeturn Querysets
+     # all methods return Querysets
 
      # search for objects 
      objs = evennia.search_tag("furniture")
@@ -64,9 +64,9 @@ Most usually tags are used as a quick way to find tagged database entities. You 
      accounts = evennia.search_tag_account("guestaccount")          
 ```
 
-Using any of the `search_tag` variants will all return [Django Querysets](https://docs.djangoproject.com/en/2.1/ref/models/querysets/), also if you only have one match. You can treat querysets as lists and iterate over them, or continue building search queries with them. 
+Using any of the `search_tag` variants will all return [Django Querysets](https://docs.djangoproject.com/en/2.1/ref/models/querysets/), including if you only have one match. You can treat querysets as lists and iterate over them, or continue building search queries with them. 
 
-Remember that when searching that not setting a category means setting it to `None` - this does *not* mean that category is undefined, rather `None` is considered the default, unnamed category. 
+Remember when searching that not setting a category means setting it to `None` - this does *not* mean that category is undefined, rather `None` is considered the default, unnamed category. 
 
 ```python
 import evennia 
@@ -77,8 +77,9 @@ myobj2.tags.add("foo", category="bar")
 # this returns a queryset with *only* myobj1 
 objs = evennia.search_tag("foo")
 
-# this returns a queryset with *only* myobj2
+# these return a queryset with *only* myobj2
 objs = evennia.search_tag("foo", category="bar")
+# or
 objs = evennia.search_tag(category="bar")
 
 ```
