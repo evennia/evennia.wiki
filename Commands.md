@@ -20,6 +20,7 @@ All commands are implemented as normal Python classes inheriting from the base c
 ```python
     # basic Command definition
     from evennia import Command
+
     class MyCmd(Command):
        """
        This is the help-text for the command
@@ -29,6 +30,20 @@ All commands are implemented as normal Python classes inheriting from the base c
            # parsing the command line here
        def func(self):
            # executing the command here 
+```
+
+Here is a minimalistic command with no custom parsing:
+
+```python
+    from evennia import Command
+
+    class CmdEcho(self):
+        key = "echo"
+
+        def func(self):
+            # echo the caller's input back to the caller
+            self.caller.msg("Echo: {}".format(self.args)
+
 ```
 
 You define a new command by assigning a few class-global properties on your inherited class and overloading one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you only need to know that the command handler creates an instance of this class and uses that instance whenever you use this command - it also dynamically assigns the new command instance a few useful properties that you can assume to always be available. 
@@ -311,6 +326,60 @@ Exits are examples of the use of a [Dynamic Command](Commands#Dynamic_Commands).
 
 The functionality of [Exit](Objects) objects in Evennia is not hard-coded in the engine. Instead Exits are normal [typeclassed](Typeclasses) objects that auto-create a [CmdSet](Commands#CmdSets) on themselves when they load. This cmdset has a single dynamically created Command with the same properties (key, aliases and locks) as the Exit object itself. When entering the name of the exit, this dynamic exit-command is triggered and (after access checks) moves the Character to the exit's destination.
 Whereas you could customize the Exit object and its command to achieve completely different behaviour, you will usually be fine just using the appropriate `traverse_*` hooks on the Exit object. But if you are interested in really changing how things work under the hood, check out `evennia/objects/objects.py` for how the `Exit` typeclass is set up.
+
+## Command instances are re-used
+
+*Note: This is an advanced topic that can be skipped when first learning about Commands.*
+
+A Command class sitting on an object is instantiated once and then re-used. So if you run a command from object1 over and over you are in fact running the same command instance over and over (if you run the same command but sitting on object2 however, it will be a different instance). This is usually not something you'll notice, since every time the Command-instance is used, all the relevant properties on it will be overwritten. But armed with this knowledge you can implement some of the more exotic command mechanism out there, like the command having a 'memory' of what you last entered so that you can back-reference the previous arguments etc. 
+
+> Note: On a server reload, all Commands are rebuilt and memory is flushed.
+
+To show this in practice, consider this command: 
+
+```python
+class CmdTestID(Command):
+    key = "testid"
+
+    def func(self):
+
+        if not hasattr(self, "xval"):
+            self.xval = 0
+        self.xval += 1
+
+        self.caller.msg("Command memory ID: {} (xval={})".format(id(self), self.xval))
+
+```
+
+Adding this to the default character cmdset gives a result like this in-game:
+ 
+```
+> testid
+Command memory ID: 140313967648552 (xval=1)
+> testid
+Command memory ID: 140313967648552 (xval=2)
+> testid
+Command memory ID: 140313967648552 (xval=3)
+```
+
+Note how the in-memory address of the `testid` command never changes, but `xval` keeps ticking up.
+
+## Dynamically created commands
+
+*This is also an advanced topic.*
+
+Commands can also be created and added to a cmdset on the fly. Creating a class instance with a keyword argument, will assign that keyword argument as a property on this paricular command: 
+
+```
+class MyCmdSet(CmdSet): 
+
+    def at_cmdset_creation(self):
+
+        self.add(MyCommand(myvar=1, foo="test")
+
+```
+
+This will start the `MyCommand` with `myvar` and `foo` set as properties (accessable as `self.myvar` and `self.foo`). How they are used is up to the Command. Remember however the discussion from the previous section - since the Command instance is re-used, those properties will *remain* on the command as long as this cmdset and the object it sits is in memory (i.e. until the next reload). Unless `myvar` and `foo` are somehow reset when the command runs, they can be modified and that change will be remembered for subsequent uses of the command. 
 
 
 ## How commands actually work
