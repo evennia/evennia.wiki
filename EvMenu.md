@@ -493,7 +493,8 @@ get to pick between numbers.
 
 ### Example: Set caller properties
 
-Here is an example of using the `exec` option:
+Here is an example of passing arguments into the `goto` callable and use that to influence 
+which node it should go to next:
 
 ```python
 
@@ -503,7 +504,7 @@ def _set_attribute(caller, raw_input, **kwargs):
     attrname, value = kwargs.get("attr", (None, None))
     next_node = kwargs.get("next_node")
 
-    caller.attributes(attrname, attrvalue)
+    caller.attributes.add(attrname, attrvalue)
 
     return next_node
 
