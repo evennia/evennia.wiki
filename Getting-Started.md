@@ -40,7 +40,7 @@ Any system that supports Python should work. We'll describe how to install every
 - Mac OSX (>=10.5 recommended)
 
 ####
-- [Python](http://www.python.org) (v2.7.11+, not supporting v3.x at this time - [our roadmap for py3 is here](https://groups.google.com/forum/#!category-topic/evennia/evennia-news/GbLh1GF-ZaY)).
+- [Python](http://www.python.org) (v2.7.11+, not supporting v3.x at this time - [progress-report towards py3 is here](https://groups.google.com/forum/#!category-topic/evennia/evennia-news/v9_axyMtfJw)).
   - [Pip](https://pypi.python.org/pypi/pip). Python installer, included with Python 2.7.9+ but can also be installed separately.
   - [virtualenv](http://pypi.python.org/pypi/virtualenv) for making isolated Python environments. Installed with `pip install virtualenv`.
   - Linux/Mac users may need the `gcc` and `python-dev` packages or equivalent.
