@@ -2,7 +2,7 @@
 
 Before continuing to read these tutorials (and especially before you start to code or build your game in earnest) it's strongly recommended that you read the [Evennia coding introduction](Coding-Introduction) as well as the [Planning your own game](Game-Planning) pages first. 
 
-Please note that it's not within the scope of our tutorials to teach you basic Python. If you are new to the language, expect to have to look up concepts you are unfamiliar with. Usually a quick internet search will give you all info you need. Furthermore, our tutorials tend to focus on implementation and concepts. As such they give only brief explanations to used Evennia features while providing ample links to the relevant detailed documentation.
+Please note that it's not within the scope of our tutorials to teach you basic Python. If you are new to the language, expect to have to look up concepts you are unfamiliar with. Usually a quick internet search will give you all info you need. Furthermore, our tutorials tend to focus on implementation and concepts. As such they give only brief explanations to use Evennia features while providing ample links to the relevant detailed documentation.
 
 The main information resource for builders is the [Builder Documentation](Builder-Docs). Coders should refer to the [Developer Central](Developer-Central) for further information.
 
