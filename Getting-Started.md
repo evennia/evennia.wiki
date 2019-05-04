@@ -99,7 +99,7 @@ The text `(evenv)` should appear next to your prompt to show that the virtual en
 
 > Remember that you need to activate the virtualenv like this *every time* you start a new terminal to get access to the Python packages (notably the important `evennia` program) we are about to install.
 
-Next, install Evennia into your active virtualenv. Make sure you are standing at the top of your mud directory tree (so you see the `evennia/` and `pydev/` folders) and run
+Next, install Evennia into your active virtualenv. Make sure you are standing at the top of your mud directory tree (so you see the `evennia/` and `evenv/` folders) and run
 
 ```
 pip install -e evennia
@@ -180,7 +180,7 @@ The text `(evenv)` should appear next to your prompt to show the virtual environ
 
 > Remember that you need to activate the virtualenv like this *every time* you start a new terminal to get access to the Python packages (notably the important `evennia` program) we are about to install.
 
-Next, install Evennia into your active virtualenv. Make sure you are standing at the top of your mud directory tree (so you see the `evennia/` and `pydev/` folders) and run
+Next, install Evennia into your active virtualenv. Make sure you are standing at the top of your mud directory tree (so you see the `evennia/` and `evenv/` folders) and run
 
 ```
 pip install --upgrade pip   # old pip versions may be an issue on mac
@@ -267,7 +267,7 @@ The text `(evenv)` should appear next to your prompt to show the virtual environ
 
 > Remember that you need to activate the virtualenv like this *every time* you start a new console window if you want to get access to the Python packages (notably the important `evennia` program) we are about to install.
 
-Next, install Evennia into your active virtualenv. Make sure you are standing at the top of your mud directory tree (so you see the `evennia` and `pydev` folders when you use the `dir` command) and run
+Next, install Evennia into your active virtualenv. Make sure you are standing at the top of your mud directory tree (so you see the `evennia` and `evenv` folders when you use the `dir` command) and run
 
 ```
 pip install -e evennia
