@@ -34,7 +34,7 @@ def convert_links():
 
         name = filename.split(sep)[-1]
         if not name.startswith("_"):
-            print "converting links in %s ..." % filename
+            print("converting links in %s ..." % filename)
             with open(filename) as f:
                 text = f.read()
 
@@ -59,11 +59,11 @@ def convert_links2():
     Convert all links to abide to CommonMark on github. This means converting from
     [wikitext](Wiki Page) to [wikitext](Wiki-Page)
     """
-    print "Converting to CommonMark"
+    print("Converting to CommonMark")
     for filename in glob.glob(WIKI_PATH + sep + "*.md"):
         name = filename.split(sep)[-1]
         if not name.startswith("_"):
-            print "converting links in %s ..." % filename
+            print("converting links in %s ..." % filename)
             with open(filename) as f:
                 text = f.read()
 
@@ -75,6 +75,6 @@ def convert_links2():
 
 
 if __name__ == "__main__":
-    print "This has already been done once, it probably doesn't need to be done again."
+    print("This has already been done once, it probably doesn't need to be done again.")
     #convert_links()
     convert_links2()

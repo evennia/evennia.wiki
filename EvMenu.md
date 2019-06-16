@@ -148,7 +148,7 @@ def menunodename3(caller, raw_string, **kwargs):
  - `kwargs` (dict): These extra keyword arguments are extra optional arguments passed to the node
    when the user makes a choice on the *previous* node. This may include things like status flags
    and details about which exact option was chosen (which can be impossible to determine from
-   `raw_input` alone). Just what is passed in `kwargs` is up to you when you create the previous
+   `raw_string` alone). Just what is passed in `kwargs` is up to you when you create the previous
    node.
 
 ### Return values from the node
@@ -181,7 +181,7 @@ available, a single dictionary can also be returned. This is how it could look:
 
 
 ```python
-def node_test(caller, raw_input, **kwargs):
+def node_test(caller, raw_string, **kwargs):
 
     text = "A goblin attacks you!"
 
@@ -241,7 +241,7 @@ enters something that does not match any other fixed keys. It is particularly us
 user input:
 
 ```
-def node_readuser(caller, raw_input, **kwargs):
+def node_readuser(caller, raw_string, **kwargs):
     text = "Please enter your name"
 
     options = {"key": "_default",
@@ -251,7 +251,7 @@ def node_readuser(caller, raw_input, **kwargs):
 
 ```
 A `"_default"` option does not show up in the menu, so the above will just be a node saying
-`"Please enter your name"`. The name they entered will appear as `raw_input` in the next node.
+`"Please enter your name"`. The name they entered will appear as `raw_string` in the next node.
 
 
 #### option-key 'desc'
@@ -268,11 +268,11 @@ are three ways to write it
 
 ```python
 
-def _action_two(caller, raw_input, **kwargs):
+def _action_two(caller, raw_string, **kwargs):
     # do things ...
     return calculated_node_to_go_to
 
-def _action_three(caller, raw_input, **kwargs):
+def _action_three(caller, raw_string, **kwargs):
     # do things ...
     return "node_four", {"mode": 4}
 
@@ -299,7 +299,7 @@ go to. When given like this, EvMenu will look for a node named like this and cal
 function as
 
 ```python
-    nodename(caller, raw_input, **kwargs)`
+    nodename(caller, raw_string, **kwargs)`
 ```
 
 Here, `raw_string` is always the input the user entered to make that choice and `kwargs` are the
@@ -308,7 +308,7 @@ same as those `kwargs` that already entered the *current* node (they are passed 
 Alternatively the `goto` could point to a "goto-callable". Such callables are usually defined in the same
 module as the menu nodes and given names starting with `_` (to avoid being parsed as nodes
 themselves). These callables will be called the same as a node function - `callable(caller,
-raw_input, **kwargs)`, where `raw_input` is what the user entered on this node and `**kwargs` is
+raw_string, **kwargs)`, where `raw_string` is what the user entered on this node and `**kwargs` is
 forwarded from the node's own input.
 
 The `goto` option key could also point to a tuple `(callable, kwargs)` - this allows for customizing
@@ -316,8 +316,8 @@ the kwargs passed into the goto-callable, for example you could use the same cal
 kwargs passed into it depending on which option was actually chosen.
 
 The "goto callable" must either return a string `"nodename"` or a tuple `("nodename", mykwargs)`.
-This will lead to the next node being called as either `nodename(caller, raw_input, **kwargs)` or
-`nodename(caller, raw_input, **mykwargs)` - so this allows changing (or replacing) the options going
+This will lead to the next node being called as either `nodename(caller, raw_string, **kwargs)` or
+`nodename(caller, raw_string, **mykwargs)` - so this allows changing (or replacing) the options going
 into the next node depending on what option was chosen.
 
 There is one important case - if the goto-callable returns `None` for a `nodename`, *the current
@@ -470,7 +470,7 @@ EvMenu(caller, {"define_character": define_character}, startnode="define_charact
 
 ```python
 
-def _is_in_mage_guild(caller, raw_input, **kwargs):
+def _is_in_mage_guild(caller, raw_string, **kwargs):
     if caller.tags.get('mage', category="guild_member"):
         return "mage_guild_welcome"
     else:
@@ -493,12 +493,12 @@ get to pick between numbers.
 
 ### Example: Set caller properties
 
-Here is an example of passing arguments into the `goto` callable and use that to influence 
+Here is an example of passing arguments into the `goto` callable and use that to influence
 which node it should go to next:
 
 ```python
 
-def _set_attribute(caller, raw_input, **kwargs):
+def _set_attribute(caller, raw_string, **kwargs):
     "Get which attribute to modify and set it"
 
     attrname, value = kwargs.get("attr", (None, None))
@@ -789,14 +789,14 @@ function more clever. See the [NPC shop tutorial](NPC-shop-Tutorial) for an exam
 
 ## Ask for simple input
 
-This describes two ways for asking for simple questions from the user. Using Python's `raw_input`
-will *not* work in Evennia. `raw_input` will *block* the entire server for *everyone* until that one
+This describes two ways for asking for simple questions from the user. Using Python's `raw_string`
+will *not* work in Evennia. `raw_string` will *block* the entire server for *everyone* until that one
 player has entered their text, which is not what you want.
 
 ### The `yield` way
 
 In the `func` method of your Commands (only) you can use Python's built-in `yield` command to
-request input in a similar way to `raw_input`. It looks like this:
+request input in a similar way to `raw_string`. It looks like this:
 
 ```python
 result = yield("Please enter your answer:")
@@ -949,7 +949,7 @@ _select(caller, menuchoice, available_choices):
     return "next_node"
 
 @list_node(options, select=_select, pagesize=10)
-def node_mylist(caller, raw_input, **kwargs):
+def node_mylist(caller, raw_string, **kwargs):
     ...
 
     return text, options

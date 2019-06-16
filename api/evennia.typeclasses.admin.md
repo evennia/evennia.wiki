@@ -60,11 +60,11 @@
 
 
 #### AttributeForm.errors
- 
+
  *Returns an ErrorDict for the data provided for the form*
 
 #### AttributeForm.media
- 
+
 
 
 
@@ -93,11 +93,11 @@ clean_attr_value(self)
 ```
 
 
- *Prevent Sets from being cleaned due to literal_eval failing on them. Otherwise they will be turned into*
- *unicode.*
+ *Prevent Sets from being cleaned due to literal_eval failing on them.
+ Otherwise they will be turned into strings.*
 
 ### AttributeForm.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L224)]
+src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L224)]
 
 ```python
 save(self, commit=True)
@@ -121,35 +121,35 @@ save(self, commit=True)
 
 
 #### AttributeFormSet.cleaned_data
- 
+
  *Returns a list of form.cleaned_data dicts for every form in self.forms.*
 
 #### AttributeFormSet.deleted_forms
- 
+
  *Returns a list of forms that have been marked for deletion.*
 
 #### AttributeFormSet.empty_form
- 
+
 
 
 #### AttributeFormSet.errors
- 
+
  *Returns a list of form.errors for every form in self.forms.*
 
 #### AttributeFormSet.extra_forms
- 
+
  *Return a list of all the extra forms in this formset.*
 
 #### AttributeFormSet.initial_forms
- 
+
  *Return a list of all the initial forms in this formset.*
 
 #### AttributeFormSet.media
- 
+
 
 
 #### AttributeFormSet.ordered_forms
- 
+
  *Returns a list of form in the order specified by the incoming data.*
  *Raises an AttributeError if ordering is not allowed.*
 
@@ -195,7 +195,7 @@ save(self, commit=True)
 
 
 #### AttributeInline.media
- 
+
 
 
 
@@ -238,11 +238,11 @@ get_formset(self, request, obj=None, **kwargs)
 
 
 #### TagAdmin.media
- 
+
 
 
 #### TagAdmin.urls
- 
+
 
 
 
@@ -277,11 +277,11 @@ __init__(self, model, admin_site)
 
 
 #### TagForm.errors
- 
+
  *Returns an ErrorDict for the data provided for the form*
 
 #### TagForm.media
- 
+
 
 
 
@@ -333,35 +333,35 @@ save(self, commit=True)
 
 
 #### TagFormSet.cleaned_data
- 
+
  *Returns a list of form.cleaned_data dicts for every form in self.forms.*
 
 #### TagFormSet.deleted_forms
- 
+
  *Returns a list of forms that have been marked for deletion.*
 
 #### TagFormSet.empty_form
- 
+
 
 
 #### TagFormSet.errors
- 
+
  *Returns a list of form.errors for every form in self.forms.*
 
 #### TagFormSet.extra_forms
- 
+
  *Return a list of all the extra forms in this formset.*
 
 #### TagFormSet.initial_forms
- 
+
  *Return a list of all the initial forms in this formset.*
 
 #### TagFormSet.media
- 
+
 
 
 #### TagFormSet.ordered_forms
- 
+
  *Returns a list of form in the order specified by the incoming data.*
  *Raises an AttributeError if ordering is not allowed.*
 
@@ -407,7 +407,7 @@ save(self, commit=True)
 
 
 #### TagInline.media
- 
+
 
 
 

@@ -15,11 +15,6 @@ has markers in it to denounce fields to fill. The markers map the
 absolute size of the field and will be filled with an `evtable.EvCell`
 object when displaying the form.
 
-Note, when printing examples with ANSI color, you need to wrap
-the output in `unicode()`, such as `print unicode(form)`. This is
-due to a bug in the Python parser and the `print` statement.
-
-
 Example of input file `testform.py`:
 
 ```python
@@ -94,8 +89,7 @@ Use as follows:
     form.map(tables={"A": tableA,
                      "B": tableB})
 
-    # unicode is required since the example contains non-ascii characters
-    print unicode(form)
+    print(form)
 ```
 
 This produces the following result:

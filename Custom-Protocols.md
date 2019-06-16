@@ -15,50 +15,50 @@ It's technically sometimes hard to separate the concept of *PortalSession* from 
 
 ## Adding custom Protocols
 
-Evennia has a plugin-system that add the protocol as a new "service" to the application. 
+Evennia has a plugin-system that add the protocol as a new "service" to the application.
 
 Take a look at `evennia/server/portal/portal.py`, notably the sections towards the end of that file.
 These are where the various in-built services like telnet, ssh, webclient etc are added to the
-Portal (there is an equivalent but shorter list in `evennia/server/server.py`). 
+Portal (there is an equivalent but shorter list in `evennia/server/server.py`).
 
 To add a new service of your own (for example your own custom client protocol) to the Portal or
 Server, look at  `mygame/server/conf/server_services_plugins` and `portal_services_plugins`. By
 default Evennia will look into these modules to find plugins. If you wanted to have it look for more
-modules, you could do the following: 
+modules, you could do the following:
 
 ```python
     # add to the Server
     SERVER_SERVICES_PLUGIN_MODULES.append('server.conf.my_server_plugins')
     # or, if you want to add to the Portal
-    PORTAL_SERVICES_PLUGIN_MODULES.append('server.conf.my_portal_plugins') 
+    PORTAL_SERVICES_PLUGIN_MODULES.append('server.conf.my_portal_plugins')
 ```
 
 This module can contain whatever you need to define your protocol, but it *must* contain a function
 `start_plugin_services(app)`. This is called by the Portal as part of its upstart. The function
 `start_plugin_services` must contain all startup code the server need.  The `app` argument is a
 reference to the Portal/Server application itself so the custom service can be added to it. The
-function should not return anything. 
+function should not return anything.
 
-This is how it looks: 
+This is how it looks:
 
 ```python
     # mygame/server/conf/portal_services_plugins.py
-    
+
     # here the new Portal Twisted protocol is defined
     class MyOwnFactory( ... ):
        [...]
-    
+
     # some configs
     MYPROC_ENABLED = True # convenient off-flag to avoid having to edit settings all the time
     MY_PORT = 6666
-    
+
     def start_plugin_services(portal):
         "This is called by the Portal during startup"
          if not MYPROC_ENABLED:
-             return 
+             return
          # output to list this with the other services at startup
-         print "  myproc: %s" % MY_PORT
-    
+         print("  myproc: %s" % MY_PORT)
+
          # some setup (simple example)
          factory = MyOwnFactory()
          my_service = internet.TCPServer(MY_PORT, factory)
@@ -75,13 +75,13 @@ protocol/services should start with the others.
 
 Writing a stable communication protocol from scratch is not something we'll cover here, it's no
 trivial task. The good news is that Twisted offers implementations of many common protocols, ready
-for adapting. 
+for adapting.
 
 Writing a protocol implementation in Twisted usually involves creating a class inheriting from a
 suitable Twisted parent, then overloading the methods that particular protocol requires so that it
 talks to Evennia. Whenever a new connection is made via this protocol, an instance of this class
 will be called. As various states change, specific-named methods on the class will be called (what
-they are named depends on the Twisted implementation). 
+they are named depends on the Twisted implementation).
 
 A straight-forward protocol (like Telnet) is assumed to at least have the following components
 (although the actual method names might vary):
@@ -111,7 +111,7 @@ protocol), the Session has a strict naming scheme that may not change; it is the
 the Protocol to Evennia (along with some other convenient features).
 
 The Session class must implement the following method hooks (which must be named exactly like this):
- 
+
 - `disconnect()` - called when manually disconnecting. Must call the protocol-specific disconnect
   method (e.g. `connectionLost` above)
 - `data_in(text=None **kwargs)` - data from player to Evennia. This is usually just a wrapper for
@@ -124,7 +124,7 @@ A special keyword is `options` which is reserved for passing along special instr
 method, like "raw" or "noparse". The methods are expected to convert this command into something
 that makes sense for the connected client. To take the example of the telnet session, its
 `send_text` method will parse the single string argument for ANSI codes etc, then use
-`self.sendLine` to pass the text to the client. 
+`self.sendLine` to pass the text to the client.
 - `send_default(cmdname, *args, **kwargs)` - this function will be called when no specific `send_*`
   method was found for a given outcommand. It can often be used to pass on instructions the client
   is expected to handle without the server needing to know or pre-parse the details.
@@ -135,4 +135,4 @@ To take two examples, Evennia supports the *telnet* protocol as well as *webclie
 websockets. You'll find that whereas telnet is a textbook example of a Twisted protocol as seen
 above, the ajax protocol looks quite different due to how it interacts with the webserver through
 long-polling (comet) style requests. All the necessary parts mentioned above are still there, but
-implemented in very different ways. 
+implemented in very different ways.

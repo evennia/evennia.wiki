@@ -292,7 +292,7 @@ class Room(DefaultRoom):
         string += "\n{c%s{n\n" % self.get_display_name(looker)
         # Add all the normal stuff like room description, 
         # contents, exits etc. 
-        string += "\n" + super(Room, self).return_appearance(looker)
+        string += "\n" + super().return_appearance(looker)
         return string 
 ```
 

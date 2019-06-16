@@ -14,7 +14,7 @@ consistent between different in-game characters as well as configuration options
 object also has its own [CmdSet](CmdSets), the `AccountCmdSet`. 
 
 Logged into default evennia, you can use the `@ooc` command to leave your current
-[character](objects) and go into OOC mode. you are quite limited in this mode, basically it works
+[character](objects) and go into OOC mode. You are quite limited in this mode, basically it works
 like a simple chat program.  It acts as a staging area for switching between Characters (if your
 game supports that) or as a safety mode if your Character gets deleted. Use `@ic` to attempt to
 (re)puppet a Character. 
@@ -32,13 +32,14 @@ permissions on the Character/Account will always be used).
 You will usually not want more than one Account typeclass for all new accounts (but you could in
 principle create a system that changes an account's typeclass dynamically). 
 
-An Evennian Account is, per definition, a Python class that includes `evennia.DefaultAccount` among
+An Evennia Account is, per definition, a Python class that includes `evennia.DefaultAccount` among
 its parents. In `mygame/typeclasses/accounts.py` there is an empty class ready for you to modify.
 Evennia defaults to using this (it inherits directly from `DefaultAccount`). 
 
 Here's an example of modifying the default Account class in code: 
 
-```python # in mygame/typeclasses/accounts.py
+```python 
+    # in mygame/typeclasses/accounts.py
 
     from evennia import DefaultAccount
 

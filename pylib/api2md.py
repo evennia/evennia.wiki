@@ -243,7 +243,7 @@ def tomdfile(string, filename, outpath="."):
     mdfile = "%s.md" % filename
     with open(os.path.join(outpath, mdfile), "w") as f:
         f.write(string)
-    print "wrote %s." % mdfile
+    print("wrote %s." % mdfile)
 
 
 def parentlink(modname):
@@ -698,7 +698,7 @@ def api2md():
 
     full_api_tree = []
     for package in full_api_packages:
-        print " <Package>: ", package
+        print(" <Package>: ", package)
         package2md(package, dir_name, depth=2)
     # create the tree
     for package in full_api_packages:

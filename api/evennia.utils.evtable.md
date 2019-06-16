@@ -7,10 +7,6 @@ This is an advanced ASCII table creator. It was inspired by
 [prettytable](https://code.google.com/p/prettytable/) but shares no
 code.
 
-> Note: to test ANSI colors on the command line you need to call the
-printed table in a unicode() call, like print unicode(table).  This is
-due to a bug in the python interpreter and print.
-
 Example usage:
 
 ```python
@@ -20,7 +16,7 @@ Example usage:
                   table=[[1,2,3],[4,5,6],[7,8,9]], border="cells")
   table.add_column("This is long data", "This is even longer data")
   table.add_row("This is a single row")
-  print table
+  print(table)
 ```
 
 Result:
@@ -80,7 +76,7 @@ Here we change the width and alignment of the column at index 3
 ```python
 
 table.reformat_column(3, width=30, align="r")
-print table
+print(table)
 ```
 
 ```
@@ -511,7 +507,7 @@ __init__(self, *args, **kwargs)
   Header texts for the table.
 
 #### Kwargs:
- - **table** (list of lists or list of `EvColumns`, optional): 
+ - **table** (list of lists or list of `EvColumns`, optional):
   This is used to build the table in a quick way.  If not
   given, the table will start out empty and `add_` methods
   need to be used to add rows/columns.

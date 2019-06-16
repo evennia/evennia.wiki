@@ -197,7 +197,7 @@ Let's test to make a new type of object. This example is an "wise stone" object 
             """
             # first get the base string from the
             # parent's return_appearance.
-            string = super(WiseObject, self).return_appearance(looker)
+            string = super().return_appearance(looker)
             wisewords = "\n\nIt grumbles and says: '%s'"
             wisewords = wisewords % choice(self.db.wise_texts)
             return string + wisewords

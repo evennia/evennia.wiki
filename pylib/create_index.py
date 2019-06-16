@@ -17,7 +17,7 @@ def create_index(outfile):
                 name = fname.capitalize().replace("-", " ")
                 first_line = f.readline()
                 if first_line.strip().startswith("[]"):
-                    print first_line
+                    print(first_line)
                     description = first_line.lstrip("[]").strip().lstrip("(")[:-1]
                 else:
                     if filename == outfile:
@@ -39,12 +39,12 @@ There are %s entries in the wiki.
 """ % len(index)
     for name, filename, description in sorted(index, key=lambda p:p[0]):
         template = "- [%s](%s) - %s"
-        #print template % (name, filename, description)
+        #print(template % (name, filename, description))
         string += "\n" + template % (name, filename, description)
 
     with open(outfile, "w") as f:
         f.write(string)
-    print "... wrote to %s." % outfile
+    print("... wrote to %s." % outfile)
 
 
 def add_toc():

@@ -646,7 +646,7 @@ partition(self, sep, reverse=False)
  - **reverse** (boolean):  Whether to split the string on the last
   occurrence of the separator rather than the first.
 #### Returns:
- - **result** (tuple): 
+ - **result** (tuple):
  - **prefix** (ANSIString):  The part of the string before the
   separator
  - **sep** (ANSIString):  The separator itself

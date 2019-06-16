@@ -530,10 +530,10 @@ for ir, row in enumarate(ftable):
       # make first row white
       string += "
  *|w" + ""join(row) + "|n"*
-     - **else**: 
+     - **else**:
       string += "
  *" + "".join(row)*
-print string
+print(string)
  *```*
 
 

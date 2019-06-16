@@ -46,7 +46,7 @@ def md2rst():
         name = filename.rsplit(".", 1)[0].rsplit(sep)[-1]
         if not name.startswith("_"):
             outfile = "%s%s%s.rst" % (OUTDIR, sep, name)
-            print "converting %s -> %s" % (filename, outfile)
+            print("converting %s -> %s" % (filename, outfile))
             with open(filename) as f:
                 markdown_text = f.read()
                 if markdown_text.startswith("[]"):
@@ -57,7 +57,7 @@ def md2rst():
             # it index.rst and adding the rst-needed toctree
             # to the end of it
             if name == "Home":
-                print "      Home.md -> index.rst"
+                print("      Home.md -> index.rst")
                 outfile = "%s%s%s" % (OUTDIR, sep, "index.rst")
                 rest_text = rest_text + INDEX
 
@@ -66,4 +66,3 @@ def md2rst():
 
 if __name__ == "__main__":
     md2rst()
-
