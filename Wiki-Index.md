@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 136 entries in the wiki.
+There are 137 entries in the wiki.
 
 - [A voice operated elevator using events](A-voice-operated-elevator-using-events) - Adding-an-elevator-using-the-in-game-Python-system
 - [Accounts](Accounts) - This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.
@@ -94,6 +94,7 @@ There are 136 entries in the wiki.
 - [Objects](Objects) - Describes-the-basic-Object-typeclass,-the-base-for-all-in-game-things.
 - [Online setup](Online-Setup) - Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.
 - [Oob](OOB) - A page about Oob.
+- [Parsing command arguments, theory and best practices](Parsing-command-arguments,-theory-and-best-practices) - Parsing-command-arguments-best-practices
 - [Portal and server](Portal-And-Server) - The-two-processes-that-make-up-the-running-Evennia-server-are-described.
 - [Profiling](Profiling) - A page about Profiling.
 - [Python 3](Python-3) - A page about Python 3.
@@ -110,7 +111,7 @@ There are 136 entries in the wiki.
 - [Sessions](Sessions) - Summarizes-the-use-of-Sessions.
 - [Setting up pycharm](Setting-up-PyCharm) - A page about Setting up pycharm.
 - [Soft code](Soft-Code) - Details-Evennia's-position-on-using-Softcode-along-with-some-history.
-- [Spawner](Spawner) - Describing-how-to-create-objects-with-the-spawner.
+- [Spawner and prototypes](Spawner-and-Prototypes) - Describing-how-to-create-objects-with-the-spawner.
 - [Start stop reload](Start-Stop-Reload) - How-to-control-the-Server-and-Portal-process-from-the-terminal-and-inside-the-game.
 - [Static in game map](Static-In-Game-Map) - Tutorial-for-creating-static-map-view
 - [Tags](Tags) - These-are-used-to-quickly-group-and-later-retrieve-game-entities.

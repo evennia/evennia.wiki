@@ -120,7 +120,7 @@ dbref(*args, **kwargs)
 
 
  *Usage $dbref(<#dbref>)*
- *Returns one Object searched globally by #dbref. Error if #dbref is invalid.*
+ *Validate that a #dbref input is valid.*
 
 
 ### div

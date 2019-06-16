@@ -28,7 +28,7 @@ and initialize it:
  - loadfunc(caller) is called when the editor is first launched; the
    return from this function is loaded as the starting buffer in the
    editor.
- - savefunc(caller, buffer) is called with the current buffer when
+ - safefunc(caller, buffer) is called with the current buffer when
    saving in the editor. The function should return True/False depending
    on if the saving was successful or not.
  - quitfunc(caller) is called when the editor exits. If this is given,
