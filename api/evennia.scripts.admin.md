@@ -41,7 +41,7 @@
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L22)]
 
 
- > Inline attribute tags.
+ *Inline attribute tags.*
 
 
 #### ScriptAttributeInline.media
@@ -50,7 +50,7 @@
 
 
 ### ScriptAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -71,7 +71,7 @@ __init__(self, parent_model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L31)]
 
 
- > Displaying the main Script page.
+ *Displaying the main Script page.*
 
 
 #### ScriptDBAdmin.media
@@ -84,7 +84,7 @@ __init__(self, parent_model, admin_site)
 
 
 ### ScriptDBAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L522)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L523)]
 
 ```python
 __init__(self, model, admin_site)
@@ -105,7 +105,7 @@ save_model(self, request, obj, form, change)
 ```
 
 
- > Model-save hook.
+ *Model-save hook.*
 
 #### Args:
  - **request** (Request):  Incoming request.
@@ -121,7 +121,7 @@ save_model(self, request, obj, form, change)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L13)]
 
 
- > Inline script tags.
+ *Inline script tags.*
 
 
 #### ScriptTagInline.media
@@ -130,7 +130,7 @@ save_model(self, request, obj, form, change)
 
 
 ### ScriptTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
 
 ```python
 __init__(self, parent_model, admin_site)

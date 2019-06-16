@@ -34,14 +34,14 @@ Custom manager for ServerConfig objects.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L7)]
 
 
- > This ServerConfigManager implements methods for searching and
- > manipulating ServerConfigs directly from the database.
+ *This ServerConfigManager implements methods for searching and*
+ *manipulating ServerConfigs directly from the database.*
 
- > These methods will all return database objects (or QuerySets)
- > directly.
+ *These methods will all return database objects (or QuerySets)*
+ *directly.*
 
- > ServerConfigs are used to store certain persistent settings for
- > the server at run-time.
+ *ServerConfigs are used to store certain persistent settings for*
+ *the server at run-time.*
 
 
 #### ServerConfigManager.db
@@ -50,7 +50,7 @@ Custom manager for ServerConfig objects.
 
 
 ### ServerConfigManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -71,7 +71,7 @@ conf(self, key=None, value=None, delete=False, default=None)
 ```
 
 
- > Add, retrieve and manipulate config values.
+ *Add, retrieve and manipulate config values.*
 
 #### Args:
  - **key** (str, optional):  Name of config.

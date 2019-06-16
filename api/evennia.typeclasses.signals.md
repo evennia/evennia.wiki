@@ -34,7 +34,7 @@ post_save(sender, instance, created, **kwargs)
 ```
 
 
- > Receives a signal just after the object is saved.
+ *Receives a signal just after the object is saved.*
 
 
 ### remove_attributes_on_delete

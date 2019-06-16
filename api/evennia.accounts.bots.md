@@ -41,14 +41,14 @@ Account that are  controlled by the server.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L85)]
 
 
- > A Bot will start itself when the server starts (it will generally
- > not do so on a reload - that will be handled by the normal Portal
- > session resync)
+ *A Bot will start itself when the server starts (it will generally*
+ *not do so on a reload - that will be handled by the normal Portal*
+ *session resync)*
 
 
 #### Bot.character
  
- > This is a legacy convenience link for use with `MULTISESSION_MODE`.
+ *This is a legacy convenience link for use with `MULTISESSION_MODE`.*
 
 ##### Returns:
  - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
@@ -57,20 +57,20 @@ Account that are  controlled by the server.
 
 #### Bot.cmdset_storage
  
- > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+ *Getter. Allows for value = self.name. Returns a list of cmdset_storage.*
 
 #### Bot.connection_time
  
- > Returns the maximum connection time of all connected sessions
- > in seconds. Returns nothing if there are no sessions.
+ *Returns the maximum connection time of all connected sessions*
+ *in seconds. Returns nothing if there are no sessions.*
 
 #### Bot.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### Bot.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -82,35 +82,35 @@ Account that are  controlled by the server.
 
 #### Bot.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### Bot.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### Bot.idle_time
  
- > Returns the idle time of the least idle session in seconds. If
- > no sessions are connected it returns nothing.
+ *Returns the idle time of the least idle session in seconds. If*
+ *no sessions are connected it returns nothing.*
 
 #### Bot.is_anonymous
  
- > Always return False. This is a way of comparing User objects to
- > anonymous users.
+ *Always return False. This is a way of comparing User objects to*
+ *anonymous users.*
 
 #### Bot.is_authenticated
  
- > Always return True. This is a way to tell if the user has been
- > authenticated in templates.
+ *Always return True. This is a way to tell if the user has been*
+ *authenticated in templates.*
 
 #### Bot.is_bot
  
- > A wrapper for getting database field `db_is_bot`.
+ *A wrapper for getting database field `db_is_bot`.*
 
 #### Bot.is_connected
  
- > A wrapper for getting database field `db_is_connected`.
+ *A wrapper for getting database field `db_is_connected`.*
 
 #### Bot.key
  
@@ -118,7 +118,7 @@ Account that are  controlled by the server.
 
 #### Bot.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### Bot.name
  
@@ -126,10 +126,10 @@ Account that are  controlled by the server.
 
 #### Bot.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### Bot.pk
  
@@ -137,7 +137,7 @@ Account that are  controlled by the server.
 
 #### Bot.puppet
  
- > This is a legacy convenience link for use with `MULTISESSION_MODE`.
+ *This is a legacy convenience link for use with `MULTISESSION_MODE`.*
 
 ##### Returns:
  - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
@@ -146,11 +146,11 @@ Account that are  controlled by the server.
 
 #### Bot.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 #### Bot.uid
  
- > Getter. Retrieves the user id
+ *Getter. Retrieves the user id*
 
 
 ### Bot.`__init__`
@@ -161,10 +161,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -201,8 +201,8 @@ at_server_shutdown(self)
 ```
 
 
- > We need to handle this case manually since the shutdown may be
- > a reset.
+ *We need to handle this case manually since the shutdown may be*
+ *a reset.*
 
 ### Bot.basetype_setup
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L93)]
@@ -212,7 +212,7 @@ basetype_setup(self)
 ```
 
 
- > This sets up the basic properties for the bot.
+ *This sets up the basic properties for the bot.*
 
 ### Bot.execute_cmd
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L123)]
@@ -222,7 +222,7 @@ execute_cmd(self, raw_string, session=None)
 ```
 
 
- > Incoming protocol -> Evennia
+ *Incoming protocol -> Evennia*
 
 ### Bot.msg
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L116)]
@@ -232,7 +232,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 ```
 
 
- > Evennia -> outgoing protocol
+ *Evennia -> outgoing protocol*
 
 ### Bot.start
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L109)]
@@ -242,7 +242,7 @@ start(self, **kwargs)
 ```
 
 
- > This starts the bot, whatever that may mean.
+ *This starts the bot, whatever that may mean.*
 
 
 
@@ -252,22 +252,22 @@ start(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L24)]
 
 
- > This non-repeating script has the
- > sole purpose of kicking its bot
- > into gear when it is initialized.
+ *This non-repeating script has the*
+ *sole purpose of kicking its bot*
+ *into gear when it is initialized.*
 
 
 #### BotStarter.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### BotStarter.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### BotStarter.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -279,24 +279,24 @@ start(self, **kwargs)
 
 #### BotStarter.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### BotStarter.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### BotStarter.desc
  
- > A wrapper for getting database field `db_desc`.
+ *A wrapper for getting database field `db_desc`.*
 
 #### BotStarter.interval
  
- > A wrapper for getting database field `db_interval`.
+ *A wrapper for getting database field `db_interval`.*
 
 #### BotStarter.is_active
  
- > A wrapper for getting database field `db_is_active`.
+ *A wrapper for getting database field `db_is_active`.*
 
 #### BotStarter.key
  
@@ -304,7 +304,7 @@ start(self, **kwargs)
 
 #### BotStarter.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### BotStarter.name
  
@@ -312,26 +312,26 @@ start(self, **kwargs)
 
 #### BotStarter.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### BotStarter.obj
  
- > Property wrapper that homogenizes access to either the
- > db_account or db_obj field, using the same object property
- > name.
+ *Property wrapper that homogenizes access to either the*
+ *db_account or db_obj field, using the same object property*
+ *name.*
 
 #### BotStarter.object
  
- > Property wrapper that homogenizes access to either the
- > db_account or db_obj field, using the same object property
- > name.
+ *Property wrapper that homogenizes access to either the*
+ *db_account or db_obj field, using the same object property*
+ *name.*
 
 #### BotStarter.persistent
  
- > A wrapper for getting database field `db_persistent`.
+ *A wrapper for getting database field `db_persistent`.*
 
 #### BotStarter.pk
  
@@ -339,15 +339,15 @@ start(self, **kwargs)
 
 #### BotStarter.repeats
  
- > A wrapper for getting database field `db_repeats`.
+ *A wrapper for getting database field `db_repeats`.*
 
 #### BotStarter.start_delay
  
- > A wrapper for getting database field `db_start_delay`.
+ *A wrapper for getting database field `db_start_delay`.*
 
 #### BotStarter.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### BotStarter.`__init__`
@@ -358,10 +358,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -398,11 +398,11 @@ at_repeat(self)
 ```
 
 
- > Called self.interval seconds to keep connection. We cannot use
- > the IDLE command from inside the game since the system will
- > not catch it (commands executed from the server side usually
- > has no sessions). So we update the idle counter manually here
- > instead. This keeps the bot getting hit by IDLE_TIMEOUT.
+ *Called self.interval seconds to keep connection. We cannot use*
+ *the IDLE command from inside the game since the system will*
+ *not catch it (commands executed from the server side usually*
+ *has no sessions). So we update the idle counter manually here*
+ *instead. This keeps the bot getting hit by IDLE_TIMEOUT.*
 
 ### BotStarter.at_script_creation
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L32)]
@@ -412,7 +412,7 @@ at_script_creation(self)
 ```
 
 
- > Called once, when script is created.
+ *Called once, when script is created.*
 
 ### BotStarter.at_server_reload
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L66)]
@@ -422,8 +422,8 @@ at_server_reload(self)
 ```
 
 
- > If server reloads we don't need to reconnect the protocol
- > again, this is handled by the portal reconnect mechanism.
+ *If server reloads we don't need to reconnect the protocol*
+ *again, this is handled by the portal reconnect mechanism.*
 
 ### BotStarter.at_server_shutdown
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L74)]
@@ -433,7 +433,7 @@ at_server_shutdown(self)
 ```
 
 
- > Make sure we are shutdown.
+ *Make sure we are shutdown.*
 
 ### BotStarter.at_start
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L42)]
@@ -443,7 +443,7 @@ at_start(self)
 ```
 
 
- > Kick bot into gear.
+ *Kick bot into gear.*
 
 
 
@@ -453,12 +453,12 @@ at_start(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L144)]
 
 
- > Bot for handling IRC connections.
+ *Bot for handling IRC connections.*
 
 
 #### IRCBot.character
  
- > This is a legacy convenience link for use with `MULTISESSION_MODE`.
+ *This is a legacy convenience link for use with `MULTISESSION_MODE`.*
 
 ##### Returns:
  - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
@@ -467,20 +467,20 @@ at_start(self)
 
 #### IRCBot.cmdset_storage
  
- > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+ *Getter. Allows for value = self.name. Returns a list of cmdset_storage.*
 
 #### IRCBot.connection_time
  
- > Returns the maximum connection time of all connected sessions
- > in seconds. Returns nothing if there are no sessions.
+ *Returns the maximum connection time of all connected sessions*
+ *in seconds. Returns nothing if there are no sessions.*
 
 #### IRCBot.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### IRCBot.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -492,35 +492,35 @@ at_start(self)
 
 #### IRCBot.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### IRCBot.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### IRCBot.idle_time
  
- > Returns the idle time of the least idle session in seconds. If
- > no sessions are connected it returns nothing.
+ *Returns the idle time of the least idle session in seconds. If*
+ *no sessions are connected it returns nothing.*
 
 #### IRCBot.is_anonymous
  
- > Always return False. This is a way of comparing User objects to
- > anonymous users.
+ *Always return False. This is a way of comparing User objects to*
+ *anonymous users.*
 
 #### IRCBot.is_authenticated
  
- > Always return True. This is a way to tell if the user has been
- > authenticated in templates.
+ *Always return True. This is a way to tell if the user has been*
+ *authenticated in templates.*
 
 #### IRCBot.is_bot
  
- > A wrapper for getting database field `db_is_bot`.
+ *A wrapper for getting database field `db_is_bot`.*
 
 #### IRCBot.is_connected
  
- > A wrapper for getting database field `db_is_connected`.
+ *A wrapper for getting database field `db_is_connected`.*
 
 #### IRCBot.key
  
@@ -528,7 +528,7 @@ at_start(self)
 
 #### IRCBot.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### IRCBot.name
  
@@ -536,10 +536,10 @@ at_start(self)
 
 #### IRCBot.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### IRCBot.pk
  
@@ -547,7 +547,7 @@ at_start(self)
 
 #### IRCBot.puppet
  
- > This is a legacy convenience link for use with `MULTISESSION_MODE`.
+ *This is a legacy convenience link for use with `MULTISESSION_MODE`.*
 
 ##### Returns:
  - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
@@ -556,11 +556,11 @@ at_start(self)
 
 #### IRCBot.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 #### IRCBot.uid
  
- > Getter. Retrieves the user id
+ *Getter. Retrieves the user id*
 
 
 ### IRCBot.`__init__`
@@ -571,10 +571,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -611,7 +611,7 @@ at_msg_send(self, **kwargs)
 ```
 
 
- > Shortcut here or we can end up in infinite loop
+ *Shortcut here or we can end up in infinite loop*
 
 ### IRCBot.at_server_shutdown
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L130)]
@@ -621,8 +621,8 @@ at_server_shutdown(self)
 ```
 
 
- > We need to handle this case manually since the shutdown may be
- > a reset.
+ *We need to handle this case manually since the shutdown may be*
+ *a reset.*
 
 ### IRCBot.basetype_setup
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L93)]
@@ -632,7 +632,7 @@ basetype_setup(self)
 ```
 
 
- > This sets up the basic properties for the bot.
+ *This sets up the basic properties for the bot.*
 
 ### IRCBot.execute_cmd
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L275)]
@@ -642,8 +642,8 @@ execute_cmd(self, session=None, txt=None, **kwargs)
 ```
 
 
- > Take incoming data and send it to connected channel. This is
- > triggered by the bot_data_in Inputfunc.
+ *Take incoming data and send it to connected channel. This is*
+ *triggered by the bot_data_in Inputfunc.*
 
 #### Args:
  - **session** (Session, optional):  Session responsible for this
@@ -668,7 +668,7 @@ get_nicklist(self, caller)
 ```
 
 
- > Retrive the nick list from the connected channel.
+ *Retrive the nick list from the connected channel.*
 
 #### Args:
  - **caller** (Object or Account):  The requester of the list. This will
@@ -688,7 +688,7 @@ msg(self, text=None, **kwargs)
 ```
 
 
- > Takes text from connected channel (only).
+ *Takes text from connected channel (only).*
 
 #### Args:
  - **text** (str, optional):  Incoming text from channel.
@@ -706,7 +706,7 @@ ping(self, caller)
 ```
 
 
- > Fire a ping to the IRC server.
+ *Fire a ping to the IRC server.*
 
 #### Args:
  - **caller** (Object or Account):  The requester of the ping.
@@ -719,8 +719,8 @@ reconnect(self)
 ```
 
 
- > Force a protocol-side reconnect of the client without
- > having to destroy/recreate the bot "account".
+ *Force a protocol-side reconnect of the client without*
+ *having to destroy/recreate the bot "account".*
 
 ### IRCBot.start
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L150)]
@@ -731,7 +731,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 ```
 
 
- > Start by telling the portal to start a new session.
+ *Start by telling the portal to start a new session.*
 
 #### Args:
  - **ev_channel** (str):  Key of the Evennia channel to connect to.
@@ -750,13 +750,13 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L359)]
 
 
- > An RSS relayer. The RSS protocol itself runs a ticker to update
- > its feed at regular intervals.
+ *An RSS relayer. The RSS protocol itself runs a ticker to update*
+ *its feed at regular intervals.*
 
 
 #### RSSBot.character
  
- > This is a legacy convenience link for use with `MULTISESSION_MODE`.
+ *This is a legacy convenience link for use with `MULTISESSION_MODE`.*
 
 ##### Returns:
  - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
@@ -765,20 +765,20 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 
 #### RSSBot.cmdset_storage
  
- > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+ *Getter. Allows for value = self.name. Returns a list of cmdset_storage.*
 
 #### RSSBot.connection_time
  
- > Returns the maximum connection time of all connected sessions
- > in seconds. Returns nothing if there are no sessions.
+ *Returns the maximum connection time of all connected sessions*
+ *in seconds. Returns nothing if there are no sessions.*
 
 #### RSSBot.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### RSSBot.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -790,35 +790,35 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 
 #### RSSBot.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### RSSBot.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### RSSBot.idle_time
  
- > Returns the idle time of the least idle session in seconds. If
- > no sessions are connected it returns nothing.
+ *Returns the idle time of the least idle session in seconds. If*
+ *no sessions are connected it returns nothing.*
 
 #### RSSBot.is_anonymous
  
- > Always return False. This is a way of comparing User objects to
- > anonymous users.
+ *Always return False. This is a way of comparing User objects to*
+ *anonymous users.*
 
 #### RSSBot.is_authenticated
  
- > Always return True. This is a way to tell if the user has been
- > authenticated in templates.
+ *Always return True. This is a way to tell if the user has been*
+ *authenticated in templates.*
 
 #### RSSBot.is_bot
  
- > A wrapper for getting database field `db_is_bot`.
+ *A wrapper for getting database field `db_is_bot`.*
 
 #### RSSBot.is_connected
  
- > A wrapper for getting database field `db_is_connected`.
+ *A wrapper for getting database field `db_is_connected`.*
 
 #### RSSBot.key
  
@@ -826,7 +826,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 
 #### RSSBot.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### RSSBot.name
  
@@ -834,10 +834,10 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 
 #### RSSBot.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### RSSBot.pk
  
@@ -845,7 +845,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 
 #### RSSBot.puppet
  
- > This is a legacy convenience link for use with `MULTISESSION_MODE`.
+ *This is a legacy convenience link for use with `MULTISESSION_MODE`.*
 
 ##### Returns:
  - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
@@ -854,11 +854,11 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 
 #### RSSBot.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 #### RSSBot.uid
  
- > Getter. Retrieves the user id
+ *Getter. Retrieves the user id*
 
 
 ### RSSBot.`__init__`
@@ -869,10 +869,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -909,8 +909,8 @@ at_server_shutdown(self)
 ```
 
 
- > We need to handle this case manually since the shutdown may be
- > a reset.
+ *We need to handle this case manually since the shutdown may be*
+ *a reset.*
 
 ### RSSBot.basetype_setup
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L93)]
@@ -920,7 +920,7 @@ basetype_setup(self)
 ```
 
 
- > This sets up the basic properties for the bot.
+ *This sets up the basic properties for the bot.*
 
 ### RSSBot.execute_cmd
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L406)]
@@ -930,8 +930,8 @@ execute_cmd(self, txt=None, session=None, **kwargs)
 ```
 
 
- > Take incoming data and send it to connected channel. This is
- > triggered by the bot_data_in Inputfunc.
+ *Take incoming data and send it to connected channel. This is*
+ *triggered by the bot_data_in Inputfunc.*
 
 #### Args:
  - **session** (Session, optional):  Session responsible for this
@@ -948,7 +948,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 ```
 
 
- > Evennia -> outgoing protocol
+ *Evennia -> outgoing protocol*
 
 ### RSSBot.start
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L366)]
@@ -958,7 +958,7 @@ start(self, ev_channel=None, rss_url=None, rss_rate=None)
 ```
 
 
- > Start by telling the portal to start a new RSS session
+ *Start by telling the portal to start a new RSS session*
 
 #### Args:
  - **ev_channel** (str):  Key of the Evennia channel to connect to.

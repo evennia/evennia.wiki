@@ -85,12 +85,12 @@ the ansi mapping.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L469)]
 
 ```python
-parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7f778097d550>, \
+parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7f1365afab10>, \
     xterm256=False, mxp=False)
 ```
 
 
- > Parses a string, subbing color codes as needed.
+ *Parses a string, subbing color codes as needed.*
 
 #### Args:
  - **string** (str):  The string to parse.
@@ -111,8 +111,8 @@ raw(string)
 ```
 
 
- > Escapes a string into a form which won't be colorized by the ansi
- > parser.
+ *Escapes a string into a form which won't be colorized by the ansi*
+ *parser.*
 
 #### Returns:
  - **string** (str):  The raw, escaped string.
@@ -122,12 +122,12 @@ raw(string)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L487)]
 
 ```python
-strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f778097d550>)
+strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f1365afab10>)
 ```
 
 
- > Strip all ansi from the string. This handles the Evennia-specific
- > markup.
+ *Strip all ansi from the string. This handles the Evennia-specific*
+ *markup.*
 
 #### Args:
  - **string** (str):  The string to strip.
@@ -141,12 +141,12 @@ strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f778097d55
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L503)]
 
 ```python
-strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f778097d550>)
+strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f1365afab10>)
 ```
 
 
- > Remove raw ansi codes from string. This assumes pure
- > ANSI-bytecodes in the string.
+ *Remove raw ansi codes from string. This assumes pure*
+ *ANSI-bytecodes in the string.*
 
 #### Args:
  - **string** (str):  The string to parse.
@@ -163,8 +163,8 @@ strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f77809
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L614)]
 
 
- > Many functions on ANSIString are just light wrappers around the unicode
- > base class. We apply them here, as part of the classes construction.
+ *Many functions on ANSIString are just light wrappers around the unicode*
+ *base class. We apply them here, as part of the classes construction.*
 
 
 
@@ -190,12 +190,12 @@ __init__(cls, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L80)]
 
 
- > A class that parses ANSI markup
- > to ANSI command sequences
+ *A class that parses ANSI markup*
+ *to ANSI command sequences*
 
- > We also allow to escape colour codes
- > by prepending with a \ for xterm256,
- > an extra | for Merc-style codes
+ *We also allow to escape colour codes*
+ *by prepending with a \ for xterm256,*
+ *an extra | for Merc-style codes*
 
 
 
@@ -211,8 +211,8 @@ parse_ansi(self, string, strip_ansi=False, xterm256=False, mxp=False)
 ```
 
 
- > Parses a string, subbing color codes according to the stored
- > mapping.
+ *Parses a string, subbing color codes according to the stored*
+ *mapping.*
 
 #### Args:
  - **string** (str):  The string to parse.
@@ -232,7 +232,7 @@ strip_mxp(self, string)
 ```
 
 
- > Strips all MXP codes from a string.
+ *Strips all MXP codes from a string.*
 
 #### Args:
  - **string** (str):  The string to strip.
@@ -248,7 +248,7 @@ strip_raw_codes(self, string)
 ```
 
 
- > Strips raw ANSI codes from a string.
+ *Strips raw ANSI codes from a string.*
 
 #### Args:
  - **string** (str):  The string to strip.
@@ -264,8 +264,8 @@ sub_ansi(self, ansimatch)
 ```
 
 
- > Replacer used by `re.sub` to replace ANSI
- > markers with correct ANSI sequences
+ *Replacer used by `re.sub` to replace ANSI*
+ *markers with correct ANSI sequences*
 
 #### Args:
  - **ansimatch** (re.matchobject):  The match.
@@ -281,8 +281,8 @@ sub_brightbg(self, ansimatch)
 ```
 
 
- > Replacer used by `re.sub` to replace ANSI
- > bright background markers with Xterm256 replacement
+ *Replacer used by `re.sub` to replace ANSI*
+ *bright background markers with Xterm256 replacement*
 
 #### Args:
  - **ansimatch** (re.matchobject):  The match.
@@ -298,11 +298,11 @@ sub_xterm256(self, rgbmatch, use_xterm256=False, color_type="fg")
 ```
 
 
- > This is a replacer method called by `re.sub` with the matched
- > tag. It must return the correct ansi sequence.
+ *This is a replacer method called by `re.sub` with the matched*
+ *tag. It must return the correct ansi sequence.*
 
- > It checks `self.do_xterm256` to determine if conversion
- > to standard ANSI should be done or not.
+ *It checks `self.do_xterm256` to determine if conversion*
+ *to standard ANSI should be done or not.*
 
 #### Args:
  - **rgbmatch** (re.matchobject):  The match.
@@ -320,29 +320,29 @@ sub_xterm256(self, rgbmatch, use_xterm256=False, color_type="fg")
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L636)]
 
 
- > Unicode-like object that is aware of ANSI codes.
+ *Unicode-like object that is aware of ANSI codes.*
 
- > This class can be used nearly identically to unicode, in that it will
- > report string length, handle slices, etc, much like a unicode or
- > string object would. The methods should be used identically as unicode
- > methods are.
+ *This class can be used nearly identically to unicode, in that it will*
+ *report string length, handle slices, etc, much like a unicode or*
+ *string object would. The methods should be used identically as unicode*
+ *methods are.*
 
- > There is at least one exception to this (and there may be more, though
- > they have not come up yet). When using ''.join() or u''.join() on an
- > ANSIString, color information will get lost. You must use
- > ANSIString('').join() to preserve color information.
+ *There is at least one exception to this (and there may be more, though*
+ *they have not come up yet). When using ''.join() or u''.join() on an*
+ *ANSIString, color information will get lost. You must use*
+ *ANSIString('').join() to preserve color information.*
 
- > This implementation isn't perfectly clean, as it doesn't really have an
- > understanding of what the codes mean in order to eliminate
- > redundant characters-- though cleaning up the strings might end up being
- > inefficient and slow without some C code when dealing with larger values.
- > Such enhancements could be made as an enhancement to ANSI_PARSER
- > if needed, however.
+ *This implementation isn't perfectly clean, as it doesn't really have an*
+ *understanding of what the codes mean in order to eliminate*
+ *redundant characters-- though cleaning up the strings might end up being*
+ *inefficient and slow without some C code when dealing with larger values.*
+ *Such enhancements could be made as an enhancement to ANSI_PARSER*
+ *if needed, however.*
 
- > If one is going to use ANSIString, one should generally avoid converting
- > away from it until one is about to send information on the wire. This is
- > because escape sequences in the string may otherwise already be decoded,
- > and taken literally the second time around.
+ *If one is going to use ANSIString, one should generally avoid converting*
+ *away from it until one is about to send information on the wire. This is*
+ *because escape sequences in the string may otherwise already be decoded,*
+ *and taken literally the second time around.*
 
 
 
@@ -354,29 +354,29 @@ __init__(self, *_, **kwargs)
 ```
 
 
- > When the ANSIString is first initialized, a few internal variables
- > have to be set.
+ *When the ANSIString is first initialized, a few internal variables*
+ *have to be set.*
 
- > The first is the parser. It is possible to replace Evennia's standard
- > ANSI parser with one of your own syntax if you wish, so long as it
- > implements the same interface.
+ *The first is the parser. It is possible to replace Evennia's standard*
+ *ANSI parser with one of your own syntax if you wish, so long as it*
+ *implements the same interface.*
 
- > The second is the _raw_string. It should be noted that the ANSIStrings
- > are unicode based. This seemed more reasonable than basing it off of
- > the string class, because if someone were to use a unicode character,
- > the benefits of knowing the indexes of the ANSI characters would be
- > negated by the fact that a character within the string might require
- > more than one byte to be represented. The raw string is, then, a
- > unicode object rather than a true encoded string. If you need the
- > encoded string for sending over the wire, try using the .encode()
- > method.
+ *The second is the _raw_string. It should be noted that the ANSIStrings*
+ *are unicode based. This seemed more reasonable than basing it off of*
+ *the string class, because if someone were to use a unicode character,*
+ *the benefits of knowing the indexes of the ANSI characters would be*
+ *negated by the fact that a character within the string might require*
+ *more than one byte to be represented. The raw string is, then, a*
+ *unicode object rather than a true encoded string. If you need the*
+ *encoded string for sending over the wire, try using the .encode()*
+ *method.*
 
- > The third thing to set is the _clean_string. This is a unicode object
- > that is devoid of all ANSI Escapes.
+ *The third thing to set is the _clean_string. This is a unicode object*
+ *that is devoid of all ANSI Escapes.*
 
- > Finally, _code_indexes and _char_indexes are defined. These are lookup
- > tables for which characters in the raw string are related to ANSI
- > escapes, and which are for the readable text.
+ *Finally, _code_indexes and _char_indexes are defined. These are lookup*
+ *tables for which characters in the raw string are related to ANSI*
+ *escapes, and which are for the readable text.*
 
 
 
@@ -410,7 +410,7 @@ clean(self)
 ```
 
 
- > Return a unicode object without the ANSI escapes.
+ *Return a unicode object without the ANSI escapes.*
 
 #### Returns:
  - **clean_string** (unicode):  A unicode object with no ANSI escapes.
@@ -573,8 +573,8 @@ join(self, iterable)
 ```
 
 
- > Joins together strings in an iterable, using this string between each
- > one.
+ *Joins together strings in an iterable, using this string between each*
+ *one.*
 
 #### NOTE: This should always be used for joining strings when ANSIStrings
   are involved. Otherwise color information will be discarded by
@@ -587,7 +587,7 @@ join(self, iterable)
   contents concatenated, with this string between each. For
 #### example:
           ANSIString(', ').join(['up', 'right', 'left', 'down'])
- > ...Would return:
+ *...Would return:*
           ANSIString('up, right, left, down')
 
 ### ANSIString.wrapped
@@ -618,7 +618,7 @@ lstrip(self, chars=None)
 ```
 
 
- > Strip from the left, taking ANSI markers into account.
+ *Strip from the left, taking ANSI markers into account.*
 
 #### Args:
  - **chars** (str, optional):  A string containing individual characters
@@ -636,10 +636,10 @@ partition(self, sep, reverse=False)
 ```
 
 
- > Splits once into three sections (with the separator being the middle section)
+ *Splits once into three sections (with the separator being the middle section)*
 
- > We use the same techniques we used in split() to make sure each are
- > colored.
+ *We use the same techniques we used in split() to make sure each are*
+ *colored.*
 
 #### Args:
  - **sep** (str):  The separator to split the string on.
@@ -661,7 +661,7 @@ raw(self)
 ```
 
 
- > Return a unicode object with the ANSI escapes.
+ *Return a unicode object with the ANSI escapes.*
 
 #### Returns:
  - **raw** (unicode):  A unicode object with the raw ANSI escape sequences.
@@ -714,14 +714,14 @@ rsplit(self, by=None, maxsplit=-1)
 ```
 
 
- > Like split, but starts from the end of the string rather than the
- > beginning.
+ *Like split, but starts from the end of the string rather than the*
+ *beginning.*
 
- > Stolen from PyPy's pure Python string implementation, tweaked for
- > ANSIString.
+ *Stolen from PyPy's pure Python string implementation, tweaked for*
+ *ANSIString.*
 
- > PyPy is distributed under the MIT licence.
- > http://opensource.org/licenses/MIT
+ *PyPy is distributed under the MIT licence.*
+ *http://opensource.org/licenses/MIT*
 
 #### Args:
  - **by** (str):  A string to search for which will be used to split
@@ -743,7 +743,7 @@ rstrip(self, chars=None)
 ```
 
 
- > Strip from the right, taking ANSI markers into account.
+ *Strip from the right, taking ANSI markers into account.*
 
 #### Args:
  - **chars** (str, optional):  A string containing individual characters
@@ -761,13 +761,13 @@ split(self, by=None, maxsplit=-1)
 ```
 
 
- > Splits a string based on a separator.
+ *Splits a string based on a separator.*
 
- > Stolen from PyPy's pure Python string implementation, tweaked for
- > ANSIString.
+ *Stolen from PyPy's pure Python string implementation, tweaked for*
+ *ANSIString.*
 
- > PyPy is distributed under the MIT licence.
- > http://opensource.org/licenses/MIT
+ *PyPy is distributed under the MIT licence.*
+ *http://opensource.org/licenses/MIT*
 
 #### Args:
  - **by** (str):  A string to search for which will be used to split
@@ -799,7 +799,7 @@ strip(self, chars=None)
 ```
 
 
- > Strip from both ends, taking ANSI markers into account.
+ *Strip from both ends, taking ANSI markers into account.*
 
 #### Args:
  - **chars** (str, optional):  A string containing individual characters

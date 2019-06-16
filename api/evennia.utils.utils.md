@@ -97,7 +97,7 @@ all_from_module(module)
 ```
 
 
- > Return all global-level variables defined in a module.
+ *Return all global-level variables defined in a module.*
 
 #### Args:
  - **module** (str, module):  This can be either a Python path
@@ -121,9 +121,9 @@ at_search_result(matches, caller, query="", quiet=False, **kwargs)
 ```
 
 
- > This is a generic hook for handling all processing of a search
- > result, including error reporting. This is also called by the cmdhandler
- > to manage errors in command lookup.
+ *This is a generic hook for handling all processing of a search*
+ *result, including error reporting. This is also called by the cmdhandler*
+ *to manage errors in command lookup.*
 
 #### Args:
  - **matches** (list):  This is a list of 0, 1 or more typeclass
@@ -155,7 +155,7 @@ callables_from_module(module)
 ```
 
 
- > Return all global-level callables defined in a module.
+ *Return all global-level callables defined in a module.*
 
 #### Args:
  - **module** (str, module):  A python-path to a module or an actual
@@ -176,8 +176,8 @@ calledby(callerdepth=1)
 ```
 
 
- > Only to be used for debug purposes. Insert this debug function in
- > another function; it will print which function called it.
+ *Only to be used for debug purposes. Insert this debug function in*
+ *another function; it will print which function called it.*
 
 #### Args:
  - **callerdepth** (int):  Must be larger than 0. When > 1, it will
@@ -196,8 +196,8 @@ check_evennia_dependencies()
 ```
 
 
- > Checks the versions of Evennia's dependencies including making
- > some checks for runtime libraries.
+ *Checks the versions of Evennia's dependencies including making*
+ *some checks for runtime libraries.*
 
 #### Returns:
  - **result** (bool):  `False` if a show-stopping version mismatch is
@@ -212,8 +212,8 @@ class_from_module(path, defaultpaths=None)
 ```
 
 
- > Return a class from a module, given the module's path. This is
- > primarily used to convert db_typeclass_path:s to classes.
+ *Return a class from a module, given the module's path. This is*
+ *primarily used to convert db_typeclass_path:s to classes.*
 
 #### Args:
  - **path** (str):  Full Python dot-path to module.
@@ -235,7 +235,7 @@ clean_object_caches(obj)
 ```
 
 
- > Clean all object caches on the given object.
+ *Clean all object caches on the given object.*
 
 #### Args:
  - **obj** (Object instace):  An object whose caches to clean.
@@ -252,8 +252,8 @@ columnize(string, columns=2, spacing=4, align="l", width=None)
 ```
 
 
- > Break a string into a number of columns, using as little
- > vertical space as possible.
+ *Break a string into a number of columns, using as little*
+ *vertical space as possible.*
 
 #### Args:
  - **string** (str):  The string to columnize.
@@ -277,8 +277,8 @@ crop(text, width=None, suffix="[...]")
 ```
 
 
- > Crop text to a certain width, throwing away text from too-long
- > lines.
+ *Crop text to a certain width, throwing away text from too-long*
+ *lines.*
 
 #### Args:
  - **text** (str):  Text to crop.
@@ -301,7 +301,7 @@ datetime_format(dtobj)
 ```
 
 
- > Pretty-prints the time since a given time.
+ *Pretty-prints the time since a given time.*
 
 #### Args:
  - **dtobj** (datetime):  An datetime object, e.g. from Django's
@@ -320,7 +320,7 @@ dbref_to_obj(inp, objclass, raise_errors=True)
 ```
 
 
- > Convert a #dbref to a valid object.
+ *Convert a #dbref to a valid object.*
 
 #### Args:
  - **inp** (str or int):  A valid #dbref.
@@ -345,7 +345,7 @@ dbref(inp, reqhash=True)
 ```
 
 
- > Converts/checks if input is a valid dbref.
+ *Converts/checks if input is a valid dbref.*
 
 #### Args:
  - **inp** (int, str):  A database ref on the form N or #N.
@@ -365,7 +365,7 @@ dbref_to_obj(inp, objclass, raise_errors=True)
 ```
 
 
- > Convert a #dbref to a valid object.
+ *Convert a #dbref to a valid object.*
 
 #### Args:
  - **inp** (str or int):  A valid #dbref.
@@ -390,7 +390,7 @@ dedent(text, baseline_index=None)
 ```
 
 
- > Safely clean all whitespace at the left of a paragraph.
+ *Safely clean all whitespace at the left of a paragraph.*
 
 #### Args:
  - **text** (str):  The text to dedent.
@@ -416,9 +416,9 @@ deepsize(obj, max_depth=4)
 ```
 
 
- > Get not only size of the given object, but also the size of
- > objects referenced by the object, down to `max_depth` distance
- > from the object.
+ *Get not only size of the given object, but also the size of*
+ *objects referenced by the object, down to `max_depth` distance*
+ *from the object.*
 
 #### Args:
  - **obj** (object):  the object to be measured.
@@ -444,7 +444,7 @@ delay(timedelay, callback, *args, **kwargs)
 ```
 
 
- > Delay the return of a value.
+ *Delay the return of a value.*
 
 #### Args:
  - **timedelay** (int or float):  The delay in seconds
@@ -481,7 +481,7 @@ wrap(text, width=None, indent=0)
 ```
 
 
- > Safely wrap text to a certain number of characters.
+ *Safely wrap text to a certain number of characters.*
 
 #### Args:
  - **text** (str):  The text to wrap.
@@ -501,10 +501,10 @@ format_table(table, extra_space=1)
 
 
 #### Note: `evennia.utils.evtable` is more powerful than this, but this
- > function can be useful when the number of columns and rows are
- > unknown and must be calculated on the fly.
+ *function can be useful when the number of columns and rows are*
+ *unknown and must be calculated on the fly.*
 
- > Args.
+ *Args.*
      - **table** (list):  A list of lists to represent columns in the
      - **table**:  `[[val,val,val,...], [val,val,val,...], ...]`, where
 each val will be placed on a separate row in the
@@ -529,12 +529,12 @@ for ir, row in enumarate(ftable):
       if ir == 0:
       # make first row white
       string += "
- > |w" + ""join(row) + "|n"
+ *|w" + ""join(row) + "|n"*
      - **else**: 
       string += "
- > " + "".join(row)
+ *" + "".join(row)*
 print string
- > ```
+ *```*
 
 
 
@@ -547,9 +547,9 @@ fuzzy_import_from_module(path, variable, default=None, \
 ```
 
 
- > Import a variable based on a fuzzy path. First the literal
- > `path` will be tried, then all given `defaultpaths` will be
- > prepended to see a match is found.
+ *Import a variable based on a fuzzy path. First the literal*
+ *`path` will be tried, then all given `defaultpaths` will be*
+ *prepended to see a match is found.*
 
 #### Args:
  - **path** (str):  Full or partial python path.
@@ -572,7 +572,7 @@ get_all_typeclasses(parent=None)
 ```
 
 
- > List available typeclasses from all available modules.
+ *List available typeclasses from all available modules.*
 
 #### Args:
  - **parent** (str, optional):  If given, only return typeclasses inheriting (at any distance)
@@ -595,8 +595,8 @@ get_evennia_pids()
 ```
 
 
- > Get the currently valid PIDs (Process IDs) of the Portal and
- > Server by trying to access a PID file.
+ *Get the currently valid PIDs (Process IDs) of the Portal and*
+ *Server by trying to access a PID file.*
 
 #### Returns:
   server, portal (tuple): The PIDs of the respective processes,
@@ -621,7 +621,7 @@ get_evennia_version()
 ```
 
 
- > Helper method for getting the current evennia version.
+ *Helper method for getting the current evennia version.*
 
 #### Returns:
  - **version** (str):  The version string.
@@ -635,8 +635,8 @@ get_game_dir_path()
 ```
 
 
- > This is called by settings_default in order to determine the path
- > of the game directory.
+ *This is called by settings_default in order to determine the path*
+ *of the game directory.*
 
 #### Returns:
  - **path** (str):  Full OS path to the game dir
@@ -650,7 +650,7 @@ has_parent(basepath, obj)
 ```
 
 
- > Checks if `basepath` is somewhere in `obj`s parent tree.
+ *Checks if `basepath` is somewhere in `obj`s parent tree.*
 
 #### Args:
  - **basepath** (str):  Python dotpath to compare against obj path.
@@ -668,7 +668,7 @@ host_os_is(osname)
 ```
 
 
- > Check to see if the host OS matches the query.
+ *Check to see if the host OS matches the query.*
 
 #### Args:
  - **osname** (str):  Common names are "posix" (linux/unix/mac) and
@@ -686,8 +686,8 @@ inherits_from(obj, parent)
 ```
 
 
- > Takes an object and tries to determine if it inherits at *any*
- > distance from parent.
+ *Takes an object and tries to determine if it inherits at *any**
+ *distance from parent.*
 
 #### Args:
  - **obj** (any):  Object to analyze. This may be either an instance
@@ -712,7 +712,7 @@ init_new_account(account)
 ```
 
 
- > Deprecated.
+ *Deprecated.*
 
 
 ### is_iter
@@ -723,7 +723,7 @@ is_iter(iterable)
 ```
 
 
- > Checks if an object behaves iterably.
+ *Checks if an object behaves iterably.*
 
 #### Args:
  - **iterable** (any):  Entity to check for iterability.
@@ -745,10 +745,10 @@ justify(text, width=None, align="f", indent=0)
 ```
 
 
- > Fully justify a text so that it fits inside `width`. When using
- > full justification (default) this will be done by padding between
- > words with extra whitespace where necessary. Paragraphs will
- > be retained.
+ *Fully justify a text so that it fits inside `width`. When using*
+ *full justification (default) this will be done by padding between*
+ *words with extra whitespace where necessary. Paragraphs will*
+ *be retained.*
 
 #### Args:
  - **text** (str):  Text to justify.
@@ -770,10 +770,10 @@ latinify(unicode_string, default="?", pure_ascii=False)
 ```
 
 
- > Convert a unicode string to "safe" ascii/latin-1 characters.
- > This is used as a last resort when normal decoding does not work.
+ *Convert a unicode string to "safe" ascii/latin-1 characters.*
+ *This is used as a last resort when normal decoding does not work.*
 
- > Arguments:
+ *Arguments:*
  - **unicode_string** (unicode):  A string to convert to an ascii
   or latin-1 string.
  - **default** (str, optional):  Characters resisting mapping will be replaced
@@ -791,9 +791,9 @@ list_to_string(inlist, endsep="and", addquote=False)
 ```
 
 
- > This pretty-formats a list as string output, adding an optional
- > alternative separator to the second to last entry.  If `addquote`
- > is `True`, the outgoing strings will be surrounded by quotes.
+ *This pretty-formats a list as string output, adding an optional*
+ *alternative separator to the second to last entry.  If `addquote`*
+ *is `True`, the outgoing strings will be surrounded by quotes.*
 
 #### Args:
  - **inlist** (list):  The list to print.
@@ -825,8 +825,8 @@ m_len(target)
 ```
 
 
- > Provides length checking for strings with MXP patterns, and falls
- > back to normal len for other objects.
+ *Provides length checking for strings with MXP patterns, and falls*
+ *back to normal len for other objects.*
 
 #### Args:
  - **target** (string):  A string with potential MXP components
@@ -844,7 +844,7 @@ make_iter(obj)
 ```
 
 
- > Makes sure that the object is always iterable.
+ *Makes sure that the object is always iterable.*
 
 #### Args:
  - **obj** (any):  Object to make iterable.
@@ -862,7 +862,7 @@ mod_import(module)
 ```
 
 
- > A generic Python module loader.
+ *A generic Python module loader.*
 
 #### Args:
  - **module** (str, module):  This can be either a Python path
@@ -883,8 +883,8 @@ class_from_module(path, defaultpaths=None)
 ```
 
 
- > Return a class from a module, given the module's path. This is
- > primarily used to convert db_typeclass_path:s to classes.
+ *Return a class from a module, given the module's path. This is*
+ *primarily used to convert db_typeclass_path:s to classes.*
 
 #### Args:
  - **path** (str):  Full Python dot-path to module.
@@ -906,7 +906,7 @@ pad(text, width=None, align="c", fillchar=" ")
 ```
 
 
- > Pads to a given width.
+ *Pads to a given width.*
 
 #### Args:
  - **text** (str):  Text to pad.
@@ -928,8 +928,8 @@ pypath_to_realpath(python_path, file_ending=".py", \
 ```
 
 
- > Converts a dotted Python path to an absolute path under the
- > Evennia library directory or under the current game directory.
+ *Converts a dotted Python path to an absolute path under the*
+ *Evennia library directory or under the current game directory.*
 
 #### Args:
  - **python_path** (str):  A dot-python path
@@ -958,7 +958,7 @@ random_string_from_module(module)
 ```
 
 
- > Returns a random global string from a module.
+ *Returns a random global string from a module.*
 
 #### Args:
  - **module** (string or module):  Python path, absolute path or a module.
@@ -975,7 +975,7 @@ run_async(to_execute, *args, **kwargs)
 ```
 
 
- > Runs a function or executes a code snippet asynchronously.
+ *Runs a function or executes a code snippet asynchronously.*
 
 #### Args:
  - **to_execute** (callable):  If this is a callable, it will be
@@ -1020,9 +1020,9 @@ server_services()
 ```
 
 
- > Lists all services active on the Server. Observe that since
- > services are launched in memory, this function will only return
- > any results if called from inside the game.
+ *Lists all services active on the Server. Observe that since*
+ *services are launched in memory, this function will only return*
+ *any results if called from inside the game.*
 
 #### Returns:
  - **services** (dict):  A dict of available services.
@@ -1036,8 +1036,8 @@ string_from_module(module, variable=None, default=None)
 ```
 
 
- > This is a wrapper for `variable_from_module` that requires return
- > value to be a string to pass. It's primarily used by login screen.
+ *This is a wrapper for `variable_from_module` that requires return*
+ *value to be a string to pass. It's primarily used by login screen.*
 
 #### Args:
  - **module** (string or module):  Python path, absolute path or a module.
@@ -1061,12 +1061,12 @@ string_partial_matching(alternatives, inp, ret_index=True)
 ```
 
 
- > Partially matches a string based on a list of `alternatives`.
- > Matching is made from the start of each subword in each
- > alternative. Case is not important. So e.g. "bi sh sw" or just
- > "big" or "shiny" or "sw" will match "Big shiny sword". Scoring is
- > done to allow to separate by most common demoninator. You will get
- > multiple matches returned if appropriate.
+ *Partially matches a string based on a list of `alternatives`.*
+ *Matching is made from the start of each subword in each*
+ *alternative. Case is not important. So e.g. "bi sh sw" or just*
+ *"big" or "shiny" or "sw" will match "Big shiny sword". Scoring is*
+ *done to allow to separate by most common demoninator. You will get*
+ *multiple matches returned if appropriate.*
 
 #### Args:
  - **alternatives** (list of str):  A list of possible strings to
@@ -1086,11 +1086,11 @@ string_similarity(string1, string2)
 ```
 
 
- > This implements a "cosine-similarity" algorithm as described for example in
+ *This implements a "cosine-similarity" algorithm as described for example in*
   *Proceedings of the 22nd International Conference on Computation
   Linguistics* (Coling 2008), pages 593-600, Manchester, August 2008.
- > The measure-vectors used is simply a "bag of words" type histogram
- > (but for letters).
+ *The measure-vectors used is simply a "bag of words" type histogram*
+ *(but for letters).*
 
 #### Args:
  - **string1** (str):  String to compare (may contain any number of words).
@@ -1109,8 +1109,8 @@ string_suggestions(string, vocabulary, cutoff=0.6, maxnum=3)
 ```
 
 
- > Given a `string` and a `vocabulary`, return a match or a list of
- > suggestions based on string similarity.
+ *Given a `string` and a `vocabulary`, return a match or a list of*
+ *suggestions based on string similarity.*
 
 #### Args:
  - **string** (str):  A string to search for.
@@ -1133,12 +1133,12 @@ strip_control_sequences(string)
 ```
 
 
- > Remove non-print text sequences.
+ *Remove non-print text sequences.*
 
 #### Args:
  - **string** (str):  Text to strip.
 
- > Returns.
+ *Returns.*
  - **text** (str):  Stripped text.
 
 
@@ -1150,7 +1150,7 @@ time_format(seconds, style=0)
 ```
 
 
- > Function to return a 'prettified' version of a value in seconds.
+ *Function to return a 'prettified' version of a value in seconds.*
 
 #### Args:
  - **seconds** (int):  Number if seconds to format.
@@ -1172,8 +1172,8 @@ to_str(obj, encoding="utf-8", force_string=False)
 ```
 
 
- > This encodes a unicode string back to byte-representation,
- > for printing, writing to disk etc.
+ *This encodes a unicode string back to byte-representation,*
+ *for printing, writing to disk etc.*
 
 #### Args:
  - **obj** (any):  Object to encode to bytecode.
@@ -1196,7 +1196,7 @@ to_unicode(obj, encoding="utf-8", force_string=False)
 ```
 
 
- > This decodes a suitable object to the unicode format.
+ *This decodes a suitable object to the unicode format.*
 
 #### Args:
  - **obj** (any):  Object to decode to unicode.
@@ -1224,8 +1224,8 @@ uses_database(name="sqlite3")
 ```
 
 
- > Checks if the game is currently using a given database. This is a
- > shortcut to having to use the full backend name.
+ *Checks if the game is currently using a given database. This is a*
+ *shortcut to having to use the full backend name.*
 
 #### Args:
  - **name** (str):  One of 'sqlite3', 'mysql', 'postgresql_psycopg2'
@@ -1243,7 +1243,7 @@ validate_email_address(emailaddress)
 ```
 
 
- > Checks if an email address is syntactically correct.
+ *Checks if an email address is syntactically correct.*
 
 #### Args:
  - **emailaddress** (str):  Email address to validate.
@@ -1251,7 +1251,7 @@ validate_email_address(emailaddress)
 #### Returns:
  - **is_valid** (bool):  If this is a valid email or not.
 
- > Notes.
+ *Notes.*
 (This snippet was adapted from
  - **http**: //commandline.org.uk/python/email-syntax-check.)
 
@@ -1264,10 +1264,10 @@ variable_from_module(module, variable=None, default=None)
 ```
 
 
- > Retrieve a variable or list of variables from a module. The
- > variable(s) must be defined globally in the module. If no variable
- > is given (or a list entry is `None`), all global variables are
- > extracted from the module.
+ *Retrieve a variable or list of variables from a module. The*
+ *variable(s) must be defined globally in the module. If no variable*
+ *is given (or a list entry is `None`), all global variables are*
+ *extracted from the module.*
 
 #### Args:
  - **module** (string or module):  Python path, absolute path or a module.
@@ -1291,8 +1291,8 @@ wildcard_to_regexp(instring)
 ```
 
 
- > Converts a player-supplied string that may have wildcards in it to
- > regular expressions. This is useful for name matching.
+ *Converts a player-supplied string that may have wildcards in it to*
+ *regular expressions. This is useful for name matching.*
 
 #### Args:
  - **instring** (string):  A string that may potentially contain
@@ -1311,7 +1311,7 @@ wrap(text, width=None, indent=0)
 ```
 
 
- > Safely wrap text to a certain number of characters.
+ *Safely wrap text to a certain number of characters.*
 
 #### Args:
  - **text** (str):  The text to wrap.
@@ -1329,9 +1329,9 @@ wrap(text, width=None, indent=0)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1893)]
 
 
- > This dictionary subclass is both ordered and limited to a maximum
- > number of elements. Its main use is to hold a cache that can never
- > grow out of bounds.
+ *This dictionary subclass is both ordered and limited to a maximum*
+ *number of elements. Its main use is to hold a cache that can never*
+ *grow out of bounds.*
 
 
 
@@ -1343,7 +1343,7 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > Limited-size ordered dict.
+ *Limited-size ordered dict.*
 
 #### Kwargs:
  - **size_limit** (int):  Use this to limit the number of elements
@@ -1374,12 +1374,12 @@ update(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1726)]
 
 
- > Delays loading of property until first access. Credit goes to the
- > Implementation in the werkzeug suite:
- > http://werkzeug.pocoo.org/docs/utils/#werkzeug.utils.cached_property
+ *Delays loading of property until first access. Credit goes to the*
+ *Implementation in the werkzeug suite:*
+ *http://werkzeug.pocoo.org/docs/utils/#werkzeug.utils.cached_property*
 
- > This should be used as a decorator in a class and in Evennia is
- > mainly used to lazy-load handlers:
+ *This should be used as a decorator in a class and in Evennia is*
+ *mainly used to lazy-load handlers:*
 
   ```python
   @lazy_property
@@ -1387,8 +1387,8 @@ update(self, *args, **kwargs)
   return AttributeHandler(self)
   ```
 
- > Once initialized, the `AttributeHandler` will be available as a
- > property "attributes" on the object.
+ *Once initialized, the `AttributeHandler` will be available as a*
+ *property "attributes" on the object.*
 
 
 
@@ -1400,7 +1400,7 @@ __init__(self, func, name=None, doc=None)
 ```
 
 
- > Store all properties for now
+ *Store all properties for now*
 
 
 

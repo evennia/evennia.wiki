@@ -1,10 +1,13 @@
+
 [](Auto-generated-listing-of-default-Evennia-commands)
 
-*This wiki page is auto-generated. Do not modify, your changes will be lost.*
+> *This page is auto-generated. Do not modify - your changes will be lost. Report problems to the
+[issue tracker](https://github.com/evennia/evennia/issues).*
 
-The full set of default Evennia commands currently contains 90 commands in 9 source files.
-Our policy for adding default commands is outlined [here](Using-Mux-as-a-Standard). More information about how
-commands work can be found in the documentation for [Commands](Commands).
+The full set of default Evennia commands currently contains 90 commands in 9 source
+files.  Our policy for adding default commands is outlined [here](Using-Mux-as-a-Standard). More
+information about how commands work can be found in the documentation for [Commands](Commands).
+
 
 
 ## A-Z
@@ -74,7 +77,7 @@ commands work can be found in the documentation for [Commands](Commands).
 - [@userpassword](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-userpassword-cmdnewpassword) - change the password of an account
 - [@wall](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-wall-cmdwall) - make an announcement to all
 - [@wipe](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-wipe-cmdwipe) - clear all attributes from an object
-- [__unloggedin_look_command](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki---unloggedin-look-command-cmdunconnectedlook) - look when in unlogged-in state
+- [`__unloggedin_look_command`](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-`--unloggedin-look-command`-cmdunconnectedlook) - look when in unlogged-in state
 - [access](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-access-cmdaccess) - show your current game access
 - [addcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-addcom-cmdaddcom) - add a channel alias and/or subscribe to a channel
 - [allcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-allcom-cmdallcom) - perform admin operations on all channels
@@ -100,28 +103,30 @@ commands work can be found in the documentation for [Commands](Commands).
 - [whisper](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-whisper-cmdwhisper) - Speak privately as your character to another
 - [who](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-who-cmdwho) - list who is currently online
 
+## A-Z by source file
+
+- [account.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#accountpy)
+- [admin.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#adminpy)
+- [batchprocess.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#batchprocesspy)
+- [building.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#buildingpy)
+- [comms.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#commspy)
+- [general.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#generalpy)
+- [help.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#helppy)
+- [system.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#systempy)
+- [unloggedin.py](https://github.com/evennia/evennia/wiki/Default-Command-Help#unloggedinpy)
 
 ## Command details
 
 These are generated from the auto-documentation and are ordered by their source file location in
-`evennia/commands/default/`.
+[evennia/commands/default/](https://github.com/evennia/evennia/tree/master/evennia/commands/default/)
+
 
 ### `account.py`
 
-[View Source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)
+[View account.py source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)
+
 
 #### @charcreate (CmdCharCreate)
-
-([Source (account.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @charcreate
-- aliases = []
-- [locks](Locks) = "cmd:pperm(Player)"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     create a new character
 
@@ -133,19 +138,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     always be able to access your character using lower-case letters
     if you want.
 ```
+- **key:** *@charcreate*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:pperm(Player)"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdCharCreate` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @color (CmdColorTest)
-
-([Source (account.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @color
-- aliases = []
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     testing which colors your client support
 
@@ -158,19 +159,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     standard. No checking is done to determine your client supports
     color - if not you will see rubbish appear.
 ```
+- **key:** *@color*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdColorTest` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @ic (CmdIC)
-
-([Source (account.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @ic
-- aliases = ['@puppet']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     control an object you have permission to puppet
 
@@ -187,19 +184,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     account. In principle <character> can be any in-game object as long
     as you the account have access right to puppet it.
 ```
+- **key:** *@ic*
+- **aliases:** *@puppet*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdIC` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @ooc (CmdOOC)
-
-([Source (account.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @ooc
-- aliases = ['@unpuppet']
-- [locks](Locks) = "cmd:pperm(Player)"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     stop puppeting and go ooc
 
@@ -210,19 +203,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
 
     This will leave your current character and put you in a incorporeal OOC state.
 ```
+- **key:** *@ooc*
+- **aliases:** *@unpuppet*
+- **[locks](Locks):** *"cmd:pperm(Player)"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdOOC` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @option (CmdOption)
-
-([Source (account.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @option
-- aliases = ['@options']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     Set an account option
 
@@ -237,19 +226,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     settings. Note that saved options may not be able to be used if
     later connecting with a client with different capabilities.
 ```
+- **key:** *@option*
+- **aliases:** *@options*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdOption` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @password (CmdPassword)
-
-([Source (account.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @password
-- aliases = []
-- [locks](Locks) = "cmd:pperm(Player)"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     change your password
 
@@ -258,19 +243,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
 
     Changes your password. Make sure to pick a safe one.
 ```
+- **key:** *@password*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:pperm(Player)"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdPassword` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @quell (CmdQuell)
-
-([Source (account.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @quell
-- aliases = ['@unquell']
-- [locks](Locks) = "cmd:pperm(Player)"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     use character's permissions instead of account's
 
@@ -286,19 +267,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     use a higher-permission Character to escalate their permission level.
     Use the unquell command to revert back to normal operation.
 ```
+- **key:** *@quell*
+- **aliases:** *@unquell*
+- **[locks](Locks):** *"cmd:pperm(Player)"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdQuell` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @quit (CmdQuit)
-
-([Source (account.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @quit
-- aliases = []
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     quit the game
 
@@ -311,19 +288,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     Gracefully disconnect your current session from the
     game. Use the /all switch to disconnect from all sessions.
 ```
+- **key:** *@quit*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdQuit` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @sessions (CmdSessions)
-
-([Source (account.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)) Belongs
-to the [cmdset](Command-Sets) DefaultSession ([SessionCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_session.py)).
-
-
-- key = @sessions
-- aliases = []
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     check your connected session(s)
 
@@ -332,19 +305,15 @@ to the [cmdset](Command-Sets) DefaultSession ([SessionCmdSet](https://github.com
 
     Lists the sessions currently connected to your account.
 ```
+- **key:** *@sessions*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdSessions` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
+Belongs to command set *'DefaultSession'* of class `SessionCmdSet` in [cmdset_session.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_session.py).
+
 
 #### look (CmdOOCLook)
-
-([Source (account.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = look
-- aliases = ['l', 'ls']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     look while out-of-character
 
@@ -353,19 +322,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
 
     Look in the ooc state.
 ```
+- **key:** *look*
+- **aliases:** *l*, *ls*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdOOCLook` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### who (CmdWho)
-
-([Source (account.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = who
-- aliases = ['doing']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     list who is currently online
 
@@ -376,23 +341,20 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     Shows who is currently online. Doing is an alias that limits info
     also for those with all permissions.
 ```
+- **key:** *who*
+- **aliases:** *doing*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdWho` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 ### `admin.py`
 
-[View Source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py)
+[View admin.py source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py)
+
 
 #### @ban (CmdBan)
-
-([Source (admin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @ban
-- aliases = ['@bans']
-- [locks](Locks) = "cmd:perm(ban) or perm(Developer)"
-- [help_category](Help-System) = "Admin"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     ban an account from the server
 
@@ -424,19 +386,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     accidentally block innocent users connecting from the same country
     or region.
 ```
+- **key:** *@ban*
+- **aliases:** *@bans*
+- **[locks](Locks):** *"cmd:perm(ban) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"Admin"*
+- **Source:** class `CmdBan` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @boot (CmdBoot)
-
-([Source (admin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @boot
-- aliases = []
-- [locks](Locks) = "cmd:perm(boot) or perm(Admin)"
-- [help_category](Help-System) = "Admin"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     kick an account from the server.
 
@@ -450,19 +408,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Boot an account object from the server. If a reason is
     supplied it will be echoed to the user unless /quiet is set.
 ```
+- **key:** *@boot*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(boot) or perm(Admin)"*
+- **[`help_category`](Help-System):** *"Admin"*
+- **Source:** class `CmdBoot` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @delaccount (CmdDelAccount)
-
-([Source (admin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @delaccount
-- aliases = []
-- [locks](Locks) = "cmd:perm(delaccount) or perm(Developer)"
-- [help_category](Help-System) = "Admin"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     delete an account from the server
 
@@ -476,19 +430,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     Completely deletes a user from the server database,
     making their nick and e-mail again available.
 ```
+- **key:** *@delaccount*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(delaccount) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"Admin"*
+- **Source:** class `CmdDelAccount` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @emit (CmdEmit)
-
-([Source (admin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @emit
-- aliases = ['@remit', '@pemit']
-- [locks](Locks) = "cmd:perm(emit) or perm(Builder)"
-- [help_category](Help-System) = "Admin"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     admin command for emitting message to multiple objects
 
@@ -508,19 +458,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     limited forms of @emit, for sending to rooms and
     to accounts respectively.
 ```
+- **key:** *@emit*
+- **aliases:** *@remit*, *@pemit*
+- **[locks](Locks):** *"cmd:perm(emit) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Admin"*
+- **Source:** class `CmdEmit` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @perm (CmdPerm)
-
-([Source (admin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @perm
-- aliases = ['@setperm']
-- [locks](Locks) = "cmd:perm(perm) or perm(Developer)"
-- [help_category](Help-System) = "Admin"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     set the permissions of an account/object
 
@@ -535,19 +481,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     This command sets/clears individual permission strings on an object
     or account. If no permission is given, list all permissions on <object>.
 ```
+- **key:** *@perm*
+- **aliases:** *@setperm*
+- **[locks](Locks):** *"cmd:perm(perm) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"Admin"*
+- **Source:** class `CmdPerm` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @unban (CmdUnban)
-
-([Source (admin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @unban
-- aliases = []
-- [locks](Locks) = "cmd:perm(unban) or perm(Developer)"
-- [help_category](Help-System) = "Admin"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     remove a ban from an account
 
@@ -559,19 +501,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     list of bans. Use the numbers in this list to select which one to
     unban.
 ```
+- **key:** *@unban*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(unban) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"Admin"*
+- **Source:** class `CmdUnban` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @userpassword (CmdNewPassword)
-
-([Source (admin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @userpassword
-- aliases = []
-- [locks](Locks) = "cmd:perm(newpassword) or perm(Admin)"
-- [help_category](Help-System) = "Admin"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     change the password of an account
 
@@ -580,19 +518,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
 
     Set an account's password.
 ```
+- **key:** *@userpassword*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(newpassword) or perm(Admin)"*
+- **[`help_category`](Help-System):** *"Admin"*
+- **Source:** class `CmdNewPassword` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @wall (CmdWall)
-
-([Source (admin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @wall
-- aliases = []
-- [locks](Locks) = "cmd:perm(wall) or perm(Admin)"
-- [help_category](Help-System) = "Admin"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     make an announcement to all
 
@@ -602,23 +536,20 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Announces a message to all connected sessions
     including all currently unlogged in.
 ```
+- **key:** *@wall*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(wall) or perm(Admin)"*
+- **[`help_category`](Help-System):** *"Admin"*
+- **Source:** class `CmdWall` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 ### `batchprocess.py`
 
-[View Source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py)
+[View batchprocess.py source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py)
+
 
 #### @batchcode (CmdBatchCode)
-
-([Source (batchprocess.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @batchcode
-- aliases = ['@batchcodes']
-- [locks](Locks) = "cmd:superuser()"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     build from batch-code file
 
@@ -636,19 +567,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
 
     Runs batches of commands from a batch-code text file (*.py).
 ```
+- **key:** *@batchcode*
+- **aliases:** *@batchcodes*
+- **[locks](Locks):** *"cmd:superuser()"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdBatchCode` in [batchprocess.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @batchcommands (CmdBatchCommands)
-
-([Source (batchprocess.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @batchcommands
-- aliases = ['@batchcmd', '@batchcommand']
-- [locks](Locks) = "cmd:perm(batchcommands) or perm(Developer)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     build from batch-command file
 
@@ -662,23 +589,20 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
 
     Runs batches of commands from a batch-cmd text file (*.ev).
 ```
+- **key:** *@batchcommands*
+- **aliases:** *@batchcmd*, *@batchcommand*
+- **[locks](Locks):** *"cmd:perm(batchcommands) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdBatchCommands` in [batchprocess.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 ### `building.py`
 
-[View Source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)
+[View building.py source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)
+
 
 #### @alias (CmdSetObjAlias)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @alias
-- aliases = ['@setobjalias']
-- [locks](Locks) = "cmd:perm(setobjalias) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     adding permanent aliases for object
 
@@ -700,19 +624,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     changing the object in question, making those aliases usable
     by everyone.
 ```
+- **key:** *@alias*
+- **aliases:** *@setobjalias*
+- **[locks](Locks):** *"cmd:perm(setobjalias) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdSetObjAlias` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @cmdsets (CmdListCmdSets)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @cmdsets
-- aliases = ['@listcmsets']
-- [locks](Locks) = "cmd:perm(listcmdsets) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     list command sets defined on an object
 
@@ -722,19 +642,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     This displays all cmdsets assigned
     to a user. Defaults to yourself.
 ```
+- **key:** *@cmdsets*
+- **aliases:** *@listcmsets*
+- **[locks](Locks):** *"cmd:perm(listcmdsets) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdListCmdSets` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @copy (CmdCopy)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @copy
-- aliases = []
-- [locks](Locks) = "cmd:perm(copy) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     copy an object and its properties
 
@@ -750,19 +666,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Create one or more copies of an object. If you don't supply any targets,
     one exact copy of the original object will be created with the name *_copy.
 ```
+- **key:** *@copy*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(copy) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdCopy` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @cpattr (CmdCpAttr)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @cpattr
-- aliases = []
-- [locks](Locks) = "cmd:perm(cpattr) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     copy attributes between objects
 
@@ -784,19 +696,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Copy the attribute one object to one or more attributes on another object.
     If you don't supply a source object, yourself is used.
 ```
+- **key:** *@cpattr*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(cpattr) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdCpAttr` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @create (CmdCreate)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @create
-- aliases = []
-- [locks](Locks) = "cmd:perm(create) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     create new objects
 
@@ -818,19 +726,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
 
        @create/drop button;red : examples.red_button.RedButton
 ```
+- **key:** *@create*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(create) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdCreate` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @desc (CmdDesc)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @desc
-- aliases = ['@describe']
-- [locks](Locks) = "cmd:perm(desc) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     describe an object or the current room.
 
@@ -843,19 +747,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Sets the "desc" attribute on an object. If an object is not given,
     describe the current room.
 ```
+- **key:** *@desc*
+- **aliases:** *@describe*
+- **[locks](Locks):** *"cmd:perm(desc) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdDesc` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @destroy (CmdDestroy)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @destroy
-- aliases = ['@del', '@delete']
-- [locks](Locks) = "cmd:perm(destroy) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     permanently delete objects
 
@@ -876,19 +776,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     displays a confirmation before destroying, to make sure of your choice.
     You can specify the /force switch to bypass this confirmation.
 ```
+- **key:** *@destroy*
+- **aliases:** *@del*, *@delete*
+- **[locks](Locks):** *"cmd:perm(destroy) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdDestroy` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @dig (CmdDig)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @dig
-- aliases = []
-- [locks](Locks) = "cmd:perm(dig) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     build new rooms and connect them to the current location
 
@@ -911,19 +807,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     like to the name of the room and the exits in question; an example
     would be 'north;no;n'.
 ```
+- **key:** *@dig*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(dig) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdDig` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @examine (CmdExamine)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @examine
-- aliases = ['@ex', 'exam']
-- [locks](Locks) = "cmd:perm(examine) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     get detailed information about an object
 
@@ -941,19 +833,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
 
     Append a * before the search string to examine an account.
 ```
+- **key:** *@examine*
+- **aliases:** *@ex*, *exam*
+- **[locks](Locks):** *"cmd:perm(examine) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdExamine` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @find (CmdFind)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @find
-- aliases = ['@locate', '@search']
-- [locks](Locks) = "cmd:perm(find) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     search the database for objects
 
@@ -975,19 +863,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     limits matches to within the given dbrefs range, or above/below if only
     one is given.
 ```
+- **key:** *@find*
+- **aliases:** *@locate*, *@search*
+- **[locks](Locks):** *"cmd:perm(find) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdFind` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @link (CmdLink)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @link
-- aliases = []
-- [locks](Locks) = "cmd:perm(link) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     link existing rooms together with exits
 
@@ -1007,19 +891,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     the @unlink command) and the third form (without =) just shows the
     currently set destination.
 ```
+- **key:** *@link*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(link) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdLink` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @lock (CmdLock)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @lock
-- aliases = ['@locks']
-- [locks](Locks) = "cmd: perm(locks) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     assign a lock definition to an object
 
@@ -1050,19 +930,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     them by ';', i.e:
        'get:id(25); delete:perm(Builder)'
 ```
+- **key:** *@lock*
+- **aliases:** *@locks*
+- **[locks](Locks):** *"cmd: perm(locks) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdLock` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @mvattr (CmdMvAttr)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @mvattr
-- aliases = []
-- [locks](Locks) = "cmd:perm(mvattr) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     move attributes between objects
 
@@ -1078,19 +954,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Move an attribute from one object to one or more attributes on another
     object. If you don't supply a source object, yourself is used.
 ```
+- **key:** *@mvattr*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(mvattr) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdMvAttr` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @name (CmdName)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @name
-- aliases = ['@rename']
-- [locks](Locks) = "cmd:perm(rename) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     change the name and/or aliases of an object
 
@@ -1100,19 +972,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Rename an object to something new. Use *obj to
     rename an account.
 ```
+- **key:** *@name*
+- **aliases:** *@rename*
+- **[locks](Locks):** *"cmd:perm(rename) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdName` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @open (CmdOpen)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @open
-- aliases = []
-- [locks](Locks) = "cmd:perm(open) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     open a new exit from the current room
 
@@ -1125,19 +993,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     can be given both as a #dbref and a name, if that name is globally
     unique.
 ```
+- **key:** *@open*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(open) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdOpen` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @script (CmdScript)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @script
-- aliases = ['@addscript']
-- [locks](Locks) = "cmd:perm(script) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     attach a script to an object
 
@@ -1156,19 +1020,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     object without specifying a script key/path will start/stop ALL scripts on
     the object.
 ```
+- **key:** *@script*
+- **aliases:** *@addscript*
+- **[locks](Locks):** *"cmd:perm(script) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdScript` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @set (CmdSetAttribute)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @set
-- aliases = []
-- [locks](Locks) = "cmd:perm(set) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     set attribute on an object or account
 
@@ -1205,19 +1065,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     write proper Python syntax too - notably you must include quotes
     around your strings or you will get an error.
 ```
+- **key:** *@set*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(set) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdSetAttribute` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @sethome (CmdSetHome)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @sethome
-- aliases = []
-- [locks](Locks) = "cmd:perm(@sethome) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     set an object's home location
 
@@ -1231,19 +1087,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
 
     If no location is given, just view the object's home location.
 ```
+- **key:** *@sethome*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(@sethome) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdSetHome` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @spawn (CmdSpawn)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @spawn
-- aliases = ['olc']
-- [locks](Locks) = "cmd:perm(spawn) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     spawn objects from prototype
 
@@ -1305,19 +1157,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     settings.PROTOTYPE_MODULES. If @spawn is used without arguments it
     displays a list of available prototypes.
 ```
+- **key:** *@spawn*
+- **aliases:** *olc*
+- **[locks](Locks):** *"cmd:perm(spawn) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdSpawn` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @tag (CmdTag)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @tag
-- aliases = ['@tags']
-- [locks](Locks) = "cmd:perm(tag) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     handles the tags of an object
 
@@ -1338,19 +1186,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     should be used with restrain - tags on their own are usually
     enough to for most grouping schemes.
 ```
+- **key:** *@tag*
+- **aliases:** *@tags*
+- **[locks](Locks):** *"cmd:perm(tag) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdTag` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @tel (CmdTeleport)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @tel
-- aliases = ['@teleport']
-- [locks](Locks) = "cmd:perm(teleport) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     teleport object to another location
 
@@ -1377,19 +1221,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Teleports an object somewhere. If no object is given, you yourself
     is teleported to the target location.
 ```
+- **key:** *@tel*
+- **aliases:** *@teleport*
+- **[locks](Locks):** *"cmd:perm(teleport) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdTeleport` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @tunnel (CmdTunnel)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @tunnel
-- aliases = ['@tun']
-- [locks](Locks) = "cmd: perm(tunnel) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     create new rooms in cardinal directions only
 
@@ -1415,19 +1255,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     created back from the new room unless the /oneway switch is given.
     For more flexibility and power in creating rooms, use @dig.
 ```
+- **key:** *@tunnel*
+- **aliases:** *@tun*
+- **[locks](Locks):** *"cmd: perm(tunnel) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdTunnel` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @typeclass (CmdTypeclass)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @typeclass
-- aliases = ['@update', '@swap', '@type', '@parent']
-- [locks](Locks) = "cmd:perm(typeclass) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     set or change an object's typeclass
 
@@ -1470,19 +1306,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     kept. The location of the typeclass module is searched from the
     default typeclass directory, as defined in the server settings.
 ```
+- **key:** *@typeclass*
+- **aliases:** *@update*, *@swap*, *@type*, *@parent*
+- **[locks](Locks):** *"cmd:perm(typeclass) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdTypeclass` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @unlink (CmdUnLink)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @unlink
-- aliases = []
-- [locks](Locks) = "cmd:perm(unlink) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     remove exit-connections between rooms
 
@@ -1492,19 +1324,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Unlinks an object, for example an exit, disconnecting
     it from whatever it was connected to.
 ```
+- **key:** *@unlink*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(unlink) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdUnLink` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @wipe (CmdWipe)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @wipe
-- aliases = []
-- [locks](Locks) = "cmd:perm(wipe) or perm(Builder)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     clear all attributes from an object
 
@@ -1518,19 +1346,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Wipes all of an object's attributes, or optionally only those
     matching the given attribute-wildcard search string.
 ```
+- **key:** *@wipe*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(wipe) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdWipe` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### command (ObjManipCommand)
-
-([Source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)) Belongs
-to the [cmdset](Command-Sets) <Unknown> ([<Unknown>](https://github.com/evennia/evennia/tree/master/evennia/commands/default/)).
-
-
-- key = command
-- aliases = []
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     This is a parent class for some of the defining objmanip commands
     since they tend to have some more variables to define new objects.
@@ -1549,23 +1373,20 @@ to the [cmdset](Command-Sets) <Unknown> ([<Unknown>](https://github.com/evennia/
 
         objname/attr/attr/attr, objname/attr, ...
 ```
+- **key:** *command*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `ObjManipCommand` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
+Belongs to command set *'<Unknown>'* of class `<Unknown>` in [](https://github.com/evennia/evennia/tree/master/evennia/commands/default/).
+
 
 ### `comms.py`
 
-[View Source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)
+[View comms.py source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)
+
 
 #### @cboot (CmdCBoot)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @cboot
-- aliases = []
-- [locks](Locks) = "cmd: not pperm(channel_banned)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     kick an account from a channel you control
 
@@ -1577,19 +1398,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
 
     Kicks an account or object from a channel you control.
 ```
+- **key:** *@cboot*
+- **aliases:** 
+- **[locks](Locks):** *"cmd: not pperm(channel_banned)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdCBoot` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @ccreate (CmdChannelCreate)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @ccreate
-- aliases = ['channelcreate']
-- [locks](Locks) = "cmd:not pperm(channel_banned) and pperm(Player)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     create a new channel
 
@@ -1598,19 +1415,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
 
     Creates a new channel owned by you.
 ```
+- **key:** *@ccreate*
+- **aliases:** *channelcreate*
+- **[locks](Locks):** *"cmd:not pperm(channel_banned) and pperm(Player)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdChannelCreate` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @cdesc (CmdCdesc)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @cdesc
-- aliases = []
-- [locks](Locks) = "cmd:not pperm(channel_banned)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     describe a channel you control
 
@@ -1620,19 +1433,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     Changes the description of the channel as shown in
     channel lists.
 ```
+- **key:** *@cdesc*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:not pperm(channel_banned)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdCdesc` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @cdestroy (CmdCdestroy)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @cdestroy
-- aliases = []
-- [locks](Locks) = "cmd: not pperm(channel_banned)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     destroy a channel you created
 
@@ -1641,19 +1450,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
 
     Destroys a channel that you control.
 ```
+- **key:** *@cdestroy*
+- **aliases:** 
+- **[locks](Locks):** *"cmd: not pperm(channel_banned)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdCdestroy` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @cemit (CmdCemit)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @cemit
-- aliases = ['@cmsg']
-- [locks](Locks) = "cmd: not pperm(channel_banned) and pperm(Player)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     send an admin message to a channel you control
 
@@ -1668,19 +1473,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     they control it. It does not show the user's name unless they
     provide the /sendername switch.
 ```
+- **key:** *@cemit*
+- **aliases:** *@cmsg*
+- **[locks](Locks):** *"cmd: not pperm(channel_banned) and pperm(Player)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdCemit` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @channels (CmdChannels)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @channels
-- aliases = ['chanlist', '@clist', 'channellist', 'comlist', 'all channels']
-- [locks](Locks) = "cmd: not pperm(channel_banned)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     list all channels available to you
 
@@ -1693,19 +1494,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     Use 'comlist' to only view your current channel subscriptions.
     Use addcom/delcom to join and leave channels
 ```
+- **key:** *@channels*
+- **aliases:** *chanlist*, *@clist*, *channellist*, *comlist*, *all channels*
+- **[locks](Locks):** *"cmd: not pperm(channel_banned)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdChannels` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @clock (CmdClock)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @clock
-- aliases = []
-- [locks](Locks) = "cmd:not pperm(channel_banned)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     change channel locks of a channel you control
 
@@ -1715,19 +1512,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     Changes the lock access restrictions of a channel. If no
     lockstring was given, view the current lock definitions.
 ```
+- **key:** *@clock*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:not pperm(channel_banned)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdClock` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @cwho (CmdCWho)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @cwho
-- aliases = []
-- [locks](Locks) = "cmd: not pperm(channel_banned)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     show who is listening to a channel
 
@@ -1736,19 +1529,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
 
     List who is connected to a given channel you have access to.
 ```
+- **key:** *@cwho*
+- **aliases:** 
+- **[locks](Locks):** *"cmd: not pperm(channel_banned)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdCWho` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @irc2chan (CmdIRC2Chan)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @irc2chan
-- aliases = []
-- [locks](Locks) = "cmd:serversetting(IRC_ENABLED) and pperm(Developer)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     link an evennia channel to an external IRC channel
 
@@ -1778,19 +1567,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     temporarily deactivate it, use the  |w@services|n command instead.
     Provide an optional bot class path to use a custom bot.
 ```
+- **key:** *@irc2chan*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:serversetting(IRC_ENABLED) and pperm(Developer)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdIRC2Chan` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @rss2chan (CmdRSS2Chan)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @rss2chan
-- aliases = []
-- [locks](Locks) = "cmd:serversetting(RSS_ENABLED) and pperm(Developer)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     link an evennia channel to an external RSS feed
 
@@ -1814,19 +1599,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     When disconnecting you need to supply both the channel and url again so as
     to identify the connection uniquely.
 ```
+- **key:** *@rss2chan*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:serversetting(RSS_ENABLED) and pperm(Developer)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdRSS2Chan` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### addcom (CmdAddCom)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = addcom
-- aliases = ['aliaschan', 'chanalias']
-- [locks](Locks) = "cmd:not pperm(channel_banned)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     add a channel alias and/or subscribe to a channel
 
@@ -1838,19 +1619,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     name. Subsequent calls of this command can be used to add multiple
     aliases to an already joined channel.
 ```
+- **key:** *addcom*
+- **aliases:** *aliaschan*, *chanalias*
+- **[locks](Locks):** *"cmd:not pperm(channel_banned)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdAddCom` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### allcom (CmdAllCom)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = allcom
-- aliases = []
-- [locks](Locks) = "cmd: not pperm(channel_banned)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     perform admin operations on all channels
 
@@ -1863,19 +1640,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
 
     Without argument, works like comlist.
 ```
+- **key:** *allcom*
+- **aliases:** 
+- **[locks](Locks):** *"cmd: not pperm(channel_banned)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdAllCom` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### delcom (CmdDelCom)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = delcom
-- aliases = ['delaliaschan', 'delchanalias']
-- [locks](Locks) = "cmd:not perm(channel_banned)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     remove a channel alias and/or unsubscribe from channel
 
@@ -1888,19 +1661,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     unsubscribe. If the 'all' switch is used, remove all aliases
     for that channel.
 ```
+- **key:** *delcom*
+- **aliases:** *delaliaschan*, *delchanalias*
+- **[locks](Locks):** *"cmd:not perm(channel_banned)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdDelCom` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### page (CmdPage)
-
-([Source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = page
-- aliases = ['tell']
-- [locks](Locks) = "cmd:not pperm(page_banned)"
-- [help_category](Help-System) = "Comms"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     send a private message to another account
 
@@ -1916,23 +1685,20 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     Send a message to target user (if online). If no
     argument is given, you will get a list of your latest messages.
 ```
+- **key:** *page*
+- **aliases:** *tell*
+- **[locks](Locks):** *"cmd:not pperm(page_banned)"*
+- **[`help_category`](Help-System):** *"Comms"*
+- **Source:** class `CmdPage` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 ### `general.py`
 
-[View Source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)
+[View general.py source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)
+
 
 #### access (CmdAccess)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = access
-- aliases = ['hierarchy', 'groups']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     show your current game access
 
@@ -1942,19 +1708,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     This command shows you the permission hierarchy and
     which permission groups you are a member of.
 ```
+- **key:** *access*
+- **aliases:** *hierarchy*, *groups*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdAccess` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### drop (CmdDrop)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = drop
-- aliases = []
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     drop something
 
@@ -1964,19 +1726,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Lets you drop an object from your inventory into the
     location you are currently in.
 ```
+- **key:** *drop*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdDrop` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### get (CmdGet)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = get
-- aliases = ['grab']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     pick up something
 
@@ -1986,19 +1744,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Picks up an object from your location and puts it in
     your inventory.
 ```
+- **key:** *get*
+- **aliases:** *grab*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdGet` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### give (CmdGive)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = give
-- aliases = []
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     give away something to someone
 
@@ -2008,19 +1762,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Gives an items from your inventory to another character,
     placing it in their inventory.
 ```
+- **key:** *give*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdGive` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### home (CmdHome)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = home
-- aliases = []
-- [locks](Locks) = "cmd:perm(home) or perm(Builder)"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     move to your character's home location
 
@@ -2029,19 +1779,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
 
     Teleports you to your home location.
 ```
+- **key:** *home*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(home) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdHome` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### inventory (CmdInventory)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = inventory
-- aliases = ['i', 'inv']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     view inventory
 
@@ -2051,19 +1797,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
 
     Shows your inventory.
 ```
+- **key:** *inventory*
+- **aliases:** *i*, *inv*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdInventory` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### look (CmdLook)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = look
-- aliases = ['l', 'ls']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     look at location or object
 
@@ -2074,19 +1816,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
 
     Observes your location or objects in your vicinity.
 ```
+- **key:** *look*
+- **aliases:** *l*, *ls*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdLook` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### nick (CmdNick)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = nick
-- aliases = ['nicks', 'nickname']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     define a personal alias/nick by defining a string to
     match and replace it with another on the fly
@@ -2127,19 +1865,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     are only available to you. If you want to permanently add keywords to an object
     for everyone to use, you need build privileges and the @alias command.
 ```
+- **key:** *nick*
+- **aliases:** *nicks*, *nickname*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdNick` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### pose (CmdPose)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = pose
-- aliases = [':', 'emote']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     strike a pose
 
@@ -2155,19 +1889,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Describe an action being taken. The pose text will
     automatically begin with your name.
 ```
+- **key:** *pose*
+- **aliases:** *:*, *emote*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdPose` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### say (CmdSay)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = say
-- aliases = ['"', "'"]
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     speak as your character
 
@@ -2176,19 +1906,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
 
     Talk to those in your current location.
 ```
+- **key:** *say*
+- **aliases:** *"*, *'*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdSay` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### setdesc (CmdSetDesc)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = setdesc
-- aliases = []
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     describe yourself
 
@@ -2199,19 +1925,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     will be visible to people when they
     look at you.
 ```
+- **key:** *setdesc*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdSetDesc` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### whisper (CmdWhisper)
-
-([Source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = whisper
-- aliases = []
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     Speak privately as your character to another
 
@@ -2222,23 +1944,20 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     Talk privately to one or more characters in your current location, without
     others in the room being informed.
 ```
+- **key:** *whisper*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdWhisper` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 ### `help.py`
 
-[View Source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py)
+[View help.py source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py)
+
 
 #### @sethelp (CmdSetHelp)
-
-([Source (help.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @sethelp
-- aliases = []
-- [locks](Locks) = "cmd:perm(Helper)"
-- [help_category](Help-System) = "Building"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     Edit the help database.
 
@@ -2263,19 +1982,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     "General" category will be used. If no lockstring is specified, default
     is to let everyone read the help file.
 ```
+- **key:** *@sethelp*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(Helper)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdSetHelp` in [help.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### help (CmdHelp)
-
-([Source (help.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = help
-- aliases = ['?']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     View help or a list of topics
 
@@ -2287,23 +2002,20 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     This will search for help on commands and other
     topics related to the game.
 ```
+- **key:** *help*
+- **aliases:** *?*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdHelp` in [help.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 ### `system.py`
 
-[View Source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)
+[View system.py source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)
+
 
 #### @about (CmdAbout)
-
-([Source (system.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @about
-- aliases = ['@version']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "System"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     show Evennia info
 
@@ -2312,19 +2024,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
 
     Display info about the game engine.
 ```
+- **key:** *@about*
+- **aliases:** *@version*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"System"*
+- **Source:** class `CmdAbout` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @objects (CmdObjects)
-
-([Source (system.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @objects
-- aliases = ['@listobjects', '@stats', '@db', '@listobjs']
-- [locks](Locks) = "cmd:perm(listobjects) or perm(Builder)"
-- [help_category](Help-System) = "System"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     statistics on objects in the database
 
@@ -2335,19 +2043,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     a list of <nr> latest objects in database. If not
     given, <nr> defaults to 10.
 ```
+- **key:** *@objects*
+- **aliases:** *@listobjects*, *@stats*, *@db*, *@listobjs*
+- **[locks](Locks):** *"cmd:perm(listobjects) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"System"*
+- **Source:** class `CmdObjects` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @py (CmdPy)
-
-([Source (system.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @py
-- aliases = ['!']
-- [locks](Locks) = "cmd:perm(py) or perm(Developer)"
-- [help_category](Help-System) = "System"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     execute a snippet of python code
 
@@ -2371,24 +2075,22 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
       inherits_from(obj, parent) : check object inheritance
 
     You can explore The evennia API from inside the game by calling
-    evennia.help(), evennia.managers.help() etc.
+    the `__doc__` property on entities:
+        @py evennia.__doc__
+        @py evennia.managers.__doc__
 
     |rNote: In the wrong hands this command is a severe security risk.
     It should only be accessible by trusted server admins/superusers.|n
 ```
+- **key:** *@py*
+- **aliases:** *!*
+- **[locks](Locks):** *"cmd:perm(py) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"System"*
+- **Source:** class `CmdPy` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @reload (CmdReload)
-
-([Source (system.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @reload
-- aliases = []
-- [locks](Locks) = "cmd:perm(reload) or perm(Developer)"
-- [help_category](Help-System) = "System"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     reload the server
 
@@ -2399,19 +2101,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     affected. Non-persistent scripts will survive a @reload (use
     @reset to purge) and at_reload() hooks will be called.
 ```
+- **key:** *@reload*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(reload) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"System"*
+- **Source:** class `CmdReload` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @reset (CmdReset)
-
-([Source (system.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @reset
-- aliases = ['@reboot']
-- [locks](Locks) = "cmd:perm(reload) or perm(Developer)"
-- [help_category](Help-System) = "System"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     reset and reboot the server
 
@@ -2430,19 +2128,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
     be called and any non-database saved scripts, ndb-attributes,
     cmdsets etc will be wiped.
 ```
+- **key:** *@reset*
+- **aliases:** *@reboot*
+- **[locks](Locks):** *"cmd:perm(reload) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"System"*
+- **Source:** class `CmdReset` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @scripts (CmdScripts)
-
-([Source (system.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @scripts
-- aliases = ['@listscripts', '@globalscript']
-- [locks](Locks) = "cmd:perm(listscripts) or perm(Admin)"
-- [help_category](Help-System) = "System"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     list and manage all running scripts
 
@@ -2463,19 +2157,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
 
     Use @script for managing commands on objects.
 ```
+- **key:** *@scripts*
+- **aliases:** *@listscripts*, *@globalscript*
+- **[locks](Locks):** *"cmd:perm(listscripts) or perm(Admin)"*
+- **[`help_category`](Help-System):** *"System"*
+- **Source:** class `CmdScripts` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @server (CmdServerLoad)
-
-([Source (system.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @server
-- aliases = ['@serverload', '@serverprocess']
-- [locks](Locks) = "cmd:perm(list) or perm(Developer)"
-- [help_category](Help-System) = "System"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     show server load and memory statistics
 
@@ -2510,19 +2200,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     caches may not show you a lower Residual/Virtual memory footprint,
     the released memory will instead be re-used by the program.
 ```
+- **key:** *@server*
+- **aliases:** *@serverload*, *@serverprocess*
+- **[locks](Locks):** *"cmd:perm(list) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"System"*
+- **Source:** class `CmdServerLoad` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @service (CmdService)
-
-([Source (system.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @service
-- aliases = ['@services']
-- [locks](Locks) = "cmd:perm(service) or perm(Developer)"
-- [help_category](Help-System) = "System"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     manage system services
 
@@ -2541,19 +2227,15 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     service you have to supply the full (green or red) name as given
     in the list.
 ```
+- **key:** *@service*
+- **aliases:** *@services*
+- **[locks](Locks):** *"cmd:perm(service) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"System"*
+- **Source:** class `CmdService` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 #### @shutdown (CmdShutdown)
-
-([Source (system.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)) Belongs
-to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py)).
-
-
-- key = @shutdown
-- aliases = []
-- [locks](Locks) = "cmd:perm(shutdown) or perm(Developer)"
-- [help_category](Help-System) = "System"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     stop the server completely
 
@@ -2562,19 +2244,15 @@ to the [cmdset](Command-Sets) DefaultAccount ([AccountCmdSet](https://github.com
 
     Gracefully shut down both Server and Portal.
 ```
+- **key:** *@shutdown*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(shutdown) or perm(Developer)"*
+- **[`help_category`](Help-System):** *"System"*
+- **Source:** class `CmdShutdown` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
+Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
+
 
 #### @time (CmdTime)
-
-([Source (system.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)) Belongs
-to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
-
-
-- key = @time
-- aliases = ['@uptime']
-- [locks](Locks) = "cmd:perm(time) or perm(Player)"
-- [help_category](Help-System) = "System"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     show server time statistics
 
@@ -2584,24 +2262,20 @@ to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github
     List Server time statistics such as uptime
     and the current time stamp.
 ```
+- **key:** *@time*
+- **aliases:** *@uptime*
+- **[locks](Locks):** *"cmd:perm(time) or perm(Player)"*
+- **[`help_category`](Help-System):** *"System"*
+- **Source:** class `CmdTime` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
 
 ### `unloggedin.py`
 
-[View Source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py)
+[View unloggedin.py source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py)
+
 
 #### __unloggedin_look_command (CmdUnconnectedLook)
-
-([Source (unloggedin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultUnloggedin ([UnloggedinCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py)).
-
-*OBS: This is a [[System Command|Commands]] name - it belongs to a number of command names the server calls in certain situations or as fallbacks.*
-
-- key = __unloggedin_look_command
-- aliases = ['look', 'l']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     look when in unlogged-in state
 
@@ -2613,19 +2287,16 @@ to the [cmdset](Command-Sets) DefaultUnloggedin ([UnloggedinCmdSet](https://gith
     This is called by the server and kicks everything in gear.
     All it does is display the connect screen.
 ```
+- **key:** *__unloggedin_look_command*
+- **aliases:** *look*, *l*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdUnconnectedLook` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).
+Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmdset_unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py).
+
+*OBS: This is a [[System Command|Commands]]. System commands have fixed keys and are called by the server in specific situations.*
 
 #### connect (CmdUnconnectedConnect)
-
-([Source (unloggedin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultUnloggedin ([UnloggedinCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py)).
-
-
-- key = connect
-- aliases = ['co', 'conn', 'con']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     connect to the game
 
@@ -2637,19 +2308,15 @@ to the [cmdset](Command-Sets) DefaultUnloggedin ([UnloggedinCmdSet](https://gith
 
     If you have spaces in your name, enclose it in double quotes.
 ```
+- **key:** *connect*
+- **aliases:** *co*, *conn*, *con*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdUnconnectedConnect` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).
+Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmdset_unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py).
+
 
 #### create (CmdUnconnectedCreate)
-
-([Source (unloggedin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultUnloggedin ([UnloggedinCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py)).
-
-
-- key = create
-- aliases = ['cr', 'cre']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     create a new account account
 
@@ -2661,19 +2328,15 @@ to the [cmdset](Command-Sets) DefaultUnloggedin ([UnloggedinCmdSet](https://gith
 
     If you have spaces in your name, enclose it in double quotes.
 ```
+- **key:** *create*
+- **aliases:** *cr*, *cre*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdUnconnectedCreate` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).
+Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmdset_unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py).
+
 
 #### help (CmdUnconnectedHelp)
-
-([Source (unloggedin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultUnloggedin ([UnloggedinCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py)).
-
-
-- key = help
-- aliases = ['h', '?']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     get help when in unconnected-in state
 
@@ -2683,19 +2346,15 @@ to the [cmdset](Command-Sets) DefaultUnloggedin ([UnloggedinCmdSet](https://gith
     This is an unconnected version of the help command,
     for simplicity. It shows a pane of info.
 ```
+- **key:** *help*
+- **aliases:** *h*, *?*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdUnconnectedHelp` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).
+Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmdset_unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py).
+
 
 #### quit (CmdUnconnectedQuit)
-
-([Source (unloggedin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py)) Belongs
-to the [cmdset](Command-Sets) DefaultUnloggedin ([UnloggedinCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py)).
-
-
-- key = quit
-- aliases = ['q', 'qu']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help-System) = "General"
-- `__doc__` string ([auto-help](Help-System)):
-
 ```
     quit when in unlogged-in state
 
@@ -2706,4 +2365,10 @@ to the [cmdset](Command-Sets) DefaultUnloggedin ([UnloggedinCmdSet](https://gith
     here for unconnected accounts for the sake of simplicity. The logged in
     version is a bit more complicated.
 ```
+- **key:** *quit*
+- **aliases:** *q*, *qu*
+- **[locks](Locks):** *"cmd:all()"*
+- **[`help_category`](Help-System):** *"General"*
+- **Source:** class `CmdUnconnectedQuit` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).
+Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmdset_unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py).
 

@@ -160,25 +160,25 @@ attr(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   attr(attrname)
   attr(attrname, value)
   attr(attrname, value, compare=type)
 
- > where compare's type is one of (eq,gt,lt,ge,le,ne) and signifies
- > how the value should be compared with one on accessing_obj (so
- > compare=gt means the accessing_obj must have a value greater than
- > the one given).
+ *where compare's type is one of (eq,gt,lt,ge,le,ne) and signifies*
+ *how the value should be compared with one on accessing_obj (so*
+ *compare=gt means the accessing_obj must have a value greater than*
+ *the one given).*
 
- > Searches attributes *and* properties stored on the accessing_obj.
- > if accessing_obj has a property "obj", then this is used as
- > accessing_obj (this makes this usable for Commands too)
+ *Searches attributes *and* properties stored on the accessing_obj.*
+ *if accessing_obj has a property "obj", then this is used as*
+ *accessing_obj (this makes this usable for Commands too)*
 
- > The first form works like a flag - if the attribute/property
- > exists on the object, the value is checked for True/False. The
- > second form also requires that the value of the attribute/property
- > matches. Note that all retrieved values will be converted to
- > strings before doing the comparison.
+ *The first form works like a flag - if the attribute/property*
+ *exists on the object, the value is checked for True/False. The*
+ *second form also requires that the value of the attribute/property*
+ *matches. Note that all retrieved values will be converted to*
+ *strings before doing the comparison.*
 
 
 ### attr_eq
@@ -189,7 +189,7 @@ attr_eq(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   attr_gt(attrname, 54)
 
 
@@ -201,10 +201,10 @@ attr_ge(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   attr_gt(attrname, 54)
 
- > Only true if access_obj's attribute >= the value given.
+ *Only true if access_obj's attribute >= the value given.*
 
 
 ### attr_gt
@@ -215,10 +215,10 @@ attr_gt(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   attr_gt(attrname, 54)
 
- > Only true if access_obj's attribute > the value given.
+ *Only true if access_obj's attribute > the value given.*
 
 
 ### attr_le
@@ -229,10 +229,10 @@ attr_le(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   attr_gt(attrname, 54)
 
- > Only true if access_obj's attribute <= the value given.
+ *Only true if access_obj's attribute <= the value given.*
 
 
 ### attr_lt
@@ -243,10 +243,10 @@ attr_lt(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   attr_gt(attrname, 54)
 
- > Only true if access_obj's attribute < the value given.
+ *Only true if access_obj's attribute < the value given.*
 
 
 ### attr_ne
@@ -257,10 +257,10 @@ attr_ne(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   attr_gt(attrname, 54)
 
- > Only true if access_obj's attribute != the value given.
+ *Only true if access_obj's attribute != the value given.*
 
 
 ### dbref
@@ -271,13 +271,13 @@ dbref(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   dbref(3)
 
- > This lock type checks if the checking object
- > has a particular dbref. Note that this only
- > works for checking objects that are stored
- > in the database (e.g. not for commands)
+ *This lock type checks if the checking object*
+ *has a particular dbref. Note that this only*
+ *works for checking objects that are stored*
+ *in the database (e.g. not for commands)*
 
 
 ### false
@@ -288,7 +288,7 @@ false(*args, **kwargs)
 ```
 
 
- > Always returns False
+ *Always returns False*
 
 
 ### has_account
@@ -299,11 +299,11 @@ has_account(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Only returns true if accessing_obj has_account is true, that is,
- > this is an account-controlled object. It fails on actual accounts!
+ *Only returns true if accessing_obj has_account is true, that is,*
+ *this is an account-controlled object. It fails on actual accounts!*
 
- > This is a useful lock for traverse-locking Exits to restrain NPC
- > mobiles from moving outside their areas.
+ *This is a useful lock for traverse-locking Exits to restrain NPC*
+ *mobiles from moving outside their areas.*
 
 
 ### holds
@@ -314,7 +314,7 @@ holds(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   holds()            checks if accessed_obj or accessed_obj.obj
   is held by accessing_obj
   holds(key/dbref)   checks if accessing_obj holds an object
@@ -322,9 +322,9 @@ holds(accessing_obj, accessed_obj, *args, **kwargs)
   holds(attrname, value)   checks if accessing_obj holds an
   object with the given attrname and value
 
- > This is passed if accessed_obj is carried by accessing_obj (that is,
- > accessed_obj.location == accessing_obj), or if accessing_obj itself holds
- > an object matching the given key.
+ *This is passed if accessed_obj is carried by accessing_obj (that is,*
+ *accessed_obj.location == accessing_obj), or if accessing_obj itself holds*
+ *an object matching the given key.*
 
 
 ### id
@@ -335,7 +335,7 @@ id(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Alias to dbref
+ *Alias to dbref*
 
 
 ### inside
@@ -346,10 +346,10 @@ inside(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   inside()
 
- > Only true if accessing_obj is "inside" accessed_obj
+ *Only true if accessing_obj is "inside" accessed_obj*
 
 
 ### locattr
@@ -360,16 +360,16 @@ locattr(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   locattr(attrname)
   locattr(attrname, value)
   locattr(attrname, value, compare=type)
 
- > Works like attr, except it looks for an attribute on
- > accessing_obj.location, if such an entity exists.
+ *Works like attr, except it looks for an attribute on*
+ *accessing_obj.location, if such an entity exists.*
 
- > if accessing_obj has a property ".obj" (such as is the case for a
- > Command), then accessing_obj.obj.location is used instead.
+ *if accessing_obj has a property ".obj" (such as is the case for a*
+ *Command), then accessing_obj.obj.location is used instead.*
 
 
 ### none
@@ -391,13 +391,13 @@ objattr(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   objattr(attrname)
   objattr(attrname, value)
   objattr(attrname, value, compare=type)
 
- > Works like attr, except it looks for an attribute on
- > accessed_obj instead.
+ *Works like attr, except it looks for an attribute on*
+ *accessed_obj instead.*
 
 
 ### objlocattr
@@ -408,16 +408,16 @@ objlocattr(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   locattr(attrname)
   locattr(attrname, value)
   locattr(attrname, value, compare=type)
 
- > Works like attr, except it looks for an attribute on
- > accessed_obj.location, if such an entity exists.
+ *Works like attr, except it looks for an attribute on*
+ *accessed_obj.location, if such an entity exists.*
 
- > if accessed_obj has a property ".obj" (such as is the case for a
- > Command), then accessing_obj.obj.location is used instead.
+ *if accessed_obj has a property ".obj" (such as is the case for a*
+ *Command), then accessing_obj.obj.location is used instead.*
 
 
 ### objtag
@@ -428,12 +428,12 @@ objtag(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   objtag(tagkey)
   objtag(tagkey, category)
 
- > Only true if accessed_obj has the specified tag and optional
- > category.
+ *Only true if accessed_obj has the specified tag and optional*
+ *category.*
 
 
 ### pdbref
@@ -444,7 +444,7 @@ pdbref(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Same as dbref, but making sure accessing_obj is an account.
+ *Same as dbref, but making sure accessing_obj is an account.*
 
 
 ### perm
@@ -455,23 +455,23 @@ perm(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > The basic permission-checker. Ignores case.
+ *The basic permission-checker. Ignores case.*
 
- > Usage:
+ *Usage:*
   perm(<permission>)
 
- > where <permission> is the permission accessing_obj must
- > have in order to pass the lock.
+ *where <permission> is the permission accessing_obj must*
+ *have in order to pass the lock.*
 
- > If the given permission is part of settings.PERMISSION_HIERARCHY,
- > permission is also granted to all ranks higher up in the hierarchy.
+ *If the given permission is part of settings.PERMISSION_HIERARCHY,*
+ *permission is also granted to all ranks higher up in the hierarchy.*
 
- > If accessing_object is an Object controlled by an Account, the
- > permissions of the Account is used unless the Attribute _quell
- > is set to True on the Object. In this case however, the
- > LOWEST hieararcy-permission of the Account/Object-pair will be used
- > (this is order to avoid Accounts potentially escalating their own permissions
- > by use of a higher-level Object)
+ *If accessing_object is an Object controlled by an Account, the*
+ *permissions of the Account is used unless the Attribute _quell*
+ *is set to True on the Object. In this case however, the*
+ *LOWEST hieararcy-permission of the Account/Object-pair will be used*
+ *(this is order to avoid Accounts potentially escalating their own permissions*
+ *by use of a higher-level Object)*
 
 
 ### perm_above
@@ -482,10 +482,10 @@ perm_above(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Only allow objects with a permission *higher* in the permission
- > hierarchy than the one given. If there is no such higher rank,
- > it's assumed we refer to superuser. If no hierarchy is defined,
- > this function has no meaning and returns False.
+ *Only allow objects with a permission *higher* in the permission*
+ *hierarchy than the one given. If there is no such higher rank,*
+ *it's assumed we refer to superuser. If no hierarchy is defined,*
+ *this function has no meaning and returns False.*
 
 
 ### pid
@@ -496,7 +496,7 @@ pid(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Alias to dbref, for Accounts
+ *Alias to dbref, for Accounts*
 
 
 ### pperm
@@ -507,15 +507,15 @@ pperm(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > The basic permission-checker only for Account objects. Ignores case.
+ *The basic permission-checker only for Account objects. Ignores case.*
 
- > Usage:
+ *Usage:*
   pperm(<permission>)
 
- > where <permission> is the permission accessing_obj must
- > have in order to pass the lock. If the given permission
- > is part of _PERMISSION_HIERARCHY, permission is also granted
- > to all ranks higher up in the hierarchy.
+ *where <permission> is the permission accessing_obj must*
+ *have in order to pass the lock. If the given permission*
+ *is part of _PERMISSION_HIERARCHY, permission is also granted*
+ *to all ranks higher up in the hierarchy.*
 
 
 ### pperm_above
@@ -526,10 +526,10 @@ pperm_above(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Only allow Account objects with a permission *higher* in the permission
- > hierarchy than the one given. If there is no such higher rank,
- > it's assumed we refer to superuser. If no hierarchy is defined,
- > this function has no meaning and returns False.
+ *Only allow Account objects with a permission *higher* in the permission*
+ *hierarchy than the one given. If there is no such higher rank,*
+ *it's assumed we refer to superuser. If no hierarchy is defined,*
+ *this function has no meaning and returns False.*
 
 
 ### self
@@ -540,13 +540,13 @@ self(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Check if accessing_obj is the same as accessed_obj
+ *Check if accessing_obj is the same as accessed_obj*
 
- > Usage:
+ *Usage:*
   self()
 
- > This can be used to lock specifically only to
- > the same object that the lock is defined on.
+ *This can be used to lock specifically only to*
+ *the same object that the lock is defined on.*
 
 
 ### serversetting
@@ -557,16 +557,16 @@ serversetting(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Only returns true if the Evennia settings exists, alternatively has
- > a certain value.
+ *Only returns true if the Evennia settings exists, alternatively has*
+ *a certain value.*
 
- > Usage:
+ *Usage:*
   serversetting(IRC_ENABLED)
   serversetting(BASE_SCRIPT_PATH, ['types'])
 
- > A given True/False or integers will be converted properly. Note that
- > everything will enter this function as strings, so they have to be
- > unpacked to their real value. We only support basic properties.
+ *A given True/False or integers will be converted properly. Note that*
+ *everything will enter this function as strings, so they have to be*
+ *unpacked to their real value. We only support basic properties.*
 
 
 ### superuser
@@ -577,11 +577,11 @@ superuser(*args, **kwargs)
 ```
 
 
- > Only accepts an accesing_obj that is superuser (e.g. user #1)
+ *Only accepts an accesing_obj that is superuser (e.g. user #1)*
 
- > Since a superuser would not ever reach this check (superusers
- > bypass the lock entirely), any user who gets this far cannot be a
- > superuser, hence we just return False. :)
+ *Since a superuser would not ever reach this check (superusers*
+ *bypass the lock entirely), any user who gets this far cannot be a*
+ *superuser, hence we just return False. :)*
 
 
 ### tag
@@ -592,14 +592,14 @@ tag(accessing_obj, accessed_obj, *args, **kwargs)
 ```
 
 
- > Usage:
+ *Usage:*
   tag(tagkey)
   tag(tagkey, category)
 
- > Only true if accessing_obj has the specified tag and optional
- > category.
- > If accessing_obj has the ".obj" property (such as is the case for
- > a command), then accessing_obj.obj is used instead.
+ *Only true if accessing_obj has the specified tag and optional*
+ *category.*
+ *If accessing_obj has the ".obj" property (such as is the case for*
+ *a command), then accessing_obj.obj is used instead.*
 
 
 ### true
@@ -610,7 +610,7 @@ true(*args, **kwargs)
 ```
 
 
- > Always returns True.
+ *Always returns True.*
 
 
 

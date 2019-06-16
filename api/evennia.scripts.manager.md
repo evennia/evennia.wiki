@@ -40,25 +40,25 @@ The custom manager for Scripts.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L14)]
 
 
- > This Scriptmanager implements methods for searching
- > and manipulating Scripts directly from the database.
+ *This Scriptmanager implements methods for searching*
+ *and manipulating Scripts directly from the database.*
 
- > Evennia-specific search methods (will return Typeclasses or
- > lists of Typeclasses, whereas Django-general methods will return
- > Querysets or database objects).
+ *Evennia-specific search methods (will return Typeclasses or*
+ *lists of Typeclasses, whereas Django-general methods will return*
+ *Querysets or database objects).*
 
- > dbref (converter)
- > get_id  (or dbref_search)
- > get_dbref_range
- > object_totals
- > typeclass_search
- > get_all_scripts_on_obj
- > get_all_scripts
- > delete_script
- > remove_non_persistent
- > validate
- > script_search (equivalent to evennia.search_script)
- > copy_script
+ *dbref (converter)*
+ *get_id  (or dbref_search)*
+ *get_dbref_range*
+ *object_totals*
+ *typeclass_search*
+ *get_all_scripts_on_obj*
+ *get_all_scripts*
+ *delete_script*
+ *remove_non_persistent*
+ *validate*
+ *script_search (equivalent to evennia.search_script)*
+ *copy_script*
 
 
 #### ScriptDBManager.db
@@ -67,7 +67,7 @@ The custom manager for Scripts.
 
 
 ### ScriptDBManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -89,7 +89,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, \
 ```
 
 
- > Make an identical copy of the original_script.
+ *Make an identical copy of the original_script.*
 
 #### Args:
  - **original_script** (Script):  The Script to copy.
@@ -110,8 +110,8 @@ delete_script(self, dbref)
 ```
 
 
- > This stops and deletes a specific script directly from the
- > script database.
+ *This stops and deletes a specific script directly from the*
+ *script database.*
 
 #### Args:
  - **dbref** (int):  Database unique id.
@@ -128,7 +128,7 @@ get_all_scripts(self, key=None)
 ```
 
 
- > Get all scripts in the database.
+ *Get all scripts in the database.*
 
 #### Args:
  - **key** (str, optional):  Restrict result to only those
@@ -145,7 +145,7 @@ get_all_scripts_on_obj(self, obj, key=None)
 ```
 
 
- > Find all Scripts related to a particular object.
+ *Find all Scripts related to a particular object.*
 
 #### Args:
  - **obj** (Object):  Object whose Scripts we are looking for.
@@ -163,8 +163,8 @@ remove_non_persistent(self, obj=None)
 ```
 
 
- > This cleans up the script database of all non-persistent
- > scripts. It is called every time the server restarts.
+ *This cleans up the script database of all non-persistent*
+ *scripts. It is called every time the server restarts.*
 
 #### Args:
  - **obj** (Object, optional):  Only remove non-persistent scripts
@@ -178,7 +178,7 @@ search_script(self, ostring, obj=None, only_timed=False, typeclass=None)
 ```
 
 
- > Search for a particular script.
+ *Search for a particular script.*
 
 #### Args:
  - **ostring** (str):  Search criterion - a script dbef or key.
@@ -196,7 +196,7 @@ search_script(self, ostring, obj=None, only_timed=False, typeclass=None)
 ```
 
 
- > Search for a particular script.
+ *Search for a particular script.*
 
 #### Args:
  - **ostring** (str):  Search criterion - a script dbef or key.
@@ -215,13 +215,13 @@ validate(self, scripts=None, obj=None, key=None, dbref=None, \
 ```
 
 
- > This will step through the script database and make sure
- > all objects run scripts that are still valid in the context
- > they are in. This is called by the game engine at regular
- > intervals but can also be initiated by player scripts.
+ *This will step through the script database and make sure*
+ *all objects run scripts that are still valid in the context*
+ *they are in. This is called by the game engine at regular*
+ *intervals but can also be initiated by player scripts.*
 
- > Only one of the arguments are supposed to be supplied
- > at a time, since they are exclusive to each other.
+ *Only one of the arguments are supposed to be supplied*
+ *at a time, since they are exclusive to each other.*
 
 #### Args:
  - **scripts** (list, optional):  A list of script objects to
@@ -262,7 +262,7 @@ the property 'is_running' set and will be skipped.
 
 
 ### ScriptManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -284,7 +284,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, \
 ```
 
 
- > Make an identical copy of the original_script.
+ *Make an identical copy of the original_script.*
 
 #### Args:
  - **original_script** (Script):  The Script to copy.
@@ -305,8 +305,8 @@ delete_script(self, dbref)
 ```
 
 
- > This stops and deletes a specific script directly from the
- > script database.
+ *This stops and deletes a specific script directly from the*
+ *script database.*
 
 #### Args:
  - **dbref** (int):  Database unique id.
@@ -323,7 +323,7 @@ get_all_scripts(self, key=None)
 ```
 
 
- > Get all scripts in the database.
+ *Get all scripts in the database.*
 
 #### Args:
  - **key** (str, optional):  Restrict result to only those
@@ -340,7 +340,7 @@ get_all_scripts_on_obj(self, obj, key=None)
 ```
 
 
- > Find all Scripts related to a particular object.
+ *Find all Scripts related to a particular object.*
 
 #### Args:
  - **obj** (Object):  Object whose Scripts we are looking for.
@@ -358,8 +358,8 @@ remove_non_persistent(self, obj=None)
 ```
 
 
- > This cleans up the script database of all non-persistent
- > scripts. It is called every time the server restarts.
+ *This cleans up the script database of all non-persistent*
+ *scripts. It is called every time the server restarts.*
 
 #### Args:
  - **obj** (Object, optional):  Only remove non-persistent scripts
@@ -373,7 +373,7 @@ search_script(self, ostring, obj=None, only_timed=False, typeclass=None)
 ```
 
 
- > Search for a particular script.
+ *Search for a particular script.*
 
 #### Args:
  - **ostring** (str):  Search criterion - a script dbef or key.
@@ -391,7 +391,7 @@ search_script(self, ostring, obj=None, only_timed=False, typeclass=None)
 ```
 
 
- > Search for a particular script.
+ *Search for a particular script.*
 
 #### Args:
  - **ostring** (str):  Search criterion - a script dbef or key.
@@ -410,13 +410,13 @@ validate(self, scripts=None, obj=None, key=None, dbref=None, \
 ```
 
 
- > This will step through the script database and make sure
- > all objects run scripts that are still valid in the context
- > they are in. This is called by the game engine at regular
- > intervals but can also be initiated by player scripts.
+ *This will step through the script database and make sure*
+ *all objects run scripts that are still valid in the context*
+ *they are in. This is called by the game engine at regular*
+ *intervals but can also be initiated by player scripts.*
 
- > Only one of the arguments are supposed to be supplied
- > at a time, since they are exclusive to each other.
+ *Only one of the arguments are supposed to be supplied*
+ *at a time, since they are exclusive to each other.*
 
 #### Args:
  - **scripts** (list, optional):  A list of script objects to

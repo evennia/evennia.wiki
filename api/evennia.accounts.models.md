@@ -60,14 +60,14 @@ account info and OOC account configuration variables etc.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/models.py#L49)]
 
 
- > This is a special model using Django's 'profile' functionality
- > and extends the default Django User model. It is defined as such
- > by use of the variable AUTH_PROFILE_MODULE in the settings.
- > One accesses the fields/methods. We try use this model as much
- > as possible rather than User, since we can customize this to
- > our liking.
+ *This is a special model using Django's 'profile' functionality*
+ *and extends the default Django User model. It is defined as such*
+ *by use of the variable AUTH_PROFILE_MODULE in the settings.*
+ *One accesses the fields/methods. We try use this model as much*
+ *as possible rather than User, since we can customize this to*
+ *our liking.*
 
- > The TypedObject supplies the following (inherited) properties:
+ *The TypedObject supplies the following (inherited) properties:*
 
   - key - main name
   - typeclass_path - the path to the decorating typeclass
@@ -78,7 +78,7 @@ account info and OOC account configuration variables etc.
   - db - persistent attribute storage
   - ndb - non-persistent attribute storage
 
- > The AccountDB adds the following properties:
+ *The AccountDB adds the following properties:*
 
   - is_connected - If any Session is currently connected to this Account
   - name - alias for user.username
@@ -89,15 +89,15 @@ account info and OOC account configuration variables etc.
 
 #### AccountDB.cmdset_storage
  
- > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+ *Getter. Allows for value = self.name. Returns a list of cmdset_storage.*
 
 #### AccountDB.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### AccountDB.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -109,30 +109,30 @@ account info and OOC account configuration variables etc.
 
 #### AccountDB.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### AccountDB.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### AccountDB.is_anonymous
  
- > Always return False. This is a way of comparing User objects to
- > anonymous users.
+ *Always return False. This is a way of comparing User objects to*
+ *anonymous users.*
 
 #### AccountDB.is_authenticated
  
- > Always return True. This is a way to tell if the user has been
- > authenticated in templates.
+ *Always return True. This is a way to tell if the user has been*
+ *authenticated in templates.*
 
 #### AccountDB.is_bot
  
- > A wrapper for getting database field `db_is_bot`.
+ *A wrapper for getting database field `db_is_bot`.*
 
 #### AccountDB.is_connected
  
- > A wrapper for getting database field `db_is_connected`.
+ *A wrapper for getting database field `db_is_connected`.*
 
 #### AccountDB.key
  
@@ -140,7 +140,7 @@ account info and OOC account configuration variables etc.
 
 #### AccountDB.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### AccountDB.name
  
@@ -148,10 +148,10 @@ account info and OOC account configuration variables etc.
 
 #### AccountDB.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### AccountDB.pk
  
@@ -159,11 +159,11 @@ account info and OOC account configuration variables etc.
 
 #### AccountDB.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 #### AccountDB.uid
  
- > Getter. Retrieves the user id
+ *Getter. Retrieves the user id*
 
 
 ### AccountDB.`__init__`
@@ -174,10 +174,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.

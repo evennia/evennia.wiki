@@ -4,14 +4,7 @@ You control Evennia from your game folder (we refer to it as `mygame/` here), us
 program. If the `evennia` program is not available on the command line you must first install
 Evennia as described in the [Getting Started](Getting-Started) page.
 
-A common reason for not seeing the `evennia` command is to forget to (re)start the virtual
-environment (in a folder called `pyenv` if you followed the Getting Started page). You need to do
-this every time you start a new terminal/console and should see `(pyenv)` at the beginning of the
-line. The virtualenv allows to install all Python dependencies without needing root or disturbing
-the global packages in the repo (which are often older).
-
-    source pyenv/bin/activate (Linux/Unix)
-    pyenv/Scripts/activate` (Windows)
+> Hint: If you ever try the `evennia` command and get an error complaining that the command is not available, make sure your [virtualenv](Glossary#virtualenv) is active. 
 
 Below are described the various management options. Run
 
@@ -22,7 +15,6 @@ to give you a brief help and
     evennia menu
 
 to give you a menu with options.
-
 
 ## Starting Evennia
 
@@ -45,7 +37,7 @@ Will start following the logs of an already running server. When starting Evenni
 
      evennia start -l
 
-> To stop viewing the log files, press `Ctrl-C.
+> To stop viewing the log files, press `Ctrl-C`.
 
 ## Foreground mode
 
@@ -119,12 +111,6 @@ From inside the game you initiate a shutdown with the `@shutdown` command.  From
 You will see messages of both Server and Portal closing down. All accounts will see the shutdown
 message and then be disconnected. The same effect happens if you press `Ctrl+C` while the server
 runs in interactive mode.
-
-> If you run Windows you will be asked "Terminate batch job (Y/N)?" multiple times in a row. This is
-> an annoying practice of Windows console that can't be turned off. Instead of entering `Y` over and
-> over you can press `Ctrl+C` once to bypass the questions. There are supposedly third-party
-> replacements for the Windows Console that allows to turn this off, report your findings!
-
 
 ## Status and info
 

@@ -6,6 +6,7 @@ A common task of a game designer is to organize and find groups of objects and d
 
 In Evennia, Tags are technically also used to implement `Aliases` (alternative names for objects) and `Permissions` (simple strings for [Locks](Locks) to check for). 
 
+
 ## Properties of Tags (and Aliases and Permissions)
 
 Tags are *unique*. This means that there is only ever one Tag object with a given key and category. When Tags are assigned to game entities, these entities are actually sharing the same Tag. This means that Tags are not suitable for storing information about a single object - use an [Attribute](Attributes) for this instead. Tags are a lot more limited than Attributes but this also makes them very quick to lookup in the database - this is the whole point.
@@ -20,7 +21,7 @@ There are also two special properties. These should usually not need to be chang
 - **model** - this holds a *natural-key* description of the model object that this tag deals with, on the form *application.modelclass*, for example `objects.objectdb`. It used by the TagHandler of each entity type for correctly storing the data behind the  scenes. 
 - **tagtype** - this is a "top-level category" of sorts for the inbuilt children of Tags, namely *Aliases* and *Permissions*. The Taghandlers using this special field are especially intended to free up the *category* property for any use you desire. 
 
-## Using Tags
+## Adding/Removing Tags
 
 You can tag any *typeclassed* object, namely [Objects](Objects), [Accounts](Accounts), [Scripts](Scripts) and [Channels](Comms). General tags are added by the *Taghandler*.  The tag handler is accessed as a property `tags` on the relevant entity: 
 
@@ -39,14 +40,21 @@ Adding a new tag will either create a new Tag or re-use an already existing one.
 
      @tag mychair = furniture
 
-A main use of Tag is to use it to search for tagged database entities. You can retrieve all objects with a given Tag like this in code: 
+## Searching for objects with a given tag
+
+Usually tags are used as a quick way to find tagged database entities. You can retrieve all objects with a given Tag like this in code: 
 
 ```python
      import evennia
      
-     # search for objects (most common)
+     # all methods return Querysets
+
+     # search for objects 
      objs = evennia.search_tag("furniture")
      dungeon = evennia.search_tag("dungeon#01")
+     forest_rooms = evennia.search_tag(category="forest") 
+     forest_meadows = evennia.search_tag("meadow", category="forest")
+     magic_meadows = evennia.search_tag("meadow", category="magical")
 
      # search for scripts
      weather = evennia.search_tag_script("weather")
@@ -55,6 +63,28 @@ A main use of Tag is to use it to search for tagged database entities. You can r
      # search for accounts
      accounts = evennia.search_tag_account("guestaccount")          
 ```
+
+Using any of the `search_tag` variants will all return [Django Querysets](https://docs.djangoproject.com/en/2.1/ref/models/querysets/), including if you only have one match. You can treat querysets as lists and iterate over them, or continue building search queries with them. 
+
+Remember when searching that not setting a category means setting it to `None` - this does *not* mean that category is undefined, rather `None` is considered the default, unnamed category. 
+
+```python
+import evennia 
+
+myobj1.tags.add("foo")  # implies category=None
+myobj2.tags.add("foo", category="bar")
+
+# this returns a queryset with *only* myobj1 
+objs = evennia.search_tag("foo")
+
+# these return a queryset with *only* myobj2
+objs = evennia.search_tag("foo", category="bar")
+# or
+objs = evennia.search_tag(category="bar")
+
+```
+
+
 
 There is also an in-game command that deals with assigning and using ([Object-](Objects)) tags:
 
@@ -74,7 +104,7 @@ Aliases and Permissions are implemented using normal TagHandlers that simply sav
 
 and so on. Similarly to how `@tag` works in-game, there is also the `@perm` command for assigning permissions and `@alias` command for aliases. 
 
-## Using Tag categories
+## Assorted notes
 
 Generally, tags are enough on their own for grouping objects. Having no tag `category` is perfectly fine and the normal operation. Simply adding a new Tag for grouping objects is often better than making a new category. So think hard before deciding you really need to categorize your Tags. 
 

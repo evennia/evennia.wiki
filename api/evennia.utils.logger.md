@@ -67,7 +67,7 @@ log_dep(depmsg)
 ```
 
 
- > Prints a deprecation message.
+ *Prints a deprecation message.*
 
 #### Args:
  - **depmsg** (str):  The deprecation message to log.
@@ -81,7 +81,7 @@ log_dep(depmsg)
 ```
 
 
- > Prints a deprecation message.
+ *Prints a deprecation message.*
 
 #### Args:
  - **depmsg** (str):  The deprecation message to log.
@@ -95,7 +95,7 @@ log_err(errmsg)
 ```
 
 
- > Prints/logs an error message to the server log.
+ *Prints/logs an error message to the server log.*
 
 #### Args:
  - **errmsg** (str):  The message to be logged.
@@ -109,7 +109,7 @@ log_err(errmsg)
 ```
 
 
- > Prints/logs an error message to the server log.
+ *Prints/logs an error message to the server log.*
 
 #### Args:
  - **errmsg** (str):  The message to be logged.
@@ -123,7 +123,7 @@ log_file(msg, filename="game.log")
 ```
 
 
- > Arbitrary file logger using threads.
+ *Arbitrary file logger using threads.*
 
 #### Args:
  - **msg** (str):  String to append to logfile.
@@ -140,9 +140,9 @@ log_info(infomsg)
 ```
 
 
- > Prints any generic debugging/informative info that should appear in the log.
+ *Prints any generic debugging/informative info that should appear in the log.*
 
- > infomsg: (string) The message to be logged.
+ *infomsg: (string) The message to be logged.*
 
 
 ### log_info
@@ -153,9 +153,9 @@ log_info(infomsg)
 ```
 
 
- > Prints any generic debugging/informative info that should appear in the log.
+ *Prints any generic debugging/informative info that should appear in the log.*
 
- > infomsg: (string) The message to be logged.
+ *infomsg: (string) The message to be logged.*
 
 
 ### log_msg
@@ -166,9 +166,9 @@ log_msg(msg)
 ```
 
 
- > Wrapper around log.msg call to catch any exceptions that might
- > occur in logging. If an exception is raised, we'll print to
- > stdout instead.
+ *Wrapper around log.msg call to catch any exceptions that might*
+ *occur in logging. If an exception is raised, we'll print to*
+ *stdout instead.*
 
 #### Args:
  - **msg**:  The message that was passed to log.msg
@@ -182,7 +182,7 @@ log_sec(secmsg)
 ```
 
 
- > Prints a security-related message.
+ *Prints a security-related message.*
 
 #### Args:
  - **secmsg** (str):  The security message to log.
@@ -196,7 +196,7 @@ log_sec(secmsg)
 ```
 
 
- > Prints a security-related message.
+ *Prints a security-related message.*
 
 #### Args:
  - **secmsg** (str):  The security message to log.
@@ -210,8 +210,8 @@ log_server(servermsg)
 ```
 
 
- > This is for the Portal to log captured Server stdout messages (it's
- > usually only used during startup, before Server log is open)
+ *This is for the Portal to log captured Server stdout messages (it's*
+ *usually only used during startup, before Server log is open)*
 
 
 ### log_trace
@@ -222,8 +222,8 @@ log_trace(errmsg=None)
 ```
 
 
- > Log a traceback to the log. This should be called from within an
- > exception.
+ *Log a traceback to the log. This should be called from within an*
+ *exception.*
 
 #### Args:
  - **errmsg** (str, optional):  Adds an extra line with added info
@@ -238,8 +238,8 @@ log_trace(errmsg=None)
 ```
 
 
- > Log a traceback to the log. This should be called from within an
- > exception.
+ *Log a traceback to the log. This should be called from within an*
+ *exception.*
 
 #### Args:
  - **errmsg** (str, optional):  Adds an extra line with added info
@@ -254,7 +254,7 @@ log_warn(warnmsg)
 ```
 
 
- > Prints/logs any warnings that aren't critical but should be noted.
+ *Prints/logs any warnings that aren't critical but should be noted.*
 
 #### Args:
  - **warnmsg** (str):  The message to be logged.
@@ -268,7 +268,7 @@ log_warn(warnmsg)
 ```
 
 
- > Prints/logs any warnings that aren't critical but should be noted.
+ *Prints/logs any warnings that aren't critical but should be noted.*
 
 #### Args:
  - **warnmsg** (str):  The message to be logged.
@@ -282,7 +282,7 @@ tail_log_file(filename, offset, nlines, callback=None)
 ```
 
 
- > Return the tail of the log file.
+ *Return the tail of the log file.*
 
 #### Args:
  - **filename** (str):  The name of the log file, presumed to be in
@@ -309,10 +309,10 @@ timeformat(when=None)
 ```
 
 
- > This helper function will format the current time in the same
- > way as the twisted logger does, including time zone info. Only
- > difference from official logger is that we only use two digits
- > for the year and don't show timezone for CET times.
+ *This helper function will format the current time in the same*
+ *way as the twisted logger does, including time zone info. Only*
+ *difference from official logger is that we only use two digits*
+ *for the year and don't show timezone for CET times.*
 
 #### Args:
  - **when** (int, optional):  This is a time in POSIX seconds on the form
@@ -330,15 +330,15 @@ timeformat(when=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L277)]
 
 
- > A rotating logfile based off Twisted's LogFile. It overrides
- > the LogFile's rotate method in order to append some of the last
- > lines of the previous log to the start of the new log, in order
- > to preserve a continuous chat history for channel log files.
+ *A rotating logfile based off Twisted's LogFile. It overrides*
+ *the LogFile's rotate method in order to append some of the last*
+ *lines of the previous log to the start of the new log, in order*
+ *to preserve a continuous chat history for channel log files.*
 
 
 
 ### EvenniaLogFile.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/logfile.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/twisted/python/logfile.py#L152)]
 
 ```python
 __init__(self, name, directory, rotateLength=1000000, defaultMode=None, \
@@ -346,20 +346,20 @@ __init__(self, name, directory, rotateLength=1000000, defaultMode=None, \
 ```
 
 
- > Create a log file rotating on length.
+ *Create a log file rotating on length.*
 
- > @param name: file name.
- > @type name: C{str}
- > @param directory: path of the log file.
- > @type directory: C{str}
- > @param rotateLength: size of the log file where it rotates. Default to
+ *@param name: file name.*
+ *@type name: C{str}*
+ *@param directory: path of the log file.*
+ *@type directory: C{str}*
+ *@param rotateLength: size of the log file where it rotates. Default to*
   1M.
- > @type rotateLength: C{int}
- > @param defaultMode: mode used to create the file.
- > @type defaultMode: C{int}
- > @param maxRotatedFiles: if not None, max number of log files the class
+ *@type rotateLength: C{int}*
+ *@param defaultMode: mode used to create the file.*
+ *@type defaultMode: C{int}*
+ *@param maxRotatedFiles: if not None, max number of log files the class*
   creates. Warning: it removes all log files above this number.
- > @type maxRotatedFiles: C{int}
+ *@type maxRotatedFiles: C{int}*
 
 
 
@@ -373,8 +373,8 @@ readlines(self, *args, **kwargs)
 ```
 
 
- > Convenience method for accessing our _file attribute's readlines method,
- > which is used in tail_log_function.
+ *Convenience method for accessing our _file attribute's readlines method,*
+ *which is used in tail_log_function.*
 #### Args:
   *args: same args as file.readlines
   **kwargs: same kwargs as file.readlines
@@ -390,8 +390,8 @@ rotate(self)
 ```
 
 
- > Rotates our log file and appends some number of lines from
- > the previous log to the start of the new one.
+ *Rotates our log file and appends some number of lines from*
+ *the previous log to the start of the new one.*
 
 ### EvenniaLogFile.seek
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L306)]
@@ -401,8 +401,8 @@ seek(self, *args, **kwargs)
 ```
 
 
- > Convenience method for accessing our _file attribute's seek method,
- > which is used in tail_log_function.
+ *Convenience method for accessing our _file attribute's seek method,*
+ *which is used in tail_log_function.*
 #### Args:
   *args: Same args as file.seek
   **kwargs: Same kwargs as file.seek
@@ -415,12 +415,12 @@ seek(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L93)]
 
 
- > Reformat logging
+ *Reformat logging*
 
 
 
 ### PortalLogObserver.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/log.py#L491)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/twisted/python/log.py#L491)]
 
 ```python
 __init__(self, f)
@@ -441,7 +441,7 @@ emit(self, eventDict)
 ```
 
 
- > Copied from Twisted parent, to change logging output
+ *Copied from Twisted parent, to change logging output*
 
 
 
@@ -456,7 +456,7 @@ emit(self, eventDict)
 
 
 ### ServerLogObserver.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/log.py#L491)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/twisted/python/log.py#L491)]
 
 ```python
 __init__(self, f)
@@ -477,7 +477,7 @@ emit(self, eventDict)
 ```
 
 
- > Copied from Twisted parent, to change logging output
+ *Copied from Twisted parent, to change logging output*
 
 
 
@@ -487,24 +487,24 @@ emit(self, eventDict)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L73)]
 
 
- > Log file that rotates once per week
+ *Log file that rotates once per week*
 
 
 
 ### WeeklyLogFile.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/python/logfile.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/twisted/python/logfile.py#L29)]
 
 ```python
 __init__(self, name, directory, defaultMode=None)
 ```
 
 
- > Create a log file.
+ *Create a log file.*
 
- > @param name: name of the file
- > @param directory: directory holding the file
- > @param defaultMode: permissions used to create the file. Default to
- > current permissions of the file if the file exists.
+ *@param name: name of the file*
+ *@param directory: directory holding the file*
+ *@param defaultMode: permissions used to create the file. Default to*
+ *current permissions of the file if the file exists.*
 
 
 
@@ -518,7 +518,7 @@ shouldRotate(self)
 ```
 
 
- > Rotate when the date has changed since last write
+ *Rotate when the date has changed since last write*
 
 ### WeeklyLogFile.write
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L87)]
@@ -528,7 +528,7 @@ write(self, data)
 ```
 
 
- > Write data to log file
+ *Write data to log file*
 
 
 

@@ -51,33 +51,33 @@ game world, policy info, rules and similar.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L29)]
 
 
- > A generic help entry.
+ *A generic help entry.*
 
- > An HelpEntry object has the following properties defined:
+ *An HelpEntry object has the following properties defined:*
   key - main name of entry
   help_category - which category entry belongs to (defaults to General)
   entrytext - the actual help text
   permissions - perm strings
 
- > Method:
+ *Method:*
   access
 
 
 #### HelpEntry.entrytext
  
- > A wrapper for getting database field `db_entrytext`.
+ *A wrapper for getting database field `db_entrytext`.*
 
 #### HelpEntry.help_category
  
- > A wrapper for getting database field `db_help_category`.
+ *A wrapper for getting database field `db_help_category`.*
 
 #### HelpEntry.key
  
- > A wrapper for getting database field `db_key`.
+ *A wrapper for getting database field `db_key`.*
 
 #### HelpEntry.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### HelpEntry.pk
  
@@ -85,11 +85,11 @@ game world, policy info, rules and similar.
 
 #### HelpEntry.staff_only
  
- > A wrapper for getting database field `db_staff_only`.
+ *A wrapper for getting database field `db_staff_only`.*
 
 
 ### HelpEntry.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/base.py#L473)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/base.py#L473)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -116,10 +116,10 @@ access(self, accessing_obj, access_type="read", default=False)
 ```
 
 
- > Determines if another object has permission to access.
- > accessing_obj - object trying to access this one
- > access_type - type of access sought
- > default - what to return if no lock of access_type was found
+ *Determines if another object has permission to access.*
+ *accessing_obj - object trying to access this one*
+ *access_type - type of access sought*
+ *default - what to return if no lock of access_type was found*
 
 
 

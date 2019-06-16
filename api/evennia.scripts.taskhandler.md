@@ -39,15 +39,15 @@ Module containing the task handler for Evennia deferred tasks, persistent or not
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L16)]
 
 
- > A light singleton wrapper allowing to access permanent tasks.
+ *A light singleton wrapper allowing to access permanent tasks.*
 
- > When `utils.delay` is called, the task handler is used to create
- > the task.  If `utils.delay`  is called with `persistent=True`, the
- > task handler stores the new task and saves.
+ *When `utils.delay` is called, the task handler is used to create*
+ *the task.  If `utils.delay`  is called with `persistent=True`, the*
+ *task handler stores the new task and saves.*
 
- > It's easier to access these tasks (should it be necessary) using
- > `evennia.scripts.taskhandler.TASK_HANDLER`, which contains one
- > instance of this class, and use its `add` and `remove` methods.
+ *It's easier to access these tasks (should it be necessary) using*
+ *`evennia.scripts.taskhandler.TASK_HANDLER`, which contains one*
+ *instance of this class, and use its `add` and `remove` methods.*
 
 
 
@@ -73,7 +73,7 @@ add(self, timedelay, callback, *args, **kwargs)
 ```
 
 
- > Add a new persistent task in the configuration.
+ *Add a new persistent task in the configuration.*
 
 #### Args:
  - **timedelay** (int or float):  time in sedconds before calling the callback.
@@ -92,7 +92,7 @@ create_delays(self)
 ```
 
 
- > Create the delayed tasks for the persistent tasks.
+ *Create the delayed tasks for the persistent tasks.*
 
 #### Note:
   This method should be automatically called when Evennia starts.
@@ -105,7 +105,7 @@ do_task(self, task_id)
 ```
 
 
- > Execute the task (call its callback).
+ *Execute the task (call its callback).*
 
 #### Args:
  - **task_id** (int):  a valid task ID.
@@ -121,7 +121,7 @@ load(self)
 ```
 
 
- > Load from the ServerConfig.
+ *Load from the ServerConfig.*
 
 #### Note:
   This should be automatically called when Evennia starts.
@@ -135,7 +135,7 @@ remove(self, task_id)
 ```
 
 
- > Remove a persistent task without executing it.
+ *Remove a persistent task without executing it.*
 
 #### Args:
  - **task_id** (int):  an existing task ID.
@@ -152,7 +152,7 @@ save(self)
 ```
 
 
- > Save the tasks in ServerConfig.
+ *Save the tasks in ServerConfig.*
 
 
 

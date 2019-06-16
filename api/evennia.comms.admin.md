@@ -42,7 +42,7 @@ This defines how Comm models are displayed in the web admin interface.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L47)]
 
 
- > Defines display for Channel objects
+ *Defines display for Channel objects*
 
 
 #### ChannelAdmin.media
@@ -55,7 +55,7 @@ This defines how Comm models are displayed in the web admin interface.
 
 
 ### ChannelAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L522)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L523)]
 
 ```python
 __init__(self, model, admin_site)
@@ -86,7 +86,7 @@ save_model(self, request, obj, form, change)
 ```
 
 
- > Model-save hook.
+ *Model-save hook.*
 
 #### Args:
  - **request** (Request):  Incoming request.
@@ -102,7 +102,7 @@ subscriptions(self, obj)
 ```
 
 
- > Helper method to get subs from a channel.
+ *Helper method to get subs from a channel.*
 
 #### Args:
  - **obj** (Channel):  The channel to get subs from.
@@ -115,7 +115,7 @@ subscriptions(self, obj)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L12)]
 
 
- > Inline display of Channel Attribute - experimental
+ *Inline display of Channel Attribute - experimental*
 
 
 #### ChannelAttributeInline.media
@@ -124,7 +124,7 @@ subscriptions(self, obj)
 
 
 ### ChannelAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -145,7 +145,7 @@ __init__(self, parent_model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L21)]
 
 
- > Inline display of Channel Tags - experimental
+ *Inline display of Channel Tags - experimental*
 
 
 #### ChannelTagInline.media
@@ -154,7 +154,7 @@ __init__(self, parent_model, admin_site)
 
 
 ### ChannelTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -175,7 +175,7 @@ __init__(self, parent_model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L30)]
 
 
- > Defines display for Msg objects
+ *Defines display for Msg objects*
 
 
 #### MsgAdmin.media
@@ -188,7 +188,7 @@ __init__(self, parent_model, admin_site)
 
 
 ### MsgAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L522)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L523)]
 
 ```python
 __init__(self, model, admin_site)

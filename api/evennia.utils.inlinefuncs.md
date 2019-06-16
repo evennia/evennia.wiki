@@ -102,7 +102,7 @@ clr(*args, **kwargs)
 ```
 
 
- > Inlinefunc. Colorizes nested text.
+ *Inlinefunc. Colorizes nested text.*
 
 #### Args:
  - **startclr** (str, optional):  An ANSI color abbreviation without the
@@ -125,7 +125,7 @@ crop(*args, **kwargs)
 ```
 
 
- > Inlinefunc. Crops ingoing text to given widths.
+ *Inlinefunc. Crops ingoing text to given widths.*
 
 #### Args:
  - **text** (str, optional):  Text to crop.
@@ -148,7 +148,7 @@ initialize_nick_templates(in_template, out_template)
 ```
 
 
- > Initialize the nick templates for matching and remapping a string.
+ *Initialize the nick templates for matching and remapping a string.*
 
 #### Args:
  - **in_template** (str):  The template to be used for nick recognition.
@@ -173,7 +173,7 @@ nomatch(name, *args, **kwargs)
 ```
 
 
- > Default implementation of nomatch returns the function as-is as a string.
+ *Default implementation of nomatch returns the function as-is as a string.*
 
 
 ### null
@@ -195,7 +195,7 @@ pad(*args, **kwargs)
 ```
 
 
- > Inlinefunc. Pads text to given width.
+ *Inlinefunc. Pads text to given width.*
 
 #### Args:
  - **text** (str, optional):  Text to pad.
@@ -220,7 +220,7 @@ parse_inlinefunc(string, strip=False, available_funcs=None, \
 ```
 
 
- > Parse the incoming string.
+ *Parse the incoming string.*
 
 #### Args:
  - **string** (str):  The incoming string to parse.
@@ -243,7 +243,7 @@ parse_nick_template(string, template_regex, outtemplate)
 ```
 
 
- > Parse a text using a template and map it to another template
+ *Parse a text using a template and map it to another template*
 
 #### Args:
  - **string** (str):  The input string to processj
@@ -293,18 +293,18 @@ parse_nick_template(string, template_regex, outtemplate)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L231)]
 
 
- > Custom stack that always concatenates strings together when the
- > strings are added next to one another. Tuples are stored
- > separately and None is used to mark that a string should be broken
- > up into a new chunk. Below is the resulting stack after separately
- > appending 3 strings, None, 2 strings, a tuple and finally 2
- > strings:
+ *Custom stack that always concatenates strings together when the*
+ *strings are added next to one another. Tuples are stored*
+ *separately and None is used to mark that a string should be broken*
+ *up into a new chunk. Below is the resulting stack after separately*
+ *appending 3 strings, None, 2 strings, a tuple and finally 2*
+ *strings:*
 
- > [string + string + string,
- > None
- > string + string,
- > tuple,
- > string + string]
+ *[string + string + string,*
+ *None*
+ *string + string,*
+ *tuple,*
+ *string + string]*
 
 
 
@@ -330,7 +330,7 @@ append(self, item)
 ```
 
 
- > The stack will merge strings, add other things as normal
+ *The stack will merge strings, add other things as normal*
 
 
 

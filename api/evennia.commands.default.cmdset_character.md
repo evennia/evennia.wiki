@@ -38,7 +38,7 @@ Account cmdset. Account commands remain available also to Characters.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L13)]
 
 
- > Implements the default command set.
+ *Implements the default command set.*
 
 
 
@@ -50,7 +50,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -72,7 +72,7 @@ at_cmdset_creation(self)
 ```
 
 
- > Populates the cmdset
+ *Populates the cmdset*
 
 
 

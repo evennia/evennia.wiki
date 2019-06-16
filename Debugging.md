@@ -6,13 +6,12 @@ means running Evennia under control of a special *debugger* program. This allows
 action at a given point, view the current state and step forward through the program to see how its
 logic works. 
 
-Evennia supports one of two different debuggers; 
+Evennia natively supports these debuggers: 
 
 - [Pdb](https://docs.python.org/2/library/pdb.html) is a part of the Python distribution and
   available out-of-the-box.
 - [PuDB](https://pypi.org/project/pudb/) is a third-party debugger that has a slightly more
   'graphical', curses-based user interface than pdb. It is installed with `pip install pudb`.
-
 
 ## Debugging Evennia
 
@@ -64,7 +63,7 @@ class CmdTest(Command):
     key = "test"
 
     def func(self):
-	from evennia import set_trace; set_trace()   # <--- start of debugger
+        from evennia import set_trace; set_trace()   # <--- start of debugger
         obj = self.search(self.args)
         self.msg("You've found {}.".format(obj.get_display_name()))
 
@@ -91,16 +90,18 @@ When you have the `pdb` prompt `(Pdb)`, you can type in different commands to ex
 
 ```
 (Pdb) l
- 74
- 75         key = "test"
- 76
- 77         def func(self):
- 78             import sys, pdb;dbg = pdb.Pdb(stdout=sys.__stdout__);dbg.set_tra
-ce()
- 79  ->         obj = self.search(self.args)
- 80             self.msg("You've found {}.".format(obj.get_display_name()))
-[EOF]
-(Pdb) 
+ 43
+ 44         key = "test"
+ 45
+ 46         def func(self):
+ 47             from evennia import set_trace; set_trace()   # <--- start of debugger
+ 48  ->         obj = self.search(self.args)
+ 49             self.msg("You've found {}.".format(obj.get_display_name()))
+ 50
+ 51     # -------------------------------------------------------------
+ 52     #
+ 53     # The default commands inherit from
+(Pdb)
 ```
 
 Okay, this didn't do anything spectacular, but when you become more confident with `pdb` and find
@@ -154,7 +155,7 @@ AttributeError: "'CmdTest' object has no attribute 'search'"
 (Pdb)
 ```
 
-`Pdb` is complaining that you try to call the `search` method on a command... whether there's no
+`Pdb` is complaining that you try to call the `search` method on a command... whereas there's no
 `search` method on commands.  The character executing the command is in `self.caller`, so we might
 change our line:
 
@@ -203,8 +204,7 @@ None
 (Pdb)
 ```
 
-We have entered the `test` command without parameter, so no object could be found in the search (
-`self.args` is an empty string).
+We have entered the `test` command without parameter, so no object could be found in the search (`self.args` is an empty string).
 
 Let's allow the command to continue and try to use an object name as parameter (although, we should
 fix that bug too, it would be better):
@@ -285,3 +285,5 @@ command is not needed much in `pudb` since it displays the code directly in its 
 | next (or n) | Execute the current line and goes to the next one. |
 | step (or s) | Step inside of a function or method to examine it. |
 | `<RETURN>` | Repeat the last command (don't type `n` repeatedly, just type it once and then press `<RETURN>` to repeat it). |
+
+If you want to learn more about debugging with Pdb, you will find an [interesting tutorial on that topic here](https://pymotw.com/3/pdb/).

@@ -48,9 +48,9 @@
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L21)]
 
 
- > This client class is used for gathering and sending game details to the
- > Evennia Game Index. Since EGI is in the early goings, this isn't
- > incredibly configurable as far as what is being sent.
+ *This client class is used for gathering and sending game details to the*
+ *Evennia Game Index. Since EGI is in the early goings, this isn't*
+ *incredibly configurable as far as what is being sent.*
 
 
 
@@ -62,7 +62,7 @@ __init__(self, on_bad_request=None)
 ```
 
 
- > :param on_bad_request: Optional callable to trigger when a bad request
+ *:param on_bad_request: Optional callable to trigger when a bad request*
   was sent. This is almost always going to be due to bad config.
 
 
@@ -80,15 +80,15 @@ handle_egd_response(self, response)
 
 
 ### EvenniaGameIndexClient.send_game_details
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1601)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1601)]
 
 ```python
 send_game_details(*args, **kwargs)
 ```
 
 
- > This is where the magic happens. Send details about the game to the
- > Evennia Game Index.
+ *This is where the magic happens. Send details about the game to the*
+ *Evennia Game Index.*
 
 
 
@@ -98,12 +98,12 @@ send_game_details(*args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L169)]
 
 
- > Silences the obnoxious factory start/stop messages in the default client.
+ *Silences the obnoxious factory start/stop messages in the default client.*
 
 
 
 ### QuietHTTP11ClientFactory.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/twisted/web/client.py#L1153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/twisted/web/client.py#L1153)]
 
 ```python
 __init__(self, quiescentCallback, metadata)
@@ -124,7 +124,7 @@ __init__(self, quiescentCallback, metadata)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L131)]
 
 
- > Used for pulling the response body out of an HTTP response.
+ *Used for pulling the response body out of an HTTP response.*
 
 
 
@@ -171,7 +171,7 @@ dataReceived(self, data)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L148)]
 
 
- > Used for feeding a request body to the tx HTTP client.
+ *Used for feeding a request body to the tx HTTP client.*
 
 
 

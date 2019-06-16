@@ -57,7 +57,7 @@ game_epoch()
 ```
 
 
- > Get the game epoch.
+ *Get the game epoch.*
 
 
 ### gametime
@@ -68,7 +68,7 @@ gametime(absolute=False)
 ```
 
 
- > Get the total gametime of the server since first start (minus downtimes)
+ *Get the total gametime of the server since first start (minus downtimes)*
 
 #### Args:
  - **absolute** (bool, optional):  Get the absolute game time, including
@@ -93,7 +93,7 @@ real_seconds_until(sec=None, min=None, hour=None, day=None, month=None, \
 ```
 
 
- > Return the real seconds until game time.
+ *Return the real seconds until game time.*
 
 #### Args:
  - **sec** (int or None):  number of absolute seconds.
@@ -122,8 +122,8 @@ reset_gametime()
 ```
 
 
- > Resets the game time to make it start from the current time. Note that
- > the epoch set by `settings.TIME_GAME_EPOCH` will still apply.
+ *Resets the game time to make it start from the current time. Note that*
+ *the epoch set by `settings.TIME_GAME_EPOCH` will still apply.*
 
 
 ### runtime
@@ -134,8 +134,8 @@ runtime()
 ```
 
 
- > Get the total runtime of the server since first start (minus
- > downtimes)
+ *Get the total runtime of the server since first start (minus*
+ *downtimes)*
 
 #### Args:
  - **format** (bool, optional):  Format into a time representation.
@@ -154,7 +154,7 @@ schedule(callback, repeat=False, sec=None, min=None, hour=None, day=None, \
 ```
 
 
- > Call a callback at a given in-game time.
+ *Call a callback at a given in-game time.*
 
 #### Args:
  - **callback** (function):  The callback function that will be called. Note
@@ -185,7 +185,7 @@ server_epoch()
 ```
 
 
- > Get the server epoch. We may need to calculate this on the fly.
+ *Get the server epoch. We may need to calculate this on the fly.*
 
 
 ### uptime
@@ -196,7 +196,7 @@ uptime()
 ```
 
 
- > Get the current uptime of the server since last reload
+ *Get the current uptime of the server since last reload*
 
 #### Args:
  - **format** (bool, optional):  Format into time representation.
@@ -213,20 +213,20 @@ uptime()
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L45)]
 
 
- > Gametime-sensitive script.
+ *Gametime-sensitive script.*
 
 
 #### TimeScript.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### TimeScript.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### TimeScript.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -238,24 +238,24 @@ uptime()
 
 #### TimeScript.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### TimeScript.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### TimeScript.desc
  
- > A wrapper for getting database field `db_desc`.
+ *A wrapper for getting database field `db_desc`.*
 
 #### TimeScript.interval
  
- > A wrapper for getting database field `db_interval`.
+ *A wrapper for getting database field `db_interval`.*
 
 #### TimeScript.is_active
  
- > A wrapper for getting database field `db_is_active`.
+ *A wrapper for getting database field `db_is_active`.*
 
 #### TimeScript.key
  
@@ -263,7 +263,7 @@ uptime()
 
 #### TimeScript.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### TimeScript.name
  
@@ -271,26 +271,26 @@ uptime()
 
 #### TimeScript.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### TimeScript.obj
  
- > Property wrapper that homogenizes access to either the
- > db_account or db_obj field, using the same object property
- > name.
+ *Property wrapper that homogenizes access to either the*
+ *db_account or db_obj field, using the same object property*
+ *name.*
 
 #### TimeScript.object
  
- > Property wrapper that homogenizes access to either the
- > db_account or db_obj field, using the same object property
- > name.
+ *Property wrapper that homogenizes access to either the*
+ *db_account or db_obj field, using the same object property*
+ *name.*
 
 #### TimeScript.persistent
  
- > A wrapper for getting database field `db_persistent`.
+ *A wrapper for getting database field `db_persistent`.*
 
 #### TimeScript.pk
  
@@ -298,15 +298,15 @@ uptime()
 
 #### TimeScript.repeats
  
- > A wrapper for getting database field `db_repeats`.
+ *A wrapper for getting database field `db_repeats`.*
 
 #### TimeScript.start_delay
  
- > A wrapper for getting database field `db_start_delay`.
+ *A wrapper for getting database field `db_start_delay`.*
 
 #### TimeScript.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### TimeScript.`__init__`
@@ -317,10 +317,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -357,7 +357,7 @@ at_repeat(self)
 ```
 
 
- > Call the callback and reset interval.
+ *Call the callback and reset interval.*
 
 ### TimeScript.at_script_creation
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L48)]
@@ -367,7 +367,7 @@ at_script_creation(self)
 ```
 
 
- > The script is created.
+ *The script is created.*
 
 
 

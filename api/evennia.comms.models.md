@@ -61,11 +61,11 @@ necessary to easily be able to delete connections on the fly).
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L610)]
 
 
- > This is the basis of a comm channel, only implementing
- > the very basics of distributing messages.
+ *This is the basis of a comm channel, only implementing*
+ *the very basics of distributing messages.*
 
- > The Channel class defines the following database fields
- > beyond the ones inherited from TypedObject:
+ *The Channel class defines the following database fields*
+ *beyond the ones inherited from TypedObject:*
 
   - db_account_subscriptions: The Account subscriptions.
   - db_object_subscriptions: The Object subscriptions.
@@ -73,11 +73,11 @@ necessary to easily be able to delete connections on the fly).
 
 #### ChannelDB.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### ChannelDB.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -89,12 +89,12 @@ necessary to easily be able to delete connections on the fly).
 
 #### ChannelDB.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### ChannelDB.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### ChannelDB.key
  
@@ -102,7 +102,7 @@ necessary to easily be able to delete connections on the fly).
 
 #### ChannelDB.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### ChannelDB.name
  
@@ -110,10 +110,10 @@ necessary to easily be able to delete connections on the fly).
 
 #### ChannelDB.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### ChannelDB.pk
  
@@ -121,7 +121,7 @@ necessary to easily be able to delete connections on the fly).
 
 #### ChannelDB.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### ChannelDB.`__init__`
@@ -132,10 +132,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -174,53 +174,53 @@ __init__(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L48)]
 
 
- > A single message. This model describes all ooc messages
- > sent in-game, both to channels and between accounts.
+ *A single message. This model describes all ooc messages*
+ *sent in-game, both to channels and between accounts.*
 
- > The Msg class defines the following database fields (all
- > accessed via specific handler methods):
+ *The Msg class defines the following database fields (all*
+ *accessed via specific handler methods):*
 
- > - db_sender_accounts: Account senders
- > - db_sender_objects: Object senders
- > - db_sender_scripts: Script senders
- > - db_sender_external: External senders (defined as string names)
- > - db_receivers_accounts: Receiving accounts
- > - db_receivers_objects: Receiving objects
- > - db_receivers_scripts: Receiveing scripts
- > - db_receivers_channels: Receiving channels
- > - db_header: Header text
- > - db_message: The actual message text
- > - db_date_created: time message was created / sent
- > - db_hide_from_sender: bool if message should be hidden from sender
- > - db_hide_from_receivers: list of receiver objects to hide message from
- > - db_hide_from_channels: list of channels objects to hide message from
- > - db_lock_storage: Internal storage of lock strings.
+ *- db_sender_accounts: Account senders*
+ *- db_sender_objects: Object senders*
+ *- db_sender_scripts: Script senders*
+ *- db_sender_external: External senders (defined as string names)*
+ *- db_receivers_accounts: Receiving accounts*
+ *- db_receivers_objects: Receiving objects*
+ *- db_receivers_scripts: Receiveing scripts*
+ *- db_receivers_channels: Receiving channels*
+ *- db_header: Header text*
+ *- db_message: The actual message text*
+ *- db_date_created: time message was created / sent*
+ *- db_hide_from_sender: bool if message should be hidden from sender*
+ *- db_hide_from_receivers: list of receiver objects to hide message from*
+ *- db_hide_from_channels: list of channels objects to hide message from*
+ *- db_lock_storage: Internal storage of lock strings.*
 
 
 #### Msg.channels
  
- > Getter. Allows for value = self.channels. Returns a list of channels.
+ *Getter. Allows for value = self.channels. Returns a list of channels.*
 
 #### Msg.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### Msg.header
  
- > A wrapper for getting database field `db_header`.
+ *A wrapper for getting database field `db_header`.*
 
 #### Msg.hide_from
  
- > Getter. Allows for value = self.hide_from.
- > Returns 3 lists of accounts, objects and channels
+ *Getter. Allows for value = self.hide_from.*
+ *Returns 3 lists of accounts, objects and channels*
 
 #### Msg.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### Msg.message
  
- > A wrapper for getting database field `db_message`.
+ *A wrapper for getting database field `db_message`.*
 
 #### Msg.pk
  
@@ -228,16 +228,16 @@ __init__(self, *args, **kwargs)
 
 #### Msg.receivers
  
- > Getter. Allows for value = self.receivers.
- > Returns four lists of receivers: accounts, objects, scripts and channels.
+ *Getter. Allows for value = self.receivers.*
+ *Returns four lists of receivers: accounts, objects, scripts and channels.*
 
 #### Msg.sender_external
  
- > A wrapper for getting database field `db_sender_external`.
+ *A wrapper for getting database field `db_sender_external`.*
 
 #### Msg.senders
  
- > Getter. Allows for value = self.sender
+ *Getter. Allows for value = self.sender*
 
 
 ### Msg.`__init__`
@@ -266,7 +266,7 @@ access(self, accessing_obj, access_type="read", default=False)
 ```
 
 
- > Checks lock access.
+ *Checks lock access.*
 
 #### Args:
  - **accessing_obj** (Object or Account):  The object trying to gain access.
@@ -284,7 +284,7 @@ remove_receiver(self, receivers)
 ```
 
 
- > Remove a single receiver or a list of receivers.
+ *Remove a single receiver or a list of receivers.*
 
 #### Args:
  - **receivers** (Account, Object, Script, Channel or list):  Receiver to remove.
@@ -297,7 +297,7 @@ remove_sender(self, senders)
 ```
 
 
- > Remove a single sender or a list of senders.
+ *Remove a single sender or a list of senders.*
 
 #### Args:
  - **senders** (Account, Object, str or list):  Senders to remove.
@@ -310,9 +310,9 @@ remove_sender(self, senders)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L468)]
 
 
- > This handler manages subscriptions to the
- > channel and hides away which type of entity is
- > subscribing (Account or Object)
+ *This handler manages subscriptions to the*
+ *channel and hides away which type of entity is*
+ *subscribing (Account or Object)*
 
 
 
@@ -324,9 +324,9 @@ __init__(self, obj)
 ```
 
 
- > Initialize the handler
+ *Initialize the handler*
 
- > Attr:
+ *Attr:*
  - **obj** (ChannelDB):  The channel the handler sits on.
 
 
@@ -341,7 +341,7 @@ add(self, entity)
 ```
 
 
- > Subscribe an entity to this channel.
+ *Subscribe an entity to this channel.*
 
 #### Args:
  - **entity** (Account, Object or list):  The entity or
@@ -360,7 +360,7 @@ all(self)
 ```
 
 
- > Get all subscriptions to this channel.
+ *Get all subscriptions to this channel.*
 
 #### Returns:
  - **subscribers** (list):  The subscribers. This
@@ -374,7 +374,7 @@ clear(self)
 ```
 
 
- > Remove all subscribers from channel.
+ *Remove all subscribers from channel.*
 
 ### SubscriptionHandler.all
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L561)]
@@ -384,7 +384,7 @@ all(self)
 ```
 
 
- > Get all subscriptions to this channel.
+ *Get all subscriptions to this channel.*
 
 #### Returns:
  - **subscribers** (list):  The subscribers. This
@@ -398,7 +398,7 @@ has(self, entity)
 ```
 
 
- > Check if the given entity subscribe to this channel
+ *Check if the given entity subscribe to this channel*
 
 #### Args:
  - **entity** (str, Account or Object):  The entity to return. If
@@ -417,7 +417,7 @@ online(self)
 ```
 
 
- > Get all online accounts from our cache
+ *Get all online accounts from our cache*
 #### Returns:
  - **subscribers** (list):  Subscribers who are online or
   are puppeted by an online account.
@@ -430,7 +430,7 @@ remove(self, entity)
 ```
 
 
- > Remove a subscriber from the channel.
+ *Remove a subscriber from the channel.*
 
 #### Args:
  - **entity** (Account, Object or list):  The entity or
@@ -444,9 +444,9 @@ remove(self, entity)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L372)]
 
 
- > This is a non-persistent object for sending temporary messages
- > that will not be stored.  It mimics the "real" Msg object, but
- > doesn't require sender to be given.
+ *This is a non-persistent object for sending temporary messages*
+ *that will not be stored.  It mimics the "real" Msg object, but*
+ *doesn't require sender to be given.*
 
 
 
@@ -459,7 +459,7 @@ __init__(self, senders=None, receivers=None, channels=None, message="", \
 ```
 
 
- > Creates the temp message.
+ *Creates the temp message.*
 
 #### Args:
  - **senders** (any or list, optional):  Senders of the message.
@@ -485,7 +485,7 @@ access(self, accessing_obj, access_type="read", default=False)
 ```
 
 
- > Checks lock access.
+ *Checks lock access.*
 
 #### Args:
  - **accessing_obj** (Object or Account):  The object trying to gain access.
@@ -503,7 +503,7 @@ remove_receiver(self, receiver)
 ```
 
 
- > Remove a receiver or a list of receivers
+ *Remove a receiver or a list of receivers*
 
 #### Args:
  - **receiver** (Object, Account, Channel, str or list):  Receivers to remove.
@@ -516,7 +516,7 @@ remove_sender(self, sender)
 ```
 
 
- > Remove a sender or a list of senders.
+ *Remove a sender or a list of senders.*
 
 #### Args:
  - **sender** (Object, Account, str or list):  Senders to remove.

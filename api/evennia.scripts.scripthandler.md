@@ -40,7 +40,7 @@ added to all game objects. You access it through the property
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L17)]
 
 
- > Implements the handler.  This sits on each game object.
+ *Implements the handler.  This sits on each game object.*
 
 
 
@@ -52,7 +52,7 @@ __init__(self, obj)
 ```
 
 
- > Set up internal state.
+ *Set up internal state.*
 
 #### Args:
  - **obj** (Object):  A reference to the object this handler is
@@ -70,7 +70,7 @@ add(self, scriptclass, key=None, autostart=True)
 ```
 
 
- > Add a script to this object.
+ *Add a script to this object.*
 
 #### Args:
  - **scriptclass** (Scriptclass, Script or str):  Either a class
@@ -88,7 +88,7 @@ all(self)
 ```
 
 
- > Get all scripts stored in this handler.
+ *Get all scripts stored in this handler.*
 
 ### ScriptHandler.delete
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L114)]
@@ -98,7 +98,7 @@ delete(self, key=None)
 ```
 
 
- > Forcibly delete a script from this object.
+ *Forcibly delete a script from this object.*
 
 #### Args:
  - **key** (str, optional):  A script key or the path to a script (in the
@@ -113,7 +113,7 @@ get(self, key)
 ```
 
 
- > Search scripts on this object.
+ *Search scripts on this object.*
 
 #### Args:
  - **key** (str):  Search criterion, the script's key or dbref.
@@ -129,7 +129,7 @@ start(self, key)
 ```
 
 
- > Find scripts and force-start them
+ *Find scripts and force-start them*
 
 #### Args:
  - **key** (str):  The script's key or dbref.
@@ -145,7 +145,7 @@ delete(self, key=None)
 ```
 
 
- > Forcibly delete a script from this object.
+ *Forcibly delete a script from this object.*
 
 #### Args:
  - **key** (str, optional):  A script key or the path to a script (in the
@@ -160,8 +160,8 @@ validate(self, init_mode=False)
 ```
 
 
- > Runs a validation on this object's scripts only.  This should
- > be called regularly to crank the wheels.
+ *Runs a validation on this object's scripts only.  This should*
+ *be called regularly to crank the wheels.*
 
 #### Args:
  - **init_mode** (str, optional):  - This is used during server

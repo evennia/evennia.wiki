@@ -65,15 +65,15 @@ method. Otherwise all text will be returned to all connected sessions.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L111)]
 
 
- > create a new character
+ *create a new character*
 
- > Usage:
+ *Usage:*
   @charcreate <charname> [= desc]
 
- > Create a new character, optionally giving it a description. You
- > may use upper-case letters in the name - you will nevertheless
- > always be able to access your character using lower-case letters
- > if you want.
+ *Create a new character, optionally giving it a description. You*
+ *may use upper-case letters in the name - you will nevertheless*
+ *always be able to access your character using lower-case letters*
+ *if you want.*
 
 
 
@@ -85,9 +85,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -101,7 +101,7 @@ func(self)
 ```
 
 
- > create the new character
+ *create the new character*
 
 
 
@@ -111,12 +111,12 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L176)]
 
 
- > delete a character - this cannot be undone!
+ *delete a character - this cannot be undone!*
 
- > Usage:
+ *Usage:*
   @chardelete <charname>
 
- > Permanently deletes one of your characters.
+ *Permanently deletes one of your characters.*
 
 
 
@@ -128,9 +128,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -144,7 +144,7 @@ func(self)
 ```
 
 
- > delete the character
+ *delete the character*
 
 
 
@@ -154,16 +154,16 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L688)]
 
 
- > testing which colors your client support
+ *testing which colors your client support*
 
- > Usage:
+ *Usage:*
   @color ansi||xterm256
 
- > Prints a color map along with in-mud color codes to use to produce
- > them.  It also tests what is supported in your client. Choices are
- > 16-color ansi (supported in most muds) or the 256-color xterm256
- > standard. No checking is done to determine your client supports
- > color - if not you will see rubbish appear.
+ *Prints a color map along with in-mud color codes to use to produce*
+ *them.  It also tests what is supported in your client. Choices are*
+ *16-color ansi (supported in most muds) or the 256-color xterm256*
+ *standard. No checking is done to determine your client supports*
+ *color - if not you will see rubbish appear.*
 
 
 
@@ -175,9 +175,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -191,7 +191,7 @@ func(self)
 ```
 
 
- > Show color tables
+ *Show color tables*
 
 ### CmdColorTest.table_format
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L716)]
@@ -201,8 +201,8 @@ table_format(self, table)
 ```
 
 
- > Helper method to format the ansi/xterm256 tables.
- > Takes a table of columns [[val,val,...],[val,val,...],...]
+ *Helper method to format the ansi/xterm256 tables.*
+ *Takes a table of columns [[val,val,...],[val,val,...],...]*
 
 
 
@@ -212,20 +212,20 @@ table_format(self, table)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L227)]
 
 
- > control an object you have permission to puppet
+ *control an object you have permission to puppet*
 
- > Usage:
+ *Usage:*
   @ic <character>
 
- > Go in-character (IC) as a given Character.
+ *Go in-character (IC) as a given Character.*
 
- > This will attempt to "become" a different object assuming you have
- > the right to do so. Note that it's the ACCOUNT character that puppets
- > characters/objects and which needs to have the correct permission!
+ *This will attempt to "become" a different object assuming you have*
+ *the right to do so. Note that it's the ACCOUNT character that puppets*
+ *characters/objects and which needs to have the correct permission!*
 
- > You cannot become an object that is already controlled by another
- > account. In principle <character> can be any in-game object as long
- > as you the account have access right to puppet it.
+ *You cannot become an object that is already controlled by another*
+ *account. In principle <character> can be any in-game object as long*
+ *as you the account have access right to puppet it.*
 
 
 
@@ -237,9 +237,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -253,7 +253,7 @@ func(self)
 ```
 
 
- > Main puppet method
+ *Main puppet method*
 
 
 
@@ -263,14 +263,14 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L288)]
 
 
- > stop puppeting and go ooc
+ *stop puppeting and go ooc*
 
- > Usage:
+ *Usage:*
   @ooc
 
- > Go out-of-character (OOC).
+ *Go out-of-character (OOC).*
 
- > This will leave your current character and put you in a incorporeal OOC state.
+ *This will leave your current character and put you in a incorporeal OOC state.*
 
 
 
@@ -282,9 +282,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -298,7 +298,7 @@ func(self)
 ```
 
 
- > Implement function
+ *Implement function*
 
 ### CmdOOC.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L46)]
@@ -308,7 +308,7 @@ parse(self)
 ```
 
 
- > Custom parsing
+ *Custom parsing*
 
 
 
@@ -318,12 +318,12 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L76)]
 
 
- > look while out-of-character
+ *look while out-of-character*
 
- > Usage:
+ *Usage:*
   look
 
- > Look in the ooc state.
+ *Look in the ooc state.*
 
 
 
@@ -335,9 +335,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -351,7 +351,7 @@ func(self)
 ```
 
 
- > implement the ooc look command
+ *implement the ooc look command*
 
 ### CmdOOCLook.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L46)]
@@ -361,7 +361,7 @@ parse(self)
 ```
 
 
- > Custom parsing
+ *Custom parsing*
 
 
 
@@ -371,18 +371,18 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L451)]
 
 
- > Set an account option
+ *Set an account option*
 
- > Usage:
+ *Usage:*
   @option[/save] [name = value]
 
- > Switches:
+ *Switches:*
   save - Save the current option settings for future logins.
   clear - Clear the saved options.
 
- > This command allows for viewing and setting client interface
- > settings. Note that saved options may not be able to be used if
- > later connecting with a client with different capabilities.
+ *This command allows for viewing and setting client interface*
+ *settings. Note that saved options may not be able to be used if*
+ *later connecting with a client with different capabilities.*
 
 
 
@@ -394,9 +394,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -410,7 +410,7 @@ func(self)
 ```
 
 
- > Implements the command
+ *Implements the command*
 
 
 
@@ -420,12 +420,12 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L606)]
 
 
- > change your password
+ *change your password*
 
- > Usage:
+ *Usage:*
   @password <old password> = <new password>
 
- > Changes your password. Make sure to pick a safe one.
+ *Changes your password. Make sure to pick a safe one.*
 
 
 
@@ -437,9 +437,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -453,7 +453,7 @@ func(self)
 ```
 
 
- > hook function.
+ *hook function.*
 
 
 
@@ -463,19 +463,19 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L799)]
 
 
- > use character's permissions instead of account's
+ *use character's permissions instead of account's*
 
- > Usage:
+ *Usage:*
   quell
   unquell
 
- > Normally the permission level of the Account is used when puppeting a
- > Character/Object to determine access. This command will switch the lock
- > system to make use of the puppeted Object's permissions instead. This is
- > useful mainly for testing.
- > Hierarchical permission quelling only work downwards, thus an Account cannot
- > use a higher-permission Character to escalate their permission level.
- > Use the unquell command to revert back to normal operation.
+ *Normally the permission level of the Account is used when puppeting a*
+ *Character/Object to determine access. This command will switch the lock*
+ *system to make use of the puppeted Object's permissions instead. This is*
+ *useful mainly for testing.*
+ *Hierarchical permission quelling only work downwards, thus an Account cannot*
+ *use a higher-permission Character to escalate their permission level.*
+ *Use the unquell command to revert back to normal operation.*
 
 
 
@@ -487,9 +487,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -503,7 +503,7 @@ func(self)
 ```
 
 
- > Perform the command
+ *Perform the command*
 
 
 
@@ -513,16 +513,16 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L646)]
 
 
- > quit the game
+ *quit the game*
 
- > Usage:
+ *Usage:*
   @quit
 
- > Switch:
+ *Switch:*
   all - disconnect all connected sessions
 
- > Gracefully disconnect your current session from the
- > game. Use the /all switch to disconnect from all sessions.
+ *Gracefully disconnect your current session from the*
+ *game. Use the /all switch to disconnect from all sessions.*
 
 
 
@@ -534,9 +534,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -550,7 +550,7 @@ func(self)
 ```
 
 
- > hook function
+ *hook function*
 
 
 
@@ -560,12 +560,12 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L338)]
 
 
- > check your connected session(s)
+ *check your connected session(s)*
 
- > Usage:
+ *Usage:*
   @sessions
 
- > Lists the sessions currently connected to your account.
+ *Lists the sessions currently connected to your account.*
 
 
 
@@ -577,9 +577,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -593,7 +593,7 @@ func(self)
 ```
 
 
- > Implement function
+ *Implement function*
 
 
 
@@ -603,14 +603,14 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L373)]
 
 
- > list who is currently online
+ *list who is currently online*
 
- > Usage:
+ *Usage:*
   who
   doing
 
- > Shows who is currently online. Doing is an alias that limits info
- > also for those with all permissions.
+ *Shows who is currently online. Doing is an alias that limits info*
+ *also for those with all permissions.*
 
 
 
@@ -622,9 +622,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -638,7 +638,7 @@ func(self)
 ```
 
 
- > Get all connected accounts by polling session.
+ *Get all connected accounts by polling session.*
 
 
 
@@ -648,8 +648,8 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L39)]
 
 
- > Custom parent (only) parsing for OOC looking, sets a "playable"
- > property on the command based on the parsing.
+ *Custom parent (only) parsing for OOC looking, sets a "playable"*
+ *property on the command based on the parsing.*
 
 
 
@@ -661,9 +661,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -677,7 +677,7 @@ parse(self)
 ```
 
 
- > Custom parsing
+ *Custom parsing*
 
 
 

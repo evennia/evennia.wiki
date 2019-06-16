@@ -77,7 +77,7 @@ these to create custom managers.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L105)]
 
 
- > Holder for allowing property access of attributes
+ *Holder for allowing property access of attributes*
 
 
 #### DbHolder.all
@@ -117,9 +117,9 @@ get_all(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L72)]
 
 
- > Metaclass which should be set for the root of model proxies
- > that don't define any new fields, like Object, Script etc. This
- > is the basis for the typeclassing system.
+ *Metaclass which should be set for the root of model proxies*
+ *that don't define any new fields, like Object, Script etc. This*
+ *is the basis for the typeclassing system.*
 
 
 
@@ -135,12 +135,12 @@ get_all(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L134)]
 
 
- > Abstract Django model.
+ *Abstract Django model.*
 
- > This is the basis for a typed object. It also contains all the
- > mechanics for managing connected attributes.
+ *This is the basis for a typed object. It also contains all the*
+ *mechanics for managing connected attributes.*
 
- > The TypedObject has the following properties:
+ *The TypedObject has the following properties:*
   key - main name
   name - alias for key
   typeclass_path - the path to the decorating typeclass
@@ -154,11 +154,11 @@ get_all(self)
 
 #### TypedObject.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### TypedObject.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -170,12 +170,12 @@ get_all(self)
 
 #### TypedObject.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### TypedObject.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### TypedObject.key
  
@@ -183,7 +183,7 @@ get_all(self)
 
 #### TypedObject.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### TypedObject.name
  
@@ -191,10 +191,10 @@ get_all(self)
 
 #### TypedObject.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### TypedObject.pk
  
@@ -202,7 +202,7 @@ get_all(self)
 
 #### TypedObject.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### TypedObject.`__init__`
@@ -213,10 +213,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -266,7 +266,7 @@ access(self, accessing_obj, access_type="read", default=False, \
 ```
 
 
- > Determines if another object has permission to access this one.
+ *Determines if another object has permission to access this one.*
 
 #### Args:
  - **accessing_obj** (str):  Object trying to access this one.
@@ -289,8 +289,8 @@ at_idmapper_flush(self)
 ```
 
 
- > This is called when the idmapper cache is flushed and
- > allows customized actions when this happens.
+ *This is called when the idmapper cache is flushed and*
+ *allows customized actions when this happens.*
 
 #### Returns:
  - **do_flush** (bool):  If True, flush this object as normal. If
@@ -313,7 +313,7 @@ at_rename(self, oldname, newname)
 ```
 
 
- > This Hook is called by @name on a successful rename.
+ *This Hook is called by @name on a successful rename.*
 
 #### Args:
  - **oldname** (str):  The instance's original name.
@@ -327,8 +327,8 @@ check_permstring(self, permstring)
 ```
 
 
- > This explicitly checks if we hold particular permission
- > without involving any locks.
+ *This explicitly checks if we hold particular permission*
+ *without involving any locks.*
 
 #### Args:
  - **permstring** (str):  The permission string to check against.
@@ -344,7 +344,7 @@ delete(self)
 ```
 
 
- > Cleaning up handlers on the typeclass level
+ *Cleaning up handlers on the typeclass level*
 
 ### TypedObject.get_display_name
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L676)]
@@ -354,7 +354,7 @@ get_display_name(self, looker, **kwargs)
 ```
 
 
- > Displays the name of the object in a viewer-aware manner.
+ *Displays the name of the object in a viewer-aware manner.*
 
 #### Args:
  - **looker** (TypedObject, optional):  The object or account that is looking
@@ -381,13 +381,13 @@ get_extra_info(self, looker, **kwargs)
 ```
 
 
- > Used when an object is in a list of ambiguous objects as an
- > additional information tag.
+ *Used when an object is in a list of ambiguous objects as an*
+ *additional information tag.*
 
- > For instance, if you had potions which could have varying
- > levels of liquid left in them, you might want to display how
- > many drinks are left in each when selecting which to drop, but
- > not in your normal inventory listing.
+ *For instance, if you had potions which could have varying*
+ *levels of liquid left in them, you might want to display how*
+ *many drinks are left in each when selecting which to drop, but*
+ *not in your normal inventory listing.*
 
 #### Args:
  - **looker** (TypedObject):  The object or account that is looking
@@ -405,12 +405,12 @@ is_typeclass(self, typeclass, exact=True)
 ```
 
 
- > Returns true if this object has this type OR has a typeclass
- > which is an subclass of the given typeclass. This operates on
- > the actually loaded typeclass (this is important since a
- > failing typeclass may instead have its default currently
- > loaded) typeclass - can be a class object or the python path
- > to such an object to match against.
+ *Returns true if this object has this type OR has a typeclass*
+ *which is an subclass of the given typeclass. This operates on*
+ *the actually loaded typeclass (this is important since a*
+ *failing typeclass may instead have its default currently*
+ *loaded) typeclass - can be a class object or the python path*
+ *to such an object to match against.*
 
 #### Args:
  - **typeclass** (str or class):  A class or the full python path
@@ -441,18 +441,18 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, \
 ```
 
 
- > This performs an in-situ swap of the typeclass. This means
- > that in-game, this object will suddenly be something else.
- > Account will not be affected. To 'move' an account to a different
- > object entirely (while retaining this object's type), use
- > self.account.swap_object().
+ *This performs an in-situ swap of the typeclass. This means*
+ *that in-game, this object will suddenly be something else.*
+ *Account will not be affected. To 'move' an account to a different*
+ *object entirely (while retaining this object's type), use*
+ *self.account.swap_object().*
 
- > Note that this might be an error prone operation if the
- > old/new typeclass was heavily customized - your code
- > might expect one and not the other, so be careful to
- > bug test your code if using this feature! Often its easiest
- > to create a new object and just swap the account over to
- > that one instead.
+ *Note that this might be an error prone operation if the*
+ *old/new typeclass was heavily customized - your code*
+ *might expect one and not the other, so be careful to*
+ *bug test your code if using this feature! Often its easiest*
+ *to create a new object and just swap the account over to*
+ *that one instead.*
 
 #### Args:
  - **new_typeclass** (str or classobj):  Type to switch to.

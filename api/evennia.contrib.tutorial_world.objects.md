@@ -76,23 +76,23 @@ WeaponRack
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L186)]
 
 
- > A climbable object. All that is special about it is that it has
- > the "climb" command available on it.
+ *A climbable object. All that is special about it is that it has*
+ *the "climb" command available on it.*
 
 
 #### Climbable.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### Climbable.cmdset_storage
  
- > getter
+ *getter*
 
 #### Climbable.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -106,11 +106,11 @@ Also available as the `contents` property.
 
 #### Climbable.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### Climbable.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -122,30 +122,30 @@ Also available as the `contents` property.
 
 #### Climbable.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### Climbable.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### Climbable.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### Climbable.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### Climbable.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### Climbable.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### Climbable.is_connected
  
@@ -153,7 +153,7 @@ Also available as the `contents` property.
 
 #### Climbable.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### Climbable.key
  
@@ -161,11 +161,11 @@ Also available as the `contents` property.
 
 #### Climbable.location
  
- > Get location
+ *Get location*
 
 #### Climbable.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### Climbable.name
  
@@ -173,10 +173,10 @@ Also available as the `contents` property.
 
 #### Climbable.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### Climbable.pk
  
@@ -184,11 +184,11 @@ Also available as the `contents` property.
 
 #### Climbable.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### Climbable.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### Climbable.`__init__`
@@ -199,10 +199,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -239,7 +239,7 @@ at_object_creation(self)
 ```
 
 
- > Called at initial creation only
+ *Called at initial creation only*
 
 ### Climbable.reset
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
@@ -249,7 +249,7 @@ reset(self)
 ```
 
 
- > Resets the object, whatever that may mean.
+ *Resets the object, whatever that may mean.*
 
 
 
@@ -259,15 +259,15 @@ reset(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L748)]
 
 
- > Attack the enemy. Commands:
+ *Attack the enemy. Commands:*
 
   stab <enemy>
   slash <enemy>
   parry
 
- > stab - (thrust) makes a lot of damage but is harder to hit with.
- > slash - is easier to land, but does not make as much damage.
- > parry - forgoes your attack but will make you harder to hit on next
+ *stab - (thrust) makes a lot of damage but is harder to hit with.*
+ *slash - is easier to land, but does not make as much damage.*
+ *parry - forgoes your attack but will make you harder to hit on next*
   enemy attack.
 
 
@@ -280,9 +280,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -296,7 +296,7 @@ func(self)
 ```
 
 
- > Implements the stab
+ *Implements the stab*
 
 
 
@@ -306,12 +306,12 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L145)]
 
 
- > Climb an object
+ *Climb an object*
 
- > Usage:
+ *Usage:*
   climb <object>
 
- > This allows you to climb.
+ *This allows you to climb.*
 
 
 
@@ -323,9 +323,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -339,7 +339,7 @@ func(self)
 ```
 
 
- > Implements function
+ *Implements function*
 
 
 
@@ -349,10 +349,10 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L999)]
 
 
- > Usage:
+ *Usage:*
   get weapon
 
- > This will try to obtain a weapon from the container.
+ *This will try to obtain a weapon from the container.*
 
 
 
@@ -364,9 +364,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -380,8 +380,8 @@ func(self)
 ```
 
 
- > Get a weapon from the container. It will
- > itself handle all messages.
+ *Get a weapon from the container. It will*
+ *itself handle all messages.*
 
 
 
@@ -391,7 +391,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L268)]
 
 
- > Creates light where there was none. Something to burn.
+ *Creates light where there was none. Something to burn.*
 
 
 
@@ -403,9 +403,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -419,8 +419,8 @@ func(self)
 ```
 
 
- > Implements the light command. Since this command is designed
- > to sit on a "lightable" object, we operate only on self.obj.
+ *Implements the light command. Since this command is designed*
+ *to sit on a "lightable" object, we operate only on self.obj.*
 
 
 
@@ -430,7 +430,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L537)]
 
 
- > Presses a button.
+ *Presses a button.*
 
 
 
@@ -442,9 +442,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -458,7 +458,7 @@ func(self)
 ```
 
 
- > Implements the command
+ *Implements the command*
 
 
 
@@ -468,10 +468,10 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L71)]
 
 
- > Usage:
+ *Usage:*
   read [obj]
 
- > Read some text of a readable object.
+ *Read some text of a readable object.*
 
 
 
@@ -483,9 +483,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -499,8 +499,8 @@ func(self)
 ```
 
 
- > Implements the read command. This simply looks for an
- > Attribute "readable_text" on the object and displays that.
+ *Implements the read command. This simply looks for an*
+ *Attribute "readable_text" on the object and displays that.*
 
 
 
@@ -510,7 +510,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L178)]
 
 
- > Climbing cmdset
+ *Climbing cmdset*
 
 
 
@@ -522,7 +522,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -544,7 +544,7 @@ at_cmdset_creation(self)
 ```
 
 
- > populate set
+ *populate set*
 
 
 
@@ -554,7 +554,7 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L570)]
 
 
- > Group the commands for crumblingWall
+ *Group the commands for crumblingWall*
 
 
 
@@ -566,7 +566,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -588,7 +588,7 @@ at_cmdset_creation(self)
 ```
 
 
- > called when object is first created.
+ *called when object is first created.*
 
 
 
@@ -598,7 +598,7 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L291)]
 
 
- > CmdSet for the lightsource commands
+ *CmdSet for the lightsource commands*
 
 
 
@@ -610,7 +610,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -632,7 +632,7 @@ at_cmdset_creation(self)
 ```
 
 
- > called at cmdset creation
+ *called at cmdset creation*
 
 
 
@@ -642,7 +642,7 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L104)]
 
 
- > A CmdSet for readables.
+ *A CmdSet for readables.*
 
 
 
@@ -654,7 +654,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -676,7 +676,7 @@ at_cmdset_creation(self)
 ```
 
 
- > Called when the cmdset is created.
+ *Called when the cmdset is created.*
 
 
 
@@ -686,7 +686,7 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L843)]
 
 
- > Holds the attack command.
+ *Holds the attack command.*
 
 
 
@@ -698,7 +698,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -720,7 +720,7 @@ at_cmdset_creation(self)
 ```
 
 
- > called at first object creation.
+ *called at first object creation.*
 
 
 
@@ -730,7 +730,7 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1019)]
 
 
- > The cmdset for the rack.
+ *The cmdset for the rack.*
 
 
 
@@ -742,7 +742,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -764,7 +764,7 @@ at_cmdset_creation(self)
 ```
 
 
- > Called at first creation of cmdset
+ *Called at first creation of cmdset*
 
 
 
@@ -774,9 +774,9 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L407)]
 
 
- > Shifts roots around.
+ *Shifts roots around.*
 
- > Usage:
+ *Usage:*
   shift blue root left/right
   shift red root left/right
   shift yellow root up/down
@@ -792,9 +792,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -808,7 +808,7 @@ func(self)
 ```
 
 
- > Implement the command.
+ *Implement the command.*
   blue/red - vertical roots
   yellow/green - horizontal roots
 
@@ -820,7 +820,7 @@ parse(self)
 ```
 
 
- > Custom parser; split input by spaces for simplicity.
+ *Custom parser; split input by spaces for simplicity.*
 
 
 
@@ -830,14 +830,14 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L581)]
 
 
- > This is a custom Exit.
+ *This is a custom Exit.*
 
- > The CrumblingWall can be examined in various ways, but only if a
- > lit light source is in the room. The traversal itself is blocked
- > by a traverse: lock on the exit that only allows passage if a
- > certain attribute is set on the trying account.
+ *The CrumblingWall can be examined in various ways, but only if a*
+ *lit light source is in the room. The traversal itself is blocked*
+ *by a traverse: lock on the exit that only allows passage if a*
+ *certain attribute is set on the trying account.*
 
- > Important attribute
+ *Important attribute*
 destination - this property must be set to make this a valid exit
   whenever the button is pushed (this hides it as an exit
   until it actually is)
@@ -845,17 +845,17 @@ destination - this property must be set to make this a valid exit
 
 #### CrumblingWall.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### CrumblingWall.cmdset_storage
  
- > getter
+ *getter*
 
 #### CrumblingWall.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -869,11 +869,11 @@ Also available as the `contents` property.
 
 #### CrumblingWall.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### CrumblingWall.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -885,30 +885,30 @@ Also available as the `contents` property.
 
 #### CrumblingWall.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### CrumblingWall.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### CrumblingWall.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### CrumblingWall.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### CrumblingWall.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### CrumblingWall.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### CrumblingWall.is_connected
  
@@ -916,7 +916,7 @@ Also available as the `contents` property.
 
 #### CrumblingWall.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### CrumblingWall.key
  
@@ -924,11 +924,11 @@ Also available as the `contents` property.
 
 #### CrumblingWall.location
  
- > Get location
+ *Get location*
 
 #### CrumblingWall.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### CrumblingWall.name
  
@@ -936,10 +936,10 @@ Also available as the `contents` property.
 
 #### CrumblingWall.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### CrumblingWall.pk
  
@@ -947,11 +947,11 @@ Also available as the `contents` property.
 
 #### CrumblingWall.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### CrumblingWall.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### CrumblingWall.`__init__`
@@ -962,10 +962,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -1002,8 +1002,8 @@ at_after_traverse(self, traverser, source_location)
 ```
 
 
- > This is called after we traversed this exit. Cleans up and resets
- > the puzzle.
+ *This is called after we traversed this exit. Cleans up and resets*
+ *the puzzle.*
 
 ### CrumblingWall.at_failed_traverse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L707)]
@@ -1013,7 +1013,7 @@ at_failed_traverse(self, traverser)
 ```
 
 
- > This is called if the account fails to pass the Exit.
+ *This is called if the account fails to pass the Exit.*
 
 ### CrumblingWall.at_init
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L596)]
@@ -1023,7 +1023,7 @@ at_init(self)
 ```
 
 
- > Called when object is recalled from cache.
+ *Called when object is recalled from cache.*
 
 ### CrumblingWall.at_object_creation
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L602)]
@@ -1033,7 +1033,7 @@ at_object_creation(self)
 ```
 
 
- > called when the object is first created.
+ *called when the object is first created.*
 
 ### CrumblingWall.open_wall
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L632)]
@@ -1043,9 +1043,9 @@ open_wall(self)
 ```
 
 
- > This method is called by the push button command once the puzzle
- > is solved. It opens the wall and sets a timer for it to reset
- > itself.
+ *This method is called by the push button command once the puzzle*
+ *is solved. It opens the wall and sets a timer for it to reset*
+ *itself.*
 
 ### CrumblingWall.reset
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L711)]
@@ -1055,8 +1055,8 @@ reset(self)
 ```
 
 
- > Called by tutorial world runner, or whenever someone successfully
- > traversed the Exit.
+ *Called by tutorial world runner, or whenever someone successfully*
+ *traversed the Exit.*
 
 ### CrumblingWall.return_appearance
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L668)]
@@ -1066,8 +1066,8 @@ return_appearance(self, caller)
 ```
 
 
- > This is called when someone looks at the wall. We need to echo the
- > current root positions.
+ *This is called when someone looks at the wall. We need to echo the*
+ *current root positions.*
 
 
 
@@ -1077,24 +1077,24 @@ return_appearance(self, caller)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L302)]
 
 
- > This implements a light source object.
+ *This implements a light source object.*
 
- > When burned out, the object will be deleted.
+ *When burned out, the object will be deleted.*
 
 
 #### LightSource.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### LightSource.cmdset_storage
  
- > getter
+ *getter*
 
 #### LightSource.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -1108,11 +1108,11 @@ Also available as the `contents` property.
 
 #### LightSource.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### LightSource.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -1124,30 +1124,30 @@ Also available as the `contents` property.
 
 #### LightSource.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### LightSource.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### LightSource.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### LightSource.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### LightSource.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### LightSource.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### LightSource.is_connected
  
@@ -1155,7 +1155,7 @@ Also available as the `contents` property.
 
 #### LightSource.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### LightSource.key
  
@@ -1163,11 +1163,11 @@ Also available as the `contents` property.
 
 #### LightSource.location
  
- > Get location
+ *Get location*
 
 #### LightSource.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### LightSource.name
  
@@ -1175,10 +1175,10 @@ Also available as the `contents` property.
 
 #### LightSource.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### LightSource.pk
  
@@ -1186,11 +1186,11 @@ Also available as the `contents` property.
 
 #### LightSource.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### LightSource.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### LightSource.`__init__`
@@ -1201,10 +1201,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -1241,11 +1241,11 @@ at_init(self)
 ```
 
 
- > If this is called with the Attribute is_giving_light already
- > set, we know that the timer got killed by a server
- > reload/reboot before it had time to finish. So we kill it here
- > instead. This is the price we pay for the simplicity of the
- > non-persistent delay() method.
+ *If this is called with the Attribute is_giving_light already*
+ *set, we know that the timer got killed by a server*
+ *reload/reboot before it had time to finish. So we kill it here*
+ *instead. This is the price we pay for the simplicity of the*
+ *non-persistent delay() method.*
 
 ### LightSource.at_object_creation
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L320)]
@@ -1255,7 +1255,7 @@ at_object_creation(self)
 ```
 
 
- > Called when object is first created.
+ *Called when object is first created.*
 
 ### LightSource.light
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L353)]
@@ -1265,7 +1265,7 @@ light(self)
 ```
 
 
- > Light this object - this is called by Light command.
+ *Light this object - this is called by Light command.*
 
 ### LightSource.reset
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
@@ -1275,7 +1275,7 @@ reset(self)
 ```
 
 
- > Resets the object, whatever that may mean.
+ *Resets the object, whatever that may mean.*
 
 
 
@@ -1285,11 +1285,11 @@ reset(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L209)]
 
 
- > This object changes its description randomly, and which is shown
- > determines which order "clue id" is stored on the Character for
- > future puzzles.
+ *This object changes its description randomly, and which is shown*
+ *determines which order "clue id" is stored on the Character for*
+ *future puzzles.*
 
- > Important Attribute:
+ *Important Attribute:*
  - **puzzle_descs** (list):  list of descriptions. One of these is
   picked randomly when this object is looked at and its index
   in the list is used as a key for to solve the puzzle.
@@ -1297,17 +1297,17 @@ reset(self)
 
 #### Obelisk.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### Obelisk.cmdset_storage
  
- > getter
+ *getter*
 
 #### Obelisk.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -1321,11 +1321,11 @@ Also available as the `contents` property.
 
 #### Obelisk.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### Obelisk.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -1337,30 +1337,30 @@ Also available as the `contents` property.
 
 #### Obelisk.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### Obelisk.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### Obelisk.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### Obelisk.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### Obelisk.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### Obelisk.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### Obelisk.is_connected
  
@@ -1368,7 +1368,7 @@ Also available as the `contents` property.
 
 #### Obelisk.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### Obelisk.key
  
@@ -1376,11 +1376,11 @@ Also available as the `contents` property.
 
 #### Obelisk.location
  
- > Get location
+ *Get location*
 
 #### Obelisk.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### Obelisk.name
  
@@ -1388,10 +1388,10 @@ Also available as the `contents` property.
 
 #### Obelisk.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### Obelisk.pk
  
@@ -1399,11 +1399,11 @@ Also available as the `contents` property.
 
 #### Obelisk.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### Obelisk.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### Obelisk.`__init__`
@@ -1414,10 +1414,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -1454,7 +1454,7 @@ at_object_creation(self)
 ```
 
 
- > Called when object is created.
+ *Called when object is created.*
 
 ### Obelisk.reset
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
@@ -1464,7 +1464,7 @@ reset(self)
 ```
 
 
- > Resets the object, whatever that may mean.
+ *Resets the object, whatever that may mean.*
 
 ### Obelisk.return_appearance
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L230)]
@@ -1474,8 +1474,8 @@ return_appearance(self, caller)
 ```
 
 
- > This hook is called by the look command to get the description
- > of the object. We overload it with our own version.
+ *This hook is called by the look command to get the description*
+ *of the object. We overload it with our own version.*
 
 
 
@@ -1485,22 +1485,22 @@ return_appearance(self, caller)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L116)]
 
 
- > This simple object defines some attributes and
+ *This simple object defines some attributes and*
 
 
 #### Readable.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### Readable.cmdset_storage
  
- > getter
+ *getter*
 
 #### Readable.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -1514,11 +1514,11 @@ Also available as the `contents` property.
 
 #### Readable.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### Readable.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -1530,30 +1530,30 @@ Also available as the `contents` property.
 
 #### Readable.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### Readable.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### Readable.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### Readable.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### Readable.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### Readable.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### Readable.is_connected
  
@@ -1561,7 +1561,7 @@ Also available as the `contents` property.
 
 #### Readable.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### Readable.key
  
@@ -1569,11 +1569,11 @@ Also available as the `contents` property.
 
 #### Readable.location
  
- > Get location
+ *Get location*
 
 #### Readable.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### Readable.name
  
@@ -1581,10 +1581,10 @@ Also available as the `contents` property.
 
 #### Readable.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### Readable.pk
  
@@ -1592,11 +1592,11 @@ Also available as the `contents` property.
 
 #### Readable.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### Readable.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### Readable.`__init__`
@@ -1607,10 +1607,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -1647,8 +1647,8 @@ at_object_creation(self)
 ```
 
 
- > Called when object is created. We make sure to set the needed
- > Attribute and add the readable cmdset.
+ *Called when object is created. We make sure to set the needed*
+ *Attribute and add the readable cmdset.*
 
 ### Readable.reset
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
@@ -1658,7 +1658,7 @@ reset(self)
 ```
 
 
- > Resets the object, whatever that may mean.
+ *Resets the object, whatever that may mean.*
 
 
 
@@ -1668,22 +1668,22 @@ reset(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L46)]
 
 
- > This is the baseclass for all objects in the tutorial.
+ *This is the baseclass for all objects in the tutorial.*
 
 
 #### TutorialObject.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### TutorialObject.cmdset_storage
  
- > getter
+ *getter*
 
 #### TutorialObject.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -1697,11 +1697,11 @@ Also available as the `contents` property.
 
 #### TutorialObject.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### TutorialObject.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -1713,30 +1713,30 @@ Also available as the `contents` property.
 
 #### TutorialObject.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### TutorialObject.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### TutorialObject.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### TutorialObject.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### TutorialObject.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### TutorialObject.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### TutorialObject.is_connected
  
@@ -1744,7 +1744,7 @@ Also available as the `contents` property.
 
 #### TutorialObject.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### TutorialObject.key
  
@@ -1752,11 +1752,11 @@ Also available as the `contents` property.
 
 #### TutorialObject.location
  
- > Get location
+ *Get location*
 
 #### TutorialObject.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### TutorialObject.name
  
@@ -1764,10 +1764,10 @@ Also available as the `contents` property.
 
 #### TutorialObject.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### TutorialObject.pk
  
@@ -1775,11 +1775,11 @@ Also available as the `contents` property.
 
 #### TutorialObject.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### TutorialObject.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### TutorialObject.`__init__`
@@ -1790,10 +1790,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -1830,7 +1830,7 @@ at_object_creation(self)
 ```
 
 
- > Called when the object is first created.
+ *Called when the object is first created.*
 
 ### TutorialObject.reset
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
@@ -1840,7 +1840,7 @@ reset(self)
 ```
 
 
- > Resets the object, whatever that may mean.
+ *Resets the object, whatever that may mean.*
 
 
 
@@ -1850,9 +1850,9 @@ reset(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L851)]
 
 
- > This defines a bladed weapon.
+ *This defines a bladed weapon.*
 
- > Important attributes (set at creation):
+ *Important attributes (set at creation):*
   hit - chance to hit (0-1)
   parry - chance to parry (0-1)
   damage - base damage given (modified by hit success and
@@ -1861,17 +1861,17 @@ reset(self)
 
 #### Weapon.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### Weapon.cmdset_storage
  
- > getter
+ *getter*
 
 #### Weapon.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -1885,11 +1885,11 @@ Also available as the `contents` property.
 
 #### Weapon.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### Weapon.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -1901,30 +1901,30 @@ Also available as the `contents` property.
 
 #### Weapon.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### Weapon.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### Weapon.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### Weapon.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### Weapon.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### Weapon.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### Weapon.is_connected
  
@@ -1932,7 +1932,7 @@ Also available as the `contents` property.
 
 #### Weapon.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### Weapon.key
  
@@ -1940,11 +1940,11 @@ Also available as the `contents` property.
 
 #### Weapon.location
  
- > Get location
+ *Get location*
 
 #### Weapon.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### Weapon.name
  
@@ -1952,10 +1952,10 @@ Also available as the `contents` property.
 
 #### Weapon.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### Weapon.pk
  
@@ -1963,11 +1963,11 @@ Also available as the `contents` property.
 
 #### Weapon.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### Weapon.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### Weapon.`__init__`
@@ -1978,10 +1978,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -2018,7 +2018,7 @@ at_object_creation(self)
 ```
 
 
- > Called at first creation of the object
+ *Called at first creation of the object*
 
 ### Weapon.reset
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L872)]
@@ -2028,8 +2028,8 @@ reset(self)
 ```
 
 
- > When reset, the weapon is simply deleted, unless it has a place
- > to return to.
+ *When reset, the weapon is simply deleted, unless it has a place*
+ *to return to.*
 
 
 
@@ -2039,13 +2039,13 @@ reset(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1030)]
 
 
- > This object represents a weapon store. When people use the
- > "get weapon" command on this rack, it will produce one
- > random weapon from among those registered to exist
- > on it. This will also set a property on the character
- > to make sure they can't get more than one at a time.
+ *This object represents a weapon store. When people use the*
+ *"get weapon" command on this rack, it will produce one*
+ *random weapon from among those registered to exist*
+ *on it. This will also set a property on the character*
+ *to make sure they can't get more than one at a time.*
 
- > Attributes to set on this object:
+ *Attributes to set on this object:*
  - **available_weapons**:  list of prototype-keys from
   WEAPON_PROTOTYPES, the weapons available in this rack.
 no_more_weapons_msg - error message to return to accounts
@@ -2055,17 +2055,17 @@ no_more_weapons_msg - error message to return to accounts
 
 #### WeaponRack.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### WeaponRack.cmdset_storage
  
- > getter
+ *getter*
 
 #### WeaponRack.contents
  
- > Returns the contents of this object, i.e. all
- > objects that has this object set as its location.
- > This should be publically available.
+ *Returns the contents of this object, i.e. all*
+ *objects that has this object set as its location.*
+ *This should be publically available.*
 
 ##### Args:
  - **exclude** (Object):  Object to exclude from returned
@@ -2079,11 +2079,11 @@ Also available as the `contents` property.
 
 #### WeaponRack.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### WeaponRack.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -2095,30 +2095,30 @@ Also available as the `contents` property.
 
 #### WeaponRack.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### WeaponRack.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### WeaponRack.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### WeaponRack.exits
  
- > Returns all exits from this object, i.e. all objects at this
- > location having the property destination != `None`.
+ *Returns all exits from this object, i.e. all objects at this*
+ *location having the property destination != `None`.*
 
 #### WeaponRack.has_account
  
- > Convenience property for checking if an active account is
- > currently connected to this object.
+ *Convenience property for checking if an active account is*
+ *currently connected to this object.*
 
 #### WeaponRack.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### WeaponRack.is_connected
  
@@ -2126,7 +2126,7 @@ Also available as the `contents` property.
 
 #### WeaponRack.is_superuser
  
- > Check if user has an account, and if so, if it is a superuser.
+ *Check if user has an account, and if so, if it is a superuser.*
 
 #### WeaponRack.key
  
@@ -2134,11 +2134,11 @@ Also available as the `contents` property.
 
 #### WeaponRack.location
  
- > Get location
+ *Get location*
 
 #### WeaponRack.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### WeaponRack.name
  
@@ -2146,10 +2146,10 @@ Also available as the `contents` property.
 
 #### WeaponRack.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### WeaponRack.pk
  
@@ -2157,11 +2157,11 @@ Also available as the `contents` property.
 
 #### WeaponRack.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### WeaponRack.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### WeaponRack.`__init__`
@@ -2172,10 +2172,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -2212,7 +2212,7 @@ at_object_creation(self)
 ```
 
 
- > called at creation
+ *called at creation*
 
 ### WeaponRack.produce_weapon
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1060)]
@@ -2222,11 +2222,11 @@ produce_weapon(self, caller)
 ```
 
 
- > This will produce a new weapon from the rack,
- > assuming the caller hasn't already gotten one. When
- > doing so, the caller will get Tagged with the id
- > of this rack, to make sure they cannot keep
- > pulling weapons from it indefinitely.
+ *This will produce a new weapon from the rack,*
+ *assuming the caller hasn't already gotten one. When*
+ *doing so, the caller will get Tagged with the id*
+ *of this rack, to make sure they cannot keep*
+ *pulling weapons from it indefinitely.*
 
 ### WeaponRack.reset
 [[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
@@ -2236,7 +2236,7 @@ reset(self)
 ```
 
 
- > Resets the object, whatever that may mean.
+ *Resets the object, whatever that may mean.*
 
 
 

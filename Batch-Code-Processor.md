@@ -103,7 +103,7 @@ To take a look at the full code snippet you are about to run, use `ll` (a batch-
 ```python
     from evennia.utils import create, search
     from evennia.contrib.tutorial_examples import red_button
-    from typeclasses.objects Object
+    from typeclasses.objects import Object
     
     limbo = search.objects(caller, 'Limbo', global_search=True)[0]
 
@@ -124,7 +124,34 @@ Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will ju
 
 The batch-code processor is by far the most flexible way to build a world in Evennia. There are however some caveats you need to keep in mind. 
 
-- **Safety**. Or rather the lack of it. There is a reason only *superusers* are allowed to run the batch-code processor by default. The code-processor runs **without any Evennia security checks** and allows full access to Python. If an untrusted party could run the code-processor they could execute arbitrary python code on your machine, which is potentially a very dangerous thing.  If you want to allow other users to access the batch-code processor you should make sure to run Evennia as a separate and very limited-access user on your machine (i.e. in a 'jail'). By comparison, the batch-command processor is much safer since the user running it is still 'inside' the game and can't really do anything outside what the game commands allow them to.
-- **You cannot communicate between code blocks**. Global variables won't work in code batch files, each block is executed as stand-alone environments. Similarly you cannot in one `#CODE` block assign to variables from the `#HEADER` block and expect to be able to read the changes from another `#CODE` block (whereas a python execution limitation, allowing this would also lead to very hard-to-debug code when using the interactive mode). The main issue with this is when building e.g. a room in one code block and later want to connect that room with a room you built in another block. To do this, you must perform a database search for the name of the room you created (since you cannot know in advance which dbref it got assigned). This sounds iffy, but there is an easy way to handler this - use object aliases. You can assign any number of aliases to any object. Make sure that one of those aliases is unique (like "room56") and you will henceforth be able to always find it later by searching for it from other code blocks regardless of if the main name is shared with hundreds of other rooms in your world (coincidentally, this is also one way of implementing "zones", should you want to group rooms together).
-- **Defining TypeClasses or treating a batchcode file like a normal Python file will lead to ruin**. Python batchcode files are syntactically valid Python modules. However, doing anything that would import them is the equivalent of running them in their entirety.  Therefore you don't want to define typeclasses in them, because any time Evennia would import the module to find the class, a whole host of new objects would be created by your batch code.
-- **Code that relies on the batch file's real file path will fail**.  Batch code files are chopped up into code snippets and are executed based on the resulting strings and a custom dictionary context. This means that the code will lose association with any file it was once a part of.
+### Safety
+Or rather the lack of it. There is a reason only *superusers* are allowed to run the batch-code processor by default. The code-processor runs **without any Evennia security checks** and allows full access to Python. If an untrusted party could run the code-processor they could execute arbitrary python code on your machine, which is potentially a very dangerous thing.  If you want to allow other users to access the batch-code processor you should make sure to run Evennia as a separate and very limited-access user on your machine (i.e. in a 'jail'). By comparison, the batch-command processor is much safer since the user running it is still 'inside' the game and can't really do anything outside what the game commands allow them to.
+
+### No communication between code blocks
+Global variables won't work in code batch files, each block is executed as stand-alone environments. `#HEADER` blocks are literally pasted on top of each `#CODE` block so updating some header-variable in your block will not make that change available in another block. Whereas a python execution limitation, allowing this would also lead to very hard-to-debug code when using the interactive mode - this would be a classical example of "spaghetti code". 
+
+The main practical issue with this is when building e.g. a room in one code block and later want to connect that room with a room you built in the current block. There are two ways to do this: 
+
+- Perform a database search for the name of the room you created (since you cannot know in advance which dbref it got assigned). The problem is that a name may not be unique (you may have a lot of "A dark forest" rooms). There is an easy way to handle this though - use [Tags](Tags) or *Aliases*. You can assign any number of tags and/or aliases to any object. Make sure that one of those tags or aliases is unique to the room (like "room56") and you will henceforth be able to always uniquely search and find it later.
+- Use the `caller` global property as an inter-block storage. For example, you could have a dictionary of room references in an `ndb`:
+    ```python
+    #HEADER 
+    if caller.ndb.all_rooms is None:
+        caller.ndb.all_rooms = {}
+
+    #CODE 
+    # create and store the castle
+    castle = create_object("rooms.Room", key="Castle")
+    caller.ndb.all_rooms["castle"] = castle
+
+    #CODE 
+    # in another node we want to access the castle
+    castle = caller.ndb.all_rooms.get("castle")
+    ```
+Note how we check in `#HEADER` if `caller.ndb.all_rooms` doesn't already exist before creating the dict. Remember that `#HEADER` is copied in front of every `#CODE` block. Without that `if` statement we'd be wiping the dict every block!
+
+### Don't treat a batchcode file like any Python file 
+Despite being a valid Python file, a batchcode file should *only* be run by the batchcode processor. You should not do things like define Typeclasses or Commands in them, or import them into other code. Importing a module in Python will execute base level of the module, which in the case of your average batchcode file could mean creating a lot of new objects every time.
+### Don't let code rely on the batch-file's real file path
+
+When you import things into your batchcode file, don't use relative imports but always import with paths starting from the root of your game directory or evennia library. Code that relies on the batch file's "actual" location *will fail*. Batch code files are read as text and the strings executed. When the code runs it has no knowledge of what file those strings where once a part of. 

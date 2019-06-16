@@ -55,10 +55,10 @@ transparently through the decorating TypeClass.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L29)]
 
 
- > Handles and caches the contents of an object to avoid excessive
- > lookups (this is done very often due to cmdhandler needing to look
- > for object-cmdsets). It is stored on the 'contents_cache' property
- > of the ObjectDB.
+ *Handles and caches the contents of an object to avoid excessive*
+ *lookups (this is done very often due to cmdhandler needing to look*
+ *for object-cmdsets). It is stored on the 'contents_cache' property*
+ *of the ObjectDB.*
 
 
 
@@ -70,7 +70,7 @@ __init__(self, obj)
 ```
 
 
- > Sets up the contents handler.
+ *Sets up the contents handler.*
 
 #### Args:
  - **obj** (Object):   The object on which the
@@ -88,7 +88,7 @@ add(self, obj)
 ```
 
 
- > Add a new object to this location
+ *Add a new object to this location*
 
 #### Args:
  - **obj** (Object):  object to add
@@ -101,7 +101,7 @@ clear(self)
 ```
 
 
- > Clear the contents cache and re-initialize
+ *Clear the contents cache and re-initialize*
 
 ### ContentsHandler.get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L58)]
@@ -111,7 +111,7 @@ get(self, exclude=None)
 ```
 
 
- > Return the contents of the cache.
+ *Return the contents of the cache.*
 
 #### Args:
  - **exclude** (Object or list of Object):  object(s) to ignore
@@ -127,7 +127,7 @@ init(self)
 ```
 
 
- > Re-initialize the content cache
+ *Re-initialize the content cache*
 
 ### ContentsHandler.remove
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L96)]
@@ -137,7 +137,7 @@ remove(self, obj)
 ```
 
 
- > Remove object from this location
+ *Remove object from this location*
 
 #### Args:
  - **obj** (Object):  object to remove
@@ -150,15 +150,15 @@ remove(self, obj)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L121)]
 
 
- > All objects in the game use the ObjectDB model to store
- > data in the database. This is handled transparently through
- > the typeclass system.
+ *All objects in the game use the ObjectDB model to store*
+ *data in the database. This is handled transparently through*
+ *the typeclass system.*
 
- > Note that the base objectdb is very simple, with
- > few defined fields. Use attributes to extend your
- > type class with new database-stored variables.
+ *Note that the base objectdb is very simple, with*
+ *few defined fields. Use attributes to extend your*
+ *type class with new database-stored variables.*
 
- > The TypedObject supplies the following (inherited) properties:
+ *The TypedObject supplies the following (inherited) properties:*
 
   - key - main name
   - name - alias for key
@@ -170,7 +170,7 @@ remove(self, obj)
   - db - persistent attribute storage
   - ndb - non-persistent attribute storage
 
- > The ObjectDB adds the following properties:
+ *The ObjectDB adds the following properties:*
 
   - account - optional connected account (always together with sessid)
   - sessid - optional connection session id (always together with account)
@@ -188,19 +188,19 @@ remove(self, obj)
 
 #### ObjectDB.account
  
- > A wrapper for getting database field `db_account`.
+ *A wrapper for getting database field `db_account`.*
 
 #### ObjectDB.cmdset_storage
  
- > getter
+ *getter*
 
 #### ObjectDB.date_created
  
- > A wrapper for getting database field `db_date_created`.
+ *A wrapper for getting database field `db_date_created`.*
 
 #### ObjectDB.db
  
- > Attribute handler wrapper. Allows for the syntax
+ *Attribute handler wrapper. Allows for the syntax*
   obj.db.attrname = value
   and
   value = obj.db.attrname
@@ -212,20 +212,20 @@ remove(self, obj)
 
 #### ObjectDB.dbid
  
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
 
 #### ObjectDB.dbref
  
- > Returns the object's dbref on the form #NN.
+ *Returns the object's dbref on the form #NN.*
 
 #### ObjectDB.destination
  
- > A wrapper for getting database field `db_destination`.
+ *A wrapper for getting database field `db_destination`.*
 
 #### ObjectDB.home
  
- > A wrapper for getting database field `db_home`.
+ *A wrapper for getting database field `db_home`.*
 
 #### ObjectDB.key
  
@@ -233,11 +233,11 @@ remove(self, obj)
 
 #### ObjectDB.location
  
- > Get location
+ *Get location*
 
 #### ObjectDB.lock_storage
  
- > A wrapper for getting database field `db_lock_storage`.
+ *A wrapper for getting database field `db_lock_storage`.*
 
 #### ObjectDB.name
  
@@ -245,10 +245,10 @@ remove(self, obj)
 
 #### ObjectDB.ndb
  
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
 
 #### ObjectDB.pk
  
@@ -256,11 +256,11 @@ remove(self, obj)
 
 #### ObjectDB.sessid
  
- > A wrapper for getting database field `db_sessid`.
+ *A wrapper for getting database field `db_sessid`.*
 
 #### ObjectDB.typeclass_path
  
- > A wrapper for getting database field `db_typeclass_path`.
+ *A wrapper for getting database field `db_typeclass_path`.*
 
 
 ### ObjectDB.`__init__`
@@ -271,10 +271,10 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
 
 #### Args:
   Passed through to parent.
@@ -313,11 +313,11 @@ at_db_location_postsave(self, new)
 ```
 
 
- > This is called automatically after the location field was
- > saved, no matter how. It checks for a variable
- > _safe_contents_update to know if the save was triggered via
- > the location handler (which updates the contents cache) or
- > not.
+ *This is called automatically after the location field was*
+ *saved, no matter how. It checks for a variable*
+ *_safe_contents_update to know if the save was triggered via*
+ *the location handler (which updates the contents cache) or*
+ *not.*
 
 #### Args:
  - **new** (bool):  Set if this location has not yet been saved before.

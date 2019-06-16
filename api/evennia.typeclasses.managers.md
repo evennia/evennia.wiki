@@ -43,10 +43,10 @@ all Attributes and TypedObjects).
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L507)]
 
 
- > Manager for the typeclasses. The main purpose of this manager is
- > to limit database queries to the given typeclass despite all
- > typeclasses technically being defined in the same core database
- > model.
+ *Manager for the typeclasses. The main purpose of this manager is*
+ *to limit database queries to the given typeclass despite all*
+ *typeclasses technically being defined in the same core database*
+ *model.*
 
 
 #### TypeclassManager.db
@@ -55,7 +55,7 @@ all Attributes and TypedObjects).
 
 
 ### TypeclassManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -76,7 +76,7 @@ all(self)
 ```
 
 
- > Overload method to return all matches, filtering for typeclass.
+ *Overload method to return all matches, filtering for typeclass.*
 
 #### Returns:
  - **objects** (queryset):  The objects found.
@@ -89,8 +89,8 @@ all_family(self)
 ```
 
 
- > Return all matches, allowing matches from all subclasses of
- > the typeclass.
+ *Return all matches, allowing matches from all subclasses of*
+ *the typeclass.*
 
 #### Returns:
  - **objects** (list):  The objects found.
@@ -103,7 +103,7 @@ annotate(self, *args, **kwargs)
 ```
 
 
- > Overload annotate method to filter on typeclass before annotating.
+ *Overload annotate method to filter on typeclass before annotating.*
 #### Args:
   *args (any): Positional arguments passed along to queryset annotate method.
   **kwargs (any): Keyword arguments passed along to queryset annotate method.
@@ -119,7 +119,7 @@ count(self)
 ```
 
 
- > Overload method to return number of matches, filtering for typeclass.
+ *Overload method to return number of matches, filtering for typeclass.*
 
 #### Returns:
   integer : Number of objects found.
@@ -132,11 +132,11 @@ create_tag(self, key=None, category=None, data=None, tagtype=None)
 ```
 
 
- > Create a new Tag of the base type associated with this
- > object.  This makes sure to create case-insensitive tags.
- > If the exact same tag configuration (key+category+tagtype+dbmodel)
- > exists on the model, a new tag will not be created, but an old
- > one returned.
+ *Create a new Tag of the base type associated with this*
+ *object.  This makes sure to create case-insensitive tags.*
+ *If the exact same tag configuration (key+category+tagtype+dbmodel)*
+ *exists on the model, a new tag will not be created, but an old*
+ *one returned.*
 
 
 #### Args:
@@ -161,7 +161,7 @@ dbref(self, dbref, reqhash=True)
 ```
 
 
- > Determing if input is a valid dbref.
+ *Determing if input is a valid dbref.*
 
 #### Args:
  - **dbref** (str or int):  A possible dbref.
@@ -183,7 +183,7 @@ dbref_search(self, dbref)
 ```
 
 
- > Alias to get_id.
+ *Alias to get_id.*
 
 #### Args:
  - **dbref** (str or int):  The id to search for.
@@ -199,8 +199,8 @@ filter(self, *args, **kwargs)
 ```
 
 
- > Overload of the standard filter function. This filter will
- > limit itself to only the current typeclass.
+ *Overload of the standard filter function. This filter will*
+ *limit itself to only the current typeclass.*
 
 #### Args:
  - **args** (any):  These are passed on as arguments to the default
@@ -219,8 +219,8 @@ filter_family(self, *args, **kwargs)
 ```
 
 
- > Variation of filter that allows results both from typeclass
- > and from subclasses of typeclass
+ *Variation of filter that allows results both from typeclass*
+ *and from subclasses of typeclass*
 
 #### Args:
  - **args** (any):  These are passed on as arguments to the default
@@ -239,7 +239,7 @@ first(self)
 ```
 
 
- > Overload method to return first match, filtering for typeclass.
+ *Overload method to return first match, filtering for typeclass.*
 
 #### Returns:
  - **object** (object):  The object found.
@@ -256,8 +256,8 @@ get(self, *args, **kwargs)
 ```
 
 
- > Overload the standard get. This will limit itself to only
- > return the current typeclass.
+ *Overload the standard get. This will limit itself to only*
+ *return the current typeclass.*
 
 #### Args:
  - **args** (any):  These are passed on as arguments to the default
@@ -280,7 +280,7 @@ get_alias(self, key=None, category=None, obj=None)
 ```
 
 
- > Get an alias from the database.
+ *Get an alias from the database.*
 
 #### Args:
  - **key** (str, optional):  The permission's identifier.
@@ -299,11 +299,11 @@ get_attribute(self, key=None, category=None, value=None, strvalue=None, \
 ```
 
 
- > Return Attribute objects by key, by category, by value, by
- > strvalue, by object (it is stored on) or with a combination of
- > those criteria.
+ *Return Attribute objects by key, by category, by value, by*
+ *strvalue, by object (it is stored on) or with a combination of*
+ *those criteria.*
 
- > Attrs:
+ *Attrs:*
  - **key** (str, optional):  The attribute's key to search for
  - **category** (str, optional):  The category of the attribute(s)
   to search for.
@@ -332,8 +332,8 @@ get_by_alias(self, key=None, category=None)
 ```
 
 
- > Return objects having aliases with a given key or category or
- > combination of the two.
+ *Return objects having aliases with a given key or category or*
+ *combination of the two.*
 
 #### Args:
  - **key** (str, optional):  Alias key. Not case sensitive.
@@ -350,8 +350,8 @@ get_by_attribute(self, key=None, category=None, value=None, strvalue=None, \
 ```
 
 
- > Return objects having attributes with the given key, category,
- > value, strvalue or combination of those criteria.
+ *Return objects having attributes with the given key, category,*
+ *value, strvalue or combination of those criteria.*
 
 #### Args:
  - **key** (str, optional):  The attribute's key to search for
@@ -380,7 +380,7 @@ get_by_nick(self, key=None, nick=None, category="inputline")
 ```
 
 
- > Get object based on its key or nick.
+ *Get object based on its key or nick.*
 
 #### Args:
  - **key** (str, optional):  The attribute's key to search for
@@ -399,8 +399,8 @@ get_by_permission(self, key=None, category=None)
 ```
 
 
- > Return objects having permissions with a given key or category or
- > combination of the two.
+ *Return objects having permissions with a given key or category or*
+ *combination of the two.*
 
 #### Args:
  - **key** (str, optional):  Permissions key. Not case sensitive.
@@ -416,8 +416,8 @@ get_by_tag(self, key=None, category=None, tagtype=None)
 ```
 
 
- > Return objects having tags with a given key or category or combination of the two.
- > Also accepts multiple tags/category/tagtype
+ *Return objects having tags with a given key or category or combination of the two.*
+ *Also accepts multiple tags/category/tagtype*
 
 #### Args:
  - **key** (str or list, optional):  Tag key or list of keys. Not case sensitive.
@@ -444,7 +444,7 @@ get_dbref_range(self, min_dbref=None, max_dbref=None)
 ```
 
 
- > Get objects within a certain range of dbrefs.
+ *Get objects within a certain range of dbrefs.*
 
 #### Args:
  - **min_dbref** (int):  Start of dbref range.
@@ -462,8 +462,8 @@ get_family(self, **kwargs)
 ```
 
 
- > Variation of get that not only returns the current typeclass
- > but also all subclasses of that typeclass.
+ *Variation of get that not only returns the current typeclass*
+ *but also all subclasses of that typeclass.*
 
 #### Kwargs:
  - **kwargs** (any):  These are passed on as normal arguments
@@ -483,7 +483,7 @@ get_id(self, dbref)
 ```
 
 
- > Find object with given dbref.
+ *Find object with given dbref.*
 
 #### Args:
  - **dbref** (str or int):  The id to search for.
@@ -500,9 +500,9 @@ get_nick(self, key=None, category=None, value=None, strvalue=None, \
 ```
 
 
- > Get a nick, in parallel to `get_attribute`.
+ *Get a nick, in parallel to `get_attribute`.*
 
- > Attrs:
+ *Attrs:*
  - **key** (str, optional):  The nicks's key to search for
  - **category** (str, optional):  The category of the nicks(s) to search for.
  - **value** (str, optional):  The attribute value to search for. Note that this
@@ -524,7 +524,7 @@ get_permission(self, key=None, category=None, obj=None)
 ```
 
 
- > Get a permission from the database.
+ *Get a permission from the database.*
 
 #### Args:
  - **key** (str, optional):  The permission's identifier.
@@ -543,10 +543,10 @@ get_tag(self, key=None, category=None, obj=None, tagtype=None, \
 ```
 
 
- > Return Tag objects by key, by category, by object (it is
- > stored on) or with a combination of those criteria.
+ *Return Tag objects by key, by category, by object (it is*
+ *stored on) or with a combination of those criteria.*
 
- > Attrs:
+ *Attrs:*
  - **key** (str, optional):  The Tag's key to search for
  - **category** (str, optional):  The Tag of the attribute(s)
   to search for.
@@ -568,7 +568,7 @@ last(self)
 ```
 
 
- > Overload method to return last match, filtering for typeclass.
+ *Overload method to return last match, filtering for typeclass.*
 
 #### Returns:
  - **object** (object):  The object found.
@@ -585,7 +585,7 @@ object_totals(self)
 ```
 
 
- > Get info about database statistics.
+ *Get info about database statistics.*
 
 #### Returns:
  - **census** (dict):  A dictionary `{typeclass_path: number, ...}` with
@@ -601,7 +601,7 @@ smart_search(self, query)
 ```
 
 
- > Search by supplying a string with optional extra search criteria to aid the query.
+ *Search by supplying a string with optional extra search criteria to aid the query.*
 
 #### Args:
  - **query** (str):  A search criteria that accepts extra search criteria on the
@@ -626,9 +626,9 @@ typeclass_search(self, typeclass, include_children=False, \
 ```
 
 
- > Searches through all objects returning those which has a
- > certain typeclass. If location is set, limit search to objects
- > in that location.
+ *Searches through all objects returning those which has a*
+ *certain typeclass. If location is set, limit search to objects*
+ *in that location.*
 
 #### Args:
  - **typeclass** (str or class):  A typeclass class or a python path to a typeclass.
@@ -650,7 +650,7 @@ values(self, *args, **kwargs)
 ```
 
 
- > Overload values method to filter on typeclass first.
+ *Overload values method to filter on typeclass first.*
 #### Args:
   *args (any): Positional arguments passed along to values method.
   **kwargs (any): Keyword arguments passed along to values method.
@@ -666,7 +666,7 @@ values_list(self, *args, **kwargs)
 ```
 
 
- > Overload values method to filter on typeclass first.
+ *Overload values method to filter on typeclass first.*
 #### Args:
   *args (any): Positional arguments passed along to values_list method.
   **kwargs (any): Keyword arguments passed along to values_list method.
@@ -682,7 +682,7 @@ values_list(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L21)]
 
 
- > Common ObjectManager for all dbobjects.
+ *Common ObjectManager for all dbobjects.*
 
 
 #### TypedObjectManager.db
@@ -691,7 +691,7 @@ values_list(self, *args, **kwargs)
 
 
 ### TypedObjectManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
 
 ```python
 __init__(self)
@@ -712,11 +712,11 @@ create_tag(self, key=None, category=None, data=None, tagtype=None)
 ```
 
 
- > Create a new Tag of the base type associated with this
- > object.  This makes sure to create case-insensitive tags.
- > If the exact same tag configuration (key+category+tagtype+dbmodel)
- > exists on the model, a new tag will not be created, but an old
- > one returned.
+ *Create a new Tag of the base type associated with this*
+ *object.  This makes sure to create case-insensitive tags.*
+ *If the exact same tag configuration (key+category+tagtype+dbmodel)*
+ *exists on the model, a new tag will not be created, but an old*
+ *one returned.*
 
 
 #### Args:
@@ -741,7 +741,7 @@ dbref(self, dbref, reqhash=True)
 ```
 
 
- > Determing if input is a valid dbref.
+ *Determing if input is a valid dbref.*
 
 #### Args:
  - **dbref** (str or int):  A possible dbref.
@@ -763,7 +763,7 @@ dbref_search(self, dbref)
 ```
 
 
- > Alias to get_id.
+ *Alias to get_id.*
 
 #### Args:
  - **dbref** (str or int):  The id to search for.
@@ -779,7 +779,7 @@ get_alias(self, key=None, category=None, obj=None)
 ```
 
 
- > Get an alias from the database.
+ *Get an alias from the database.*
 
 #### Args:
  - **key** (str, optional):  The permission's identifier.
@@ -798,11 +798,11 @@ get_attribute(self, key=None, category=None, value=None, strvalue=None, \
 ```
 
 
- > Return Attribute objects by key, by category, by value, by
- > strvalue, by object (it is stored on) or with a combination of
- > those criteria.
+ *Return Attribute objects by key, by category, by value, by*
+ *strvalue, by object (it is stored on) or with a combination of*
+ *those criteria.*
 
- > Attrs:
+ *Attrs:*
  - **key** (str, optional):  The attribute's key to search for
  - **category** (str, optional):  The category of the attribute(s)
   to search for.
@@ -831,8 +831,8 @@ get_by_alias(self, key=None, category=None)
 ```
 
 
- > Return objects having aliases with a given key or category or
- > combination of the two.
+ *Return objects having aliases with a given key or category or*
+ *combination of the two.*
 
 #### Args:
  - **key** (str, optional):  Alias key. Not case sensitive.
@@ -849,8 +849,8 @@ get_by_attribute(self, key=None, category=None, value=None, strvalue=None, \
 ```
 
 
- > Return objects having attributes with the given key, category,
- > value, strvalue or combination of those criteria.
+ *Return objects having attributes with the given key, category,*
+ *value, strvalue or combination of those criteria.*
 
 #### Args:
  - **key** (str, optional):  The attribute's key to search for
@@ -879,7 +879,7 @@ get_by_nick(self, key=None, nick=None, category="inputline")
 ```
 
 
- > Get object based on its key or nick.
+ *Get object based on its key or nick.*
 
 #### Args:
  - **key** (str, optional):  The attribute's key to search for
@@ -898,8 +898,8 @@ get_by_permission(self, key=None, category=None)
 ```
 
 
- > Return objects having permissions with a given key or category or
- > combination of the two.
+ *Return objects having permissions with a given key or category or*
+ *combination of the two.*
 
 #### Args:
  - **key** (str, optional):  Permissions key. Not case sensitive.
@@ -915,8 +915,8 @@ get_by_tag(self, key=None, category=None, tagtype=None)
 ```
 
 
- > Return objects having tags with a given key or category or combination of the two.
- > Also accepts multiple tags/category/tagtype
+ *Return objects having tags with a given key or category or combination of the two.*
+ *Also accepts multiple tags/category/tagtype*
 
 #### Args:
  - **key** (str or list, optional):  Tag key or list of keys. Not case sensitive.
@@ -943,7 +943,7 @@ get_dbref_range(self, min_dbref=None, max_dbref=None)
 ```
 
 
- > Get objects within a certain range of dbrefs.
+ *Get objects within a certain range of dbrefs.*
 
 #### Args:
  - **min_dbref** (int):  Start of dbref range.
@@ -961,7 +961,7 @@ get_id(self, dbref)
 ```
 
 
- > Find object with given dbref.
+ *Find object with given dbref.*
 
 #### Args:
  - **dbref** (str or int):  The id to search for.
@@ -978,9 +978,9 @@ get_nick(self, key=None, category=None, value=None, strvalue=None, \
 ```
 
 
- > Get a nick, in parallel to `get_attribute`.
+ *Get a nick, in parallel to `get_attribute`.*
 
- > Attrs:
+ *Attrs:*
  - **key** (str, optional):  The nicks's key to search for
  - **category** (str, optional):  The category of the nicks(s) to search for.
  - **value** (str, optional):  The attribute value to search for. Note that this
@@ -1002,7 +1002,7 @@ get_permission(self, key=None, category=None, obj=None)
 ```
 
 
- > Get a permission from the database.
+ *Get a permission from the database.*
 
 #### Args:
  - **key** (str, optional):  The permission's identifier.
@@ -1021,10 +1021,10 @@ get_tag(self, key=None, category=None, obj=None, tagtype=None, \
 ```
 
 
- > Return Tag objects by key, by category, by object (it is
- > stored on) or with a combination of those criteria.
+ *Return Tag objects by key, by category, by object (it is*
+ *stored on) or with a combination of those criteria.*
 
- > Attrs:
+ *Attrs:*
  - **key** (str, optional):  The Tag's key to search for
  - **category** (str, optional):  The Tag of the attribute(s)
   to search for.
@@ -1046,7 +1046,7 @@ object_totals(self)
 ```
 
 
- > Get info about database statistics.
+ *Get info about database statistics.*
 
 #### Returns:
  - **census** (dict):  A dictionary `{typeclass_path: number, ...}` with
@@ -1063,9 +1063,9 @@ typeclass_search(self, typeclass, include_children=False, \
 ```
 
 
- > Searches through all objects returning those which has a
- > certain typeclass. If location is set, limit search to objects
- > in that location.
+ *Searches through all objects returning those which has a*
+ *certain typeclass. If location is set, limit search to objects*
+ *in that location.*
 
 #### Args:
  - **typeclass** (str or class):  A typeclass class or a python path to a typeclass.

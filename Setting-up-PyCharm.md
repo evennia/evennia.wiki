@@ -1,6 +1,6 @@
 # Directions for setting up PyCharm with Evennia
 
-[PyCharm](https://www.jetbrains.com/pycharm/) is a Python developer's IDE from Jetbrains available for both Windows, Mac and Linux. It is a commercial product but offer free trials, a scaled-down community edition and also generous licenses for OSS projects like Evennia. 
+[PyCharm](https://www.jetbrains.com/pycharm/) is a Python developer's IDE from Jetbrains available for Windows, Mac and Linux. It is a commercial product but offer free trials, a scaled-down community edition and also generous licenses for OSS projects like Evennia. 
 
 > This page was originally tested on Windows (so use Windows-style path examples), but should work the same for all platforms.
 
@@ -17,7 +17,7 @@ It's a good idea to do this before attempting anything further. The rest of this
 
 1. Go to `File > Settings... > Project: \<mygame\> > Project Interpreter`
 1. Click the Gear symbol `> Add local`
-1. Navigate to your `pyenv/scripts directory`, and select Python.exe
+1. Navigate to your `evenv/scripts directory`, and select Python.exe
 
 Enjoy seeing all your imports checked properly, setting breakpoints, and live variable watching!
 
@@ -41,10 +41,10 @@ This configuration allows you to launch Evennia from inside PyCharm. Besides con
 
 1. Go to `Run > Edit Configutations...`
 1. Click the plus-symbol to add a new configuration and choose Python
-1. Add the script: `\<yourrepo\>\pyenv\Scripts\evennia_launcher.py` (substitute your virtualenv if it's not named `pyenv`)
+1. Add the script: `\<yourrepo\>\evenv\Scripts\evennia_launcher.py` (substitute your virtualenv if it's not named `evenv`)
 1. Set script parameters to: `start -i` (-i enables console logging)
 1. Ensure the chosen interpreter is from your virtualenv
-1. Set Working directory to your `mygame` folder (not pyenv nor evennia)
+1. Set Working directory to your `mygame` folder (not evenv nor evennia)
 1. You can refer to the PyCharm documentation for general info, but you'll want to set at least a config name (like "MyMUD start" or similar). 
 
 Now set up a "stop" configuration by following the same steps as above, but set your Script parameters to: stop (and name the configuration appropriately).

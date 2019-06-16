@@ -20,6 +20,7 @@ All commands are implemented as normal Python classes inheriting from the base c
 ```python
     # basic Command definition
     from evennia import Command
+
     class MyCmd(Command):
        """
        This is the help-text for the command
@@ -29,6 +30,20 @@ All commands are implemented as normal Python classes inheriting from the base c
            # parsing the command line here
        def func(self):
            # executing the command here 
+```
+
+Here is a minimalistic command with no custom parsing:
+
+```python
+    from evennia import Command
+
+    class CmdEcho(self):
+        key = "echo"
+
+        def func(self):
+            # echo the caller's input back to the caller
+            self.caller.msg("Echo: {}".format(self.args)
+
 ```
 
 You define a new command by assigning a few class-global properties on your inherited class and overloading one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you only need to know that the command handler creates an instance of this class and uses that instance whenever you use this command - it also dynamically assigns the new command instance a few useful properties that you can assume to always be available. 
@@ -42,16 +57,18 @@ In Evennia there are three types of objects that may call the command.  It is im
     * `session` - a reference to the [Session](Sessions) object itself. 
     * `sessid` - `sessid.id`, a unique integer identifier of the session.
     * `account` - the [Account](Accounts) object connected to this Session. None if not logged in. 
-* A [Account](Accounts). This only happens if `account.execute_cmd()` was used. No Session information can be obtained in this case. 
+* An [Account](Accounts). This only happens if `account.execute_cmd()` was used. No Session information can be obtained in this case. 
     * `caller` - this is set to the puppeted Object if such an object can be determined (without Session info this can only be determined in `MULTISESSION_MODE=0` or `1`). If no puppet is found, this is equal to `account`.
-    * `session` - `None`
-    * `sessid` - `None`
+    * `session` - `None*` 
+    * `sessid` - `None*`
     * `account` - Set to the Account object.
 * An [Object](Objects). This only happens if `object.execute_cmd()` was used (for example by an NPC). 
     * `caller` - This is set to the calling Object in question.
-    * `session` - `None`
-    * `sessid` - `None`
+    * `session` - `None*`
+    * `sessid` - `None*`
     * `account` - `None`
+
+> `*)`: There is a way to make the Session available also inside tests run directly on Accounts and Objects, and that is to pass it to `execute_cmd` like so: `account.execute_cmd("...", session=<Session>)`. Doing so *will* make the `.session` and `.sessid` properties available in the command. 
 
 ### Properties assigned to the command instance at run-time
 
@@ -76,7 +93,7 @@ Beyond the properties Evennia always assigns to the command at run-time (listed 
 - `locks` (string) - a [lock definition](Locks), usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone (if you don't provide a lock string, this will be assigned for you).
 - `help_category` (optional string) - setting this helps to structure the auto-help into categories. If none is set, this will be set to *General*.
 - `save_for_next` (optional boolean). This defaults to `False`. If `True`, a copy of this command object (along with any changes you have done to it) will be stored by the system and can be accessed by the next command by retrieving `self.caller.ndb.last_cmd`. The next run command will either clear or replace the storage.
-- `arg_regex` (optional raw string): This should be given as a [raw regular expression string](http://docs.python.org/library/re.html). The regex will be compiled by the system at runtime. This allows you to customize how the part *immediately following* the command name (or alias) must look in order for the parser to match for this command.  Normally the parser is highly efficient in picking out the command name, also as the beginning of a longer word (as long as the longer word is not a command name in it self). So `"lookme"` will be parsed as the command `"look"` followed by the argument `"me"`.  By using `arg_regex` you could for example force the parser to require the command name to be followed by a space and then some other argument  (regex `r"\s.+"`). Or you could allow both that and a stand-alone command (regex `r"\s.+|$"`). In this case, `look` and `"look me"` will work whereas `"lookme"` will lead to a "command not found" error.
+- `arg_regex` (optional raw string): Used to force the parser to limit itself and tell it when the command-name ends and arguments begin (such as requiring this to be a space or a /switch). This is done with a regular expression. [See the arg_regex section](#on-arg_regex) for the details.
 - `auto_help` (optional boolean). Defaults to `True`. This allows for turning off the [auto-help system](Help-System#command-auto-help-system) on a per-command basis. This could be useful if you either want to write your help entries manually or hide the existence of a command from `help`'s generated list.
 - `is_exit` (bool) - this marks the command as being used for an in-game exit. This is, by default, set by all Exit objects and you should not need to set it manually unless you make your own Exit system. It is used for optimization and allows the cmdhandler to easily disregard this command when the cmdset has its `no_exits` flag set.
 - `is_channel` (bool)- this marks the command as being used for an in-game channel. This is, by default, set by all Channel objects and you should not need to set it manually unless you make your own Channel system.  is used for optimization and allows the cmdhandler to easily disregard this command when its cmdset has its `no_channels` flag set. 
@@ -144,6 +161,37 @@ class CmdSmile(Command):
 The power of having commands as classes and to separate `parse()` and `func()` lies in the ability to inherit functionality without having to parse every command individually. For example, as mentioned the default commands all inherit from `MuxCommand`. `MuxCommand` implements its own version of `parse()` that understands all the specifics of MUX-like commands. Almost none of the default commands thus need to implement `parse()` at all, but can assume the incoming string is already split up and parsed in suitable ways by its parent.
 
 Before you can actually use the command in your game, you must now store it within a *command set*. See the [Command Sets](Command-Sets) page. 
+
+### On arg_regex
+
+The command parser is very general and does not require a space to end your command name. This means that the alias `:` to `emote` can be used like `:smiles` without modification. It also means `getstone` will get you the stone (unless there is a command specifically named `getstone`, then that will be used). If you want to tell the parser to require a certain separator between the command name and its arguments (so that `get stone` works but `getstone` gives you a 'command not found' error) you can do so with the `arg_regex` property. 
+
+The `arg_regex` is a [raw regular expression string](http://docs.python.org/library/re.html). The regex will be compiled by the system at runtime. This allows you to customize how the part *immediately following* the command name (or alias) must look in order for the parser to match for this command. Some examples: 
+
+- `commandname argument` (`arg_regex = r"\s.+"`): This forces the parser to require the command name to be followed by one or more spaces. Whatever is entered after the space will be treated as an argument. However, if you'd forget the space (like a command having no arguments), this would *not* match `commandname`. 
+- `commandname` or `commandname argument` (`arg_regex = r"\s.+|$"`): This makes both `look` and `look me` work but `lookme` will not. 
+- `commandname/switches arguments` (`arg_regex = r"(?:^(?:\s+|\/).*$)|^$"`. If you are using Evennia's `MuxCommand` Command parent, you may wish to use this since it will allow `/switche`s to work as well as having or not having a space.
+
+The `arg_regex` allows you to customize the behavior of your commands. You can put it in the parent class of your command to customize all children of your Commands. However, you can also change the base default behavior for all Commands by modifying `settings.COMMAND_DEFAULT_ARG_REGEX`. 
+
+## Exiting a command 
+
+Normally you just use `return` in one of your Command class' hook methods to exit that method. That will however still fire the other hook methods of the Command in sequence. That's usually what you want but sometimes it may be useful to just abort the command, for example if you find some unacceptable input in your parse method. To exit the command this way you can raise `evennia.InterruptCommand`:
+
+```python
+from evennia import InterruptCommand
+
+class MyCommand(Command):
+
+   # ...
+
+   def parse(self): 
+       # ...
+       # if this fires, `func()` and `at_post_cmd` will not
+       # be called at all
+       raise InterruptCommand()
+
+``` 
 
 ## Pauses in commands
 
@@ -278,6 +326,60 @@ Exits are examples of the use of a [Dynamic Command](Commands#Dynamic_Commands).
 
 The functionality of [Exit](Objects) objects in Evennia is not hard-coded in the engine. Instead Exits are normal [typeclassed](Typeclasses) objects that auto-create a [CmdSet](Commands#CmdSets) on themselves when they load. This cmdset has a single dynamically created Command with the same properties (key, aliases and locks) as the Exit object itself. When entering the name of the exit, this dynamic exit-command is triggered and (after access checks) moves the Character to the exit's destination.
 Whereas you could customize the Exit object and its command to achieve completely different behaviour, you will usually be fine just using the appropriate `traverse_*` hooks on the Exit object. But if you are interested in really changing how things work under the hood, check out `evennia/objects/objects.py` for how the `Exit` typeclass is set up.
+
+## Command instances are re-used
+
+*Note: This is an advanced topic that can be skipped when first learning about Commands.*
+
+A Command class sitting on an object is instantiated once and then re-used. So if you run a command from object1 over and over you are in fact running the same command instance over and over (if you run the same command but sitting on object2 however, it will be a different instance). This is usually not something you'll notice, since every time the Command-instance is used, all the relevant properties on it will be overwritten. But armed with this knowledge you can implement some of the more exotic command mechanism out there, like the command having a 'memory' of what you last entered so that you can back-reference the previous arguments etc. 
+
+> Note: On a server reload, all Commands are rebuilt and memory is flushed.
+
+To show this in practice, consider this command: 
+
+```python
+class CmdTestID(Command):
+    key = "testid"
+
+    def func(self):
+
+        if not hasattr(self, "xval"):
+            self.xval = 0
+        self.xval += 1
+
+        self.caller.msg("Command memory ID: {} (xval={})".format(id(self), self.xval))
+
+```
+
+Adding this to the default character cmdset gives a result like this in-game:
+ 
+```
+> testid
+Command memory ID: 140313967648552 (xval=1)
+> testid
+Command memory ID: 140313967648552 (xval=2)
+> testid
+Command memory ID: 140313967648552 (xval=3)
+```
+
+Note how the in-memory address of the `testid` command never changes, but `xval` keeps ticking up.
+
+## Dynamically created commands
+
+*This is also an advanced topic.*
+
+Commands can also be created and added to a cmdset on the fly. Creating a class instance with a keyword argument, will assign that keyword argument as a property on this paricular command: 
+
+```
+class MyCmdSet(CmdSet): 
+
+    def at_cmdset_creation(self):
+
+        self.add(MyCommand(myvar=1, foo="test")
+
+```
+
+This will start the `MyCommand` with `myvar` and `foo` set as properties (accessable as `self.myvar` and `self.foo`). How they are used is up to the Command. Remember however the discussion from the previous section - since the Command instance is re-used, those properties will *remain* on the command as long as this cmdset and the object it sits is in memory (i.e. until the next reload). Unless `myvar` and `foo` are somehow reset when the command runs, they can be modified and that change will be remembered for subsequent uses of the command. 
 
 
 ## How commands actually work

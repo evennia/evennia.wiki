@@ -21,18 +21,20 @@ one you use to run the `evennia` command.
 
 * On Linux:
     ```
-    source pyenv/bin/activate
+    source evenv/bin/activate
     ```
 * Or Windows:
     ```
-    pyenv\bin\activate
+    evenv\bin\activate
     ```
 
 ### Installing with pip
 
 Install the wiki using pip:
 
-    pip install wiki
+    pip install wiki==0.3.1
+
+> Note: version 0.3.1 is needed for now since it is the last one to support Python2. Once Evennia moves to Python3, this restriction can be lifted. 
 
 It might take some time, the Django-wiki having some dependencies.
 

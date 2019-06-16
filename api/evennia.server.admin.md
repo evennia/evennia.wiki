@@ -36,7 +36,7 @@
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L10)]
 
 
- > Custom admin for server configs
+ *Custom admin for server configs*
 
 
 #### ServerConfigAdmin.media
@@ -49,7 +49,7 @@
 
 
 ### ServerConfigAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L522)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L523)]
 
 ```python
 __init__(self, model, admin_site)

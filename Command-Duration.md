@@ -285,6 +285,46 @@ class CmdAttack(default_cmds.MuxCommand):
 
 The above code creates a delayed crafting command that will gradually create the armour. If the `attack` command is issued during this process it will set a flag that causes the crafting to be quietly canceled next time it tries to update.
 
-## Assorted Notes
+## Persistent delays
 
-In the latter examples we used `.ndb` storage. This is fast and easy but it will reset all cooldowns/blocks/crafting etc if you reload the server. If you don't want that you can replace `.ndb` with `.db` and add the `persistent=True` flag to `delay()`. 
+In the latter examples above we used `.ndb` storage. This is fast and easy but it will reset all cooldowns/blocks/crafting etc if you reload the server. If you don't want that you can replace `.ndb` with `.db`. But even this won't help because the `yield` keyword is not persisent and nor is the use of `delay` shown above. To resolve this you can use `delay` with the `persistent=True` keyword. But wait! Making something persistent will add some extra complications, because now you must make sure Evennia can properly store things to the database.
+
+Here is the original echo-command reworked to function with persistence: 
+```python
+from evennia import default_cmds, utils
+    
+# this is now in the outermost scope and takes two args! 
+def echo(caller, args):
+    "Called after 10 seconds."
+    shout = args
+    string = "You hear an echo: %s ... %s ... %s"
+    string = string % (shout.upper(), shout.capitalize(), shout.lower())
+    caller.msg(string)
+
+class CmdEcho(default_cmds.MuxCommand):
+    """
+    wait for an echo
+    
+    Usage: 
+      echo <string>
+    
+    Calls and waits for an echo
+    """
+    key = "echo"
+    locks = "cmd:all()"
+    
+    def func(self):
+        """
+         This is called at the initial shout.            
+        """
+        self.caller.msg("You shout '%s' and wait for an echo ..." % self.args)
+        # this waits non-blocking for 10 seconds, then calls echo(self.caller, self.args)
+        utils.delay(10, echo, self.caller, self.args, persistent=True) # changes! 
+    
+```
+
+Above you notice two changes: 
+- The callback (`echo`) was moved out of the class and became its own stand-alone function in the outermost scope of the module. It also now takes `caller` and `args` as arguments (it doesn't have access to them directly since this is now a stand-alone function).
+- `utils.delay` specifies the `echo` function (not `self.echo` - it's no longer a method!) and sends `self.caller` and `self.args` as arguments for it to use. We also set `persistent=True`. 
+
+The reason for this change is because Evennia needs to `pickle` the callback into storage and it cannot do this correctly when the method sits on the command class. Now this behave the same as the first version except if you reload (or even shut down) the server mid-delay it will still fire the callback when the server comes back up (it will resume the countdown and ignore the downtime).  

@@ -4,7 +4,7 @@ You will often want to operate on a specific object in the database. For example
 
 ## Things to search for
 
-The first thing to consider is the base type of the thing you are searching for. Evennia organizes its database into a few main tables: [Objects](Objects), [Accounts](Accounts), [Scripts](Scripts), [Channels](Communications#channels), [Messages](Communication#Msg) and [Help Entries](Help-System). Most of the time you'll likely spend your time searching for Objects and the occational Accounts.
+The first thing to consider is the base type of the thing you are searching for. Evennia organizes its database into a few main tables: [Objects](Objects), [Accounts](Accounts), [Scripts](Scripts), [Channels](Communications#channels), [Messages](Communication#Msg) and [Help Entries](Help-System). Most of the time you'll likely spend your time searching for Objects and the occasional Accounts.
 
 So to find an entity, what can be searched for? 
 
@@ -13,7 +13,7 @@ So to find an entity, what can be searched for?
  - An object's [Attributes](Attributes) can also used to find an object. This can be very useful but since Attributes can store almost any data they are far less optimized to search for than Tags or keys.
 - The object's [Typeclass](Typeclasses) indicate the sub-type of entity. A Character, Flower or Sword are all types of Objects. A Bot is a kind of Account. The database field is called `typeclass_path` and holds the full Python-path to the class. You can usually specify the `typeclass` as an argument to Evennia's search functions as well as use the class directly to limit queries. 
 - The `location` is only relevant for [Objects](Objects) but is a very common way to weed down the number of candidates before starting to search. The reason is that most in-game commands tend to operate on things nearby (in the same room) so the choices can be limited from the start.
-- The database id or the '#dbref' is unique (and never re-used) within each database table. So while there is one and only one Object with dbref `#42` there could also be an Account or  Script with the dbref `#42` at the same time. In almost all search methods you can replace the "key" search criterion with `"#dbref"` to search for that id. This can occationally be practical and may be what you are used to from other code bases. But it is considered *bad practice* in Evennia to rely on hard-coded #dbrefs to do your searches. It makes your code tied to the exact layout of the database. It's also not very maintainable to have to remember abstract numbers. Passing the actual objects around and searching by Tags and/or keys will usually get you what you need.
+- The database id or the '#dbref' is unique (and never re-used) within each database table. So while there is one and only one Object with dbref `#42` there could also be an Account or  Script with the dbref `#42` at the same time. In almost all search methods you can replace the "key" search criterion with `"#dbref"` to search for that id. This can occasionally be practical and may be what you are used to from other code bases. But it is considered *bad practice* in Evennia to rely on hard-coded #dbrefs to do your searches. It makes your code tied to the exact layout of the database. It's also not very maintainable to have to remember abstract numbers. Passing the actual objects around and searching by Tags and/or keys will usually get you what you need.
 
 
 ## Getting objects inside another
@@ -28,7 +28,7 @@ All in-game [Objects](Objects) have a `.contents` property that returns all obje
 
 ## Searching using `Object.search`
 
-Say you have a [command](Commands), and you want it to do something to a target. You might be wondering how you retrieve that target in code, and that's where Evennia's search utilies come in. In the most common case, you'll often use the `search` method of the `Object` or `Account` typeclasses. In a command, the `.caller` property will refer back to the object using the command (usually a `Character`, which is a type of `Object`) while `.args` will contain Command's arguments:
+Say you have a [command](Commands), and you want it to do something to a target. You might be wondering how you retrieve that target in code, and that's where Evennia's search utilities come in. In the most common case, you'll often use the `search` method of the `Object` or `Account` typeclasses. In a command, the `.caller` property will refer back to the object using the command (usually a `Character`, which is a type of `Object`) while `.args` will contain Command's arguments:
 
 ```python
 # e.g. in file mygame/commands/command.py

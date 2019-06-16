@@ -55,7 +55,7 @@ create_guest_account(session)
 ```
 
 
- > Creates a guest account/character for this session, if one is available.
+ *Creates a guest account/character for this session, if one is available.*
 
 #### Args:
  - **session** (Session):  the session which will use the guest account/character.
@@ -74,7 +74,7 @@ create_normal_account(session, name, password)
 ```
 
 
- > Creates an account with the given name and password.
+ *Creates an account with the given name and password.*
 
 #### Args:
  - **session** (Session):  the session which is requesting to create an account.
@@ -92,15 +92,15 @@ create_normal_account(session, name, password)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L141)]
 
 
- > connect to the game
+ *connect to the game*
 
- > Usage (at login screen):
+ *Usage (at login screen):*
   connect accountname password
   connect "account name" "pass word"
 
- > Use the create command to first create an account before logging in.
+ *Use the create command to first create an account before logging in.*
 
- > If you have spaces in your name, enclose it in double quotes.
+ *If you have spaces in your name, enclose it in double quotes.*
 
 
 
@@ -112,9 +112,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -128,11 +128,11 @@ func(self)
 ```
 
 
- > Uses the Django admin api. Note that unlogged-in commands
- > have a unique position in that their func() receives
- > a session object instead of a source_object like all
- > other types of logged-in commands (this is because
- > there is no object yet before the account has logged in)
+ *Uses the Django admin api. Note that unlogged-in commands*
+ *have a unique position in that their func() receives*
+ *a session object instead of a source_object like all*
+ *other types of logged-in commands (this is because*
+ *there is no object yet before the account has logged in)*
 
 
 
@@ -142,15 +142,15 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L202)]
 
 
- > create a new account account
+ *create a new account account*
 
- > Usage (at login screen):
+ *Usage (at login screen):*
   create <accountname> <password>
   create "account name" "pass word"
 
- > This creates a new account account.
+ *This creates a new account account.*
 
- > If you have spaces in your name, enclose it in double quotes.
+ *If you have spaces in your name, enclose it in double quotes.*
 
 
 
@@ -162,9 +162,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -178,7 +178,7 @@ func(self)
 ```
 
 
- > Do checks and create account
+ *Do checks and create account*
 
 
 
@@ -188,25 +188,25 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L401)]
 
 
- > set which text encoding to use in unconnected-in state
+ *set which text encoding to use in unconnected-in state*
 
- > Usage:
+ *Usage:*
   encoding/switches [<encoding>]
 
- > Switches:
+ *Switches:*
   clear - clear your custom encoding
 
 
- > This sets the text encoding for communicating with Evennia. This is mostly
- > an issue only if you want to use non-ASCII characters (i.e. letters/symbols
- > not found in English). If you see that your characters look strange (or you
- > get encoding errors), you should use this command to set the server
- > encoding to be the same used in your client program.
+ *This sets the text encoding for communicating with Evennia. This is mostly*
+ *an issue only if you want to use non-ASCII characters (i.e. letters/symbols*
+ *not found in English). If you see that your characters look strange (or you*
+ *get encoding errors), you should use this command to set the server*
+ *encoding to be the same used in your client program.*
 
- > Common encodings are utf-8 (default), latin-1, ISO-8859-1 etc.
+ *Common encodings are utf-8 (default), latin-1, ISO-8859-1 etc.*
 
- > If you don't submit an encoding, the current encoding will be displayed
- > instead.
+ *If you don't submit an encoding, the current encoding will be displayed*
+ *instead.*
 
 
 
@@ -218,9 +218,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -234,7 +234,7 @@ func(self)
 ```
 
 
- > Sets the encoding.
+ *Sets the encoding.*
 
 
 
@@ -244,13 +244,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L362)]
 
 
- > get help when in unconnected-in state
+ *get help when in unconnected-in state*
 
- > Usage:
+ *Usage:*
   help
 
- > This is an unconnected version of the help command,
- > for simplicity. It shows a pane of info.
+ *This is an unconnected version of the help command,*
+ *for simplicity. It shows a pane of info.*
 
 
 
@@ -262,9 +262,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -278,7 +278,7 @@ func(self)
 ```
 
 
- > Shows help
+ *Shows help*
 
 
 
@@ -288,11 +288,11 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L497)]
 
 
- > Provides MUDINFO output, so that Evennia games can be added to Mudconnector
- > and Mudstats.  Sadly, the MUDINFO specification seems to have dropped off the
- > face of the net, but it is still used by some crawlers.  This implementation
- > was created by looking at the MUDINFO implementation in MUX2, TinyMUSH, Rhost,
- > and PennMUSH.
+ *Provides MUDINFO output, so that Evennia games can be added to Mudconnector*
+ *and Mudstats.  Sadly, the MUDINFO specification seems to have dropped off the*
+ *face of the net, but it is still used by some crawlers.  This implementation*
+ *was created by looking at the MUDINFO implementation in MUX2, TinyMUSH, Rhost,*
+ *and PennMUSH.*
 
 
 
@@ -304,9 +304,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -330,15 +330,15 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L338)]
 
 
- > look when in unlogged-in state
+ *look when in unlogged-in state*
 
- > Usage:
+ *Usage:*
   look
 
- > This is an unconnected version of the look command for simplicity.
+ *This is an unconnected version of the look command for simplicity.*
 
- > This is called by the server and kicks everything in gear.
- > All it does is display the connect screen.
+ *This is called by the server and kicks everything in gear.*
+ *All it does is display the connect screen.*
 
 
 
@@ -350,9 +350,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -366,7 +366,7 @@ func(self)
 ```
 
 
- > Show the connect screen.
+ *Show the connect screen.*
 
 
 
@@ -376,14 +376,14 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L317)]
 
 
- > quit when in unlogged-in state
+ *quit when in unlogged-in state*
 
- > Usage:
+ *Usage:*
   quit
 
- > We maintain a different version of the quit command
- > here for unconnected accounts for the sake of simplicity. The logged in
- > version is a bit more complicated.
+ *We maintain a different version of the quit command*
+ *here for unconnected accounts for the sake of simplicity. The logged in*
+ *version is a bit more complicated.*
 
 
 
@@ -395,9 +395,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -411,7 +411,7 @@ func(self)
 ```
 
 
- > Simply close the connection.
+ *Simply close the connection.*
 
 
 
@@ -421,13 +421,13 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L475)]
 
 
- > Activate screenreader mode.
+ *Activate screenreader mode.*
 
- > Usage:
+ *Usage:*
   screenreader
 
- > Used to flip screenreader mode on and off before logging in (when
- > logged in, use @option screenreader on).
+ *Used to flip screenreader mode on and off before logging in (when*
+ *logged in, use @option screenreader on).*
 
 
 
@@ -439,9 +439,9 @@ __init__(self, **kwargs)
 ```
 
 
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
 
 
 
@@ -455,7 +455,7 @@ func(self)
 ```
 
 
- > Flips screenreader setting.
+ *Flips screenreader setting.*
 
 
 

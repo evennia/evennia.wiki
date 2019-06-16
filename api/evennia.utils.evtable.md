@@ -157,12 +157,12 @@ fill(text, width=78, **kwargs)
 ```
 
 
- > Fill a single paragraph of text, returning a new string.
+ *Fill a single paragraph of text, returning a new string.*
 
- > Reformat the single paragraph in 'text' to fit in lines of no more
- > than 'width' columns, and return a new string containing the entire
- > wrapped paragraph.  As with wrap(), tabs are expanded and other
- > whitespace characters converted to space.
+ *Reformat the single paragraph in 'text' to fit in lines of no more*
+ *than 'width' columns, and return a new string containing the entire*
+ *wrapped paragraph.  As with wrap(), tabs are expanded and other*
+ *whitespace characters converted to space.*
 
 #### Args:
  - **text** (str):  Text to fill.
@@ -181,12 +181,12 @@ wrap(text, width=78, **kwargs)
 ```
 
 
- > Wrap a single paragraph of text, returning a list of wrapped lines.
+ *Wrap a single paragraph of text, returning a list of wrapped lines.*
 
- > Reformat the single paragraph in 'text' so it fits in lines of no
- > more than 'width' columns, and return a list of wrapped lines.  By
- > default, tabs in 'text' are expanded with string.expandtabs(), and
- > all other whitespace characters (including newline) are converted to
+ *Reformat the single paragraph in 'text' so it fits in lines of no*
+ *more than 'width' columns, and return a list of wrapped lines.  By*
+ *default, tabs in 'text' are expanded with string.expandtabs(), and*
+ *all other whitespace characters (including newline) are converted to*
 
 #### Args:
  - **text** (str):  Text to wrap.
@@ -204,9 +204,9 @@ wrapping behaviour.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L148)]
 
 
- > This is a wrapper work class for handling strings with ANSI tags
- > in it.  It overloads the standard library `TextWrapper` class and
- > is used internally in `EvTable` and has no public methods.
+ *This is a wrapper work class for handling strings with ANSI tags*
+ *in it.  It overloads the standard library `TextWrapper` class and*
+ *is used internally in `EvTable` and has no public methods.*
 
 
 
@@ -222,9 +222,9 @@ wrapping behaviour.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L318)]
 
 
- > Holds a single data cell for the table. A cell has a certain width
- > and height and contains one or more lines of data. It can shrink
- > and resize as needed.
+ *Holds a single data cell for the table. A cell has a certain width*
+ *and height and contains one or more lines of data. It can shrink*
+ *and resize as needed.*
 
 
 
@@ -305,7 +305,7 @@ get(self)
 ```
 
 
- > Get data, padded and aligned in the form of a list of lines.
+ *Get data, padded and aligned in the form of a list of lines.*
 
 ### EvCell.get_height
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L705)]
@@ -315,7 +315,7 @@ get_height(self)
 ```
 
 
- > Get natural height of cell, including padding.
+ *Get natural height of cell, including padding.*
 
 #### Returns:
  - **natural_height** (int):  Height of cell.
@@ -328,8 +328,8 @@ get_min_height(self)
 ```
 
 
- > Get the minimum possible height of cell, including at least
- > one line for data.
+ *Get the minimum possible height of cell, including at least*
+ *one line for data.*
 
 #### Returns:
  - **min_height** (int):  The mininum height of cell.
@@ -342,8 +342,8 @@ get_min_width(self)
 ```
 
 
- > Get the minimum possible width of cell, including at least one
- > character-width for data.
+ *Get the minimum possible width of cell, including at least one*
+ *character-width for data.*
 
 #### Returns:
  - **min_width** (int):  The minimum width of cell.
@@ -356,7 +356,7 @@ get_width(self)
 ```
 
 
- > Get natural width of cell, including padding.
+ *Get natural width of cell, including padding.*
 
 #### Returns:
  - **natural_width** (int):  Width of cell.
@@ -369,7 +369,7 @@ reformat(self, **kwargs)
 ```
 
 
- > Reformat the EvCell with new options
+ *Reformat the EvCell with new options*
 
 #### Kwargs:
   The available keyword arguments are the same as for `EvCell.__init__`.
@@ -386,7 +386,7 @@ replace_data(self, data, **kwargs)
 ```
 
 
- > Replace cell data. This causes a full reformat of the cell.
+ *Replace cell data. This causes a full reformat of the cell.*
 
 #### Args:
  - **data** (str):  Cell data.
@@ -403,12 +403,12 @@ The available keyword arguments are the same as for
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L859)]
 
 
- > This class holds a list of Cells to represent a column of a table.
- > It holds operations and settings that affect *all* cells in the
- > column.
+ *This class holds a list of Cells to represent a column of a table.*
+ *It holds operations and settings that affect *all* cells in the*
+ *column.*
 
- > Columns are not intended to be used stand-alone; they should be
- > incorporated into an EvTable (like EvCells)
+ *Columns are not intended to be used stand-alone; they should be*
+ *incorporated into an EvTable (like EvCells)*
 
 
 
@@ -440,10 +440,10 @@ add_rows(self, *args, **kwargs)
 ```
 
 
- > Add new cells to column. They will be inserted as
- > a series of rows. It will inherit the options
- > of the rest of the column's cells (use update to change
- > options).
+ *Add new cells to column. They will be inserted as*
+ *a series of rows. It will inherit the options*
+ *of the rest of the column's cells (use update to change*
+ *options).*
 
 #### Args:
   Texts for the new cells
@@ -463,7 +463,7 @@ reformat(self, **kwargs)
 ```
 
 
- > Change the options for the column.
+ *Change the options for the column.*
 
 #### Kwargs:
   Keywords as per `EvCell.__init__`.
@@ -476,8 +476,8 @@ reformat_cell(self, index, **kwargs)
 ```
 
 
- > reformat cell at given index, keeping column options if
- > necessary.
+ *reformat cell at given index, keeping column options if*
+ *necessary.*
 
 #### Args:
  - **index** (int):  Index location of the cell in the column,
@@ -494,8 +494,8 @@ Keywords as per `EvCell.__init__`.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L982)]
 
 
- > The table class holds a list of EvColumns, each consisting of EvCells so
- > that the result is a 2D matrix.
+ *The table class holds a list of EvColumns, each consisting of EvCells so*
+ *that the result is a 2D matrix.*
 
 
 
@@ -579,11 +579,11 @@ add_column(self, *args, **kwargs)
 ```
 
 
- > Add a column to table. If there are more rows in new column
- > than there are rows in the current table, the table will
- > expand with empty rows in the other columns. If too few, the
- > new column with get new empty rows. All filling rows are added
- > to the end.
+ *Add a column to table. If there are more rows in new column*
+ *than there are rows in the current table, the table will*
+ *expand with empty rows in the other columns. If too few, the*
+ *new column with get new empty rows. All filling rows are added*
+ *to the end.*
 
 #### Args:
  - **args** (`EvColum` or multiple strings):  Either a single EvColumn instance or
@@ -604,8 +604,8 @@ add_header(self, *args, **kwargs)
 ```
 
 
- > Add header to table. This is a number of texts to be put at
- > the top of the table. They will replace an existing header.
+ *Add header to table. This is a number of texts to be put at*
+ *the top of the table. They will replace an existing header.*
 
 #### Args:
  - **args** (str):  These strings will be used as the header texts.
@@ -622,12 +622,12 @@ add_row(self, *args, **kwargs)
 ```
 
 
- > Add a row to table (not a header). If there are more cells in
- > the given row than there are cells in the current table the
- > table will be expanded with empty columns to match. These will
- > be added to the end of the table. In the same way, adding a
- > line with too few cells will lead to the last ones getting
- > padded.
+ *Add a row to table (not a header). If there are more cells in*
+ *the given row than there are cells in the current table the*
+ *table will be expanded with empty columns to match. These will*
+ *be added to the end of the table. In the same way, adding a*
+ *line with too few cells will lead to the last ones getting*
+ *padded.*
 
 #### Args:
  - **args** (str):  Any number of string argumnets to use as the
@@ -647,7 +647,7 @@ get(self)
 ```
 
 
- > Return lines of table as a list.
+ *Return lines of table as a list.*
 
 #### Returns:
  - **table_lines** (list):  The lines of the table, in order.
@@ -660,7 +660,7 @@ reformat(self, **kwargs)
 ```
 
 
- > Force a re-shape of the entire table.
+ *Force a re-shape of the entire table.*
 
 #### Kwargs:
   Table options as per `EvTable.__init__`.
@@ -673,7 +673,7 @@ reformat_column(self, index, **kwargs)
 ```
 
 
- > Sends custom options to a specific column in the table.
+ *Sends custom options to a specific column in the table.*
 
 #### Args:
  - **index** (int):  Which column to reformat. The column index is

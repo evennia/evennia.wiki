@@ -106,9 +106,9 @@ call the handler's `save()` and `restore()` methods when the server reboots.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L89)]
 
 
- > Represents a repeatedly running task that calls
- > hooks repeatedly. Overload `_callback` to change the
- > way it operates.
+ *Represents a repeatedly running task that calls*
+ *hooks repeatedly. Overload `_callback` to change the*
+ *way it operates.*
 
 
 
@@ -120,7 +120,7 @@ __init__(self, interval)
 ```
 
 
- > Set up the ticker
+ *Set up the ticker*
 
 #### Args:
  - **interval** (int):  The stepping interval.
@@ -137,7 +137,7 @@ add(self, store_key, *args, **kwargs)
 ```
 
 
- > Sign up a subscriber to this ticker.
+ *Sign up a subscriber to this ticker.*
 #### Args:
  - **store_key** (str):  Unique storage hash for this ticker subscription.
  - **args** (any, optional):  Arguments to call the hook method with.
@@ -155,7 +155,7 @@ remove(self, store_key)
 ```
 
 
- > Unsubscribe object from this ticker
+ *Unsubscribe object from this ticker*
 
 #### Args:
  - **store_key** (str):  Unique store key.
@@ -168,7 +168,7 @@ stop(self)
 ```
 
 
- > Kill the Task, regardless of subscriptions.
+ *Kill the Task, regardless of subscriptions.*
 
 ### Ticker.validate
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L165)]
@@ -178,8 +178,8 @@ validate(self, start_delay=None)
 ```
 
 
- > Start/stop the task depending on how many subscribers we have
- > using it.
+ *Start/stop the task depending on how many subscribers we have*
+ *using it.*
 
 #### Args:
  - **start_delay** (int):  Time to way before starting.
@@ -192,9 +192,9 @@ validate(self, start_delay=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L293)]
 
 
- > The Tickerhandler maintains a pool of tasks for subscribing
- > objects to various tick rates.  The pool maintains creation
- > instructions and and re-applies them at a server restart.
+ *The Tickerhandler maintains a pool of tasks for subscribing*
+ *objects to various tick rates.  The pool maintains creation*
+ *instructions and and re-applies them at a server restart.*
 
 
 
@@ -206,9 +206,9 @@ __init__(self, save_name="ticker_storage")
 ```
 
 
- > Initialize handler
+ *Initialize handler*
 
- > save_name (str, optional): The name of the ServerConfig
+ *save_name (str, optional): The name of the ServerConfig*
   instance to store the handler state persistently.
 
 
@@ -224,7 +224,7 @@ add(self, interval=60, callback=None, idstring="", persistent=True, *args, \
 ```
 
 
- > Add subscription to tickerhandler
+ *Add subscription to tickerhandler*
 
 #### Args:
  - **interval** (int, optional):  Interval in seconds between calling
@@ -260,7 +260,7 @@ all(self, interval=None)
 ```
 
 
- > Get all subscriptions.
+ *Get all subscriptions.*
 
 #### Args:
  - **interval** (int):  Limit match to tickers with this interval.
@@ -279,7 +279,7 @@ all_display(self)
 ```
 
 
- > Get all tickers on an easily displayable form.
+ *Get all tickers on an easily displayable form.*
 
 #### Returns:
  - **tickers** (dict):  A list of all storekeys
@@ -292,7 +292,7 @@ clear(self, interval=None)
 ```
 
 
- > Stop/remove tickers from handler.
+ *Stop/remove tickers from handler.*
 
 #### Args:
  - **interval** (int):  Only stop tickers with this interval.
@@ -309,8 +309,8 @@ remove(self, interval=60, callback=None, idstring="", persistent=True)
 ```
 
 
- > Remove object from ticker or only remove it from tickers with
- > a given interval.
+ *Remove object from ticker or only remove it from tickers with*
+ *a given interval.*
 
 #### Args:
  - **interval** (int, optional):  Interval of ticker to remove.
@@ -326,9 +326,9 @@ restore(self, server_reload=True)
 ```
 
 
- > Restore ticker_storage from database and re-initialize the
- > handler from storage. This is triggered by the server at
- > restart.
+ *Restore ticker_storage from database and re-initialize the*
+ *handler from storage. This is triggered by the server at*
+ *restart.*
 
 #### Args:
  - **server_reload** (bool, optional):  If this is False, it means
@@ -343,10 +343,10 @@ save(self)
 ```
 
 
- > Save ticker_storage as a serialized string into a temporary
- > ServerConf field. Whereas saving is done on the fly, if called
- > by server when it shuts down, the current timer of each ticker
- > will be saved so it can start over from that point.
+ *Save ticker_storage as a serialized string into a temporary*
+ *ServerConf field. Whereas saving is done on the fly, if called*
+ *by server when it shuts down, the current timer of each ticker*
+ *will be saved so it can start over from that point.*
 
 
 
@@ -356,9 +356,9 @@ save(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L228)]
 
 
- > This maintains a pool of
- > `evennia.scripts.scripts.ExtendedLoopingCall` tasks for calling
- > subscribed objects at given times.
+ *This maintains a pool of*
+ *`evennia.scripts.scripts.ExtendedLoopingCall` tasks for calling*
+ *subscribed objects at given times.*
 
 
 
@@ -370,7 +370,7 @@ __init__(self)
 ```
 
 
- > Initialize the pool.
+ *Initialize the pool.*
 
 
 
@@ -384,7 +384,7 @@ add(self, store_key, *args, **kwargs)
 ```
 
 
- > Add new ticker subscriber.
+ *Add new ticker subscriber.*
 
 #### Args:
  - **store_key** (str):  Unique storage hash.
@@ -398,7 +398,7 @@ remove(self, store_key)
 ```
 
 
- > Remove subscription from pool.
+ *Remove subscription from pool.*
 
 #### Args:
  - **store_key** (str):  Unique storage hash to remove
@@ -411,8 +411,8 @@ stop(self, interval=None)
 ```
 
 
- > Stop all scripts in pool. This is done at server reload since
- > restoring the pool will automatically re-populate the pool.
+ *Stop all scripts in pool. This is done at server reload since*
+ *restoring the pool will automatically re-populate the pool.*
 
 #### Args:
  - **interval** (int, optional):  Only stop tickers with this

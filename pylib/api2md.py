@@ -1,14 +1,7 @@
 """
 Parse a module and output correct Markdown autodocs for github wiki
 
-To use, import this module from an evennia-aware shell.
-With ipython:
-
-cd <initialized game folder>
-evennia shell
-cd <evennia.wiki>/pylib
-import api2md
-api2md.api2md()
+Run simply as `python api2md` from the `pylib` folder.
 
 The updated *.md files will appear in <evennia.wiki>/api/.
 
@@ -16,13 +9,39 @@ The updated *.md files will appear in <evennia.wiki>/api/.
 
 import os
 import re
+import sys
 import textwrap
 import inspect
 from inspect import (getdoc, getargspec, getsourcefile,
                      getsourcelines, getmembers, getclasstree)
 
+from os.path import sep, abspath, dirname, join as pathjoin
 
-_RE_BLOCKSTART = re.compile(r"(Args:|Arg:|Kwargs:|Returns:|Yields:|Kwargs:|Raises:|Notes:|Note:|Examples:|Example:)", re.IGNORECASE)
+# evennia setup --------
+
+OUT_DIR = pathjoin(dirname(dirname(abspath(__file__))), "api")
+EV_ROOT = pathjoin(dirname(dirname(dirname(abspath(__file__)))), "evennia")
+GAME_DIR = pathjoin(dirname(dirname(dirname(abspath(__file__)))), "mygame")
+
+print("Evennia root: {}, Game dir: {}".format(EV_ROOT, GAME_DIR))
+
+sys.path.insert(1, EV_ROOT)
+sys.path.insert(1, GAME_DIR)
+os.chdir(GAME_DIR)
+
+os.environ["DJANGO_SETTINGS_MODULE"] = "server.conf.settings"
+
+import django  # noqa
+django.setup()
+
+
+import evennia  # noqa
+evennia._init()
+
+# ----- end evennia setup
+
+_RE_BLOCKSTART = re.compile(r"(Args:|Arg:|Kwargs:|Returns:|Yields:"
+                            r"|Kwargs:|Raises:|Notes:|Note:|Examples:|Example:)", re.IGNORECASE)
 _RE_ARGSTART = re.compile(r"(\w*?)\s*?\((.*?)\):(.*)", re.IGNORECASE)
 _RE_EXCSTART = re.compile(r"(\w*?):(.*)", re.IGNORECASE)
 
@@ -156,7 +175,7 @@ _FLAT_API = """
 - [evennia.gametime](evennia.utils.gametime) - *server run- and game time ([docs](Coding-Utils#gametime))*
 - [evennia.logger](evennia.utils.logger) - *logging tools*
 - [evennia.ansi](evennia.utils.ansi) - *ansi coloring tools*
-- [evennia.spawn](evennia.utils.spawner#spawn) - *spawn/prototype system ([docs](Spawner))*
+- [evennia.spawn](evennia.prototypes.spawner#spawn) - *spawn/prototype system ([docs](Spawner))*
 - [evennia.lockfuncs](evennia.locks.lockfuncs) - *default lock functions for access control ([docs](Locks))*
 - [evennia.EvMenu](evennia.utils.evmenu#evmenu) - *menu system ([docs](EvMenu))*
 - [evennia.EvTable](evennia.utils.evtable#evtable) - *text table creater*
@@ -192,7 +211,7 @@ from sources. Manual changes will be lost.*
 
 ## The 'flat' API
 
-The [flat API](Evennia API) is a set of shortcuts accessible directly from the `evennia`
+The [flat API](Evennia-API) is a set of shortcuts accessible directly from the `evennia`
 top-level import. They allow easy access to the most commonly used parts of Evennia in one
 flat structure. For a lot more help on usage, see the
 [Developer central](Developer Central) and the [Tutorials](Tutorials).
@@ -407,7 +426,7 @@ def doc2md(func, depth=4):
                 out.append("\n" + line)
         elif line:
             # free text
-            out.append("\n > " + line)
+            out.append("\n *{}*".format(line))
         else:
             # append empty lines without markers
             out.append("\n" + line)
@@ -631,6 +650,7 @@ def package2md(package, dirname, depth=1):
             continue
         tomdfile(module2md(module), filename, dirname)
 
+
 def api2md():
     """
     This is the call function to trigger the generation of the
@@ -638,7 +658,8 @@ def api2md():
     a sane top-level overview page of all packages/modules.
 
     """
-    dirname = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "api")
+    dir_name = OUT_DIR
+    print("dir_name: {}".format(dir_name))
     filename = "evennia"
 
     import evennia
@@ -670,6 +691,7 @@ def api2md():
                 evennia.web.website,
                 webutils,
                 evennia.typeclasses,
+                evennia.prototypes,
                 evennia.contrib,
                 tutorial_examples,
                 tutorial_world,
@@ -678,7 +700,7 @@ def api2md():
     full_api_tree = []
     for package in full_api_packages:
         print " <Package>: ", package
-        package2md(package, dirname, depth=2)
+        package2md(package, dir_name, depth=2)
     # create the tree
     for package in full_api_packages:
         if not package.__name__ in ("evennia.web.webclient", "evennia.utils.idmapper"):
@@ -689,4 +711,8 @@ def api2md():
     # write api top file
 
     string = _API_FRONTPAGE.format(flat_api_tree=_FLAT_API, full_api_tree="\n".join(full_api_tree))
-    tomdfile(string, filename, dirname)
+    tomdfile(string, filename, dir_name)
+
+
+if __name__ == "__main__":
+    api2md()

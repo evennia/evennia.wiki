@@ -102,10 +102,10 @@ import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
 ```
 
 
- > This helper function is used by the cmdsethandler to load a cmdset
- > instance from a python module, given a python_path. It's usually accessed
- > through the cmdsethandler's add() and add_default() methods.
- > path - This is the full path to the cmdset object on python dot-form
+ *This helper function is used by the cmdsethandler to load a cmdset*
+ *instance from a python module, given a python_path. It's usually accessed*
+ *through the cmdsethandler's add() and add_default() methods.*
+ *path - This is the full path to the cmdset object on python dot-form*
 
 #### Args:
  - **path** (str):  The path to the command set to load.
@@ -130,14 +130,14 @@ import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L245)]
 
 
- > The CmdSetHandler is always stored on an object, this object is supplied
- > as an argument.
+ *The CmdSetHandler is always stored on an object, this object is supplied*
+ *as an argument.*
 
- > The 'current' cmdset is the merged set currently active for this object.
- > This is the set the game engine will retrieve when determining which
- > commands are available to the object. The cmdset_stack holds a history of
- > all CmdSets to allow the handler to remove/add cmdsets at will. Doing so
- > will re-calculate the 'current' cmdset.
+ *The 'current' cmdset is the merged set currently active for this object.*
+ *This is the set the game engine will retrieve when determining which*
+ *commands are available to the object. The cmdset_stack holds a history of*
+ *all CmdSets to allow the handler to remove/add cmdsets at will. Doing so*
+ *will re-calculate the 'current' cmdset.*
 
 
 
@@ -149,7 +149,7 @@ __init__(self, obj, init_true=True)
 ```
 
 
- > This method is called whenever an object is recreated.
+ *This method is called whenever an object is recreated.*
 
 #### Args:
  - **obj** (Object):  An reference to the game object this handler
@@ -170,8 +170,8 @@ add(self, cmdset, emit_to_obj=None, permanent=False, \
 ```
 
 
- > Add a cmdset to the handler, on top of the old ones, unless it
- > is set as the default one (it will then end up at the bottom of the stack)
+ *Add a cmdset to the handler, on top of the old ones, unless it*
+ *is set as the default one (it will then end up at the bottom of the stack)*
 
 #### Args:
  - **cmdset** (CmdSet or str):  Can be a cmdset object or the python path
@@ -201,7 +201,7 @@ add_default(self, cmdset, emit_to_obj=None, permanent=True)
 ```
 
 
- > Shortcut for adding a default cmdset.
+ *Shortcut for adding a default cmdset.*
 
 #### Args:
  - **cmdset** (Cmdset):  The Cmdset to add.
@@ -216,7 +216,7 @@ get(self)
 ```
 
 
- > Get all cmdsets.
+ *Get all cmdsets.*
 
 #### Returns:
  - **cmdsets** (list):  All the command sets currently in the handler.
@@ -229,8 +229,8 @@ clear(self)
 ```
 
 
- > Removes all Command Sets from the handler except the default one
- > (use `self.remove_default` to remove that).
+ *Removes all Command Sets from the handler except the default one*
+ *(use `self.remove_default` to remove that).*
 
 ### CmdSetHandler.remove
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L462)]
@@ -240,7 +240,7 @@ remove(self, cmdset=None, default_cmdset=False)
 ```
 
 
- > Remove a cmdset from the  handler.
+ *Remove a cmdset from the  handler.*
 
 #### Args:
  - **cmdset** (CommandSet or str, optional):  This can can be supplied either as a cmdset-key,
@@ -259,7 +259,7 @@ remove_default(self)
 ```
 
 
- > This explicitly deletes only the default cmdset.
+ *This explicitly deletes only the default cmdset.*
 
 ### CmdSetHandler.get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L547)]
@@ -269,7 +269,7 @@ get(self)
 ```
 
 
- > Get all cmdsets.
+ *Get all cmdsets.*
 
 #### Returns:
  - **cmdsets** (list):  All the command sets currently in the handler.
@@ -282,7 +282,7 @@ has(self, cmdset, must_be_default=False)
 ```
 
 
- > checks so the cmdsethandler contains a given cmdset
+ *checks so the cmdsethandler contains a given cmdset*
 
 #### Args:
  - **cmdset** (str or Cmdset):  Cmdset key, pythonpath or
@@ -301,7 +301,7 @@ has(self, cmdset, must_be_default=False)
 ```
 
 
- > checks so the cmdsethandler contains a given cmdset
+ *checks so the cmdsethandler contains a given cmdset*
 
 #### Args:
  - **cmdset** (str or Cmdset):  Cmdset key, pythonpath or
@@ -320,7 +320,7 @@ remove(self, cmdset=None, default_cmdset=False)
 ```
 
 
- > Remove a cmdset from the  handler.
+ *Remove a cmdset from the  handler.*
 
 #### Args:
  - **cmdset** (CommandSet or str, optional):  This can can be supplied either as a cmdset-key,
@@ -339,7 +339,7 @@ remove_default(self)
 ```
 
 
- > This explicitly deletes only the default cmdset.
+ *This explicitly deletes only the default cmdset.*
 
 ### CmdSetHandler.reset
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L607)]
@@ -349,9 +349,9 @@ reset(self)
 ```
 
 
- > Force reload of all cmdsets in handler. This should be called
- > after _CACHED_CMDSETS have been cleared (normally this is
- > handled automatically by @reload).
+ *Force reload of all cmdsets in handler. This should be called*
+ *after _CACHED_CMDSETS have been cleared (normally this is*
+ *handled automatically by @reload).*
 
 ### CmdSetHandler.update
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L347)]
@@ -361,8 +361,8 @@ update(self, init_mode=False)
 ```
 
 
- > Re-adds all sets in the handler to have an updated current
- > set.
+ *Re-adds all sets in the handler to have an updated current*
+ *set.*
 
 #### Args:
  - **init_mode** (bool, optional):  Used automatically right after

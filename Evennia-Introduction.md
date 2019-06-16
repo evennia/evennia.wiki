@@ -44,11 +44,10 @@ Once you installed Evennia yourself it comes with its own tutorial - this shows 
 
 ### Standards/Protocols supported
 
-- Telnet with mud-specific extensions ([MCCP](http://tintin.sourceforge.net/mccp/), [MSSP](http://tintin.sourceforge.net/mssp/), [TTYPE](http://tintin.sourceforge.net/mtts/), [MSDP](http://tintin.sourceforge.net/msdp/), GMCP, MXP links)
-- ANSI, xterm256 colours
+- TCP/websocket HTML5 browser web client, with ajax/comet fallback for older browsers
+- Telnet and Telnet + SSL with mud-specific extensions ([MCCP](http://tintin.sourceforge.net/mccp/), [MSSP](http://tintin.sourceforge.net/mssp/), [TTYPE](http://tintin.sourceforge.net/mtts/), [MSDP](http://tintin.sourceforge.net/msdp/), [GMCP](https://www.ironrealms.com/rapture/manual/files/FeatGMCP-txt.html), [MXP](https://www.zuggsoft.com/zmud/mxp.htm) links)
+- ANSI and xterm256 colours
 - SSH
-- SSL
-- TCP/websocket browser web client, with ajax/comet fallback for older browsers
 - HTTP - Website served by in-built webserver and connected to same database as game.
 - IRC - external IRC channels can be connected to in-game chat channels
 - RSS feeds can be echoed to in-game channels (things like Twitter can easily be added)

@@ -54,7 +54,7 @@
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L179)]
 
 
- > Inline Account Attributes.
+ *Inline Account Attributes.*
 
 
 #### AccountAttributeInline.media
@@ -63,7 +63,7 @@
 
 
 ### AccountAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -84,7 +84,7 @@ __init__(self, parent_model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L188)]
 
 
- > This is the main creation screen for Users/accounts
+ *This is the main creation screen for Users/accounts*
 
 
 #### AccountDBAdmin.media
@@ -97,7 +97,7 @@ __init__(self, parent_model, admin_site)
 
 
 ### AccountDBAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L522)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L523)]
 
 ```python
 __init__(self, model, admin_site)
@@ -128,7 +128,7 @@ save_model(self, request, obj, form, change)
 ```
 
 
- > Custom save actions.
+ *Custom save actions.*
 
 #### Args:
  - **request** (Request):  Incoming request.
@@ -144,12 +144,12 @@ save_model(self, request, obj, form, change)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L18)]
 
 
- > Modify the accountdb class.
+ *Modify the accountdb class.*
 
 
 #### AccountDBChangeForm.errors
  
- > Returns an ErrorDict for the data provided for the form
+ *Returns an ErrorDict for the data provided for the form*
 
 #### AccountDBChangeForm.media
  
@@ -157,7 +157,7 @@ save_model(self, request, obj, form, change)
 
 
 ### AccountDBChangeForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/auth/forms.py#L132)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/auth/forms.py#L132)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -178,7 +178,7 @@ clean_username(self)
 ```
 
 
- > Clean the username and check its existence.
+ *Clean the username and check its existence.*
 
 
 
@@ -188,12 +188,12 @@ clean_username(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L53)]
 
 
- > Create a new AccountDB instance.
+ *Create a new AccountDB instance.*
 
 
 #### AccountDBCreationForm.errors
  
- > Returns an ErrorDict for the data provided for the form
+ *Returns an ErrorDict for the data provided for the form*
 
 #### AccountDBCreationForm.media
  
@@ -201,7 +201,7 @@ clean_username(self)
 
 
 ### AccountDBCreationForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/auth/forms.py#L92)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/auth/forms.py#L92)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -222,7 +222,7 @@ clean_username(self)
 ```
 
 
- > Cleanup username.
+ *Cleanup username.*
 
 
 
@@ -232,12 +232,12 @@ clean_username(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L85)]
 
 
- > Defines how to display Accounts
+ *Defines how to display Accounts*
 
 
 #### AccountForm.errors
  
- > Returns an ErrorDict for the data provided for the form
+ *Returns an ErrorDict for the data provided for the form*
 
 #### AccountForm.media
  
@@ -245,7 +245,7 @@ clean_username(self)
 
 
 ### AccountForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/forms/models.py#L290)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/forms/models.py#L290)]
 
 ```python
 __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
@@ -270,7 +270,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L147)]
 
 
- > Inline creation of Account
+ *Inline creation of Account*
 
 
 #### AccountInline.media
@@ -279,7 +279,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 ### AccountInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -300,7 +300,7 @@ __init__(self, parent_model, admin_site)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L170)]
 
 
- > Inline Account Tags.
+ *Inline Account Tags.*
 
 
 #### AccountTagInline.media
@@ -309,7 +309,7 @@ __init__(self, parent_model, admin_site)
 
 
 ### AccountTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
 
 ```python
 __init__(self, parent_model, admin_site)

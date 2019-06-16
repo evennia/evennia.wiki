@@ -5,7 +5,7 @@ from sources. Manual changes will be lost.*
 
 ## The 'flat' API
 
-The [flat API](Evennia API) is a set of shortcuts accessible directly from the `evennia`
+The [flat API](Evennia-API) is a set of shortcuts accessible directly from the `evennia`
 top-level import. They allow easy access to the most commonly used parts of Evennia in one
 flat structure. For a lot more help on usage, see the
 [Developer central](Developer Central) and the [Tutorials](Tutorials).
@@ -55,7 +55,7 @@ flat structure. For a lot more help on usage, see the
 - [evennia.gametime](evennia.utils.gametime) - *server run- and game time ([docs](Coding-Utils#gametime))*
 - [evennia.logger](evennia.utils.logger) - *logging tools*
 - [evennia.ansi](evennia.utils.ansi) - *ansi coloring tools*
-- [evennia.spawn](evennia.utils.spawner#spawn) - *spawn/prototype system ([docs](Spawner))*
+- [evennia.spawn](evennia.prototypes.spawner#spawn) - *spawn/prototype system ([docs](Spawner))*
 - [evennia.lockfuncs](evennia.locks.lockfuncs) - *default lock functions for access control ([docs](Locks))*
 - [evennia.EvMenu](evennia.utils.evmenu#evmenu) - *menu system ([docs](EvMenu))*
 - [evennia.EvTable](evennia.utils.evtable#evtable) - *text table creater*
@@ -216,7 +216,6 @@ want to look up a specific thing.
   - [evennia.server.models](evennia.server.models)
   - [evennia.server.manager](evennia.server.manager)
   - [evennia.server.inputfuncs](evennia.server.inputfuncs)
-  - [evennia.server.evennia_launcher](evennia.server.evennia_launcher)
   - [evennia.server.admin](evennia.server.admin)
  - [evennia.server.portal](evennia.server.portal)
 - [evennia.server.portal](evennia.server.portal)
@@ -239,6 +238,14 @@ want to look up a specific thing.
   - [evennia.typeclasses.managers](evennia.typeclasses.managers)
   - [evennia.typeclasses.attributes](evennia.typeclasses.attributes)
   - [evennia.typeclasses.admin](evennia.typeclasses.admin)
+ - [evennia.prototypes](evennia.prototypes)
+- [evennia.prototypes](evennia.prototypes)
+  - [evennia.prototypes.spawner](evennia.prototypes.spawner)
+  - [evennia.prototypes.prototypes](evennia.prototypes.prototypes)
+  - [evennia.prototypes.protfuncs](evennia.prototypes.protfuncs)
+  - [evennia.prototypes.menus](evennia.prototypes.menus)
+    - [evennia.prototypes.spawner](evennia.prototypes.spawner)
+    - [evennia.prototypes.prototypes](evennia.prototypes.prototypes)
  - [evennia.contrib](evennia.contrib)
 - [evennia.contrib](evennia.contrib)
   - [evennia.contrib.tutorial_world](evennia.contrib.tutorial_world)

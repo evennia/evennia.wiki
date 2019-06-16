@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 133 entries in the wiki.
+There are 137 entries in the wiki.
 
 - [A voice operated elevator using events](A-voice-operated-elevator-using-events) - Adding-an-elevator-using-the-in-game-Python-system
 - [Accounts](Accounts) - This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.
@@ -45,8 +45,9 @@ There are 133 entries in the wiki.
 - [Contributing](Contributing) - How-to-help-out-in-the-development-of-Evennia.
 - [Coordinates](Coordinates) - A page about Coordinates.
 - [Custom protocols](Custom-Protocols) - Implementing-new-server-protocols-(advanced).
+- [Customize channels](Customize-channels) - A-tutorial-on-customizing-channel-commands.
 - [Debugging](Debugging) - Debugging-code-with-pdb
-- [Default command help](Default-Command-Help) - Auto-generated-listing-of-default-Evennia-commands
+- [Default command help](Default-Command-Help) - A page about Default command help.
 - [Default exit errors](Default-Exit-Errors) - A-tutorial-for-changing-what-error-you-get-when-walking-in-a-non-existing-direction.
 - [Developer central](Developer-Central) - Main-hub-for-all-technical-developer-and-coding-information.
 - [Dialogues in events](Dialogues-in-events) - Adding-dialogues-using-the-in-game-Python-system
@@ -66,7 +67,9 @@ There are 133 entries in the wiki.
 - [Game planning](Game-Planning) - A-list-of-things-to-think-about-before-jumping-into-making-your-first-game.
 - [Gametime tutorial](Gametime-Tutorial) - A-tutorial-on-using-tools-to-handle-game-time.
 - [Getting started](Getting-Started) - Explains-how-to-download,-install-and-start-Evennia-for-the-first-time.
+- [Glossary](Glossary) - Indexed-explanations-of-common-terms
 - [Guest logins](Guest-Logins) - Setting-up-guest-accounts
+- [Haproxy config (optional)](HAProxy-Config-(Optional)) - A page about Haproxy config (optional).
 - [Help system](Help-System) - How-to-use-and-add-help-files-to-the-game.
 - [Help system tutorial](Help-System-Tutorial) - Create-a-page-to-see-your-game-help-online
 - [Home](Home) - Wiki-front-page.
@@ -91,6 +94,7 @@ There are 133 entries in the wiki.
 - [Objects](Objects) - Describes-the-basic-Object-typeclass,-the-base-for-all-in-game-things.
 - [Online setup](Online-Setup) - Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.
 - [Oob](OOB) - A page about Oob.
+- [Parsing command arguments, theory and best practices](Parsing-command-arguments,-theory-and-best-practices) - Parsing-command-arguments-best-practices
 - [Portal and server](Portal-And-Server) - The-two-processes-that-make-up-the-running-Evennia-server-are-described.
 - [Profiling](Profiling) - A page about Profiling.
 - [Python 3](Python-3) - A page about Python 3.
@@ -107,7 +111,7 @@ There are 133 entries in the wiki.
 - [Sessions](Sessions) - Summarizes-the-use-of-Sessions.
 - [Setting up pycharm](Setting-up-PyCharm) - A page about Setting up pycharm.
 - [Soft code](Soft-Code) - Details-Evennia's-position-on-using-Softcode-along-with-some-history.
-- [Spawner](Spawner) - Describing-how-to-create-objects-with-the-spawner.
+- [Spawner and prototypes](Spawner-and-Prototypes) - Describing-how-to-create-objects-with-the-spawner.
 - [Start stop reload](Start-Stop-Reload) - How-to-control-the-Server-and-Portal-process-from-the-terminal-and-inside-the-game.
 - [Static in game map](Static-In-Game-Map) - Tutorial-for-creating-static-map-view
 - [Tags](Tags) - These-are-used-to-quickly-group-and-later-retrieve-game-entities.
@@ -133,7 +137,7 @@ There are 133 entries in the wiki.
 - [Weather tutorial](Weather-Tutorial) - A-tutorial-on-using-tickers-to-make-days-go-by.
 - [Web character generation](Web-Character-Generation) - A-tutorial-for-making-a-web-based-chargen-app-for-your-game.
 - [Web character view tutorial](Web-Character-View-Tutorial) - Create-a-new-web-page-displaying-character-info
-- [Web client   wip](Web-Client---WIP) - A page about Web client   wip.
+- [Web client webclient](Web-Client-Webclient) - A page about Web client webclient.
 - [Web features](Web-Features) - Gets-you-started-on-using-Evennia's-web-integration-abilities.
 - [Web tutorial](Web-Tutorial) - Gives-examples-on-how-to-customize-the-web-interface.
 - [Webclient brainstorm](Webclient-brainstorm) - A page about Webclient brainstorm.

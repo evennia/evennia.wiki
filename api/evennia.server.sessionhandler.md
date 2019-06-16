@@ -68,7 +68,7 @@ delayed_import()
 ```
 
 
- > Helper method for delayed import of all needed entities.
+ *Helper method for delayed import of all needed entities.*
 
 
 
@@ -94,14 +94,14 @@ delayed_import()
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L260)]
 
 
- > This object holds the stack of sessions active in the game at
- > any time.
+ *This object holds the stack of sessions active in the game at*
+ *any time.*
 
- > A session register with the handler in two steps, first by
- > registering itself with the connect() method. This indicates an
- > non-authenticated session. Whenever the session is authenticated
- > the session together with the related account is sent to the login()
- > method.
+ *A session register with the handler in two steps, first by*
+ *registering itself with the connect() method. This indicates an*
+ *non-authenticated session. Whenever the session is authenticated*
+ *the session together with the related account is sent to the login()*
+ *method.*
 
 
 
@@ -113,7 +113,7 @@ __init__(self, *args, **kwargs)
 ```
 
 
- > Init the handler.
+ *Init the handler.*
 
 
 
@@ -127,9 +127,9 @@ account_count(self)
 ```
 
 
- > Get the number of connected accounts (not sessions since a
- > account may have more than one session depending on settings).
- > Only logged-in accounts are counted here.
+ *Get the number of connected accounts (not sessions since a*
+ *account may have more than one session depending on settings).*
+ *Only logged-in accounts are counted here.*
 
 #### Returns:
  - **naccount** (int):  Number of connected accounts
@@ -142,7 +142,7 @@ all_connected_accounts(self)
 ```
 
 
- > Get a unique list of connected and logged-in Accounts.
+ *Get a unique list of connected and logged-in Accounts.*
 
 #### Returns:
  - **accounts** (list):  All conected Accounts (which may be fewer than the
@@ -156,8 +156,8 @@ all_sessions_portal_sync(self)
 ```
 
 
- > This is called by the server when it reboots. It syncs all session data
- > to the portal. Returns a deferred!
+ *This is called by the server when it reboots. It syncs all session data*
+ *to the portal. Returns a deferred!*
 
 ### ServerSessionHandler.announce_all
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L738)]
@@ -167,7 +167,7 @@ announce_all(self, message)
 ```
 
 
- > Send message to all connected sessions
+ *Send message to all connected sessions*
 
 #### Args:
  - **message** (str):  Message to send.
@@ -180,11 +180,11 @@ call_inputfuncs(self, session, **kwargs)
 ```
 
 
- > Split incoming data into its inputfunc counterparts.
- > This should be called by the serversession.data_in
- > as sessionhandler.call_inputfunc(self, **kwargs).
+ *Split incoming data into its inputfunc counterparts.*
+ *This should be called by the serversession.data_in*
+ *as sessionhandler.call_inputfunc(self, **kwargs).*
 
- > We also intercept OOB communication here.
+ *We also intercept OOB communication here.*
 
 #### Args:
  - **sessions** (Session):  Session.
@@ -201,7 +201,7 @@ clean_senddata(self, session, kwargs)
 ```
 
 
- > Clean up data for sending across the AMP wire. Also apply INLINEFUNCS.
+ *Clean up data for sending across the AMP wire. Also apply INLINEFUNCS.*
 
 #### Args:
  - **session** (Session):  The relevant session instance.
@@ -229,11 +229,11 @@ data_in(self, session, **kwargs)
 ```
 
 
- > We let the data take a "detour" to session.data_in
- > so the user can override and see it all in one place.
- > That method is responsible to in turn always call
- > this class' `sessionhandler.call_inputfunc` with the
- > (possibly processed) data.
+ *We let the data take a "detour" to session.data_in*
+ *so the user can override and see it all in one place.*
+ *That method is responsible to in turn always call*
+ *this class' `sessionhandler.call_inputfunc` with the*
+ *(possibly processed) data.*
 
 ### ServerSessionHandler.data_out
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L749)]
@@ -243,7 +243,7 @@ data_out(self, session, **kwargs)
 ```
 
 
- > Sending data Server -> Portal
+ *Sending data Server -> Portal*
 
 #### Args:
  - **session** (Session):  Session to relay to.
@@ -261,8 +261,8 @@ disconnect(self, session, reason="", sync_portal=True)
 ```
 
 
- > Called from server side to remove session and inform portal
- > of this fact.
+ *Called from server side to remove session and inform portal*
+ *of this fact.*
 
 #### Args:
  - **session** (Session):  The Session to disconnect.
@@ -279,7 +279,7 @@ disconnect_all_sessions(self, reason="You have been disconnected.")
 ```
 
 
- > Cleanly disconnect all of the connected sessions.
+ *Cleanly disconnect all of the connected sessions.*
 
 #### Args:
  - **reason** (str, optional):  The reason for the disconnection.
@@ -293,7 +293,7 @@ disconnect_duplicate_sessions(self, curr_session, \
 ```
 
 
- > Disconnects any existing sessions with the same user.
+ *Disconnects any existing sessions with the same user.*
 
 #### args:
  - **curr_session** (Session):  Disconnect all Sessions matching this one.
@@ -307,7 +307,7 @@ get(self, key, default=None)
 ```
 
 
- > Clean out None-sessions automatically.
+ *Clean out None-sessions automatically.*
 
 ### ServerSessionHandler.get_all_sync_data
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L157)]
@@ -317,8 +317,8 @@ get_all_sync_data(self)
 ```
 
 
- > Create a dictionary of sessdata dicts representing all
- > sessions in store.
+ *Create a dictionary of sessdata dicts representing all*
+ *sessions in store.*
 
 #### Returns:
  - **syncdata** (dict):  A dict of sync data.
@@ -331,7 +331,7 @@ get_inputfuncs(self)
 ```
 
 
- > Get all registered inputfuncs (access function)
+ *Get all registered inputfuncs (access function)*
 
 #### Returns:
  - **inputfuncs** (dict):  A dict of {key:inputfunc,...}
@@ -344,7 +344,7 @@ get_sessions(self, include_unloggedin=False)
 ```
 
 
- > Returns the connected session objects.
+ *Returns the connected session objects.*
 
 #### Args:
  - **include_unloggedin** (bool, optional):  Also list Sessions
@@ -361,9 +361,9 @@ login(self, session, account, force=False, testmode=False)
 ```
 
 
- > Log in the previously unloggedin session and the account we by
- > now should know is connected to it. After this point we assume
- > the session to be logged in one way or another.
+ *Log in the previously unloggedin session and the account we by*
+ *now should know is connected to it. After this point we assume*
+ *the session to be logged in one way or another.*
 
 #### Args:
  - **session** (Session):  The Session to authenticate.
@@ -381,8 +381,8 @@ portal_connect(self, portalsessiondata)
 ```
 
 
- > Called by Portal when a new session has connected.
- > Creates a new, unlogged-in game session.
+ *Called by Portal when a new session has connected.*
+ *Creates a new, unlogged-in game session.*
 
 #### Args:
  - **portalsessiondata** (dict):  a dictionary of all property:value
@@ -397,8 +397,8 @@ portal_disconnect(self, session)
 ```
 
 
- > Called from Portal when Portal session closed from the portal
- > side. There is no message to report in this case.
+ *Called from Portal when Portal session closed from the portal*
+ *side. There is no message to report in this case.*
 
 #### Args:
  - **session** (Session):  The Session to disconnect
@@ -411,8 +411,8 @@ portal_disconnect_all(self)
 ```
 
 
- > Called from Portal when Portal is closing down. All
- > Sessions should die. The Portal should not be informed.
+ *Called from Portal when Portal is closing down. All*
+ *Sessions should die. The Portal should not be informed.*
 
 ### ServerSessionHandler.portal_reset_server
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L449)]
@@ -422,7 +422,7 @@ portal_reset_server(self)
 ```
 
 
- > Called by server when reloading. We tell the portal to start a new server instance.
+ *Called by server when reloading. We tell the portal to start a new server instance.*
 
 ### ServerSessionHandler.portal_restart_server
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L442)]
@@ -432,7 +432,7 @@ portal_restart_server(self)
 ```
 
 
- > Called by server when reloading. We tell the portal to start a new server instance.
+ *Called by server when reloading. We tell the portal to start a new server instance.*
 
 ### ServerSessionHandler.portal_session_sync
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L332)]
@@ -442,8 +442,8 @@ portal_session_sync(self, portalsessiondata)
 ```
 
 
- > Called by Portal when it wants to update a single session (e.g.
- > because of all negotiation protocols have finally replied)
+ *Called by Portal when it wants to update a single session (e.g.*
+ *because of all negotiation protocols have finally replied)*
 
 #### Args:
  - **portalsessiondata** (dict):  a dictionary of all property:value
@@ -458,8 +458,8 @@ portal_sessions_sync(self, portalsessionsdata)
 ```
 
 
- > Syncing all session ids of the portal with the ones of the
- > server. This is instantiated by the portal when reconnecting.
+ *Syncing all session ids of the portal with the ones of the*
+ *server. This is instantiated by the portal when reconnecting.*
 
 #### Args:
  - **portalsessionsdata** (dict):  A dictionary
@@ -474,8 +474,8 @@ portal_shutdown(self)
 ```
 
 
- > Called by server when it's time to shut down (the portal will shut us down and then shut
- > itself down)
+ *Called by server when it's time to shut down (the portal will shut us down and then shut*
+ *itself down)*
 
 ### ServerSessionHandler.session_from_account
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L679)]
@@ -485,8 +485,8 @@ session_from_account(self, account, sessid)
 ```
 
 
- > Given an account and a session id, return the actual session
- > object.
+ *Given an account and a session id, return the actual session*
+ *object.*
 
 #### Args:
  - **account** (Account):  The Account to get the Session from.
@@ -503,12 +503,12 @@ session_from_sessid(self, sessid)
 ```
 
 
- > Get session based on sessid, or None if not found
+ *Get session based on sessid, or None if not found*
 
 #### Args:
  - **sessid** (int or list):  Session id(s).
 
- > Return:
+ *Return:*
  - **sessions** (Session or list):  Session(s) found. This
   is a list if input was a list.
 
@@ -520,7 +520,7 @@ session_portal_partial_sync(self, session_data)
 ```
 
 
- > Call to make a partial update of the session, such as only a particular property.
+ *Call to make a partial update of the session, such as only a particular property.*
 
 #### Args:
  - **session_data** (dict):  Store `{sessid: {property:value}, ...}` defining one or
@@ -534,8 +534,8 @@ session_portal_sync(self, session)
 ```
 
 
- > This is called by the server when it wants to sync a single session
- > with the Portal for whatever reason. Returns a deferred!
+ *This is called by the server when it wants to sync a single session*
+ *with the Portal for whatever reason. Returns a deferred!*
 
 ### ServerSessionHandler.sessions_from_account
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L696)]
@@ -545,7 +545,7 @@ sessions_from_account(self, account)
 ```
 
 
- > Given an account, return all matching sessions.
+ *Given an account, return all matching sessions.*
 
 #### Args:
  - **account** (Account):  Account to get sessions from.
@@ -561,12 +561,12 @@ sessions_from_puppet(self, puppet)
 ```
 
 
- > Given a puppeted object, return all controlling sessions.
+ *Given a puppeted object, return all controlling sessions.*
 
 #### Args:
  - **puppet** (Object):  Object puppeted
 
- > Returns.
+ *Returns.*
  - **sessions** (Session or list):  Can be more than one of Object is controlled by
   more than one Session (MULTISESSION_MODE > 1).
 
@@ -578,10 +578,10 @@ sessions_from_csessid(self, csessid)
 ```
 
 
- > Given a cliend identification hash (for session types that offer them) return all sessions with
- > a matching hash.
+ *Given a cliend identification hash (for session types that offer them) return all sessions with*
+ *a matching hash.*
 
- > Args
+ *Args*
  - **csessid** (str):  The session hash
 
 ### ServerSessionHandler.sessions_from_puppet
@@ -592,12 +592,12 @@ sessions_from_puppet(self, puppet)
 ```
 
 
- > Given a puppeted object, return all controlling sessions.
+ *Given a puppeted object, return all controlling sessions.*
 
 #### Args:
  - **puppet** (Object):  Object puppeted
 
- > Returns.
+ *Returns.*
  - **sessions** (Session or list):  Can be more than one of Object is controlled by
   more than one Session (MULTISESSION_MODE > 1).
 
@@ -609,8 +609,8 @@ start_bot_session(self, protocol_path, configdict)
 ```
 
 
- > This method allows the server-side to force the Portal to
- > create a new bot session.
+ *This method allows the server-side to force the Portal to*
+ *create a new bot session.*
 
 #### Args:
  - **protocol_path** (str):  The  full python path to the bot's
@@ -637,8 +637,8 @@ validate_sessions(self)
 ```
 
 
- > Check all currently connected sessions (logged in and not) and
- > see if any are dead or idle.
+ *Check all currently connected sessions (logged in and not) and*
+ *see if any are dead or idle.*
 
 
 
@@ -648,7 +648,7 @@ validate_sessions(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L113)]
 
 
- > This handler holds a stack of sessions.
+ *This handler holds a stack of sessions.*
 
 
 
@@ -664,7 +664,7 @@ clean_senddata(self, session, kwargs)
 ```
 
 
- > Clean up data for sending across the AMP wire. Also apply INLINEFUNCS.
+ *Clean up data for sending across the AMP wire. Also apply INLINEFUNCS.*
 
 #### Args:
  - **session** (Session):  The relevant session instance.
@@ -692,7 +692,7 @@ get(self, key, default=None)
 ```
 
 
- > Clean out None-sessions automatically.
+ *Clean out None-sessions automatically.*
 
 ### SessionHandler.get_all_sync_data
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L157)]
@@ -702,8 +702,8 @@ get_all_sync_data(self)
 ```
 
 
- > Create a dictionary of sessdata dicts representing all
- > sessions in store.
+ *Create a dictionary of sessdata dicts representing all*
+ *sessions in store.*
 
 #### Returns:
  - **syncdata** (dict):  A dict of sync data.
@@ -716,7 +716,7 @@ get_sessions(self, include_unloggedin=False)
 ```
 
 
- > Returns the connected session objects.
+ *Returns the connected session objects.*
 
 #### Args:
  - **include_unloggedin** (bool, optional):  Also list Sessions

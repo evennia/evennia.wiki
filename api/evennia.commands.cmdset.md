@@ -61,17 +61,17 @@ Set theory.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L60)]
 
 
- > This class describes a unique cmdset that understands priorities.
- > CmdSets can be merged and made to perform various set operations
- > on each other.  CmdSets have priorities that affect which of their
- > ingoing commands gets used.
+ *This class describes a unique cmdset that understands priorities.*
+ *CmdSets can be merged and made to perform various set operations*
+ *on each other.  CmdSets have priorities that affect which of their*
+ *ingoing commands gets used.*
 
- > In the examples, cmdset A always have higher priority than cmdset B.
+ *In the examples, cmdset A always have higher priority than cmdset B.*
 
- > key - the name of the cmdset. This can be used on its own for game
- > operations
+ *key - the name of the cmdset. This can be used on its own for game*
+ *operations*
 
- > mergetype (partly from Set theory):
+ *mergetype (partly from Set theory):*
 
   Union -    The two command sets are merged so that as many
   commands as possible of each cmdset ends up in the
@@ -100,41 +100,41 @@ low-priority cmdset.
                ALWAYS included across mergers and only affected
                if same-named system commands replace them.
 
- > priority- All cmdsets are always merged in pairs of two so that
- > the higher set's mergetype is applied to the
- > lower-priority cmdset. Default commands have priority 0,
- > high-priority ones like Exits and Channels have 10 and 9.
- > Priorities can be negative as well to give default
- > commands preference.
+ *priority- All cmdsets are always merged in pairs of two so that*
+ *the higher set's mergetype is applied to the*
+ *lower-priority cmdset. Default commands have priority 0,*
+ *high-priority ones like Exits and Channels have 10 and 9.*
+ *Priorities can be negative as well to give default*
+ *commands preference.*
 
- > duplicates - determines what happens when two sets of equal
- > priority merge. Default has the first of them in the
- > merger (i.e. A above) automatically taking
- > precedence. But if allow_duplicates is true, the
- > result will be a merger with more than one of each
- > name match.  This will usually lead to the account
- > receiving a multiple-match error higher up the road,
- > but can be good for things like cmdsets on non-account
- > objects in a room, to allow the system to warn that
- > more than one 'ball' in the room has the same 'kick'
- > command defined on it, so it may offer a chance to
- > select which ball to kick ...  Allowing duplicates
- > only makes sense for Union and Intersect, the setting
- > is ignored for the other mergetypes.
+ *duplicates - determines what happens when two sets of equal*
+ *priority merge. Default has the first of them in the*
+ *merger (i.e. A above) automatically taking*
+ *precedence. But if allow_duplicates is true, the*
+ *result will be a merger with more than one of each*
+ *name match.  This will usually lead to the account*
+ *receiving a multiple-match error higher up the road,*
+ *but can be good for things like cmdsets on non-account*
+ *objects in a room, to allow the system to warn that*
+ *more than one 'ball' in the room has the same 'kick'*
+ *command defined on it, so it may offer a chance to*
+ *select which ball to kick ...  Allowing duplicates*
+ *only makes sense for Union and Intersect, the setting*
+ *is ignored for the other mergetypes.*
 
- > key_mergetype (dict) - allows the cmdset to define a unique
- > mergetype for particular cmdsets.  Format is
- > {CmdSetkeystring:mergetype}. Priorities still apply.
+ *key_mergetype (dict) - allows the cmdset to define a unique*
+ *mergetype for particular cmdsets.  Format is*
+ *{CmdSetkeystring:mergetype}. Priorities still apply.*
 #### Example: {'Myevilcmdset','Replace'} which would make
- > sure for this set to always use 'Replace' on
- > Myevilcmdset no matter what overall mergetype this set
- > has.
+ *sure for this set to always use 'Replace' on*
+ *Myevilcmdset no matter what overall mergetype this set*
+ *has.*
 
- > no_objs  - don't include any commands from nearby objects
+ *no_objs  - don't include any commands from nearby objects*
 when searching for suitable commands
- > no_exits  - ignore the names of exits when matching against
+ *no_exits  - ignore the names of exits when matching against*
            commands
- > no_channels   - ignore the name of channels when matching against
+ *no_channels   - ignore the name of channels when matching against*
            commands (WARNING- this is dangerous since the
            account can then not even ask staff for help if
            something goes wrong)
@@ -149,7 +149,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```
 
 
- > Creates a new CmdSet instance.
+ *Creates a new CmdSet instance.*
 
 #### Args:
  - **cmdsetobj** (Session, Account, Object, optional):  This is the database object
@@ -171,9 +171,9 @@ add(self, cmd)
 ```
 
 
- > Add a new command or commands to this CmdSetcommand, a list of
- > commands or a cmdset to this cmdset. Note that this is *not*
- > a merge operation (that is handled by the + operator).
+ *Add a new command or commands to this CmdSetcommand, a list of*
+ *commands or a cmdset to this cmdset. Note that this is *not**
+ *a merge operation (that is handled by the + operator).*
 
 #### Args:
  - **cmd** (Command, list, Cmdset):  This allows for adding one or
@@ -199,9 +199,9 @@ at_cmdset_creation(self)
 ```
 
 
- > Hook method - this should be overloaded in the inheriting
- > class, and should take care of populating the cmdset by use of
- > self.add().
+ *Hook method - this should be overloaded in the inheriting*
+ *class, and should take care of populating the cmdset by use of*
+ *self.add().*
 
 ### CmdSet.count
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L537)]
@@ -211,7 +211,7 @@ count(self)
 ```
 
 
- > Number of commands in set.
+ *Number of commands in set.*
 
 #### Returns:
  - **N** (int):  Number of commands in this Cmdset.
@@ -224,8 +224,8 @@ get(self, cmd)
 ```
 
 
- > Get a command from the cmdset. This is mostly useful to
- > check if the command is part of this cmdset or not.
+ *Get a command from the cmdset. This is mostly useful to*
+ *check if the command is part of this cmdset or not.*
 
 #### Args:
  - **cmd** (Command or str):  Either the Command object or its key.
@@ -241,7 +241,7 @@ get_all_cmd_keys_and_aliases(self, caller=None)
 ```
 
 
- > Collects keys/aliases from commands
+ *Collects keys/aliases from commands*
 
 #### Args:
  - **caller** (Object, optional):  If set, this is used to check access permissions
@@ -260,7 +260,7 @@ get_system_cmds(self)
 ```
 
 
- > Get system commands in cmdset
+ *Get system commands in cmdset*
 
 #### Returns:
  - **sys_cmds** (list):  The system commands in the set.
@@ -278,7 +278,7 @@ make_unique(self, caller)
 ```
 
 
- > Remove duplicate command-keys (unsafe)
+ *Remove duplicate command-keys (unsafe)*
 
 #### Args:
  - **caller** (object):  Commands on this object will
@@ -300,7 +300,7 @@ remove(self, cmd)
 ```
 
 
- > Remove a command instance from the cmdset.
+ *Remove a command instance from the cmdset.*
 
 #### Args:
  - **cmd** (Command or str):  Either the Command object to remove

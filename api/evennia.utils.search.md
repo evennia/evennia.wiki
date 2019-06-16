@@ -85,7 +85,7 @@ search_account_tag(key=None, category=None)
 ```
 
 
- > Find account based on tag or category.
+ *Find account based on tag or category.*
 
 #### Args:
  - **key** (str, optional):  The tag key to search for.
@@ -119,7 +119,7 @@ search_channel_tag(key=None, category=None)
 ```
 
 
- > Find channel based on tag or category.
+ *Find channel based on tag or category.*
 
 #### Args:
  - **key** (str, optional):  The tag key to search for.
@@ -153,7 +153,7 @@ search_object_by_tag(key=None, category=None)
 ```
 
 
- > Find object based on tag or category.
+ *Find object based on tag or category.*
 
 #### Args:
  - **key** (str, optional):  The tag key to search for.
@@ -187,7 +187,7 @@ search_script_tag(key=None, category=None)
 ```
 
 
- > Find script based on tag or category.
+ *Find script based on tag or category.*
 
 #### Args:
  - **key** (str, optional):  The tag key to search for.
@@ -209,7 +209,7 @@ search_object_by_tag(key=None, category=None)
 ```
 
 
- > Find object based on tag or category.
+ *Find object based on tag or category.*
 
 #### Args:
  - **key** (str, optional):  The tag key to search for.

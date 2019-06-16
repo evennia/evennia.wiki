@@ -172,11 +172,11 @@ help text is not given, the menu will give a generic error message when using `h
 
 #### options
 
-The `options` describe all the choices available to the user when viewing this node. If `options` is
+The `options` list describe all the choices available to the user when viewing this node. If `options` is
 returned as `None`, it means that this node is an *Exit node* - any text is displayed and then the
 menu immediately exits, running the `exit_cmd` if given.
 
-Otherwise, `options` should be a tuple of dictionaries, one for each option. If only one option is
+Otherwise, `options` should be a list (or tuple) of dictionaries, one for each option. If only one option is
 available, a single dictionary can also be returned. This is how it could look:
 
 
@@ -209,7 +209,7 @@ Defend: Hold back and defend yourself
 
 ```
 
-##### options['key']
+##### option-key 'key'
 
 The option's `key` is what the user should in order to choose that option. If given as a tuple, the
 first string of that tuple will be what is shown on-screen while the rest are aliases for picking
@@ -254,14 +254,14 @@ A `"_default"` option does not show up in the menu, so the above will just be a 
 `"Please enter your name"`. The name they entered will appear as `raw_input` in the next node.
 
 
-#### options['desc']
+#### option-key 'desc'
 
 This simply contains the description as to what happens when selecting the menu option. For
 `"_default"` options or if the `key` is already long or descriptive, it is not strictly needed. But
 usually it's better to keep the `key` short and put more detail in `desc`.
 
 
-#### options['goto']
+#### option-key 'goto'
 
 This is the operational part of the option and fires only when the user chooses said option. Here
 are three ways to write it
@@ -493,7 +493,8 @@ get to pick between numbers.
 
 ### Example: Set caller properties
 
-Here is an example of using the `exec` option:
+Here is an example of passing arguments into the `goto` callable and use that to influence 
+which node it should go to next:
 
 ```python
 
@@ -503,7 +504,7 @@ def _set_attribute(caller, raw_input, **kwargs):
     attrname, value = kwargs.get("attr", (None, None))
     next_node = kwargs.get("next_node")
 
-    caller.attributes(attrname, attrvalue)
+    caller.attributes.add(attrname, attrvalue)
 
     return next_node
 

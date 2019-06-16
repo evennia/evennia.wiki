@@ -129,8 +129,9 @@ class CmdMakeGM(default_cmds.MuxCommand):
       @ungm <account>
 
     """
-    key = "@gm"
-    aliases = "@ungm"
+    # note using the key without @ means both @gm !gm etc will work
+    key = "gm"
+    aliases = "ungm"
     locks = "cmd:perm(Developers)"
     help_category = "RP"
 
@@ -152,7 +153,7 @@ class CmdMakeGM(default_cmds.MuxCommand):
         else:
             account = accountlist[0] 
 
-        if self.cmdstring == "@gm":
+        if self.cmdstring == "gm":
             # turn someone into a GM
             if account.permissions.get("Admins"):
                 caller.msg("Account %s is already a GM." % account)
@@ -381,8 +382,7 @@ class Character(DefaultCharacter):
         """
         Call this to update the sheet after any of the ingoing data
         has changed.
-        """
-        sheet = self.db.charsheet 
+        """        
         data = self.db.chardata
         table = evtable.EvTable("Attr", "Value",
                         table = [
@@ -390,10 +390,10 @@ class Character(DefaultCharacter):
                            [data["str"], data["con"], data["dex"], 
                             data["int"], data["wis"], data["cha"]]],
                            align='r', border="incols")
-        self.db.charsheet = sheet.map(tables={"2": table},
-                                      cells={"1":self.key,
-                                             "3":data["advantages"],
-                                             "4":data["disadvantages"]})
+        self.db.charsheet.map(tables={"2": table},
+                              cells={"1":self.key,
+                                     "3":data["advantages"],
+                                     "4":data["disadvantages"]})
 
 ```
 
@@ -446,8 +446,8 @@ class CmdSheet(MuxCommand):
 
     """
 
-    key = "@sheet"
-    aliases = "@editsheet"
+    key = "sheet"
+    aliases = "editsheet"
     locks = "cmd: perm(Players)"
     help_category = "RP"
 
@@ -510,14 +510,14 @@ class CmdGMsheet(MuxCommand):
       @gmsheet/lock Tom
 
     """
-    key = "@gmsheet"
+    key = "gmsheet"
     locks = "cmd: perm(Admins)"
     help_category = "RP"
 
     def func(self):
         caller = self.caller
         if not self.args:
-            caller.msg("Usage: @gmsheet character [= fieldname value])
+            caller.msg("Usage: @gmsheet character [= fieldname value]")
              
         if self.rhs:
             # rhs (right-hand-side) is set only if a '=' 
