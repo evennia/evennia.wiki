@@ -62,22 +62,47 @@ same time and how it works is given by the ``MULTISESSION_MODE``
 setting:
 
 -  ``MULTISESSION_MODE=0``: One session per account. When connecting
-   with a new session the old one is disconneted. This is the default
-   mode and emulates many classic mud code bases.
--  ``MULTISESSION_MODE=1``: Many sessions per account, input from each
-   session is treated identically. This means that you could use any
-   number of different clients to input something and all would see the
-   same result back.
+   with a new session the old one is disconnected. This is the default
+   mode and emulates many classic mud code bases. In default Evennia,
+   this mode also changes how the ``create account`` Command works - it
+   will automatically create a Character with the *same name* as the
+   Account. When logging in, the login command is also modified to have
+   the player automatically puppet that Character. This makes the
+   distinction between Account and Character minimal from the player’s
+   perspective.
+-  ``MULTISESSION_MODE=1``: Many sessions per account, input/output
+   from/to each session is treated the same. For the player this means
+   they can connect to the game from multiple clients and see the same
+   output in all of them. The result of a command given in one client
+   (that is, through one Session) will be returned to *all* connected
+   Sessions/clients with no distinction. This mode will have the
+   Session(s) auto-create and puppet a Character in the same way as mode
+   0.
 -  ``MULTISESSION_MODE=2``: Many sessions per account, one character per
-   session. This is the multi-playing mode where each session may,
-   through one player account, individually puppet its own
-   object/character without affecting what happens in other sessions.
+   session. In this mode, puppeting an Object/Character will link the
+   puppet back only to the particular Session doing the puppeting. That
+   is, input from that Session will make use of the CmdSet of that
+   Object/Character and outgoing messages (such as the result of a
+   ``look``) will be passed back only to that puppeting Session. If
+   another Session tries to puppet the same Character, the old Session
+   will automatically un-puppet it. From the player’s perspective, this
+   will mean that they can open separate game clients and play a
+   different Character in each using one game account.
+   This mode will *not* auto-create a Character and *not* auto-puppet on
+   login like in modes 0 and 1. Instead it changes how the
+   account-cmdsets’s ``OOCLook`` command works so as to show a simple
+   ‘character select’ menu.
 -  ``MULTISESSION_MODE=3``: Many sessions per account *and* character.
    This is the full multi-puppeting mode, where multiple sessions may
    not only connect to the player account but multiple sessions may also
-   puppet a single character at the same time. It is a multi-session
-   version of mode 1. This allows multiplaying of many characters from
-   any number of clients at once.
+   puppet a single character at the same time. From the user’s
+   perspective it means one can open multiple client windows, some for
+   controlling different Characters and some that share a Character’s
+   input/output like in mode 1. This mode otherwise works the same as
+   mode 2.
+
+    Note that even if multiple Sessions puppet one Character, there is
+    only ever one instance of that Character.
 
 Returning data to the session
 -----------------------------
@@ -89,13 +114,14 @@ especially if greater than 1.
 For example, if you use ``account.msg("hello")`` there is no way for
 evennia to know which session it should send the greeting to. In this
 case it will send it to all sessions. If you want a specific session you
-need to supply its session id (``sessid``) to the ``msg`` call.
+need to supply its session to the ``msg`` call
+(``account.msg("hello", session=mysession)``).
 
 On the other hand, if you call the ``msg()`` message on a puppeted
 object, like ``character.msg("hello")``, the character already knows the
-sessid of the session that controls it - it will cleverly auto-add this
-for you (you can specify a different sessid if you specifically want to
-send stuff to another session).
+session that controls it - it will cleverly auto-add this for you (you
+can specify a different session if you specifically want to send stuff
+to another session).
 
 Finally, there is a wrapper for ``msg()`` on all command classes:
 ``command.msg()``. This will transparently detect which session was
@@ -103,18 +129,18 @@ triggering the command (if any) and redirects to that session (this is
 most often what you want). If you are having trouble redirecting to a
 given session, ``command.msg()`` is often the safest bet.
 
-You can get the ``sessid`` in many ways.
+You can get the ``session`` in two main ways:
 
--  A session stores the sessid in a property ``sessid``.
--  The account’s ``sessions`` property holds all sessions connected to
-   this account.
--  Puppeted objects (normally Characters) have the persistent ``sessid``
-   property of the session puppeting them.
--  Commands store the ``sessid`` pointing back to the session that
-   triggered them (will be ``None`` if no session is involved, like when
-   a mob or script triggers the command).
+-  `Accounts`_ and `Objects`_ (including Characters) have a ``sessions``
+   property. This is a *handler* that tracks all Sessions attached to or
+   puppeting them. Use e.g. ``accounts.sessions.get()`` to get a list of
+   Sessions attached to that entity.
+-  A Command instance has a ``session`` property that always points back
+   to the Session that triggered it (it’s always a single one). It will
+   be ``None`` if no session is involved, like when a mob or script
+   triggers the Command.
 
-Customizing the session object
+Customizing the Session object
 ------------------------------
 
 When would one want to customize the Session object? Consider for
@@ -199,13 +225,26 @@ Sessionhandlers
 ---------------
 
 | Both the Portal and Server each have a *sessionhandler* to manage the
-  connections. These handlers contain all methods for relaying data
-  across the AMP bridge. All types of Sessions hold a reference to their
-  respective Sessionhandler (the property is called ``sessionhandler``)
-  so they can relay data. See
+  connections. These handlers are global entities contain all methods
+  for relaying data across the AMP bridge. All types of Sessions hold a
+  reference to their respective Sessionhandler (the property is called
+  ``sessionhandler``) so they can relay data. See
   `protocols <https://github.com/evennia/evennia/wiki/Custom-Protocols>`__
   for more info
 | on building new protocols.
+
+To get all Sessions in the game (i.e. all currently connected clients),
+you access the server-side Session handler, which you get by
+
+::
+
+    from evennia.server.sessionhandler import SESSION_HANDLER
+
+    Note: The ``SESSION_HANDLER`` singleton has an older alias
+    ``SESSIONS`` that is commonly seen in various places as well.
+
+See the `sessionhandler.py`_ module for details on the capabilities of
+the ``ServerSessionHandler``.
 
 .. _cmdset: command-sets
 .. _Account: Accounts.html
@@ -213,6 +252,9 @@ Sessionhandlers
 .. _Character/Object: Objects.html
 .. _Non-persistent Attribute: Attributes.html
 .. _CmdSetHandler: Command-Sets.html
+.. _Accounts: Accounts.html
+.. _Objects: Objects.html
 .. _original: https://github.com/evennia/evennia/blob/master/evennia/server/session.py
 .. _Portal and the Server: Portal-And-Server.html
 .. _protocols: session-protocols
+.. _sessionhandler.py: https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py

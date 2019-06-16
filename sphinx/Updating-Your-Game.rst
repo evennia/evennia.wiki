@@ -44,6 +44,9 @@ run
 
      evennia migrate
 
+    Hint: If the ``evennia`` command is not found, you most likely need
+    to activate your `virtualenv`_.
+
 Resetting your database
 -----------------------
 
@@ -126,5 +129,6 @@ converting.
 .. _Getting Started guide: Getting-Started.html
 .. _here: https://github.com/evennia/evennia/blob/master/CHANGELOG.md
 .. _mailing list: https://groups.google.com/forum/#!forum/evennia
+.. _virtualenv: Glossary#virtualenv
 .. _step 2: Getting-Started#step-2-setting-up-your-game
 .. _download the SQLite command-line shell program: https://www.sqlite.org/download.html

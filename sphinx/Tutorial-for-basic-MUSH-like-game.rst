@@ -248,7 +248,7 @@ Chargen areas. Edit ``mygame/typeclasses/rooms.py`` next:
 
 Note how new rooms created with this typeclass will always start with
 ``ChargenCmdset`` on themselves. Don’t forget the ``permanent=True``
-keyword or you will loose the cmdset after a server reload. For more
+keyword or you will lose the cmdset after a server reload. For more
 information about `Command Sets`_ and `Commands`_, see the respective
 links.
 

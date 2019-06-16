@@ -46,42 +46,33 @@ Client Grid
 |                          |               | ``127.0.0.1``. |
 |                          |               | `Newline       |
 |                          |               | issue`_.       |
-|                          |               | *Won’t send a  |
+|                          |               | \*Won’t send a |
 |                          |               | single blank   |
 |                          |               | line on Enter  |
 |                          |               | press.         |
-|                          |               | `Mudlet`_ \|   |
-|                          |               | 3.4+ \| No     |
-|                          |               | known issues.  |
-|                          |               | Some older     |
-|                          |               | versions       |
++--------------------------+---------------+----------------+
+| `Mudlet`_                | 3.4+          | No known       |
+|                          |               | issues. Some   |
+|                          |               | older versions |
 |                          |               | showed <> as   |
 |                          |               | html under     |
 |                          |               | MXP.           |
-|                          |               | `SimpleMU`_\ ( |
-|                          |               | Win)           |
-|                          |               | \| full \|     |
-|                          |               | *\ UNTESTED\ * |
-|                          |               | .              |
++--------------------------+---------------+----------------+
+| `SimpleMU`_\ (Win)       | full          | *UNTESTED*.    |
 |                          |               | Discontinued.  |
 |                          |               | NAWS reports   |
 |                          |               | pixel size.    |
-|                          |               | `Atlantis`_\ ( |
-|                          |               | Mac)           |
-|                          |               | \| 0.9.9.4 \|  |
-|                          |               | No known       |
++--------------------------+---------------+----------------+
+| `Atlantis`_\ (Mac)       | 0.9.9.4       | No known       |
 |                          |               | issues.        |
-|                          |               | `GMUD`_ \|     |
-|                          |               | 0.0.1 \| Can’t |
-|                          |               | handle any     |
-|                          |               | telnet         |
++--------------------------+---------------+----------------+
+| `GMUD`_                  | 0.0.1         | Can’t handle   |
+|                          |               | any telnet     |
 |                          |               | handshakes.    |
 |                          |               | Not            |
 |                          |               | recommended.   |
-|                          |               | `BeipMU`_\ (Wi |
-|                          |               | n)             |
-|                          |               | \| 3.0.255 \|  |
-|                          |               | No MXP         |
++--------------------------+---------------+----------------+
+| `BeipMU`_\ (Win)         | 3.0.255       | No MXP         |
 |                          |               | support. Best  |
 |                          |               | to enable “MUD |
 |                          |               | prompt         |
@@ -89,29 +80,22 @@ Client Grid
 |                          |               | disable        |
 |                          |               | “Handle HTML   |
 |                          |               | tags”.         |
-|                          |               | `MudRammer`_\  |
-|                          |               | (IOS)          |
-|                          |               | \| 1.8.7 \|    |
-|                          |               | Bad Telnet     |
++--------------------------+---------------+----------------+
+| `MudRammer`_\ (IOS)      | 1.8.7         | Bad Telnet     |
 |                          |               | Protocol       |
 |                          |               | compliance:    |
 |                          |               | displays       |
 |                          |               | spurious       |
 |                          |               | characters.    |
-|                          |               | `MUDMaster`_\  |
-|                          |               | (IOS)          |
-|                          |               | \| 1.3.1 \|    |
-|                          |               | *\ UNTESTED\*  |
 +--------------------------+---------------+----------------+
-| `BlowTorch`_\ (Andr)     | 1.1.3         | *Telnet NOP    |
+| `MUDMaster`_\ (IOS)      | 1.3.1         | *UNTESTED*     |
++--------------------------+---------------+----------------+
+| `BlowTorch`_\ (Andr)     | 1.1.3         | \*Telnet NOP   |
 |                          |               | displays as    |
 |                          |               | spurious       |
 |                          |               | character.     |
-|                          |               | `Mukluk`_\ (An |
-|                          |               | dr)            |
-|                          |               | \|             |
-|                          |               | 2015.11.20\|   |
-|                          |               | *\ Telnet NOP  |
++--------------------------+---------------+----------------+
+| `Mukluk`_\ (Andr)        | 2015.11.20    | \*Telnet NOP   |
 |                          |               | displays as    |
 |                          |               | spurious       |
 |                          |               | character. Has |

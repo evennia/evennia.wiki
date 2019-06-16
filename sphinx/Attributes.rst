@@ -440,17 +440,18 @@ Retrieving Mutable objects
 | `Immutable`_ objects (strings, numbers, tuples etc) are
 | already disconnected from the database from the onset.
 
-\`\`\`python obj.db.mytup = (1,2,[3,4]) obj.db.mytup[0] = 5 # this fails
-since tuples are immutable
+.. code:: python
 
-this works but will NOT update database since outermost is a tuple obj.db.mytup[2][1] = 5 print
-===============================================================================================
+         obj.db.mytup = (1,2,[3,4])
+         obj.db.mytup[0] = 5 # this fails since tuples are immutable
 
-| obj.db.mytup[2][1] # this still returns 4, not 5 mytup1 = obj.db.mytup
-  # mytup1 is already
-| disconnected from database since outermost # iterable is a tuple, so
-  we can edit the internal list
-| as we want # without affecting the database.
+         # this works but will NOT update database since outermost is a tuple
+         obj.db.mytup[2][1] = 5
+         print obj.db.mytup[2][1] # this still returns 4, not 5
+
+         mytup1 = obj.db.mytup # mytup1 is already disconnected from database since outermost
+                               # iterable is a tuple, so we can edit the internal list as we want
+                               # without affecting the database. 
 
     | Attributes will fetch data fresh from the database whenever you
       read them, so

@@ -7,7 +7,7 @@ will be lost.*
 A-Z
 ---
 
-There are 133 entries in the wiki.
+There are 137 entries in the wiki.
 
 -  `A voice operated elevator using events`_ -
    Adding-an-elevator-using-the-in-game-Python-system
@@ -73,9 +73,9 @@ There are 133 entries in the wiki.
 -  `Contributing`_ - How-to-help-out-in-the-development-of-Evennia.
 -  `Coordinates`_ - A page about Coordinates.
 -  `Custom protocols`_ - Implementing-new-server-protocols-(advanced).
+-  `Customize channels`_ - A-tutorial-on-customizing-channel-commands.
 -  `Debugging`_ - Debugging-code-with-pdb
--  `Default command help`_ -
-   Auto-generated-listing-of-default-Evennia-commands
+-  `Default command help`_ - A page about Default command help.
 -  `Default exit errors`_ -
    A-tutorial-for-changing-what-error-you-get-when-walking-in-a-non-existing-direction.
 -  `Developer central`_ -
@@ -107,7 +107,10 @@ There are 133 entries in the wiki.
 -  `Gametime tutorial`_ - A-tutorial-on-using-tools-to-handle-game-time.
 -  `Getting started`_ -
    Explains-how-to-download,-install-and-start-Evennia-for-the-first-time.
+-  `Glossary`_ - Indexed-explanations-of-common-terms
 -  `Guest logins`_ - Setting-up-guest-accounts
+-  `Haproxy config (optional)`_ - A page about Haproxy config
+   (optional).
 -  `Help system`_ - How-to-use-and-add-help-files-to-the-game.
 -  `Help system tutorial`_ - Create-a-page-to-see-your-game-help-online
 -  `Home`_ - Wiki-front-page.
@@ -147,6 +150,8 @@ There are 133 entries in the wiki.
 -  `Online setup`_ -
    Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.
 -  `Oob`_ - A page about Oob.
+-  `Parsing command arguments, theory and best practices`_ -
+   Parsing-command-arguments-best-practices
 -  `Portal and server`_ -
    The-two-processes-that-make-up-the-running-Evennia-server-are-described.
 -  `Profiling`_ - A page about Profiling.
@@ -171,7 +176,8 @@ There are 133 entries in the wiki.
 -  `Setting up pycharm`_ - A page about Setting up pycharm.
 -  `Soft code`_ -
    Details-Evennia’s-position-on-using-Softcode-along-with-some-history.
--  `Spawner`_ - Describing-how-to-create-objects-with-the-spawner.
+-  `Spawner and prototypes`_ -
+   Describing-how-to-create-objects-with-the-spawner.
 -  `Start stop reload`_ -
    How-to-control-the-Server-and-Portal-process-from-the-terminal-and-inside-the-game.
 -  `Static in game map`_ - Tutorial-for-creating-static-map-view
@@ -207,14 +213,13 @@ There are 133 entries in the wiki.
 -  `Using mux as a standard`_ -
    A-policy-discussion-about-how-why-the-default-commands-look-the-way-they-do.
 -  `Using travis`_ - A page about Using travis.
--  `Version control`_ -
-   A-tutorial-on-using-version-control-for-your-own-sanity-and-safety.
+-  `Version control`_ - A page about Version control.
 -  `Weather tutorial`_ - A-tutorial-on-using-tickers-to-make-days-go-by.
 -  `Web character generation`_ -
    A-tutorial-for-making-a-web-based-chargen-app-for-your-game.
 -  `Web character view tutorial`_ -
    Create-a-new-web-page-displaying-character-info
--  `Web client wip`_ - A page about Web client wip.
+-  `Web client webclient`_ - A page about Web client webclient.
 -  `Web features`_ -
    Gets-you-started-on-using-Evennia’s-web-integration-abilities.
 -  `Web tutorial`_ -
@@ -262,6 +267,7 @@ There are 133 entries in the wiki.
 .. _Contributing: Contributing.html
 .. _Coordinates: Coordinates.html
 .. _Custom protocols: Custom-Protocols.html
+.. _Customize channels: Customize-channels.html
 .. _Debugging: Debugging.html
 .. _Default command help: Default-Command-Help.html
 .. _Default exit errors: Default-Exit-Errors.html
@@ -283,7 +289,9 @@ There are 133 entries in the wiki.
 .. _Game planning: Game-Planning.html
 .. _Gametime tutorial: Gametime-Tutorial.html
 .. _Getting started: Getting-Started.html
+.. _Glossary: Glossary.html
 .. _Guest logins: Guest-Logins.html
+.. _Haproxy config (optional): HAProxy-Config-(Optional)
 .. _Help system: Help-System.html
 .. _Help system tutorial: Help-System-Tutorial.html
 .. _Home: Home.html
@@ -308,6 +316,7 @@ There are 133 entries in the wiki.
 .. _Objects: Objects.html
 .. _Online setup: Online-Setup.html
 .. _Oob: OOB.html
+.. _Parsing command arguments, theory and best practices: Parsing-command-arguments,-theory-and-best-practices.html
 .. _Portal and server: Portal-And-Server.html
 .. _Profiling: Profiling.html
 .. _Python 3: Python-3.html
@@ -324,7 +333,7 @@ There are 133 entries in the wiki.
 .. _Sessions: Sessions.html
 .. _Setting up pycharm: Setting-up-PyCharm.html
 .. _Soft code: Soft-Code.html
-.. _Spawner: Spawner.html
+.. _Spawner and prototypes: Spawner-and-Prototypes.html
 .. _Start stop reload: Start-Stop-Reload.html
 .. _Static in game map: Static-In-Game-Map.html
 .. _Tags: Tags.html
@@ -350,7 +359,7 @@ There are 133 entries in the wiki.
 .. _Weather tutorial: Weather-Tutorial.html
 .. _Web character generation: Web-Character-Generation.html
 .. _Web character view tutorial: Web-Character-View-Tutorial.html
-.. _Web client wip: Web-Client---WIP.html
+.. _Web client webclient: Web-Client-Webclient.html
 .. _Web features: Web-Features.html
 .. _Web tutorial: Web-Tutorial.html
 .. _Webclient brainstorm: Webclient-brainstorm.html

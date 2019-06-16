@@ -57,10 +57,21 @@ could also have used single-quotes ``'...'``, Python accepts both.
 
 The first return line (with ``>>>``) is just ``@py`` echoing what you
 input (we won’t include that in the examples henceforth) and the last
-line just says the ``@py`` command finished. Where is our hello world?
-In Evennia, ``print`` does not print in-game. Instead it prints to the
-console or terminal you ran Evennia from. If you look at that window you
-will find it next to the log time stamp:
+line just says the ``@py`` command finished.
+
+Where is our hello world? In Evennia, ``print`` does not print in-game.
+Instead it prints to the log. Open a terminal (or go back to the
+terminal you started Evennia in), make sure your ``virtualenv`` is
+active and that you are standing in your game directory (the one created
+with ``evennia --init`` during installation). Enter
+
+::
+
+    evennia -l
+
+to start tailing the log in the terminal (use ``Ctrl-C`` if you need to
+exit later). If you look towards the end you will find the print output
+next to the log time stamp:
 
 ::
 
@@ -129,6 +140,9 @@ referred to as a Python *module*. To use this in-game we have to
 
     > @py import world.test
 
+If you make some error (we’ll cover how to handle errors below) you may
+need to run the ``@reload`` command for your changes to take effect.
+
 Think of the period ``.`` as replacing ``/`` (or ``\`` for Windows) in
 your path. The ``.py`` ending of ``test.py`` is never included in this
 “Python-path”, but only files with that ending can be imported this way.
@@ -144,6 +158,19 @@ case, it will immediately print “Hello World” to the console window.
     with ``.pyc``. These are compiled Python binaries that Python
     auto-creates when running code. Just ignore them, you should never
     edit those anyway.
+
+Now try to run this a second time:
+
+.. code:: python
+
+    > @py import world.test
+
+You will *not* see any output in the log this second time or any
+subsequent times! This is not a bug. Rather it is because Python is
+being clever - it stores all imported modules and to be efficient it
+will avoid importing them more than once. So your ``print`` will only
+run the first time. To see it again you need to ``@reload`` first, so
+Python forgets about the module and has to import it again.
 
 We’ll get back to importing code in the second part of this tutorial.
 For now, let’s press on.
@@ -219,24 +246,25 @@ Change your ``mygame/world/test.py`` file to look like this:
 Now that we are moving onto multi-line Python code, there are some
 important things to remember:
 
--  Capitalization matters in Python. So it must be ``def`` and not
-   ``DEF``, ``who`` is not the same as ``Who`` etc.
+-  Capitalization matters in Python. It must be ``def`` and not ``DEF``,
+   ``who`` is not the same as ``Who`` etc.
 -  Indentation matters in Python. The second line must be indented or
    it’s not valid code. You should also use a consistent indentation
    length. We *strongly* recommend that you set up your editor to always
-   indent *4 spaces* (not a single tab-character) when you press the TAB
-   key - it will make your life a lot easier.
+   indent *4 spaces* (**not** a single tab-character) when you press the
+   TAB key - it will make your life a lot easier.
 -  ``def`` is short for “define” and defines a *function* (or a
    *method*, if sitting on an object). This is a `reserved Python
-   keyword`_.
+   keyword`_; try not to use these words anywhere else.
 -  A function name can not have spaces but otherwise we could have
-   called it almost anything. To know what the function does we call it
-   ``hello_world``. Evennia follows `Python’s standard naming style`_
-   with lowercase letters and underscores.
--  ``who`` is what we call the *argument* to our function. We could have
-   named it anything and we could also have multiple arguments separated
-   by commas. What ``who`` is depends on what we pass to this function
-   when we *call* it later (hint: we’ll pass ``me`` to it).
+   called it almost anything. We call it ``hello_world``. Evennia
+   follows `Python’s standard naming style`_ with lowercase letters and
+   underscores. Use this style for now.
+-  ``who`` is what we call the *argument* to our function. Arguments are
+   variables we pass to the function. We could have named it anything
+   and we could also have multiple arguments separated by commas. What
+   ``who`` is depends on what we pass to this function when we *call* it
+   later (hint: we’ll pass ``me`` to it).
 -  The colon (``:``) at the end of the first line indicates that the
    header of the function is complete.
 -  The indentation marks the beginning of the actual operating code of

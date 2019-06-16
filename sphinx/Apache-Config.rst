@@ -201,9 +201,9 @@ Apache HTTP Server Configuration
       SSLProtocol TLSv1.2
       SSLCipherSuite HIGH:!eNULL:!NULL:!aNULL
       
-      # Proxy all websocket traffic to port 4005 in Evennia
-      ProxyPass /ws ws://127.0.0.1:4005/
-      ProxyPassReverse /ws ws://127.0.0.1:4005/
+      # Proxy all websocket traffic to port 4002 in Evennia
+      ProxyPass /ws ws://127.0.0.1:4002/
+      ProxyPassReverse /ws ws://127.0.0.1:4002/
       
       # Proxy all HTTP traffic to port 4001 in Evennia
       ProxyPass / http://127.0.0.1:4001/

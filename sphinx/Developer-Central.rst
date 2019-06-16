@@ -157,7 +157,7 @@ Developer brainstorms and whitepages
 .. _Text Line Editor: EvEditor.html
 .. _Text Tables: https://github.com/evennia/evennia/wiki/evennia.utils.evtable
 .. _Text Form generation: https://github.com/evennia/evennia/wiki/evennia.utils.evform
-.. _Spawner: Spawner.html
+.. _Spawner: Spawner-and-Prototypes.html
 .. _Inlinefuncs: TextTags#inline-functions
 .. _Asynchronous execution: Async-Process.html
 .. _Webclient brainstorm: Webclient-brainstorm.html

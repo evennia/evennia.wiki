@@ -14,7 +14,7 @@ The first thing to consider is the base type of the thing you are
 searching for. Evennia organizes its database into a few main tables:
 `Objects`_, `Accounts`_, `Scripts`_, `Channels`_, `Messages`_ and `Help
 Entries`_. Most of the time you’ll likely spend your time searching for
-Objects and the occational Accounts.
+Objects and the occasional Accounts.
 
 So to find an entity, what can be searched for?
 
@@ -54,7 +54,7 @@ So to find an entity, what can be searched for?
    dbref ``#42`` there could also be an Account or Script with the dbref
    ``#42`` at the same time. In almost all search methods you can
    replace the “key” search criterion with ``"#dbref"`` to search for
-   that id. This can occationally be practical and may be what you are
+   that id. This can occasionally be practical and may be what you are
    used to from other code bases. But it is considered *bad practice* in
    Evennia to rely on hard-coded #dbrefs to do your searches. It makes
    your code tied to the exact layout of the database. It’s also not
@@ -87,8 +87,8 @@ Searching using ``Object.search``
 
 Say you have a `command`_, and you want it to do something to a target.
 You might be wondering how you retrieve that target in code, and that’s
-where Evennia’s search utilies come in. In the most common case, you’ll
-often use the ``search`` method of the ``Object`` or ``Account``
+where Evennia’s search utilities come in. In the most common case,
+you’ll often use the ``search`` method of the ``Object`` or ``Account``
 typeclasses. In a command, the ``.caller`` property will refer back to
 the object using the command (usually a ``Character``, which is a type
 of ``Object``) while ``.args`` will contain Command’s arguments:

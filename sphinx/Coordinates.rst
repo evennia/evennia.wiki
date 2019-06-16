@@ -8,7 +8,9 @@ Coordinates
 | some Python concepts (like properties) and possibly Django concepts
   (like queries), although this
 | tutorial will try to walk you through the process and give enough
-  explanations each time.
+  explanations each time. If you don’t feel very confident with math,
+  don’t hesitate to pause, go to the example section, which shows a tiny
+  map, and try to walk around the code or read the explanation.
 
 | Evennia doesn’t have a coordinate system by default. Rooms and other
   objects are linked by location
@@ -131,9 +133,10 @@ property.
 
 What it does is pretty simple:
 
-#. It gets the tag of category
-   ~“coordx”\ ``.  It's the tag category where we store our X coordinate.    The``\ tags.get\ ``method will return``\ None\`
-   if the tag can’t be found.
+#. It gets the tag of category ``"coordx"``. It’s the tag category where
+   we store our X coordinate.
+   The ``tags.get`` method will return ``None`` if the tag can’t be
+   found.
 #. We convert the value to an integer, if it’s a ``str``. Remember that
    tags can only contain ``str``,
    so we’ll need to convert it.
@@ -191,7 +194,7 @@ Having coordinates is useful for several reasons:
    least.
 #. It can allow to look for specific rooms at given coordinates.
 #. It can be good in order to quickly find the rooms around a location.
-#. It can even be great in pathfinding (finding the shortest path
+#. It can even be great in path-finding (finding the shortest path
    between two rooms).
 
 | So far, our coordinate system can help with 1., but not much else.
@@ -204,7 +207,7 @@ Finding one room
 ~~~~~~~~~~~~~~~~
 
 First, a simple one: how to find a room at a given coordinate? Say, what
-is the room at ``x=0``, ``y=0``, ``z=0``?
+is the room at X=0, Y=0, Z=0?
 
 .. code:: python
 
@@ -244,17 +247,21 @@ is the room at ``x=0``, ``y=0``, ``z=0``?
     Room.get_room_at(5, 2, -3)
 
 Notice that this is a class method: you will call it from ``Room`` (the
-class), not an instance.
+class), not an instance. Though you still can:
+
+::
+
+    @py here.get_room_at(3, 8, 0)
 
 Finding several rooms
 ~~~~~~~~~~~~~~~~~~~~~
 
 | Here’s another useful method that allows us to look for rooms around a
   given coordinate. This is
-| more advanced search and doing some calculation, beware!
+| more advanced search and doing some calculation, beware! Look at the
+  following section if you’re lost.
 
 .. code:: python
-
 
     from math import sqrt
 
@@ -264,7 +271,8 @@ Finding several rooms
 
         @classmethod
         def get_rooms_around(cls, x, y, z, distance):
-            """Return the list of rooms around the given coords.
+            """
+            Return the list of rooms around the given coordinates.
 
             This method returns a list of tuples (distance, room) that
             can easily be browsed.  This list is sorted by distance (the
@@ -283,7 +291,7 @@ Finding several rooms
                 can be at equal distance from the position.
 
             """
-            # Performs a quick search to only get rooms in a kind of rectangle
+            # Performs a quick search to only get rooms in a square
             x_r = list(reversed([str(x - i) for i in range(0, distance + 1)]))
             x_r += [str(x + i) for i in range(1, distance + 1)]
             y_r = list(reversed([str(y - i) for i in range(0, distance + 1)]))
@@ -297,6 +305,7 @@ Finding several rooms
 
             # We now need to filter down this list to find out whether
             # these rooms are really close enough, and at what distance
+            # In short: we change the square to a circle.
             rooms = []
             for room in wide:
                 x2 = int(room.tags.get(category="coordx"))
@@ -316,9 +325,11 @@ This gets more serious.
 #. We have specified coordinates as parameters. We determine a broad
    range using the distance.
    That is, for each coordinate, we create a list of possible matches.
-#. We then search for the rooms within this broader range. It gives us
-   something like a square
+   See the example below.
+#. We then search for the rooms within this broader range. It gives us a
+   square
    around our location. Some rooms are definitely outside the range.
+   Again, see the example below to follow the logic.
 #. We filter down the list and sort it by distance from the specified
    coordinates.
 
@@ -332,10 +343,69 @@ This gets more serious.
   calculation. This method is
 | optimized to be quick and efficient.
 
+An example
+~~~~~~~~~~
+
+An example might help. Consider this very simple map (a textual
+description follows):
+
+::
+
+    4 A B C D
+    3 E F G H
+    2 I J K L
+    1 M N O P
+      1 2 3 4
+
+The X coordinates are given below. The Y coordinates are given on the
+left. This is a simple square with 16 rooms: 4 on each line, 4 lines of
+them. All the rooms are identified by letters in this example: the first
+line at the top has rooms A to D, the second E to H, the third I to L
+and the fourth M to P. The bottom-left room, X=1 and Y=1, is M. The
+upper-right room X=4 and Y=4 is D.
+
+So let’s say we want to find all the neighbors, distance 1, from the
+room J. J is at X=2, Y=2.
+
+So we use:
+
+::
+
+    Room.get_rooms_around(x=2, y=2, z=0, distance=1)
+    # we'll assume a z coordinate of 0 for simplicity
+
+#. First, this method gets all the rooms in a square around J. So it
+   gets E F G, I J K, M N O. If you want, draw the square around these
+   coordinates to see what’s happening.
+#. Next, we browse over this list and check the real distance between J
+   (X=2, Y=2) and the room. The four corners of the square are not in
+   this circle. For instance, the distance between J and M is not 1. If
+   you draw a circle of center J and radius 1, you’ll notice that the
+   four corners of our square (E, G, M and O) are not in this circle. So
+   we remove them.
+#. We sort by distance from J.
+
+So in the end we might obtain something like this:
+
+::
+
+    [
+        (0, J), # yes, J is part of this circle after all, with a distance of 0
+        (1, F),
+        (1, I),
+        (1, K),
+        (1, N),
+    ]
+
+You can try with more examples if you want to see this in action.
+
+To conclude
+~~~~~~~~~~~
+
 | You can definitely use this system to map other objects, not just
   rooms. You can easily remove the
 | \`Z coordinate too, if you simply need X and Y.
 
 .. _tags: Tags.html
 .. _This article on Python properties: https://www.programiz.com/python-programming/property
-.. _Django queries: https://docs.djangoproject.com/en/1.8/topics/db/queries/
+.. _Django queries: https://docs.djangoproject.com/en/1.11/topics/db/queries/

@@ -479,8 +479,8 @@ using the add command:
 You can check the current status of version control with ``git status``.
 This will show if you have any modified, added or otherwise changed
 files. Some files, like database files, logs and temporary PID files are
-usually *not* tracked in version control. These should have a question
-mark in front of them.
+usually *not* tracked in version control. These should either not show
+up or have a question mark in front of them.
 
 Controlling tracking
 ~~~~~~~~~~~~~~~~~~~~
@@ -566,7 +566,7 @@ own remote repository on GitHub.
    see it on github.com.
 
 You can commit your work locally
-(``git commit -all -m "Make a change that ..."``) as many times as you
+(``git commit --all -m "Make a change that ..."``) as many times as you
 want. When you want to push those changes to your online repo, you do
 ``git push``. You can also ``git clone <url_to_online_repo>`` from your
 online repo to somewhere else (like your production server) and
@@ -576,11 +576,10 @@ pushed.
 Note that GitHub’s repos are, by default publicly visible by all.
 Creating a publicly visible online clone might not be what you want for
 all parts of your development process - you may prefer a more private
-venue when sharing your revolutionary work with your team.
-
-GitHub offers private repositories `at a cost`_. Alternatively you could
-host your code on `BitBucket`_, which offers free private repositories
-as long as your development team is `not too big`_.
+venue when sharing your revolutionary work with your team. If that’s the
+case you can change your repository to “Private” in the github settings.
+Then your code will only be visible to those you specifically grant
+access.
 
 Forking Evennia
 ---------------
@@ -738,9 +737,12 @@ repository (which is refered to as “origin” by default); the ``-u`` flag
 makes sure to set this to the default push location. Henceforth you can
 just use ``git push`` from your myfix branch to push your changes
 online. This is a great way to keep your source backed-up and
-accessible. Remember though that unless you have paid for a “private”
-repository at GitHub everyone will be able to browse and download your
-code (same way as you can with Evennia itself).
+accessible. Remember though that by default your repository will be
+public so everyone will be able to browse and download your code (same
+way as you can with Evennia itself). If you want secrecy you can change
+your repository to “Private” in the Github settings. Note though that if
+you do, you might have trouble contributing to Evennia (since we can’t
+see the code you want to share).
 
 *Note: If you hadn’t setup a public key on GitHub or aren’t asked for a
 username/password, you might get an error ``403: Forbidden Access`` at

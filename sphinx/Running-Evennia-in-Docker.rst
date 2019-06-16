@@ -24,7 +24,7 @@ it. Then run:
 
 ::
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia
 
 Having run this (see next section for a description of what’s what), you
 will be at a prompt inside the docker container:
@@ -111,6 +111,26 @@ from Docker Hub into your AWS/Azure/other docker-enabled hosting
 account. The container eliminates the need to install Python, set up a
 virtualenv, or run pip to install dependencies.
 
+Start Evennia and run through docker
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For remote or automated deployment you may want to start Evennia
+immediately as soon as the docker container comes up. If you already
+have a game folder with a database set up you can also start the docker
+container and pass commands directly to it. The command you pass will be
+the main process to run in the container. From your game dir, run for
+example this command:
+
+::
+
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia evennia start -l
+
+This will start Evennia as the foreground process, echoing the log to
+the terminal. Closing the terminal will kill the server. Note that you
+*must* use a foreground command like ``evennia start -l`` or
+``evennia ipstart`` to start the server - otherwise the foreground
+process will finish immediately and the container go down.
+
 Create your own game image
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -122,7 +142,7 @@ text file named ``Dockerfile``. Save the following two lines into it:
 
     FROM evennia/evennia:latest
 
-    ENTRYPOINT evennia -i start
+    ENTRYPOINT evennia start -l
 
 These are instructions for building a new docker image. This one is
 based on the official ``evennia/evennia`` image, but also makes sure to

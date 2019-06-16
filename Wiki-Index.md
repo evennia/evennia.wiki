@@ -133,7 +133,7 @@ There are 137 entries in the wiki.
 - [Updating your game](Updating-Your-Game) - Describes-how-to-update-the-source-from-the-repo-and-how-to-reset-the-database.
 - [Using mux as a standard](Using-MUX-as-a-Standard) - A-policy-discussion-about-how-why-the-default-commands-look-the-way-they-do.
 - [Using travis](Using-Travis) - A page about Using travis.
-- [Version control](Version-Control) - A-tutorial-on-using-version-control-for-your-own-sanity-and-safety.
+- [Version control](Version-Control) - A page about Version control.
 - [Weather tutorial](Weather-Tutorial) - A-tutorial-on-using-tickers-to-make-days-go-by.
 - [Web character generation](Web-Character-Generation) - A-tutorial-for-making-a-web-based-chargen-app-for-your-game.
 - [Web character view tutorial](Web-Character-View-Tutorial) - Create-a-new-web-page-displaying-character-info

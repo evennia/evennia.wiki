@@ -17,6 +17,7 @@ time.
 -  `Running in Docker`_
 -  `Where to Go Next`_
 -  `Troubleshooting`_
+-  `Glossary of terms`_
 
 Quick Start
 -----------
@@ -28,10 +29,10 @@ to the more detailed instructions for your platform.
 #. ``cd`` to some place you want to do your development (like a folder
    ``/home/anna/muddev/`` on Linux or a folder in your personal user
    directory on Windows).
-#. ``virtualenv pyenv``
-#. ``source pyenv/bin/activate`` (Linux, Mac),
-   ``pyenv\Scripts\activate`` (Windows)
 #. ``git clone https://github.com/evennia/evennia.git``
+#. ``virtualenv evenv``
+#. ``source evenv/bin/activate`` (Linux, Mac),
+   ``evenv\Scripts\activate`` (Windows)
 #. ``pip install -e evennia``
 #. ``evennia --init mygame``
 #. ``cd mygame``
@@ -42,7 +43,8 @@ to the more detailed instructions for your platform.
    ``localhost:4000`` (use ``127.0.0.1`` if your OS does not recognize
    ``localhost``).
 
-We also release `Docker images`_ based on ``master`` branch.
+We also release `Docker images`_ based on ``master`` and ``develop``
+branches.
 
 Requirements
 ------------
@@ -54,8 +56,8 @@ install everything in the following sections.
 -  Windows (2000, XP, Vista, Win7, Win8, Win10)
 -  Mac OSX (>=10.5 recommended)
 
--  `Python`_ (v2.7.11+, not supporting v3.x at this time - `our roadmap
-   for py3 is here`_).
+-  `Python`_ (v2.7.11+, not supporting v3.x at this time -
+   `progress-report towards py3 is here`_).
 -  `Pip`_. Python installer, included with Python 2.7.9+ but can also be
    installed separately.
 -  `virtualenv`_ for making isolated Python environments. Installed with
@@ -78,6 +80,9 @@ install everything in the following sections.
    Django. As a backup you can also try the older `PIL`_, on which
    Pillow is based.
 
+   -  Rasbian-Linux users also need to install ‘libjpeg62-turbo-dev’ as
+      missing dependency to build Pillow.
+
 Linux Install
 -------------
 
@@ -96,50 +101,63 @@ install the `dependencies`_:
 You should make sure to *not* be ``root`` after this step, running as
 ``root`` is a security risk. If your Linux distro defaults to Python3
 (check with ``python -V``) you need to install Python2.7+ explicitly
-(Evennia does not support Python3 at this time). Next create a folder
-where you want to do all your Evennia development and start a
-`virtualenv <http://www.pythonforbeginners.com/basics/how-to-use-python-virtualenv/>`__
-inside:
+(Evennia does not support Python3 at this time). Now create a folder
+where you want to do all your Evennia development:
 
 ::
 
     mkdir muddev
     cd muddev
-    # if your linux defaults to python2:
-    virtualenv pyenv
-    # if your linux defaults to python3:
-    virtualenv -p /usr/bin/python2.7 pyenv
 
-Using a virtualenv is good Python practice. A new folder ``pyenv`` will
-appear. This folder will hold a self-contained setup of Python packages
-without interfering with default Python packages on your system or the
-Linux distro lagging behind on Python package versions. Activate the
-virtual environment:
-
-::
-
-    source pyenv/bin/activate
-
-The text ``(pyenv)`` should appear next to your prompt to show the
-virtual environment is active. You need to activate the virtualenv like
-this *every time* you start a new terminal to get access to the Evennia
-install. Next we fetch Evennia itself:
+Next we fetch Evennia itself:
 
 ::
 
     git clone https://github.com/evennia/evennia.git
 
 A new folder ``evennia`` will appear containing the Evennia library.
+This only contains the source code though, it is not *installed* yet. To
+isolate the Evennia install and its dependencies from the rest of the
+system, it is good Python practice to install into a *virtualenv*. If
+you are unsure about what a virtualenv is and why it’s useful, see the
+`Glossary entry on virtualenv`_.
 
-Next, install Evennia into your pyenv:
+::
+
+    # if your linux defaults to python2:
+    virtualenv evenv
+    # if your linux defaults to python3, you must instead point to python2 explicitly:
+    virtualenv -p /usr/bin/python2.7 evenv
+
+A new folder ``evenv`` will appear (we could have called it anything).
+This folder will hold a self-contained setup of Python packages without
+interfering with default Python packages on your system (or the Linux
+distro lagging behind on Python package versions). Activate the
+virtualenv:
+
+::
+
+    source evenv/bin/activate
+
+The text ``(evenv)`` should appear next to your prompt to show that the
+virtual environment is active.
+
+    Remember that you need to activate the virtualenv like this *every
+    time* you start a new terminal to get access to the Python packages
+    (notably the important ``evennia`` program) we are about to install.
+
+Next, install Evennia into your active virtualenv. Make sure you are
+standing at the top of your mud directory tree (so you see the
+``evennia/`` and ``evenv/`` folders) and run
 
 ::
 
     pip install -e evennia
 
-If install failed with any issues, see `Linux Troubleshooting`_.
+For more info about ``pip``, see the `Glossary entry on pip`_. If
+install failed with any issues, see `Linux Troubleshooting`_.
 
-Next we’ll start our new game, here called “mygame”, which will create
+Next we’ll start our new game, here called “mygame”. This will create
 yet another new folder where you will be creating your new game:
 
 ::
@@ -151,7 +169,7 @@ Your final folder structure should look like this:
 ::
 
     ./muddev
-        pyenv/
+        evenv/
         evennia/
         mygame/
 
@@ -162,21 +180,19 @@ You can `configure Evennia`_ extensively, for example to use a
 
     cd mygame
     evennia migrate      # (this creates the database)
-    evennia start        # (make sure to create a superuser when asked. Email is optional.)
+    evennia start        # (create a superuser when asked. Email is optional.)
 
-    | Server logs are found in ``mygame/server/logs/``. To easily view
-      server logs live in the terminal, you
-    | can run ``evennia -l``, or (in the future) start the server with
-      ``evennia start -l``.
+    Note: In many linux distros you may get an error about a missing
+    ``zope.interface`` module here. The solution for this is found in
+    the `Linux Troubleshooting`_ section.
+
+    Server logs are found in ``mygame/server/logs/``. To easily view
+    server logs live in the terminal, use ``evennia -l`` (exit the
+    log-view with Ctrl-C).
 
 Your game should now be running! Open a web browser at
 ``http://localhost:4001`` or point a telnet client to ``localhost:4000``
 and log in with the user you created. Check out `where to go next`_.
-
-    Remember, when you wish to start your game, don’t forget to have
-    your virtualenv active first (run ``source pyenv/bin/activate`` if
-    ``(pyenv)`` is not visible before your terminal prompt). Your game’s
-    files are stored under ``muddev/mygame``, not the evennia folder.
 
 Mac Install
 -----------
@@ -196,48 +212,63 @@ during the installation, please check out `Mac Troubleshooting`_.
 -  If you run into issues with installing ``Twisted`` later you may need
    to install gcc and the python headers.
 
-Next create a folder where you want to do all your Evennia development
-and start a
-`virtualenv <http://www.pythonforbeginners.com/basics/how-to-use-python-virtualenv/>`__
-inside:
+After this point you should not need ``sudo`` or any higher privileges
+to install anything.
+
+Now create a folder where you want to do all your Evennia development:
 
 ::
 
     mkdir muddev
     cd muddev
-    # if your mac defaults to python2:
-    virtualenv pyenv
-    # if your mac defaults to python3:
-    virtualenv -p /path/to/your/python2.7 pyenv
 
-Using a virtualenv is a good Python practice. A new folder ``pyenv``
-will appear. This folder will hold a self-contained setup of Python
-packages without interfering with default Python packages on your
-system. Activate the virtual environment:
-
-::
-
-
-    source pyenv/bin/activate
-
-The text ``(pyenv)`` should appear next to your prompt to show the
-virtual environment is active. You need to activate the virtualenv like
-this *every time* you start a new terminal to get access to the Evennia
-install. Next we fetch Evennia itself:
+Next we fetch Evennia itself:
 
 ::
 
     git clone https://github.com/evennia/evennia.git
 
-This will create a new folder ‘evennia’, with the Evennia source.
-
-Next, install Evennia to your pyenv:
+A new folder ``evennia`` will appear containing the Evennia library.
+This only contains the source code though, it is not *installed* yet. To
+isolate the Evennia install and its dependencies from the rest of the
+system, it is good Python practice to install into a *virtualenv*. If
+you are unsure about what a virtualenv is and why it’s useful, see the
+`Glossary entry on virtualenv`_.
 
 ::
 
+    # if your mac defaults to python2:
+    virtualenv evenv
+    # if your mac defaults to python3 you need to specify the python2 binary explicitly:
+    virtualenv -p /path/to/your/python2.7 evenv
+
+A new folder ``evenv`` will appear (we could have called it anything).
+This folder will hold a self-contained setup of Python packages without
+interfering with default Python packages on your system. Activate the
+virtualenv:
+
+::
+
+    source evenv/bin/activate
+
+The text ``(evenv)`` should appear next to your prompt to show the
+virtual environment is active.
+
+    Remember that you need to activate the virtualenv like this *every
+    time* you start a new terminal to get access to the Python packages
+    (notably the important ``evennia`` program) we are about to install.
+
+Next, install Evennia into your active virtualenv. Make sure you are
+standing at the top of your mud directory tree (so you see the
+``evennia/`` and ``evenv/`` folders) and run
+
+::
+
+    pip install --upgrade pip   # old pip versions may be an issue on mac
     pip install -e evennia
 
-If install failed with any issues, see `Mac Troubleshooting`_.
+For more info about ``pip``, see the `Glossary entry on pip`_. If
+install failed with any issues, see `Mac Troubleshooting`_.
 
 Next we’ll start our new game. We’ll call it “mygame” here. This creates
 a new folder where you will be creating your new game:
@@ -251,7 +282,7 @@ Your final folder structure should look like this:
 ::
 
     ./muddev
-        pyenv/
+        evenv/
         evennia/
         mygame/
 
@@ -262,21 +293,15 @@ You can `configure Evennia`_ extensively, for example to use a
 
     cd mygame
     evennia migrate  # (this creates the database)
-    evennia start    # (make sure to create a superuser when asked. Email is optional.)
+    evennia start    # (create a superuser when asked. Email is optional.)
 
-    | Server logs are found in ``mygame/server/logs/``. To easily view
-      server logs live in the terminal, you
-    | can run ``evennia -l``, or (in the future) start the server with
-      ``evennia start -l``.
+    Server logs are found in ``mygame/server/logs/``. To easily view
+    server logs live in the terminal, use ``evennia -l`` (exit the
+    log-view with Ctrl-C).
 
 Your game should now be running! Open a web browser at
 ``http://localhost:4001`` or point a telnet client to ``localhost:4000``
 and log in with the user you created. Check out `where to go next`_.
-
-    Remember, when you wish to start your game, don’t forget to have
-    your virtualenv active first (run ``source pyenv/bin/activate`` if
-    ``(pyenv)`` is not visible before your terminal prompt). Your game’s
-    files are stored under ``muddev/mygame``, not the evennia folder.
 
 Windows Install
 ---------------
@@ -307,61 +332,77 @@ it.
 -  Finally you should install the `Microsoft Visual C++ compiler for
    Python`_ as well as the `pypiwin32`_ python headers.
 
-First create a new folder for all your Evennia development (let’s call
-it ``muddev``), then go to it in the console and start a
-`virtualenv <http://www.pythonforbeginners.com/basics/how-to-use-python-virtualenv/>`__
-inside:
+You can install Evennia wherever you want. ``cd`` to that location and
+create a new folder for all your Evennia development (let’s call it
+``muddev``).
 
 ::
 
-    cd path\to\muddev
-    # TIP: If cd isn't working you can use pushd instead to force the directory change.
+    mkdir muddev
+    cd muddev
 
-    pip install virtualenv
+    Hint: If ``cd`` isn’t working you can use ``pushd`` instead to force
+    the directory change.
 
-    # if your setup defaults to Python2.x (most likely)
-    virtualenv pyenv
-
-    # if your setup defaults to Python3+
-    virtualenv -p C:\Python27\python.exe pyenv
-
-Using a virtualenv is a standard Python practice. A new folder ``pyenv``
-will appear. This folder will hold a self-contained setup of Python
-packages without interfering with default Python packages on your
-system. Activate the virtual environment by running the script:
-
-::
-
-
-    # If you are using a standard command prompt, you can use the following
-    .\pyenv\scripts\activate
-    # If you are using a PS Shell, Git Bash, or other, you can use the following
-    pyenv/scripts/activate.bat
-
-The text ``(pyenv)`` should appear next to your prompt to show the
-virtual environment is active. You need to activate the virtualenv like
-this *every time* you start a new terminal to get access to the Evennia
-install. Next we fetch Evennia itself:
+Next we fetch Evennia itself:
 
 ::
 
     git clone https://github.com/evennia/evennia.git
 
-This will create a new folder ‘evennia’ containing the Evennia library.
+A new folder ``evennia`` will appear containing the Evennia library.
+This only contains the source code though, it is not *installed* yet. To
+isolate the Evennia install and its dependencies from the rest of the
+system, it is good Python practice to install into a *virtualenv*. If
+you are unsure about what a virtualenv is and why it’s useful, see the
+`Glossary entry on virtualenv`_.
 
-Next, install Evennia to your pyenv:
+::
+
+    pip install virtualenv
+
+    # if your setup defaults to Python2.x (most likely)
+    virtualenv evenv
+
+    # if your setup defaults to Python3, specify path to python2 exe explicitly
+    virtualenv -p C:\Python27\python.exe evenv
+
+A new folder ``evenv`` will appear (we could have called it anything).
+This folder will hold a self-contained setup of Python packages without
+interfering with default Python packages on your system. Activate the
+virtualenv:
+
+::
+
+
+    # If you are using a standard command prompt, you can use the following
+    evenv/scripts/activate.bat
+    # If you are using a PS Shell, Git Bash, or other, you can use the following
+    .\evenv\scripts\activate
+
+The text ``(evenv)`` should appear next to your prompt to show the
+virtual environment is active.
+
+    Remember that you need to activate the virtualenv like this *every
+    time* you start a new console window if you want to get access to
+    the Python packages (notably the important ``evennia`` program) we
+    are about to install.
+
+Next, install Evennia into your active virtualenv. Make sure you are
+standing at the top of your mud directory tree (so you see the
+``evennia`` and ``evenv`` folders when you use the ``dir`` command) and
+run
 
 ::
 
     pip install -e evennia
 
-If everything went well, Evennia is installed. If the install failed
-with any issues, see `Windows Troubleshooting`_. Next we’ll start our
-new game, we’ll call it “mygame” here. This creates a new folder where
-you will be creating your new game:
+For more info about ``pip``, see the `Glossary entry on pip`_. If the
+install failed with any issues, see `Windows Troubleshooting`_. Next
+we’ll start our new game, we’ll call it “mygame” here. This creates a
+new folder where you will be creating your new game:
 
 ::
-
 
     evennia --init mygame
 
@@ -370,7 +411,7 @@ Your final folder structure should look like this:
 ::
 
     path\to\muddev
-        pyenv\
+        evenv\
         evennia\
         mygame\
 
@@ -381,43 +422,45 @@ You can `configure Evennia`_ extensively, for example to use a
 
     cd mygame
     evennia migrate    # (this creates the database)
-    evennia start      # (make sure to create a superuser when asked. Email is optional.)
+    evennia start      # (create a superuser when asked. Email is optional.)
 
-    | Server logs are found in ``mygame/server/logs/``. To easily view
-      server logs live in the terminal, you
-    | can run ``evennia -l``, or (in the future) start the server with
-      ``evennia start -l``.
+    Server logs are found in ``mygame/server/logs/``. To easily view
+    server logs live in the terminal, use ``evennia -l`` (exit the
+    log-view with Ctrl-C).
 
 Your game should now be running! Open a web browser at
 ``http://localhost:4001`` or point a telnet client to ``localhost:4000``
 and log in with the user you created. Check out `where to go next`_.
 
-    Remember, when you wish to start your game, don’t forget to have
-    your virtualenv active first (you need ``(pyenv)`` to appear before
-    your terminal prompt, use e.g. ``.\pyenv\scripts\activate`` as
-    described above). Your game’s files are stored under
-    ``muddev/mygame``, not the ``evennia`` folder.
-
 Where to Go Next
 ----------------
 
-Welcome to Evennia! Your new game is, once you logged in, fully
-functioning but empty. To get started, follow the instructions in the
-``Limbo`` room to create `Evennia’s tutorial world`_ - it’s a small solo
-quest to explore. Only run the instructed ``@batchcommand`` once. You’ll
-get a lot of text scrolling by as the tutorial is built. Once done, the
+Welcome to Evennia! Your new game is fully functioning, but empty. If
+you just logged in, stand in the ``Limbo`` room and run
+
+::
+
+    @batchcommand tutorial_world.build
+
+to build `Evennia’s tutorial world`_ - it’s a small solo quest to
+explore. Only run the instructed ``@batchcommand`` once. You’ll get a
+lot of text scrolling by as the tutorial is built. Once done, the
 ``tutorial`` exit will have appeared out of Limbo - just write
 ``tutorial`` to enter it.
 
 Once you get back to ``Limbo`` from the tutorial (if you get stuck in
 the tutorial quest you can do ``@tel #2`` to jump to Limbo), a good idea
-is to learn how to `start, stop and reload`_ the Evennia server. After
-that, why not experiment with `creating some new items and build some
-new rooms`_ out from Limbo.
+is to learn how to `start, stop and reload`_ the Evennia server. You may
+also want to familiarize yourself with some `commonly used terms in our
+Glossary`_. After that, why not experiment with `creating some new items
+and build some new rooms`_ out from Limbo.
 
 From here on, you could move on to do one of our `introductory
 tutorials`_ or simply dive headlong into Evennia’s comprehensive
-`manual`_.
+`manual`_. While Evennia has no major game systems out of the box, we do
+supply a range of optional *contribs* that you can use or borrow from.
+They range from dice rolling and alternative color schemes to barter and
+combat systems. You can find the `growing list of contribs here`_.
 
 If you have any questions, you can always ask in `the developer chat`_
 ``#evennia`` on ``irc.freenode.net`` or by posting to the `Evennia
@@ -460,7 +503,7 @@ Linux Troubleshooting
    appears to be due to a bug in the zope installer; it fails to install
    an empty ``__init__.py`` file. To fix this, issue the following
    command:
-   ``touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py``.
+   ``touch evenv/local/lib/python2.7/site-packages/zope/__init__.py``.
    That creates the file and things should then work correctly
    henceforth.
 
@@ -480,13 +523,13 @@ Linux Troubleshooting
    missing, despite ``gcc`` itself being installed. `The confirmed
    work-around`_ seems to be to install the ``redhat-rpm-config``
    package with e.g. ``sudo dnf install redhat-rpm-config``.
--  If you close the terminal window that Evennia is running in, when you
-   reload the server Evennia will crash. To avoid this, use a package
-   like screen or tmux.
 
 Mac Troubleshooting
 ~~~~~~~~~~~~~~~~~~~
 
+-  Mac users have reported a critical ``MemoryError`` when trying to
+   start Evennia on Mac with a Python version below ``2.7.12``. If you
+   get this error, update to the latest XCode and Python 2 version.
 -  Some mac users have reported not being able to connect to
    ``localhost`` (i.e. your own computer). If so, try to connect to
    ``127.0.0.1`` instead, which is the same thing. Use port 4000 from
@@ -504,30 +547,32 @@ Windows Troubleshooting
 -  If your MUD client cannot connect to ``localhost:4000``, try the
    equivalent ``127.0.0.1:4000`` instead. Some MUD clients on Windows
    does not appear to understand the alias ``localhost``.
--  If you run ``virtualenv pyenv`` and get a
+-  If you run ``virtualenv evenv`` and get a
    ``'virtualenv' is not recognized as an internal or external command, operable program or batch file.``
-   error, you can ``mkdir pyenv`` then ``python -m virtualenv .`` as a
-   workaround.
--  If you are using an older version of Twisted than 16.x or if you are
-   using an older version of Evennia with the latest version of Twisted
-   you may get an error at startup. The error is due to the Twisted
-   executable changing names on Windows from ``twistd.py`` to
-   ``twistd.exe``. Easiest is to upgrade Evennia with
-   ``pip install --upgrade -e evennia``. If you don’t want that you can
-   instead edit ``evennia\evennia\server\twistd.bat``. This is a file
-   containing a single line of text. Change the single occurrence of
-   ``twistd.py`` to instead read ``twistd.exe``. Save. Evennia should
-   now start correctly.
+   error, you can ``mkdir evenv``, ``cd evenv`` and then
+   ``python -m virtualenv .`` as a workaround.
 -  Some Windows users get an error installing the Twisted ‘wheel’. A
    wheel is a pre-compiled binary package for Python. A common reason
    for this error is that you are using a 32-bit version of Python, but
    Twisted has not yet uploaded the latest 32-bit wheel. Easiest way to
    fix this is to install a slightly older Twisted version. So if, say,
-   version ``16.1`` failed, install ``16.0`` manually with
-   ``pip install twisted==16.0``. Alternatively you could try to get a
+   version ``18.1`` failed, install ``18.0`` manually with
+   ``pip install twisted==18.0``. Alternatively you could try to get a
    64-bit version of Python (uninstall the 32bit one). If so, you must
-   then ``deactivate`` the virtualenv, delete the ``pyenv`` folder and
+   then ``deactivate`` the virtualenv, delete the ``evenv`` folder and
    recreate it anew (it will then use the new Python executable).
+-  If your server won’t start, with no error messages (and no log files
+   at all when starting from scratch), try to start with
+   ``evennia ipstart`` instead. If you then see an error about
+   ``system cannot find the path specified``, it may be that the file
+   ``evennia/evennia/server/twistd.bat`` has the wrong path to the
+   ``twistd`` executable. This file is auto-generated, so try to delete
+   it and then run ``evennia start`` to rebuild it and see if it works.
+   If it still doesn’t work you need to open it in a text editor like
+   Notepad. It’s just one line containing the path to the ``twistd.exe``
+   executable as determined by Evennia. If you installed Twisted in a
+   non-standard location this might be wrong and you should update the
+   line to the real location.
 
 .. _Quick Start: #quick-start
 .. _Requirements: #requirements
@@ -537,9 +582,10 @@ Windows Troubleshooting
 .. _Running in Docker: https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker
 .. _Where to Go Next: #where-to-go-next
 .. _Troubleshooting: #troubleshooting
+.. _Glossary of terms: Glossary.html
 .. _Docker images: https://github.com/evennia/evennia/wiki/Running-Evennia-in-Docker
 .. _Python: http://www.python.org
-.. _our roadmap for py3 is here: https://groups.google.com/forum/#!category-topic/evennia/evennia-news/GbLh1GF-ZaY
+.. _progress-report towards py3 is here: https://groups.google.com/forum/#!category-topic/evennia/evennia-news/v9_axyMtfJw
 .. _Pip: https://pypi.python.org/pypi/pip
 .. _virtualenv: http://pypi.python.org/pypi/virtualenv
 .. _MS Visual C++: http://aka.ms/vcpython27
@@ -555,6 +601,8 @@ Windows Troubleshooting
 .. _Linux Troubleshooting: #linux-troubleshooting
 .. _Linux install video: https://youtu.be/tjiS2Bx5xb0
 .. _dependencies: #requirements
+.. _Glossary entry on virtualenv: Glossary#virtualenv
+.. _Glossary entry on pip: Glossary#pip
 .. _configure Evennia: Server-Conf#settings-file
 .. _different database: Choosing-An-SQL-Server.html
 .. _where to go next: #where-to-go-next
@@ -568,9 +616,11 @@ Windows Troubleshooting
 .. _Microsoft Visual C++ compiler for Python: http:aka.ms/vcpython27
 .. _Evennia’s tutorial world: Tutorial-World-Introduction.html
 .. _start, stop and reload: Start-Stop-Reload.html
+.. _commonly used terms in our Glossary: Glossary.html
 .. _creating some new items and build some new rooms: https://github.com/evennia/evennia/wiki/Building-Quickstart
 .. _introductory tutorials: Tutorials.html
 .. _manual: https://github.com/evennia/evennia/wiki
+.. _growing list of contribs here: https://github.com/evennia/evennia/blob/master/evennia/contrib/README.md
 .. _the developer chat: http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb
 .. _Evennia forums: https://groups.google.com/forum/#%21forum/evennia
 .. _Discord Server: https://discord.gg/NecFePw

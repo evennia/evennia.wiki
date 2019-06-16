@@ -996,8 +996,8 @@ So far, I’ve added the following optional modules in evennia/contrib:
    Supports undo/redo, search/replace, regex-searches, buffer
    formatting, indenting etc. It comes with its own help system. (Makes
    minute use of the ``MenuSystem`` module to show a y/n question if
-   quitting without having saved). Includes a basic command '@edit\ ’
-   for activating the editor.
+   quitting without having saved). Includes a basic command ‘@edit’ for
+   activating the editor.
 -  Talking\_NPC - An example of a simple NPC object with which you can
    strike a menu-driven conversation. Uses the ``MenuSystem`` to allow
    conversation options. The npc object defines a command ‘talk’ for

@@ -166,4 +166,4 @@ Request: https://github.com/evennia/evennia/pulls
 .. _Code style guidelines: https://github.com/evennia/evennia/blob/master/CODING_STYLE.md
 .. _documentation style guide: https://github.com/evennia/evennia/blob/master/CODING_STYLE.md#doc-strings
 .. _license as Evennia: Licensing.html
-.. _unit tests: Unit-Tests
+.. _unit tests: Unit-Testing.html

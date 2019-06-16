@@ -101,13 +101,17 @@ arguments to ``evennia.create_script``.
 -  ``desc`` - an optional description of the script’s function. Seen in
    script listings.
 -  ``interval`` - how often the script should run. If ``interval == 0``
-   (default), it runs forever, without any repeating (it will not accept
-   a negative value).
+   (default), this script has no timing component, will not repeat and
+   will exist forever. This is useful for Scripts used for storage or
+   acting as bases for various non-time depedentent game systems.
 -  ``start_delay`` - (bool), if we should wait ``interval`` seconds
    before firing for the first time or not.
 -  ``repeats`` - How many times we should repeat, assuming
    ``interval > 0``. If repeats is set to ``<= 0``, the script will
-   repeat indefinitely.
+   repeat indefinitely. Note that *each* firing of the script (including
+   the first one) counts towards this value. So a ``Script`` with
+   ``start_delay=False`` and ``repeats=1`` will start, immediately fire
+   and shut down right away.
 -  ``persistent``- if this script should survive a server *reset* or
    server *shutdown*. (You don’t need to set this for it to survive a
    normal reload - the script will be paused and seamlessly restart

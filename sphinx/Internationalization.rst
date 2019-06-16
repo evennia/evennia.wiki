@@ -63,16 +63,27 @@ right place. From here you run:
 
 ::
 
-     evennia makemessages -l <language-code>
+     evennia makemessages <language-code>
 
 where ``<language-code>`` is the `two-letter locale code`_ for the
 language you want, like ‘sv’ for Swedish or ‘es’ for Spanish. After a
-moment it will tell you the language has been processed. If you started
-a new language a new folder for that language will have emerged in the
-``locale/`` folder. Otherwise the system will just have updated the
-existing translation with eventual new strings found in the server.
-Running this command will not overwrite any existing strings so you can
-run it as much as you want.
+moment it will tell you the language has been processed. For instance:
+
+::
+
+     evennia makemessages sv
+
+If you started a new language a new folder for that language will have
+emerged in the ``locale/`` folder. Otherwise the system will just have
+updated the existing translation with eventual new strings found in the
+server. Running this command will not overwrite any existing strings so
+you can run it as much as you want.
+
+    Note: in Django, the ``makemessages`` command prefixes the locale
+    name by the ``-l`` option (``... makemessages -l sv`` for instance).
+    This syntax is not allowed in Evennia, due to the fact that ``-l``
+    is the option to tail log files. Hence, ``makemessages`` doesn’t use
+    the ``-l`` flag.
 
 Next head to ``locale/<language-code>/LC_MESSAGES`` and edit the
 ``**.po`` file you find there. You can edit this with a normal text

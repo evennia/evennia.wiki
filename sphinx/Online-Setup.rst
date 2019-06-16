@@ -21,7 +21,7 @@ to your computer only).
 
 -  ``4000``, telnet, for traditional mud clients
 -  ``4001``, HTTP for the website)
--  ``4005``, websocket, for the web client
+-  ``4002``, websocket, for the web client
 
 Evennia will by default accept incoming connections on all interfaces
 (``0.0.0.0``) so in principle anyone knowing the ports to use and has
@@ -90,11 +90,11 @@ assume that our server address is ``203.0.113.0``.
 
     SERVERNAME = "MyGame"
 
-    # open to the internet: 4000, 4001, 4005
-    # closed to the internet (internal use): 4002, 4006
+    # open to the internet: 4000, 4001, 4002
+    # closed to the internet (internal use): 4005, 4006
     TELNET_PORTS = [4000]
-    WEBSOCKET_CLIENT_PORT = 4005
-    WEBSERVER_PORTS = [(4001, 4002)]
+    WEBSOCKET_CLIENT_PORT = 4002
+    WEBSERVER_PORTS = [(4001, 4005)]
     AMP_PORT = 4006
 
     # Optional - security measures limiting interface access
@@ -150,7 +150,7 @@ Web server
     # port should be open to the world! 
     # set outgoing port to 80 if you want to run Evennia
     # as the only web server on your machine (if available).
-    WEBSERVER_PORTS = [(4001, 4002)]
+    WEBSERVER_PORTS = [(4001, 4005)]
     # Optional for security. Change this to the IP your 
     # server can be reached at (normally the same 
     # as TELNET_INTERFACES)
@@ -165,7 +165,7 @@ Web server
   can use. If you don’t want users to have to specify the port when they
   connect, you should set this to ``80`` - this however only works if
   you are not running any other web server on the machine.
-| The *internal* port (``4002`` by default) is used internally by
+| The *internal* port (``4005`` by default) is used internally by
   Evennia to communicate between the Server and the Portal. It should
   not be available to the outside world. You usually only need to change
   the outgoing port unless the default internal port is clashing with
@@ -186,7 +186,7 @@ Web client
     # Required. Change to a free port for the websocket client to reach
     # the server on. This will be automatically appended 
     # to WEBSOCKET_CLIENT_URL by the web client.  
-    WEBSOCKET_CLIENT_PORT = 4005
+    WEBSOCKET_CLIENT_PORT = 4002
 
 The websocket-based web client needs to be able to call back to the
 server, and these settings must be changed for it to find where to look.
@@ -199,16 +199,16 @@ Other ports
 
 .. code:: python
 
-    # Required. But you should only change this if there is a clash
+    # Optional public facing. Only allows SSL connections (off by default).
+    SSL_PORTS = [4003]
+    SSL_INTERFACES = ['0.0.0.0']
+    # Optional public facing. Only if you allow SSH connections (off by default).
+    SSH_PORTS = [4004]
+    SSH_INTERFACES = ['0.0.0.0'] 
+    # Required private. You should only change this if there is a clash
     # with other services on your host. Should NOT be open to the 
     # outside world. 
     AMP_PORT = 4006
-    # Optional, only if you allow SSH connections (off by default).
-    SSH_PORTS = [4004]
-    SSH_INTERFACES = ['0.0.0.0'] 
-    # Optional, only allow SSL connections (off by default).
-    SSL_PORTS = [4003]
-    SSL_INTERFACES = ['0.0.0.0']
 
 The ``AMP_PORT`` is required to work, since this is the internal port
 linking Evennia’s `Server and Portal`_ components together. The other
@@ -258,6 +258,61 @@ to add three lines to ``mygame/server/conf/server_services_plugins.py``:
 
 Once that’s in place, just restart your game. See the `EGI client
 documentation`_ for more info.
+
+SSL
+---
+
+SSL can be very useful for web clients. It will protect the credentials
+and gameplay of your users over a web client if they are in a public
+place, and your websocket can also be switched to WSS for the same
+benefit. SSL certificates used to cost money on a yearly basis, but
+there is now a program that issues them for free with assisted setup to
+make the entire process less painful.
+
+Options that may be useful in combination with an SSL proxy:
+
+::
+
+    # See above for the section on Lockdown Mode.
+    # Useful for a proxy on the public interface connecting to Evennia on localhost.
+    LOCKDOWN_MODE = True
+
+    # Have clients communicate via wss after connecting with https to port 4001.
+    # Without this, you may get DOMException errors when the browser tries
+    # to create an insecure websocket from a secure webpage.
+    WEBSOCKET_CLIENT_URL = "wss://fqdn:4002"
+
+Let’s Encrypt
+~~~~~~~~~~~~~
+
+`Let’s Encrypt`_ is a certificate authority offering free certificates
+to secure a website with HTTPS. To get started issuing a certificate for
+your web server using Let’s Encrypt, see these links:
+
+-  `Let’s Encrypt - Getting Started`_
+-  The `CertBot Client`_ is a program for automatically obtaining a
+   certificate, use it and maintain it with your website.
+
+Also, on Freenode visit the #letsencrypt channel for assistance from the
+community. For an additional resource, Let’s Encrypt has a very active
+`community forum`_.
+
+`A blog where someone sets up Let’s Encrypt`_
+
+The only process missing from all of the above documentation is how to
+pass verification. This is how Let’s Encrypt verifies that you have
+control over your domain (not necessarily ownership, it’s Domain
+Validation (DV)). This can be done either with configuring a certain
+path on your web server or through a TXT record in your DNS. Which one
+you will want to do is a personal preference, but can also be based on
+your hosting choice. In a controlled/cPanel environment, you will most
+likely have to use DNS verification.
+
+Relevant SSL Proxy Setup Information
+------------------------------------
+
+-  `Apache webserver configuration`_ (optional)
+-  `HAProxy Config`_
 
 Hosting locally or remotely?
 ----------------------------
@@ -427,36 +482,96 @@ offer “value” hosting, and occasionally for technical suggestions.
 There are all sorts of services available. Below are some international
 suggestions offered by Evennia users:
 
-| Hosting name \| Type \| Lowest price \| Comments
-| ——————-\|:————–:\|:——-:\|—————-
-| `silvren.com`_ \| Shell account \| Free for MU\* \| Private hobby
-  provider so don’t assume backups or expect immediate support. To ask
-  for an account, connect with a MUD client to iweb.localecho.net, port
-  4201 and ask for “Jarin”.
-| `Digital Ocean`_ \| VPS \| $5/month \| Please consider using the
-  referral link https://m.do.co/c/8f64fec2670c. You will get a $10
-  credit - and once you have paid $25 we will get that as a referral
-  bonus to help Evennia development.
-| `Amazon Web services`_ \| Cloud \| ~$5/month / on-demand \| Free Tier
-  first 12 months. Regions available around the globe.
-| `Amazon Lightsail`_ \| Cloud \| $5/month \| Free first month. AWS’s
-  new “fixed cost” offering.
-| `Genesis MUD hosting`_ \| Shell account \| $8/month \| Dedicated MUD
-  host with very limited memory offerings. As for 2017, runs a 13 years
-  old Python version (2.4) so you’d need to either convince them to
-  update or compile yourself. Note that Evennia needs *at least* the
-  “Deluxe” package (50MB RAM) and probably *a lot* higher for a
-  production game. This host is *not* recommended for Evennia.
-| `Host1Plus`_ \| VPS & Cloud \| $4/month \| $4-$8/month depending on
-  length of sign-up period.
-| `Scaleway`_ \| Cloud \| €3/month / on-demand \| EU based (Paris,
-  Amsterdam). Smallest option provides 2GB RAM.
-| `Prgmr`_ \| VPS \| $5/month \| 1 month free with a year prepay. You
-  likely want some experience with servers with this option as they
-  don’t have a lot of support.
-| `Linode`_ \| Cloud \| $5/month / on-demand \| Multiple regions.
-  Smallest option provides 1GB RAM
-| *Please help us expand this list.*
++----------------------+-------------------+------------+-------------------+
+| Hosting name         | Type              | Lowest     | Comments          |
+|                      |                   | price      |                   |
++======================+===================+============+===================+
+| `silvren.com`_       | Shell account     | Free for   | Private hobby     |
+|                      |                   | MU\*       | provider so don’t |
+|                      |                   |            | assume backups or |
+|                      |                   |            | expect immediate  |
+|                      |                   |            | support. To ask   |
+|                      |                   |            | for an account,   |
+|                      |                   |            | connect with a    |
+|                      |                   |            | MUD client to     |
+|                      |                   |            | iweb.localecho.ne |
+|                      |                   |            | t,                |
+|                      |                   |            | port 4201 and ask |
+|                      |                   |            | for “Jarin”.      |
++----------------------+-------------------+------------+-------------------+
+| `Digital Ocean`_     | VPS               | $5/month   | You can get a     |
+|                      |                   |            | $100 credit for   |
+|                      |                   |            | three months if   |
+|                      |                   |            | you use the       |
+|                      |                   |            | referral link     |
+|                      |                   |            | https://m.do.co/c |
+|                      |                   |            | /8f64fec2670c     |
+|                      |                   |            | - if you do, once |
+|                      |                   |            | you’ve had it     |
+|                      |                   |            | long enough to    |
+|                      |                   |            | have paid $25 we  |
+|                      |                   |            | will get that as  |
+|                      |                   |            | a referral bonus  |
+|                      |                   |            | to help Evennia   |
+|                      |                   |            | development.      |
++----------------------+-------------------+------------+-------------------+
+| `Amazon Web          | Cloud             | ~$5/month  | Free Tier first   |
+| services`_           |                   | /          | 12 months.        |
+|                      |                   | on-demand  | Regions available |
+|                      |                   |            | around the globe. |
++----------------------+-------------------+------------+-------------------+
+| `Amazon Lightsail`_  | Cloud             | $5/month   | Free first month. |
+|                      |                   |            | AWS’s new “fixed  |
+|                      |                   |            | cost” offering.   |
++----------------------+-------------------+------------+-------------------+
+| `Genesis MUD         | Shell account     | $8/month   | Dedicated MUD     |
+| hosting`_            |                   |            | host with very    |
+|                      |                   |            | limited memory    |
+|                      |                   |            | offerings. As for |
+|                      |                   |            | 2017, runs a 13   |
+|                      |                   |            | years old Python  |
+|                      |                   |            | version (2.4) so  |
+|                      |                   |            | you’d need to     |
+|                      |                   |            | either convince   |
+|                      |                   |            | them to update or |
+|                      |                   |            | compile yourself. |
+|                      |                   |            | Note that Evennia |
+|                      |                   |            | needs *at least*  |
+|                      |                   |            | the “Deluxe”      |
+|                      |                   |            | package (50MB     |
+|                      |                   |            | RAM) and probably |
+|                      |                   |            | *a lot* higher    |
+|                      |                   |            | for a production  |
+|                      |                   |            | game. This host   |
+|                      |                   |            | is *not*          |
+|                      |                   |            | recommended for   |
+|                      |                   |            | Evennia.          |
++----------------------+-------------------+------------+-------------------+
+| `Host1Plus`_         | VPS & Cloud       | $4/month   | $4-$8/month       |
+|                      |                   |            | depending on      |
+|                      |                   |            | length of sign-up |
+|                      |                   |            | period.           |
++----------------------+-------------------+------------+-------------------+
+| `Scaleway`_          | Cloud             | €3/month / | EU based (Paris,  |
+|                      |                   | on-demand  | Amsterdam).       |
+|                      |                   |            | Smallest option   |
+|                      |                   |            | provides 2GB RAM. |
++----------------------+-------------------+------------+-------------------+
+| `Prgmr`_             | VPS               | $5/month   | 1 month free with |
+|                      |                   |            | a year prepay.    |
+|                      |                   |            | You likely want   |
+|                      |                   |            | some experience   |
+|                      |                   |            | with servers with |
+|                      |                   |            | this option as    |
+|                      |                   |            | they don’t have a |
+|                      |                   |            | lot of support.   |
++----------------------+-------------------+------------+-------------------+
+| `Linode`_            | Cloud             | $5/month / | Multiple regions. |
+|                      |                   | on-demand  | Smallest option   |
+|                      |                   |            | provides 1GB RAM  |
++----------------------+-------------------+------------+-------------------+
+
+*Please help us expand this list.*
 
 Cloud9
 ------
@@ -474,60 +589,18 @@ to the 1 year AWS “free tier” may find it provides sufficient resources
 to operate a Cloud9 development environment without charge.
 https://aws.amazon.com/cloud9/
 
-SSL
----
-
-SSL can be very useful for web clients. It will protect the credentials
-and gameplay of your users over a web client if they are in a public
-place, and your websocket can also be switched to WSS for the same
-benefit. SSL certificates used to cost money on a yearly basis, but
-there is now a program that issues them for free with assisted setup to
-make the entire process less painful.
-
-Options that may be useful in combination with an SSL proxy:
-
-::
-
-    # See above for the section on Lockdown Mode.
-    # Useful for a proxy on the public interface connecting to Evennia on localhost.
-    LOCKDOWN_MODE = True
-
-    # Have clients communicate via wss after connecting with https to port 4001.
-    # Without this, you may get DOMException errors when the browser tries
-    # to create an insecure websocket from a secure webpage.
-    WEBSOCKET_CLIENT_URL = "wss://fqdn:4005"
-
-Let’s Encrypt
-~~~~~~~~~~~~~
-
-`Let’s Encrypt`_ is a certificate authority offering free certificates
-to secure a website with HTTPS. To get started issuing a certificate for
-your web server using Let’s Encrypt, see these links:
-
--  `Let’s Encrypt - Getting Started`_
--  The `CertBot Client`_ is a program for automatically obtaining a
-   certificate, use it and maintain it with your website.
-
-Also, on Freenode visit the #letsencrypt channel for assistance from the
-community. For an additional resource, Let’s Encrypt has a very active
-`community forum`_.
-
-`A blog where someone sets up Let’s Encrypt`_
-
-The only process missing from all of the above documentation is how to
-pass verification. This is how Let’s Encrypt verifies that you have
-control over your domain (not necessarily ownership, it’s Domain
-Validation (DV)). This can be done either with configuring a certain
-path on your web server or through a TXT record in your DNS. Which one
-you will want to do is a personal preference, but can also be based on
-your hosting choice. In a controlled/cPanel environment, you will most
-likely have to use DNS verification.
-
 .. _Google for “my ip”: https://www.google.se/search?q=my+ip
 .. _settings file: https://github.com/evennia/evennia/wiki/Server-Conf#settings-file
 .. _Server and Portal: Portal-and-Server
 .. _Evennia Game Index: http://games.evennia.com/
 .. _EGI client documentation: https://github.com/evennia/evennia/tree/master/evennia/contrib/egi_client
+.. _Let’s Encrypt: letsencrypt.org
+.. _Let’s Encrypt - Getting Started: https://letsencrypt.org/getting-started/
+.. _CertBot Client: https://certbot.eff.org/
+.. _community forum: https://community.letsencrypt.org/
+.. _A blog where someone sets up Let’s Encrypt: https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04
+.. _Apache webserver configuration: Apache-Config.html
+.. _HAProxy Config: HAProxy-Config-(Optional)
 .. _The first section: #connecting-from-the-outside
 .. _FreeDNS: http://freedns.afraid.org/
 .. _inadyn: http://www.inatech.eu/inadyn/
@@ -548,8 +621,3 @@ likely have to use DNS verification.
 .. _Prgmr: https://prgmr.com/
 .. _Linode: https://www.linode.com/
 .. _Cloud9: https://c9.io/
-.. _Let’s Encrypt: letsencrypt.org
-.. _Let’s Encrypt - Getting Started: https://letsencrypt.org/getting-started/
-.. _CertBot Client: https://certbot.eff.org/
-.. _community forum: https://community.letsencrypt.org/
-.. _A blog where someone sets up Let’s Encrypt: https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04

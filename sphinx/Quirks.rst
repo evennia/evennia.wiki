@@ -111,12 +111,12 @@ Known upstream bugs
    server not starting with an error that ``zope.interface`` is not
    found even though ``pip list`` shows it’s installed. The reason is a
    missing empty ``__init__.py`` file at the root of the zope package.
-   If the virtualenv is named “pyenv” as suggested in the `Getting
+   If the virtualenv is named “evenv” as suggested in the `Getting
    Started`_ instructions, use the following command to fix it:
 
    .. code:: shell
 
-       touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py
+       touch evenv/local/lib/python2.7/site-packages/zope/__init__.py
 
    This will create the missing file and things should henceforth work
    correctly.

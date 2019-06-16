@@ -79,22 +79,22 @@ install separate from the system versions.
 
 ::
 
-    $ virtualenv pyenv
+    $ virtualenv evenv
 
-| This will create a new folder, called ``pyenv``, containing the new
+| This will create a new folder, called ``evenv``, containing the new
   python executable.
 | Next, let’s activate our new virtualenv. Every time you want to work
   on Evennia, you need to run the following command:
 
 ::
 
-    $ source pyenv/bin/activate
+    $ source evenv/bin/activate
 
 Your prompt will change to look like this:
 
 ::
 
-    (pyenv) $
+    (evenv) $
 
 Installing Evennia
 ~~~~~~~~~~~~~~~~~~
@@ -105,14 +105,14 @@ Installing Evennia
 
 ::
 
-    (pyenv) $ cd ~/projects/mud_dev
+    (evenv) $ cd ~/projects/mud_dev
 
 Next, we’ll download Evennia’s source and install it.
 
 ::
 
-    (pyenv) $ git clone https://github.com/evennia/evennia.git
-    (pyenv) $ pip install -e evennia
+    (evenv) $ git clone https://github.com/evennia/evennia.git
+    (evenv) $ pip install -e evennia
 
 This step will possibly take quite a while - we are downloading Evennia
 and are then installing it, building all of the requirements for Evennia
@@ -130,17 +130,17 @@ To start a new game:
 
 ::
 
-    (pyenv) $ evennia --init mygame
-    (pyenv) $ ls
-    evennia mygame pyenv
+    (evenv) $ evennia --init mygame
+    (evenv) $ ls
+    evennia mygame evenv
 
 To start the game for the first time:
 
 ::
 
-    (pyenv) $ cd mygame
-    (pyenv) $ evennia migrate
-    (pyenv) $ evennia start
+    (evenv) $ cd mygame
+    (evenv) $ evennia migrate
+    (evenv) $ evennia start
 
 Your game should now be running! Open a web browser at
 http://localhost:4001 or point a telnet client to localhost:4000 and log
@@ -155,9 +155,9 @@ directory. You can then run evennia start as normal.
 
 ::
 
-    $ cd ~/projects/mud_dev && source pyenv/bin/activate
-    (pyenv) $ cd mygame
-    (pyenv) $ evennia start
+    $ cd ~/projects/mud_dev && source evenv/bin/activate
+    (evenv) $ cd mygame
+    (evenv) $ evennia start
 
 You may wish to look at the `Linux Instructions`_ for more.
 
@@ -185,7 +185,7 @@ Some steps to try anyway:
    ``pkg install clang -y``
 -  Make sure you’re in the right directory. ``cd ~/projects/mud_dev/``
 -  Make sure you’ve sourced your virtualenv. After running the command
-   above, type ``source pyenv/bin/activate``
+   above, type ``source evenv/bin/activate``
 
 .. _Termux: https://play.google.com/store/apps/details?id=com.termux&hl=en
 .. _Troubleshooting: #troubleshooting

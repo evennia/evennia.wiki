@@ -112,13 +112,12 @@ Default content
 Standards/Protocols supported
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  Telnet with mud-specific extensions (`MCCP`_, `MSSP`_, `TTYPE`_,
-   `MSDP`_, GMCP, MXP links)
--  ANSI, xterm256 colours
+-  TCP/websocket HTML5 browser web client, with ajax/comet fallback for
+   older browsers
+-  Telnet and Telnet + SSL with mud-specific extensions (`MCCP`_,
+   `MSSP`_, `TTYPE`_, `MSDP`_, `GMCP`_, `MXP`_ links)
+-  ANSI and xterm256 colours
 -  SSH
--  SSL
--  TCP/websocket browser web client, with ajax/comet fallback for older
-   browsers
 -  HTTP - Website served by in-built webserver and connected to same
    database as game.
 -  IRC - external IRC channels can be connected to in-game chat channels
@@ -229,6 +228,8 @@ Some more hints:
 .. _MSSP: http://tintin.sourceforge.net/mssp/
 .. _TTYPE: http://tintin.sourceforge.net/mtts/
 .. _MSDP: http://tintin.sourceforge.net/msdp/
+.. _GMCP: https://www.ironrealms.com/rapture/manual/files/FeatGMCP-txt.html
+.. _MXP: https://www.zuggsoft.com/zmud/mxp.htm
 .. _Developer Central: Developer-Central.html
 .. _quick start instructions: Getting-Started.html
 .. _viewable online: https://github.com/evennia/evennia

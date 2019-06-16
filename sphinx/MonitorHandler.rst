@@ -41,7 +41,8 @@ Here’s how to add a new monitor:
    ``callback(fieldname=fieldname, obj=obj, **kwargs)`` when the field
    updates.
 -  ``idstring`` (str) - this is used to separate multiple monitors on
-   the same object and fieldname.
+   the same object and fieldname. This is required in order to properly
+   identify and remove the monitor later. It’s also used for saving it.
 -  ``persistent`` (bool) - if True, the monitor will survive a server
    reboot.
 
@@ -51,13 +52,9 @@ Example:
 
     from evennia import MONITOR_HANDLER as monitorhandler
 
-    def _monitor_callback(**kwargs):    
+    def _monitor_callback(fieldname="", obj=None, **kwargs):    
         # reporting callback that works both
         # for db-fields and Attributes
-
-        fieldname = kwargs["fieldname"]
-        obj = kwargs["obj"]
-
         if fieldname.startswith("db_"):
             new_value = getattr(obj, fieldname)
         else: # an attribute    
@@ -70,16 +67,19 @@ Example:
 
     # monitor Attribute (assume we have obj from before)
     monitorhandler.add(obj, "desc", _monitor_callback)  
+
     # monitor same db-field with two different callbacks (must separate by id_string)
     monitorhandler.add(obj, "db_key", _monitor_callback, id_string="foo")  
     monitorhandler.add(obj, "db_key", _some_other_monitor_callback, id_string="bar")
 
-A monitor is uniquely identified by the combination of its object, the
-name of the field/attribute to monitor and an eventual ``idstring``. The
-``idstring`` will be the empty string most of the time.
+A monitor is uniquely identified by the combination of the *object
+instance* it is monitoring, the *name* of the field/attribute to monitor
+on that object and its ``idstring`` (``obj`` + ``fieldname`` +
+``idstring``). The ``idstring`` will be the empty string unless given
+explicitly.
 
-So to un-monitor you need to supply these so the system can uniquely
-find the monitor:
+So to “un-monitor” the above you need to supply enough information for
+the system to uniquely find the monitor to remove:
 
 ::
 

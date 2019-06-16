@@ -69,9 +69,28 @@ name of this object.
 A *class* is like a “factory” or blueprint. From a class you then create
 individual *instances*. So if class is\ ``Dog``, an instance of ``Dog``
 might be ``fido``. Our in-game persona is of a class ``Character``. The
-superuser ``christine`` is an *instance* of the ``Character`` class.
-This is an important concept in *object oriented programming*. You are
-wise to `familiarize yourself with it`_ a little.
+superuser ``christine`` is an *instance* of the ``Character`` class (an
+instance is also often referred to as an *object*). This is an important
+concept in *object oriented programming*. You are wise to `familiarize
+yourself with it`_ a little.
+
+    In other terms:
+
+    -  class: A description of a thing, all the methods (code) and data
+       (information)
+    -  object: A thing, defined as an *instance* of a class.
+
+    So in “Fido is a dog”, “Fido” is an object–a unique thing–and “dog”
+    is a class. Coders would also say, “Fido > is an instance of Dog”.
+    There can be other dogs too, such as Butch and Fifi. They, too,
+    would be instances of Dog.
+
+    As another example: “Christine is a Character”, or “Christine is an
+    instance of typeclasses.characters.Character”. To start, all
+    characters will be instances of typeclass.characters.Character.
+
+    You’ll be writing your own class soon! The important thing to know
+    here is how classes and objects relate.
 
 The string ``'typeclasses.characters.Character'`` we got from the
 ``type()`` function is not arbitrary. It exactly describes where to find

@@ -12,18 +12,23 @@ documentation.
 Step 1: Creating a custom command
 ---------------------------------
 
-#. Open ``mygame/commands/command.py`` in a text editor. It already
-   contains some example code.
+#. Open ``mygame/commands/command.py`` in a text editor. This is just
+   one place commands could be placed but you get it setup from the
+   onset as an easy place to start. It also already contains some
+   example code.
 #. Create a new class in ``command.py`` inheriting from
    ``default_cmds.MuxCommand``. Let’s call it
    ``CmdEcho`` in this example.
 #. Set the class variable ``key`` to a good command name, like ``echo``.
-#. Give your class a useful ``__doc__`` string, this will become the
-   help entry for the Command (see
+#. Give your class a useful *docstring*. A docstring is the string at
+   the very top of a class or function/method. The docstring at the top
+   of the command class is read by Evennia to become the help entry for
+   the Command (see
    `Command Auto-help`_).
-#. Define a class method ``func()`` that does stuff.
+#. Define a class method ``func(self)`` that echoes your input back to
+   you.
 
-Below is an example how this all could look:
+Below is an example how this all could look for the echo command:
 
 .. code:: python
 
@@ -93,6 +98,12 @@ This is approximately how it should look at this point:
 | If you have trouble, make sure to check the log for error messages
   (probably due to syntax errors in
 | your command definition).
+
+    | Note: Typing ``echotest`` will also work. It will be handled as
+      the command ``echo`` directly followed by
+    | its argument ``test`` (which will end up in
+      ``self.args). To change this behavior, you can add the``\ arg\_regex\ ``property alongside``\ key\ ``,``\ help\_category\`
+      etc. `See the arg\_regex documentation`_ for more info.
 
 | If you want to overload existing default commands (such as ``look`` or
   ``get``), just add your new
@@ -208,6 +219,7 @@ See ``evennia/settings_default.py`` for the other settings.
 .. _Commands: Commands.html
 .. _Command Auto-help: Help-System#command-auto-help-system
 .. _Command Set: Command-Sets.html
+.. _See the arg\_regex documentation: Commands#on-arg_regex
 .. _Command Set
 documentation: Command-Sets
 .. _Typeclasses: Typeclasses.html

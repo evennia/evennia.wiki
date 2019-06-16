@@ -40,6 +40,7 @@ the `Evennia game index`_ instead!*
 
 -  `Arx sources`_ - Open-source code release of the very popular `Arx`_
    Evennia game. `Here are instructions for installing`_
+-  `Evennia-wiki`_ - An Evennia-specific Wiki for your website.
 -  `Evcolor`_ - Optional coloration for Evennia unit-test output.
 -  `Paxboards`_ - Evennia bulletin board system (both for telnet/web).
 -  `Encarnia sources`_ - An open-sourced game dir for Evennia with
@@ -196,6 +197,7 @@ Credits
 .. _Arx sources: https://github.com/Arx-Game/arxcode
 .. _Arx: http://play.arxmush.org/
 .. _Here are instructions for installing: Arxcode-installing-help.html
+.. _Evennia-wiki: https://github.com/vincent-lg/evennia-wiki
 .. _Evcolor: https://github.com/taladan/Pegasus/blob/origin/world/utilities/evcolor
 .. _Paxboards: https://github.com/aurorachain/paxboards
 .. _Encarnia sources: https://github.com/whitehorse-io/encarnia

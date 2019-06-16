@@ -11,7 +11,6 @@ Installation and Early Life
 -  `Getting Started - Installing Evennia`_
 -  `Running Evennia in Docker Containers`_
 -  `Starting, stopping, reloading and resetting Evennia`_
--  `Startup scripts for remote servers`_
 -  `Keeping your game up to date`_
 -  `Resetting your database`_
 -  `Making your game available online`_
@@ -54,7 +53,6 @@ Working with Evennia
 .. _Getting Started - Installing Evennia: Getting-Started.html
 .. _Running Evennia in Docker Containers: Running-Evennia-in-Docker.html
 .. _Starting, stopping, reloading and resetting Evennia: Start-Stop-Reload.html
-.. _Startup scripts for remote servers: Start-Stop-Reload#optional-server-startup-script-linux-only
 .. _Keeping your game up to date: Updating-Your-Game.html
 .. _Resetting your database: https://github.com/evennia/evennia/wiki/Updating%20Your%20Game#resetting-your-database
 .. _Making your game available online: Online-Setup.html

@@ -3,7 +3,7 @@ Setting up PyCharm
 
 # Directions for setting up PyCharm with Evennia
 
-`PyCharm`_ is a Python developer’s IDE from Jetbrains available for both
+`PyCharm`_ is a Python developer’s IDE from Jetbrains available for
 Windows, Mac and Linux. It is a commercial product but offer free
 trials, a scaled-down community edition and also generous licenses for
 OSS projects like Evennia.
@@ -34,7 +34,7 @@ of this page assumes your project is already configured in PyCharm.
 #. Go to
    ``File > Settings... > Project: \<mygame\> > Project Interpreter``
 #. Click the Gear symbol ``> Add local``
-#. Navigate to your ``pyenv/scripts directory``, and select Python.exe
+#. Navigate to your ``evenv/scripts directory``, and select Python.exe
 
 Enjoy seeing all your imports checked properly, setting breakpoints, and
 live variable watching!
@@ -78,11 +78,11 @@ and/or portal are running the launcher will have exited already.
 
 #. Go to ``Run > Edit Configutations...``
 #. Click the plus-symbol to add a new configuration and choose Python
-#. Add the script: ``\<yourrepo\>\pyenv\Scripts\evennia_launcher.py``
-   (substitute your virtualenv if it’s not named ``pyenv``)
+#. Add the script: ``\<yourrepo\>\evenv\Scripts\evennia_launcher.py``
+   (substitute your virtualenv if it’s not named ``evenv``)
 #. Set script parameters to: ``start -i`` (-i enables console logging)
 #. Ensure the chosen interpreter is from your virtualenv
-#. Set Working directory to your ``mygame`` folder (not pyenv nor
+#. Set Working directory to your ``mygame`` folder (not evenv nor
    evennia)
 #. You can refer to the PyCharm documentation for general info, but
    you’ll want to set at least a config name (like “MyMUD start” or

@@ -85,8 +85,8 @@ the postgresql download page`_. You should be setting up a password for
 your database-superuser (always called ``postgres``) when you install.
 
 For interaction with Evennia you need to also install ``psycopg2`` to
-your Evennia install (``pip install psycopg2`` in your virtualenv). This
-acts as the python bridge to the database server.
+your Evennia install (``pip install psycopg2-binary`` in your
+virtualenv). This acts as the python bridge to the database server.
 
 Next, start the postgres client
 
@@ -113,13 +113,14 @@ setup. On the psql command line:
   read/write etc to it.
 | If you in the future wanted to completely wipe the database, an easy
   way to do is to log in as the ``postgres`` superuser again, then do
-  ``CREATE`` and ``GRANT`` steps above again to recreate the database
-  and grant privileges.
+  ``DROP DATABASE evennia;``, then ``CREATE`` and ``GRANT`` steps above
+  again to recreate the database and grant privileges.
 
 Evennia PostgreSQL configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Edit \`mygame/server/conf/settings.py and add the following section:
+Edit \`mygame/server/conf/secret\_settings.py and add the following
+section:
 
 .. code:: python
 

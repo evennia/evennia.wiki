@@ -32,12 +32,12 @@ Objects
     class Object(DefaultObject):
     # [...]
         def get_mass(self):
-            mass = self.attributes.get('mass') or 1  # Default objects have 1 unit mass.
-            return reduce(lambda x, y: x + y.get_mass(), [mass] + self.contents)
+            mass = self.attributes.get('mass', 1) # Default objects have 1 unit mass.
+            return mass + sum(obj.get_mass() for obj in self.contents)
 
 | Adding the ``get_mass`` definition to the objects you want to sum up
   the masses for is done with
-| Python’s “reduce” function which operates on all the contents, in this
+| Python’s “sum” function which operates on all the contents, in this
   case by summing them to
 | return a total mass value.
 

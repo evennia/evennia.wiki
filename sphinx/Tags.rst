@@ -59,8 +59,8 @@ other uses it makes of the ``Tag`` object:
    using this special field are especially intended to free up the
    *category* property for any use you desire.
 
-Using Tags
-----------
+Adding/Removing Tags
+--------------------
 
 You can tag any *typeclassed* object, namely `Objects`_, `Accounts`_,
 `Scripts`_ and `Channels`_. General tags are added by the *Taghandler*.
@@ -88,16 +88,24 @@ object. You can also use the default ``@tag`` command:
 
      @tag mychair = furniture
 
-A main use of Tag is to use it to search for tagged database entities.
+Searching for objects with a given tag
+--------------------------------------
+
+Usually tags are used as a quick way to find tagged database entities.
 You can retrieve all objects with a given Tag like this in code:
 
 .. code:: python
 
          import evennia
          
-         # search for objects (most common)
+         # all methods return Querysets
+
+         # search for objects 
          objs = evennia.search_tag("furniture")
          dungeon = evennia.search_tag("dungeon#01")
+         forest_rooms = evennia.search_tag(category="forest") 
+         forest_meadows = evennia.search_tag("meadow", category="forest")
+         magic_meadows = evennia.search_tag("meadow", category="magical")
 
          # search for scripts
          weather = evennia.search_tag_script("weather")
@@ -105,6 +113,30 @@ You can retrieve all objects with a given Tag like this in code:
 
          # search for accounts
          accounts = evennia.search_tag_account("guestaccount")          
+
+Using any of the ``search_tag`` variants will all return `Django
+Querysets`_, including if you only have one match. You can treat
+querysets as lists and iterate over them, or continue building search
+queries with them.
+
+Remember when searching that not setting a category means setting it to
+``None`` - this does *not* mean that category is undefined, rather
+``None`` is considered the default, unnamed category.
+
+.. code:: python
+
+    import evennia 
+
+    myobj1.tags.add("foo")  # implies category=None
+    myobj2.tags.add("foo", category="bar")
+
+    # this returns a queryset with *only* myobj1 
+    objs = evennia.search_tag("foo")
+
+    # these return a queryset with *only* myobj2
+    objs = evennia.search_tag("foo", category="bar")
+    # or
+    objs = evennia.search_tag(category="bar")
 
 There is also an in-game command that deals with assigning and using
 (`Object-`_) tags:
@@ -133,8 +165,8 @@ and so on. Similarly to how ``@tag`` works in-game, there is also the
 ``@perm`` command for assigning permissions and ``@alias`` command for
 aliases.
 
-Using Tag categories
---------------------
+Assorted notes
+--------------
 
 Generally, tags are enough on their own for grouping objects. Having no
 tag ``category`` is perfectly fine and the normal operation. Simply
@@ -156,5 +188,6 @@ your Tags.
 .. _Accounts: Accounts.html
 .. _Scripts: Scripts.html
 .. _Channels: Comms
+.. _Django Querysets: https://docs.djangoproject.com/en/2.1/ref/models/querysets/
 .. _Object-: Objects.html
 .. _Zone tutorial: Zones.html

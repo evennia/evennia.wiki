@@ -87,7 +87,7 @@ properties:
    nickname replacement for a real name, word or sequence, only valid
    for this object. This mainly makes sense if the Object is used as a
    game character - it can then store briefer shorts, example so as to
-   quickly reference game commands or other characters.or
+   quickly reference game commands or other characters. Use
    nicks.add(alias, realname) to add a new one.
 -  ``account`` - this holds a reference to a connected `Account`_
    controlling this object (if any). Note that this is set also if the
@@ -234,7 +234,7 @@ The process of traversing an exit is as follows:
 
 .. _Typeclassed: Typeclasses.html
 .. _Scripts: Scripts.html
-.. _Spawner: Spawner.html
+.. _Spawner: Spawner
 .. _typeclassed: Typeclasses.html
 .. _Exits: Objects#Exits
 .. _Nick: Nicks.html

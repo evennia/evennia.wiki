@@ -103,7 +103,7 @@ Apart from the main ``settings.py`` file,
 Some other Evennia systems can be customized by plugin modules but has
 no explicit template in ``conf/``:
 
--  *commandparser.py* - a custom module can be used to totally replace
+-  *cmdparser.py* - a custom module can be used to totally replace
    Evennia’s default command parser. All this does is to split the
    incoming string into “command name” and “the rest”. It also handles
    things like error messages for no-matches and multiple-matches among

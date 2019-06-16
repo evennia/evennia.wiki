@@ -60,7 +60,7 @@ your code you will access this subfolder simply by ``import evennia``.
    entities.
 -  ```objects/```_ - In-game entities (all types of items and
    Characters).
--  ```prototypes/```_ - Object Prototype system and OLC menu
+-  ```prototypes/```_ - Object Prototype/spawning system and OLC menu
 -  ```accounts/```_ - Out-of-game Session-controlled entities (accounts,
    bots etc)
 -  ```scripts/```_ - Out-of-game entities equivalence to Objects, also
@@ -105,7 +105,7 @@ source tree.
 .. _i18n: Internationalization.html
 .. _``locks/``: Locks.html
 .. _``objects/``: Objects.html
-.. _``prototypes/``: Prototypes
+.. _``prototypes/``: Spawner
 .. _``accounts/``: Accounts.html
 .. _``scripts/``: Scripts.html
 .. _``server/``: Portal-and-Server

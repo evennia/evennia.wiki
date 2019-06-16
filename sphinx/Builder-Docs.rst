@@ -40,6 +40,6 @@ The Tutorial world
 .. _Overview of batch processors: Batch-Processors.html
 .. _Batch-command processor: Batch-Command-Processor.html
 .. _Batch-code processor: Batch-Code-Processor.html
-.. _Using the Spawner for individualizing objects: Spawner.html
+.. _Using the Spawner for individualizing objects: Spawner
 .. _Adding Zones: Zones.html
 .. _Introduction and setup: Tutorial-World-Introduction.html

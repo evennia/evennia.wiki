@@ -11,7 +11,7 @@ basic Python. If you are new to the language, expect to have to look up
 concepts you are unfamiliar with. Usually a quick internet search will
 give you all info you need. Furthermore, our tutorials tend to focus on
 implementation and concepts. As such they give only brief explanations
-to used Evennia features while providing ample links to the relevant
+to use Evennia features while providing ample links to the relevant
 detailed documentation.
 
 The main information resource for builders is the `Builder
@@ -41,7 +41,7 @@ General Development tutorials
 -  `Python basic introduction`_ (part 1) - Python intro using Evennia.
 -  `Python basic
    introduction <https://github.com/evennia/evennia/wiki/Python-basic-tutorial-part-two>`__
-   (part 2) - More on objects, classes and finding where things is
+   (part 2) - More on objects, classes and finding where things are.
 
 To use Evennia, you will need basic understanding of Python `modules`_,
 `variables`_, `conditional statements`_, `loops`_, `functions`_, `lists,
@@ -117,6 +117,8 @@ Miscellaneous system tutorials
 -  `Tutorial: Make automatic tweets of game statistics`_
 -  `Tutorial: Handling virtual time in your game`_
 -  `Tutorial: Setting up a coordinate system for rooms`_
+-  `Tutorial: customize the way channels and channel commands work in
+   your game`_
 -  `Tutorial: Adding unit tests to your game project`_
 
 Contrib
@@ -125,6 +127,8 @@ Contrib
 *This section contains tutorials linked with contribs. These contribs
 can be used in your game, but you’ll need to install them explicitly.
 They add common features that can earn you time in implementation.*
+
+-  `list of contribs`_
 
 -  `In-game Python: dialogues with characters`_.
 -  `In-game Python: a voice-operated elevator`_.
@@ -211,7 +215,9 @@ Evennia for [Engine]-Users
 .. _`Tutorial: Make automatic tweets of game statistics`: https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats
 .. _`Tutorial: Handling virtual time in your game`: Gametime-Tutorial.html
 .. _`Tutorial: Setting up a coordinate system for rooms`: Coordinates.html
+.. _`Tutorial: customize the way channels and channel commands work in your game`: Customize-channels.html
 .. _`Tutorial: Adding unit tests to your game project`: https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial
+.. _list of contribs: https://github.com/evennia/evennia/blob/master/evennia/contrib/README.md
 .. _`In-game Python: dialogues with characters`: Dialogues-in-events.html
 .. _`In-game Python: a voice-operated elevator`: A-voice-operated-elevator-using-events.html
 .. _`Tutorial: Add a new web page`: Add-a-simple-new-web-page.html
