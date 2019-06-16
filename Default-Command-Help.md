@@ -32,13 +32,13 @@ information about how commands work can be found in the documentation for [Comma
 - [@cpattr](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cpattr-cmdcpattr) - copy attributes between objects
 - [@create](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdcreate) - create new objects
 - [@cwho](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cwho-cmdcwho) - show who is listening to a channel
-- [@delaccount](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-delaccount-cmddelaccount) - delete an account from the server
 - [@desc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-desc-cmddesc) - describe an object or the current room.
 - [@destroy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-destroy-cmddestroy) - permanently delete objects
 - [@dig](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-dig-cmddig) - build new rooms and connect them to the current location
 - [@emit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit) - admin command for emitting message to multiple objects
 - [@examine](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-examine-cmdexamine) - get detailed information about an object
 - [@find](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-find-cmdfind) - search the database for objects
+- [@force](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-force-cmdforce) - forces an object to execute a command
 - [@ic](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ic-cmdic) - control an object you have permission to puppet
 - [@irc2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-irc2chan-cmdirc2chan) - link an evennia channel to an external IRC channel
 - [@link](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-link-cmdlink) - link existing rooms together with exits
@@ -88,8 +88,8 @@ information about how commands work can be found in the documentation for [Comma
 - [drop](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop) - drop something
 - [get](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget) - pick up something
 - [give](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive) - give away something to someone
-- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp) - get help when in unconnected-in state
 - [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp) - View help or a list of topics
+- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp) - get help when in unconnected-in state
 - [home](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome) - move to your character's home location
 - [inventory](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory) - view inventory
 - [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook) - look while out-of-character
@@ -323,7 +323,7 @@ Belongs to command set *'DefaultSession'* of class `SessionCmdSet` in [cmdset_se
     Look in the ooc state.
 ```
 - **key:** *look*
-- **aliases:** *l*, *ls*
+- **aliases:** *ls*, *l*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdOOCLook` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
@@ -367,7 +367,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     reason to be able to later remember why the ban was put in place.
 
     It is often preferable to ban an account from the server than to
-    delete an account with @delaccount. If banned by name, that account
+    delete an account with @accounts/delete. If banned by name, that account
     account can no longer be logged into.
 
     IP (Internet Protocol) address banning allows blocking all access
@@ -416,28 +416,6 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
 Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
 
 
-#### @delaccount (CmdDelAccount)
-```
-    delete an account from the server
-
-    Usage:
-      @delaccount[/switch] <name> [: reason]
-
-    Switch:
-      delobj - also delete the account's currently
-               assigned in-game object.
-
-    Completely deletes a user from the server database,
-    making their nick and e-mail again available.
-```
-- **key:** *@delaccount*
-- **aliases:** 
-- **[locks](Locks):** *"cmd:perm(delaccount) or perm(Developer)"*
-- **[`help_category`](Help-System):** *"Admin"*
-- **Source:** class `CmdDelAccount` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
-Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_account.py).
-
-
 #### @emit (CmdEmit)
 ```
     admin command for emitting message to multiple objects
@@ -459,10 +437,28 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     to accounts respectively.
 ```
 - **key:** *@emit*
-- **aliases:** *@remit*, *@pemit*
+- **aliases:** *@pemit*, *@remit*
 - **[locks](Locks):** *"cmd:perm(emit) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"Admin"*
 - **Source:** class `CmdEmit` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
+Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
+
+
+#### @force (CmdForce)
+```
+    forces an object to execute a command
+
+    Usage:
+        @force <object>=<command string>
+
+    Example:
+        @force bob=get stick
+```
+- **key:** *@force*
+- **aliases:** 
+- **[locks](Locks):** *"cmd:perm(spawn) or perm(Builder)"*
+- **[`help_category`](Help-System):** *"Building"*
+- **Source:** class `CmdForce` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
 Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdset_character.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py).
 
 
@@ -590,7 +586,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     Runs batches of commands from a batch-cmd text file (*.ev).
 ```
 - **key:** *@batchcommands*
-- **aliases:** *@batchcmd*, *@batchcommand*
+- **aliases:** *@batchcommand*, *@batchcmd*
 - **[locks](Locks):** *"cmd:perm(batchcommands) or perm(Developer)"*
 - **[`help_category`](Help-System):** *"Building"*
 - **Source:** class `CmdBatchCommands` in [batchprocess.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py).
@@ -834,7 +830,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     Append a * before the search string to examine an account.
 ```
 - **key:** *@examine*
-- **aliases:** *@ex*, *exam*
+- **aliases:** *exam*, *@ex*
 - **[locks](Locks):** *"cmd:perm(examine) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"Building"*
 - **Source:** class `CmdExamine` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
@@ -1079,6 +1075,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
 
     Usage:
       @sethome <obj> [= <home_location>]
+      @sethom <obj>
 
     The "home" location is a "safety" location for objects; they
     will be moved there if their current location ceases to exist. All
@@ -1130,7 +1127,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
       @spawn GOBLIN
       @spawn {"key":"goblin", "typeclass":"monster.Monster", "location":"#2"}
       @spawn/save {"key": "grunt", prototype: "goblin"};;mobs;edit:all()
-
+    
     Dictionary keys:
       |wprototype_parent  |n - name of parent prototype to use. Required if typeclass is
                         not set. Can be a path or a list for multiple inheritance (inherits
@@ -1307,7 +1304,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     default typeclass directory, as defined in the server settings.
 ```
 - **key:** *@typeclass*
-- **aliases:** *@update*, *@swap*, *@type*, *@parent*
+- **aliases:** *@type*, *@update*, *@swap*, *@parent*
 - **[locks](Locks):** *"cmd:perm(typeclass) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"Building"*
 - **Source:** class `CmdTypeclass` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
@@ -1495,7 +1492,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     Use addcom/delcom to join and leave channels
 ```
 - **key:** *@channels*
-- **aliases:** *chanlist*, *@clist*, *channellist*, *comlist*, *all channels*
+- **aliases:** *channellist*, *chanlist*, *all channels*, *@clist*, *comlist*
 - **[locks](Locks):** *"cmd: not pperm(channel_banned)"*
 - **[`help_category`](Help-System):** *"Comms"*
 - **Source:** class `CmdChannels` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
@@ -1662,7 +1659,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     for that channel.
 ```
 - **key:** *delcom*
-- **aliases:** *delaliaschan*, *delchanalias*
+- **aliases:** *delchanalias*, *delaliaschan*
 - **[locks](Locks):** *"cmd:not perm(channel_banned)"*
 - **[`help_category`](Help-System):** *"Comms"*
 - **Source:** class `CmdDelCom` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
@@ -1709,7 +1706,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     which permission groups you are a member of.
 ```
 - **key:** *access*
-- **aliases:** *hierarchy*, *groups*
+- **aliases:** *groups*, *hierarchy*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdAccess` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
@@ -1798,7 +1795,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     Shows your inventory.
 ```
 - **key:** *inventory*
-- **aliases:** *i*, *inv*
+- **aliases:** *inv*, *i*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdInventory` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
@@ -1817,7 +1814,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     Observes your location or objects in your vicinity.
 ```
 - **key:** *look*
-- **aliases:** *l*, *ls*
+- **aliases:** *ls*, *l*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdLook` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
@@ -1890,7 +1887,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     automatically begin with your name.
 ```
 - **key:** *pose*
-- **aliases:** *:*, *emote*
+- **aliases:** *emote*, *:*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdPose` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
@@ -2044,7 +2041,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     given, <nr> defaults to 10.
 ```
 - **key:** *@objects*
-- **aliases:** *@listobjects*, *@stats*, *@db*, *@listobjs*
+- **aliases:** *@listobjs*, *@db*, *@stats*, *@listobjects*
 - **[locks](Locks):** *"cmd:perm(listobjects) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"System"*
 - **Source:** class `CmdObjects` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
@@ -2062,6 +2059,9 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     Switches:
       time - output an approximate execution time for <cmd>
       edit - open a code editor for multi-line code experimentation
+      clientraw - turn off all client-specific escaping. Note that this may
+        lead to different output depending on prototocol (such as angular brackets
+        being parsed as HTML in the webclient but not in telnet clients)
 
     Separate multiple commands by ';' or open the editor using the
     /edit switch.  A few variables are made available for convenience
@@ -2102,7 +2102,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     @reset to purge) and at_reload() hooks will be called.
 ```
 - **key:** *@reload*
-- **aliases:** 
+- **aliases:** *@restart*
 - **[locks](Locks):** *"cmd:perm(reload) or perm(Developer)"*
 - **[`help_category`](Help-System):** *"System"*
 - **Source:** class `CmdReload` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
@@ -2201,7 +2201,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     the released memory will instead be re-used by the program.
 ```
 - **key:** *@server*
-- **aliases:** *@serverload*, *@serverprocess*
+- **aliases:** *@serverprocess*, *@serverload*
 - **[locks](Locks):** *"cmd:perm(list) or perm(Developer)"*
 - **[`help_category`](Help-System):** *"System"*
 - **Source:** class `CmdServerLoad` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
@@ -2309,7 +2309,7 @@ Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmd
     If you have spaces in your name, enclose it in double quotes.
 ```
 - **key:** *connect*
-- **aliases:** *co*, *conn*, *con*
+- **aliases:** *con*, *co*, *conn*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdUnconnectedConnect` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).
@@ -2347,7 +2347,7 @@ Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmd
     for simplicity. It shows a pane of info.
 ```
 - **key:** *help*
-- **aliases:** *h*, *?*
+- **aliases:** *?*, *h*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdUnconnectedHelp` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).
@@ -2366,7 +2366,7 @@ Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmd
     version is a bit more complicated.
 ```
 - **key:** *quit*
-- **aliases:** *q*, *qu*
+- **aliases:** *qu*, *q*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdUnconnectedQuit` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).

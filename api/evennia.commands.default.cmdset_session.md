@@ -21,7 +21,7 @@ This module stores session-level commands.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
+- object
   - [CmdSet](evennia.commands.cmdset#cmdset)
     - _**[SessionCmdSet](evennia.commands.default.cmdset_session#sessioncmdset)**_
 
@@ -60,16 +60,6 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-
-### SessionCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_session.py#L15)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
- *Populate the cmdset*
 
 
 

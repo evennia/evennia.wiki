@@ -21,7 +21,7 @@ Module containing the task handler for Evennia deferred tasks, persistent or not
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
+- object
   - timedelta
   - _**[TaskHandler](evennia.scripts.taskhandler#taskhandler)**_
 - date
@@ -59,100 +59,11 @@ __init__(self)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### TaskHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L93)]
-
-```python
-add(self, timedelay, callback, *args, **kwargs)
-```
-
-
- *Add a new persistent task in the configuration.*
-
-#### Args:
- - **timedelay** (int or float):  time in sedconds before calling the callback.
- - **callback** (function or instance method):  the callback itself
- - **any** (any):  any additional positional arguments to send to the callback
-
-#### Kwargs:
- - **persistent** (bool, optional):  persist the task (store it).
- - **any** (any):  additional keyword arguments to send to the callback
-
-### TaskHandler.create_delays
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L183)]
-
-```python
-create_delays(self)
-```
-
-
- *Create the delayed tasks for the persistent tasks.*
-
-#### Note:
-  This method should be automatically called when Evennia starts.
-
-### TaskHandler.do_task
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L166)]
-
-```python
-do_task(self, task_id)
-```
-
-
- *Execute the task (call its callback).*
-
-#### Args:
- - **task_id** (int):  a valid task ID.
-
-#### Note:
-This will also remove it from the list of current tasks.
-
-### TaskHandler.load
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L35)]
-
-```python
-load(self)
-```
-
-
- *Load from the ServerConfig.*
-
-#### Note:
-  This should be automatically called when Evennia starts.
-  It populates `self.tasks` according to the ServerConfig.
-
-### TaskHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L149)]
-
-```python
-remove(self, task_id)
-```
-
-
- *Remove a persistent task without executing it.*
-
-#### Args:
- - **task_id** (int):  an existing task ID.
-
-#### Note:
-A non-persistent task doesn't have a task_id, it is not stored
-in the TaskHandler.
-
-### TaskHandler.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/taskhandler.py#L66)]
-
-```python
-save(self)
-```
-
-
- *Save the tasks in ServerConfig.*
 
 
 

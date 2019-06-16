@@ -55,57 +55,18 @@ This defines how Comm models are displayed in the web admin interface.
 
 
 ### ChannelAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L523)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L574)]
 
 ```python
 __init__(self, model, admin_site)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### ChannelAdmin.response_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L93)]
-
-```python
-response_add(self, request, obj, post_url_continue=None)
-```
-
-
-
-
-### ChannelAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L75)]
-
-```python
-save_model(self, request, obj, form, change)
-```
-
-
- *Model-save hook.*
-
-#### Args:
- - **request** (Request):  Incoming request.
- - **obj** (Object):  Database object.
- - **form** (Form):  Form instance.
- - **change** (bool):  If this is a change or a new object.
-
-### ChannelAdmin.subscriptions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L65)]
-
-```python
-subscriptions(self, obj)
-```
-
-
- *Helper method to get subs from a channel.*
-
-#### Args:
- - **obj** (Channel):  The channel to get subs from.
 
 
 
@@ -124,14 +85,14 @@ subscriptions(self, obj)
 
 
 ### ChannelAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
 
 ```python
 __init__(self, parent_model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -154,14 +115,14 @@ __init__(self, parent_model, admin_site)
 
 
 ### ChannelTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
 
 ```python
 __init__(self, parent_model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -188,14 +149,14 @@ __init__(self, parent_model, admin_site)
 
 
 ### MsgAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L523)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L574)]
 
 ```python
 __init__(self, model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 

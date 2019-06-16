@@ -61,7 +61,7 @@ and offers basic handling of indentation.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
+- object
   - [CmdSet](evennia.commands.cmdset#cmdset)
     - _**[EvEditorCmdSet](evennia.utils.eveditor#eveditorcmdset)**_
     - _**[SaveYesNoCmdSet](evennia.utils.eveditor#saveyesnocmdset)**_
@@ -70,8 +70,7 @@ and offers basic handling of indentation.
       - _**[CmdEditorGroup](evennia.utils.eveditor#cmdeditorgroup)**_
       - _**[CmdLineInput](evennia.utils.eveditor#cmdlineinput)**_
     - _**[CmdSaveYesNo](evennia.utils.eveditor#cmdsaveyesno)**_
-  - newobject
-    - _**[EvEditor](evennia.utils.eveditor#eveditor)**_
+  - _**[EvEditor](evennia.utils.eveditor#eveditor)**_
 
 -------------------
 
@@ -88,7 +87,7 @@ and offers basic handling of indentation.
 
 
 ### CmdEditorBase.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -102,25 +101,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdEditorBase.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L223)]
-
-```python
-parse(self)
-```
-
-
- *Handles pre-parsing*
-
- *Editor commands are on the form*
- - ****: cmd [li] [w] [txt]
-
- *Where all arguments are optional.*
-li  - line number (int), starting from 1. This could also
-  be a range given as <l>:<l>.
-w   - word(s) (string), could be encased in quotes.
-txt - extra text (string), could be encased in quotes.
 
 
 
@@ -135,7 +115,7 @@ txt - extra text (string), could be encased in quotes.
 
 
 ### CmdEditorGroup.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -149,37 +129,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdEditorGroup.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L397)]
-
-```python
-func(self)
-```
-
-
- *This command handles all the in-editor :-style commands. Since*
- *each command is small and very limited, this makes for a more*
- *efficient presentation.*
-
-### CmdEditorGroup.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L223)]
-
-```python
-parse(self)
-```
-
-
- *Handles pre-parsing*
-
- *Editor commands are on the form*
- - ****: cmd [li] [w] [txt]
-
- *Where all arguments are optional.*
-li  - line number (int), starting from 1. This could also
-  be a range given as <l>:<l>.
-w   - word(s) (string), could be encased in quotes.
-txt - extra text (string), could be encased in quotes.
 
 
 
@@ -194,7 +143,7 @@ txt - extra text (string), could be encased in quotes.
 
 
 ### CmdLineInput.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -208,38 +157,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdLineInput.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L353)]
-
-```python
-func(self)
-```
-
-
- *Adds the line without any formatting changes.*
-
- *If the editor handles code, it might add automatic*
- *indentation.*
-
-### CmdLineInput.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L223)]
-
-```python
-parse(self)
-```
-
-
- *Handles pre-parsing*
-
- *Editor commands are on the form*
- - ****: cmd [li] [w] [txt]
-
- *Where all arguments are optional.*
-li  - line number (int), starting from 1. This could also
-  be a range given as <l>:<l>.
-w   - word(s) (string), could be encased in quotes.
-txt - extra text (string), could be encased in quotes.
 
 
 
@@ -256,7 +173,7 @@ txt - extra text (string), could be encased in quotes.
 
 
 ### CmdSaveYesNo.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -270,16 +187,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdSaveYesNo.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L182)]
-
-```python
-func(self)
-```
-
-
- *Implement the yes/no choice.*
 
 
 
@@ -340,147 +247,6 @@ non-persistent mode no such restrictions exist.
 
 
 
-### EvEditor.decrease_indent
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L989)]
-
-```python
-decrease_indent(self)
-```
-
-
- *Decrease automatic indentation by 1 level.*
-
-### EvEditor.deduce_indent
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L953)]
-
-```python
-deduce_indent(self, line, buffer)
-```
-
-
- *Try to deduce the level of indentation of the given line.*
-
-### EvEditor.display_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L907)]
-
-```python
-display_buffer(self, buf=None, offset=0, linenums=True, \
-    options={'raw': False})
-```
-
-
- *This displays the line editor buffer, or selected parts of it.*
-
-#### Args:
- - **buf** (str, optional):  The buffer or part of buffer to display.
- - **offset** (int, optional):  If `buf` is set and is not the full buffer,
-  `offset` should define the actual starting line number, to
-  get the linenum display right.
- - **linenums** (bool, optional):  Show line numbers in buffer.
- - **options**:  raw (bool, optional): Tell protocol to not parse
-  formatting information.
-
-### EvEditor.display_help
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L942)]
-
-```python
-display_help(self)
-```
-
-
- *Shows the help entry for the editor.*
-
-### EvEditor.get_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L811)]
-
-```python
-get_buffer(self)
-```
-
-
- *Return:*
- - **buffer** (str):  The current buffer.
-
-### EvEditor.increase_indent
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L996)]
-
-```python
-increase_indent(self)
-```
-
-
- *Increase automatic indentation by 1 level.*
-
-### EvEditor.load_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L797)]
-
-```python
-load_buffer(self)
-```
-
-
- *Load the buffer using the load function hook.*
-
-### EvEditor.quit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L840)]
-
-```python
-quit(self)
-```
-
-
- *Cleanly exit the editor.*
-
-### EvEditor.save_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L856)]
-
-```python
-save_buffer(self)
-```
-
-
- *Saves the content of the buffer.*
-
-### EvEditor.swap_autoindent
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L1003)]
-
-```python
-swap_autoindent(self)
-```
-
-
- *Swap automatic indentation on or off.*
-
-### EvEditor.update_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L819)]
-
-```python
-update_buffer(self, buf)
-```
-
-
- *This should be called when the buffer has been changed*
- *somehow.  It will handle unsaved flag and undo updating.*
-
-#### Args:
- - **buf** (str):  The text to update the buffer with.
-
-### EvEditor.update_undo
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L875)]
-
-```python
-update_undo(self, step=None)
-```
-
-
- *This updates the undo position.*
-
-#### Args:
- - **step** (int, optional):  The amount of steps
-  to progress the undo position to. This
-  may be a negative value for undo and
-  a positive value for redo.
-
 
 
 -------------------
@@ -511,16 +277,6 @@ __init__(self, cmdsetobj=None, key=None)
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
 
-
-
-
-
-### EvEditorCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L681)]
-
-```python
-at_cmdset_creation(self)
-```
 
 
 
@@ -558,16 +314,6 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-
-### SaveYesNoCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L203)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
- *at cmdset creation*
 
 
 

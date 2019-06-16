@@ -21,8 +21,7 @@ This defines how to edit help entries in Admin.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
+- object
 - ModelAdmin
   - _**[HelpEntryAdmin](evennia.help.admin#helpentryadmin)**_
 - TabularInline
@@ -56,14 +55,14 @@ This defines how to edit help entries in Admin.
 
 
 ### HelpEntryAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L523)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L574)]
 
 ```python
 __init__(self, model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -82,7 +81,7 @@ __init__(self, model, admin_site)
 
 #### HelpEntryForm.errors
  
- *Returns an ErrorDict for the data provided for the form*
+ *Return an ErrorDict for the data provided for the form.*
 
 #### HelpEntryForm.media
  
@@ -90,18 +89,18 @@ __init__(self, model, admin_site)
 
 
 ### HelpEntryForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/forms/models.py#L290)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/forms/models.py#L279)]
 
 ```python
 __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
     initial=None, \
     error_class=<class 'django.forms.utils.ErrorList'>, \
     label_suffix=None, empty_permitted=False, instance=None, \
-    use_required_attribute=None)
+    use_required_attribute=None, renderer=None)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -115,7 +114,11 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L12)]
 
 
-
+ *A handler for inline Tags. This class should be subclassed in the admin of your models,*
+ *and the 'model' and 'related_field' class attributes must be set. model should be the*
+ *through model (ObjectDB_db_tag', for example), while related field should be the name*
+ *of the field on that through model which points to the model being used: 'objectdb',*
+ *'msg', 'accountdb', etc.*
 
 
 #### HelpTagInline.media
@@ -124,14 +127,14 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 ### HelpTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
 
 ```python
 __init__(self, parent_model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 

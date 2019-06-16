@@ -7,7 +7,8 @@ Functions for processing input commands.
 
 All global functions in this module whose name does not start with "_"
 is considered an inputfunc. Each function must have the following
-callsign:
+callsign (where inputfunc name is always lower-case, no matter what the
+OOB input name looked like):
 
     inputfunc(session, *args, **kwargs)
 
@@ -41,6 +42,10 @@ settings.INPUT_FUNC_MODULES.
 - [hello](evennia.server.inputfuncs#hello)
 - [login](evennia.server.inputfuncs#login)
 - [monitor](evennia.server.inputfuncs#monitor)
+- [monitored](evennia.server.inputfuncs#monitored)
+- [msdp_list](evennia.server.inputfuncs#msdp_list)
+- [msdp_report](evennia.server.inputfuncs#msdp_report)
+- [msdp_unreport](evennia.server.inputfuncs#msdp_unreport)
 - [repeat](evennia.server.inputfuncs#repeat)
 - [supports_set](evennia.server.inputfuncs#supports_set)
 - [text](evennia.server.inputfuncs#text)
@@ -62,7 +67,7 @@ settings.INPUT_FUNC_MODULES.
 -------------------
 
 ### bot_data_in
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L88)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L90)]
 
 ```python
 bot_data_in(session, *args, **kwargs)
@@ -78,7 +83,7 @@ bot_data_in(session, *args, **kwargs)
 
 
 ### client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L140)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L147)]
 
 ```python
 client_options(session, *args, **kwargs)
@@ -107,7 +112,7 @@ utf-8 (bool): Supports UTF-8 or not
 
 
 ### default
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L123)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L125)]
 
 ```python
 default(session, cmdname, *args, **kwargs)
@@ -119,7 +124,7 @@ default(session, cmdname, *args, **kwargs)
 
 
 ### echo
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L116)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L118)]
 
 ```python
 echo(session, *args, **kwargs)
@@ -130,7 +135,7 @@ echo(session, *args, **kwargs)
 
 
 ### get_client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L246)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L243)]
 
 ```python
 get_client_options(session, *args, **kwargs)
@@ -141,7 +146,7 @@ get_client_options(session, *args, **kwargs)
 
 
 ### get_inputfuncs
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L253)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L250)]
 
 ```python
 get_inputfuncs(session, *args, **kwargs)
@@ -154,7 +159,7 @@ get_inputfuncs(session, *args, **kwargs)
 
 
 ### get_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L289)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L286)]
 
 ```python
 get_value(session, *args, **kwargs)
@@ -171,7 +176,7 @@ get_value(session, *args, **kwargs)
 
 
 ### client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L140)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L147)]
 
 ```python
 client_options(session, *args, **kwargs)
@@ -200,7 +205,7 @@ utf-8 (bool): Supports UTF-8 or not
 
 
 ### login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L264)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L261)]
 
 ```python
 login(session, *args, **kwargs)
@@ -216,7 +221,7 @@ login(session, *args, **kwargs)
 
 
 ### monitor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L376)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L377)]
 
 ```python
 monitor(session, *args, **kwargs)
@@ -231,10 +236,57 @@ monitor(session, *args, **kwargs)
   in the _monitorable dict earlier in this module
   are accepted.
  - **stop** (bool):  Stop monitoring the above name.
+ - **outputfunc_name** (str, optional):  Change the name of
+  the outputfunc name. This is used e.g. by MSDP which
+  has its own specific output format.
+
+
+### monitored
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L415)]
+
+```python
+monitored(session, *args, **kwargs)
+```
+
+
+ *Report on what is being monitored*
+
+
+### msdp_list
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L502)]
+
+```python
+msdp_list(session, *args, **kwargs)
+```
+
+
+ *MSDP LIST command*
+
+
+### msdp_report
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L530)]
+
+```python
+msdp_report(session, *args, **kwargs)
+```
+
+
+ *MSDP REPORT command*
+
+
+### msdp_unreport
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L539)]
+
+```python
+msdp_unreport(session, *args, **kwargs)
+```
+
+
+ *MSDP UNREPORT command*
 
 
 ### repeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L322)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L319)]
 
 ```python
 repeat(session, *args, **kwargs)
@@ -257,7 +309,7 @@ repeat(session, *args, **kwargs)
 
 
 ### client_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L140)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L147)]
 
 ```python
 client_options(session, *args, **kwargs)
@@ -286,7 +338,7 @@ utf-8 (bool): Supports UTF-8 or not
 
 
 ### text
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L49)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L51)]
 
 ```python
 text(session, *args, **kwargs)
@@ -303,7 +355,7 @@ text(session, *args, **kwargs)
 
 
 ### unmonitor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L401)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L407)]
 
 ```python
 unmonitor(session, *args, **kwargs)
@@ -314,7 +366,7 @@ unmonitor(session, *args, **kwargs)
 
 
 ### unrepeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L352)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L349)]
 
 ```python
 unrepeat(session, *args, **kwargs)
@@ -325,7 +377,7 @@ unrepeat(session, *args, **kwargs)
 
 
 ### webclient_options
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L425)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L442)]
 
 ```python
 webclient_options(session, *args, **kwargs)

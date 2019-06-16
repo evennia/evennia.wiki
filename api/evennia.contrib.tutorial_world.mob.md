@@ -23,7 +23,7 @@ object based on that mobile class.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
+- object
   - [CmdSet](evennia.commands.cmdset#cmdset)
     - _**[MobCmdSet](evennia.contrib.tutorial_world.mob#mobcmdset)**_
   - [Command](evennia.commands.command#command)
@@ -55,7 +55,7 @@ object based on that mobile class.
 
 
 ### CmdMobOnOff.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -69,17 +69,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdMobOnOff.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L34)]
-
-```python
-func(self)
-```
-
-
- *Uses the mob's set_alive/set_dead methods*
- *to turn on/off the mob."*
 
 
 
@@ -236,7 +225,7 @@ Also available as the `contents` property.
 
 
 ### Mob.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -275,157 +264,6 @@ __init__(self, *args, **kwargs)
 
 
 
-### Mob.at_hit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L388)]
-
-```python
-at_hit(self, weapon, attacker, damage)
-```
-
-
- *Someone landed a hit on us. Check our status*
- *and start attacking if not already doing so.*
-
-### Mob.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L98)]
-
-```python
-at_init(self)
-```
-
-
- *When initialized from cache (after a server reboot), set up*
- *the AI state.*
-
-### Mob.at_new_arrival
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L417)]
-
-```python
-at_new_arrival(self, new_character)
-```
-
-
- *This is triggered whenever a new character enters the room.*
- *This is called by the TutorialRoom the mob stands in and*
- *allows it to be aware of changes immediately without needing*
- *to poll for them all the time. For example, the mob can react*
- *right away, also when patrolling on a very slow ticker.*
-
-### Mob.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L109)]
-
-```python
-at_object_creation(self)
-```
-
-
- *Called the first time the object is created.*
- *We set up the base properties and flags here.*
-
-### Mob.do_attack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L353)]
-
-```python
-do_attack(self, *args, **kwargs)
-```
-
-
- *Called regularly when in attacking mode. In attacking mode*
- *the mob will bring its weapons to bear on any targets*
- *in the room.*
-
-### Mob.do_hunting
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L321)]
-
-```python
-do_hunting(self, *args, **kwargs)
-```
-
-
- *Called regularly when in hunting mode. In hunting mode the mob*
- *scans adjacent rooms for enemies and moves towards them to*
- *attack if possible.*
-
-### Mob.do_patrol
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L293)]
-
-```python
-do_patrol(self, *args, **kwargs)
-```
-
-
- *Called repeatedly during patrolling mode.  In this mode, the*
- *mob scans its surroundings and randomly chooses a viable exit.*
- *One should lock exits with the traverse:has_account() lock in*
- *order to block the mob from moving outside its area while*
- *allowing account-controlled characters to move normally.*
-
-### Mob.set_alive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L216)]
-
-```python
-set_alive(self, *args, **kwargs)
-```
-
-
- *Set the mob to "alive" mode. This effectively*
- *resurrects it from the dead state.*
-
-### Mob.set_dead
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L231)]
-
-```python
-set_dead(self)
-```
-
-
- *Set the mob to "dead" mode. This turns it off*
- *and makes sure it can take no more damage.*
- *It also starts a ticker for when it will return.*
-
-### Mob.start_attacking
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L281)]
-
-```python
-start_attacking(self)
-```
-
-
- *Start the attacking state*
-
-### Mob.start_hunting
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L269)]
-
-```python
-start_hunting(self)
-```
-
-
- *Start the hunting state*
-
-### Mob.start_idle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L246)]
-
-```python
-start_idle(self)
-```
-
-
- *Starts just standing around. This will kill*
- *the ticker and do nothing more.*
-
-### Mob.start_patrolling
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L253)]
-
-```python
-start_patrolling(self)
-```
-
-
- *Start the patrolling state by*
- *registering us with the ticker-handler*
- *at a leasurely pace.*
-
 
 
 -------------------
@@ -456,16 +294,6 @@ __init__(self, cmdsetobj=None, key=None)
  - **key** (str, optional):  The idenfier for this cmdset. This
   helps if wanting to selectively remov cmdsets.
 
-
-
-
-
-### MobCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L56)]
-
-```python
-at_cmdset_creation(self)
-```
 
 
 

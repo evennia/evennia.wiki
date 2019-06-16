@@ -86,7 +86,7 @@ menu is immediately exited and the default "look" command is called.
             - `desc` (str, optional): This describes what choosing the option will do.
             - `goto` (str, tuple or callable): If string, should be the name of node to go to
                 when this option is selected. If a callable, it has the signature
-                `callable(caller[,raw_string][,**kwargs]). If a tuple, the first element
+                `callable(caller[,raw_input][,**kwargs]). If a tuple, the first element
                 is the callable and the second is a dict with the **kwargs to pass to
                 the callable. Those kwargs will also be passed into the next node if possible.
                 Such a callable should return either a str or a (str, dict), where the

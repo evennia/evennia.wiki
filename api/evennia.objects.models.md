@@ -33,17 +33,16 @@ transparently through the decorating TypeClass.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
-    - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
-    - [lazy_property](evennia.utils.utils#lazy_property)
+- Exception
+  - ObjectDoesNotExist
+- object
+  - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
+  - [lazy_property](evennia.utils.utils#lazy_property)
 - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
   - [ObjectDBManager](evennia.objects.manager#objectdbmanager)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [TypedObject](evennia.typeclasses.models#typedobject)
     - _**[ObjectDB](evennia.objects.models#objectdb)**_
-- Exception
-  - ObjectDoesNotExist
 
 -------------------
 
@@ -79,68 +78,6 @@ __init__(self, obj)
 
 
 
-
-### ContentsHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L86)]
-
-```python
-add(self, obj)
-```
-
-
- *Add a new object to this location*
-
-#### Args:
- - **obj** (Object):  object to add
-
-### ContentsHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L106)]
-
-```python
-clear(self)
-```
-
-
- *Clear the contents cache and re-initialize*
-
-### ContentsHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L58)]
-
-```python
-get(self, exclude=None)
-```
-
-
- *Return the contents of the cache.*
-
-#### Args:
- - **exclude** (Object or list of Object):  object(s) to ignore
-
-#### Returns:
- - **objects** (list):  the Objects inside this location
-
-### ContentsHandler.init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L51)]
-
-```python
-init(self)
-```
-
-
- *Re-initialize the content cache*
-
-### ContentsHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L96)]
-
-```python
-remove(self, obj)
-```
-
-
- *Remove object from this location*
-
-#### Args:
- - **obj** (Object):  object to remove
 
 
 
@@ -264,7 +201,7 @@ remove(self, obj)
 
 
 ### ObjectDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -304,23 +241,6 @@ __init__(self, *args, **kwargs)
 
 #### ObjectDB.contents_cache
  *Handler*
-
-### ObjectDB.at_db_location_postsave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L294)]
-
-```python
-at_db_location_postsave(self, new)
-```
-
-
- *This is called automatically after the location field was*
- *saved, no matter how. It checks for a variable*
- *_safe_contents_update to know if the save was triggered via*
- *the location handler (which updates the contents cache) or*
- *not.*
-
-#### Args:
- - **new** (bool):  Set if this location has not yet been saved before.
 
 
 

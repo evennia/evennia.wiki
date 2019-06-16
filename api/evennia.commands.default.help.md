@@ -26,17 +26,16 @@ creation of other help topics such as RP help or game-world aides.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- dict (_builtin_)
+- dict
   - defaultdict
-- object (_builtin_)
+- object
   - [Command](evennia.commands.command#command)
     - _**[CmdHelp](evennia.commands.default.help#cmdhelp)**_
     - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
       - _**[CmdSetHelp](evennia.commands.default.help#cmdsethelp)**_
+  - [EvEditor](evennia.utils.eveditor#eveditor)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [HelpEntry](evennia.help.models#helpentry)
-- newobject
-  - [EvEditor](evennia.utils.eveditor#eveditor)
 
 -------------------
 
@@ -61,7 +60,7 @@ creation of other help topics such as RP help or game-world aides.
 
 
 ### CmdHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -75,84 +74,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdHelp.check_show_help
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L134)]
-
-```python
-check_show_help(self, cmd, caller)
-```
-
-
- *Helper method. If this return True, the given cmd*
- *auto-help will be viewable in the help listing.*
- *Override this to easily select what is shown to*
- *the account. Note that only commands available*
- *in the caller's merged cmdset are available.*
-
-#### Args:
- - **cmd** (Command):  Command class from the merged cmdset
- - **caller** (Character, Account or Session):  The current caller
-  executing the help command.
-
-### CmdHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L182)]
-
-```python
-func(self)
-```
-
-
- *Run the dynamic help entry creator.*
-
-### CmdHelp.msg_help
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L60)]
-
-```python
-msg_help(self, text)
-```
-
-
- *messages text to the caller, adding an extra oob argument to indicate*
- *that this is a help command result and could be rendered in a separate*
- *help window*
-
-### CmdHelp.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L175)]
-
-```python
-parse(self)
-```
-
-
- *input is a string containing the command or topic to match.*
-
-### CmdHelp.should_list_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L151)]
-
-```python
-should_list_cmd(self, cmd, caller)
-```
-
-
- *Should the specified command appear in the help table?*
-
- *This method only checks whether a specified command should*
- *appear in the table of topics/commands.  The command can be*
- *used by the caller (see the 'check_show_help' method) and*
- *the command will still be available, for instance, if a*
- *character type 'help name of the command'.  However, if*
- *you return False, the specified command will not appear in*
- *the table.  This is sometimes useful to "hide" commands in*
- *the table, but still access them through the help system.*
-
-#### Args:
- - **cmd**:  the command to be tested.
- - **caller**:  the caller of the help system.
-
- *Return:*
- - **True**:  the command should appear in the table.
- - **False**:  the command shouldn't appear in the table.
 
 
 
@@ -188,7 +109,7 @@ should_list_cmd(self, cmd, caller)
 
 
 ### CmdSetHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -202,16 +123,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdSetHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L324)]
-
-```python
-func(self)
-```
-
-
- *Implement the function*
 
 
 

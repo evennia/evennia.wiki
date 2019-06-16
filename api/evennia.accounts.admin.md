@@ -21,8 +21,7 @@
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
+- object
 - ModelAdmin
   - UserAdmin
     - _**[AccountDBAdmin](evennia.accounts.admin#accountdbadmin)**_
@@ -63,14 +62,14 @@
 
 
 ### AccountAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
 
 ```python
 __init__(self, parent_model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -97,44 +96,18 @@ __init__(self, parent_model, admin_site)
 
 
 ### AccountDBAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L523)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L574)]
 
 ```python
 __init__(self, model, admin_site)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### AccountDBAdmin.response_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L248)]
-
-```python
-response_add(self, request, obj, post_url_continue=None)
-```
-
-
-
-
-### AccountDBAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L230)]
-
-```python
-save_model(self, request, obj, form, change)
-```
-
-
- *Custom save actions.*
-
-#### Args:
- - **request** (Request):  Incoming request.
- - **obj** (Object):  Object to save.
- - **form** (Form):  Related form instance.
- - **change** (bool):  False if this is a new save and not an update.
 
 
 
@@ -149,7 +122,7 @@ save_model(self, request, obj, form, change)
 
 #### AccountDBChangeForm.errors
  
- *Returns an ErrorDict for the data provided for the form*
+ *Return an ErrorDict for the data provided for the form.*
 
 #### AccountDBChangeForm.media
  
@@ -157,28 +130,18 @@ save_model(self, request, obj, form, change)
 
 
 ### AccountDBChangeForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/auth/forms.py#L132)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/auth/forms.py#L140)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### AccountDBChangeForm.clean_username
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L39)]
-
-```python
-clean_username(self)
-```
-
-
- *Clean the username and check its existence.*
 
 
 
@@ -193,7 +156,7 @@ clean_username(self)
 
 #### AccountDBCreationForm.errors
  
- *Returns an ErrorDict for the data provided for the form*
+ *Return an ErrorDict for the data provided for the form.*
 
 #### AccountDBCreationForm.media
  
@@ -201,28 +164,18 @@ clean_username(self)
 
 
 ### AccountDBCreationForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/auth/forms.py#L92)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/auth/forms.py#L91)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### AccountDBCreationForm.clean_username
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L74)]
-
-```python
-clean_username(self)
-```
-
-
- *Cleanup username.*
 
 
 
@@ -237,7 +190,7 @@ clean_username(self)
 
 #### AccountForm.errors
  
- *Returns an ErrorDict for the data provided for the form*
+ *Return an ErrorDict for the data provided for the form.*
 
 #### AccountForm.media
  
@@ -245,18 +198,18 @@ clean_username(self)
 
 
 ### AccountForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/forms/models.py#L290)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/forms/models.py#L279)]
 
 ```python
 __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
     initial=None, \
     error_class=<class 'django.forms.utils.ErrorList'>, \
     label_suffix=None, empty_permitted=False, instance=None, \
-    use_required_attribute=None)
+    use_required_attribute=None, renderer=None)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -279,14 +232,14 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 ### AccountInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
 
 ```python
 __init__(self, parent_model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -309,14 +262,14 @@ __init__(self, parent_model, admin_site)
 
 
 ### AccountTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
 
 ```python
 __init__(self, parent_model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 

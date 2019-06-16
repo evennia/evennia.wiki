@@ -33,48 +33,69 @@ these to create custom managers.
 **Module global variables**
 
 - **TICKER_HANDLER**
-- **p**
 
 -------------------
 
 **Module functions**
 
-*No functions in this module.*
+- [call_at_first_save](evennia.typeclasses.models#call_at_first_save)
+- [remove_attributes_on_delete](evennia.typeclasses.models#remove_attributes_on_delete)
 
 -------------------
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
-    - [LockHandler](evennia.locks.lockhandler#lockhandler)
-    - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
-    - [NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)
-    - _**[DbHolder](evennia.typeclasses.models#dbholder)**_
-    - [TagHandler](evennia.typeclasses.tags#taghandler)
-      - [AliasHandler](evennia.typeclasses.tags#aliashandler)
-      - [PermissionHandler](evennia.typeclasses.tags#permissionhandler)
-    - [lazy_property](evennia.utils.utils#lazy_property)
-- type (_builtin_)
+- Exception
+  - ObjectDoesNotExist
+- object
+  - [LockHandler](evennia.locks.lockhandler#lockhandler)
+  - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
+  - [NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)
+  - _**[DbHolder](evennia.typeclasses.models#dbholder)**_
+  - [TagHandler](evennia.typeclasses.tags#taghandler)
+    - [AliasHandler](evennia.typeclasses.tags#aliashandler)
+    - [PermissionHandler](evennia.typeclasses.tags#permissionhandler)
+  - [lazy_property](evennia.utils.utils#lazy_property)
+- type
   - ModelBase
     - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
       - _**[TypeclassBase](evennia.typeclasses.models#typeclassbase)**_
 - Model
+  - ContentType
   - [Tag](evennia.typeclasses.tags#tag)
   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
     - [Attribute](evennia.typeclasses.attributes#attribute)
     - _**[TypedObject](evennia.typeclasses.models#typedobject)**_
-- Exception
-  - ObjectDoesNotExist
 
 -------------------
 
-*No functions found.*
+### call_at_first_save
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L66)]
+
+```python
+call_at_first_save(sender, instance, created, **kwargs)
+```
+
+
+ *Receives a signal just after the object is saved.*
+
+
+### remove_attributes_on_delete
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L74)]
+
+```python
+remove_attributes_on_delete(sender, instance, **kwargs)
+```
+
+
+ *Wipe object's Attributes when it's deleted*
+
+
 
 -------------------
 
 ## DbHolder
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L105)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L126)]
 
 
  *Holder for allowing property access of attributes*
@@ -86,25 +107,15 @@ these to create custom managers.
 
 
 ### DbHolder.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L108)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L129)]
 
 ```python
 __init__(self, obj, name, manager_name="attributes")
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
-
-
-
-
-
-### DbHolder.get_all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L125)]
-
-```python
-get_all(self)
-```
 
 
 
@@ -114,7 +125,7 @@ get_all(self)
 -------------------
 
 ## TypeclassBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L72)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L93)]
 
 
  *Metaclass which should be set for the root of model proxies*
@@ -132,7 +143,7 @@ get_all(self)
 -------------------
 
 ## TypedObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L155)]
 
 
  *Abstract Django model.*
@@ -206,7 +217,7 @@ get_all(self)
 
 
 ### TypedObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -257,222 +268,35 @@ __init__(self, *args, **kwargs)
 #### TypedObject.tags
  *Handler*
 
-### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L526)]
+### TypedObject.web_get_create_url
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L777)]
 
 ```python
-access(self, accessing_obj, access_type="read", default=False, \
-    no_superuser_bypass=False, **kwargs)
+web_get_create_url(cls)
 ```
 
 
- *Determines if another object has permission to access this one.*
+ *Returns the URI path for a View that allows users to create new*
+ *instances of this object.*
 
-#### Args:
- - **accessing_obj** (str):  Object trying to access this one.
- - **access_type** (str, optional):  Type of access sought.
- - **default** (bool, optional):  What to return if no lock of
-  access_type was found
- - **no_superuser_bypass** (bool, optional):  Turn off the
-  superuser lock bypass (be careful with this one).
+ *ex. Chargen = '/characters/create/'*
 
-#### Kwargs:
- - **kwargs** (any):  Ignored, but is there to make the api
-  consistent with the object-typeclass method access, which
-  use it to feed to its hook methods.
+ *For this to work, the developer must have defined a named view somewhere*
+ *in urls.py that follows the format 'modelname-action', so in this case*
+ *a named view of 'character-create' would be referenced by this method.*
 
-### TypedObject.at_idmapper_flush
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L374)]
+ *ex.*
+ *url(r'characters/create/', ChargenView.as_view(), name='character-create')*
 
-```python
-at_idmapper_flush(self)
-```
+ *If no View has been created and defined in urls.py, returns an*
+ *HTML anchor.*
 
-
- *This is called when the idmapper cache is flushed and*
- *allows customized actions when this happens.*
+ *This method is naive and simply returns a path. Securing access to*
+ *the actual view and limiting who can create new objects is the*
+ *developer's responsibility.*
 
 #### Returns:
- - **do_flush** (bool):  If True, flush this object as normal. If
-  False, don't flush and expect this object to handle
-  the flushing on its own.
-
-#### Notes:
-The default implementation relies on being able to clear
-Django's Foreignkey cache on objects not affected by the
-flush (notably objects with an NAttribute stored). We rely
-on this cache being stored on the format "_<fieldname>_cache".
-If Django were to change this name internally, we need to
-update here (unlikely, but marking just in case).
-
-### TypedObject.at_rename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L726)]
-
-```python
-at_rename(self, oldname, newname)
-```
-
-
- *This Hook is called by @name on a successful rename.*
-
-#### Args:
- - **oldname** (str):  The instance's original name.
- - **newname** (str):  The new name for the instance.
-
-### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L547)]
-
-```python
-check_permstring(self, permstring)
-```
-
-
- *This explicitly checks if we hold particular permission*
- *without involving any locks.*
-
-#### Args:
- - **permstring** (str):  The permission string to check against.
-
-#### Returns:
- - **result** (bool):  If the permstring is passed or not.
-
-### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L594)]
-
-```python
-delete(self)
-```
-
-
- *Cleaning up handlers on the typeclass level*
-
-### TypedObject.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L676)]
-
-```python
-get_display_name(self, looker, **kwargs)
-```
-
-
- *Displays the name of the object in a viewer-aware manner.*
-
-#### Args:
- - **looker** (TypedObject, optional):  The object or account that is looking
-  at/getting inforamtion for this object. If not given, some
-  'safe' minimum level should be returned.
-
-#### Returns:
- - **name** (str):  A string containing the name of the object,
-  including the DBREF if this user is privileged to control
-  said object.
-
-#### Notes:
-This function could be extended to change how object names
-appear to users in character, but be wary. This function
-does not change an object's keys or aliases when
-searching, and is expected to produce something useful for
-builders.
-
-### TypedObject.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L702)]
-
-```python
-get_extra_info(self, looker, **kwargs)
-```
-
-
- *Used when an object is in a list of ambiguous objects as an*
- *additional information tag.*
-
- *For instance, if you had potions which could have varying*
- *levels of liquid left in them, you might want to display how*
- *many drinks are left in each when selecting which to drop, but*
- *not in your normal inventory listing.*
-
-#### Args:
- - **looker** (TypedObject):  The object or account that is looking
-  at/getting information for this object.
-
-#### Returns:
- - **info** (str):  A string with disambiguating information,
-  conventionally with a leading space.
-
-### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L413)]
-
-```python
-is_typeclass(self, typeclass, exact=True)
-```
-
-
- *Returns true if this object has this type OR has a typeclass*
- *which is an subclass of the given typeclass. This operates on*
- *the actually loaded typeclass (this is important since a*
- *failing typeclass may instead have its default currently*
- *loaded) typeclass - can be a class object or the python path*
- *to such an object to match against.*
-
-#### Args:
- - **typeclass** (str or class):  A class or the full python path
-  to the class to check.
- - **exact** (bool, optional):  Returns true only if the object's
-  type is exactly this typeclass, ignoring parents.
-
-#### Returns:
- - **is_typeclass** (bool):  If this typeclass matches the given
-  typeclass.
-
-### TypedObject.set_class_from_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
-
-```python
-set_class_from_typeclass(self, typeclass_path=None)
-```
-
-
-
-
-### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L446)]
-
-```python
-swap_typeclass(self, new_typeclass, clean_attributes=False, \
-    run_start_hooks="all", no_default=True, clean_cmdsets=False)
-```
-
-
- *This performs an in-situ swap of the typeclass. This means*
- *that in-game, this object will suddenly be something else.*
- *Account will not be affected. To 'move' an account to a different*
- *object entirely (while retaining this object's type), use*
- *self.account.swap_object().*
-
- *Note that this might be an error prone operation if the*
- *old/new typeclass was heavily customized - your code*
- *might expect one and not the other, so be careful to*
- *bug test your code if using this feature! Often its easiest*
- *to create a new object and just swap the account over to*
- *that one instead.*
-
-#### Args:
- - **new_typeclass** (str or classobj):  Type to switch to.
- - **clean_attributes** (bool or list, optional):  Will delete all
-  attributes stored on this object (but not any of the
-  database fields such as name or location). You can't get
-  attributes back, but this is often the safest bet to make
-  sure nothing in the new typeclass clashes with the old
-  one. If you supply a list, only those named attributes
-  will be cleared.
- - **run_start_hooks** (str or None, optional):  This is either None,
-  to not run any hooks, "all" to run all hooks defined by
-  at_first_start, or a string giving the name of the hook
-  to run (for example 'at_object_creation'). This will
-  always be called without arguments.
- - **no_default** (bool, optiona):  If set, the swapper will not
-  allow for swapping to a default typeclass in case the
-  given one fails for some reason. Instead the old one will
-  be preserved.
- - **clean_cmdsets** (bool, optional):  Delete all cmdsets on the object.
+ - **path** (str):  URI path to object creation page, if defined.
 
 
 

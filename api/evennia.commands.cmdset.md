@@ -44,12 +44,12 @@ Set theory.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- UserDict
-  - WeakKeyDictionary
-- object (_builtin_)
+- object
   - _**[CmdSet](evennia.commands.cmdset#cmdset)**_
-- type (_builtin_)
+- type
   - _**[_CmdSetMeta](evennia.commands.cmdset#_cmdsetmeta)**_
+- MutableMapping
+  - WeakKeyDictionary
 
 -------------------
 
@@ -162,149 +162,6 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-
-### CmdSet.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L435)]
-
-```python
-add(self, cmd)
-```
-
-
- *Add a new command or commands to this CmdSetcommand, a list of*
- *commands or a cmdset to this cmdset. Note that this is *not**
- *a merge operation (that is handled by the + operator).*
-
-#### Args:
- - **cmd** (Command, list, Cmdset):  This allows for adding one or
-  more commands to this Cmdset in one go. If another Cmdset
-  is given, all its commands will be added.
-
-#### Notes:
-If cmd already exists in set, it will replace the old one
-(no priority checking etc happens here). This is very useful
-when overloading default commands).
-
-If cmd is another cmdset class or -instance, the commands of
-that command set is added to this one, as if they were part of
-the original cmdset definition. No merging or priority checks
-are made, rather later added commands will simply replace
-existing ones to make a unique set.
-
-### CmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L612)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
- *Hook method - this should be overloaded in the inheriting*
- *class, and should take care of populating the cmdset by use of*
- *self.add().*
-
-### CmdSet.count
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L537)]
-
-```python
-count(self)
-```
-
-
- *Number of commands in set.*
-
-#### Returns:
- - **N** (int):  Number of commands in this Cmdset.
-
-### CmdSet.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L519)]
-
-```python
-get(self, cmd)
-```
-
-
- *Get a command from the cmdset. This is mostly useful to*
- *check if the command is part of this cmdset or not.*
-
-#### Args:
- - **cmd** (Command or str):  Either the Command object or its key.
-
-#### Returns:
- - **cmd** (Command):  The first matching Command in the set.
-
-### CmdSet.get_all_cmd_keys_and_aliases
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L590)]
-
-```python
-get_all_cmd_keys_and_aliases(self, caller=None)
-```
-
-
- *Collects keys/aliases from commands*
-
-#### Args:
- - **caller** (Object, optional):  If set, this is used to check access permissions
-  on each command. Only commands that pass are returned.
-
-#### Returns:
- - **names** (list):  A list of all command keys and aliases in this cmdset. If `caller`
-  was given, this list will only contain commands to which `caller` passed
-  the `call` locktype check.
-
-### CmdSet.get_system_cmds
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L547)]
-
-```python
-get_system_cmds(self)
-```
-
-
- *Get system commands in cmdset*
-
-#### Returns:
- - **sys_cmds** (list):  The system commands in the set.
-
-#### Notes:
-As far as the Cmdset is concerned, system commands are any
-commands with a key starting with double underscore __.
-These are excempt from merge operations.
-
-### CmdSet.make_unique
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L562)]
-
-```python
-make_unique(self, caller)
-```
-
-
- *Remove duplicate command-keys (unsafe)*
-
-#### Args:
- - **caller** (object):  Commands on this object will
-  get preference in the duplicate removal.
-
-#### Notes:
-This is an unsafe command meant to clean out a cmdset of
-doublet commands after it has been created. It is useful
-for commands inheriting cmdsets from the cmdhandler where
-obj-based cmdsets always are added double. Doublets will
-be weeded out with preference to commands defined on
-caller, otherwise just by first-come-first-served.
-
-### CmdSet.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L499)]
-
-```python
-remove(self, cmd)
-```
-
-
- *Remove a command instance from the cmdset.*
-
-#### Args:
- - **cmd** (Command or str):  Either the Command object to remove
-  or the key of such a command.
 
 
 

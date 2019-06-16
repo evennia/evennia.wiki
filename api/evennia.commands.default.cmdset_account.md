@@ -27,7 +27,7 @@ command method rather than caller.msg().
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
+- object
   - [CmdSet](evennia.commands.cmdset#cmdset)
     - _**[AccountCmdSet](evennia.commands.default.cmdset_account#accountcmdset)**_
 
@@ -66,16 +66,6 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-
-### AccountCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_account.py#L25)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
- *Populates the cmdset*
 
 
 

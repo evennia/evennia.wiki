@@ -179,8 +179,8 @@ script = create.create_script()
 
 **Module global variables**
 
-- **BATCHCODE**
 - **BATCHCMD**
+- **BATCHCODE**
 
 -------------------
 
@@ -194,10 +194,9 @@ script = create.create_script()
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
-    - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_
-    - _**[BatchCommandProcessor](evennia.utils.batchprocessors#batchcommandprocessor)**_
+- object
+  - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_
+  - _**[BatchCommandProcessor](evennia.utils.batchprocessors#batchcommandprocessor)**_
 
 -------------------
 
@@ -228,7 +227,7 @@ read_batchfile(pythonpath, file_ending=".py")
 
 
 ### tb_filename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L292)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L296)]
 
 ```python
 tb_filename(tb)
@@ -239,7 +238,7 @@ tb_filename(tb)
 
 
 ### tb_iter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L301)]
 
 ```python
 tb_iter(tb)
@@ -253,7 +252,7 @@ tb_iter(tb)
 -------------------
 
 ## BatchCodeProcessor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L304)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L308)]
 
 
  *This implements a batch-code processor*
@@ -263,57 +262,6 @@ tb_iter(tb)
 
 
 
-
-### BatchCodeProcessor.code_exec
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L368)]
-
-```python
-code_exec(self, code, extra_environ=None, debug=False)
-```
-
-
- *Execute a single code block, including imports and appending*
- *global vars.*
-
-#### Args:
- - **code** (str):  Code to run.
- - **extra_environ** (dict):  Environment variables to run with code.
- - **debug** (bool, optional):  Set the DEBUG variable in the execution
-  namespace.
-
-#### Returns:
- - **err** (str or None):  An error code or None (ok).
-
-### BatchCodeProcessor.parse_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L310)]
-
-```python
-parse_file(self, pythonpath)
-```
-
-
- *This parses the lines of a batchfile according to the following*
- *rules:*
-
-#### Args:
- - **pythonpath** (str):  The dot-python path to the file.
-
-#### Returns:
- - **codeblocks** (list):  A list of all #CODE blocks, each with
-  prepended #HEADER data. If no #CODE blocks were found,
-  this will be a list of one element.
-
-#### Notes:
-1. Code before a #CODE/HEADER block are considered part of
-  the first code/header block or is the ONLY block if no
-  #CODE/HEADER blocks are defined.
-2. Lines starting with #HEADER starts a header block (ends other blocks)
-3. Lines starting with #CODE begins a code block (ends other blocks)
-4. Lines starting with #INSERT are on form #INSERT filename. Code from
-  this file are processed with their headers *separately* before
-  being inserted at the point of the #INSERT.
-5. Code after the last block is considered part of the last header/code
-  block
 
 
 
@@ -330,30 +278,6 @@ parse_file(self, pythonpath)
 
 
 
-
-### BatchCommandProcessor.parse_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L252)]
-
-```python
-parse_file(self, pythonpath)
-```
-
-
- *This parses the lines of a batchfile according to the following*
- *rules:*
-  1) # at the beginning of a line marks the end of the command before
-  it. It is also a comment and any number of # can exist on
-  subsequent lines (but not inside comments).
-  2) #INSERT at the beginning of a line imports another
-  batch-cmd file file and pastes it into the batch file as if
-  it was written there.
-  3) Commands are placed alone at the beginning of a line and their
-  arguments are considered to be everything following (on any
-  number of lines) until the next comment line beginning with #.
-  4) Newlines are ignored in command definitions
-  5) A completely empty line in a command line definition is condered
-  a newline (so two empty lines is a paragraph).
-  6) Excess spaces and indents inside arguments are stripped.
 
 
 

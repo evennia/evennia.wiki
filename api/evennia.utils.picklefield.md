@@ -5,7 +5,7 @@
 
 Pickle field implementation for Django.
 
-Modified for Evennia by Griatch.
+Modified for Evennia by Griatch and the Evennia community.
 
 -------------------
 
@@ -25,11 +25,14 @@ Modified for Evennia by Griatch.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
-    - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
-- str (_builtin_)
+- Exception
+  - ValidationError
+- object
+  - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
+- str
   - _**[PickledObject](evennia.utils.picklefield#pickledobject)**_
+- date
+  - datetime
 - Field
   - _**[PickledObjectField](evennia.utils.picklefield#pickledobjectfield)**_
 - Field
@@ -38,13 +41,11 @@ Modified for Evennia by Griatch.
 - Widget
   - Textarea
     - _**[PickledWidget](evennia.utils.picklefield#pickledwidget)**_
-- Exception
-  - ValidationError
 
 -------------------
 
 ### dbsafe_decode
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L113)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L101)]
 
 ```python
 dbsafe_decode(value, compress_object=False)
@@ -55,10 +56,10 @@ dbsafe_decode(value, compress_object=False)
 
 
 ### dbsafe_encode
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L99)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L87)]
 
 ```python
-dbsafe_encode(value, compress_object=False, pickle_protocol=2)
+dbsafe_encode(value, compress_object=False, pickle_protocol=4)
 ```
 
 
@@ -66,7 +67,7 @@ dbsafe_encode(value, compress_object=False, pickle_protocol=2)
 
 
 ### wrap_conflictual_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L93)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L81)]
 
 ```python
 wrap_conflictual_object(obj)
@@ -80,33 +81,23 @@ wrap_conflictual_object(obj)
 -------------------
 
 ## PickledFormField
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L144)]
 
 
-
+ *This represents one input field for the form.*
 
 
 
 ### PickledFormField.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L159)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
-
-
-
-
-
-### PickledFormField.clean
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L158)]
-
-```python
-clean(self, value)
-```
 
 
 
@@ -116,7 +107,7 @@ clean(self, value)
 -------------------
 
 ## PickledObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L64)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L52)]
 
 
  *A subclass of string so it can be told whether a string is a pickled*
@@ -140,7 +131,7 @@ clean(self, value)
 -------------------
 
 ## PickledObjectField
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L175)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L189)]
 
 
  *A field that will accept *any* python object and store it in the*
@@ -152,6 +143,10 @@ clean(self, value)
  *use the ``isnull`` lookup type correctly.*
 
 
+#### PickledObjectField.db_tablespace
+ 
+
+
 #### PickledObjectField.description
  
 
@@ -160,124 +155,21 @@ clean(self, value)
  
  *Flattened version of choices tuple.*
 
-#### PickledObjectField.rel
- 
-
-
 #### PickledObjectField.unique
  
 
 
 
 ### PickledObjectField.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L186)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L200)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
-
-
-
-
-
-### PickledObjectField.formfield
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L234)]
-
-```python
-formfield(self, **kwargs)
-```
-
-
-
-
-### PickledObjectField.from_db_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L211)]
-
-```python
-from_db_value(self, value, *args)
-```
-
-
- *B64decode and unpickle the object, optionally decompressing it.*
-
- *If an error is raised in de-pickling and we're sure the value is*
- *a definite pickle, the error is allowed to propagate. If we*
- *aren't sure if the value is a pickle or not, then we catch the*
- *error and return the original value instead.*
-
-### PickledObjectField.get_db_prep_lookup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L269)]
-
-```python
-get_db_prep_lookup(self, lookup_type, value, connection=None, \
-    prepared=False)
-```
-
-
-
-
-### PickledObjectField.get_db_prep_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L241)]
-
-```python
-get_db_prep_value(self, value, connection=None, prepared=False)
-```
-
-
- *Pickle and b64encode the object, optionally compressing it.*
-
- *The pickling protocol is specified explicitly (by default 2),*
- *rather than as -1 or HIGHEST_PROTOCOL, because we don't want the*
- *protocol to change over time. If it did, ``exact`` and ``in``*
- *lookups would likely fail, since pickle would now be generating*
- *a different string.*
-
-### PickledObjectField.get_default
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L191)]
-
-```python
-get_default(self)
-```
-
-
- *Returns the default value for this field.*
-
- *The default implementation on models.Field calls force_unicode*
- *on the default, which means you can't set arbitrary Python*
- *objects as the default. To fix this, we just return the value*
- *without calling force_unicode on it. Note that if you set a*
- *callable as a default, the field will still call it. It will*
- **not* try to pickle and encode it.*
-
-### PickledObjectField.get_internal_type
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L266)]
-
-```python
-get_internal_type(self)
-```
-
-
-
-
-### PickledObjectField.pre_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L237)]
-
-```python
-pre_save(self, model_instance, add)
-```
-
-
-
-
-### PickledObjectField.value_to_string
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L262)]
-
-```python
-value_to_string(self, obj)
-```
 
 
 
@@ -287,10 +179,10 @@ value_to_string(self, obj)
 -------------------
 
 ## PickledWidget
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L121)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L109)]
 
 
-
+ *This is responsible for outputting HTML representing a given field.*
 
 
 #### PickledWidget.is_hidden
@@ -303,28 +195,18 @@ value_to_string(self, obj)
 
 
 ### PickledWidget.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/forms/widgets.py#L449)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/forms/widgets.py#L455)]
 
 ```python
 __init__(self, attrs=None)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### PickledWidget.render
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L122)]
-
-```python
-render(self, name, value, attrs=None)
-```
-
-
- *Display of the PickledField in django admin*
 
 
 

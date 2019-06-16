@@ -96,7 +96,6 @@ DefaultLock:   Exits:          controls who may traverse the exit to
 **Module global variables**
 
 - **CF_MAPPING**
-- **pe**
 
 -------------------
 

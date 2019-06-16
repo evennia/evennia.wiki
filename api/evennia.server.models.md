@@ -26,8 +26,6 @@ manager's conf() method.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
 - Manager
   - [ServerConfigManager](evennia.server.manager#serverconfigmanager)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
@@ -41,7 +39,7 @@ manager's conf() method.
 -------------------
 
 ## ServerConfig
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L30)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L27)]
 
 
  *On-the fly storage of global settings.*
@@ -66,32 +64,18 @@ manager's conf() method.
 
 
 ### ServerConfig.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/base.py#L473)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/db/models/base.py#L385)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### ServerConfig.store
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L116)]
-
-```python
-store(self, key, value)
-```
-
-
- *Wrap the storage.*
-
-#### Args:
- - **key** (str):  The name of this store.
- - **value** (str):  The data to store with this `key`.
 
 
 

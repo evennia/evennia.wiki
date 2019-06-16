@@ -34,8 +34,7 @@ account info and OOC account configuration variables etc.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
+- object
 - AbstractBaseUser
   - AbstractUser
     - _**[AccountDB](evennia.accounts.models#accountdb)**_
@@ -57,7 +56,7 @@ account info and OOC account configuration variables etc.
 -------------------
 
 ## AccountDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/models.py#L49)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/models.py#L50)]
 
 
  *This is a special model using Django's 'profile' functionality*
@@ -167,7 +166,7 @@ account info and OOC account configuration variables etc.
 
 
 ### AccountDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)

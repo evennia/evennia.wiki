@@ -271,7 +271,7 @@ def mdfilename(module):
             it straight off.
 
     """
-    if isinstance(module, basestring):
+    if isinstance(module, str):
         modfile = module
     else:
         modfile = module.__name__
@@ -462,7 +462,7 @@ def func2md(func, clsname="", depth=3):
             args.append(vargs.pop(0))
         else:
             default = defaults.pop(0)
-            if isinstance(default, basestring):
+            if isinstance(default, str):
                 default = "\"%s\"" % default
             else:
                 default = "%s" % str(default)
@@ -606,7 +606,7 @@ def module2md(module, depth=1):
         if not name.startswith("_") and name not in found:
             if hasattr(obj, "__module__") and obj.__module__ != modname:
                 continue
-            if hasattr(obj, "__name__") and not obj.__name__.startswith(modname):
+            if hasattr(obj, "__name__") and obj.__name__ is not None and not obj.__name__.startswith(modname):
                 continue
             comments = inspect.getcomments(obj)
             comments = ": %s" % comments if comments else ""

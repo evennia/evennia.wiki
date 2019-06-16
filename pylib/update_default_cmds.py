@@ -101,6 +101,7 @@ def get_command_docs(directory="commands/default/"):
     """
     directory = os.path.join(os.path.dirname(os.path.abspath(evennia.__file__)), directory)
     print("directory set to %s" % directory)
+
     NOUSE = ("muxcommand.py", "syscommands.py", "tests.py")
 
     cmddict = collections.defaultdict(list)

@@ -42,12 +42,11 @@ therefore always be limited to superusers only.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
+- object
+  - range
   - [CmdSet](evennia.commands.cmdset#cmdset)
     - _**[BatchInteractiveCmdSet](evennia.commands.default.batchprocess#batchinteractivecmdset)**_
     - _**[BatchSafeCmdSet](evennia.commands.default.batchprocess#batchsafecmdset)**_
-- Sequence
-  - newrange
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
     - _**[CmdBatchCode](evennia.commands.default.batchprocess#cmdbatchcode)**_
@@ -157,7 +156,7 @@ step_pointer(caller, step=1)
 -------------------
 
 ## BatchInteractiveCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L836)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L845)]
 
 
  *The cmdset for the interactive batch processor mode.*
@@ -186,22 +185,12 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-### BatchInteractiveCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L843)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
- *init the cmdset*
-
 
 
 -------------------
 
 ## BatchSafeCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L822)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L831)]
 
 
  *The base cmdset for the batch processor.*
@@ -232,22 +221,12 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-### BatchSafeCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L831)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
- *Init the cmdset*
-
 
 
 -------------------
 
 ## CmdBatchCode
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L330)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L335)]
 
 
  *build from batch-code file*
@@ -269,7 +248,7 @@ at_cmdset_creation(self)
 
 
 ### CmdBatchCode.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -283,16 +262,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdBatchCode.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L355)]
-
-```python
-func(self)
-```
-
-
- *Starts the processor.*
 
 
 
@@ -317,7 +286,7 @@ func(self)
 
 
 ### CmdBatchCommands.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -332,22 +301,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdBatchCommands.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L244)]
-
-```python
-func(self)
-```
-
-
- *Starts the processor.*
-
 
 
 -------------------
 
 ## CmdStateAbort
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L444)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L453)]
 
 
  *@abort*
@@ -359,7 +318,7 @@ func(self)
 
 
 ### CmdStateAbort.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -374,22 +333,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdStateAbort.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L456)]
-
-```python
-func(self)
-```
-
-
- *Exit back to default.*
-
 
 
 -------------------
 
 ## CmdStateBB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L585)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L594)]
 
 
  *bb*
@@ -400,7 +349,7 @@ func(self)
 
 
 ### CmdStateBB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -415,22 +364,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdStateBB.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L596)]
-
-```python
-func(self)
-```
-
-
-
-
 
 
 -------------------
 
 ## CmdStateBL
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L607)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L616)]
 
 
  *bl*
@@ -441,7 +380,7 @@ func(self)
 
 
 ### CmdStateBL.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -456,22 +395,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdStateBL.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L618)]
-
-```python
-func(self)
-```
-
-
-
-
 
 
 -------------------
 
 ## CmdStateCC
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L687)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L696)]
 
 
  *cc*
@@ -482,7 +411,7 @@ func(self)
 
 
 ### CmdStateCC.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -493,16 +422,6 @@ __init__(self, **kwargs)
  *optional kwargs will be set as properties on the Command at runtime,*
  *overloading evential same-named class properties.*
 
-
-
-
-
-### CmdStateCC.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L698)]
-
-```python
-func(self)
-```
 
 
 
@@ -512,7 +431,7 @@ func(self)
 -------------------
 
 ## CmdStateHH
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L779)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L788)]
 
 
  *Help command*
@@ -520,7 +439,7 @@ func(self)
 
 
 ### CmdStateHH.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -531,16 +450,6 @@ __init__(self, **kwargs)
  *optional kwargs will be set as properties on the Command at runtime,*
  *overloading evential same-named class properties.*
 
-
-
-
-
-### CmdStateHH.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L786)]
-
-```python
-func(self)
-```
 
 
 
@@ -550,7 +459,7 @@ func(self)
 -------------------
 
 ## CmdStateJJ
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L716)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L725)]
 
 
  *jj <command number>*
@@ -560,7 +469,7 @@ func(self)
 
 
 ### CmdStateJJ.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -571,16 +480,6 @@ __init__(self, **kwargs)
  *optional kwargs will be set as properties on the Command at runtime,*
  *overloading evential same-named class properties.*
 
-
-
-
-
-### CmdStateJJ.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L726)]
-
-```python
-func(self)
-```
 
 
 
@@ -590,7 +489,7 @@ func(self)
 -------------------
 
 ## CmdStateJL
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L740)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L749)]
 
 
  *jl <command number>*
@@ -600,7 +499,7 @@ func(self)
 
 
 ### CmdStateJL.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -615,22 +514,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdStateJL.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L750)]
-
-```python
-func(self)
-```
-
-
-
-
 
 
 -------------------
 
 ## CmdStateLL
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L462)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L471)]
 
 
  *ll*
@@ -641,7 +530,7 @@ func(self)
 
 
 ### CmdStateLL.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -656,22 +545,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdStateLL.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L473)]
-
-```python
-func(self)
-```
-
-
-
-
 
 
 -------------------
 
 ## CmdStateNL
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L563)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L572)]
 
 
  *nl*
@@ -682,7 +561,7 @@ func(self)
 
 
 ### CmdStateNL.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -693,16 +572,6 @@ __init__(self, **kwargs)
  *optional kwargs will be set as properties on the Command at runtime,*
  *overloading evential same-named class properties.*
 
-
-
-
-
-### CmdStateNL.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L574)]
-
-```python
-func(self)
-```
 
 
 
@@ -712,7 +581,7 @@ func(self)
 -------------------
 
 ## CmdStateNN
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L542)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L551)]
 
 
  *nn*
@@ -722,7 +591,7 @@ func(self)
 
 
 ### CmdStateNN.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -733,16 +602,6 @@ __init__(self, **kwargs)
  *optional kwargs will be set as properties on the Command at runtime,*
  *overloading evential same-named class properties.*
 
-
-
-
-
-### CmdStateNN.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L552)]
-
-```python
-func(self)
-```
 
 
 
@@ -752,7 +611,7 @@ func(self)
 -------------------
 
 ## CmdStatePP
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L477)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L486)]
 
 
  *pp*
@@ -762,7 +621,7 @@ func(self)
 
 
 ### CmdStatePP.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -777,22 +636,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdStatePP.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L487)]
-
-```python
-func(self)
-```
-
-
- *This checks which type of processor we are running.*
-
 
 
 -------------------
 
 ## CmdStateQQ
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L764)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L773)]
 
 
  *qq*
@@ -802,7 +651,7 @@ func(self)
 
 
 ### CmdStateQQ.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -817,22 +666,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdStateQQ.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L774)]
-
-```python
-func(self)
-```
-
-
-
-
 
 
 -------------------
 
 ## CmdStateRR
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L498)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L507)]
 
 
  *rr*
@@ -843,7 +682,7 @@ func(self)
 
 
 ### CmdStateRR.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -858,22 +697,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdStateRR.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L509)]
-
-```python
-func(self)
-```
-
-
-
-
 
 
 -------------------
 
 ## CmdStateRRR
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L520)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L529)]
 
 
  *rrr*
@@ -884,7 +713,7 @@ func(self)
 
 
 ### CmdStateRRR.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -899,22 +728,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdStateRRR.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L531)]
-
-```python
-func(self)
-```
-
-
-
-
 
 
 -------------------
 
 ## CmdStateSL
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L658)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L667)]
 
 
  *sl [steps]*
@@ -926,7 +745,7 @@ func(self)
 
 
 ### CmdStateSL.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -941,22 +760,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdStateSL.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L670)]
-
-```python
-func(self)
-```
-
-
-
-
 
 
 -------------------
 
 ## CmdStateSS
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L629)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L638)]
 
 
  *ss [steps]*
@@ -968,7 +777,7 @@ func(self)
 
 
 ### CmdStateSS.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -979,16 +788,6 @@ __init__(self, **kwargs)
  *optional kwargs will be set as properties on the Command at runtime,*
  *overloading evential same-named class properties.*
 
-
-
-
-
-### CmdStateSS.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L641)]
-
-```python
-func(self)
-```
 
 
 
