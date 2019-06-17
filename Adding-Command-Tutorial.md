@@ -17,9 +17,10 @@ it just `mygame` here). Now you want to try to add a new command. This is the fa
 Below is an example how this all could look for the echo command:
 
 ```python
-        # file mygame/commands/command.py
-        #[...]
+        # in file mygame/commands/command.py
+
         from evennia import default_cmds
+
         class CmdEcho(default_cmds.MuxCommand):
             """
             Simple command example
@@ -33,7 +34,6 @@ Below is an example how this all could look for the echo command:
             key = "echo"
     
             def func(self):
-                "This actually does things" 
                 if not self.args:
                     self.caller.msg("You didn't enter anything!")           
                 else:
