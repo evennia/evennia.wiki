@@ -11,7 +11,20 @@ each other) is called the connection *Protocol*. The most common such protocol f
 *Telnet* protocol. All Portal Sessions are stored and managed by the Portal's *sessionhandler*.
 
 It's technically sometimes hard to separate the concept of *PortalSession* from the concept of
-*Protocol* since both depend heavily on the other.
+*Protocol* since both depend heavily on the other (they are often created as the same class). When data flows through this part of the system, this is how it goes 
+
+```
+# In the Portal
+You <-> 
+  Protocol + PortalSession <-> 
+    PortalSessionHandler <->
+      (AMP) <-> 
+        ServerSessionHandler <->
+          ServerSession <->
+            InputFunc  
+```
+
+(See the [Message Path](Messagepath) for the bigger picture of how data flows through Evennia). The parts that needs to be customized to make your own custom protocol is the `Protocol + PortalSession` (which translates between data coming in/out over the wire to/from Evennia internal representation) as well as the `InputFunc` (which handles incoming data somehow).
 
 ## Adding custom Protocols
 
@@ -32,6 +45,8 @@ modules, you could do the following:
     # or, if you want to add to the Portal
     PORTAL_SERVICES_PLUGIN_MODULES.append('server.conf.my_portal_plugins') 
 ```
+
+When adding a new connection you'll most likely only need to add new things to the `PORTAL_SERVICES_PLUGIN_MODULES`.
 
 This module can contain whatever you need to define your protocol, but it *must* contain a function
 `start_plugin_services(app)`. This is called by the Portal as part of its upstart. The function
@@ -77,62 +92,117 @@ Writing a stable communication protocol from scratch is not something we'll cove
 trivial task. The good news is that Twisted offers implementations of many common protocols, ready
 for adapting. 
 
-Writing a protocol implementation in Twisted usually involves creating a class inheriting from a
-suitable Twisted parent, then overloading the methods that particular protocol requires so that it
-talks to Evennia. Whenever a new connection is made via this protocol, an instance of this class
-will be called. As various states change, specific-named methods on the class will be called (what
-they are named depends on the Twisted implementation). 
+Writing a protocol implementation in Twisted usually involves creating a class inheriting from an already existing Twisted protocol class and from `evennia.server.session.Session` (multiple inheritance), then overloading the methods that particular protocol uses to link them to the Evennia-specific inputs. 
 
-A straight-forward protocol (like Telnet) is assumed to at least have the following components
-(although the actual method names might vary):
+Here's a example to show the concept: 
 
-- `connectionMade` - called when a new connection is made. This must call `self.init_session()` with three arguments: an *identifier* for the protocol type (e.g. the string 'telnet' or 'ssh'), the *IP address* of the client connecting, and a reference to the *sessionhandler*. The sessionhandler is by convention made available by storing it on the protocol's *Factory* in `evennia/server/portal/portal.py`, see that file for examples. Doing it this way avoids many possible recursive import issues.
-- `connectionLost` - called when connection is dropped for whatever reason. This must call `self.sessionhandler.disconnect(self)` so the handler can make sure the disconnect is reported to the rest of the system.
-- `getData` - data arriving from the player to Evennia. This should apply whatever custom formatting this protocol needs, then relay the data to `self.sessionhandler.data_in(self, msg, data)`.
-- `sendLine` - data from Server to Player. This is called by hook `data_out()` below.
+```python
+# In module that we'll later add to the system through PORTAL_SERVICE_PLUGIN_MODULES
 
-See an example of this in [server/telnet.py](https://github.com/evennia/evennia/blob/master/evennia/server/portal/telnet.py).
+# pseudo code 
+from twisted.something import TwistedClient
+# this class is used both for Portal- and Server Sessions
+from evennia.server.session import Session 
+
+class MyCustomClient(TwistedClient, Session): 
+    # through the Session, .sessionhandler (the PortalSessionHandler) will be available
+    # as a property on this class
+
+    # these are methods we must know that TwistedClient uses for 
+    # communication. Name and arguments could vary for different Twisted protocols
+    def onOpen(self, *args, **kwargs):
+        # called, let's say when the client first connects
+        # do whatever we need to do when connecting
+
+    def onClose(self, reason, *args, **kwargs):
+        # called when the client connection is dropped
+        # link to the Evennia equivalent
+        self.disconnect(reason)
+
+    def onMessage(self, indata, *args, **kwargs): 
+        # called with incoming data
+        # convert as needed here        
+        self.data_in(data=indata) 
+
+    def sendMessage(self, outdata, *args, **kwargs):
+        # called to send data out
+        # modify if needed        
+        super().sendMessage(self, outdata, *args, **kwargs)
+
+     # these are Evennia methods. They must all exist and look exactly like this
+     # The above twisted-methods call them and vice-versa. This connects the protocol
+     # the Evennia internals.  
+     
+     def disconnect(self, reason=None): 
+         """
+         Called when connection closes. 
+         This can also be called directly by Evennia when manually closing the connection.
+         Do any cleanups here.
+         """
+         self.sessionhandler.disconnect(self)
+
+     def at_login(self): 
+         """
+         Called when this session authenticates by the server (if applicable)
+         """    
+
+     def data_in(self, **kwargs):
+         """
+         Data going into the server should go through this method. It 
+         should pass data into `sessionhandler.data_in`. THis will be called
+         by the sessionhandler with the data it gets from the approrpriate 
+         send_* method found later in this protocol. 
+         """
+         self.sessionhandler.data_in(self, text=kwargs['data'])
+
+     def data_out(self, **kwargs):
+         """
+         Data going out from the server should go through this method. It should
+         hand off to the protocol's send method, whatever it's called.
+         """
+         # we assume we have a 'text' outputfunc
+         self.onMessage(kwargs['text'])
+
+     # 'outputfuncs' are defined as `send_<outputfunc_name>`. From in-code, they are called 
+     # with `msg(outfunc_name=<data>)`. 
+
+     def send_text(self, txt, *args, **kwargs): 
+         """
+         Send text, used with e.g. `session.msg(text="foo")`
+         """
+         # we make use of the 
+         self.data_out(text=txt)
+
+     def send_default(self, cmdname, *args, **kwargs): 
+         """
+         Handles all outputfuncs without an explicit `send_*` method to handle them.
+         """
+         self.data_out(**{cmdname: str(args)})
+
+```
+The principle here is that the Twisted-specific methods are overridden to redirect inputs/outputs to the Evennia-specific methods. 
+
+### Sending data out
+
+To send data out through this protocol, you'd need to get its Session and then you could e.g. 
+
+```python
+    session.msg(text="foo")
+```
+
+The message will pass through the system such that the sessionhandler will dig out the session and check if it has a `send_text` method (it has). It will then pass the "foo" into that method, which in our case means sending "foo" across the network. 
+
+### Receiving data 
+
+Just because the protocol is there, does not mean Evennia knows what to do with it. An [Inputfunc](Inputfunc) must exist to receive it. In the case of the `text` input exemplified above, Evennia alredy handles this input - it will parse it as a Command name followed by its inputs. So handle that you need to simply add a cmdset with commands on your receiving Session (and/or the Object/Character it is puppeting). If not you may need to add your own Inputfunc (see the [Inputfunc](Inputfunc) page for how to do this. 
 
 These might not be as clear-cut in all protocols, but the principle is there. These four basic
 components - however they are accessed - links to the *Portal Session*, which is the actual common
 interface between the different low-level protocols and Evennia.
-
-## Writing your own PortalSessions
-
-A *PortalSession* is an Evennia-specific thing. It must be a class inheriting from
-`evennia.server.session.Session`. If you read the Telnet example above, the Protocol and Session are
-infact sometimes conveniently implemented in the same class through multiple inheritance. At startup
-the Portal creates and adds the Portal Session to its *sessionhandler*. While doing so, the session
-also gets assigned a property `sessionhandler` that refers to that very handler.  This is important
-since the handler holds all methods relevant for sending and receiving data to and from the Server.
-
-Whereas we don't know the method names of a Twisted Protocol (this can vary from protocol to
-protocol), the Session has a strict naming scheme that may not change; it is the glue that connects
-the Protocol to Evennia (along with some other convenient features).
-
-The Session class must implement the following method hooks (which must be named exactly like this):
- 
-- `disconnect()` - called when manually disconnecting. Must call the protocol-specific disconnect
-  method (e.g. `connectionLost` above)
-- `data_in(text=None **kwargs)` - data from player to Evennia. This is usually just a wrapper for
-  whatever input method the protocol actually uses but keeps the protocol consistent. It usually
-  sends its data on to `self.sessionhandler.data_in`.
-- `send_<outcommandname>(*args, **kwargs)` - these function represent the last server-side part of
-  the [outgoing message path](Messagepath#the-outgoing-message-path). The sessionhandler will match
-the outputcommand to a method named `send_<outcommandname>` and pass in its arguments and keywords.
-A special keyword is `options` which is reserved for passing along special instructions to this
-method, like "raw" or "noparse". The methods are expected to convert this command into something
-that makes sense for the connected client. To take the example of the telnet session, its
-`send_text` method will parse the single string argument for ANSI codes etc, then use
-`self.sendLine` to pass the text to the client. 
-- `send_default(cmdname, *args, **kwargs)` - this function will be called when no specific `send_*`
-  method was found for a given outcommand. It can often be used to pass on instructions the client
-  is expected to handle without the server needing to know or pre-parse the details.
 
 ## Assorted notes
 
 To take two examples, Evennia supports the *telnet* protocol as well as *webclient*, via ajax or
 websockets. You'll find that whereas telnet is a textbook example of a Twisted protocol as seen
 above, the ajax protocol looks quite different due to how it interacts with the webserver through
-long-polling (comet) style requests. All the necessary parts mentioned above are still there, but
-implemented in very different ways. 
+long-polling (comet) style requests. All the necessary parts mentioned above are still there, but by necessity implemented in very different ways. 
