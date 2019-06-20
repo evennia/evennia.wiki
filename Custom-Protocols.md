@@ -104,9 +104,13 @@ from twisted.something import TwistedClient
 # this class is used both for Portal- and Server Sessions
 from evennia.server.session import Session 
 
+from evennia.server.portal.portalsessionhandler import PORTAL_SESSIONS
+
 class MyCustomClient(TwistedClient, Session): 
-    # through the Session, .sessionhandler (the PortalSessionHandler) will be available
-    # as a property on this class
+
+    def __init__(self, *args, **kwargs): 
+        super().__init__(*args, **kwargs)
+        self.sessionhandler = PORTAL_SESSIONS
 
     # these are methods we must know that TwistedClient uses for 
     # communication. Name and arguments could vary for different Twisted protocols
