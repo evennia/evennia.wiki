@@ -111,8 +111,15 @@ class MyCustomClient(TwistedClient, Session):
     # these are methods we must know that TwistedClient uses for 
     # communication. Name and arguments could vary for different Twisted protocols
     def onOpen(self, *args, **kwargs):
-        # called, let's say when the client first connects
-        # do whatever we need to do when connecting
+        # let's say this is called when the client first connects
+
+        # we need to init the session and connect to the sessionhandler. The .factory
+        # is available through the Twisted parents
+
+        client_address = self.getClientAddress()  # get client address somehow
+
+        self.init_session("mycustom_protocol", client_address, self.factory.sessionhandler)
+        self.sessionhandler.connect(self)
 
     def onClose(self, reason, *args, **kwargs):
         # called when the client connection is dropped
