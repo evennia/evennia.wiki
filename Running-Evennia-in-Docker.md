@@ -10,7 +10,7 @@ This is a good command to know. It will fetch the latest official docker image f
 
 `cd` to a place where your game dir is, or where you want to create it. Then run: 
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game evennia/evennia
 
 Having run this (see next section for a description of what's what), you will be at a prompt inside the docker container: 
 
@@ -27,7 +27,7 @@ You can run Evennia from inside this container if you want to, it's like you are
 ### Description of the `docker run` command
 
 ```bash
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
 ```
 
 This is what it does: 
@@ -35,7 +35,7 @@ This is what it does:
 - `docker run ... evennia/evennia` tells us that we want to run a new container based on the `evennia/evennia` docker image. Everything in between are options for this. The `evennia/evennia` is the name of our [official docker image on the dockerhub repository](https://hub.docker.com/r/evennia/evennia/). If you didn't do `docker pull evennia/evennia` first, the image will be downloaded when running this, otherwise your already downloaded version will be used. It contains everything needed to run Evennia. 
 - `-it` has to do with creating an interactive session inside the container we start.
 - `--rm` will make sure to delete the container when it shuts down. This is nice to keep things tidy on your drive. 
-- `-p 4000:4000 -p 4001:4001 -p 4005:4005` means that we *map* ports `4001`, `4002` and `4005` from inside the docker container to same-numbered ports on our host machine. These are ports for telnet, webserver and websockets. This is what allows your Evennia server to be accessed from outside the container (such as by your MUD client)!
+- `-p 4000:4000 -p 4001:4001 -p 4002:4002` means that we *map* ports `4000`, `4001` and `4002` from inside the docker container to same-numbered ports on our host machine. These are ports for telnet, webserver and websockets. This is what allows your Evennia server to be accessed from outside the container (such as by your MUD client)!
 - `-v $PWD:/usr/src/game` mounts the current directory (*outside* the container) to the path `/usr/src/game` *inside* the container. This means that when you edit that path in the container you will actually be modifying the "real" place on your hard drive. If you didn't do this, any changes would only exist inside the container and be gone if we create a new one. Note that in linux a shortcut for the current directory is `$PWD`. If you don't have this for your OS, you can replace it with the full path to the current on-disk directory (like `C:/Development/evennia/game` or wherever you want your evennia files to appear).
 - `--user $UID:$GID` ensures the container's modifications to `$PWD` are done with you user and group IDs instead of root's IDs (root is the user running evennia inside the container). This avoids having stale `.pid` files in your filesystem between container reboots which you have to force delete with `sudo rm server/*.pid` before each boot.
 
@@ -49,7 +49,7 @@ But apart from ease of install, the primary benefit to running an Evennia-based 
 
 For remote or automated deployment you may want to start Evennia immediately as soon as the docker container comes up. If you already have a game folder with a database set up you can also start the docker container and pass commands directly to it. The command you pass will be the main process to run in the container. From your game dir, run for example this command: 
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia evennia start -l
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game evennia/evennia evennia start -l
 
 This will start Evennia as the foreground process, echoing the log to the terminal. Closing the terminal will kill the server. Note that you *must* use a foreground command like `evennia start -l` or `evennia ipstart` to start the server - otherwise the foreground process will finish immediately and the container go down.
 ### Create your own game image 
@@ -79,7 +79,7 @@ Docker images are stored centrally on your computer. You can see which ones you 
 To run the container based on your game image locally for development, mount the local game directory as before: 
 
 ```
-docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v $PWD:/usr/src/game --user $UID:$GID mydhaccount/mygame
+docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 -v $PWD:/usr/src/game --user $UID:$GID mydhaccount/mygame
 ```
 
 Evennia will start and you'll get output in the terminal, perfect for development. You should be able to connect to the game with your clients normally. 
@@ -89,7 +89,7 @@ Evennia will start and you'll get output in the terminal, perfect for developmen
 Each time you rebuild the docker image as per the above instructions, the latest copy of your game directory is actually copied inside the image (at `/usr/src/game/`). If you don't mount your on-disk folder there, the internal one will be used. So for deploying evennia on a server, omit the `-v` option and just give the following command:
 
 ```
-docker run -it --rm -d -p 4000:4000 -p 4001:4001 -p 4005:4005 --user $UID:$GID mydhaccount/mygame
+docker run -it --rm -d -p 4000:4000 -p 4001:4001 -p 4002:4002 --user $UID:$GID mydhaccount/mygame
 ```
 
 Your game will be downloaded from your docker-hub account and a new container will be built using the image and started on the server! If your server environment forces you to use different ports, you can just map the normal ports differently in the command above. 
@@ -175,7 +175,7 @@ services:
     stdin_open: true
     tty: true
     ports:
-      - "4001-4005:4001-4005"
+      - "4001-4002:4001-4002"
       - "4000:4000"
     volumes: 
       - .:/usr/src/game
