@@ -84,6 +84,17 @@ Let's say account *Bob* with a character *BigGuy* enters the command *look at sw
 - `cmdset` - this is a reference to the merged CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [auto-help system](Help-System#command-auto-help-system) (*Advanced note: the merged cmdset need NOT be the same as `BigGuy.cmdset`.  The merged set can be a combination of the cmdsets from other objects in the room, for example*).
 - `raw_string` - this is the raw input coming from the user, without stripping any surrounding whitespace. The only thing that is stripped is the ending newline marker.
 
+#### Other useful utility methods: 
+
+- `.get_help(caller, cmdset)` - Get the help entry for this command. By default the arguments are not 
+  used, but they could be used to implement alternate help-display systems.
+- `.client_width()` - Shortcut for getting the client's screen-width. Note that not all clients will 
+  truthfully report this value - that case the `settings.DEFAULT_SCREEN_WIDTH` will be returned.
+- `.styled_table(*args, **kwargs)` - This returns an [EvTable](EvTable) [styled](OptionStyles) based on the 
+  session calling this command. The args/kwargs are the same as for EvTable, except styling defaults are set.
+- `.styled_header`, `_footer`, `separator` - These will produce [styled](OptionStyles) decorations for 
+  display to the user. They are useful for creating listings and forms with colors adjustable per-user. 
+
 ### Defining your own command classes
 
 Beyond the properties Evennia always assigns to the command at run-time (listed above), your job is to define the following class properties:
@@ -136,31 +147,34 @@ class CmdSmile(Command):
 
     def parse(self):
         "Very trivial parser"
-        self.target = self.args.strip()
+        target = self.args.strip()
 
     def func(self):
         "This actually does things"
         caller = self.caller
+
         if not self.target or self.target == "here":
-            string = "%s smiles." % caller.name
-            caller.location.msg_contents(string, exclude=caller)
-            caller.msg("You smile.")
+            string = f"{caller.key} smiles"
         else:
             target = caller.search(self.target)
-            if not target:
-                # caller.search handles error messages
-                return
-            string = "%s smiles to you." % caller.name
-            target.msg(string)
-            string = "You smile to %s." % target.name
-            caller.msg(string)
-            string = "%s smiles to %s." % (caller.name, target.name)
-            caller.location.msg_contents(string, exclude=[caller,target])
+            if not target: 
+                return 
+            string = f"{caller.key} smiles at {target.key}"
+
+        caller.location.msg_contents(string)
+
 ```
 
-The power of having commands as classes and to separate `parse()` and `func()` lies in the ability to inherit functionality without having to parse every command individually. For example, as mentioned the default commands all inherit from `MuxCommand`. `MuxCommand` implements its own version of `parse()` that understands all the specifics of MUX-like commands. Almost none of the default commands thus need to implement `parse()` at all, but can assume the incoming string is already split up and parsed in suitable ways by its parent.
+The power of having commands as classes and to separate `parse()` and `func()`
+lies in the ability to inherit functionality without having to parse every
+command individually. For example, as mentioned the default commands all
+inherit from `MuxCommand`. `MuxCommand` implements its own version of `parse()`
+that understands all the specifics of MUX-like commands. Almost none of the
+default commands thus need to implement `parse()` at all, but can assume the
+incoming string is already split up and parsed in suitable ways by its parent.
 
-Before you can actually use the command in your game, you must now store it within a *command set*. See the [Command Sets](Command-Sets) page.
+Before you can actually use the command in your game, you must now store it
+within a *command set*. See the [Command Sets](Command-Sets) page.
 
 ### On arg_regex
 
