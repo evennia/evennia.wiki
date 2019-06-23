@@ -29,7 +29,7 @@ We'll create an elevator right in our room (generally called "Limbo", of ID 2). 
 
 Let's go into limbo (`#2`) to add our elevator.  We'll add it to the north.  To create this room, in-game you could type:
 
-    @tunnel n = Inside of an elevator
+    tunnel n = Inside of an elevator
 
 The game should respond by telling you:
 
@@ -50,10 +50,10 @@ Keep these IDs somewhere for the demonstration.  You will shortly see why they a
 
 It is.  But we need to have exits that will represent the way inside the elevator and out.  What we will do, at every floor, will be to change these exits so they become connected to the right room.  You'll see this process a bit later.
 
-We have two more rooms to create: our floor 2 and 3.  This time, we'll use `@dig`, because we don't need exits leading there, not yet anyway.
+We have two more rooms to create: our floor 2 and 3.  This time, we'll use `dig`, because we don't need exits leading there, not yet anyway.
 
-    @dig The second floor
-    @dig The third floor
+    dig The second floor
+    dig The third floor
 
 Evennia should answer with:
 
@@ -64,19 +64,19 @@ Add these IDs to your list, we will use them too.
 
 ## Our first callback in the elevator
 
-Let's go to the elevator (you could use `@tel #3` if you have the same IDs I have).
+Let's go to the elevator (you could use `tel #3` if you have the same IDs I have).
 
 This is our elevator room.  It looks a bit empty, feel free to add a prettier description or other things to decorate it a bit.
 
 But what we want now is to be able to say "1", "2" or "3" and have the elevator move in that direction.
 
-If you have read [the previous tutorial about adding dialogues in events](Dialogues-in-events), you may remember what we need to do.  If not, here's a summary: we need to run some code when somebody speaks in the room.  So we need to create a callback (the callback will contain our lines of code).  We just need to know on which event this should be set.  You can enter `@call here` to see the possible events in this room.
+If you have read [the previous tutorial about adding dialogues in events](Dialogues-in-events), you may remember what we need to do.  If not, here's a summary: we need to run some code when somebody speaks in the room.  So we need to create a callback (the callback will contain our lines of code).  We just need to know on which event this should be set.  You can enter `call here` to see the possible events in this room.
 
 In the table, you should see the "say" event, which is called when somebody says something in the room.  So we'll need to add a callback to this event.  Don't worry if you're a bit lost, just follow the following steps, the way they connect together will become more obvious.
 
-    @call/add here = say 1, 2, 3
+    call/add here = say 1, 2, 3
 
-1. We need to add a callback.  A callback contains the code that will be executed at a given time.  So we use the `@call/add` command and switch.
+1. We need to add a callback.  A callback contains the code that will be executed at a given time.  So we use the `call/add` command and switch.
 2. `here` is our object, the room in which we are.
 3. An equal sign.
 4. The name of the event to which the callback should be connected.  Here, the event is "say".  Meaning this callback will be executed every time somebody says something in the room.
@@ -112,7 +112,7 @@ You can try it.  Our callback is only called when we say "1", "2" or "3".  Which
 
 Let's go back in our code editor and add something more useful.
 
-    @call/edit here = say
+    call/edit here = say
 
 > Notice that we used the "edit" switch this time, since the callback exists, we just want to edit it.
 
@@ -186,7 +186,7 @@ This is a great opportunity to learn about chained events.  Chained events are v
 
 Other than that, a chained event can be connected to a callback as usual.  We'll create a chained event in our elevator, that will only contain the code necessary to open the doors to the new floor.
 
-    @call/add here = chain_1
+    call/add here = chain_1
 
 The callback is added to the "chain_1" event, an event that will not be automatically called by the system when something happens.  Inside this event, you can paste the code to open the doors at the new floor.  You can notice a few differences:
 
@@ -209,7 +209,7 @@ Now let's edit our callback in the "say" event.  We'll have to change it a bit:
 
 Let's see the code in our callback.
 
-    @call/edit here = say
+    call/edit here = say
 
 Remove the current code and disable auto-indentation again:
 
@@ -256,7 +256,7 @@ If you try to say "3" in the elevator, you should see the doors closing.  Look a
 
 > Note: we don't define the variables again in our chained event, we just call them.  When we execute `call_event`, a copy of our current variables is placed in the database.  These variables will be restored and accessible again when the chained event is called.
 
-You can use the `@call/tasks` command to see the tasks waiting to be executed.  For instance, say "2" in the room, notice the doors closing, and then type the `@call/tasks` command.  You will see a task in the elevator, waiting to call the `chain_1` event.
+You can use the `call/tasks` command to see the tasks waiting to be executed.  For instance, say "2" in the room, notice the doors closing, and then type the `call/tasks` command.  You will see a task in the elevator, waiting to call the `chain_1` event.
 
 ## Changing exit messages
 
@@ -264,7 +264,7 @@ Here's another nice little feature of events: you can modify the message of a si
 
 Inside of the elevator, you can look at the available events on the exit leading outside (south).
 
-    @call south
+    call south
 
 You should see two interesting rows in this table:
 
@@ -277,7 +277,7 @@ You should see two interesting rows in this table:
 
 So we can change the message others see when a character leaves, by editing the "msg_leave" event.  Let's do that:
 
-    @call/add south = msg_leave
+    call/add south = msg_leave
 
 Take the time to read the help.  It gives you all the information you should need.  We'll need to change the "message" variable, and use custom mapping (between braces) to alter the message.  We're given an example, let's use it.  In the code editor, you can paste the following line:
 
@@ -287,12 +287,12 @@ message = "{character} walks out of the elevator."
 
 Again, save and quit the editor by entering `:wq`.  You can create a new character to see it leave.
 
-    @charcreate A beggar
-    @tel #8 = here
+    charcreate A beggar
+    tel #8 = here
 
 (Obviously, adapt the ID if necessary.)
 
-    @py self.search("beggar").move_to(self.search("south"))
+    py self.search("beggar").move_to(self.search("south"))
 
 This is a crude way to force our beggar out of the elevator, but it allows us to test.  You should see:
 
@@ -300,7 +300,7 @@ This is a crude way to force our beggar out of the elevator, but it allows us to
 
 Great!  Let's do the same thing for the exit leading inside of the elevator.  Follow the beggar, then edit "msg_leave" of "north":
 
-    @call/add north = msg_leave
+    call/add north = msg_leave
 
 ```python
 message = "{character} walks into the elevator."

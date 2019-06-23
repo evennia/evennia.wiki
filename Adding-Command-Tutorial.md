@@ -17,10 +17,9 @@ it just `mygame` here). Now you want to try to add a new command. This is the fa
 Below is an example how this all could look for the echo command:
 
 ```python
-        # in file mygame/commands/command.py
-
+        # file mygame/commands/command.py
+        #[...]
         from evennia import default_cmds
-
         class CmdEcho(default_cmds.MuxCommand):
             """
             Simple command example
@@ -34,6 +33,7 @@ Below is an example how this all could look for the echo command:
             key = "echo"
     
             def func(self):
+                "This actually does things" 
                 if not self.args:
                     self.caller.msg("You didn't enter anything!")           
                 else:
@@ -65,7 +65,7 @@ This is approximately how it should look at this point:
             def at_cmdset_creation(self):
     
                 # this first adds all default commands
-                super().at_cmdset_creation()
+                super(DefaultSet, self).at_cmdset_creation()
     
                 # all commands added after this point will extend or 
                 # overwrite the default commands.       

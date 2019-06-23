@@ -13,16 +13,16 @@ chatting on [Channels](Communications).  It is also a good place to store [Permi
 consistent between different in-game characters as well as configuration options.  The Account
 object also has its own [CmdSet](CmdSets), the `AccountCmdSet`. 
 
-Logged into default evennia, you can use the `@ooc` command to leave your current
+Logged into default evennia, you can use the `ooc` command to leave your current
 [character](objects) and go into OOC mode. You are quite limited in this mode, basically it works
 like a simple chat program.  It acts as a staging area for switching between Characters (if your
-game supports that) or as a safety mode if your Character gets deleted. Use `@ic` to attempt to
+game supports that) or as a safety mode if your Character gets deleted. Use `ic` to attempt to
 (re)puppet a Character. 
 
 Note that the Account object can and often do have a different set of
 [Permissions](Locks#Permissions) from the Character they control.  Normally you should put your
 permissions on the Account level - this will overrule permissions set on the Character level. For
-the permissions of the Character to come into play the default `@quell` command can be used. This
+the permissions of the Character to come into play the default `quell` command can be used. This
 allows for exploring the game using a different permission set (but you can't escalate your
 permissions this way - for hierarchical permissions like `Builder`, `Admin` etc, the *lower* of the
 permissions on the Character/Account will always be used). 
@@ -50,7 +50,7 @@ Here's an example of modifying the default Account class in code:
 	    self.db.config_1 = True       # default config self.db.config_2 = False      #       "
 	    self.db.config_3 = 1          #       "
 
-	    # ... whatever else our game needs to know ``` Reload the server with `@reload`. 
+	    # ... whatever else our game needs to know ``` Reload the server with `reload`. 
 
 ```
 
@@ -59,10 +59,10 @@ than your Character), you won't see your new Attributes yet. This is because `at
 is only called the very *first* time the Account is called and your Account object already exists
 (any new Accounts that connect will see them though). To update yourself you need to make sure to
 re-fire the hook on all the Accounts you have already created. Here is an example of how to do this
-using `@py`:
+using `py`:
 
 
-``` @py [account.at_account_creation() for account in evennia.managers.accounts.all()] ```
+``` py [account.at_account_creation() for account in evennia.managers.accounts.all()] ```
 
 You should now see the Attributes on yourself. 
 
