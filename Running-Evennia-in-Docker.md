@@ -10,7 +10,7 @@ This is a good command to know. It will fetch the latest official docker image f
 
 `cd` to a place where your game dir is, or where you want to create it. Then run: 
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game evennia/evennia
 
 Having run this (see next section for a description of what's what), you will be at a prompt inside the docker container: 
 
@@ -27,7 +27,7 @@ You can run Evennia from inside this container if you want to, it's like you are
 ### Description of the `docker run` command
 
 ```bash
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
 ```
 
 This is what it does: 
@@ -49,7 +49,7 @@ But apart from ease of install, the primary benefit to running an Evennia-based 
 
 For remote or automated deployment you may want to start Evennia immediately as soon as the docker container comes up. If you already have a game folder with a database set up you can also start the docker container and pass commands directly to it. The command you pass will be the main process to run in the container. From your game dir, run for example this command: 
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia evennia start -l
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game evennia/evennia evennia start -l
 
 This will start Evennia as the foreground process, echoing the log to the terminal. Closing the terminal will kill the server. Note that you *must* use a foreground command like `evennia start -l` or `evennia ipstart` to start the server - otherwise the foreground process will finish immediately and the container go down.
 ### Create your own game image 
@@ -79,7 +79,7 @@ Docker images are stored centrally on your computer. You can see which ones you 
 To run the container based on your game image locally for development, mount the local game directory as before: 
 
 ```
-docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v $PWD:/usr/src/game --user $UID:$GID mydhaccount/mygame
+docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 -v $PWD:/usr/src/game --user $UID:$GID mydhaccount/mygame
 ```
 
 Evennia will start and you'll get output in the terminal, perfect for development. You should be able to connect to the game with your clients normally. 
@@ -175,7 +175,7 @@ services:
     stdin_open: true
     tty: true
     ports:
-      - "4001-4005:4001-4005"
+      - "4001-4002:4001-4002"
       - "4000:4000"
     volumes: 
       - .:/usr/src/game
