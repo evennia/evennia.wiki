@@ -13,7 +13,7 @@ already in the list - be nice!
 
 From your game dir, run
 
-  evennia connections 
+    evennia connections 
 
 This will start the Evennia _Connection wizard_. From the menu, select to add
 your game to the Evennia Game Index. Follow the prompts and don't forget to

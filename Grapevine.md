@@ -6,6 +6,11 @@ can chat with players in other games, also non-Evennia ones.
 
 ## Configuring Grapevine
 
+To use Grapevine, you first need the `pyopenssl` module. Install it into your
+Evennia python environment with 
+
+    pip install pyopenssl
+
 To configure Grapevine, you'll need to activate it in your settings file. 
 
 ```python
