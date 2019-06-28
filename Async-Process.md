@@ -96,27 +96,26 @@ An example of making an asynchronous call from inside a [Command](Commands) defi
     class CmdAsync(Command):
 
        key = "asynccommand"
-
-       def func(self):
-
-           def long_running_function():
-               #[... lots of time-consuming code
+    
+       def func(self):     
+           
+           def long_running_function():  
+               #[... lots of time-consuming code  ...]
                return final_value
-
-           def at_return(r):
+           
+           def at_return_function(r):
                self.caller.msg("The final value is %s" % r)
-
-           def at_err(e):
+    
+           def at_err_function(e):
                self.caller.msg("There was an error: %s" % e)
 
            # do the async call, setting all callbacks
-           utils.run_async(long_running_function, at_return, at_err)
-
+           utils.run_async(long_running_function, at_return=at_return_function, at_err=at_err_function) 
 ```
 
 That's it - from here on we can forget about `long_running_function` and go on with what else need
-to be done. *Whenever* it finishes, the `at_return` function will be called and the final value will
-pop up for us to see. If not we will see an error message.
+to be done. *Whenever* it finishes, the `at_return_function` function will be called and the final value will
+pop up for us to see. If not we will see an error message. 
 
 ## delay
 
@@ -143,6 +142,68 @@ You can also try the following snippet just see how it works:
     @py from evennia.utils import delay; delay(10, lambda who: who.msg("Test!"), self)
 
 Wait 10 seconds and 'Test!' should be echoed back to you.
+
+
+## The @interactive decorator 
+
+As of Evennia 0.9, the `@interactive` [decorator](https://realpython.com/primer-on-python-decorators/)
+is available. This makes any function or method possible to 'pause' and/or await player input
+in an interactive way.
+
+```python
+    from evennia.utils import interactive
+
+    @interactive
+    def myfunc(caller):
+        
+      while True:
+          caller.msg("Getting ready to wait ...")
+          yield(5)
+          caller.msg("Now 5 seconds have passed.")
+
+          response = yield("Do you want to wait another 5 secs?")  
+
+          if response.lower() not in ("yes", "y"):
+              break 
+```
+
+The `@interactive` decorator gives the function the ability to pause. The use
+of `yield(seconds)` will do just that - it will asynchronously pause for the
+number of seconds given before continuing. This is technically equivalent to
+using `call_async` with a callback that continues after 5 secs. But the code
+with `@interactive` is a little easier to follow.
+
+Within the `@interactive` function, the `response = yield("question")` question
+allows you to ask the user for input. You can then process the input, just like
+you would if you used the Python `input` function. There is one caveat to this
+functionality though - _it will only work if the function/method has an
+argument named exactly `caller`_.  This is because internally Evennia will look
+for the `caller` argument and treat that as the source of input. 
+
+All of this makes the `@interactive` decorator very useful. But it comes with a
+few caveats. Notably, decorating a function/method with `@interactive` turns it
+into a Python [generator](https://wiki.python.org/moin/Generators). The most
+common issue is that you cannot use `return <value>` from a generator (just an
+empty `return` works). To return a value from a function/method you have decorated
+with `@interactive`, you must instead use a special Twisted function 
+`twisted.internet.defer.returnValue`. Evennia also makes this function 
+conveniently available from `evennia.utils`:
+
+```python
+    from evennia.utils import interactive, returnValue
+
+    @interactive
+    def myfunc():
+
+        # ... 
+        result = 10
+
+        # this must be used instead of `return result`
+        returnValue(result)
+
+```
+
+
 
 ## Assorted notes
 
