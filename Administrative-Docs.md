@@ -12,7 +12,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Making your game available online](Online-Setup)
   - [Hosting options](https://github.com/evennia/evennia/wiki/Online-Setup#hosting-options)
   - [Securing your server with SSL/Let's Encrypt](https://github.com/evennia/evennia/wiki/Online-Setup#ssl)
-- [Listing your game](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/README.md) at the online [Evennia game index](http://games.evennia.com)
+- [Listing your game](Evennia-Game-Index) at the online [Evennia game index](http://games.evennia.com)
 
 ### Customizing the server
 
