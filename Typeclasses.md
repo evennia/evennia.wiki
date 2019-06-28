@@ -23,11 +23,16 @@ This is how the inheritance looks for the typeclasses in Evennia:
                    Exit
 ```
 
-**Level 1** above is the "database model" level. This describes the database tables and fields (this is technically a [Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/)).
+- **Level 1** above is the "database model" level. This describes the database tables and fields (this is technically a [Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/)).
+- **Level 2** is where we find Evennia's default implementations of the various game entities, on top of the database. These classes define all the hook methods that Evennia calls in various situations. `DefaultObject` is a little special since it's the parent for `DefaultCharacter`, `DefaultRoom` and `DefaultExit`. They are all grouped under level 2 because they all represents defaults to build from.
+- **Level 3**, finally, holds empty template classes created in your game directory. This is the level you are meant to modify and tweak as you please, overloading the defaults as befits your game. The templates inherit directly from their defaults, so `Object` inherits from `DefaultObject` and `Room` inherits from `DefaultRoom`.
 
-**Level 2** is where we find Evennia's default implementations of the various game entities, on top of the database. These classes define all the hook methods that Evennia calls in various situations. `DefaultObject` is a little special since it's the parent for `DefaultCharacter`, `DefaultRoom` and `DefaultExit`. They are all grouped under level 2 because they all represents defaults to build from.
+The `typeclass/list` command will provide a list of all typeclasses known to
+Evennia. This can be useful for getting a feel for what is available. Note
+however that if you add a new module with a class in it but do not import that
+module from anywhere, the `typeclass/list` will not find it. To make it known
+to Evennia you must import that module from somewhere.
 
-**Level 3**, finally, holds empty template classes created in your game directory. This is the level you are meant to modify and tweak as you please, overloading the defaults as befits your game. The templates inherit directly from their defaults, so `Object` inherits from `DefaultObject` and `Room` inherits from `DefaultRoom`.
 
 ### Difference between typeclasses and classes
 
@@ -51,7 +56,8 @@ All Evennia classes inheriting from class in the table above share one important
         # my content
     ```
 
-Apart from this, a typeclass works like any normal Python class and you can treat it as such.
+Apart from this, a typeclass works like any normal Python class and you can
+treat it as such. 
 
 
 ## Creating a new typeclass
