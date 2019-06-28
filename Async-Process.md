@@ -100,22 +100,22 @@ An example of making an asynchronous call from inside a [Command](Commands) defi
        def func(self):     
            
            def long_running_function():  
-               #[... lots of time-consuming code  
+               #[... lots of time-consuming code  ...]
                return final_value
            
-           def at_return(r):
+           def at_return_function(r):
                self.caller.msg("The final value is %s" % r)
     
-           def at_err(e):
+           def at_err_function(e):
                self.caller.msg("There was an error: %s" % e)
     
            # do the async call, setting all callbacks
-           utils.run_async(long_running_function, at_return, at_err) 
+           utils.run_async(long_running_function, at_return=at_return_function, at_err=at_err_function) 
 
 ```
 
 That's it - from here on we can forget about `long_running_function` and go on with what else need
-to be done. *Whenever* it finishes, the `at_return` function will be called and the final value will
+to be done. *Whenever* it finishes, the `at_return_function` function will be called and the final value will
 pop up for us to see. If not we will see an error message. 
 
 ## delay
