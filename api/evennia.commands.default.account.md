@@ -15,7 +15,7 @@ self.account to make sure to always use the account object rather than
 self.caller (which change depending on the level you are calling from)
 The property self.character can be used to access the character when
 these commands are triggered with a connected character (such as the
-case of the @ooc command), it is None if we are OOC.
+case of the `ooc` command), it is None if we are OOC.
 
 Note that under MULTISESSION_MODE > 2, Account commands should use
 self.msg() and similar methods to reroute returns to the correct
@@ -69,7 +69,7 @@ method. Otherwise all text will be returned to all connected sessions.
  *create a new character*
 
  *Usage:*
-  @charcreate <charname> [= desc]
+  charcreate <charname> [= desc]
 
  *Create a new character, optionally giving it a description. You*
  *may use upper-case letters in the name - you will nevertheless*
@@ -105,7 +105,7 @@ __init__(self, **kwargs)
  *delete a character - this cannot be undone!*
 
  *Usage:*
-  @chardelete <charname>
+  chardelete <charname>
 
  *Permanently deletes one of your characters.*
 
@@ -138,7 +138,7 @@ __init__(self, **kwargs)
  *testing which colors your client support*
 
  *Usage:*
-  @color ansi||xterm256
+  color ansi||xterm256
 
  *Prints a color map along with in-mud color codes to use to produce*
  *them.  It also tests what is supported in your client. Choices are*
@@ -175,7 +175,7 @@ __init__(self, **kwargs)
  *control an object you have permission to puppet*
 
  *Usage:*
-  @ic <character>
+  ic <character>
 
  *Go in-character (IC) as a given Character.*
 
@@ -216,7 +216,7 @@ __init__(self, **kwargs)
  *stop puppeting and go ooc*
 
  *Usage:*
-  @ooc
+  ooc
 
  *Go out-of-character (OOC).*
 
@@ -284,7 +284,7 @@ __init__(self, **kwargs)
  *Set an account option*
 
  *Usage:*
-  @option[/save] [name = value]
+  option[/save] [name = value]
 
  *Switches:*
   save - Save the current option settings for future logins.
@@ -323,7 +323,7 @@ __init__(self, **kwargs)
  *change your password*
 
  *Usage:*
-  @password <old password> = <new password>
+  password <old password> = <new password>
 
  *Changes your password. Make sure to pick a safe one.*
 
@@ -396,7 +396,7 @@ __init__(self, **kwargs)
  *quit the game*
 
  *Usage:*
-  @quit
+  quit
 
  *Switch:*
   all - disconnect all connected sessions
@@ -433,7 +433,7 @@ __init__(self, **kwargs)
  *check your connected session(s)*
 
  *Usage:*
-  @sessions
+  sessions
 
  *Lists the sessions currently connected to your account.*
 
@@ -463,15 +463,14 @@ __init__(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L875)]
 
 
- *This sets up the basis for a MUX command. The idea*
- *is that most other Mux-related commands should just*
- *inherit from this and don't have to implement much*
- *parsing of their own unless they do something particularly*
- *advanced.*
+ *In-game style options*
 
- *Note that the class's __doc__ string (this text) is*
- *used by Evennia to create the automatic help entry for*
- *the command, so make sure to document consistently here.*
+ *Usage:*
+  style
+  style <option> = <value>
+
+ *Configure stylings for in-game display elements like table borders, help*
+ *entriest etc. Use without arguments to see all available options.*
 
 
 

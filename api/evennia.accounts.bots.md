@@ -25,6 +25,7 @@ Account that are  controlled by the server.
 - [AccountDB](evennia.accounts.models#accountdb)
   - [DefaultAccount](evennia.accounts.accounts#defaultaccount)
     - _**[Bot](evennia.accounts.bots#bot)**_
+      - _**[GrapevineBot](evennia.accounts.bots#grapevinebot)**_
       - _**[IRCBot](evennia.accounts.bots#ircbot)**_
       - _**[RSSBot](evennia.accounts.bots#rssbot)**_
 - [ScriptBase](evennia.scripts.scripts#scriptbase)
@@ -38,7 +39,7 @@ Account that are  controlled by the server.
 -------------------
 
 ## Bot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L85)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L87)]
 
 
  *A Bot will start itself when the server starts (it will generally*
@@ -202,7 +203,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## BotStarter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L26)]
 
 
  *This non-repeating script has the*
@@ -347,8 +348,171 @@ __init__(self, *args, **kwargs)
 
 -------------------
 
+## GrapevineBot
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L440)]
+
+
+ *g Grapevine (https://grapevine.haus) relayer. The channel to connect to is the first*
+ *name in the settings.GRAPEVINE_CHANNELS list.*
+
+
+#### GrapevineBot.character
+ 
+ *This is a legacy convenience link for use with `MULTISESSION_MODE`.*
+
+##### Returns:
+ - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
+  always get the first puppet back. Users of higher `MULTISESSION_MODE`s will
+  get a list of all puppeted objects.
+
+#### GrapevineBot.characters
+ 
+
+
+#### GrapevineBot.cmdset_storage
+ 
+ *Getter. Allows for value = self.name. Returns a list of cmdset_storage.*
+
+#### GrapevineBot.connection_time
+ 
+ *Returns the maximum connection time of all connected sessions*
+ *in seconds. Returns nothing if there are no sessions.*
+
+#### GrapevineBot.date_created
+ 
+ *A wrapper for getting database field `db_date_created`.*
+
+#### GrapevineBot.db
+ 
+ *Attribute handler wrapper. Allows for the syntax*
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### GrapevineBot.dbid
+ 
+ *Caches and returns the unique id of the object.*
+ *Use this instead of self.id, which is not cached.*
+
+#### GrapevineBot.dbref
+ 
+ *Returns the object's dbref on the form #NN.*
+
+#### GrapevineBot.idle_time
+ 
+ *Returns the idle time of the least idle session in seconds. If*
+ *no sessions are connected it returns nothing.*
+
+#### GrapevineBot.is_anonymous
+ 
+ *Always return False. This is a way of comparing User objects to*
+ *anonymous users.*
+
+#### GrapevineBot.is_authenticated
+ 
+ *Always return True. This is a way to tell if the user has been*
+ *authenticated in templates.*
+
+#### GrapevineBot.is_bot
+ 
+ *A wrapper for getting database field `db_is_bot`.*
+
+#### GrapevineBot.is_connected
+ 
+ *A wrapper for getting database field `db_is_connected`.*
+
+#### GrapevineBot.key
+ 
+
+
+#### GrapevineBot.lock_storage
+ 
+ *A wrapper for getting database field `db_lock_storage`.*
+
+#### GrapevineBot.name
+ 
+
+
+#### GrapevineBot.ndb
+ 
+ *A non-attr_obj store (ndb: NonDataBase). Everything stored*
+ *to this is guaranteed to be cleared when a server is shutdown.*
+ *Syntax is same as for the _get_db_holder() method and*
+ *property, e.g. obj.ndb.attr = value etc.*
+
+#### GrapevineBot.pk
+ 
+
+
+#### GrapevineBot.puppet
+ 
+ *This is a legacy convenience link for use with `MULTISESSION_MODE`.*
+
+##### Returns:
+ - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
+  always get the first puppet back. Users of higher `MULTISESSION_MODE`s will
+  get a list of all puppeted objects.
+
+#### GrapevineBot.typeclass_path
+ 
+ *A wrapper for getting database field `db_typeclass_path`.*
+
+#### GrapevineBot.uid
+ 
+ *Getter. Retrieves the user id*
+
+
+### GrapevineBot.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+
+```python
+__init__(self, *args, **kwargs)
+```
+
+
+ *The `__init__` method of typeclasses is the core operational*
+ *code of the typeclass system, where it dynamically re-applies*
+ *a class based on the db_typeclass_path database field rather*
+ *than use the one in the model.*
+
+#### Args:
+  Passed through to parent.
+
+#### Kwargs:
+  Passed through to parent.
+
+#### Notes:
+  The loading mechanism will attempt the following steps:
+
+  1. Attempt to load typeclass given on command line
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
+  default classes defined to be the respective user-set
+  base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
+  4. Attempt to load `__defaultclasspath__`, which is the
+  base classes in the library, like DefaultObject etc.
+  5. If everything else fails, use the database model.
+
+  Normal operation is to load successfully at either step 1
+  or 2 depending on how the class was called. Tracebacks
+  will be logged for every step the loader must take beyond
+  2.
+
+
+
+
+
+
+
+-------------------
+
 ## IRCBot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L144)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L146)]
 
 
  *Bot for handling IRC connections.*
@@ -510,7 +674,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## RSSBot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L362)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L371)]
 
 
  *An RSS relayer. The RSS protocol itself runs a ticker to update*

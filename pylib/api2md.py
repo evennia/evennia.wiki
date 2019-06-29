@@ -665,7 +665,7 @@ def api2md():
     evennia._init()
     from evennia.web import utils as webutils
     from evennia.server import portal, profiling
-    from evennia.contrib import tutorial_examples, tutorial_world, egi_client
+    from evennia.contrib import tutorial_examples, tutorial_world
     from evennia.utils import evmore, evmenu, evform,text2html
 
     # create the full api - built from full packages
@@ -693,8 +693,7 @@ def api2md():
                 evennia.prototypes,
                 evennia.contrib,
                 tutorial_examples,
-                tutorial_world,
-                egi_client)
+                tutorial_world)
 
     full_api_tree = []
     for package in full_api_packages:

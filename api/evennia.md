@@ -259,9 +259,6 @@ want to look up a specific thing.
     - [evennia.contrib.tutorial_world.mob](evennia.contrib.tutorial_world.mob)
       - [evennia.contrib.tutorial_world.objects](evennia.contrib.tutorial_world.objects)
   - [evennia.contrib.tutorial_examples](evennia.contrib.tutorial_examples)
-  - [evennia.contrib.egi_client](evennia.contrib.egi_client)
-    - [evennia.contrib.egi_client.service](evennia.contrib.egi_client.service)
-    - [evennia.contrib.egi_client.client](evennia.contrib.egi_client.client)
  - [evennia.contrib.tutorial_examples](evennia.contrib.tutorial_examples)
 - [evennia.contrib.tutorial_examples](evennia.contrib.tutorial_examples)
  - [evennia.contrib.tutorial_world](evennia.contrib.tutorial_world)
@@ -270,8 +267,4 @@ want to look up a specific thing.
   - [evennia.contrib.tutorial_world.objects](evennia.contrib.tutorial_world.objects)
   - [evennia.contrib.tutorial_world.mob](evennia.contrib.tutorial_world.mob)
     - [evennia.contrib.tutorial_world.objects](evennia.contrib.tutorial_world.objects)
- - [evennia.contrib.egi_client](evennia.contrib.egi_client)
-- [evennia.contrib.egi_client](evennia.contrib.egi_client)
-  - [evennia.contrib.egi_client.service](evennia.contrib.egi_client.service)
-  - [evennia.contrib.egi_client.client](evennia.contrib.egi_client.client)
 

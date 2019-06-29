@@ -122,7 +122,7 @@ to_object(inp, objtype="account")
 
 
 ### ChannelDBManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
 
 ```python
 __init__(self)
@@ -152,7 +152,7 @@ __init__(self)
 
 
 ### ChannelManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
 
 ```python
 __init__(self)
@@ -207,7 +207,7 @@ __init__(self)
 
 
 ### MsgManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
 
 ```python
 __init__(self)

@@ -41,25 +41,29 @@ Admin commands
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L107)]
 
 ```python
-list_bans(banlist)
+list_bans(cmd, banlist)
 ```
 
 
  *Helper function to display a list of active bans. Input argument*
- *is the banlist read into the two commands @ban and @unban below.*
+ *is the banlist read into the two commands ban and unban below.*
+
+#### Args:
+ - **cmd** (Command):  Instance of the Ban command.
+ - **banlist** (list):  List of bans to list.
 
 
 
 -------------------
 
 ## CmdBan
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L123)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L127)]
 
 
  *ban an account from the server*
 
  *Usage:*
-  @ban [<name or ip> [: reason]]
+  ban [<name or ip> [: reason]]
 
  *Without any arguments, shows numbered list of active bans.*
 
@@ -67,7 +71,7 @@ list_bans(banlist)
  *reason to be able to later remember why the ban was put in place.*
 
  *It is often preferable to ban an account from the server than to*
- *delete an account with @accounts/delete. If banned by name, that account*
+ *delete an account with accounts/delete. If banned by name, that account*
  *account can no longer be logged into.*
 
  *IP (Internet Protocol) address banning allows blocking all access*
@@ -75,10 +79,10 @@ list_bans(banlist)
  *wildcard.*
 
 #### Examples:
-  @ban thomas             - ban account 'thomas'
-  @ban/ip 134.233.2.111   - ban specific ip address
-  @ban/ip 134.233.2.*     - ban all in a subnet
-  @ban/ip 134.233.*.*     - even wider ban
+  ban thomas             - ban account 'thomas'
+  ban/ip 134.233.2.111   - ban specific ip address
+  ban/ip 134.233.2.*     - ban all in a subnet
+  ban/ip 134.233.*.*     - even wider ban
 
  *A single IP filter can be easy to circumvent by changing computers*
  *or requesting a new IP address. Setting a wide IP block filter with*
@@ -115,7 +119,7 @@ __init__(self, **kwargs)
  *kick an account from the server.*
 
  *Usage*
-  @boot[/switches] <account obj> [: reason]
+  boot[/switches] <account obj> [: reason]
 
  *Switches:*
   quiet - Silently boot without informing account
@@ -147,15 +151,15 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdEmit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L259)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L263)]
 
 
  *admin command for emitting message to multiple objects*
 
  *Usage:*
-  @emit[/switches] [<obj>, <obj>, ... =] <message>
-  @remit           [<obj>, <obj>, ... =] <message>
-  @pemit           [<obj>, <obj>, ... =] <message>
+  emit[/switches] [<obj>, <obj>, ... =] <message>
+  remit           [<obj>, <obj>, ... =] <message>
+  pemit           [<obj>, <obj>, ... =] <message>
 
  *Switches:*
   room     -  limit emits to rooms only (default)
@@ -164,8 +168,8 @@ __init__(self, **kwargs)
 
  *Emits a message to the selected objects or to*
  *your immediate surroundings. If the object is a room,*
- *send to its contents. @remit and @pemit are just*
- *limited forms of @emit, for sending to rooms and*
+ *send to its contents. remit and pemit are just*
+ *limited forms of emit, for sending to rooms and*
  *to accounts respectively.*
 
 
@@ -191,16 +195,16 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdForce
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L518)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L522)]
 
 
  *forces an object to execute a command*
 
  *Usage:*
-  @force <object>=<command string>
+  force <object>=<command string>
 
 #### Example:
-  @force bob=get stick
+  force bob=get stick
 
 
 
@@ -225,13 +229,13 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdNewPassword
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L339)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L343)]
 
 
  *change the password of an account*
 
  *Usage:*
-  @userpassword <user obj> = <new password>
+  userpassword <user obj> = <new password>
 
  *Set an account's password.*
 
@@ -258,14 +262,14 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdPerm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L386)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L390)]
 
 
  *set the permissions of an account/object*
 
  *Usage:*
-  @perm[/switch] <object> [= <permission>[,<permission>,...]]
-  @perm[/switch] *<account> [= <permission>[,<permission>,...]]
+  perm[/switch] <object> [= <permission>[,<permission>,...]]
+  perm[/switch] *<account> [= <permission>[,<permission>,...]]
 
  *Switches:*
   del     -  delete the given permission from <object> or <account>.
@@ -297,15 +301,15 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdUnban
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L212)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L216)]
 
 
  *remove a ban from an account*
 
  *Usage:*
-  @unban <banid>
+  unban <banid>
 
- *This will clear an account name/ip ban previously set with the @ban*
+ *This will clear an account name/ip ban previously set with the ban*
  *command.  Use this command without an argument to view a numbered*
  *list of bans. Use the numbers in this list to select which one to*
  *unban.*
@@ -333,13 +337,13 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdWall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L494)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L498)]
 
 
  *make an announcement to all*
 
  *Usage:*
-  @wall <message>
+  wall <message>
 
  *Announces a message to all connected sessions*
  *including all currently unlogged in.*

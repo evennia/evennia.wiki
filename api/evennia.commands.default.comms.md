@@ -43,6 +43,7 @@ for easy handling.
     - _**[CmdChannels](evennia.commands.default.comms#cmdchannels)**_
     - _**[CmdClock](evennia.commands.default.comms#cmdclock)**_
     - _**[CmdDelCom](evennia.commands.default.comms#cmddelcom)**_
+    - _**[CmdGrapevine2Chan](evennia.commands.default.comms#cmdgrapevine2chan)**_
     - _**[CmdIRC2Chan](evennia.commands.default.comms#cmdirc2chan)**_
     - _**[CmdIRCStatus](evennia.commands.default.comms#cmdircstatus)**_
     - _**[CmdPage](evennia.commands.default.comms#cmdpage)**_
@@ -150,7 +151,7 @@ __init__(self, **kwargs)
  *kick an account from a channel you control*
 
  *Usage:*
-  @cboot[/quiet] <channel> = <account> [:reason]
+  cboot[/quiet] <channel> = <account> [:reason]
 
  *Switch:*
   quiet - don't notify the channel
@@ -186,7 +187,7 @@ __init__(self, **kwargs)
  *show who is listening to a channel*
 
  *Usage:*
-  @cwho <channel>
+  cwho <channel>
 
  *List who is connected to a given channel you have access to.*
 
@@ -219,7 +220,7 @@ __init__(self, **kwargs)
  *describe a channel you control*
 
  *Usage:*
-  @cdesc <channel> = <description>
+  cdesc <channel> = <description>
 
  *Changes the description of the channel as shown in*
  *channel lists.*
@@ -253,7 +254,7 @@ __init__(self, **kwargs)
  *destroy a channel you created*
 
  *Usage:*
-  @cdestroy <channel>
+  cdestroy <channel>
 
  *Destroys a channel that you control.*
 
@@ -286,7 +287,7 @@ __init__(self, **kwargs)
  *send an admin message to a channel you control*
 
  *Usage:*
-  @cemit[/switches] <channel> = <message>
+  cemit[/switches] <channel> = <message>
 
  *Switches:*
   sendername - attach the sender's name before the message
@@ -325,7 +326,7 @@ __init__(self, **kwargs)
  *create a new channel*
 
  *Usage:*
-@ccreate <new channel>[;alias;alias...] = description
+ccreate <new channel>[;alias;alias...] = description
 
  *Creates a new channel owned by you.*
 
@@ -358,8 +359,8 @@ __init__(self, **kwargs)
  *list all channels available to you*
 
  *Usage:*
-  @channels
-  @clist
+  channels
+  clist
   comlist
 
  *Lists all channels available to you, whether you listen to them or not.*
@@ -395,7 +396,7 @@ __init__(self, **kwargs)
  *change channel locks of a channel you control*
 
  *Usage:*
-  @clock <channel> [= <lockstring>]
+  clock <channel> [= <lockstring>]
 
  *Changes the lock access restrictions of a channel. If no*
  *lockstring was given, view the current lock definitions.*
@@ -459,15 +460,61 @@ __init__(self, **kwargs)
 
 -------------------
 
-## CmdIRC2Chan
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L828)]
+## CmdGrapevine2Chan
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L1097)]
 
 
- *link an evennia channel to an external IRC channel*
+ *Link an Evennia channel to an exteral Grapevine channel*
 
  *Usage:*
-  @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>[:typeclass]
-  @irc2chan/delete botname|#dbid
+  grapevine2chan[/switches] <evennia_channel> = <grapevine_channel>
+  grapevine2chan/disconnect <connection #id>
+
+ *Switches:*
+  /list     - (or no switch): show existing grapevine <-> Evennia
+  mappings and available grapevine chans
+  /remove   - alias to disconnect
+  /delete   - alias to disconnect
+
+#### Example:
+  grapevine2chan mygrapevine = gossip
+
+ *This creates a link between an in-game Evennia channel and an external*
+ *Grapevine channel. The game must be registered with the Grapevine network*
+ *(register at https://grapevine.haus) and the GRAPEVINE_* auth information*
+ *must be added to game settings.*
+
+
+
+### CmdGrapevine2Chan.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+
+```python
+__init__(self, **kwargs)
+```
+
+
+ *The lockhandler works the same as for objects.*
+ *optional kwargs will be set as properties on the Command at runtime,*
+ *overloading evential same-named class properties.*
+
+
+
+
+
+
+
+-------------------
+
+## CmdIRC2Chan
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L829)]
+
+
+ *Link an evennia channel to an external IRC channel*
+
+ *Usage:*
+  irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>[:typeclass]
+  irc2chan/delete botname|#dbid
 
  *Switches:*
   /delete     - this will delete the bot and remove the irc connection
@@ -478,8 +525,8 @@ __init__(self, **kwargs)
   /ssl        - use an SSL-encrypted connection
 
 #### Example:
-  @irc2chan myircchan = irc.dalnet.net 6667 #mychannel evennia-bot
-  @irc2chan public = irc.freenode.net 6667 #evgaming #evbot:accounts.mybot.MyBot
+  irc2chan myircchan = irc.dalnet.net 6667 #mychannel evennia-bot
+  irc2chan public = irc.freenode.net 6667 #evgaming #evbot:accounts.mybot.MyBot
 
  *This creates an IRC bot that connects to a given IRC network and*
  *channel. If a custom typeclass path is given, this will be used*
@@ -488,7 +535,7 @@ __init__(self, **kwargs)
  *IRC channel and vice versa. The bot will automatically connect at*
  *server start, so this command need only be given once. The*
  */disconnect switch will permanently delete the bot. To only*
- *temporarily deactivate it, use the  |w@services|n command instead.*
+ *temporarily deactivate it, use the  |wservices|n command instead.*
  *Provide an optional bot class path to use a custom bot.*
 
 
@@ -523,7 +570,7 @@ __init__(self, **kwargs)
   ircstatus [#dbref ping||nicklist||reconnect]
 
  *If not given arguments, will return a list of all bots (like*
- *@irc2chan/list). The 'ping' argument will ping the IRC network to*
+ *irc2chan/list). The 'ping' argument will ping the IRC network to*
  *see if the connection is still responsive. The 'nicklist' argument*
  *(aliases are 'who' and 'users') will return a list of users on the*
  *remote IRC channel.  Finally, 'reconnect' will force the client to*
@@ -601,7 +648,7 @@ __init__(self, **kwargs)
  *link an evennia channel to an external RSS feed*
 
  *Usage:*
-  @rss2chan[/switches] <evennia_channel> = <rss_url>
+  rss2chan[/switches] <evennia_channel> = <rss_url>
 
  *Switches:*
   /disconnect - this will stop the feed and remove the connection to the
@@ -610,7 +657,7 @@ __init__(self, **kwargs)
   /list       - show all rss->evennia mappings
 
 #### Example:
-  @rss2chan rsschan = http://code.google.com/feeds/p/evennia/updates/basic
+  rss2chan rsschan = http://code.google.com/feeds/p/evennia/updates/basic
 
  *This creates an RSS reader  that connects to a given RSS feed url. Updates*
  *will be echoed as a title and news link to the given channel. The rate of*

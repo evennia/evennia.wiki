@@ -233,7 +233,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdUnconnectedInfo
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L386)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L385)]
 
 
  *Provides MUDINFO output, so that Evennia games can be added to Mudconnector*
@@ -345,7 +345,7 @@ __init__(self, **kwargs)
   screenreader
 
  *Used to flip screenreader mode on and off before logging in (when*
- *logged in, use @option screenreader on).*
+ *logged in, use option screenreader on).*
 
 
 

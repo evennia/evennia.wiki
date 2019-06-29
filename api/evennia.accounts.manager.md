@@ -70,7 +70,7 @@ The managers for the custom Account object and permissions.
 
 
 ### AccountDBManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
 
 ```python
 __init__(self)
@@ -119,7 +119,7 @@ __init__(self)
 
 
 ### AccountManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
 
 ```python
 __init__(self)

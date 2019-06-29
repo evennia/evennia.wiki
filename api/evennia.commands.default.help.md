@@ -86,7 +86,7 @@ __init__(self, **kwargs)
  *Edit the help database.*
 
  *Usage:*
-  @help[/switches] <topic>[[;alias;alias][,category[,locks]] [= <text>]
+  help[/switches] <topic>[[;alias;alias][,category[,locks]] [= <text>]
 
  *Switches:*
   edit - open a line editor to edit the topic's help text.
@@ -96,10 +96,10 @@ __init__(self, **kwargs)
   delete - remove help topic.
 
 #### Examples:
-  @sethelp throw = This throws something at ...
-  @sethelp/append pickpocketing,Thievery = This steals ...
-  @sethelp/replace pickpocketing, ,attr(is_thief) = This steals ...
-  @sethelp/edit thievery
+  sethelp throw = This throws something at ...
+  sethelp/append pickpocketing,Thievery = This steals ...
+  sethelp/replace pickpocketing, ,attr(is_thief) = This steals ...
+  sethelp/edit thievery
 
  *This command manipulates the help database. A help entry can be created,*
  *appended/merged to and deleted. If you don't assign a category, the*

@@ -75,7 +75,7 @@ Building and world design commands
  *copy an object and its properties*
 
  *Usage:*
-  @copy[/reset] <original obj> [= <new_name>][;alias;alias..]
+  copy[/reset] <original obj> [= <new_name>][;alias;alias..]
   [:<new_location>] [,<new_name2> ...]
 
  *switch:*
@@ -115,16 +115,16 @@ __init__(self, **kwargs)
  *copy attributes between objects*
 
  *Usage:*
-  @cpattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
-  @cpattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
-  @cpattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
-  @cpattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
+  cpattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
+  cpattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
+  cpattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
+  cpattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
 
  *Switches:*
   move - delete the attribute from the source object after copying.
 
 #### Example:
-  @cpattr coolness = Anna/chillout, Anna/nicety, Tom/nicety
+  cpattr coolness = Anna/chillout, Anna/nicety, Tom/nicety
   ->
   copies the coolness attribute (defined on yourself), to attributes
   on Anna and Tom.
@@ -161,7 +161,7 @@ __init__(self, **kwargs)
  *create new objects*
 
  *Usage:*
-  @create[/drop] <objname>[;alias;alias...][:typeclass], <objname>...
+  create[/drop] <objname>[;alias;alias...][:typeclass], <objname>...
 
  *switch:*
   drop - automatically drop the new object into your current
@@ -176,7 +176,7 @@ __init__(self, **kwargs)
  *types/examples/red_button.py, you could create a new*
  *object of this type like this:*
 
-  @create/drop button;red : examples.red_button.RedButton
+  create/drop button;red : examples.red_button.RedButton
 
 
 
@@ -207,7 +207,7 @@ __init__(self, **kwargs)
  *describe an object or the current room.*
 
  *Usage:*
-  @desc [<obj> =] <description>
+  desc [<obj> =] <description>
 
  *Switches:*
   edit - Open up a line editor for more advanced editing.
@@ -244,16 +244,16 @@ __init__(self, **kwargs)
  *permanently delete objects*
 
  *Usage:*
-  @destroy[/switches] [obj, obj2, obj3, [dbref-dbref], ...]
+  destroy[/switches] [obj, obj2, obj3, [dbref-dbref], ...]
 
  *Switches:*
-  override - The @destroy command will usually avoid accidentally
+  override - The destroy command will usually avoid accidentally
   destroying account objects. This switch overrides this safety.
   force - destroy without confirmation.
 #### Examples:
-  @destroy house, roof, door, 44-78
-  @destroy 5-10, flower, 45
-  @destroy/force north
+  destroy house, roof, door, 44-78
+  destroy 5-10, flower, 45
+  destroy/force north
 
  *Destroys one or many objects. If dbrefs are used, a range to delete can be*
  *given, e.g. 4-10. Also the end points will be deleted. This command*
@@ -289,7 +289,7 @@ __init__(self, **kwargs)
  *build new rooms and connect them to the current location*
 
  *Usage:*
-  @dig[/switches] <roomname>[;alias;alias...][:typeclass]
+  dig[/switches] <roomname>[;alias;alias...][:typeclass]
   [= <exit_to_there>[;alias][:typeclass]]
   [, <exit_to_here>[;alias][:typeclass]]
 
@@ -297,9 +297,9 @@ __init__(self, **kwargs)
   tel or teleport - move yourself to the new room
 
 #### Examples:
-  @dig kitchen = north;n, south;s
-  @dig house:myrooms.MyHouseTypeclass
-  @dig sheer cliff;cliff;sheer = climb up, climb down
+  dig kitchen = north;n, south;s
+  dig house:myrooms.MyHouseTypeclass
+  dig sheer cliff;cliff;sheer = climb up, climb down
 
  *This command is a convenient way to build rooms quickly; it creates the*
  *new room and you can optionally set up exits back and forth between your*
@@ -330,7 +330,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdExamine
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2021)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2022)]
 
 
  *get detailed information about an object*
@@ -372,14 +372,14 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdFind
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2296)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2297)]
 
 
  *search the database for objects*
 
  *Usage:*
-  @find[/switches] <name or dbref or *account> [= dbrefmin[-dbrefmax]]
-  @locate - this is a shorthand for using the /loc switch.
+  find[/switches] <name or dbref or *account> [= dbrefmin[-dbrefmax]]
+  locate - this is a shorthand for using the /loc switch.
 
  *Switches:*
   room       - only look for rooms (location=None)
@@ -424,9 +424,9 @@ __init__(self, **kwargs)
  *link existing rooms together with exits*
 
  *Usage:*
-  @link[/switches] <object> = <target>
-  @link[/switches] <object> =
-  @link[/switches] <object>
+  link[/switches] <object> = <target>
+  link[/switches] <object> =
+  link[/switches] <object>
 
  *Switch:*
   twoway - connect two exits. For this to work, BOTH <object>
@@ -436,7 +436,7 @@ __init__(self, **kwargs)
  *instead sets the destination to the *locations* of the respective given*
  *arguments.*
  *The second form (a lone =) sets the destination to None (same as*
- *the @unlink command) and the third form (without =) just shows the*
+ *the unlink command) and the third form (without =) just shows the*
  *currently set destination.*
 
 
@@ -468,7 +468,7 @@ __init__(self, **kwargs)
  *list command sets defined on an object*
 
  *Usage:*
-  @cmdsets <obj>
+  cmdsets <obj>
 
  *This displays all cmdsets assigned*
  *to a user. Defaults to yourself.*
@@ -496,15 +496,15 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdLock
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1893)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1894)]
 
 
  *assign a lock definition to an object*
 
  *Usage:*
-  @lock <object or *account>[ = <lockstring>]
+  lock <object or *account>[ = <lockstring>]
   or
-  @lock[/switch] <object or *account>/<access_type>
+  lock[/switch] <object or *account>/<access_type>
 
  *Switch:*
   del - delete given access type
@@ -557,10 +557,10 @@ __init__(self, **kwargs)
  *move attributes between objects*
 
  *Usage:*
-  @mvattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
-  @mvattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
-  @mvattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
-  @mvattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
+  mvattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
+  mvattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
+  mvattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
+  mvattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
 
  *Switches:*
   copy - Don't delete the original after moving.
@@ -597,7 +597,7 @@ __init__(self, **kwargs)
  *change the name and/or aliases of an object*
 
  *Usage:*
-  @name <obj> = <newname>;alias1;alias2
+  name <obj> = <newname>;alias1;alias2
 
  *Rename an object to something new. Use *obj to*
  *rename an account.*
@@ -631,7 +631,7 @@ __init__(self, **kwargs)
  *open a new exit from the current room*
 
  *Usage:*
-  @open <new exit>[;alias;alias..][:typeclass] [,<return exit>[;alias;..][:typeclass]]] = <destination>
+  open <new exit>[;alias;alias..][:typeclass] [,<return exit>[;alias;..][:typeclass]]] = <destination>
 
  *Handles the creation of exits. If a destination is given, the exit*
  *will point there. The <return exit> argument sets up an exit at the*
@@ -662,13 +662,13 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdScript
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2553)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2554)]
 
 
  *attach a script to an object*
 
  *Usage:*
-  @script[/switch] <obj> [= script_path or <scriptkey>]
+  script[/switch] <obj> [= script_path or <scriptkey>]
 
  *Switches:*
   start - start all non-running scripts on object, or a given script only
@@ -711,10 +711,10 @@ __init__(self, **kwargs)
  *set attribute on an object or account*
 
  *Usage:*
-  @set <obj>/<attr> = <value>
-  @set <obj>/<attr> =
-  @set <obj>/<attr>
-  @set *<account>/attr = <value>
+  set <obj>/<attr> = <value>
+  set <obj>/<attr> =
+  set <obj>/<attr>
+  set *<account>/attr = <value>
 
  *Switch:*
  - **edit**:  Open the line editor (string values only)
@@ -772,8 +772,8 @@ __init__(self, **kwargs)
  *set an object's home location*
 
  *Usage:*
-  @sethome <obj> [= <home_location>]
-  @sethom <obj>
+  sethome <obj> [= <home_location>]
+  sethom <obj>
 
  *The "home" location is a "safety" location for objects; they*
  *will be moved there if their current location ceases to exist. All*
@@ -811,9 +811,9 @@ __init__(self, **kwargs)
  *adding permanent aliases for object*
 
  *Usage:*
-  @alias <obj> [= [alias[,alias,alias,...]]]
-  @alias <obj> =
-  @alias/category <obj> = [alias[,alias,...]:<category>
+  alias <obj> [= [alias[,alias,alias,...]]]
+  alias <obj> =
+  alias/category <obj> = [alias[,alias,...]:<category>
 
  *Switches:*
   category - requires ending input with :category, to store the
@@ -824,7 +824,7 @@ __init__(self, **kwargs)
  *assigning a category, all aliases given will be using this category.*
 
  *Observe that this is not the same thing as personal aliases*
- *created with the 'nick' command! Aliases set with @alias are*
+ *created with the 'nick' command! Aliases set with alias are*
  *changing the object in question, making those aliases usable*
  *by everyone.*
 
@@ -851,23 +851,23 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdSpawn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2775)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2776)]
 
 
  *spawn objects from prototype*
 
  *Usage:*
-  @spawn[/noloc] <prototype_key>
-  @spawn[/noloc] <prototype_dict>
+  spawn[/noloc] <prototype_key>
+  spawn[/noloc] <prototype_dict>
 
-  @spawn/search [prototype_keykey][;tag[,tag]]
-  @spawn/list [tag, tag, ...]
-  @spawn/show [<prototype_key>]
-  @spawn/update <prototype_key>
+  spawn/search [prototype_keykey][;tag[,tag]]
+  spawn/list [tag, tag, ...]
+  spawn/show [<prototype_key>]
+  spawn/update <prototype_key>
 
-  @spawn/save <prototype_dict>
-  @spawn/edit [<prototype_key>]
-  @olc     - equivalent to @spawn/edit
+  spawn/save <prototype_dict>
+  spawn/edit [<prototype_key>]
+  olc     - equivalent to spawn/edit
 
  *Switches:*
   noloc - allow location to be None if not specified explicitly. Otherwise,
@@ -884,9 +884,9 @@ __init__(self, **kwargs)
   edit, olc - create/manipulate prototype in a menu interface.
 
 #### Example:
-  @spawn GOBLIN
-  @spawn {"key":"goblin", "typeclass":"monster.Monster", "location":"#2"}
-  @spawn/save {"key": "grunt", prototype: "goblin"};;mobs;edit:all()
+  spawn GOBLIN
+  spawn {"key":"goblin", "typeclass":"monster.Monster", "location":"#2"}
+  spawn/save {"key": "grunt", prototype: "goblin"};;mobs;edit:all()
 
  *Dictionary keys:*
   |wprototype_parent  |n - name of parent prototype to use. Required if typeclass is
@@ -911,7 +911,7 @@ __init__(self, **kwargs)
   any other keywords are interpreted as Attributes and their values.
 
  *The available prototypes are defined globally in modules set in*
- *settings.PROTOTYPE_MODULES. If @spawn is used without arguments it*
+ *settings.PROTOTYPE_MODULES. If spawn is used without arguments it*
  *displays a list of available prototypes.*
 
 
@@ -937,14 +937,14 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdTag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2651)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2652)]
 
 
  *handles the tags of an object*
 
  *Usage:*
-  @tag[/del] <obj> [= <tag>[:<category>]]
-  @tag/search <tag>[:<category]
+  tag[/del] <obj> [= <tag>[:<category>]]
+  tag/search <tag>[:<category]
 
  *Switches:*
   search - return all objects with a given Tag
@@ -982,18 +982,18 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdTeleport
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2437)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2438)]
 
 
  *teleport object to another location*
 
  *Usage:*
-  @tel/switch [<object> to||=] <target location>
+  tel/switch [<object> to||=] <target location>
 
 #### Examples:
-  @tel Limbo
-  @tel/quiet box = Limbo
-  @tel/tonone box
+  tel Limbo
+  tel/quiet box = Limbo
+  tel/tonone box
 
  *Switches:*
   quiet  - don't echo leave/arrive messages to the source/target
@@ -1039,15 +1039,15 @@ __init__(self, **kwargs)
  *create new rooms in cardinal directions only*
 
  *Usage:*
-  @tunnel[/switch] <direction>[:typeclass] [= <roomname>[;alias;alias;...][:typeclass]]
+  tunnel[/switch] <direction>[:typeclass] [= <roomname>[;alias;alias;...][:typeclass]]
 
  *Switches:*
   oneway - do not create an exit back to the current location
   tel - teleport to the newly created room
 
 #### Example:
-  @tunnel n
-  @tunnel n = house;mike's place;green building
+  tunnel n
+  tunnel n = house;mike's place;green building
 
  *This is a simple way to build using pre-defined directions:*
 |wn,ne,e,se,s,sw,w,nw|n (north, northeast etc)
@@ -1058,7 +1058,7 @@ __init__(self, **kwargs)
  *exit will always be able to be used with both "north" as well as*
  *"n" for example). Opposite directions will automatically be*
  *created back from the new room unless the /oneway switch is given.*
- *For more flexibility and power in creating rooms, use @dig.*
+ *For more flexibility and power in creating rooms, use dig.*
 
 
 
@@ -1089,12 +1089,12 @@ __init__(self, **kwargs)
  *set or change an object's typeclass*
 
  *Usage:*
-  @typeclass[/switch] <object> [= typeclass.path]
-  @type                     ''
-  @parent                   ''
-  @typeclass/list/show [typeclass.path]
-  @swap - this is a shorthand for using /force/reset flags.
-  @update - this is a shorthand for using the /force/reload flag.
+  typeclass[/switch] <object> [= typeclass.path]
+  type                     ''
+  parent                   ''
+  typeclass/list/show [typeclass.path]
+  swap - this is a shorthand for using /force/reset flags.
+  update - this is a shorthand for using the /force/reload flag.
 
  *Switch:*
   show, examine - display the current typeclass of object (default) or, if
@@ -1105,27 +1105,28 @@ __init__(self, **kwargs)
   object - basically making this a new clean object.
   force - change to the typeclass also if the object
   already has a typeclass of the same name.
-  list - show available typeclasses.
-
+  list - show available typeclasses. Only typeclasses in modules actually
+  imported or used from somewhere in the code will show up here
+  (those typeclasses are still available if you know the path)
 
 #### Example:
-  @type button = examples.red_button.RedButton
+  type button = examples.red_button.RedButton
 
- *If the typeclass_path is not given, the current object's*
- *typeclass is assumed.*
+ *If the typeclass_path is not given, the current object's typeclass is*
+ *assumed.*
 
- *View or set an object's typeclass. If setting, the creation hooks*
- *of the new typeclass will be run on the object. If you have*
- *clashing properties on the old class, use /reset. By default you*
- *are protected from changing to a typeclass of the same name as the*
- *one you already have - use /force to override this protection.*
+ *View or set an object's typeclass. If setting, the creation hooks of the*
+ *new typeclass will be run on the object. If you have clashing properties on*
+ *the old class, use /reset. By default you are protected from changing to a*
+ *typeclass of the same name as the one you already have - use /force to*
+ *override this protection.*
 
- *The given typeclass must be identified by its location using*
- *python dot-notation pointing to the correct module and class. If*
- *no typeclass is given (or a wrong typeclass is given). Errors in*
- *the path or new typeclass will lead to the old typeclass being*
- *kept. The location of the typeclass module is searched from the*
- *default typeclass directory, as defined in the server settings.*
+ *The given typeclass must be identified by its location using python*
+ *dot-notation pointing to the correct module and class. If no typeclass is*
+ *given (or a wrong typeclass is given). Errors in the path or new typeclass*
+ *will lead to the old typeclass being kept. The location of the typeclass*
+ *module is searched from the default typeclass directory, as defined in the*
+ *server settings.*
 
 
 
@@ -1156,7 +1157,7 @@ __init__(self, **kwargs)
  *remove exit-connections between rooms*
 
  *Usage:*
-  @unlink <Object>
+  unlink <Object>
 
  *Unlinks an object, for example an exit, disconnecting*
  *it from whatever it was connected to.*
@@ -1184,17 +1185,17 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdWipe
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1842)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1843)]
 
 
  *clear all attributes from an object*
 
  *Usage:*
-  @wipe <object>[/<attr>[/<attr>...]]
+  wipe <object>[/<attr>[/<attr>...]]
 
 #### Example:
-  @wipe box
-  @wipe box/colour
+  wipe box
+  wipe box/colour
 
  *Wipes all of an object's attributes, or optionally only those*
  *matching the given attribute-wildcard search string.*

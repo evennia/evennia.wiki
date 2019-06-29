@@ -139,7 +139,7 @@ __init__(cls, *args, **kwargs)
 -------------------
 
 ## InterruptCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L575)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L627)]
 
 
  *Cleanly interrupt a command.*

@@ -148,7 +148,7 @@ update_cached_instance(sender, instance, **kwargs)
 
 
 ### SharedMemoryModel.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/db/models/base.py#L385)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/base.py#L385)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -257,7 +257,7 @@ get_cached_instance(cls, id)
 
 
 ### WeakSharedMemoryModel.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/db/models/base.py#L385)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/base.py#L385)]
 
 ```python
 __init__(self, *args, **kwargs)

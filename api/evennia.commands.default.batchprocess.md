@@ -194,7 +194,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
  *The base cmdset for the batch processor.*
- *This sets a 'safe' @abort command that will*
+ *This sets a 'safe' abort command that will*
  *always be available to get out of everything.*
 
 
@@ -232,7 +232,7 @@ __init__(self, cmdsetobj=None, key=None)
  *build from batch-code file*
 
  *Usage:*
-@batchcode[/interactive] <python path to file>
+batchcode[/interactive] <python path to file>
 
  *Switch:*
   interactive - this mode will offer more control when
@@ -274,7 +274,7 @@ __init__(self, **kwargs)
  *build from batch-command file*
 
  *Usage:*
-@batchcommands[/interactive] <python.path.to.file>
+batchcommands[/interactive] <python.path.to.file>
 
  *Switch:*
   interactive - this mode will offer more control when
@@ -309,7 +309,7 @@ __init__(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L453)]
 
 
- *@abort*
+ *abort*
 
  *This is a safety feature. It force-ejects us out of the processor and to*
  *the default cmdset, regardless of what current cmdset the processor might*

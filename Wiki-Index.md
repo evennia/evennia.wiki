@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 137 entries in the wiki.
+There are 139 entries in the wiki.
 
 - [A voice operated elevator using events](A-voice-operated-elevator-using-events) - Adding-an-elevator-using-the-in-game-Python-system
 - [Accounts](Accounts) - This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.
@@ -59,6 +59,7 @@ There are 137 entries in the wiki.
 - [Evennia for diku users](Evennia-for-Diku-Users) - Introduction-of-Evennia-for-users-of-the-Diku-codebase
 - [Evennia for mush users](Evennia-for-MUSH-Users) - Soft-introduction-of-Evennia-for-MUSH-users
 - [Evennia for roleplaying sessions](Evennia-for-roleplaying-sessions) - A page about Evennia for roleplaying sessions.
+- [Evennia game index](Evennia-Game-Index) - Connecting-the-game-to-the-Evennia-game-index
 - [Evennia introduction](Evennia-Introduction) - The-first-introduction-to-what-Evennia-is.-You-should-have-read-this-already.
 - [Evmenu](EvMenu) - Describes-the-built-in-menu-creation-tool
 - [Evmore](EvMore) - Describes-the-pager-utility
@@ -68,6 +69,7 @@ There are 137 entries in the wiki.
 - [Gametime tutorial](Gametime-Tutorial) - A-tutorial-on-using-tools-to-handle-game-time.
 - [Getting started](Getting-Started) - Explains-how-to-download,-install-and-start-Evennia-for-the-first-time.
 - [Glossary](Glossary) - Indexed-explanations-of-common-terms
+- [Grapevine](Grapevine) - Connecting-your-game-to-the-Grapevine-chat-network.
 - [Guest logins](Guest-Logins) - Setting-up-guest-accounts
 - [Haproxy config (optional)](HAProxy-Config-(Optional)) - A page about Haproxy config (optional).
 - [Help system](Help-System) - How-to-use-and-add-help-files-to-the-game.

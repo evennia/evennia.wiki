@@ -68,7 +68,7 @@ format_script_list(scripts)
  *show Evennia info*
 
  *Usage:*
-  @about
+  about
 
  *Display info about the game engine.*
 
@@ -101,8 +101,8 @@ __init__(self, **kwargs)
  *Manage registered accounts*
 
  *Usage:*
-  @accounts [nr]
-  @accounts/delete <name or #id> [: reason]
+  accounts [nr]
+  accounts/delete <name or #id> [: reason]
 
  *Switches:*
   delete    - delete an account from the server
@@ -140,7 +140,7 @@ __init__(self, **kwargs)
  *statistics on objects in the database*
 
  *Usage:*
-  @objects [<nr>]
+  objects [<nr>]
 
  *Gives statictics on objects in database as well as*
  *a list of <nr> latest objects in database. If not*
@@ -175,8 +175,8 @@ __init__(self, **kwargs)
  *execute a snippet of python code*
 
  *Usage:*
-  @py <cmd>
-  @py/edit
+  py <cmd>
+  py/edit
 
  *Switches:*
   time - output an approximate execution time for <cmd>
@@ -190,7 +190,7 @@ __init__(self, **kwargs)
  *in order to offer access to the system (you can import more at*
  *execution time).*
 
- *Available variables in @py environment:*
+ *Available variables in py environment:*
   self, me                   : caller
   here                       : caller.location
   ev                         : the evennia API
@@ -198,8 +198,8 @@ __init__(self, **kwargs)
 
  *You can explore The evennia API from inside the game by calling*
  *the `__doc__` property on entities:*
-  @py evennia.__doc__
-  @py evennia.managers.__doc__
+  py evennia.__doc__
+  py evennia.managers.__doc__
 
  *|rNote: In the wrong hands this command is a severe security risk.*
  *It should only be accessible by trusted server admins/superusers.|n*
@@ -233,11 +233,11 @@ __init__(self, **kwargs)
  *reload the server*
 
  *Usage:*
-  @reload [reason]
+  reload [reason]
 
  *This restarts the server. The Portal is not*
- *affected. Non-persistent scripts will survive a @reload (use*
- *@reset to purge) and at_reload() hooks will be called.*
+ *affected. Non-persistent scripts will survive a reload (use*
+ *reset to purge) and at_reload() hooks will be called.*
 
 
 
@@ -268,17 +268,17 @@ __init__(self, **kwargs)
  *reset and reboot the server*
 
  *Usage:*
-  @reset
+  reset
 
 #### Notes:
-  For normal updating you are recommended to use @reload rather
-  than this command. Use @shutdown for a complete stop of
+  For normal updating you are recommended to use reload rather
+  than this command. Use shutdown for a complete stop of
   everything.
 
  *This emulates a cold reboot of the Server component of Evennia.*
- *The difference to @shutdown is that the Server will auto-reboot*
+ *The difference to shutdown is that the Server will auto-reboot*
  *and that it does not affect the Portal, so no users will be*
- *disconnected. Contrary to @reload however, all shutdown hooks will*
+ *disconnected. Contrary to reload however, all shutdown hooks will*
  *be called and any non-database saved scripts, ndb-attributes,*
  *cmdsets etc will be wiped.*
 
@@ -311,7 +311,7 @@ __init__(self, **kwargs)
  *list and manage all running scripts*
 
  *Usage:*
-  @scripts[/switches] [#dbref, key, script.path or <obj>]
+  scripts[/switches] [#dbref, key, script.path or <obj>]
 
  *Switches:*
   start - start a script (must supply a script path)
@@ -325,7 +325,7 @@ __init__(self, **kwargs)
  *or #dbref. For using the /stop switch, a unique script #dbref is*
  *required since whole classes of scripts often have the same name.*
 
- *Use @script for managing commands on objects.*
+ *Use script for managing commands on objects.*
 
 
 
@@ -356,7 +356,7 @@ __init__(self, **kwargs)
  *show server load and memory statistics*
 
  *Usage:*
-  @server[/mem]
+  server[/mem]
 
  *Switches:*
   mem - return only a string of the current memory usage
@@ -415,7 +415,7 @@ __init__(self, **kwargs)
  *manage system services*
 
  *Usage:*
-  @service[/switch] <service>
+  service[/switch] <service>
 
  *Switches:*
   list   - shows all available services (default)
@@ -458,7 +458,7 @@ __init__(self, **kwargs)
  *stop the server completely*
 
  *Usage:*
-  @shutdown [announcement]
+  shutdown [announcement]
 
  *Gracefully shut down both Server and Portal.*
 
@@ -491,7 +491,7 @@ __init__(self, **kwargs)
  *View running tickers*
 
  *Usage:*
-  @tickers
+  tickers
 
 #### Note: Tickers are created, stopped and manipulated in Python code
  *using the TickerHandler. This is merely a convenience function for*
@@ -526,7 +526,7 @@ __init__(self, **kwargs)
  *show server time statistics*
 
  *Usage:*
-  @time
+  time
 
  *List Server time statistics such as uptime*
  *and the current time stamp.*
