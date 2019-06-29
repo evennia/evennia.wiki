@@ -3,22 +3,22 @@
 
 ## Table of Contents
 
-- [Removing default commands](#removing-default-commands)  
-- [Preventing character from moving based on a condition](#preventing-character-from-moving-based-on-a-condition)  
-- [Reference initiating object in an EvMenu command](#reference-initiating-object-in-an-evmenu-command)  
-- [Adding color to default Evennia Channels](#adding-color-to-default-evennia-channels)  
-- [Selectively turn off commands in a room](#selectively-turn-off-commands-in-a-room)  
-- [Select Command based on a condition](#select-command-based-on-a-condition)  
-- [Automatically updating code when reloading](#automatically-updating-code-when-reloading)  
-- [Changing all exit messages](#changing-all-exit-messages)  
-- [Add parsing with the "to" delimiter](#add-parsing-with-the-to-delimiter)  
-- [Store last used session IP address](#store-last-used-session-ip-address)   
+- [Removing default commands](#removing-default-commands)
+- [Preventing character from moving based on a condition](#preventing-character-from-moving-based-on-a-condition)
+- [Reference initiating object in an EvMenu command](#reference-initiating-object-in-an-evmenu-command)
+- [Adding color to default Evennia Channels](#adding-color-to-default-evennia-channels)
+- [Selectively turn off commands in a room](#selectively-turn-off-commands-in-a-room)
+- [Select Command based on a condition](#select-command-based-on-a-condition)
+- [Automatically updating code when reloading](#automatically-updating-code-when-reloading)
+- [Changing all exit messages](#changing-all-exit-messages)
+- [Add parsing with the "to" delimiter](#add-parsing-with-the-to-delimiter)
+- [Store last used session IP address](#store-last-used-session-ip-address)
 - [Use wide characters with EvTable](#non-latin-characters-in-evtable)
 
 ## Removing default commands
 **Q:** How does one *remove* (not replace) e.g. the default `get` [Command](Commands) from the Character [Command Set](CmdSets)?
 
-**A:** Go to `mygame/commands/default_cmdsets.py`. Find the `CharacterCmdSet` class. It has one method named `at_cmdset_creation`. At the end of that method, add the following line: `self.remove(default_cmds.CmdGet())`. See the [Adding Commands Tutorial](Adding-Command-Tutorial) for more info. 
+**A:** Go to `mygame/commands/default_cmdsets.py`. Find the `CharacterCmdSet` class. It has one method named `at_cmdset_creation`. At the end of that method, add the following line: `self.remove(default_cmds.CmdGet())`. See the [Adding Commands Tutorial](Adding-Command-Tutorial) for more info.
 
 ## Preventing character from moving based on a condition
 **Q:** How does one keep a character from using any exit, if they meet a certain condition? (I.E. in combat, immobilized, etc.)
@@ -28,7 +28,7 @@
 ```python
 def at_before_move(self, destination):
     "Called just before trying to move"
-    if self.db.cantmove: # replace with condition you want to test       
+    if self.db.cantmove: # replace with condition you want to test
         self.msg("Something is preventing you from moving!")
         return False
     return True
@@ -37,14 +37,14 @@ def at_before_move(self, destination):
 ## Reference initiating object in an EvMenu command.
 **Q:** An object has a Command on it starts up an EvMenu instance. How do I capture a reference to that object for use in the menu?
 
-**A:** When an [EvMenu](EvMenu) is started, the menu object is stored as `caller.ndb._menutree`. This is a good place to store menu-specific things since it will clean itself up when the menu closes. When initiating the menu, any additional keywords you give will be available for you as properties on this menu object: 
+**A:** When an [EvMenu](EvMenu) is started, the menu object is stored as `caller.ndb._menutree`. This is a good place to store menu-specific things since it will clean itself up when the menu closes. When initiating the menu, any additional keywords you give will be available for you as properties on this menu object:
 
 ```python
 class MyObjectCommand(Command):
     # A Command stored on an object (the object is always accessible from
     # the Command as self.obj)
-    def func(self):        
-        # add the object as the stored_obj menu property 
+    def func(self):
+        # add the object as the stored_obj menu property
         EvMenu(caller, ..., stored_obj=self.obj)
 
 ```
@@ -63,7 +63,7 @@ CHANNEL_COLORS = {'public': '|015Public|n',
                   'newbie': '|550N|n|551e|n|552w|n|553b|n|554i|n|555e|n',
                   'staff': '|010S|n|020t|n|030a|n|040f|n|050f|n'}
 
-# Add to the Channel class        
+# Add to the Channel class
     # ...
     def channel_prefix(self, msg, emit=False):
         prefix_string = ""
@@ -73,7 +73,7 @@ CHANNEL_COLORS = {'public': '|015Public|n',
             prefix_string = "[%s] " % self.key.capitalize()
         return prefix_string
 ```
-Additional hint: To make colors easier to change from one place you could instead put the `CHANNEL_COLORS` dict in your settings file and import it as `from django.conf.settings import CHANNEL_COLORS`. 
+Additional hint: To make colors easier to change from one place you could instead put the `CHANNEL_COLORS` dict in your settings file and import it as `from django.conf.settings import CHANNEL_COLORS`.
 
 
 ## Selectively turn off commands in a room
@@ -98,7 +98,7 @@ class BlockingCmdSet(CmdSet):
     # default commands have prio 0
     priority = 1
     def at_cmdset_creation(self):
-        self.add(CmdBlocking())  
+        self.add(CmdBlocking())
 
 class BlockingRoom(Room):
     def at_object_creation(self):
@@ -112,7 +112,7 @@ After `@reload`, make some `BlockingRooms` (or switch a room to it with `@typecl
 ## Select Command based on a condition
 **Q:** I want a command to be available only based on a condition. For example I want the "werewolf" command to only be available on a full moon, from midnight to three in-game time.
 
-**A:** This is easiest accomplished by putting the "werewolf" command on the Character as normal, but to [lock](Locks) it with the "cmd" type lock. Only if the "cmd" lock type is passed will the command be available. 
+**A:** This is easiest accomplished by putting the "werewolf" command on the Character as normal, but to [lock](Locks) it with the "cmd" type lock. Only if the "cmd" lock type is passed will the command be available.
 
 ```python
 # in mygame/commands/command.py
@@ -131,7 +131,7 @@ Add this to the [default cmdset as usual](Adding-Command-Tutorial). The `is_full
 ```python
 # in mygame/server/conf/lockfuncs.py
 
-def is_full_moon(accessing_obj, accessed_obj, 
+def is_full_moon(accessing_obj, accessed_obj,
                  starthour, endhour, *args, **kwargs):
     # calculate if the moon is full here and
     # if current game time is between starthour and endhour
@@ -156,7 +156,7 @@ def at_server_reload_stop():
     """
     This is called only time the server stops before a reload.
     """
-    print "Pulling from the game repository..."
+    print("Pulling from the game repository...")
     process = subprocess.call(["git", "pull"], shell=False)
 ```
 
@@ -218,7 +218,7 @@ class Character(DefaultCharacter):
             destination: the location of the object after moving.
 
         """
-        super(Character, self).announce_move_from(destination, msg="{object} leaves {exit}.")
+        super().announce_move_from(destination, msg="{object} leaves {exit}.")
 
     def announce_move_to(self, source_location, msg=None, mapping=None):
         """
@@ -239,7 +239,7 @@ class Character(DefaultCharacter):
             destination: the location of the object after moving.
 
         """
-        super(Character, self).announce_move_to(source_location, msg="{object} arrives from the {exit}.")
+        super().announce_move_to(source_location, msg="{object} arrives from the {exit}.")
 ```
 
 We override both hooks, but call the parent hook to display a different message.  If you read the provided docstrings, you will better understand why and how we use mappings (information between braces).  You can provide additional mappings as well, if you want to set a verb to move, for instance, or other, extra information.
@@ -256,29 +256,29 @@ We override both hooks, but call the parent hook to display a different message.
     class MuxCommand(default_cmds.MuxCommand):
         def parse(self):
             """Implement an additional parsing of 'to'"""
-            super(MuxCommand, self).parse()
+            super().parse()
             if " to " in self.args:
                 self.lhs, self.rhs = self.args.split(" to ", 1)
 ```
-Next you change the parent of the default commands in settings: 
+Next you change the parent of the default commands in settings:
 
 ```python
     COMMAND_DEFAULT_CLASS = "commands.command.MuxCommand"
 ```
 
-Do a `@reload` and all default commands will now use your new tweaked parent class. A copy of the 
-MuxCommand class is also found commented-out in the `mygame/commands/command.py` file. 
+Do a `@reload` and all default commands will now use your new tweaked parent class. A copy of the
+MuxCommand class is also found commented-out in the `mygame/commands/command.py` file.
 
 ## Store last used session IP address
 
-**Q:** If a user has already logged out of an Evennia account, their IP is no longer visible to staff that wants to ban-by-ip (instead of the user) with `@ban/ip`? 
+**Q:** If a user has already logged out of an Evennia account, their IP is no longer visible to staff that wants to ban-by-ip (instead of the user) with `@ban/ip`?
 
 **A:** One approach is to write the IP from the last session onto the "account" account object.
 
 `typeclasses/accounts.py`
 ```python
     def at_post_login(self):
-        super(Account, self).at_post_login()
+        super().at_post_login()
         self.db.lastsite = self.sessions.all()[-1].address
 ```
 Adding timestamp for login time and appending to a list to keep the last N login IP addresses and timestamps is possible, also.  Additionally, if you don't want the list to grow beyond a `do_not_exceed` length, conditionally pop a value after you've added it, if the length has grown too long.
@@ -286,7 +286,7 @@ Adding timestamp for login time and appending to a list to keep the last N login
 **NOTE:** You'll need to add `import time` to generate the login timestamp.
 ```python
     def at_post_login(self):
-        super(Account, self).at_post_login()
+        super().at_post_login()
         do_not_exceed = 24  # Keep the last two dozen entries
         session = self.sessions.all()[-1]  # Most recent session
         if not self.db.lastsite:

@@ -10,13 +10,13 @@ Handling storage of prototypes, both database-based ones (DBPrototypes) and thos
 
 **Module global variables**
 
-- **actual_prot_key**
 - **PROT_FUNCS**
+- **mod**
+- **prots**
+- **variable_name**
 - **prot**
 - **prototype_key**
-- **variable_name**
-- **prots**
-- **mod**
+- **actual_prot_key**
 - **callables**
 
 -------------------
@@ -43,21 +43,21 @@ Handling storage of prototypes, both database-based ones (DBPrototypes) and thos
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- RuntimeError
+  - _**[PermissionError](evennia.prototypes.prototypes#permissionerror)**_
+  - _**[ValidationError](evennia.prototypes.prototypes#validationerror)**_
+- object
+  - [EvTable](evennia.utils.evtable#evtable)
 - [ScriptBase](evennia.scripts.scripts#scriptbase)
   - [DefaultScript](evennia.scripts.scripts#defaultscript)
     - _**[DbPrototype](evennia.prototypes.prototypes#dbprototype)**_
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ObjectDB](evennia.objects.models#objectdb)
-- RuntimeError
-  - _**[PermissionError](evennia.prototypes.prototypes#permissionerror)**_
-  - _**[ValidationError](evennia.prototypes.prototypes#validationerror)**_
-- newobject
-  - [EvTable](evennia.utils.evtable#evtable)
 
 -------------------
 
 ### check_permission
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L679)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L690)]
 
 ```python
 check_permission(prototype_key, action, default=True)
@@ -79,15 +79,15 @@ check_permission(prototype_key, action, default=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L150)]
 
 ```python
-save_prototype(**kwargs)
+save_prototype(prototype)
 ```
 
 
  *Create/Store a prototype persistently.*
 
-#### Kwargs:
- - **prototype_key** (str):  This is required for any storage.
-All other kwargs are considered part of the new prototype dict.
+#### Args:
+ - **prototype** (dict):  The prototype to save. A `prototype_key` key is
+  required.
 
 #### Returns:
  - **prototype** (dict or None):  The prototype stored using the given kwargs, None if deleting.
@@ -121,7 +121,7 @@ delete_prototype(prototype_key, caller=None)
 
 
 ### format_available_protfuncs
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L591)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L602)]
 
 ```python
 format_available_protfuncs()
@@ -156,7 +156,7 @@ homogenize_prototype(prototype, custom_keys=None)
 
 
 ### init_spawn_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L712)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L723)]
 
 ```python
 init_spawn_value(value, validator=None)
@@ -178,7 +178,7 @@ init_spawn_value(value, validator=None)
 
 
 ### list_prototypes
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L350)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L361)]
 
 ```python
 list_prototypes(caller, key=None, tags=None, show_non_use=False, \
@@ -200,7 +200,7 @@ list_prototypes(caller, key=None, tags=None, show_non_use=False, \
 
 
 ### protfunc_parser
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L535)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L546)]
 
 ```python
 protfunc_parser(value, available_functions=None, testing=False, \
@@ -240,7 +240,7 @@ protfunc_parser(value, available_functions=None, testing=False, \
 
 
 ### prototype_to_str
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L605)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L616)]
 
 ```python
 prototype_to_str(prototype)
@@ -257,15 +257,15 @@ prototype_to_str(prototype)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L150)]
 
 ```python
-save_prototype(**kwargs)
+save_prototype(prototype)
 ```
 
 
  *Create/Store a prototype persistently.*
 
-#### Kwargs:
- - **prototype_key** (str):  This is required for any storage.
-All other kwargs are considered part of the new prototype dict.
+#### Args:
+ - **prototype** (dict):  The prototype to save. A `prototype_key` key is
+  required.
 
 #### Returns:
  - **prototype** (dict or None):  The prototype stored using the given kwargs, None if deleting.
@@ -279,7 +279,7 @@ is expected to have valid permissions.
 
 
 ### search_objects_with_prototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L336)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L347)]
 
 ```python
 search_objects_with_prototype(prototype_key)
@@ -299,7 +299,7 @@ search_objects_with_prototype(prototype_key)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L264)]
 
 ```python
-search_prototype(key=None, tags=None)
+search_prototype(key=None, tags=None, require_single=False)
 ```
 
 
@@ -310,10 +310,16 @@ search_prototype(key=None, tags=None)
  - **tags** (str or list):  Tag key or keys to query for. These
   will always be applied with the 'db_protototype'
   tag category.
+ - **require_single** (bool):  If set, raise KeyError if the result
+  was not found or if there are multiple matches.
 
  *Return:*
- - **matches** (list):  All found prototype dicts. If no keys
-  or tags are given, all available prototypes will be returned.
+ - **matches** (list):  All found prototype dicts. Empty list if
+  no match was found. Note that if neither `key` nor `tags`
+  were given, *all* available prototypes will be returned.
+
+#### Raises:
+ - **KeyError**:  If `require_single` is True and there are 0 or >1 matches.
 
 #### Note:
 The available prototypes is a combination of those supplied in
@@ -323,7 +329,7 @@ be found as a match.
 
 
 ### validate_prototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L416)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L427)]
 
 ```python
 validate_prototype(prototype, protkey=None, protparents=None, \
@@ -352,7 +358,7 @@ validate_prototype(prototype, protkey=None, protparents=None, \
 
 
 ### value_to_obj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L753)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L764)]
 
 ```python
 value_to_obj(value, force=True)
@@ -363,7 +369,7 @@ value_to_obj(value, force=True)
 
 
 ### value_to_obj_or_any
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L740)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L751)]
 
 ```python
 value_to_obj_or_any(value)
@@ -481,7 +487,7 @@ value_to_obj_or_any(value)
 
 
 ### DbPrototype.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -520,16 +526,6 @@ __init__(self, *args, **kwargs)
 
 
 
-### DbPrototype.at_script_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L132)]
-
-```python
-at_script_creation(self)
-```
-
-
-
-
 
 
 -------------------
@@ -538,7 +534,7 @@ at_script_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/prototypes.py#L36)]
 
 
-
+ *Unspecified run-time error.*
 
 
 

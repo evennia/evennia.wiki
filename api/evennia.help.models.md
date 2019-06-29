@@ -28,13 +28,13 @@ game world, policy info, rules and similar.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
-    - [LockHandler](evennia.locks.lockhandler#lockhandler)
-    - [TagHandler](evennia.typeclasses.tags#taghandler)
-      - [AliasHandler](evennia.typeclasses.tags#aliashandler)
-    - [lazy_property](evennia.utils.utils#lazy_property)
+- object
+  - [LockHandler](evennia.locks.lockhandler#lockhandler)
+  - [TagHandler](evennia.typeclasses.tags#taghandler)
+    - [AliasHandler](evennia.typeclasses.tags#aliashandler)
+  - [lazy_property](evennia.utils.utils#lazy_property)
 - Model
+  - ContentType
   - [Tag](evennia.typeclasses.tags#tag)
   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
     - _**[HelpEntry](evennia.help.models#helpentry)**_
@@ -48,7 +48,7 @@ game world, policy info, rules and similar.
 -------------------
 
 ## HelpEntry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L33)]
 
 
  *A generic help entry.*
@@ -89,14 +89,14 @@ game world, policy info, rules and similar.
 
 
 ### HelpEntry.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/base.py#L473)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/base.py#L385)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -108,18 +108,35 @@ __init__(self, *args, **kwargs)
 #### HelpEntry.tags
  *Handler*
 
-### HelpEntry.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L102)]
+### HelpEntry.web_get_create_url
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L133)]
 
 ```python
-access(self, accessing_obj, access_type="read", default=False)
+web_get_create_url(cls)
 ```
 
 
- *Determines if another object has permission to access.*
- *accessing_obj - object trying to access this one*
- *access_type - type of access sought*
- *default - what to return if no lock of access_type was found*
+ *Returns the URI path for a View that allows users to create new*
+ *instances of this object.*
+
+ *ex. Chargen = '/characters/create/'*
+
+ *For this to work, the developer must have defined a named view somewhere*
+ *in urls.py that follows the format 'modelname-action', so in this case*
+ *a named view of 'character-create' would be referenced by this method.*
+
+ *ex.*
+ *url(r'characters/create/', ChargenView.as_view(), name='character-create')*
+
+ *If no View has been created and defined in urls.py, returns an*
+ *HTML anchor.*
+
+ *This method is naive and simply returns a path. Securing access to*
+ *the actual view and limiting who can create new objects is the*
+ *developer's responsibility.*
+
+#### Returns:
+ - **path** (str):  URI path to object creation page, if defined.
 
 
 

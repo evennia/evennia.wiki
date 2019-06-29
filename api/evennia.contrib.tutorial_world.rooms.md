@@ -14,15 +14,15 @@ in a separate module (e.g. if they could have been re-used elsewhere.)
 
 **Module global variables**
 
-- **ALREADY_LIGHTSOURCE**
-- **BRIDGE_MOODS**
-- **BRIDGE_WEATHER**
+- **WEATHER_STRINGS**
 - **SUPERUSER_WARNING**
 - **BRIDGE_POS_MESSAGES**
-- **WEATHER_STRINGS**
+- **BRIDGE_MOODS**
 - **FALL_MESSAGE**
-- **FOUND_LIGHTSOURCE**
+- **BRIDGE_WEATHER**
 - **DARK_MESSAGES**
+- **ALREADY_LIGHTSOURCE**
+- **FOUND_LIGHTSOURCE**
 
 -------------------
 
@@ -34,7 +34,7 @@ in a separate module (e.g. if they could have been re-used elsewhere.)
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
+- object
   - [CmdSet](evennia.commands.cmdset#cmdset)
     - _**[BridgeCmdSet](evennia.contrib.tutorial_world.rooms#bridgecmdset)**_
     - _**[DarkCmdSet](evennia.contrib.tutorial_world.rooms#darkcmdset)**_
@@ -99,16 +99,6 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-
-### BridgeCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L585)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
- *Called at first cmdset creation*
 
 
 
@@ -252,7 +242,7 @@ Also available as the `contents` property.
 
 
 ### BridgeRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -291,80 +281,6 @@ __init__(self, *args, **kwargs)
 
 
 
-### BridgeRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L632)]
-
-```python
-at_object_creation(self)
-```
-
-
- *Setups the room*
-
-### BridgeRoom.at_object_leave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L685)]
-
-```python
-at_object_leave(self, character, target_location)
-```
-
-
- *This is triggered when the player leaves the bridge room.*
-
-### BridgeRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L661)]
-
-```python
-at_object_receive(self, character, source_location)
-```
-
-
- *This hook is called by the engine whenever the player is moved*
- *into this room.*
-
-### BridgeRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
-
-```python
-return_detail(self, detailkey)
-```
-
-
- *This looks for an Attribute "obj_details" and possibly*
- *returns the value of it.*
-
-#### Args:
- - **detailkey** (str):  The detail being looked at. This is
-  case-insensitive.
-
-### BridgeRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
-
-```python
-set_detail(self, detailkey, description)
-```
-
-
- *This sets a new detail, using an Attribute "details".*
-
-#### Args:
- - **detailkey** (str):  The detail identifier to add (for
-  aliases you need to add multiple keys to the
-  same description). Case-insensitive.
- - **description** (str):  The text to return when looking
-  at the given detailkey.
-
-### BridgeRoom.update_weather
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L652)]
-
-```python
-update_weather(self, *args, **kwargs)
-```
-
-
- *This is called at irregular intervals and makes the passage*
- *over the bridge a little more interesting.*
-
 
 
 -------------------
@@ -378,7 +294,7 @@ update_weather(self, *args, **kwargs)
 
 
 ### CmdBridgeHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -392,16 +308,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdBridgeHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L572)]
-
-```python
-func(self)
-```
-
-
- *Implements the command.*
 
 
 
@@ -416,7 +322,7 @@ func(self)
 
 
 ### CmdDarkHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -430,16 +336,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdDarkHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L779)]
-
-```python
-func(self)
-```
-
-
- *Replace the the help command with a not-so-useful help*
 
 
 
@@ -458,7 +354,7 @@ func(self)
 
 
 ### CmdDarkNoMatch.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -472,16 +368,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdDarkNoMatch.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L799)]
-
-```python
-func(self)
-```
-
-
- *Implements the command.*
 
 
 
@@ -507,7 +393,7 @@ The room must also have the following Attributes
 
 
 ### CmdEast.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -521,16 +407,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdEast.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L425)]
-
-```python
-func(self)
-```
-
-
- *move one step eastwards*
 
 
 
@@ -550,7 +426,7 @@ func(self)
 
 
 ### CmdLookBridge.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -564,16 +440,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdLookBridge.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L532)]
-
-```python
-func(self)
-```
-
-
- *Looking around, including a chance to fall.*
 
 
 
@@ -594,7 +460,7 @@ func(self)
 
 
 ### CmdLookDark.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -608,19 +474,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdLookDark.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L741)]
-
-```python
-func(self)
-```
-
-
- *Implement the command.*
-
- *This works both as a look and a search command; there is a*
- *random chance of eventually finding a light source.*
 
 
 
@@ -641,7 +494,7 @@ func(self)
 
 
 ### CmdTutorial.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -655,17 +508,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdTutorial.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L56)]
-
-```python
-func(self)
-```
-
-
- *All we do is to scan the current location for an Attribute*
- *called `tutorial_info` and display that.*
 
 
 
@@ -694,7 +536,7 @@ func(self)
 
 
 ### CmdTutorialLook.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -708,17 +550,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdTutorialLook.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L144)]
-
-```python
-func(self)
-```
-
-
- *Handle the looking. This is a copy of the default look*
- *code except for adding in the details.*
 
 
 
@@ -749,7 +580,7 @@ func(self)
 
 
 ### CmdTutorialSetDetail.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -763,17 +594,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdTutorialSetDetail.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L104)]
-
-```python
-func(self)
-```
-
-
- *All this does is to check if the object has*
- *the set_detail method and uses it.*
 
 
 
@@ -799,7 +619,7 @@ The room must also have the following property:
 
 
 ### CmdWest.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -813,16 +633,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdWest.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L469)]
-
-```python
-func(self)
-```
-
-
- *move one step westwards*
 
 
 
@@ -863,16 +673,6 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-
-### DarkCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L819)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
- *populate the cmdset.*
 
 
 
@@ -1006,7 +806,7 @@ Also available as the `contents` property.
 
 
 ### DarkRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1044,96 +844,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
-### DarkRoom.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L855)]
-
-```python
-at_init(self)
-```
-
-
- *Called when room is first recached (such as after a reload)*
-
-### DarkRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L845)]
-
-```python
-at_object_creation(self)
-```
-
-
- *Called when object is first created.*
-
-### DarkRoom.at_object_leave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L919)]
-
-```python
-at_object_leave(self, obj, target_location)
-```
-
-
- *In case people leave with the light, we make sure to clear the*
- *DarkCmdSet if necessary.  This also works if they are*
- *teleported away.*
-
-### DarkRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L909)]
-
-```python
-at_object_receive(self, obj, source_location)
-```
-
-
- *Called when an object enters the room.*
-
-### DarkRoom.check_light_state
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L880)]
-
-```python
-check_light_state(self, exclude=None)
-```
-
-
- *This method checks if there are any light sources in the room.*
- *If there isn't it makes sure to add the dark cmdset to all*
- *characters in the room. It is called whenever characters enter*
- *the room and also by the Light sources when they turn on.*
-
-#### Args:
- - **exclude** (Object):  An object to not include in the light check.
-
-### DarkRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
-
-```python
-return_detail(self, detailkey)
-```
-
-
- *This looks for an Attribute "obj_details" and possibly*
- *returns the value of it.*
-
-#### Args:
- - **detailkey** (str):  The detail being looked at. This is
-  case-insensitive.
-
-### DarkRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
-
-```python
-set_detail(self, detailkey, description)
-```
-
-
- *This sets a new detail, using an Attribute "details".*
-
-#### Args:
- - **detailkey** (str):  The detail identifier to add (for
-  aliases you need to add multiple keys to the
-  same description). Case-insensitive.
- - **description** (str):  The text to return when looking
-  at the given detailkey.
 
 
 
@@ -1261,7 +971,7 @@ Also available as the `contents` property.
 
 
 ### IntroRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1299,58 +1009,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
-### IntroRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L361)]
-
-```python
-at_object_creation(self)
-```
-
-
- *Called when the room is first created.*
-
-### IntroRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L370)]
-
-```python
-at_object_receive(self, character, source_location)
-```
-
-
- *Assign properties on characters*
-
-### IntroRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
-
-```python
-return_detail(self, detailkey)
-```
-
-
- *This looks for an Attribute "obj_details" and possibly*
- *returns the value of it.*
-
-#### Args:
- - **detailkey** (str):  The detail being looked at. This is
-  case-insensitive.
-
-### IntroRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
-
-```python
-set_detail(self, detailkey, description)
-```
-
-
- *This sets a new detail, using an Attribute "details".*
-
-#### Args:
- - **detailkey** (str):  The detail identifier to add (for
-  aliases you need to add multiple keys to the
-  same description). Case-insensitive.
- - **description** (str):  The text to return when looking
-  at the given detailkey.
 
 
 
@@ -1478,7 +1136,7 @@ Also available as the `contents` property.
 
 
 ### OutroRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1516,58 +1174,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
-### OutroRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1025)]
-
-```python
-at_object_creation(self)
-```
-
-
- *Called when the room is first created.*
-
-### OutroRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1035)]
-
-```python
-at_object_receive(self, character, source_location)
-```
-
-
- *Do cleanup.*
-
-### OutroRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
-
-```python
-return_detail(self, detailkey)
-```
-
-
- *This looks for an Attribute "obj_details" and possibly*
- *returns the value of it.*
-
-#### Args:
- - **detailkey** (str):  The detail being looked at. This is
-  case-insensitive.
-
-### OutroRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
-
-```python
-set_detail(self, detailkey, description)
-```
-
-
- *This sets a new detail, using an Attribute "details".*
-
-#### Args:
- - **detailkey** (str):  The detail identifier to add (for
-  aliases you need to add multiple keys to the
-  same description). Case-insensitive.
- - **description** (str):  The text to return when looking
-  at the given detailkey.
 
 
 
@@ -1700,7 +1306,7 @@ Also available as the `contents` property.
 
 
 ### TeleportRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1738,59 +1344,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
-### TeleportRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L961)]
-
-```python
-at_object_creation(self)
-```
-
-
- *Called at first creation*
-
-### TeleportRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L974)]
-
-```python
-at_object_receive(self, character, source_location)
-```
-
-
- *This hook is called by the engine whenever the player is moved into*
- *this room.*
-
-### TeleportRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
-
-```python
-return_detail(self, detailkey)
-```
-
-
- *This looks for an Attribute "obj_details" and possibly*
- *returns the value of it.*
-
-#### Args:
- - **detailkey** (str):  The detail being looked at. This is
-  case-insensitive.
-
-### TeleportRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
-
-```python
-set_detail(self, detailkey, description)
-```
-
-
- *This sets a new detail, using an Attribute "details".*
-
-#### Args:
- - **detailkey** (str):  The detail identifier to add (for
-  aliases you need to add multiple keys to the
-  same description). Case-insensitive.
- - **description** (str):  The text to return when looking
-  at the given detailkey.
 
 
 
@@ -1916,7 +1469,7 @@ Also available as the `contents` property.
 
 
 ### TutorialRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1955,65 +1508,6 @@ __init__(self, *args, **kwargs)
 
 
 
-### TutorialRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L219)]
-
-```python
-at_object_creation(self)
-```
-
-
- *Called when room is first created*
-
-### TutorialRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L224)]
-
-```python
-at_object_receive(self, new_arrival, source_location)
-```
-
-
- *When an object enter a tutorial room we tell other objects in*
- *the room about it by trying to call a hook on them. The Mob object*
- *uses this to cheaply get notified of enemies without having*
- *to constantly scan for them.*
-
-#### Args:
- - **new_arrival** (Object):  the object that just entered this room.
- - **source_location** (Object):  the previous location of new_arrival.
-
-### TutorialRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
-
-```python
-return_detail(self, detailkey)
-```
-
-
- *This looks for an Attribute "obj_details" and possibly*
- *returns the value of it.*
-
-#### Args:
- - **detailkey** (str):  The detail being looked at. This is
-  case-insensitive.
-
-### TutorialRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
-
-```python
-set_detail(self, detailkey, description)
-```
-
-
- *This sets a new detail, using an Attribute "details".*
-
-#### Args:
- - **detailkey** (str):  The detail identifier to add (for
-  aliases you need to add multiple keys to the
-  same description). Case-insensitive.
- - **description** (str):  The text to return when looking
-  at the given detailkey.
-
 
 
 -------------------
@@ -2049,16 +1543,6 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-
-### TutorialRoomCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L206)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
- *add the tutorial-room commands*
 
 
 
@@ -2187,7 +1671,7 @@ Also available as the `contents` property.
 
 
 ### WeatherRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -2225,84 +1709,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
-### WeatherRoom.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L305)]
-
-```python
-at_object_creation(self)
-```
-
-
- *Called when object is first created.*
- *We set up a ticker to update this room regularly.*
-
- *Note that we could in principle also use a Script to manage*
- *the ticking of the room; the TickerHandler works fine for*
- *simple things like this though.*
-
-### WeatherRoom.at_object_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L224)]
-
-```python
-at_object_receive(self, new_arrival, source_location)
-```
-
-
- *When an object enter a tutorial room we tell other objects in*
- *the room about it by trying to call a hook on them. The Mob object*
- *uses this to cheaply get notified of enemies without having*
- *to constantly scan for them.*
-
-#### Args:
- - **new_arrival** (Object):  the object that just entered this room.
- - **source_location** (Object):  the previous location of new_arrival.
-
-### WeatherRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L242)]
-
-```python
-return_detail(self, detailkey)
-```
-
-
- *This looks for an Attribute "obj_details" and possibly*
- *returns the value of it.*
-
-#### Args:
- - **detailkey** (str):  The detail being looked at. This is
-  case-insensitive.
-
-### WeatherRoom.set_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L256)]
-
-```python
-set_detail(self, detailkey, description)
-```
-
-
- *This sets a new detail, using an Attribute "details".*
-
-#### Args:
- - **detailkey** (str):  The detail identifier to add (for
-  aliases you need to add multiple keys to the
-  same description). Case-insensitive.
- - **description** (str):  The text to return when looking
-  at the given detailkey.
-
-### WeatherRoom.update_weather
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L324)]
-
-```python
-update_weather(self, *args, **kwargs)
-```
-
-
- *Called by the tickerhandler at regular intervals. Even so, we*
- *only update 20% of the time, picking a random weather message*
- *when we do. The tickerhandler requires that this hook accepts*
- *any arguments and keyword arguments (hence the *args, **kwargs*
- *even though we don't actually use them in this example)*
 
 
 

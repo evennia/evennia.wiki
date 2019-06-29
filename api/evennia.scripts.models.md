@@ -43,15 +43,14 @@ Common examples of uses of Scripts:
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
+- Exception
+  - ObjectDoesNotExist
+- object
 - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
   - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [TypedObject](evennia.typeclasses.models#typedobject)
     - _**[ScriptDB](evennia.scripts.models#scriptdb)**_
-- Exception
-  - ObjectDoesNotExist
 
 -------------------
 
@@ -181,7 +180,7 @@ Common examples of uses of Scripts:
 
 
 ### ScriptDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)

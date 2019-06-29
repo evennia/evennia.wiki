@@ -85,12 +85,12 @@ Error handling:
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- list (_builtin_)
-  - _**[ParseStack](evennia.utils.inlinefuncs#parsestack)**_
 - RuntimeError
   - _**[InlinefuncError](evennia.utils.inlinefuncs#inlinefuncerror)**_
 - ValueError
   - _**[NickTemplateInvalid](evennia.utils.inlinefuncs#nicktemplateinvalid)**_
+- list
+  - _**[ParseStack](evennia.utils.inlinefuncs#parsestack)**_
 
 -------------------
 
@@ -141,7 +141,7 @@ crop(*args, **kwargs)
 
 
 ### initialize_nick_templates
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L476)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L475)]
 
 ```python
 initialize_nick_templates(in_template, out_template)
@@ -236,7 +236,7 @@ parse_inlinefunc(string, strip=False, available_funcs=None, \
 
 
 ### parse_nick_template
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L512)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L511)]
 
 ```python
 parse_nick_template(string, template_regex, outtemplate)
@@ -261,7 +261,7 @@ parse_nick_template(string, template_regex, outtemplate)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L278)]
 
 
-
+ *Unspecified run-time error.*
 
 
 
@@ -274,10 +274,10 @@ parse_nick_template(string, template_regex, outtemplate)
 -------------------
 
 ## NickTemplateInvalid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L472)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L471)]
 
 
-
+ *Inappropriate argument value (of correct type).*
 
 
 
@@ -316,21 +316,11 @@ __init__(self, *args, **kwargs)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### ParseStack.append
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L262)]
-
-```python
-append(self, item)
-```
-
-
- *The stack will merge strings, add other things as normal*
 
 
 

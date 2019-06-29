@@ -24,7 +24,7 @@ Account cmdset. Account commands remain available also to Characters.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
+- object
   - [CmdSet](evennia.commands.cmdset#cmdset)
     - _**[CharacterCmdSet](evennia.commands.default.cmdset_character#charactercmdset)**_
 
@@ -63,16 +63,6 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-
-### CharacterCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L20)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
- *Populates the cmdset*
 
 
 

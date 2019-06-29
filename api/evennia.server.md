@@ -14,6 +14,7 @@ to connect to the game.
 
 - [evennia.server](evennia.server)
   - [evennia.server.throttle](evennia.server.throttle)
+  - [evennia.server.signals](evennia.server.signals)
   - [evennia.server.sessionhandler](evennia.server.sessionhandler)
   - [evennia.server.profiling](evennia.server.profiling)
   - [evennia.server.portal](evennia.server.portal)

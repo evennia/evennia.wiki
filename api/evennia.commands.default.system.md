@@ -21,6 +21,9 @@ System commands
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- object
+  - [EvEditor](evennia.utils.eveditor#eveditor)
+  - [EvTable](evennia.utils.evtable#evtable)
 - AbstractUser
   - [AccountDB](evennia.accounts.models#accountdb)
 - [Command](evennia.commands.command#command)
@@ -41,14 +44,11 @@ System commands
   - [AccountDB](evennia.accounts.models#accountdb)
   - [ObjectDB](evennia.objects.models#objectdb)
   - [ScriptDB](evennia.scripts.models#scriptdb)
-- newobject
-  - [EvEditor](evennia.utils.eveditor#eveditor)
-  - [EvTable](evennia.utils.evtable#evtable)
 
 -------------------
 
 ### format_script_list
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L280)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L291)]
 
 ```python
 format_script_list(scripts)
@@ -62,20 +62,20 @@ format_script_list(scripts)
 -------------------
 
 ## CmdAbout
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L602)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L675)]
 
 
  *show Evennia info*
 
  *Usage:*
-  @about
+  about
 
  *Display info about the game engine.*
 
 
 
 ### CmdAbout.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -89,38 +89,32 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdAbout.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L617)]
-
-```python
-func(self)
-```
-
-
- *Display information about server or target*
 
 
 
 -------------------
 
 ## CmdAccounts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L465)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L483)]
 
 
- *list all registered accounts*
+ *Manage registered accounts*
 
  *Usage:*
-  @accounts [nr]
+  accounts [nr]
+  accounts/delete <name or #id> [: reason]
 
- *Lists statistics about the Accounts registered with the game.*
+ *Switches:*
+  delete    - delete an account from the server
+
+ *By default, lists statistics about the Accounts registered with the game.*
  *It will list the <nr> amount of latest registered accounts*
  *If not given, <nr> defaults to 10.*
 
 
 
 ### CmdAccounts.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -135,28 +129,18 @@ __init__(self, **kwargs)
 
 
 
-### CmdAccounts.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L481)]
-
-```python
-func(self)
-```
-
-
- *List the accounts*
-
 
 
 -------------------
 
 ## CmdObjects
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L406)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L417)]
 
 
  *statistics on objects in the database*
 
  *Usage:*
-  @objects [<nr>]
+  objects [<nr>]
 
  *Gives statictics on objects in database as well as*
  *a list of <nr> latest objects in database. If not*
@@ -165,7 +149,7 @@ func(self)
 
 
 ### CmdObjects.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -180,40 +164,33 @@ __init__(self, **kwargs)
 
 
 
-### CmdObjects.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L422)]
-
-```python
-func(self)
-```
-
-
- *Implement the command*
-
 
 
 -------------------
 
 ## CmdPy
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L218)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L224)]
 
 
  *execute a snippet of python code*
 
  *Usage:*
-  @py <cmd>
-  @py/edit
+  py <cmd>
+  py/edit
 
  *Switches:*
   time - output an approximate execution time for <cmd>
   edit - open a code editor for multi-line code experimentation
+  clientraw - turn off all client-specific escaping. Note that this may
+  lead to different output depending on prototocol (such as angular brackets
+  being parsed as HTML in the webclient but not in telnet clients)
 
  *Separate multiple commands by ';' or open the editor using the*
  */edit switch.  A few variables are made available for convenience*
  *in order to offer access to the system (you can import more at*
  *execution time).*
 
- *Available variables in @py environment:*
+ *Available variables in py environment:*
   self, me                   : caller
   here                       : caller.location
   ev                         : the evennia API
@@ -221,8 +198,8 @@ func(self)
 
  *You can explore The evennia API from inside the game by calling*
  *the `__doc__` property on entities:*
-  @py evennia.__doc__
-  @py evennia.managers.__doc__
+  py evennia.__doc__
+  py evennia.managers.__doc__
 
  *|rNote: In the wrong hands this command is a severe security risk.*
  *It should only be accessible by trusted server admins/superusers.|n*
@@ -230,7 +207,7 @@ func(self)
 
 
 ### CmdPy.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -244,16 +221,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdPy.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L256)]
-
-```python
-func(self)
-```
-
-
- *hook function*
 
 
 
@@ -266,16 +233,16 @@ func(self)
  *reload the server*
 
  *Usage:*
-  @reload [reason]
+  reload [reason]
 
  *This restarts the server. The Portal is not*
- *affected. Non-persistent scripts will survive a @reload (use*
- *@reset to purge) and at_reload() hooks will be called.*
+ *affected. Non-persistent scripts will survive a reload (use*
+ *reset to purge) and at_reload() hooks will be called.*
 
 
 
 ### CmdReload.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -289,46 +256,36 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdReload.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L54)]
-
-```python
-func(self)
-```
-
-
- *Reload the system.*
 
 
 
 -------------------
 
 ## CmdReset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L65)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L66)]
 
 
  *reset and reboot the server*
 
  *Usage:*
-  @reset
+  reset
 
 #### Notes:
-  For normal updating you are recommended to use @reload rather
-  than this command. Use @shutdown for a complete stop of
+  For normal updating you are recommended to use reload rather
+  than this command. Use shutdown for a complete stop of
   everything.
 
  *This emulates a cold reboot of the Server component of Evennia.*
- *The difference to @shutdown is that the Server will auto-reboot*
+ *The difference to shutdown is that the Server will auto-reboot*
  *and that it does not affect the Portal, so no users will be*
- *disconnected. Contrary to @reload however, all shutdown hooks will*
+ *disconnected. Contrary to reload however, all shutdown hooks will*
  *be called and any non-database saved scripts, ndb-attributes,*
  *cmdsets etc will be wiped.*
 
 
 
 ### CmdReset.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -343,28 +300,18 @@ __init__(self, **kwargs)
 
 
 
-### CmdReset.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L90)]
-
-```python
-func(self)
-```
-
-
- *Reload the system.*
-
 
 
 -------------------
 
 ## CmdScripts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L313)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L324)]
 
 
  *list and manage all running scripts*
 
  *Usage:*
-  @scripts[/switches] [#dbref, key, script.path or <obj>]
+  scripts[/switches] [#dbref, key, script.path or <obj>]
 
  *Switches:*
   start - start a script (must supply a script path)
@@ -378,12 +325,12 @@ func(self)
  *or #dbref. For using the /stop switch, a unique script #dbref is*
  *required since whole classes of scripts often have the same name.*
 
- *Use @script for managing commands on objects.*
+ *Use script for managing commands on objects.*
 
 
 
 ### CmdScripts.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -398,28 +345,18 @@ __init__(self, **kwargs)
 
 
 
-### CmdScripts.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L340)]
-
-```python
-func(self)
-```
-
-
- *implement method*
-
 
 
 -------------------
 
 ## CmdServerLoad
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L675)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L749)]
 
 
  *show server load and memory statistics*
 
  *Usage:*
-  @server[/mem]
+  server[/mem]
 
  *Switches:*
   mem - return only a string of the current memory usage
@@ -452,7 +389,7 @@ func(self)
 
 
 ### CmdServerLoad.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -467,28 +404,18 @@ __init__(self, **kwargs)
 
 
 
-### CmdServerLoad.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L717)]
-
-```python
-func(self)
-```
-
-
- *Show list.*
-
 
 
 -------------------
 
 ## CmdService
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L508)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L581)]
 
 
  *manage system services*
 
  *Usage:*
-  @service[/switch] <service>
+  service[/switch] <service>
 
  *Switches:*
   list   - shows all available services (default)
@@ -505,7 +432,7 @@ func(self)
 
 
 ### CmdService.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -519,36 +446,26 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdService.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L534)]
-
-```python
-func(self)
-```
-
-
- *Implement command*
 
 
 
 -------------------
 
 ## CmdShutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L98)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L99)]
 
 
  *stop the server completely*
 
  *Usage:*
-  @shutdown [announcement]
+  shutdown [announcement]
 
  *Gracefully shut down both Server and Portal.*
 
 
 
 ### CmdShutdown.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -563,28 +480,18 @@ __init__(self, **kwargs)
 
 
 
-### CmdShutdown.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L112)]
-
-```python
-func(self)
-```
-
-
- *Define function*
-
 
 
 -------------------
 
 ## CmdTickers
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L821)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L895)]
 
 
  *View running tickers*
 
  *Usage:*
-  @tickers
+  tickers
 
 #### Note: Tickers are created, stopped and manipulated in Python code
  *using the TickerHandler. This is merely a convenience function for*
@@ -593,7 +500,7 @@ func(self)
 
 
 ### CmdTickers.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -604,16 +511,6 @@ __init__(self, **kwargs)
  *optional kwargs will be set as properties on the Command at runtime,*
  *overloading evential same-named class properties.*
 
-
-
-
-
-### CmdTickers.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L837)]
-
-```python
-func(self)
-```
 
 
 
@@ -623,13 +520,13 @@ func(self)
 -------------------
 
 ## CmdTime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L643)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L716)]
 
 
  *show server time statistics*
 
  *Usage:*
-  @time
+  time
 
  *List Server time statistics such as uptime*
  *and the current time stamp.*
@@ -637,7 +534,7 @@ func(self)
 
 
 ### CmdTime.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -651,16 +548,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdTime.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L658)]
-
-```python
-func(self)
-```
-
-
- *Show server time data in a table.*
 
 
 

@@ -2,11 +2,11 @@
 
 Sometimes, an error is not trivial to resolve. A few simple `print` statements is not enough to find
 the cause of the issue. Running a *debugger* can then be very helpful and save a lot of time. Debugging
-means running Evennia under control of a special *debugger* program. This allows you to stop the 
+means running Evennia under control of a special *debugger* program. This allows you to stop the
 action at a given point, view the current state and step forward through the program to see how its
-logic works. 
+logic works.
 
-Evennia natively supports these debuggers: 
+Evennia natively supports these debuggers:
 
 - [Pdb](https://docs.python.org/2/library/pdb.html) is a part of the Python distribution and
   available out-of-the-box.
@@ -28,7 +28,7 @@ To run Evennia with the debugger, follow these steps:
 3. Perform the steps that will trigger the line where you added the `set_trace()` call. The debugger
    will start in the terminal from which Evennia was interactively started.
 
-The `evennia.set_trace` function takes the following arguments: 
+The `evennia.set_trace` function takes the following arguments:
 
 
 ```python
@@ -36,14 +36,14 @@ The `evennia.set_trace` function takes the following arguments:
 ```
 
 Here, `debugger` is one of `pdb`, `pudb` or `auto`. If `auto`, use `pudb` if available, otherwise
-use `pdb`. The `term_size` tuple sets the viewport size for `pudb` only (it's ignored by `pdb`). 
+use `pdb`. The `term_size` tuple sets the viewport size for `pudb` only (it's ignored by `pdb`).
 
 
 ## A simple example using pdb
 
 The debugger is useful in different cases, but to begin with, let's see it working in a command.
 Add the following test command (which has a range of deliberate errors) and also add it to your
-default cmdset. Then restart Evennia in interactive mode with `evennia istart`. 
+default cmdset. Then restart Evennia in interactive mode with `evennia istart`.
 
 
 ```python
@@ -82,7 +82,7 @@ in your console, and you will find it here. Below is an example with `pdb`.
 ```
 
 `pdb` notes where it has stopped execution and, what line is about to be executed (in our case, `obj
-= self.search(self.args)`), and ask what you would like to do. 
+= self.search(self.args)`), and ask what you would like to do.
 
 ### Listing surrounding lines of code
 
@@ -124,7 +124,7 @@ you were in the Python interpreter:
 u''
 (Pdb) self.caller
 <Character: XXX>
-(Pdb) 
+(Pdb)
 ```
 
 If you try to see the variable `obj`, you'll get an error:
@@ -132,7 +132,7 @@ If you try to see the variable `obj`, you'll get an error:
 ```
 (Pdb) obj
 *** NameError: name 'obj' is not defined
-(Pdb) 
+(Pdb)
 ```
 
 That figures, since at this point, we haven't created the variable yet.
@@ -177,7 +177,7 @@ command:
 
 You see an error being caught, that's the error we have fixed... or hope to have.  Let's reload the
 game and try again. You need to run `evennia istart` again and then run `test` to get into the
-command again. 
+command again.
 
 ```
 > .../mygame/commands/command.py(79)func()

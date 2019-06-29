@@ -21,11 +21,12 @@
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
+- object
   - _**[EvenniaGameIndexClient](evennia.contrib.egi_client.client#evenniagameindexclient)**_
   - _**[StringProducer](evennia.contrib.egi_client.client#stringproducer)**_
   - HTTPConnectionPool
   - Headers
+  - implementer
 - AbstractUser
   - [AccountDB](evennia.accounts.models#accountdb)
 - [TypedObject](evennia.typeclasses.models#typedobject)
@@ -69,27 +70,6 @@ __init__(self, on_bad_request=None)
 
 
 
-### EvenniaGameIndexClient.handle_egd_response
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L120)]
-
-```python
-handle_egd_response(self, response)
-```
-
-
-
-
-### EvenniaGameIndexClient.send_game_details
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1601)]
-
-```python
-send_game_details(*args, **kwargs)
-```
-
-
- *This is where the magic happens. Send details about the game to the*
- *Evennia Game Index.*
-
 
 
 -------------------
@@ -103,14 +83,14 @@ send_game_details(*args, **kwargs)
 
 
 ### QuietHTTP11ClientFactory.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/twisted/web/client.py#L1153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/twisted/web/client.py#L1227)]
 
 ```python
 __init__(self, quiescentCallback, metadata)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -136,29 +116,8 @@ __init__(self, status_code, d)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
-
-
-
-
-
-### SimpleResponseReceiver.connectionLost
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L144)]
-
-```python
-connectionLost(self, reason=[Failure instance: Traceback (failure with no frames): <class 'twisted.internet.error.ConnectionDone'>: Connection was closed cleanly.
-])
-```
-
-
-
-
-### SimpleResponseReceiver.dataReceived
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L141)]
-
-```python
-dataReceived(self, data)
-```
 
 
 
@@ -168,7 +127,7 @@ dataReceived(self, data)
 -------------------
 
 ## StringProducer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L148)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L149)]
 
 
  *Used for feeding a request body to the tx HTTP client.*
@@ -183,38 +142,8 @@ __init__(self, body)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
-
-
-
-
-
-### StringProducer.pauseProducing
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L162)]
-
-```python
-pauseProducing(self)
-```
-
-
-
-
-### StringProducer.startProducing
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L158)]
-
-```python
-startProducing(self, consumer)
-```
-
-
-
-
-### StringProducer.stopProducing
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L165)]
-
-```python
-stopProducing(self)
-```
 
 
 

@@ -50,39 +50,18 @@ Custom manager for ServerConfig objects.
 
 
 ### ServerConfigManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
 
 ```python
 __init__(self)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### ServerConfigManager.conf
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L20)]
-
-```python
-conf(self, key=None, value=None, delete=False, default=None)
-```
-
-
- *Add, retrieve and manipulate config values.*
-
-#### Args:
- - **key** (str, optional):  Name of config.
- - **value** (str, optional):  Data to store in this config value.
- - **delete** (bool, optional):  If `True`, delete config with `key`.
- - **default** (str, optional):  Use when retrieving a config value
-  by a key that does not exist.
-#### Returns:
- - **all** (list):  If `key` was not given - all stored config values.
- - **value** (str):  If `key` was given, this is the stored value, or
-  `default` if no matching `key` was found.
 
 
 

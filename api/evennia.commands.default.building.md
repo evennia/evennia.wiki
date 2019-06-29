@@ -10,8 +10,8 @@ Building and world design commands
 **Module global variables**
 
 - **CHAR_TYPECLASS**
-- **EXIT_TYPECLASS**
 - **ROOM_TYPECLASS**
+- **EXIT_TYPECLASS**
 
 -------------------
 
@@ -23,8 +23,12 @@ Building and world design commands
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- Sequence
-  - newrange
+- Exception
+  - [LockException](evennia.locks.lockhandler#lockexception)
+- object
+  - range
+  - [EvEditor](evennia.utils.eveditor#eveditor)
+  - [EvMore](evennia.utils.evmore#evmore)
 - Node
   - Q
 - [Command](evennia.commands.command#command)
@@ -57,11 +61,6 @@ Building and world design commands
       - _**[CmdWipe](evennia.commands.default.building#cmdwipe)**_
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ObjectDB](evennia.objects.models#objectdb)
-- Exception
-  - [LockException](evennia.locks.lockhandler#lockexception)
-- newobject
-  - [EvEditor](evennia.utils.eveditor#eveditor)
-  - [EvMore](evennia.utils.evmore#evmore)
 
 -------------------
 
@@ -76,7 +75,7 @@ Building and world design commands
  *copy an object and its properties*
 
  *Usage:*
-  @copy[/reset] <original obj> [= <new_name>][;alias;alias..]
+  copy[/reset] <original obj> [= <new_name>][;alias;alias..]
   [:<new_location>] [,<new_name2> ...]
 
  *switch:*
@@ -90,7 +89,7 @@ Building and world design commands
 
 
 ### CmdCopy.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -104,27 +103,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdCopy.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L223)]
-
-```python
-func(self)
-```
-
-
- *Uses ObjManipCommand.parse()*
-
-### CmdCopy.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
 
 
 
@@ -137,16 +115,16 @@ parse(self)
  *copy attributes between objects*
 
  *Usage:*
-  @cpattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
-  @cpattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
-  @cpattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
-  @cpattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
+  cpattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
+  cpattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
+  cpattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
+  cpattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
 
  *Switches:*
   move - delete the attribute from the source object after copying.
 
 #### Example:
-  @cpattr coolness = Anna/chillout, Anna/nicety, Tom/nicety
+  cpattr coolness = Anna/chillout, Anna/nicety, Tom/nicety
   ->
   copies the coolness attribute (defined on yourself), to attributes
   on Anna and Tom.
@@ -157,7 +135,7 @@ parse(self)
 
 
 ### CmdCpAttr.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -172,77 +150,6 @@ __init__(self, **kwargs)
 
 
 
-### CmdCpAttr.check_from_attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L305)]
-
-```python
-check_from_attr(self, obj, attr, clear=False)
-```
-
-
- *Hook for overriding on subclassed commands. Checks to make sure a*
- *caller can copy the attr from the object in question. If not, return a*
- *false value and the command will abort. An error message should be*
- *provided by this function.*
-
- *If clear is True, user is attempting to move the attribute.*
-
-### CmdCpAttr.check_has_attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L325)]
-
-```python
-check_has_attr(self, obj, attr)
-```
-
-
- *Hook for overriding on subclassed commands. Do any preprocessing*
- *required and verify an object has an attribute.*
-
-### CmdCpAttr.check_to_attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L316)]
-
-```python
-check_to_attr(self, obj, attr)
-```
-
-
- *Hook for overriding on subclassed commands. Checks to make sure a*
- *caller can write to the specified attribute on the specified object.*
- *If not, return a false value and the attribute will be skipped. An*
- *error message should be provided by this function.*
-
-### CmdCpAttr.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L343)]
-
-```python
-func(self)
-```
-
-
- *Do the copying.*
-
-### CmdCpAttr.get_attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L336)]
-
-```python
-get_attr(self, obj, attr)
-```
-
-
- *Hook for overriding on subclassed commands. Do any preprocessing*
- *required and get the attribute from the object.*
-
-### CmdCpAttr.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
-
 
 
 -------------------
@@ -254,7 +161,7 @@ parse(self)
  *create new objects*
 
  *Usage:*
-  @create[/drop] <objname>[;alias;alias...][:typeclass], <objname>...
+  create[/drop] <objname>[;alias;alias...][:typeclass], <objname>...
 
  *switch:*
   drop - automatically drop the new object into your current
@@ -269,12 +176,12 @@ parse(self)
  *types/examples/red_button.py, you could create a new*
  *object of this type like this:*
 
-  @create/drop button;red : examples.red_button.RedButton
+  create/drop button;red : examples.red_button.RedButton
 
 
 
 ### CmdCreate.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -288,27 +195,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdCreate.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L500)]
-
-```python
-func(self)
-```
-
-
- *Creates the object.*
-
-### CmdCreate.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
 
 
 
@@ -321,7 +207,7 @@ parse(self)
  *describe an object or the current room.*
 
  *Usage:*
-  @desc [<obj> =] <description>
+  desc [<obj> =] <description>
 
  *Switches:*
   edit - Open up a line editor for more advanced editing.
@@ -332,7 +218,7 @@ parse(self)
 
 
 ### CmdDesc.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -346,26 +232,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdDesc.edit_handler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L582)]
-
-```python
-edit_handler(self)
-```
-
-
-
-
-### CmdDesc.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L603)]
-
-```python
-func(self)
-```
-
-
- *Define command*
 
 
 
@@ -378,16 +244,16 @@ func(self)
  *permanently delete objects*
 
  *Usage:*
-  @destroy[/switches] [obj, obj2, obj3, [dbref-dbref], ...]
+  destroy[/switches] [obj, obj2, obj3, [dbref-dbref], ...]
 
  *Switches:*
-  override - The @destroy command will usually avoid accidentally
+  override - The destroy command will usually avoid accidentally
   destroying account objects. This switch overrides this safety.
   force - destroy without confirmation.
 #### Examples:
-  @destroy house, roof, door, 44-78
-  @destroy 5-10, flower, 45
-  @destroy/force north
+  destroy house, roof, door, 44-78
+  destroy 5-10, flower, 45
+  destroy/force north
 
  *Destroys one or many objects. If dbrefs are used, a range to delete can be*
  *given, e.g. 4-10. Also the end points will be deleted. This command*
@@ -397,7 +263,7 @@ func(self)
 
 
 ### CmdDestroy.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -412,28 +278,18 @@ __init__(self, **kwargs)
 
 
 
-### CmdDestroy.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L664)]
-
-```python
-func(self)
-```
-
-
- *Implements the command.*
-
 
 
 -------------------
 
 ## CmdDig
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L757)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L756)]
 
 
  *build new rooms and connect them to the current location*
 
  *Usage:*
-  @dig[/switches] <roomname>[;alias;alias...][:typeclass]
+  dig[/switches] <roomname>[;alias;alias...][:typeclass]
   [= <exit_to_there>[;alias][:typeclass]]
   [, <exit_to_here>[;alias][:typeclass]]
 
@@ -441,9 +297,9 @@ func(self)
   tel or teleport - move yourself to the new room
 
 #### Examples:
-  @dig kitchen = north;n, south;s
-  @dig house:myrooms.MyHouseTypeclass
-  @dig sheer cliff;cliff;sheer = climb up, climb down
+  dig kitchen = north;n, south;s
+  dig house:myrooms.MyHouseTypeclass
+  dig sheer cliff;cliff;sheer = climb up, climb down
 
  *This command is a convenient way to build rooms quickly; it creates the*
  *new room and you can optionally set up exits back and forth between your*
@@ -454,7 +310,7 @@ func(self)
 
 
 ### CmdDig.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -469,33 +325,12 @@ __init__(self, **kwargs)
 
 
 
-### CmdDig.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L791)]
-
-```python
-func(self)
-```
-
-
- *Do the digging. Inherits variables from ObjManipCommand.parse()*
-
-### CmdDig.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
-
 
 
 -------------------
 
 ## CmdExamine
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2041)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2022)]
 
 
  *get detailed information about an object*
@@ -517,7 +352,7 @@ parse(self)
 
 
 ### CmdExamine.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -532,73 +367,19 @@ __init__(self, **kwargs)
 
 
 
-### CmdExamine.format_attributes
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2082)]
-
-```python
-format_attributes(self, obj, attrname=None, crop=True)
-```
-
-
- *Helper function that returns info about attributes and/or*
- *non-persistent data stored on object*
-
-### CmdExamine.format_output
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2111)]
-
-```python
-format_output(self, obj, avail_cmdset)
-```
-
-
- *Helper function that creates a nice report about an object.*
-
- *returns a string.*
-
-### CmdExamine.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2243)]
-
-```python
-func(self)
-```
-
-
- *Process command*
-
-### CmdExamine.list_attribute
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2068)]
-
-```python
-list_attribute(self, crop, attr, value)
-```
-
-
- *Formats a single attribute line.*
-
-### CmdExamine.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
-
 
 
 -------------------
 
 ## CmdFind
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2315)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2297)]
 
 
  *search the database for objects*
 
  *Usage:*
-  @find[/switches] <name or dbref or *account> [= dbrefmin[-dbrefmax]]
-  @locate - this is a shorthand for using the /loc switch.
+  find[/switches] <name or dbref or *account> [= dbrefmin[-dbrefmax]]
+  locate - this is a shorthand for using the /loc switch.
 
  *Switches:*
   room       - only look for rooms (location=None)
@@ -617,7 +398,7 @@ parse(self)
 
 
 ### CmdFind.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -632,30 +413,20 @@ __init__(self, **kwargs)
 
 
 
-### CmdFind.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2344)]
-
-```python
-func(self)
-```
-
-
- *Search functionality*
-
 
 
 -------------------
 
 ## CmdLink
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L991)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L990)]
 
 
  *link existing rooms together with exits*
 
  *Usage:*
-  @link[/switches] <object> = <target>
-  @link[/switches] <object> =
-  @link[/switches] <object>
+  link[/switches] <object> = <target>
+  link[/switches] <object> =
+  link[/switches] <object>
 
  *Switch:*
   twoway - connect two exits. For this to work, BOTH <object>
@@ -665,13 +436,13 @@ func(self)
  *instead sets the destination to the *locations* of the respective given*
  *arguments.*
  *The second form (a lone =) sets the destination to None (same as*
- *the @unlink command) and the third form (without =) just shows the*
+ *the unlink command) and the third form (without =) just shows the*
  *currently set destination.*
 
 
 
 ### CmdLink.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -686,28 +457,18 @@ __init__(self, **kwargs)
 
 
 
-### CmdLink.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1016)]
-
-```python
-func(self)
-```
-
-
- *Perform the link*
-
 
 
 -------------------
 
 ## CmdListCmdSets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1166)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1178)]
 
 
  *list command sets defined on an object*
 
  *Usage:*
-  @cmdsets <obj>
+  cmdsets <obj>
 
  *This displays all cmdsets assigned*
  *to a user. Defaults to yourself.*
@@ -715,7 +476,7 @@ func(self)
 
 
 ### CmdListCmdSets.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -730,30 +491,20 @@ __init__(self, **kwargs)
 
 
 
-### CmdListCmdSets.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1181)]
-
-```python
-func(self)
-```
-
-
- *list the cmdsets*
-
 
 
 -------------------
 
 ## CmdLock
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1913)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1894)]
 
 
  *assign a lock definition to an object*
 
  *Usage:*
-  @lock <object or *account>[ = <lockstring>]
+  lock <object or *account>[ = <lockstring>]
   or
-  @lock[/switch] <object or *account>/<access_type>
+  lock[/switch] <object or *account>/<access_type>
 
  *Switch:*
   del - delete given access type
@@ -780,7 +531,7 @@ func(self)
 
 
 ### CmdLock.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -794,27 +545,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdLock.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1949)]
-
-```python
-func(self)
-```
-
-
- *Sets up the command*
-
-### CmdLock.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
 
 
 
@@ -827,10 +557,10 @@ parse(self)
  *move attributes between objects*
 
  *Usage:*
-  @mvattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
-  @mvattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
-  @mvattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
-  @mvattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
+  mvattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
+  mvattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
+  mvattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
+  mvattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
 
  *Switches:*
   copy - Don't delete the original after moving.
@@ -841,7 +571,7 @@ parse(self)
 
 
 ### CmdMvAttr.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -856,39 +586,18 @@ __init__(self, **kwargs)
 
 
 
-### CmdMvAttr.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L447)]
-
-```python
-func(self)
-```
-
-
- *Do the moving*
-
-### CmdMvAttr.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
-
 
 
 -------------------
 
 ## CmdName
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1195)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1207)]
 
 
  *change the name and/or aliases of an object*
 
  *Usage:*
-  @name <obj> = <newname>;alias1;alias2
+  name <obj> = <newname>;alias1;alias2
 
  *Rename an object to something new. Use *obj to*
  *rename an account.*
@@ -896,7 +605,7 @@ parse(self)
 
 
 ### CmdName.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -911,39 +620,18 @@ __init__(self, **kwargs)
 
 
 
-### CmdName.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1212)]
-
-```python
-func(self)
-```
-
-
- *change the name*
-
-### CmdName.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
-
 
 
 -------------------
 
 ## CmdOpen
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1282)]
 
 
  *open a new exit from the current room*
 
  *Usage:*
-  @open <new exit>[;alias;alias..][:typeclass] [,<return exit>[;alias;..][:typeclass]]] = <destination>
+  open <new exit>[;alias;alias..][:typeclass] [,<return exit>[;alias;..][:typeclass]]] = <destination>
 
  *Handles the creation of exits. If a destination is given, the exit*
  *will point there. The <return exit> argument sets up an exit at the*
@@ -954,7 +642,7 @@ parse(self)
 
 
 ### CmdOpen.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -969,53 +657,18 @@ __init__(self, **kwargs)
 
 
 
-### CmdOpen.create_exit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1289)]
-
-```python
-create_exit(self, exit_name, location, destination, exit_aliases=None, \
-    typeclass=None)
-```
-
-
- *Helper function to avoid code duplication.*
- *At this point we know destination is a valid location*
-
-### CmdOpen.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1350)]
-
-```python
-func(self)
-```
-
-
- *This is where the processing starts.*
- *Uses the ObjManipCommand.parser() for pre-processing*
- *as well as the self.create_exit() method.*
-
-### CmdOpen.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
-
 
 
 -------------------
 
 ## CmdScript
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2572)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2554)]
 
 
  *attach a script to an object*
 
  *Usage:*
-  @script[/switch] <obj> [= script_path or <scriptkey>]
+  script[/switch] <obj> [= script_path or <scriptkey>]
 
  *Switches:*
   start - start all non-running scripts on object, or a given script only
@@ -1032,7 +685,7 @@ parse(self)
 
 
 ### CmdScript.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1047,31 +700,21 @@ __init__(self, **kwargs)
 
 
 
-### CmdScript.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2598)]
-
-```python
-func(self)
-```
-
-
- *Do stuff*
-
 
 
 -------------------
 
 ## CmdSetAttribute
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1474)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1454)]
 
 
  *set attribute on an object or account*
 
  *Usage:*
-  @set <obj>/<attr> = <value>
-  @set <obj>/<attr> =
-  @set <obj>/<attr>
-  @set *<account>/attr = <value>
+  set <obj>/<attr> = <value>
+  set <obj>/<attr> =
+  set <obj>/<attr>
+  set *<account>/attr = <value>
 
  *Switch:*
  - **edit**:  Open the line editor (string values only)
@@ -1103,7 +746,7 @@ func(self)
 
 
 ### CmdSetAttribute.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1118,125 +761,19 @@ __init__(self, **kwargs)
 
 
 
-### CmdSetAttribute.check_attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1529)]
-
-```python
-check_attr(self, obj, attr_name)
-```
-
-
- *This may be overridden by subclasses in case restrictions need to be*
- *placed on what attributes can be set by who beyond the normal lock.*
-
- *This functions is expected to display its own error message. It is*
- *run once for every attribute that is checked, blocking only those*
- *attributes which are not permitted and letting the others through.*
-
-### CmdSetAttribute.check_obj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1517)]
-
-```python
-check_obj(self, obj)
-```
-
-
- *This may be overridden by subclasses in case restrictions need to be*
- *placed on whether certain objects can have attributes set by certain*
- *accounts.*
-
- *This function is expected to display its own error message.*
-
- *Returning False will abort the command.*
-
-### CmdSetAttribute.edit_handler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1574)]
-
-```python
-edit_handler(self, obj, attr)
-```
-
-
- *Activate the line editor*
-
-### CmdSetAttribute.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1625)]
-
-```python
-func(self)
-```
-
-
- *Implement the set attribute - a limited form of @py.*
-
-### CmdSetAttribute.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
-
-### CmdSetAttribute.rm_attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1550)]
-
-```python
-rm_attr(self, obj, attr)
-```
-
-
- *Remove an attribute from the object, and report back.*
-
-### CmdSetAttribute.search_for_obj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1593)]
-
-```python
-search_for_obj(self, objname)
-```
-
-
- *Searches for an object matching objname. The object may be of different typeclasses.*
-#### Args:
- - **objname**:  Name of the object we're looking for
-
-#### Returns:
-A typeclassed object, or None if nothing is found.
-
-### CmdSetAttribute.set_attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1561)]
-
-```python
-set_attr(self, obj, attr, value)
-```
-
-
-
-
-### CmdSetAttribute.view_attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1540)]
-
-```python
-view_attr(self, obj, attr)
-```
-
-
- *Look up the value of an attribute and return a string displaying it.*
-
 
 
 -------------------
 
 ## CmdSetHome
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1114)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1125)]
 
 
  *set an object's home location*
 
  *Usage:*
-  @sethome <obj> [= <home_location>]
+  sethome <obj> [= <home_location>]
+  sethom <obj>
 
  *The "home" location is a "safety" location for objects; they*
  *will be moved there if their current location ceases to exist. All*
@@ -1248,7 +785,7 @@ view_attr(self, obj, attr)
 
 
 ### CmdSetHome.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1262,16 +799,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdSetHome.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1133)]
-
-```python
-func(self)
-```
-
-
- *implement the command*
 
 
 
@@ -1284,9 +811,9 @@ func(self)
  *adding permanent aliases for object*
 
  *Usage:*
-  @alias <obj> [= [alias[,alias,alias,...]]]
-  @alias <obj> =
-  @alias/category <obj> = [alias[,alias,...]:<category>
+  alias <obj> [= [alias[,alias,alias,...]]]
+  alias <obj> =
+  alias/category <obj> = [alias[,alias,...]:<category>
 
  *Switches:*
   category - requires ending input with :category, to store the
@@ -1297,14 +824,14 @@ func(self)
  *assigning a category, all aliases given will be using this category.*
 
  *Observe that this is not the same thing as personal aliases*
- *created with the 'nick' command! Aliases set with @alias are*
+ *created with the 'nick' command! Aliases set with alias are*
  *changing the object in question, making those aliases usable*
  *by everyone.*
 
 
 
 ### CmdSetObjAlias.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1319,38 +846,28 @@ __init__(self, **kwargs)
 
 
 
-### CmdSetObjAlias.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L128)]
-
-```python
-func(self)
-```
-
-
- *Set the aliases.*
-
 
 
 -------------------
 
 ## CmdSpawn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2793)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2776)]
 
 
  *spawn objects from prototype*
 
  *Usage:*
-  @spawn[/noloc] <prototype_key>
-  @spawn[/noloc] <prototype_dict>
+  spawn[/noloc] <prototype_key>
+  spawn[/noloc] <prototype_dict>
 
-  @spawn/search [prototype_keykey][;tag[,tag]]
-  @spawn/list [tag, tag, ...]
-  @spawn/show [<prototype_key>]
-  @spawn/update <prototype_key>
+  spawn/search [prototype_keykey][;tag[,tag]]
+  spawn/list [tag, tag, ...]
+  spawn/show [<prototype_key>]
+  spawn/update <prototype_key>
 
-  @spawn/save <prototype_dict>
-  @spawn/edit [<prototype_key>]
-  @olc     - equivalent to @spawn/edit
+  spawn/save <prototype_dict>
+  spawn/edit [<prototype_key>]
+  olc     - equivalent to spawn/edit
 
  *Switches:*
   noloc - allow location to be None if not specified explicitly. Otherwise,
@@ -1367,9 +884,9 @@ func(self)
   edit, olc - create/manipulate prototype in a menu interface.
 
 #### Example:
-  @spawn GOBLIN
-  @spawn {"key":"goblin", "typeclass":"monster.Monster", "location":"#2"}
-  @spawn/save {"key": "grunt", prototype: "goblin"};;mobs;edit:all()
+  spawn GOBLIN
+  spawn {"key":"goblin", "typeclass":"monster.Monster", "location":"#2"}
+  spawn/save {"key": "grunt", prototype: "goblin"};;mobs;edit:all()
 
  *Dictionary keys:*
   |wprototype_parent  |n - name of parent prototype to use. Required if typeclass is
@@ -1394,13 +911,13 @@ func(self)
   any other keywords are interpreted as Attributes and their values.
 
  *The available prototypes are defined globally in modules set in*
- *settings.PROTOTYPE_MODULES. If @spawn is used without arguments it*
+ *settings.PROTOTYPE_MODULES. If spawn is used without arguments it*
  *displays a list of available prototypes.*
 
 
 
 ### CmdSpawn.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1415,29 +932,19 @@ __init__(self, **kwargs)
 
 
 
-### CmdSpawn.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2863)]
-
-```python
-func(self)
-```
-
-
- *Implements the spawner*
-
 
 
 -------------------
 
 ## CmdTag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2670)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2652)]
 
 
  *handles the tags of an object*
 
  *Usage:*
-  @tag[/del] <obj> [= <tag>[:<category>]]
-  @tag/search <tag>[:<category]
+  tag[/del] <obj> [= <tag>[:<category>]]
+  tag/search <tag>[:<category]
 
  *Switches:*
   search - return all objects with a given Tag
@@ -1455,7 +962,7 @@ func(self)
 
 
 ### CmdTag.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1470,33 +977,23 @@ __init__(self, **kwargs)
 
 
 
-### CmdTag.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2699)]
-
-```python
-func(self)
-```
-
-
- *Implement the @tag functionality*
-
 
 
 -------------------
 
 ## CmdTeleport
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2456)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2438)]
 
 
  *teleport object to another location*
 
  *Usage:*
-  @tel/switch [<object> to||=] <target location>
+  tel/switch [<object> to||=] <target location>
 
 #### Examples:
-  @tel Limbo
-  @tel/quiet box = Limbo
-  @tel/tonone box
+  tel Limbo
+  tel/quiet box = Limbo
+  tel/tonone box
 
  *Switches:*
   quiet  - don't echo leave/arrive messages to the source/target
@@ -1516,7 +1013,7 @@ func(self)
 
 
 ### CmdTeleport.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1531,36 +1028,26 @@ __init__(self, **kwargs)
 
 
 
-### CmdTeleport.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2490)]
-
-```python
-func(self)
-```
-
-
- *Performs the teleport*
-
 
 
 -------------------
 
 ## CmdTunnel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L895)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L894)]
 
 
  *create new rooms in cardinal directions only*
 
  *Usage:*
-  @tunnel[/switch] <direction>[:typeclass] [= <roomname>[;alias;alias;...][:typeclass]]
+  tunnel[/switch] <direction>[:typeclass] [= <roomname>[;alias;alias;...][:typeclass]]
 
  *Switches:*
   oneway - do not create an exit back to the current location
   tel - teleport to the newly created room
 
 #### Example:
-  @tunnel n
-  @tunnel n = house;mike's place;green building
+  tunnel n
+  tunnel n = house;mike's place;green building
 
  *This is a simple way to build using pre-defined directions:*
 |wn,ne,e,se,s,sw,w,nw|n (north, northeast etc)
@@ -1571,12 +1058,12 @@ func(self)
  *exit will always be able to be used with both "north" as well as*
  *"n" for example). Opposite directions will automatically be*
  *created back from the new room unless the /oneway switch is given.*
- *For more flexibility and power in creating rooms, use @dig.*
+ *For more flexibility and power in creating rooms, use dig.*
 
 
 
 ### CmdTunnel.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1591,33 +1078,23 @@ __init__(self, **kwargs)
 
 
 
-### CmdTunnel.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L942)]
-
-```python
-func(self)
-```
-
-
- *Implements the tunnel command*
-
 
 
 -------------------
 
 ## CmdTypeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1693)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1673)]
 
 
  *set or change an object's typeclass*
 
  *Usage:*
-  @typeclass[/switch] <object> [= typeclass.path]
-  @type                     ''
-  @parent                   ''
-  @typeclass/list/show [typeclass.path]
-  @swap - this is a shorthand for using /force/reset flags.
-  @update - this is a shorthand for using the /force/reload flag.
+  typeclass[/switch] <object> [= typeclass.path]
+  type                     ''
+  parent                   ''
+  typeclass/list/show [typeclass.path]
+  swap - this is a shorthand for using /force/reset flags.
+  update - this is a shorthand for using the /force/reload flag.
 
  *Switch:*
   show, examine - display the current typeclass of object (default) or, if
@@ -1628,32 +1105,33 @@ func(self)
   object - basically making this a new clean object.
   force - change to the typeclass also if the object
   already has a typeclass of the same name.
-  list - show available typeclasses.
-
+  list - show available typeclasses. Only typeclasses in modules actually
+  imported or used from somewhere in the code will show up here
+  (those typeclasses are still available if you know the path)
 
 #### Example:
-  @type button = examples.red_button.RedButton
+  type button = examples.red_button.RedButton
 
- *If the typeclass_path is not given, the current object's*
- *typeclass is assumed.*
+ *If the typeclass_path is not given, the current object's typeclass is*
+ *assumed.*
 
- *View or set an object's typeclass. If setting, the creation hooks*
- *of the new typeclass will be run on the object. If you have*
- *clashing properties on the old class, use /reset. By default you*
- *are protected from changing to a typeclass of the same name as the*
- *one you already have - use /force to override this protection.*
+ *View or set an object's typeclass. If setting, the creation hooks of the*
+ *new typeclass will be run on the object. If you have clashing properties on*
+ *the old class, use /reset. By default you are protected from changing to a*
+ *typeclass of the same name as the one you already have - use /force to*
+ *override this protection.*
 
- *The given typeclass must be identified by its location using*
- *python dot-notation pointing to the correct module and class. If*
- *no typeclass is given (or a wrong typeclass is given). Errors in*
- *the path or new typeclass will lead to the old typeclass being*
- *kept. The location of the typeclass module is searched from the*
- *default typeclass directory, as defined in the server settings.*
+ *The given typeclass must be identified by its location using python*
+ *dot-notation pointing to the correct module and class. If no typeclass is*
+ *given (or a wrong typeclass is given). Errors in the path or new typeclass*
+ *will lead to the old typeclass being kept. The location of the typeclass*
+ *module is searched from the default typeclass directory, as defined in the*
+ *server settings.*
 
 
 
 ### CmdTypeclass.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1668,28 +1146,18 @@ __init__(self, **kwargs)
 
 
 
-### CmdTypeclass.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1744)]
-
-```python
-func(self)
-```
-
-
- *Implements command*
-
 
 
 -------------------
 
 ## CmdUnLink
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1079)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1090)]
 
 
  *remove exit-connections between rooms*
 
  *Usage:*
-  @unlink <Object>
+  unlink <Object>
 
  *Unlinks an object, for example an exit, disconnecting*
  *it from whatever it was connected to.*
@@ -1697,7 +1165,7 @@ func(self)
 
 
 ### CmdUnLink.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1712,33 +1180,22 @@ __init__(self, **kwargs)
 
 
 
-### CmdUnLink.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1095)]
-
-```python
-func(self)
-```
-
-
- *All we need to do here is to set the right command*
- *and call func in CmdLink*
-
 
 
 -------------------
 
 ## CmdWipe
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1862)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1843)]
 
 
  *clear all attributes from an object*
 
  *Usage:*
-  @wipe <object>[/<attr>[/<attr>...]]
+  wipe <object>[/<attr>[/<attr>...]]
 
 #### Example:
-  @wipe box
-  @wipe box/colour
+  wipe box
+  wipe box/colour
 
  *Wipes all of an object's attributes, or optionally only those*
  *matching the given attribute-wildcard search string.*
@@ -1746,7 +1203,7 @@ func(self)
 
 
 ### CmdWipe.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1760,27 +1217,6 @@ __init__(self, **kwargs)
 
 
 
-
-### CmdWipe.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1880)]
-
-```python
-func(self)
-```
-
-
- *inp is the dict produced in ObjManipCommand.parse()*
-
-### CmdWipe.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
 
 
 
@@ -1810,7 +1246,7 @@ parse(self)
 
 
 ### ObjManipCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)
@@ -1824,17 +1260,6 @@ __init__(self, **kwargs)
 
 
 
-
-### ObjManipCommand.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L65)]
-
-```python
-parse(self)
-```
-
-
- *We need to expand the default parsing to get all*
- *the cases, see the module doc.*
 
 
 

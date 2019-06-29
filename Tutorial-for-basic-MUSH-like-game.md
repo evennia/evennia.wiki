@@ -268,7 +268,7 @@ class Character(DefaultCharacter):
         The return from this method is what
         looker sees when looking at this object.
         """
-        text = super(Character, self).return_appearance(looker)
+        text = super().return_appearance(looker)
         cscore = " (combat score: %s)" % self.db.combat_score
         if "\n" in text:
             # text is multi-line, add score after first line

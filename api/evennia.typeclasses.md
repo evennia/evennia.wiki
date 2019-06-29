@@ -16,7 +16,6 @@ Attribute and Tag models are defined along with their handlers.
 
 - [evennia.typeclasses](evennia.typeclasses)
   - [evennia.typeclasses.tags](evennia.typeclasses.tags)
-  - [evennia.typeclasses.signals](evennia.typeclasses.signals)
   - [evennia.typeclasses.models](evennia.typeclasses.models)
   - [evennia.typeclasses.managers](evennia.typeclasses.managers)
   - [evennia.typeclasses.attributes](evennia.typeclasses.attributes)

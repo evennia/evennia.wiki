@@ -41,10 +41,10 @@ command line. The processing of a command works as follows:
 **Module global variables**
 
 - **CMD_NOINPUT**
-- **CMD_MULTIMATCH**
 - **CMD_NOMATCH**
-- **CMD_LOGINSTART**
+- **CMD_MULTIMATCH**
 - **CMD_CHANNEL**
+- **CMD_LOGINSTART**
 
 -------------------
 
@@ -57,22 +57,22 @@ command line. The processing of a command works as follows:
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- UserDict
-  - WeakValueDictionary
-- dict (_builtin_)
-  - defaultdict
-- object (_builtin_)
-  - chain
 - Exception
   - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
   - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
   - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
   - [InterruptCommand](evennia.commands.command#interruptcommand)
+- dict
+  - defaultdict
+- object
+  - chain
+- MutableMapping
+  - WeakValueDictionary
 
 -------------------
 
 ### cmdhandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1601)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/twisted/internet/defer.py#L471)]
 
 ```python
 cmdhandler(*args, **kwargs)
@@ -122,7 +122,7 @@ default Evennia.
 
 
 ### get_and_merge_cmdsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1601)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/twisted/internet/defer.py#L254)]
 
 ```python
 get_and_merge_cmdsets(*args, **kwargs)
@@ -173,7 +173,7 @@ __init__(self, raw_string)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -199,7 +199,7 @@ __init__(self, syscmd, sysarg)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 

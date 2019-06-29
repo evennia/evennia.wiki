@@ -243,7 +243,7 @@ def tomdfile(string, filename, outpath="."):
     mdfile = "%s.md" % filename
     with open(os.path.join(outpath, mdfile), "w") as f:
         f.write(string)
-    print "wrote %s." % mdfile
+    print("wrote %s." % mdfile)
 
 
 def parentlink(modname):
@@ -271,7 +271,7 @@ def mdfilename(module):
             it straight off.
 
     """
-    if isinstance(module, basestring):
+    if isinstance(module, str):
         modfile = module
     else:
         modfile = module.__name__
@@ -463,7 +463,7 @@ def func2md(func, clsname="", depth=3):
             args.append(vargs.pop(0))
         else:
             default = defaults.pop(0)
-            if isinstance(default, basestring):
+            if isinstance(default, str):
                 default = "\"%s\"" % default
             else:
                 default = "%s" % str(default)
@@ -607,7 +607,7 @@ def module2md(module, depth=1):
         if not name.startswith("_") and name not in found:
             if hasattr(obj, "__module__") and obj.__module__ != modname:
                 continue
-            if hasattr(obj, "__name__") and not obj.__name__.startswith(modname):
+            if hasattr(obj, "__name__") and obj.__name__ is not None and not obj.__name__.startswith(modname):
                 continue
             comments = inspect.getcomments(obj)
             comments = ": %s" % comments if comments else ""
@@ -666,7 +666,7 @@ def api2md():
     evennia._init()
     from evennia.web import utils as webutils
     from evennia.server import portal, profiling
-    from evennia.contrib import tutorial_examples, tutorial_world, egi_client
+    from evennia.contrib import tutorial_examples, tutorial_world
     from evennia.utils import evmore, evmenu, evform,text2html
 
     # create the full api - built from full packages
@@ -694,12 +694,11 @@ def api2md():
                 evennia.prototypes,
                 evennia.contrib,
                 tutorial_examples,
-                tutorial_world,
-                egi_client)
+                tutorial_world)
 
     full_api_tree = []
     for package in full_api_packages:
-        print " <Package>: ", package
+        print(" <Package>: ", package)
         package2md(package, dir_name, depth=2)
     # create the tree
     for package in full_api_packages:

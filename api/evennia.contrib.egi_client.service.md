@@ -21,7 +21,7 @@
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
+- object
   - [EvenniaGameIndexClient](evennia.contrib.egi_client.client#evenniagameindexclient)
   - Service
     - _**[EvenniaGameIndexService](evennia.contrib.egi_client.service#evenniagameindexservice)**_
@@ -50,28 +50,8 @@ __init__(self)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
-
-
-
-
-
-### EvenniaGameIndexService.startService
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/service.py#L28)]
-
-```python
-startService(self)
-```
-
-
-
-
-### EvenniaGameIndexService.stopService
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/service.py#L37)]
-
-```python
-stopService(self)
-```
 
 
 

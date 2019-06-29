@@ -24,6 +24,8 @@ Comm system components.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- Exception
+  - _**[CommError](evennia.comms.managers#commerror)**_
 - Node
   - Q
 - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
@@ -33,8 +35,6 @@ Comm system components.
     - _**[MsgManager](evennia.comms.managers#msgmanager)**_
     - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
       - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
-- Exception
-  - _**[CommError](evennia.comms.managers#commerror)**_
 
 -------------------
 
@@ -122,94 +122,18 @@ to_object(inp, objtype="account")
 
 
 ### ChannelDBManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
 
 ```python
 __init__(self)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### ChannelDBManager.search_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L387)]
-
-```python
-search_channel(self, ostring, exact=True)
-```
-
-
- *Search the channel database for a particular channel.*
-
-#### Args:
- - **ostring** (str):  The key or database id of the channel.
- - **exact** (bool, optional):  Require an exact (but not
-  case sensitive) match.
-
-### ChannelDBManager.get_all_channels
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L336)]
-
-```python
-get_all_channels(self)
-```
-
-
- *Get all channels.*
-
-#### Returns:
- - **channels** (list):  All channels in game.
-
-### ChannelDBManager.get_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L346)]
-
-```python
-get_channel(self, channelkey)
-```
-
-
- *Return the channel object if given its key.*
- *Also searches its aliases.*
-
-#### Args:
- - **channelkey** (str):  Channel key to search for.
-
-#### Returns:
- - **channel** (Channel or None):  A channel match.
-
-### ChannelDBManager.get_subscriptions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L369)]
-
-```python
-get_subscriptions(self, subscriber)
-```
-
-
- *Return all channels a given entity is subscribed to.*
-
-#### Args:
- - **subscriber** (Object or Account):  The one subscribing.
-
-#### Returns:
- - **subscriptions** (list):  Channel subscribed to.
-
-### ChannelDBManager.search_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L387)]
-
-```python
-search_channel(self, ostring, exact=True)
-```
-
-
- *Search the channel database for a particular channel.*
-
-#### Args:
- - **ostring** (str):  The key or database id of the channel.
- - **exact** (bool, optional):  Require an exact (but not
-  case sensitive) match.
 
 
 
@@ -228,94 +152,18 @@ search_channel(self, ostring, exact=True)
 
 
 ### ChannelManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
 
 ```python
 __init__(self)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### ChannelManager.search_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L387)]
-
-```python
-search_channel(self, ostring, exact=True)
-```
-
-
- *Search the channel database for a particular channel.*
-
-#### Args:
- - **ostring** (str):  The key or database id of the channel.
- - **exact** (bool, optional):  Require an exact (but not
-  case sensitive) match.
-
-### ChannelManager.get_all_channels
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L336)]
-
-```python
-get_all_channels(self)
-```
-
-
- *Get all channels.*
-
-#### Returns:
- - **channels** (list):  All channels in game.
-
-### ChannelManager.get_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L346)]
-
-```python
-get_channel(self, channelkey)
-```
-
-
- *Return the channel object if given its key.*
- *Also searches its aliases.*
-
-#### Args:
- - **channelkey** (str):  Channel key to search for.
-
-#### Returns:
- - **channel** (Channel or None):  A channel match.
-
-### ChannelManager.get_subscriptions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L369)]
-
-```python
-get_subscriptions(self, subscriber)
-```
-
-
- *Return all channels a given entity is subscribed to.*
-
-#### Args:
- - **subscriber** (Object or Account):  The one subscribing.
-
-#### Returns:
- - **subscriptions** (list):  Channel subscribed to.
-
-### ChannelManager.search_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L387)]
-
-```python
-search_channel(self, ostring, exact=True)
-```
-
-
- *Search the channel database for a particular channel.*
-
-#### Args:
- - **ostring** (str):  The key or database id of the channel.
- - **exact** (bool, optional):  Require an exact (but not
-  case sensitive) match.
 
 
 
@@ -359,161 +207,18 @@ search_channel(self, ostring, exact=True)
 
 
 ### MsgManager.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/db/models/manager.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/manager.py#L26)]
 
 ```python
 __init__(self)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### MsgManager.get_message_by_id
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L167)]
-
-```python
-get_message_by_id(self, idnum)
-```
-
-
- *Retrieve message by its id.*
-
-#### Args:
- - **idnum** (int or str):  The dbref to retrieve.
-
-#### Returns:
- - **message** (Msg):  The message.
-
-### MsgManager.get_messages_by_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L244)]
-
-```python
-get_messages_by_channel(self, channel)
-```
-
-
- *Get all persistent messages sent to one channel.*
-
-#### Args:
- - **channel** (Channel):  The channel to find messages for.
-
-#### Returns:
- - **messages** (list):  Persistent Msg objects saved for this channel.
-
-### MsgManager.get_messages_by_receiver
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L220)]
-
-```python
-get_messages_by_receiver(self, recipient)
-```
-
-
- *Get all messages sent to one given recipient.*
-
-#### Args:
- - **recipient** (Object, Account or Channel):  The recipient of the messages to search for.
-
-#### Returns:
- - **messages** (list):  Matching messages.
-
-#### Raises:
- - **CommError**:  If the `recipient` is not of a valid type.
-
-### MsgManager.get_messages_by_sender
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L183)]
-
-```python
-get_messages_by_sender(self, sender, exclude_channel_messages=False)
-```
-
-
- *Get all messages sent by one entity - this could be either a*
- *account or an object*
-
-#### Args:
- - **sender** (Account or Object):  The sender of the message.
- - **exclude_channel_messages** (bool, optional):  Only return messages
-  not aimed at a channel (that is, private tells for example)
-
-#### Returns:
- - **messages** (list):  List of matching messages
-
-#### Raises:
- - **CommError**:  For incorrect sender types.
-
-### MsgManager.identify_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L152)]
-
-```python
-identify_object(self, inp)
-```
-
-
- *Wrapper to identify_object if accessing via the manager directly.*
-
-#### Args:
- - **inp** (any):  Entity to be idtified.
-
-#### Returns:
- - **identified** (tuple):  This is a tuple with (`inp`, identifier)
-  where `identifier` is one of "account", "object", "channel",
-  "string", "dbref" or None.
-
-### MsgManager.search_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L257)]
-
-```python
-search_message(self, sender=None, receiver=None, freetext=None, \
-    dbref=None)
-```
-
-
- *Search the message database for particular messages. At least*
- *one of the arguments must be given to do a search.*
-
-#### Args:
- - **sender** (Object or Account, optional):  Get messages sent by a particular account or object
- - **receiver** (Object, Account or Channel, optional):  Get messages
-  received by a certain account,object or channel
- - **freetext** (str):  Search for a text string in a message.  NOTE:
-  This can potentially be slow, so make sure to supply one of
-  the other arguments to limit the search.
- - **dbref** (int):  The exact database id of the message. This will override
-  all other search criteria since it's unique and
-  always gives only one match.
-
-#### Returns:
- - **messages** (list or Msg):  A list of message matches or a single match if `dbref` was given.
-
-### MsgManager.search_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L257)]
-
-```python
-search_message(self, sender=None, receiver=None, freetext=None, \
-    dbref=None)
-```
-
-
- *Search the message database for particular messages. At least*
- *one of the arguments must be given to do a search.*
-
-#### Args:
- - **sender** (Object or Account, optional):  Get messages sent by a particular account or object
- - **receiver** (Object, Account or Channel, optional):  Get messages
-  received by a certain account,object or channel
- - **freetext** (str):  Search for a text string in a message.  NOTE:
-  This can potentially be slow, so make sure to supply one of
-  the other arguments to limit the search.
- - **dbref** (int):  The exact database id of the message. This will override
-  all other search criteria since it's unique and
-  always gives only one match.
-
-#### Returns:
- - **messages** (list or Msg):  A list of message matches or a single match if `dbref` was given.
 
 
 

@@ -1,6 +1,6 @@
 [](The-top-level-evennia-API-module.)
 
-Evennia makes much of its programming tools available directly from the top-level `evennia` package. This is often referred to as Evennia's "flat" [Application Programming Interface](https://en.wikipedia.org/wiki/Application_programming_interface) (API). The flat API tries to collect and bring the most commonly used resources to the front in a way where everything is available at a glance (in a flat display), making it a good place to start to learn Evennia. 
+Evennia makes much of its programming tools available directly from the top-level `evennia` package. This is often referred to as Evennia's "flat" [Application Programming Interface](https://en.wikipedia.org/wiki/Application_programming_interface) (API). The flat API tries to collect and bring the most commonly used resources to the front in a way where everything is available at a glance (in a flat display), making it a good place to start to learn Evennia.
 
 > Evennia's flat (and full) API can be perused through the auto-generated [API Library refence](https://github.com/evennia/evennia/wiki/evennia).
 
@@ -16,12 +16,12 @@ With IPython installed, go to your game directory and run
 
     evennia shell
 
-This should give you the IPython shell automatically. Inside IPython 
+This should give you the IPython shell automatically. Inside IPython
 you then do
 
     import evennia
 
-Followed by 
+Followed by
 
     evennia.<TAB>
 
@@ -34,18 +34,18 @@ Starting to write the name of an API entity and pressing `<TAB>` will auto-compl
 
 ## To remember when importing from `evennia`
 
-Properties on the root of the `evennia` package are *not* modules in their own right. They are just  shortcut properties stored in the `evennia/__init__.py` module. That means that you cannot use dot-notation to `import` nested module-names over `evennia`. The rule of thumb is that you cannot use `import` for more than one level down. Hence you can do 
+Properties on the root of the `evennia` package are *not* modules in their own right. They are just  shortcut properties stored in the `evennia/__init__.py` module. That means that you cannot use dot-notation to `import` nested module-names over `evennia`. The rule of thumb is that you cannot use `import` for more than one level down. Hence you can do
 
 ```python
     import evennia
-    print evennia.default_cmds.CmdLook 
+    print(evennia.default_cmds.CmdLook)
 ```
 
 or import one level down
 
 ```python
     from evennia import default_cmds
-    print default_cmds.CmdLook 
+    print(default_cmds.CmdLook)
 ```
 
 but you *cannot* import two levels down

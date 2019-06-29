@@ -62,7 +62,8 @@ Models covered:
 
 ```python
 create_account(key, email, password, typeclass=None, is_superuser=False, \
-    locks=None, permissions=None, report_to=None)
+    locks=None, permissions=None, tags=None, attributes=None, \
+    report_to=None)
 ```
 
 
@@ -76,14 +77,19 @@ create_account(key, email, password, typeclass=None, is_superuser=False, \
  - **password** (str):  Password in cleartext.
 
 #### Kwargs:
+ - **typeclass** (str):  The typeclass to use for the account.
  - **is_superuser** (bool):  Wether or not this account is to be a superuser
  - **locks** (str):  Lockstring.
  - **permission** (list):  List of permission strings.
+ - **tags** (list):  List of Tags on form `(key, category[, data])`
+ - **attributes** (list):  List of Attributes on form
+  `(key, value [, category, [,lockstring [, default_pass]]])`
  - **report_to** (Object):  An object with a msg() method to report
   errors to. If not given, errors will be logged.
 
 #### Raises:
  - **ValueError**:  If `key` already exists in database.
+
 
 #### Notes:
 Usually only the server admin should need to be superuser, all
@@ -128,7 +134,8 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 ```python
 create_account(key, email, password, typeclass=None, is_superuser=False, \
-    locks=None, permissions=None, report_to=None)
+    locks=None, permissions=None, tags=None, attributes=None, \
+    report_to=None)
 ```
 
 
@@ -142,14 +149,19 @@ create_account(key, email, password, typeclass=None, is_superuser=False, \
  - **password** (str):  Password in cleartext.
 
 #### Kwargs:
+ - **typeclass** (str):  The typeclass to use for the account.
  - **is_superuser** (bool):  Wether or not this account is to be a superuser
  - **locks** (str):  Lockstring.
  - **permission** (list):  List of permission strings.
+ - **tags** (list):  List of Tags on form `(key, category[, data])`
+ - **attributes** (list):  List of Attributes on form
+  `(key, value [, category, [,lockstring [, default_pass]]])`
  - **report_to** (Object):  An object with a msg() method to report
   errors to. If not given, errors will be logged.
 
 #### Raises:
  - **ValueError**:  If `key` already exists in database.
+
 
 #### Notes:
 Usually only the server admin should need to be superuser, all

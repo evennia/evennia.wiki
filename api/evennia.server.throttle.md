@@ -21,9 +21,9 @@
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- dict (_builtin_)
+- dict
   - defaultdict
-- object (_builtin_)
+- object
   - deque
   - _**[Throttle](evennia.server.throttle#throttle)**_
 
@@ -34,10 +34,10 @@
 -------------------
 
 ## Throttle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L4)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L6)]
 
 
- *Keeps a running count of failed actions per IP address. *
+ *Keeps a running count of failed actions per IP address.*
 
  *Available methods indicate whether or not the number of failures exceeds a*
  *particular threshold.*
@@ -50,7 +50,7 @@
 
 
 ### Throttle.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L19)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L21)]
 
 ```python
 __init__(self, **kwargs)
@@ -70,61 +70,6 @@ __init__(self, **kwargs)
 
 
 
-
-### Throttle.check
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L70)]
-
-```python
-check(self, ip)
-```
-
-
- *This will check the session's address against the*
- *storage dictionary to check they haven't spammed too many *
- *fails recently.*
-
-#### Args:
- - **ip** (str):  IP address of requestor
-
-#### Returns:
- - **throttled** (bool):  True if throttling is active,
-  False otherwise.
-
-### Throttle.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L35)]
-
-```python
-get(self, ip=None)
-```
-
-
- *Convenience function that returns the storage table, or part of.*
-
-#### Args:
- - **ip** (str, optional):  IP address of requestor
-
-#### Returns:
- - **storage** (dict):  When no IP is provided, returns a dict of all 
-  current IPs being tracked and the timestamps of their recent 
-  failures.
- - **timestamps** (deque):  When an IP is provided, returns a deque of 
-  timestamps of recent failures only for that IP.
-
-### Throttle.update
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L53)]
-
-```python
-update(self, ip)
-```
-
-
- *Store the time of the latest failure/*
-
-#### Args:
- - **ip** (str):  IP address of requestor
-
-#### Returns:
-None
 
 
 

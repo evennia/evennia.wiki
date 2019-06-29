@@ -37,13 +37,12 @@ necessary to easily be able to delete connections on the fly).
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
-    - _**[SubscriptionHandler](evennia.comms.models#subscriptionhandler)**_
-    - _**[TempMsg](evennia.comms.models#tempmsg)**_
-    - [LockHandler](evennia.locks.lockhandler#lockhandler)
-    - [TagHandler](evennia.typeclasses.tags#taghandler)
-    - [lazy_property](evennia.utils.utils#lazy_property)
+- object
+  - _**[SubscriptionHandler](evennia.comms.models#subscriptionhandler)**_
+  - _**[TempMsg](evennia.comms.models#tempmsg)**_
+  - [LockHandler](evennia.locks.lockhandler#lockhandler)
+  - [TagHandler](evennia.typeclasses.tags#taghandler)
+  - [lazy_property](evennia.utils.utils#lazy_property)
 - Model
   - [Tag](evennia.typeclasses.tags#tag)
   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
@@ -125,7 +124,7 @@ necessary to easily be able to delete connections on the fly).
 
 
 ### ChannelDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L227)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -248,7 +247,7 @@ __init__(self, *args, **kwargs)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -257,50 +256,6 @@ __init__(self, *args, **kwargs)
  *Handler*
 #### Msg.tags
  *Handler*
-
-### Msg.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L349)]
-
-```python
-access(self, accessing_obj, access_type="read", default=False)
-```
-
-
- *Checks lock access.*
-
-#### Args:
- - **accessing_obj** (Object or Account):  The object trying to gain access.
- - **access_type** (str, optional):  The type of lock access to check.
- - **default** (bool):  Fallback to use if `access_type` lock is not defined.
-
-#### Returns:
- - **result** (bool):  If access was granted or not.
-
-### Msg.remove_receiver
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L262)]
-
-```python
-remove_receiver(self, receivers)
-```
-
-
- *Remove a single receiver or a list of receivers.*
-
-#### Args:
- - **receivers** (Account, Object, Script, Channel or list):  Receiver to remove.
-
-### Msg.remove_sender
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L195)]
-
-```python
-remove_sender(self, senders)
-```
-
-
- *Remove a single sender or a list of senders.*
-
-#### Args:
- - **senders** (Account, Object, str or list):  Senders to remove.
 
 
 
@@ -332,109 +287,6 @@ __init__(self, obj)
 
 
 
-
-### SubscriptionHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L510)]
-
-```python
-add(self, entity)
-```
-
-
- *Subscribe an entity to this channel.*
-
-#### Args:
- - **entity** (Account, Object or list):  The entity or
-  list of entities to subscribe to this channel.
-
-#### Note:
-No access-checking is done here, this must have
-  been done before calling this method. Also
-  no hooks will be called.
-
-### SubscriptionHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L561)]
-
-```python
-all(self)
-```
-
-
- *Get all subscriptions to this channel.*
-
-#### Returns:
- - **subscribers** (list):  The subscribers. This
-  may be a mix of Accounts and Objects!
-
-### SubscriptionHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L600)]
-
-```python
-clear(self)
-```
-
-
- *Remove all subscribers from channel.*
-
-### SubscriptionHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L561)]
-
-```python
-all(self)
-```
-
-
- *Get all subscriptions to this channel.*
-
-#### Returns:
- - **subscribers** (list):  The subscribers. This
-  may be a mix of Accounts and Objects!
-
-### SubscriptionHandler.has
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L492)]
-
-```python
-has(self, entity)
-```
-
-
- *Check if the given entity subscribe to this channel*
-
-#### Args:
- - **entity** (str, Account or Object):  The entity to return. If
-  a string, it assumed to be the key or the #dbref
-  of the entity.
-
-#### Returns:
- - **subscriber** (Account, Object or None):  The given
-  subscriber.
-
-### SubscriptionHandler.online
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L575)]
-
-```python
-online(self)
-```
-
-
- *Get all online accounts from our cache*
-#### Returns:
- - **subscribers** (list):  Subscribers who are online or
-  are puppeted by an online account.
-
-### SubscriptionHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L538)]
-
-```python
-remove(self, entity)
-```
-
-
- *Remove a subscriber from the channel.*
-
-#### Args:
- - **entity** (Account, Object or list):  The entity or
-  entities to un-subscribe from the channel.
 
 
 
@@ -476,50 +328,6 @@ __init__(self, senders=None, receivers=None, channels=None, message="", \
 
 #### TempMsg.locks
  *Handler*
-
-### TempMsg.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L445)]
-
-```python
-access(self, accessing_obj, access_type="read", default=False)
-```
-
-
- *Checks lock access.*
-
-#### Args:
- - **accessing_obj** (Object or Account):  The object trying to gain access.
- - **access_type** (str, optional):  The type of lock access to check.
- - **default** (bool):  Fallback to use if `access_type` lock is not defined.
-
-#### Returns:
- - **result** (bool):  If access was granted or not.
-
-### TempMsg.remove_receiver
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L431)]
-
-```python
-remove_receiver(self, receiver)
-```
-
-
- *Remove a receiver or a list of receivers*
-
-#### Args:
- - **receiver** (Object, Account, Channel, str or list):  Receivers to remove.
-
-### TempMsg.remove_sender
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L417)]
-
-```python
-remove_sender(self, sender)
-```
-
-
- *Remove a sender or a list of senders.*
-
-#### Args:
- - **sender** (Object, Account, str or list):  Senders to remove.
 
 
 

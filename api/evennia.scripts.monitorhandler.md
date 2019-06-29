@@ -29,11 +29,10 @@ functionality:
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- dict (_builtin_)
+- dict
   - defaultdict
-- object (_builtin_)
-  - newobject
-    - _**[MonitorHandler](evennia.scripts.monitorhandler#monitorhandler)**_
+- object
+  - _**[MonitorHandler](evennia.scripts.monitorhandler#monitorhandler)**_
 - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
   - [ServerConfig](evennia.server.models#serverconfig)
 
@@ -65,109 +64,6 @@ __init__(self)
 
 
 
-
-### MonitorHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L110)]
-
-```python
-add(self, obj, fieldname, callback, idstring="", persistent=False, **kwargs)
-```
-
-
- *Add monitoring to a given field or Attribute. A field must*
- *be specified with the full db_* name or it will be assumed*
- *to be an Attribute (so `db_key`, not just `key`).*
-
-#### Args:
- - **obj** (Typeclassed Entity):  The entity on which to monitor a
-  field or Attribute.
- - **fieldname** (str):  Name of field (db_*) or Attribute to monitor.
- - **callback** (callable):  A callable on the form `callable(**kwargs),
-  where kwargs holds keys fieldname and obj.
- - **idstring** (str, optional):  An id to separate this monitor from other monitors
-  of the same field and object.
- - **persistent** (bool, optional):  If False, the monitor will survive
-  a server reload but not a cold restart. This is default.
-
-#### Kwargs:
- - **session** (Session):  If this keyword is given, the monitorhandler will
-  correctly analyze it and remove the monitor if after a reload/reboot
-  the session is no longer valid.
- - **any** (any):  Any other kwargs are passed on to the callback. Remember that
-  all kwargs must be possible to pickle!
-
-### MonitorHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L175)]
-
-```python
-all(self)
-```
-
-
- *List all monitors.*
-
-#### Returns:
- - **monitors** (list):  The handled monitors.
-
-### MonitorHandler.at_update
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L93)]
-
-```python
-at_update(self, obj, fieldname)
-```
-
-
- *Called by the field as it saves.*
-
-### MonitorHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L169)]
-
-```python
-clear(self)
-```
-
-
- *Delete all monitors.*
-
-### MonitorHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L155)]
-
-```python
-remove(self, obj, fieldname, idstring="")
-```
-
-
- *Remove a monitor.*
-
-### MonitorHandler.restore
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L59)]
-
-```python
-restore(self, server_reload=True)
-```
-
-
- *Restore our monitors after a reload. This is called*
- *by the server process.*
-
-#### Args:
- - **server_reload** (bool, optional):  If this is False, it means
-  the server went through a cold reboot and all
-  non-persistent tickers must be killed.
-
-### MonitorHandler.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L40)]
-
-```python
-save(self)
-```
-
-
- *Store our monitors to the database. This is called*
- *by the server process.*
-
- *Since dbserialize can't handle defaultdicts, we convert to an*
- *intermediary save format ((obj,fieldname, idstring, callback, kwargs), ...)*
 
 
 

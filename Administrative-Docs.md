@@ -12,7 +12,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Making your game available online](Online-Setup)
   - [Hosting options](https://github.com/evennia/evennia/wiki/Online-Setup#hosting-options)
   - [Securing your server with SSL/Let's Encrypt](https://github.com/evennia/evennia/wiki/Online-Setup#ssl)
-- [Listing your game](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/README.md) at the online [Evennia game index](http://games.evennia.com)
+- [Listing your game](Evennia-Game-Index) at the online [Evennia game index](http://games.evennia.com)
 
 ### Customizing the server
 
@@ -25,6 +25,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Guest Logins](Guest-Logins)
 - [How to connect Evennia to IRC channels](IRC)
 - [How to connect Evennia to RSS feeds](RSS)
+- [How to connect Evennia to Grapevine](Grapevine)
 - [How to connect Evennia to Twitter](https://github.com/evennia/evennia/wiki/How-to-connect-Evennia-to-Twitter)
 
 ### Administrating the running game

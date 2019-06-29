@@ -50,14 +50,14 @@
 
 
 ### ScriptAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
 
 ```python
 __init__(self, parent_model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -84,34 +84,18 @@ __init__(self, parent_model, admin_site)
 
 
 ### ScriptDBAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L523)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L574)]
 
 ```python
 __init__(self, model, admin_site)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### ScriptDBAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L55)]
-
-```python
-save_model(self, request, obj, form, change)
-```
-
-
- *Model-save hook.*
-
-#### Args:
- - **request** (Request):  Incoming request.
- - **obj** (Object):  Database object.
- - **form** (Form):  Form instance.
- - **change** (bool):  If this is a change or a new object.
 
 
 
@@ -130,14 +114,14 @@ save_model(self, request, obj, form, change)
 
 
 ### ScriptTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
 
 ```python
 __init__(self, parent_model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 

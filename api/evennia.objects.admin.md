@@ -21,8 +21,7 @@
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - newobject
+- object
 - ModelAdmin
   - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
 - TabularInline
@@ -55,14 +54,14 @@
 
 
 ### ObjectAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
 
 ```python
 __init__(self, parent_model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -81,7 +80,7 @@ __init__(self, parent_model, admin_site)
 
 #### ObjectCreateForm.errors
  
- *Returns an ErrorDict for the data provided for the form*
+ *Return an ErrorDict for the data provided for the form.*
 
 #### ObjectCreateForm.media
  
@@ -89,18 +88,18 @@ __init__(self, parent_model, admin_site)
 
 
 ### ObjectCreateForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/forms/models.py#L290)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/forms/models.py#L279)]
 
 ```python
 __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
     initial=None, \
     error_class=<class 'django.forms.utils.ErrorList'>, \
     label_suffix=None, empty_permitted=False, instance=None, \
-    use_required_attribute=None)
+    use_required_attribute=None, renderer=None)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -127,72 +126,18 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 ### ObjectDBAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L523)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L574)]
 
 ```python
 __init__(self, model, admin_site)
 ```
 
 
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
 
-
-
-### ObjectDBAdmin.get_fieldsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L113)]
-
-```python
-get_fieldsets(self, request, obj=None)
-```
-
-
- *Return fieldsets.*
-
-#### Args:
- - **request** (Request):  Incoming request.
- - **obj** (ObjectDB, optional):  Database object.
-
-### ObjectDBAdmin.get_form
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L125)]
-
-```python
-get_form(self, request, obj=None, **kwargs)
-```
-
-
- *Use special form during creation.*
-
-#### Args:
- - **request** (Request):  Incoming request.
- - **obj** (Object, optional):  Database object.
-
-### ObjectDBAdmin.response_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L164)]
-
-```python
-response_add(self, request, obj, post_url_continue=None)
-```
-
-
-
-
-### ObjectDBAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L143)]
-
-```python
-save_model(self, request, obj, form, change)
-```
-
-
- *Model-save hook.*
-
-#### Args:
- - **request** (Request):  Incoming request.
- - **obj** (Object):  Database object.
- - **form** (Form):  Form instance.
- - **change** (bool):  If this is a change or a new object.
 
 
 
@@ -207,7 +152,7 @@ save_model(self, request, obj, form, change)
 
 #### ObjectEditForm.errors
  
- *Returns an ErrorDict for the data provided for the form*
+ *Return an ErrorDict for the data provided for the form.*
 
 #### ObjectEditForm.media
  
@@ -215,18 +160,18 @@ save_model(self, request, obj, form, change)
 
 
 ### ObjectEditForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/forms/models.py#L290)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/forms/models.py#L279)]
 
 ```python
 __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
     initial=None, \
     error_class=<class 'django.forms.utils.ErrorList'>, \
     label_suffix=None, empty_permitted=False, instance=None, \
-    use_required_attribute=None)
+    use_required_attribute=None, renderer=None)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 
@@ -249,14 +194,14 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 ### ObjectTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv2.7/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1867)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
 
 ```python
 __init__(self, parent_model, admin_site)
 ```
 
 
-
+ *Initialize self.  See help(type(self)) for accurate signature.*
 
 
 

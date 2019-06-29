@@ -301,7 +301,7 @@ def _get_topics(character):
     for entries in categories.values():
         entries.sort(key=lambda c: c["name"])
 
-    categories = sorted(categories.items())
+    categories = list(sorted(categories.items()))
     return categories, topics
 ```
 

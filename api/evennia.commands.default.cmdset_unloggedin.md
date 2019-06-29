@@ -23,7 +23,7 @@ of the state instance in this module.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
+- object
   - [CmdSet](evennia.commands.cmdset#cmdset)
     - _**[UnloggedinCmdSet](evennia.commands.default.cmdset_unloggedin#unloggedincmdset)**_
 
@@ -62,16 +62,6 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-
-### UnloggedinCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L17)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
- *Populate the cmdset*
 
 
 
