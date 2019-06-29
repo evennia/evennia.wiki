@@ -32,6 +32,7 @@ Customizing the server
 -  `Guest Logins`_
 -  `How to connect Evennia to IRC channels`_
 -  `How to connect Evennia to RSS feeds`_
+-  `How to connect Evennia to Grapevine`_
 -  `How to connect Evennia to Twitter`_
 
 Administrating the running game
@@ -58,7 +59,7 @@ Working with Evennia
 .. _Making your game available online: Online-Setup.html
 .. _Hosting options: https://github.com/evennia/evennia/wiki/Online-Setup#hosting-options
 .. _Securing your server with SSL/Let’s Encrypt: https://github.com/evennia/evennia/wiki/Online-Setup#ssl
-.. _Listing your game: https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/README.md
+.. _Listing your game: Evennia-Game-Index.html
 .. _Evennia game index: http://games.evennia.com
 .. _Changing the Settings: Server-Conf#Settings-file
 .. _Available Master Settings: https://github.com/evennia/evennia/blob/master/evennia/settings_default.py
@@ -69,6 +70,7 @@ Working with Evennia
 .. _Guest Logins: Guest-Logins.html
 .. _How to connect Evennia to IRC channels: IRC.html
 .. _How to connect Evennia to RSS feeds: RSS.html
+.. _How to connect Evennia to Grapevine: Grapevine.html
 .. _How to connect Evennia to Twitter: https://github.com/evennia/evennia/wiki/How-to-connect-Evennia-to-Twitter
 .. _Supported clients: Client-Support-Grid.html
 .. _Changing Permissions: Building-Permissions.html

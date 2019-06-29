@@ -21,14 +21,14 @@ Accounts
   configuration options. The Account
 | object also has its own `CmdSet`_, the ``AccountCmdSet``.
 
-| Logged into default evennia, you can use the ``@ooc`` command to leave
+| Logged into default evennia, you can use the ``ooc`` command to leave
   your current
-| `character`_ and go into OOC mode. you are quite limited in this mode,
+| `character`_ and go into OOC mode. You are quite limited in this mode,
   basically it works
 | like a simple chat program. It acts as a staging area for switching
   between Characters (if your
 | game supports that) or as a safety mode if your Character gets
-  deleted. Use ``@ic`` to attempt to
+  deleted. Use ``ic`` to attempt to
 | (re)puppet a Character.
 
 | Note that the Account object can and often do have a different set of
@@ -37,7 +37,7 @@ Accounts
 | permissions on the Account level - this will overrule permissions set
   on the Character level. For
 | the permissions of the Character to come into play the default
-  ``@quell`` command can be used. This
+  ``quell`` command can be used. This
 | allows for exploring the game using a different permission set (but
   you can’t escalate your
 | permissions this way - for hierarchical permissions like ``Builder``,
@@ -52,7 +52,7 @@ How to create your own Account types
 | principle create a system that changes an account’s typeclass
   dynamically).
 
-| An Evennian Account is, per definition, a Python class that includes
+| An Evennia Account is, per definition, a Python class that includes
   ``evennia.DefaultAccount`` among
 | its parents. In ``mygame/typeclasses/accounts.py`` there is an empty
   class ready for you to modify.
@@ -61,22 +61,20 @@ How to create your own Account types
 
 Here’s an example of modifying the default Account class in code:
 
-\`\`\`python # in mygame/typeclasses/accounts.py
+.. code:: python
 
-::
+        # in mygame/typeclasses/accounts.py
 
-    from evennia import DefaultAccount
+        from evennia import DefaultAccount
 
-    class Account(DefaultAccount): # [...]
+        class Account(DefaultAccount): # [...]
 
-    at_account_creation(self): "this is called only once, when account is first created"
-        self.db.real_name = None      # this is set later self.db.real_address = None   #       "
-        self.db.config_1 = True       # default config self.db.config_2 = False      #       "
-        self.db.config_3 = 1          #       "
+        at_account_creation(self): "this is called only once, when account is first created"
+            self.db.real_name = None      # this is set later self.db.real_address = None   #       "
+            self.db.config_1 = True       # default config self.db.config_2 = False      #       "
+            self.db.config_3 = 1          #       "
 
-        # ... whatever else our game needs to know ``` Reload the server with `@reload`. 
-
-\`\`\`
+            # ... whatever else our game needs to know ``` Reload the server with `reload`. 
 
 | … However, if you use ``examine *self`` (the asterisk makes you
   examine your Account object rather
@@ -88,9 +86,9 @@ Here’s an example of modifying the default Account class in code:
   yourself you need to make sure to
 | re-fire the hook on all the Accounts you have already created. Here is
   an example of how to do this
-| using ``@py``:
+| using ``py``:
 
-``@py [account.at_account_creation() for account in evennia.managers.accounts.all()]``
+``py [account.at_account_creation() for account in evennia.managers.accounts.all()]``
 
 You should now see the Attributes on yourself.
 

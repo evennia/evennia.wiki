@@ -61,11 +61,11 @@ class directly.
            """
            This is the help-text for the command
            """
-           key = "mycommand" 
+           key = "mycommand"
            def parse(self):
                # parsing the command line here
            def func(self):
-               # executing the command here 
+               # executing the command here
 
 Here is a minimalistic command with no custom parsing:
 
@@ -182,6 +182,26 @@ properties:
    stripping any surrounding whitespace. The only thing that is stripped
    is the ending newline marker.
 
+Other useful utility methods:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+-  ``.get_help(caller, cmdset)`` - Get the help entry for this command.
+   By default the arguments are not
+   used, but they could be used to implement alternate help-display
+   systems.
+-  ``.client_width()`` - Shortcut for getting the client’s screen-width.
+   Note that not all clients will
+   truthfully report this value - that case the
+   ``settings.DEFAULT_SCREEN_WIDTH`` will be returned.
+-  ``.styled_table(*args, **kwargs)`` - This returns an `EvTable`_
+   `styled`_ based on the
+   session calling this command. The args/kwargs are the same as for
+   EvTable, except styling defaults are set.
+-  ``.styled_header``, ``_footer``, ``separator`` - These will produce
+   `styled`_ decorations for
+   display to the user. They are useful for creating listings and forms
+   with colors adjustable per-user.
+
 Defining your own command classes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -275,62 +295,64 @@ Below is how you define a simple alternative “``smile``” command:
 .. code:: python
 
     from evennia import Command
-        
+
     class CmdSmile(Command):
         """
         A smile command
-        
-        Usage: 
+
+        Usage:
           smile [at] [<someone>]
-          grin [at] [<someone>] 
+          grin [at] [<someone>]
 
         Smiles to someone in your vicinity or to the room
         in general.
-        
+
         (This initial string (the __doc__ string)
-        is also used to auto-generate the help 
+        is also used to auto-generate the help
         for this command)
-        """ 
-          
+        """
+
         key = "smile"
-        aliases = ["smile at", "grin", "grin at"] 
+        aliases = ["smile at", "grin", "grin at"]
         locks = "cmd:all()"
         help_category = "General"
 
         def parse(self):
-            "Very trivial parser" 
-            self.target = self.args.strip() 
+            "Very trivial parser"
+            target = self.args.strip()
 
         def func(self):
             "This actually does things"
             caller = self.caller
+
             if not self.target or self.target == "here":
-                string = "%s smiles." % caller.name
-                caller.location.msg_contents(string, exclude=caller)
-                caller.msg("You smile.")
+                string = f"{caller.key} smiles"
             else:
                 target = caller.search(self.target)
                 if not target: 
-                    # caller.search handles error messages
-                    return
-                string = "%s smiles to you." % caller.name
-                target.msg(string)
-                string = "You smile to %s." % target.name
-                caller.msg(string)
-                string = "%s smiles to %s." % (caller.name, target.name)           
-                caller.location.msg_contents(string, exclude=[caller,target])
+                    return 
+                string = f"{caller.key} smiles at {target.key}"
 
-The power of having commands as classes and to separate ``parse()`` and
-``func()`` lies in the ability to inherit functionality without having
-to parse every command individually. For example, as mentioned the
-default commands all inherit from ``MuxCommand``. ``MuxCommand``
-implements its own version of ``parse()`` that understands all the
-specifics of MUX-like commands. Almost none of the default commands thus
-need to implement ``parse()`` at all, but can assume the incoming string
-is already split up and parsed in suitable ways by its parent.
+            caller.location.msg_contents(string)
 
-Before you can actually use the command in your game, you must now store
-it within a *command set*. See the `Command Sets`_ page.
+| The power of having commands as classes and to separate ``parse()``
+  and ``func()``
+| lies in the ability to inherit functionality without having to parse
+  every
+| command individually. For example, as mentioned the default commands
+  all
+| inherit from ``MuxCommand``. ``MuxCommand`` implements its own version
+  of ``parse()``
+| that understands all the specifics of MUX-like commands. Almost none
+  of the
+| default commands thus need to implement ``parse()`` at all, but can
+  assume the
+| incoming string is already split up and parsed in suitable ways by its
+  parent.
+
+| Before you can actually use the command in your game, you must now
+  store it
+| within a *command set*. See the `Command Sets`_ page.
 
 On arg\_regex
 ~~~~~~~~~~~~~
@@ -387,7 +409,7 @@ this way you can raise ``evennia.InterruptCommand``:
 
        # ...
 
-       def parse(self): 
+       def parse(self):
            # ...
            # if this fires, `func()` and `at_post_cmd` will not
            # be called at all
@@ -420,16 +442,16 @@ between messages:
 .. code:: python
 
     from evennia import Command
-        
+
     class CmdWait(Command):
         """
         A dummy command to show how to wait
-        
-        Usage: 
+
+        Usage:
           wait
 
-        """ 
-          
+        """
+
         key = "wait"
         locks = "cmd:all()"
         help_category = "General"
@@ -464,11 +486,13 @@ There are two things to remember when using ``yield`` in your Command’s
 Asking for user input
 ---------------------
 
-The ``yield`` keyword can also be used to ask for user input. Again you
-can’t use Python’s ``raw_input`` in your command, for it would freeze
-Evennia for everyone while waiting for that user to input their text.
-Inside a Command’s ``func`` method, the following syntax can also be
-used:
+| The ``yield`` keyword can also be used to ask for user input. Again
+  you can’t
+| use Python’s ``input`` in your command, for it would freeze Evennia
+  for
+| everyone while waiting for that user to input their text. Inside a
+  Command’s
+| ``func`` method, the following syntax can also be used:
 
 .. code:: python
 
@@ -493,7 +517,7 @@ Here’s a very simple example:
         def func(self):
             answer = yield("Are you sure you want to go on?")
             if answer.strip().lower() in ("yes", "y"):
-                self.msg("Yes!")           
+                self.msg("Yes!")
             else:
                 self.msg("No!")
 
@@ -561,7 +585,7 @@ command must be added to a cmdset as well before it will work.
 .. code:: python
 
         from evennia import syscmdkeys, Command
-        
+
         class MyNoInputCommand(Command):
             "Usage: Just press return, I dare you"
             key = syscmdkeys.CMD_NOINPUT
@@ -585,8 +609,8 @@ you created is named ``MyCommand``):
 
 .. code:: python
 
-         cmd = MyCommand(key="newname", 
-                         aliases=["test", "test2"], 
+         cmd = MyCommand(key="newname",
+                         aliases=["test", "test2"],
                          locks="cmd:all()",
                          ...)
 
@@ -681,7 +705,7 @@ argument as a property on this paricular command:
 
 ::
 
-    class MyCmdSet(CmdSet): 
+    class MyCmdSet(CmdSet):
 
         def at_cmdset_creation(self):
 
@@ -771,9 +795,11 @@ command handler sequence looks for a logged-in user:
 Assorted notes
 --------------
 
-The return value of ``Command.func()`` is a Twisted `deferred`_. Evennia
-does not use this return value at all by default. If you do, you must
-thus do so asynchronously, using callbacks.
+| The return value of ``Command.func()`` is a Twisted
+| `deferred`_.
+| Evennia does not use this return value at all by default. If you do,
+  you must
+| thus do so asynchronously, using callbacks.
 
 .. code:: python
 
@@ -799,6 +825,8 @@ state-persistent commands. For example it can make a command operate on
 .. _Object: Objects.html
 .. _Account: Accounts.html
 .. _auto-help system: Help-System#command-auto-help-system
+.. _EvTable: EvTable
+.. _styled: OptionStyles
 .. _lock definition: Locks.html
 .. _See the arg\_regex section: #on-arg_regex
 .. _doc string: http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring

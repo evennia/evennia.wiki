@@ -70,14 +70,14 @@ down. Hence you can do
 .. code:: python
 
         import evennia
-        print evennia.default_cmds.CmdLook 
+        print(evennia.default_cmds.CmdLook)
 
 or import one level down
 
 .. code:: python
 
         from evennia import default_cmds
-        print default_cmds.CmdLook 
+        print(default_cmds.CmdLook)
 
 but you *cannot* import two levels down
 

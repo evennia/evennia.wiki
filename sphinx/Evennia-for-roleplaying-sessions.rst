@@ -161,7 +161,7 @@ Open ``mygame/typeclasses/characters.py`` and modify the default
             if lookaccount and \
               (lookaccount.permissions.get("Developers") or lookaccount.db.is_gm):
                 # Developers/GMs see name(#dbref) or name(GM)(#dbref)
-                return "%s(#%s)" % (name, self.id) 
+                return "%s(#%s)" % (name, self.id)
             else:
                 return name
 
@@ -202,7 +202,7 @@ bottom:
 
     import evennia
 
-    class CmdMakeGM(default_cmds.MuxCommand): 
+    class CmdMakeGM(default_cmds.MuxCommand):
         """
         Change an account's GM status
 
@@ -233,7 +233,7 @@ bottom:
                 caller.msg("Multiple matches for '%s': %s" % (self.args, accountlist))
                 return
             else:
-                account = accountlist[0] 
+                account = accountlist[0]
 
             if self.cmdstring == "gm":
                 # turn someone into a GM
@@ -247,7 +247,7 @@ bottom:
             else:
                 # @ungm was entered - revoke GM status from someone
                 if not account.permissions.get("Admins"):
-                    caller.msg("Account %s is not a GM." % account)             
+                    caller.msg("Account %s is not a GM." % account)
                 else:
                     account.permissions.remove("Admins")
                     caller.msg("Account %s is no longer a GM." % account)
@@ -348,20 +348,18 @@ The result from printing the above table will be
 
 .. code:: python
 
-    # make sure to generate the text with a unicode() call, 
-    # especially when using colored text!
-    table_string = unicode(table)
+    table_string = str(table)
 
     print(table_string)
 
-     Attr | Value 
+     Attr | Value
     ~~~~~~+~~~~~~~
-      STR |    12 
-      CON |    13 
-      DEX |     8 
-      INT |    10 
-      WIS |     9 
-      CHA |    13 
+      STR |    12
+      CON |    13
+      DEX |     8
+      INT |    10
+      WIS |     9
+      CHA |    13
 
 This is a minimalistic but effective Character sheet. By combining the
 ``table_string`` with other strings one could build up a reasonably full
@@ -442,8 +440,8 @@ Now we will map content to this form.
 
     # again, this can be tested in a Python shell
 
-    # hard-code this info here, later we'll ask the 
-    # account for this info. We will re-use the 'table' 
+    # hard-code this info here, later we'll ask the
+    # account for this info. We will re-use the 'table'
     # variable from the EvTable example.
 
     NAME = "John, the wise old admin with a chip on his shoulder"
@@ -474,7 +472,7 @@ We then map those to the cells of the form:
 
 .. code:: python
 
-    print unicode(form)
+    print(form)
 
 ::
 
@@ -523,7 +521,7 @@ modify our ``Character`` class a little more:
         def at_object_creation(self):
             "called only once, when object is first created"
             # we will use this to stop account from changing sheet
-            self.db.sheet_locked = False 
+            self.db.sheet_locked = False
             # we store these so we can build these on demand
             self.db.chardata  = {"str": 0,
                                  "con": 0,
@@ -540,12 +538,12 @@ modify our ``Character`` class a little more:
             """
             Call this to update the sheet after any of the ingoing data
             has changed.
-            """        
+            """
             data = self.db.chardata
             table = evtable.EvTable("Attr", "Value",
                             table = [
                                ["STR", "CON", "DEX", "INT", "WIS", "CHA"],
-                               [data["str"], data["con"], data["dex"], 
+                               [data["str"], data["con"], data["dex"],
                                 data["int"], data["wis"], data["cha"]]],
                                align='r', border="incols")
             self.db.charsheet.map(tables={"2": table},
@@ -586,15 +584,15 @@ We will add a command to edit the sections of our Character sheet. Open
         if fieldname in ALLOWED_ATTRS and not value.isdigit():
             caller.msg("%s must receive a number." % fieldname)
             return False
-        return True   
+        return True
 
     class CmdSheet(MuxCommand):
         """
         Edit a field on the character sheet
-        
+
         Usage:
           @sheet field value
-       
+
         Examples:
           @sheet name Ulrik the Warrior
           @sheet dex 12
@@ -619,21 +617,21 @@ We will add a command to edit the sections of our Character sheet. Open
             if not self.args or len(self.args) < 2:
                 # not enough arguments. Display the sheet
                 if sheet:
-                    caller.msg(unicode(caller.db.charsheet))
+                    caller.msg(caller.db.charsheet)
                 else:
                     caller.msg("You have no character sheet.")
                 return
 
             # if caller.db.sheet_locked:
                 caller.msg("Your character sheet is locked.")
-                return 
+                return
 
             # split input by whitespace, once
             fieldname, value = self.args.split(None, 1)
             fieldname = fieldname.lower() # ignore case
 
             if not _validate_fieldnames(caller, fieldname):
-                return 
+                return
             if fieldname == "name":
                 self.key = value
             else:
@@ -670,12 +668,12 @@ They are also not stopped by any ``sheet_locked`` flags.
         Switches:
           lock - lock the character sheet so the account
                  can no longer edit it (GM's still can)
-          unlock - unlock character sheet for Account 
+          unlock - unlock character sheet for Account
                  editing.
 
         Examples:
           @gmsheet Tom
-          @gmsheet Anna = str 12 
+          @gmsheet Anna = str 12
           @gmsheet/lock Tom
 
         """
@@ -687,27 +685,27 @@ They are also not stopped by any ``sheet_locked`` flags.
             caller = self.caller
             if not self.args:
                 caller.msg("Usage: @gmsheet character [= fieldname value]")
-                 
+
             if self.rhs:
-                # rhs (right-hand-side) is set only if a '=' 
+                # rhs (right-hand-side) is set only if a '='
                 # was given.
                 if len(self.rhs) < 2:
                     caller.msg("You must specify both a fieldname and value.")
-                    return  
+                    return
                 fieldname, value = self.rhs.split(None, 1)
                 fieldname = fieldname.lower()
                 if not _validate_fieldname(caller, fieldname):
-                    return           
+                    return
                 charname = self.lhs
             else:
                 # no '=', so we must be aiming to look at a charsheet
                 fieldname, value = None, None
                 charname = self.args.strip()
-            
+
             character = caller.search(charname, global_search=True)
             if not character:
                 return
-            
+
             if "lock" in self.switches:
                 if character.db.sheet_locked:
                     caller.msg("The character sheet is already locked.")
@@ -718,7 +716,7 @@ They are also not stopped by any ``sheet_locked`` flags.
                 if not character.db.sheet_locked:
                     caller.msg("The character sheet is already unlocked.")
                 else:
-                    character.db.sheet_locked = False 
+                    character.db.sheet_locked = False
                     caller.msg("%s can now edit their character sheet." % character.key)
 
             if fieldname:
@@ -730,7 +728,7 @@ They are also not stopped by any ``sheet_locked`` flags.
                 caller.msg("You set %s's %s to %s." % (character.key, fieldname, value)
             else:
                 # just display
-                caller.msg(unicode(character.db.charsheet))          
+                caller.msg(character.db.charsheet)
 
 The ``@gmsheet`` command takes an additional argument to specify which
 Character’s character sheet to edit. It also takes ``/lock`` and

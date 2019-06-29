@@ -45,9 +45,9 @@ inheriting from ``evennia.DefaultCharacter``. We will also import
         from evennia.utils import ansi
 
         class ColorableCharacter(Character):
-            at_object_creation(self):              
+            at_object_creation(self):
                 # set a color config value
-                self.db.config_color = True 
+                self.db.config_color = True
 
 Above we set a simple config value as an `Attribute`_.
 
@@ -94,12 +94,12 @@ original. Here’s how it could look:
             # [...]
             msg(self, text=None, from_obj=None, session=None, options=None,
                 **kwargs):
-                "our custom msg()"        
+                "our custom msg()"
                 if self.db.config_color is not None: # this would mean it was not set
                     if not self.db.config_color:
                         # remove the ANSI from the text
                         text = ansi.strip_ansi(text)
-                super(ColorableCharacter, self.msg(text=text, from_obj=from_obj,
+                super().msg(text=text, from_obj=from_obj,
                                                    session=session, **kwargs)
 
 Above we create a custom version of the ``msg()`` method. If the
@@ -134,23 +134,23 @@ template.
         class CmdConfigColor(Command):
             """
             Configures your color
-        
+
             Usage:
               @togglecolor on|off
-        
+
             This turns ANSI-colors on/off.
             Default is on.
             """
-        
+
             key = "@togglecolor"
             aliases = ["@setcolor"]
-        
+
             def func(self):
-                "implements the command" 
+                "implements the command"
                 # first we must remove whitespace from the argument
                 self.args = self.args.strip()
                 if not self.args or not self.args in ("on", "off"):
-                    self.caller.msg("Usage: @setcolor on|off") 
+                    self.caller.msg("Usage: @setcolor on|off")
                     return
                 if self.args == "on":
                     self.caller.db.config_color = True
@@ -173,7 +173,7 @@ and reloading the server. Make sure you also import the command:
             """
             Populates the cmdset
             """
-            super(CharacterCmdSet, self).at_cmdset_creation()
+            super().at_cmdset_creation()
             #
             # any commands you add below will overload the default ones.
             #

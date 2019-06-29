@@ -7,7 +7,7 @@ will be lost.*
 A-Z
 ---
 
-There are 137 entries in the wiki.
+There are 139 entries in the wiki.
 
 -  `A voice operated elevator using events`_ -
    Adding-an-elevator-using-the-in-game-Python-system
@@ -94,6 +94,7 @@ There are 137 entries in the wiki.
    Soft-introduction-of-Evennia-for-MUSH-users
 -  `Evennia for roleplaying sessions`_ - A page about Evennia for
    roleplaying sessions.
+-  `Evennia game index`_ - Connecting-the-game-to-the-Evennia-game-index
 -  `Evennia introduction`_ -
    The-first-introduction-to-what-Evennia-is.-You-should-have-read-this-already.
 -  `Evmenu`_ - Describes-the-built-in-menu-creation-tool
@@ -108,6 +109,7 @@ There are 137 entries in the wiki.
 -  `Getting started`_ -
    Explains-how-to-download,-install-and-start-Evennia-for-the-first-time.
 -  `Glossary`_ - Indexed-explanations-of-common-terms
+-  `Grapevine`_ - Connecting-your-game-to-the-Grapevine-chat-network.
 -  `Guest logins`_ - Setting-up-guest-accounts
 -  `Haproxy config (optional)`_ - A page about Haproxy config
    (optional).
@@ -281,6 +283,7 @@ There are 137 entries in the wiki.
 .. _Evennia for diku users: Evennia-for-Diku-Users.html
 .. _Evennia for mush users: Evennia-for-MUSH-Users.html
 .. _Evennia for roleplaying sessions: Evennia-for-roleplaying-sessions.html
+.. _Evennia game index: Evennia-Game-Index.html
 .. _Evennia introduction: Evennia-Introduction.html
 .. _Evmenu: EvMenu.html
 .. _Evmore: EvMore.html
@@ -290,6 +293,7 @@ There are 137 entries in the wiki.
 .. _Gametime tutorial: Gametime-Tutorial.html
 .. _Getting started: Getting-Started.html
 .. _Glossary: Glossary.html
+.. _Grapevine: Grapevine.html
 .. _Guest logins: Guest-Logins.html
 .. _Haproxy config (optional): HAProxy-Config-(Optional)
 .. _Help system: Help-System.html

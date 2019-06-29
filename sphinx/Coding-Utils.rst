@@ -43,10 +43,10 @@ defining new create commands).
 .. code:: python
 
          import evennia
-         # 
+         #
          myobj = evennia.create_objects("game.gamesrc.objects.myobj.MyObj",
                                         key="MyObj")
-         myscr = evennia.create_script("game.gamesrc.scripts.myscripts.MyScript", 
+         myscr = evennia.create_script("game.gamesrc.scripts.myscripts.MyScript",
                                        obj=myobj)
          helpentry = evennia.create_help_entry("Emoting", "Emoting means that ...")
          msg = evennia.create_message(senderobj, [receiverobj], "Hello ...")
@@ -80,7 +80,7 @@ the traceback message back to log without having it kill the server.
 
 .. code:: python
 
-         try: 
+         try:
            # [some code that may fail...]
          except Exception:
            logger.log_trace("This text will show beneath the traceback itself.")
@@ -92,7 +92,7 @@ it for very heavy custom logging without fearing disk-write delays.
 
 .. code:: python
 
-     logger.log_file(message, filename="mylog.log") 
+     logger.log_file(message, filename="mylog.log")
 
 If not an absolute path is given, the log file will appear in the
 ``mygame/server/logs/`` directory. If the file already exists, it will
@@ -112,7 +112,7 @@ Evennia tracks the current server time. You can access this time via the
 
     # all the functions below return times in seconds).
 
-    # total running time of the server 
+    # total running time of the server
     runtime = gametime.runtime()
     # time since latest hard reboot (not including reloads)
     uptime = gametime.uptime()
@@ -120,7 +120,7 @@ Evennia tracks the current server time. You can access this time via the
     server_epoch = gametime.server_epoch()
 
     # in-game epoch (this can be set by `settings.TIME_GAME_EPOCH`.
-    # If not, the server epoch is used. 
+    # If not, the server epoch is used.
     game_epoch = gametime.game_epoch()
     # in-game time passed since time started running
     gametime = gametime.gametime()
@@ -271,15 +271,15 @@ string to the left edge.
 
 .. code:: python
 
-        #python code is entered at a given indentation 
+        #python code is entered at a given indentation
               intxt = """
               This is an example text that will end
               up with a lot of whitespace on the left.
-                        It also has indentations of 
-                        its own."""                   
+                        It also has indentations of
+                        its own."""
               outtxt = dedent(intxt)
               # outtxt will now retain all internal indentation
-              # but be shifted all the way to the left. 
+              # but be shifted all the way to the left.
 
 Normally you do the dedent in the display code (this is for example how
 the help system homogenizes help entries).
@@ -287,12 +287,19 @@ the help system homogenizes help entries).
 text conversion()
 ~~~~~~~~~~~~~~~~~
 
-Evennia supplies two utility functions for converting text to the
-correct encodings. ``to_str()`` and ``to_unicode()``. The difference
-from Python’s in-built ``str()`` and ``unicode()`` operators are that
-the Evennia ones makes use of the ``ENCODINGS`` setting and will try
-very hard to never raise a traceback but instead echo errors through
-logging. See `here`_ for more info.
+| Evennia supplies two utility functions for converting text to the
+  correct
+| encodings. ``to_str()`` and ``to_bytes()``. Unless you are adding a
+  custom protocol and
+| need to send byte-data over the wire, ``to_str`` is the only one
+  you’ll need.
+
+| The difference from Python’s in-built ``str()`` and ``bytes()``
+  operators are that
+| the Evennia ones makes use of the ``ENCODINGS`` setting and will try
+  very hard to
+| never raise a traceback but instead echo errors through logging. See
+| `here`_ for more info.
 
 Making ascii tables
 ~~~~~~~~~~~~~~~~~~~

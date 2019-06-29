@@ -16,7 +16,7 @@ PANDOC_EXE = "pandoc"
 OUTDIR = ".." + sep + "sphinx"
 WIKI_DIR = ".."
 
-def create_index():
+def create_index(full=True):
     """
     Build index file
     """
@@ -27,14 +27,25 @@ def create_index():
 Introduction
 ------------
 
-This is the manual of `Evennia`_, the open source Python MU\* creation system. You should hopefully find all you need to know about coding with, extending and using the code base among these pages.
-If you have further questions you are welcome to ask them in the `Developer online chat`_ or, if you don't have time to hang around for an answer, on the `Mailing list`_.
+This is the manual of `Evennia`_, the open source Python MU\* creation system.
+You should hopefully find all you need to know about coding with, extending and
+using the code base among these pages.  If you have further questions you are
+welcome to ask them in the `Developer online chat`_ or, if you don't have time
+to hang around for an answer, on the `Mailing list`_.
 
-Please note that this ReadTheDocs version of the documentation is auto-converted from the original documentation found in the `Evennia wiki`_. It represents the wiki as it looked *{now}*.
+Please note that this ReadTheDocs version of the documentation is
+auto-converted from the original documentation found in the `Evennia wiki`_. It
+represents the wiki as it looked *{now}*.
 
-The converted version is supplied as a service for those wanting to have access to the documentation in an offline format, on their tablet or printed on paper. The conversion unfortunately means that there are occational conversion artifacts. Notably inter-documentation links and images may not work. This should hopefully not affect readability or understanding, but is something to keep in mind.
+The converted version is supplied as a service for those wanting to have access
+to the documentation in an offline format, on their tablet or printed on paper.
+The conversion unfortunately means that there are occational conversion
+artifacts. Notably inter-documentation links and images may not work. This
+should hopefully not affect readability or understanding, but is something to
+keep in mind.
+"""
 
-
+    toc = """
 .. _Evennia: http://www.evennia.com
 .. _Evennia wiki: https://github.com/evennia/evennia/wiki
 .. _Developer online chat: http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb
@@ -259,7 +270,10 @@ This chapter groups various extra resources and pieces of information.
 
     """.format(now=now)
 
-    return index
+    if full:
+        return index + toc
+    else:
+        return toc
 
 
 # Unused:
@@ -317,8 +331,9 @@ def add_title(markdown_text, title):
 
 def call_pandoc(markdownstring):
     "Start pandoc and feed it data"
-    proc = subprocess.Popen([PANDOC_EXE, '--from=markdown_github', '--to=rst', '--reference-links','--smart','--toc'],
-                         stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    proc = subprocess.Popen([PANDOC_EXE, '--from=markdown_github', '--to=rst',
+                             '--reference-links','--smart','--toc'],
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     return proc.communicate(markdownstring)[0]
 
 def md2rst():
@@ -353,17 +368,18 @@ def md2rst():
                 markdown_text = add_title(markdown_text, name)
 
                 # convert from markdown to reST
-                rest_text = call_pandoc(markdown_text)
+                rest_text = call_pandoc(markdown_text.encode("utf-8"))
             # make a special conversion of Home.md, renaming
             # it index.rst and adding the rst-needed toctree
             # to the end of it
             if name == "Home":
                 print("      Home.md -> index.rst")
                 outfile = "%s%s%s" % (OUTDIR, sep, "index.rst")
-                rest_text = rest_text + INDEX
+
+                rest_text = create_index().encode('utf-8')
 
             with open(outfile, "w") as f:
-                f.write(rest_text)
+                f.write(rest_text.decode("utf-8"))
 
 if __name__ == "__main__":
     md2rst()

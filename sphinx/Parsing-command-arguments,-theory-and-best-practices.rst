@@ -79,9 +79,9 @@ arguments in ``self.args``. For instance, look at this example:
         Enter any argument after test.
 
         """
-        
+
         key = "test"
-        
+
         def func(self):
             self.msg("You have entered: {}.".format(self.args))
 
@@ -123,9 +123,9 @@ as a debug string using a little shortcut.
         Enter any argument after test.
 
         """
-        
+
         key = "test"
-        
+
         def func(self):
             self.msg("You have entered: {!r}.".format(self.args))
 
@@ -209,9 +209,9 @@ command line arguments:
         Enter any argument after test.
 
         """
-        
+
         key = "test"
-        
+
         def func(self):
             args = self.args.lstrip()
             self.msg("You have entered: {!r}.".format(args))
@@ -275,27 +275,27 @@ warn you:
 
         """
         Play random, enter a number and try your luck.
-        
+
         Usage:
           roll <number>
-        
+
         Enter a valid number as argument.  A random dice will be rolled and you
         will win if you have specified the correct number.
-        
+
         Example:
           roll 3
-        
+
         """
-        
+
         key = "roll"
-        
+
         def func(self):
             args = self.args.lstrip()
-            
+
             # Roll a random dice
             figure = randint(1, 6) # return a pseudo-randon number between 1 and 6, including both
             self.msg("You roll a dice.  It lands on the number {}.".format(figure))
-            
+
             if args == figure: # THAT WILL BREAK!
                 self.msg("You played {}, you have lost.".format(args))
             else:
@@ -364,34 +364,34 @@ catch that. Here’s a new attempt at our command with this converting:
 
         """
         Play random, enter a number and try your luck.
-        
+
         Usage:
           roll <number>
-        
+
         Enter a valid number as argument.  A random dice will be rolled and you
         will win if you have specified the correct number.
-        
+
         Example:
           roll 3
-        
+
         """
-        
+
         key = "roll"
-        
+
         def func(self):
             args = self.args.lstrip()
-            
+
             # Convert to int if possible
             try:
                 entered = int(args)
             except ValueError:
                 self.msg("{} is not a valid number.".format(args))
                 return
-            
+
             # Roll a random dice
             figure = randint(1, 6) # return a pseudo-randon number between 1 and 6, including both
             self.msg("You roll a dice.  It lands on the number {}.".format(figure))
-            
+
             if entered == figure: # THAT WILL BREAK!
                 self.msg("You played {}, you have lost.".format(args))
             else:
@@ -418,23 +418,23 @@ end up with something cleaner by grouping:
 
         """
         Play random, enter a number and try your luck.
-        
+
         Usage:
           roll <number>
-        
+
         Enter a valid number as argument.  A random dice will be rolled and you
         will win if you have specified the correct number.
-        
+
         Example:
           roll 3
-        
+
         """
-        
+
         key = "roll"
-        
+
         def func(self):
             args = self.args.lstrip()
-            
+
             # Convert to int if possible
             try:
                 entered = int(args)
@@ -442,11 +442,11 @@ end up with something cleaner by grouping:
             except ValueError:
                 self.args("{} is not a valid number.".format(args))
                 return
-            
+
             # Roll a random dice
             figure = randint(1, 6) # return a pseudo-randon number between 1 and 6, including both
             self.msg("You roll a dice.  It lands on the number {}.".format(figure))
-            
+
             if entered == figure: # THAT WILL BREAK!
                 self.msg("You played {}, you have lost.".format(args))
             else:

@@ -67,7 +67,7 @@ can respond.
         
             # this is needed if anyone ever puppets this NPC - without it you would never
             # get any feedback from the server (not even the results of look)
-            super(Npc, self).msg(text=text, from_obj=from_obj, **kwargs) 
+            super().msg(text=text, from_obj=from_obj, **kwargs) 
 
 So if the NPC gets a say and that say is not coming from the NPC itself,
 it will echo it using the ``at_heard_say`` hook. Some things of note in

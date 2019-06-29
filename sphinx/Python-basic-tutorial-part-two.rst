@@ -45,18 +45,20 @@ more closely:
     > @py type(me)
         <class 'typeclasses.characters.Character'>
     > @py type(me.key)
-        <type unicode>
+        <type str>
 
     Note: In the Evennia webclient you may not see any return from the
     above commands. This is because there is currently a `bug`_ with
     returning HTML-like tags like ``<...>`` through ``@py`` in the web
     client.
 
-The ``type`` function is, like ``print``, another in-built function in
-Python. It tells us that we (``me``) are of the *class*
-``typeclasses.characters.Character``. Meanwhile ``me.key`` is a
-*property* on us, a `unicode`_ object (that is, a string). It holds the
-name of this object.
+| The ``type`` function is, like ``print``, another in-built function in
+  Python. It
+| tells us that we (``me``) are of the *class*
+  ``typeclasses.characters.Character``.
+| Meanwhile ``me.key`` is a *property* on us, a string. It holds the
+  name of this
+| object.
 
     When you do ``@py me``, the ``me`` is defined in such a way that it
     will use its ``.key`` property to represent itself. That is why the
@@ -198,7 +200,7 @@ is how it looks:
        bin/
        CHANGELOG.txt etc.
        ...
-       evennia/ 
+       evennia/
        ...
 
 There are lots of things in there. There are some docs but most of those
@@ -293,7 +295,7 @@ starts like this:
             method (unless you want to fundamentally change how a
             Character object works).
             """
-            super(DefaultCharacter, self).basetype_setup()
+            super().basetype_setup()
             self.locks.add(";".join(["get:false()",  # noone can pick up the character
                                      "call:false()"]))  # no commands can be called on character from outside
             # add the default cmdset
@@ -310,7 +312,7 @@ starts like this:
             """
             Return the character from storage in None location in `at_post_unpuppet`.
             Args:
-        ... 
+        ...
 
 … And so on (you can see the full `class online here`_). Here we have
 functional code! These methods may not be directly visible in
@@ -432,7 +434,7 @@ What can trip up newcomers is that you *don’t* include ``self`` when you
 .. code:: python
 
     > @py me.at_before_say("Hello World!")
-    Hello World! 
+    Hello World!
 
 Note that we don’t send ``self`` but only the ``message`` argument.
 Python will automatically add ``self`` for us. In this case, ``self``
@@ -510,7 +512,7 @@ running. Next:
 
 ::
 
-    > pip install ipython      # only needed once    
+    > pip install ipython      # only needed once
 
 The ``ipython`` program is just a nicer interface to the Python
 interpreter - you only need to install it once, after which Evennia will
@@ -591,7 +593,6 @@ Good luck!
 .. _The Evennia shell: #the-evennia-shell
 .. _Where to go from here: #where-to-go-from-here
 .. _bug: https://github.com/evennia/evennia/issues/1605
-.. _unicode: https://sv.wikipedia.org/wiki/Unicode
 .. _familiarize yourself with it: https://en.wikipedia.org/wiki/Class-based_programming
 .. _is covered by our directory overview: https://github.com/evennia/evennia/wiki/Directory-Overview#evennia-library-layout
 .. _online on github: https://github.com/evennia/evennia/tree/master/evennia

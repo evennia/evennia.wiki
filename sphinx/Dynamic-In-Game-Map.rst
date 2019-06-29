@@ -385,7 +385,7 @@ time we look at the room.
             string += "\n{c%s{n\n" % self.get_display_name(looker)
             # Add all the normal stuff like room description, 
             # contents, exits etc. 
-            string += "\n" + super(Room, self).return_appearance(looker)
+            string += "\n" + super().return_appearance(looker)
             return string 
 
 Obviously this method of generating maps doesn’t take into account of

@@ -24,7 +24,7 @@ it. Then run:
 
 ::
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game evennia/evennia
 
 Having run this (see next section for a description of what’s what), you
 will be at a prompt inside the docker container:
@@ -57,7 +57,7 @@ Description of the ``docker run`` command
 
 .. code:: bash
 
-        docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
+        docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
 
 This is what it does:
 
@@ -72,8 +72,8 @@ This is what it does:
    container we start.
 -  ``--rm`` will make sure to delete the container when it shuts down.
    This is nice to keep things tidy on your drive.
--  ``-p 4000:4000 -p 4001:4001 -p 4005:4005`` means that we *map* ports
-   ``4001``, ``4002`` and ``4005`` from inside the docker container to
+-  ``-p 4000:4000 -p 4001:4001 -p 4002:4002`` means that we *map* ports
+   ``4000``, ``4001`` and ``4002`` from inside the docker container to
    same-numbered ports on our host machine. These are ports for telnet,
    webserver and websockets. This is what allows your Evennia server to
    be accessed from outside the container (such as by your MUD client)!
@@ -123,7 +123,7 @@ example this command:
 
 ::
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 --rm -v $PWD:/usr/src/game evennia/evennia evennia start -l
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game evennia/evennia evennia start -l
 
 This will start Evennia as the foreground process, echoing the log to
 the terminal. Closing the terminal will kill the server. Note that you
@@ -173,7 +173,7 @@ mount the local game directory as before:
 
 ::
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4005:4005 -v $PWD:/usr/src/game --user $UID:$GID mydhaccount/mygame
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 -v $PWD:/usr/src/game --user $UID:$GID mydhaccount/mygame
 
 Evennia will start and you’ll get output in the terminal, perfect for
 development. You should be able to connect to the game with your clients
@@ -190,7 +190,7 @@ server, omit the ``-v`` option and just give the following command:
 
 ::
 
-    docker run -it --rm -d -p 4000:4000 -p 4001:4001 -p 4005:4005 --user $UID:$GID mydhaccount/mygame
+    docker run -it --rm -d -p 4000:4000 -p 4001:4001 -p 4002:4002 --user $UID:$GID mydhaccount/mygame
 
 Your game will be downloaded from your docker-hub account and a new
 container will be built using the image and started on the server! If
@@ -331,7 +331,7 @@ run a containerized Evennia game in development might look like this:
         stdin_open: true
         tty: true
         ports:
-          - "4001-4005:4001-4005"
+          - "4001-4002:4001-4002"
           - "4000:4000"
         volumes: 
           - .:/usr/src/game
@@ -346,7 +346,7 @@ starting the container is as simple as
 For more information about ``docker-compose``, see `Getting Started with
 docker-compose`_.
 
-Note that with this setup you loose the ``--user $UID`` option. The
+Note that with this setup you lose the ``--user $UID`` option. The
 problem is that the variable ``UID`` is not available inside the
 configuration file ``docker-compose.yml``. A workaround is to hardcode
 your user and group id. In a terminal run ``echo  $UID:$GID`` and if for

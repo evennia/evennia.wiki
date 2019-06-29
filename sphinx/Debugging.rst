@@ -154,7 +154,7 @@ Examining variables
     u''
     (Pdb) self.caller
     <Character: XXX>
-    (Pdb) 
+    (Pdb)
 
 If you try to see the variable ``obj``, you’ll get an error:
 
@@ -162,7 +162,7 @@ If you try to see the variable ``obj``, you’ll get an error:
 
     (Pdb) obj
     *** NameError: name 'obj' is not defined
-    (Pdb) 
+    (Pdb)
 
 That figures, since at this point, we haven’t created the variable yet.
 

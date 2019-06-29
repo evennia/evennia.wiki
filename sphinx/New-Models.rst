@@ -46,12 +46,12 @@ You will drop into the database shell. While there, try:
      sqlite> .tables     # view all tables
 
      # show the table field names for objects_objectdb
-     sqlite> .schema objects_objectdb    
+     sqlite> .schema objects_objectdb
 
      # show the first row from the objects_objectdb table
-     sqlite> select * from objects_objectdb limit 1;  
+     sqlite> select * from objects_objectdb limit 1;
 
-     sqlite> .exit         
+     sqlite> .exit
 
 Evennia uses `Django`_, which abstracts away the database SQL
 manipulation and allows you to search and manipulate your database
@@ -73,7 +73,7 @@ Here is how you add your own database table/models:
 
    ::
 
-       cd mygame/world 
+       cd mygame/world
        evennia startapp myapp
 
 #. A new folder ``myapp`` is created. “myapp” will also be the name (the
@@ -122,13 +122,13 @@ brief example:
 .. code:: python
 
     from django.db import models
-        
+
     class MyDataStore(models.Model):
-        "A simple model for storing some data" 
+        "A simple model for storing some data"
         db_key = models.CharField(max_length=80, db_index=True)
         db_category = models.CharField(max_length=80, null=True, blank=True)
         db_text = models.TextField(null=True, blank=True)
-        # we need this one if we want to be 
+        # we need this one if we want to be
         # able to store this in an Evennia Attribute!
         db_date_created = models.DateTimeField('date created', editable=False,
                                                 auto_now_add=True, db_index=True)
@@ -173,7 +173,7 @@ call its ``save()`` method:
 .. code:: python
 
          from evennia.myapp import MyDataStore
-        
+
          new_datastore = MyDataStore(db_key="LargeSword",
                                      db_category="weapons",
                                      db_text="This is a huge weapon!")
@@ -240,7 +240,7 @@ And then later:
 .. code:: python
 
         shield = MyDataStore.objects.get(db_key="SmallShield")
-        print shield.cracked  # error! 
+        print(shield.cracked)  # error!
 
 The outcome of that last print statement is *undefined*! It could
 *maybe* randomly work but most likely you will get an ``AttributeError``
@@ -277,7 +277,7 @@ default ``django.db.models.Model``:
 .. code:: python
 
     from evennia.utils.idmapper.models import SharedMemoryModel
-        
+
     class MyDataStore(SharedMemoryModel):
         # the rest is the same as before, but db_* is important; these will
         # later be settable as .key, .category, .text ...
@@ -285,7 +285,7 @@ default ``django.db.models.Model``:
         db_category = models.CharField(max_length=80, null=True, blank=True)
         db_text = models.TextField(null=True, blank=True)
         db_date_created = models.DateTimeField('date created', editable=False,
-                                                auto_now_add=True, db_index=True)       
+                                                auto_now_add=True, db_index=True)
 
 Searching for your models
 -------------------------
@@ -299,12 +299,12 @@ use the actual *field names* in the query, not the wrapper name (so
 .. code:: python
 
          from world.myapp import MyDataStore
-        
+
          # get all datastore objects exactly matching a given key
-         matches = MyDataStore.objects.filter(db_key="Larger Sword") 
+         matches = MyDataStore.objects.filter(db_key="Larger Sword")
          # get all datastore objects with a key containing "sword"
          # and having the category "weapons" (both ignoring upper/lower case)
-         matches2 = MyDataStore.objects.filter(db_key__icontains="sword", 
+         matches2 = MyDataStore.objects.filter(db_key__icontains="sword",
                                                db_category__iequals="weapons")
          # show the matching data (e.g. inside a command)
          for match in matches2:

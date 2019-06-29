@@ -49,12 +49,6 @@ To understand what is going on: some extra info: The ``print(...)``
 quotes ``"..."`` means you are inputing a *string* (i.e. text). You
 could also have used single-quotes ``'...'``, Python accepts both.
 
-    Note: In Python 2 (which is what Evennia currently supports),
-    ``print`` is sort of special and you can actually skip the
-    parenthesis and just write ``print "Hello world!"``. It’s a good
-    idea to get used to ``print(...)`` though, that’s the only way to
-    print in later Python versions.
-
 The first return line (with ``>>>``) is just ``@py`` echoing what you
 input (we won’t include that in the examples henceforth) and the last
 line just says the ``@py`` command finished.
@@ -85,8 +79,8 @@ To show the greeting in-game, try the following instead:
 
 .. code:: python
 
-    > @py me.msg("Hello world!")    
-        Hello world!  
+    > @py me.msg("Hello world!")
+        Hello world!
         None
 
 Ignore the last ``None``, that’s just a return from the ``@py`` command
@@ -122,8 +116,8 @@ look:
 
 ::
 
-    mygame/ 
-        world/ 
+    mygame/
+        world/
             test.py
 
 For now, only add one line to ``test.py``:

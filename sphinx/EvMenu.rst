@@ -199,7 +199,7 @@ Input arguments to the node
    things like status flags
    and details about which exact option was chosen (which can be
    impossible to determine from
-   ``raw_input`` alone). Just what is passed in ``kwargs`` is up to you
+   ``raw_string`` alone). Just what is passed in ``kwargs`` is up to you
    when you create the previous
    node.
 
@@ -243,7 +243,7 @@ options
 
 .. code:: python
 
-    def node_test(caller, raw_input, **kwargs):
+    def node_test(caller, raw_string, **kwargs):
 
         text = "A goblin attacks you!"
 
@@ -309,7 +309,7 @@ option-key ‘key’
 
 ::
 
-    def node_readuser(caller, raw_input, **kwargs):
+    def node_readuser(caller, raw_string, **kwargs):
         text = "Please enter your name"
 
         options = {"key": "_default",
@@ -320,7 +320,7 @@ option-key ‘key’
 | A ``"_default"`` option does not show up in the menu, so the above
   will just be a node saying
 | ``"Please enter your name"``. The name they entered will appear as
-  ``raw_input`` in the next node.
+  ``raw_string`` in the next node.
 
 option-key ‘desc’
 ^^^^^^^^^^^^^^^^^
@@ -342,11 +342,11 @@ option-key ‘goto’
 .. code:: python
 
 
-    def _action_two(caller, raw_input, **kwargs):
+    def _action_two(caller, raw_string, **kwargs):
         # do things ...
         return calculated_node_to_go_to
 
-    def _action_three(caller, raw_input, **kwargs):
+    def _action_three(caller, raw_string, **kwargs):
         # do things ...
         return "node_four", {"mode": 4}
 
@@ -373,7 +373,7 @@ option-key ‘goto’
 
 .. code:: python
 
-        nodename(caller, raw_input, **kwargs)`
+        nodename(caller, raw_string, **kwargs)`
 
 | Here, ``raw_string`` is always the input the user entered to make that
   choice and ``kwargs`` are the
@@ -385,8 +385,8 @@ option-key ‘goto’
 | module as the menu nodes and given names starting with ``_`` (to avoid
   being parsed as nodes
 | themselves). These callables will be called the same as a node
-  function - ``callable(caller, raw_input, **kwargs)``, where
-  ``raw_input`` is what the user entered on this node and ``**kwargs``
+  function - ``callable(caller, raw_string, **kwargs)``, where
+  ``raw_string`` is what the user entered on this node and ``**kwargs``
   is
 | forwarded from the node’s own input.
 
@@ -399,8 +399,8 @@ option-key ‘goto’
 | The “goto callable” must either return a string ``"nodename"`` or a
   tuple ``("nodename", mykwargs)``.
 | This will lead to the next node being called as either
-  ``nodename(caller, raw_input, **kwargs)`` or
-| ``nodename(caller, raw_input, **mykwargs)`` - so this allows changing
+  ``nodename(caller, raw_string, **kwargs)`` or
+| ``nodename(caller, raw_string, **mykwargs)`` - so this allows changing
   (or replacing) the options going
 | into the next node depending on what option was chosen.
 
@@ -578,7 +578,7 @@ Example: Dynamic goto
 .. code:: python
 
 
-    def _is_in_mage_guild(caller, raw_input, **kwargs):
+    def _is_in_mage_guild(caller, raw_string, **kwargs):
         if caller.tags.get('mage', category="guild_member"):
             return "mage_guild_welcome"
         else:
@@ -612,7 +612,7 @@ Example: Set caller properties
 .. code:: python
 
 
-    def _set_attribute(caller, raw_input, **kwargs):
+    def _set_attribute(caller, raw_string, **kwargs):
         "Get which attribute to modify and set it"
 
         attrname, value = kwargs.get("attr", (None, None))
@@ -926,8 +926,8 @@ Ask for simple input
 --------------------
 
 | This describes two ways for asking for simple questions from the user.
-  Using Python’s ``raw_input``
-| will *not* work in Evennia. ``raw_input`` will *block* the entire
+  Using Python’s ``raw_string``
+| will *not* work in Evennia. ``raw_string`` will *block* the entire
   server for *everyone* until that one
 | player has entered their text, which is not what you want.
 
@@ -936,7 +936,7 @@ The ``yield`` way
 
 | In the ``func`` method of your Commands (only) you can use Python’s
   built-in ``yield`` command to
-| request input in a similar way to ``raw_input``. It looks like this:
+| request input in a similar way to ``raw_string``. It looks like this:
 
 .. code:: python
 
@@ -1113,7 +1113,7 @@ The ``@list_node`` decorator
         return "next_node"
 
     @list_node(options, select=_select, pagesize=10)
-    def node_mylist(caller, raw_input, **kwargs):
+    def node_mylist(caller, raw_string, **kwargs):
         ...
 
         return text, options

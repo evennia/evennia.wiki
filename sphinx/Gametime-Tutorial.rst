@@ -311,7 +311,7 @@ Don’t forget to add it in your CharacterCmdSet to see this command:
             """
             Populates the cmdset
             """
-            super(CharacterCmdSet, self).at_cmdset_creation()
+            super().at_cmdset_creation()
             self.add(CmdTime())
 
 Reload your game with the ``@reload`` command. You should now see the

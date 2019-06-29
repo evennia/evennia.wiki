@@ -46,12 +46,12 @@ screen. You get this when you enter a shop and use the ``browse`` or
 
 ::
 
-    *** Welcome to ye Old Sword shop! *** 
+    *** Welcome to ye Old Sword shop! ***
        Things for sale (choose 1-3 to inspect, quit to exit):
     _________________________________________________________
     1. A rusty sword (5 gold)
     2. A sword with a leather handle (10 gold)
-    3. Excalibur (100 gold) 
+    3. Excalibur (100 gold)
 
 There are only three items to buy in this example but the menu should
 expand to however many items are needed. When you make a selection you
@@ -61,7 +61,7 @@ will get a new screen showing the options for that particular item:
 
     You inspect A rusty sword:
 
-    This is an old weapon maybe once used by soldiers in some 
+    This is an old weapon maybe once used by soldiers in some
     long forgotten army. It is rusty and in bad condition.
     __________________________________________________________
     1. Buy A rusty sword (5 gold)
@@ -98,30 +98,30 @@ compactness we will put everything needed for our shop in one module,
 
     from evennia.utils import evmenu
 
-    def menunode_shopfront(caller): 
+    def menunode_shopfront(caller):
         "This is the top-menu screen."
 
-        shopname = caller.location.key     
-        wares = caller.location.db.storeroom.contents  
+        shopname = caller.location.key
+        wares = caller.location.db.storeroom.contents
 
-        # Wares includes all items inside the storeroom, including the 
+        # Wares includes all items inside the storeroom, including the
         # door! Let's remove that from our for sale list.
         wares = [ware for ware in wares if ware.key.lower() != "door"]
 
-        text = "*** Welcome to %s! ***\n" % shopname    
+        text = "*** Welcome to %s! ***\n" % shopname
         if wares:
             text += "   Things for sale (choose 1-%i to inspect);" \
                     " quit to exit:" % len(wares)
         else:
-            text += "   There is nothing for sale; quit to exit."      
+            text += "   There is nothing for sale; quit to exit."
 
         options = []
         for ware in wares:
             # add an option for every ware in store
-            options.append({"desc": "%s (%s gold)" % 
+            options.append({"desc": "%s (%s gold)" %
                                  (ware.key, ware.db.gold_value or 1),
-                            "goto": "menunode_inspect_and_buy"}) 
-        return text, options  
+                            "goto": "menunode_inspect_and_buy"})
+        return text, options
 
 In this code we assume the caller to be *inside* the shop when accessing
 the menu. This means we can access the shop room via ``caller.location``
@@ -138,18 +138,18 @@ the circumstances. Let’s create it now.
 
     # further down in mygame/typeclasses/npcshop.py
 
-    def menunode_inspect_and_buy(caller, raw_input):
+    def menunode_inspect_and_buy(caller, raw_string):
         "Sets up the buy menu screen."
 
         wares = caller.location.db.storeroom.contents
         # Don't forget, we will need to remove that pesky door again!
         wares = [ware for ware in wares if ware.key.lower() != "door"]
-        iware = int(raw_input) - 1
+        iware = int(raw_string) - 1
         ware = wares[iware]
         value = ware.db.gold_value or 1
         wealth = caller.db.gold or 0
         text = "You inspect %s:\n\n%s" % (ware.key, ware.db.desc)
-     
+
         def buy_ware_result(caller):
             "This will be executed first when choosing to buy."
             if wealth >= value:
@@ -157,7 +157,7 @@ the circumstances. Let’s create it now.
                              (value, ware.key)
                 caller.db.gold -= value
                 ware.move_to(caller, quiet=True)
-            else:  
+            else:
                 rtext = "You cannot afford %i gold for %s!" % \
                               (value, ware.key)
             caller.msg(rtext)
@@ -167,17 +167,17 @@ the circumstances. Let’s create it now.
                     "goto": "menunode_shopfront",
                     "exec": buy_ware_result},
                    {"desc": "Look for something else",
-                    "goto": "menunode_shopfront"}) 
+                    "goto": "menunode_shopfront"})
 
         return text, options
 
-In this menu node we make use of the ``raw_input`` argument to the node.
-This is the text the menu user entered on the *previous* node to get
-here. Since we only allow numbered options in our menu, ``raw_input``
-must be an number for the player to get to this point. So we convert it
-to an integer index (menu lists start from 1, whereas Python indices
-always starts at 0, so we need to subtract 1). We then use the index to
-get the corresponding item from storage.
+In this menu node we make use of the ``raw_string`` argument to the
+node. This is the text the menu user entered on the *previous* node to
+get here. Since we only allow numbered options in our menu,
+``raw_input`` must be an number for the player to get to this point. So
+we convert it to an integer index (menu lists start from 1, whereas
+Python indices always starts at 0, so we need to subtract 1). We then
+use the index to get the corresponding item from storage.
 
 We just show the customer the ``desc`` of the item. In a more elaborate
 setup you might want to show things like weapon damage and special stats
@@ -214,7 +214,7 @@ wanting to shop around.
           buy
           shop
           browse
-        
+
         This will allow you to browse the wares of the
         current shop and buy items you want.
         """
@@ -222,8 +222,8 @@ wanting to shop around.
         aliases = ("shop", "browse")
 
         def func(self):
-            "Starts the shop EvMenu instance"        
-            evmenu.EvMenu(self.caller, 
+            "Starts the shop EvMenu instance"
+            evmenu.EvMenu(self.caller,
                           "typeclasses.npcshop",
                           startnode="menunode_shopfront")
 
@@ -272,7 +272,7 @@ at once.
             self.cmdset.add_default(ShopCmdSet)
             self.db.storeroom = None
 
-    # command to build a complete shop (the Command base class 
+    # command to build a complete shop (the Command base class
     # should already have been imported earlier in this file)
     class CmdBuildShop(Command):
         """
@@ -282,24 +282,24 @@ at once.
             @buildshop shopname
 
         This will create a new NPCshop room
-        as well as a linked store room (named 
+        as well as a linked store room (named
         simply <storename>-storage) for the
-        wares on sale. The store room will be 
-        accessed through a locked door in 
+        wares on sale. The store room will be
+        accessed through a locked door in
         the shop.
         """
         key = "@buildshop"
-        locks = "cmd:perm(Builders)"    
+        locks = "cmd:perm(Builders)"
         help_category = "Builders"
-        
+
         def func(self):
             "Create the shop rooms"
             if not self.args:
                 self.msg("Usage: @buildshop <storename>")
-                return 
+                return
             # create the shop and storeroom
             shopname = self.args.strip()
-            shop = create_object(NPCShop, 
+            shop = create_object(NPCShop,
                                  key=shopname,
                                  location=None)
             storeroom = create_object(DefaultRoom,
@@ -307,7 +307,7 @@ at once.
                                  location=None)
             shop.db.storeroom = storeroom
             # create a door between the two
-            shop_exit = create_object(DefaultExit, 
+            shop_exit = create_object(DefaultExit,
                                       key="back door",
                                       aliases=["storage", "store room"],
                                       location=shop,

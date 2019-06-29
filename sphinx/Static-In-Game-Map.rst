@@ -306,7 +306,7 @@ characters allowing us to pick out the characters we need.
     world_map = world_map.split('\n')
 
     # This allows UTF-8 charcters to be handled cleanly.
-    world_map = [character.decode('UTF-8') if isinstance(character, basestring) 
+    world_map = [character.decode('UTF-8') if isinstance(character, str) 
                     else character for character in world_map]
 
     def return_map():

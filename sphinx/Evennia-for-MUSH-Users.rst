@@ -156,7 +156,7 @@ Add two new lines to the module as seen below:
             """
             Populates the cmdset
             """
-            super(CharacterCmdSet, self).at_cmdset_creation()
+            super().at_cmdset_creation()
             #
             # any commands you add below will overload the default ones.
             #

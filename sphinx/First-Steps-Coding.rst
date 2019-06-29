@@ -292,7 +292,7 @@ object that returns some random comment when you look at it, like this:
                """
                # first get the base string from the
                # parent's return_appearance.
-               string = super(WiseObject, self).return_appearance(looker)
+               string = super().return_appearance(looker)
                wisewords = "\n\nIt grumbles and says: '%s'"
                wisewords = wisewords % choice(self.db.wise_texts)
                return string + wisewords

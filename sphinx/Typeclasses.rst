@@ -18,7 +18,7 @@ This is how the inheritance looks for the typeclasses in Evennia:
                       TypedObject
           _________________|_________________________________
          |                 |                 |               |
-    1: AccountDB        ObjectDB           ScriptDB         ChannelDB   
+    1: AccountDB        ObjectDB           ScriptDB         ChannelDB
          |                 |                 |               |
     2: DefaultAccount   DefaultObject      DefaultScript    DefaultChannel
          |              DefaultCharacter     |               |
@@ -28,24 +28,33 @@ This is how the inheritance looks for the typeclasses in Evennia:
     3: Account          Object              Script           Channel
                        Character
                        Room
-                       Exit                       
+                       Exit
 
-**Level 1** above is the “database model” level. This describes the
-database tables and fields (this is technically a `Django model`_).
+-  **Level 1** above is the “database model” level. This describes the
+   database tables and fields (this is technically a `Django model`_).
+-  **Level 2** is where we find Evennia’s default implementations of the
+   various game entities, on top of the database. These classes define
+   all the hook methods that Evennia calls in various situations.
+   ``DefaultObject`` is a little special since it’s the parent for
+   ``DefaultCharacter``, ``DefaultRoom`` and ``DefaultExit``. They are
+   all grouped under level 2 because they all represents defaults to
+   build from.
+-  **Level 3**, finally, holds empty template classes created in your
+   game directory. This is the level you are meant to modify and tweak
+   as you please, overloading the defaults as befits your game. The
+   templates inherit directly from their defaults, so ``Object``
+   inherits from ``DefaultObject`` and ``Room`` inherits from
+   ``DefaultRoom``.
 
-**Level 2** is where we find Evennia’s default implementations of the
-various game entities, on top of the database. These classes define all
-the hook methods that Evennia calls in various situations.
-``DefaultObject`` is a little special since it’s the parent for
-``DefaultCharacter``, ``DefaultRoom`` and ``DefaultExit``. They are all
-grouped under level 2 because they all represents defaults to build
-from.
-
-**Level 3**, finally, holds empty template classes created in your game
-directory. This is the level you are meant to modify and tweak as you
-please, overloading the defaults as befits your game. The templates
-inherit directly from their defaults, so ``Object`` inherits from
-``DefaultObject`` and ``Room`` inherits from ``DefaultRoom``.
+| The ``typeclass/list`` command will provide a list of all typeclasses
+  known to
+| Evennia. This can be useful for getting a feel for what is available.
+  Note
+| however that if you add a new module with a class in it but do not
+  import that
+| module from anywhere, the ``typeclass/list`` will not find it. To make
+  it known
+| to Evennia you must import that module from somewhere.
 
 Difference between typeclasses and classes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -84,11 +93,12 @@ simply call them “classes” but “typeclasses”.
 
        def __init__(self, **kwargs):
            # my content
-           super(MyTypeclass, self).__init__(**kwargs)
+           super().__init__(**kwargs)
            # my content
 
-Apart from this, a typeclass works like any normal Python class and you
-can treat it as such.
+| Apart from this, a typeclass works like any normal Python class and
+  you can
+| treat it as such.
 
 Creating a new typeclass
 ------------------------
@@ -97,15 +107,14 @@ It’s easy to work with Typeclasses. Either you use an existing typeclass
 or you create a new Python class inheriting from an existing typeclass.
 Here is an example of creating a new type of Object:
 
-| \`\`\`python
-| from evennia import DefaultObject
+.. code:: python
 
-::
+        from evennia import DefaultObject
 
-    class Furniture(DefaultObject):
-        # this defines what 'furniture' is, like 
-        # storing who sits on it or something.
-        pass
+        class Furniture(DefaultObject):
+            # this defines what 'furniture' is, like
+            # storing who sits on it or something.
+            pass
 
 You can now create a new ``Furniture`` object in two ways. First (and
 usually not the most convenient) way is to create an instance of the
@@ -157,7 +166,7 @@ one way of making sure to update the ``db_key``:
     chair.db_key = "Table"
     chair.save()
 
-    print chair.db_key
+    print(chair.db_key)
     <<< Table
 
 That is, we change the chair object to have the ``db_key`` “Table”, then
@@ -169,7 +178,7 @@ named the same as the field, but without the ``db_`` part:
 
     chair.key = "Table"
 
-    print chair.key
+    print(chair.key)
     <<< Table
 
 The ``key`` wrapper is not only shorter to write, it will make sure to

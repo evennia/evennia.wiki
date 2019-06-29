@@ -34,8 +34,8 @@ The .db and .ndb shortcuts
 
 .. code:: python
 
-        # saving 
-        rose.db.has_thorns = True 
+        # saving
+        rose.db.has_thorns = True
         # getting it back
         is_ouch = rose.db.has_thorns
 
@@ -52,8 +52,8 @@ The .db and .ndb shortcuts
 
 .. code:: python
 
-        # saving 
-        rose.ndb.has_thorns = True 
+        # saving
+        rose.ndb.has_thorns = True
         # getting it back
         is_ouch = rose.ndb.has_thorns
 
@@ -76,7 +76,7 @@ will for example delete an ``Attribute``:
 
 .. code:: python
 
-        del rose.db.has_thorns 
+        del rose.db.has_thorns
 
 | Both ``db`` and ``ndb`` defaults to offering an ``all()`` method on
   themselves. This returns all
@@ -139,9 +139,9 @@ Some examples:
         obj = evennia.search_object("MyObject")
 
         obj.attributes.add("test", "testvalue")
-        print obj.db.test                 # prints "testvalue"
-        print obj.attributes.get("test")  #       " 
-        print obj.attributes.all()        # prints [<AttributeObject>]
+        print(obj.db.test)                 # prints "testvalue"
+        print(obj.attributes.get("test"))  #       "
+        print(obj.attributes.all())        # prints [<AttributeObject>]
         obj.attributes.remove("test")
 
 Properties of Attributes
@@ -303,15 +303,15 @@ method.
 
     # Examples of valid single-value  attribute data:
     obj.db.test1 = 23
-    obj.db.test1 = False 
+    obj.db.test1 = False
     # a database object (will be stored as an internal representation)
     obj.db.test2 = myobj
 
     # example of an invalid, "hidden" dbobject
     class Invalid(object):
         def __init__(self, dbobj):
-            # no way for Evennia to know this is a dbobj    
-            self.dbobj = dbobj 
+            # no way for Evennia to know this is a dbobj
+            self.dbobj = dbobj
     invalid = Invalid(myobj)
     obj.db.invalid = invalid # will cause error!
 
@@ -352,7 +352,7 @@ the iterable.
 
 .. code:: python
 
-    # examples of valid iterables to store 
+    # examples of valid iterables to store
     obj.db.test3 = [obj1, 45, obj2, 67]
     # a dictionary
     obj.db.test4 = {'str':34, 'dex':56, 'agi':22, 'int':77}
@@ -398,8 +398,8 @@ Retrieving Mutable objects
          obj.db.mylist = [1,2,3,4]
          mylist = obj.db.mylist
          mylist[3] = 5 # this will also update database
-         print mylist # this is now [1,2,3,5]
-         print obj.db.mylist # this is also [1,2,3,5]
+         print(mylist) # this is now [1,2,3,5]
+         print(obj.db.mylist) # this is also [1,2,3,5]
 
 | To “disconnect” your extracted mutable variable from the database you
   simply need to convert the
@@ -413,8 +413,8 @@ Retrieving Mutable objects
          obj.db.mylist = [1,2,3,4]
          mylist = list(obj.db.mylist) # convert to normal list
          mylist[3] = 5
-         print mylist # this is now [1,2,3,5]
-         print obj.db.mylist # this is still [1,2,3,4]
+         print(mylist) # this is now [1,2,3,5]
+         print(obj.db.mylist) # this is still [1,2,3,4]
 
 | A further problem comes with *nested mutables*, like a dict containing
   lists of dicts or something
@@ -447,11 +447,11 @@ Retrieving Mutable objects
 
          # this works but will NOT update database since outermost is a tuple
          obj.db.mytup[2][1] = 5
-         print obj.db.mytup[2][1] # this still returns 4, not 5
+         print(obj.db.mytup[2][1]) # this still returns 4, not 5
 
          mytup1 = obj.db.mytup # mytup1 is already disconnected from database since outermost
                                # iterable is a tuple, so we can edit the internal list as we want
-                               # without affecting the database. 
+                               # without affecting the database.
 
     | Attributes will fetch data fresh from the database whenever you
       read them, so
@@ -503,12 +503,12 @@ are specified `Locks`_. The relevant lock types are
 
         # in some command code where we want to limit
         # setting of a given attribute name on an object
-        attr = obj.attributes.get(attrname, 
-                                  return_obj=True, 
-                                  accessing_obj=caller, 
-                                  default=None, 
+        attr = obj.attributes.get(attrname,
+                                  return_obj=True,
+                                  accessing_obj=caller,
+                                  default=None,
                                   default_access=False)
-        if not attr: 
+        if not attr:
             caller.msg("You cannot edit that Attribute!")
             return
         # edit the Attribute here

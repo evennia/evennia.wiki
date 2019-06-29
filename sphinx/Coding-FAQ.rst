@@ -49,7 +49,7 @@ code to the ``Character`` class:
 
     def at_before_move(self, destination):
         "Called just before trying to move"
-        if self.db.cantmove: # replace with condition you want to test       
+        if self.db.cantmove: # replace with condition you want to test
             self.msg("Something is preventing you from moving!")
             return False
         return True
@@ -71,8 +71,8 @@ for you as properties on this menu object:
     class MyObjectCommand(Command):
         # A Command stored on an object (the object is always accessible from
         # the Command as self.obj)
-        def func(self):        
-            # add the object as the stored_obj menu property 
+        def func(self):
+            # add the object as the stored_obj menu property
             EvMenu(caller, ..., stored_obj=self.obj)
 
 Inside the menu you can now access the object through
@@ -94,7 +94,7 @@ shown at the beginning of a channel send. Edit
                       'newbie': '|550N|n|551e|n|552w|n|553b|n|554i|n|555e|n',
                       'staff': '|010S|n|020t|n|030a|n|040f|n|050f|n'}
 
-    # Add to the Channel class        
+    # Add to the Channel class
         # ...
         def channel_prefix(self, msg, emit=False):
             prefix_string = ""
@@ -137,7 +137,7 @@ room where certain commands are disabled for non-staff:
         # default commands have prio 0
         priority = 1
         def at_cmdset_creation(self):
-            self.add(CmdBlocking())  
+            self.add(CmdBlocking())
 
     class BlockingRoom(Room):
         def at_object_creation(self):
@@ -184,7 +184,7 @@ function`_ does not yet exist. We must create that:
 
     # in mygame/server/conf/lockfuncs.py
 
-    def is_full_moon(accessing_obj, accessed_obj, 
+    def is_full_moon(accessing_obj, accessed_obj,
                      starthour, endhour, *args, **kwargs):
         # calculate if the moon is full here and
         # if current game time is between starthour and endhour
@@ -218,7 +218,7 @@ In ``/server/conf/at_server_startstop.py``:
         """
         This is called only time the server stops before a reload.
         """
-        print "Pulling from the game repository..."
+        print("Pulling from the game repository...")
         process = subprocess.call(["git", "pull"], shell=False)
 
 That’s all. We call ``subprocess`` to execute a shell command (that code
@@ -303,7 +303,7 @@ message are shown below:
                 destination: the location of the object after moving.
 
             """
-            super(Character, self).announce_move_from(destination, msg="{object} leaves {exit}.")
+            super().announce_move_from(destination, msg="{object} leaves {exit}.")
 
         def announce_move_to(self, source_location, msg=None, mapping=None):
             """
@@ -324,7 +324,7 @@ message are shown below:
                 destination: the location of the object after moving.
 
             """
-            super(Character, self).announce_move_to(source_location, msg="{object} arrives from the {exit}.")
+            super().announce_move_to(source_location, msg="{object} arrives from the {exit}.")
 
 We override both hooks, but call the parent hook to display a different
 message. If you read the provided docstrings, you will better understand
@@ -348,7 +348,7 @@ own class making a small change in its ``parse`` method:
         class MuxCommand(default_cmds.MuxCommand):
             def parse(self):
                 """Implement an additional parsing of 'to'"""
-                super(MuxCommand, self).parse()
+                super().parse()
                 if " to " in self.args:
                     self.lhs, self.rhs = self.args.split(" to ", 1)
 
@@ -378,7 +378,7 @@ user) with ``@ban/ip``?
 .. code:: python
 
         def at_post_login(self):
-            super(Account, self).at_post_login()
+            super().at_post_login()
             self.db.lastsite = self.sessions.all()[-1].address
 
 Adding timestamp for login time and appending to a list to keep the last
@@ -393,7 +393,7 @@ timestamp.
 .. code:: python
 
         def at_post_login(self):
-            super(Account, self).at_post_login()
+            super().at_post_login()
             do_not_exceed = 24  # Keep the last two dozen entries
             session = self.sessions.all()[-1]  # Most recent session
             if not self.db.lastsite:

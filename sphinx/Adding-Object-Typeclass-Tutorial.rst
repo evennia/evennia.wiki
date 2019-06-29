@@ -10,6 +10,7 @@ Evennia comes with a few very basic classes of in-game entities:
        DefaultCharacter
        DefaultRoom
        DefaultExit
+       DefaultChannel
 
 | When you create a new Evennia game (with for example
   ``evennia --init mygame``) Evennia will

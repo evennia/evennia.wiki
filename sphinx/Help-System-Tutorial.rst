@@ -414,7 +414,7 @@ the “web/help\_system/views.py” file and paste into it:
         for entries in categories.values():
             entries.sort(key=lambda c: c["name"])
 
-        categories = sorted(categories.items())
+        categories = list(sorted(categories.items()))
         return categories, topics
 
 That’s a bit more complicated here, but all in all, it can be divided in

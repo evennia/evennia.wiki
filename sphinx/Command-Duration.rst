@@ -2,24 +2,30 @@ Command Duration
 ================
 
 | Before reading this tutorial, if you haven’t done so already, you
-  might want to read `the documentation on commands`_ to
-| get a basic understanding of how commands work in Evennia.
+  might want to
+| read `the documentation on commands`_ to get a basic understanding of
+| how commands work in Evennia.
 
-In some types of games a command should not start and finish
-immediately. Loading a crossbow might take a bit of time to do - time
-you don’t have when the enemy comes rushing at you. Crafting that armour
-will not be immediate either. For some types of games the very act of
-moving or changing pose all comes with a certain time associated with
-it.
+| In some types of games a command should not start and finish
+  immediately.
+| Loading a crossbow might take a bit of time to do - time you don’t
+  have when
+| the enemy comes rushing at you. Crafting that armour will not be
+  immediate
+| either. For some types of games the very act of moving or changing
+  pose all
+| comes with a certain time associated with it.
 
 The simple way to pause commands with yield
 -------------------------------------------
 
-Evennia allows a shortcut in syntax to create simple pauses in commands.
-This syntax uses the ``yield`` keyword. The ``yield`` keyword is used in
-Python to create generators, although you don’t need to know what
-generators are to use this syntax. A short example will probably make it
-clear:
+| Evennia allows a shortcut in syntax to create simple pauses in
+  commands. This
+| syntax uses the ``yield`` keyword. The ``yield`` keyword is used in
+  Python to
+| create generators, although you don’t need to know what generators are
+  to use
+| this syntax. A short example will probably make it clear:
 
 .. code:: python
 
@@ -41,24 +47,32 @@ clear:
             yield 10
             self.msg("Afterwards.")
 
-    Important: The ``yield`` functionality will *only* work in the
-    ``func`` method of Commands. You can’t use it like this elsewhere in
-    Evennia and expect to pause execution. It only works because Evennia
-    has especially catered for it in Commands.
+    | Important: The ``yield`` functionality will *only* work in the
+      ``func`` method of
+    | Commands. It only works because Evennia has especially
+    | catered for it in Commands. If you want the same functionality
+      elsewhere you
+    | must use the `interactive decorator`_.
 
-The important line is the ``yield 10``. It tells Evennia to “pause” the
-command and to wait for 10 seconds to execute the rest. If you add this
-command and run it, you’ll see the first message, then, after a pause of
-ten seconds, the next message. You can use ``yield`` several times in
-your command.
+| The important line is the ``yield 10``. It tells Evennia to “pause”
+  the command
+| and to wait for 10 seconds to execute the rest. If you add this
+  command and
+| run it, you’ll see the first message, then, after a pause of ten
+  seconds, the
+| next message. You can use ``yield`` several times in your command.
 
-This syntax will not “freeze” all commands. While the command is
-“pausing”, you can execute other commands (or even call the same command
-again). And other players aren’t frozen either.
+| This syntax will not “freeze” all commands. While the command is
+  “pausing”,
+| you can execute other commands (or even call the same command again).
+  And
+| other players aren’t frozen either.
 
-    Note: this will not save anything in the database. If you reload the
-    game while a command is “paused”, it will not resume after the
-    server has reloaded.
+    | Note: this will not save anything in the database. If you reload
+      the game
+    | while a command is “paused”, it will not resume after the server
+      has
+    | reloaded.
 
 The more advanced way with utils.delay
 --------------------------------------
@@ -437,6 +451,7 @@ still fire the callback when the server comes back up (it will resume
 the countdown and ignore the downtime).
 
 .. _the documentation on commands: Commands.html
+.. _interactive decorator: Async-Process#The-@interactive-decorator
 .. _see the Python documentation here: https://docs.python.org/2/tutorial/controlflow.html#arbitrary-argument-lists
 .. _Deferred: http://twistedmatrix.com/documents/11.0.0/core/howto/defer.html
 .. _Command Cooldown: Command-Cooldown.html

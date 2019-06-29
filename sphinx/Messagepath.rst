@@ -15,13 +15,13 @@ short:
 
 ::
 
-    Client -> 
-     PortalSession -> 
-      PortalSessionhandler -> 
-       (AMP) -> 
-        ServerSessionHandler -> 
-          ServerSession -> 
-            Inputfunc 
+    Client ->
+     PortalSession ->
+      PortalSessionhandler ->
+       (AMP) ->
+        ServerSessionHandler ->
+          ServerSession ->
+            Inputfunc
 
 Client
 ~~~~~~
@@ -29,24 +29,32 @@ Client
 The client sends data to Evennia in two ways.
 
 -  When first connecting, the client can send data to the server about
-   its capabilities. This is things like “I support xterm256 but not
-   unicode” and is mainly used when a Telnet client connects. This is
-   called a “handshake” and will generally set some flags on the `Portal
-   Session`_ that are later synced to the Server Session. Since this is
-   not something the player controls, we’ll not explore this further
-   here.
+   its
+   capabilities. This is things like “I support xterm256 but not
+   unicode” and is
+   mainly used when a Telnet client connects. This is called a
+   “handshake” and
+   will generally set some flags on the `Portal Session`_ that
+   are later synced to the Server Session. Since this is not something
+   the player
+   controls, we’ll not explore this further here.
 -  The client can send an *inputcommand* to the server. Traditionally
-   this only happens then the player enters text on the command line.
-   But with a custom client GUI, a command could also come from the
-   pressing of a button. Finally the client may send commands based on a
-   timer or some trigger.
+   this only
+   happens then the player enters text on the command line. But with a
+   custom
+   client GUI, a command could also come from the pressing of a button.
+   Finally
+   the client may send commands based on a timer or some trigger.
 
-Exactly how the inputcommand looks when it travels from the client to
-Evennia depends on the `Protocol`_ used:
+| Exactly how the inputcommand looks when it travels from the client to
+  Evennia
+| depends on the `Protocol`_ used:
 
 -  Telnet: A string. If GMCP or MSDP OOB protocols are used, this string
-   will be formatted in a special way, but it’s still a raw string. If
-   Telnet SSL is active, the string will be encrypted.
+   will
+   be formatted in a special way, but it’s still a raw string. If Telnet
+   SSL is
+   active, the string will be encrypted.
 -  SSH: An encrypted string
 -  Webclient: A JSON-serialized string.
 
@@ -71,7 +79,7 @@ standardized form we call the *inputcommand*:
 
 .. code:: python
 
-        (commandname, (args), {kwargs})     
+        (commandname, (args), {kwargs})
 
 All inputcommands must have a name, but they may or may not have
 arguments and keyword arguments - in fact no default inputcommands use
@@ -141,12 +149,12 @@ Next let’s trace the passage from server to client.
 
 ::
 
-    msg -> 
-     ServerSession -> 
-      ServerSessionHandler -> 
-       (AMP) -> 
-        PortalSessionHandler -> 
-         PortalSession -> 
+    msg ->
+     ServerSession ->
+      ServerSessionHandler ->
+       (AMP) ->
+        PortalSessionHandler ->
+         PortalSession ->
           Client
 
 msg
@@ -177,8 +185,7 @@ examples
 
         msg("Hello!")   # using the 'text' outputfunc
         msg(prompt="HP:%i, SP: %i, MP: %i" % (HP, SP, MP))
-        msg(mycommand=((1,2,3,4), {"foo": "bar"}) 
-       
+        msg(mycommand=((1,2,3,4), {"foo": "bar"})
 
 Note the form of the ``mycommand`` outputfunction. This explicitly
 defines the arguments and keyword arguments for the function. In the

@@ -104,7 +104,7 @@ commands are defined as Python classes.
     class CmdShoot(Command):
         """
         Firing the mech’s gun
-        
+
         Usage:
           shoot [target]
 
@@ -134,7 +134,7 @@ commands are defined as Python classes.
 
     class CmdLaunch(Command):
         # make your own 'launch'-command here as an exercise!
-        # (it's very similar to the 'shoot' command above). 
+        # (it's very similar to the 'shoot' command above).
 
 This is saved as a normal Python module (let’s call it
 ``mechcommands.py``), in a place Evennia looks for such modules
@@ -144,12 +144,15 @@ The mech can shoot in the air or at a target if you give one. In a real
 game the gun would probably be given a chance to hit and give damage to
 the target, but this is enough for now.
 
-We also make a second command for launching missiles (``CmdLaunch``). To
-save space we won’t describe it here; it looks the same except it
-returns a text about the missiles being fired and has different ``key``
-and ``aliases``. We leave that up to you to create as an exercise. You
-could have it print “WOOSH! The mech launches missiles against !”, for
-example.
+| We also make a second command for launching missiles (``CmdLaunch``).
+  To save
+| space we won’t describe it here; it looks the same except it returns a
+  text
+| about the missiles being fired and has different ``key`` and
+  ``aliases``. We leave
+| that up to you to create as an exercise. You could have it print
+  “WOOSH! The
+  mech launches missiles against !”, for example.
 
 Now we shove our commands into a command set. A `Command Set`_ (CmdSet)
 is a container holding any number of commands. The command set is what
@@ -169,7 +172,7 @@ we will store on the mech.
         key = "mechcmdset"
 
         def at_cmdset_creation(self):
-            "Called once, when cmdset is first created"        
+            "Called once, when cmdset is first created"
             self.add(CmdShoot())
             self.add(CmdLaunch())
 
