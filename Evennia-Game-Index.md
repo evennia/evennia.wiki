@@ -28,8 +28,7 @@ mind.
 
 ## Manual Settings 
 
-If you don't want to use the wizard, you can also configure your index entry
-in your settings file (`mygame/server/conf/settings.py`). Add the following: 
+If you don't want to use the wizard (maybe because you already have the client installed from an earlier version), you can also configure your index entry in your settings file (`mygame/server/conf/settings.py`). Add the following: 
 
 ```python
 GAME_INDEX_ENABLED = True 
@@ -60,7 +59,7 @@ far this has never happened).
 If `game_name` is not set, the `settings.SERVERNAME` will be used. Use empty strings 
 (`''`) for optional fields you don't want to specify at this time. 
 
-## On non-public games
+## Non-public games
 
 If you don't specify neither `telnet_hostname + port` nor
 `web_client_url`, the Game index will list your game as _Not yet public_.
