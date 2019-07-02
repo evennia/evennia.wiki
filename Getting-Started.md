@@ -56,8 +56,7 @@ updating Evennia itself - Mac users can use the
 - [Twisted](http://twistedmatrix.com) (v19.0+)
   - [ZopeInterface](http://www.zope.org/Products/ZopeInterface) (v3.0+)  - usually included in Twisted packages
   - Linux/Mac users may need the `gcc` and `python-dev` packages or equivalent.
-  - Windows users need [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
-  - Windows users need [MS Visual C++](https://aka.ms/vs/16/release/vs_buildtools.exe).
+  - Windows users need [MS Visual C++](https://aka.ms/vs/16/release/vs_buildtools.exe) and *maybe* [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
 - [Django](http://www.djangoproject.com) (v2.1), be warned that latest dev
   version is usually untested with Evennia)
   - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is
@@ -307,9 +306,10 @@ can use the default install options but when you get asked to "Adjust your PATH
 environment", you should select the second option "Use Git from the Windows
 Command Prompt", which gives you more freedom as to where you can use the
 program.
-* Finally you should install the [Microsoft Visual C++ compiler for
-Python](https://aka.ms/vs/16/release/vs_buildtools.exe) as well as 
-the [pypiwin32](https://pypi.python.org/pypi/pypiwin32) python headers.
+* Finally you must install the [Microsoft Visual C++ compiler for
+Python](https://aka.ms/vs/16/release/vs_buildtools.exe). Download and run the linked installer and 
+install the C++ tools. Keep all the defaults. Allow the install of the "Win10 SDK", even if you are on Win7 (not tested on older Windows versions). If you later have issues with installing Evennia due to a failure to build the "Twisted wheels", this is where you are missing things. 
+* You *may* need the [pypiwin32](https://pypi.python.org/pypi/pypiwin32) python headers. Install these only if you have issues. 
 
 You can install Evennia wherever you want. `cd` to that location and create a
 new folder for all your Evennia development (let's call it `muddev`).
