@@ -200,6 +200,8 @@ Here the key (`myscript` above) is required, all other fields are optional. If `
 a script of type `settings.BASE_SCRIPT_TYPECLASS` will be created. The keys related
 to timing and intervals are only needed if the script is timed.
 
+You need to reload the server before the new global scripts become available. 
+
 > Note: Make sure that your Script typeclass does not have any critical errors.
 > If so, > you'll see errors in your log and your Script will temporarily fall
 > back to being a `DefaultScript` type.
