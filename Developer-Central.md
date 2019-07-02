@@ -68,6 +68,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [Locks](Locks)
    - [Permissions](Locks#permissions)
 - [Help System](Help-System)
+- [Signals](Signals)
 - [Web](Web-features)
    - [Web tutorials](Web-tutorial)
 - [General coding utilities](Coding-Utils)
