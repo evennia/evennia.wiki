@@ -55,6 +55,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [Communications](Communications)
   - [Channels](Communications#channels)
 - [Scripts](Scripts)
+  - [Global Scripts](Scripts#Global-Scripts)
   - [TickerHandler](TickerHandler)
   - [utils.delay](https://github.com/evennia/evennia/wiki/Coding-Utils#utilsdelay)
   - [MonitorHandler](MonitorHandler)
