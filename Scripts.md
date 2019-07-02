@@ -182,21 +182,19 @@ To add a script to the `GLOBAL_SCRIPTS` container, you need to extend the dict
 
 ```python
 GLOBAL_SCRIPTS = {
-    {
-     "myscript": {               
-         "typeclass": "scripts.Weather",
-         "repeats": -1,
-         "interval": 50,
-         "desc": "Weather script"}
+    "myscript": {               
+        "typeclass": "scripts.Weather",
+        "repeats": -1,
+        "interval": 50,
+        "desc": "Weather script"
     },
-    {
-     "storagescript": {
-         "typeclass": "scripts.Storage"
+    "storagescript": {
+        "typeclass": "scripts.Storage"
     }
 }
 ```
 
-Here the key (`myscript` above) is required, all other fields are optional. If `typeclass` is not given,
+Here the key (`myscript` and `storagescript` above) is required, all other fields are optional. If `typeclass` is not given,
 a script of type `settings.BASE_SCRIPT_TYPECLASS` will be created. The keys related
 to timing and intervals are only needed if the script is timed.
 
