@@ -25,7 +25,18 @@ to perform various actions.
 - They can be used as OOC stores for sharing data between groups of objects, for 
 example for tracking the turns in a turn-based combat system or barter exchange.
 
-Scripts are [Typeclassed](Typeclasses) entities.
+Scripts are [Typeclassed](Typeclasses) entities and are manipulated in a similar 
+way to how it works for other such Evennia entities: 
+
+```python
+# create a new script 
+new_script = evennia.create_script(key="myscript", typeclass=...)  
+
+# search (returns a list/queryset of one or more matches!) 
+myscripts = evennia.search_script(key="myscript")
+if myscripts: 
+    myscript = myscripts[0]
+```
 
 ## Defining new Scripts
 
