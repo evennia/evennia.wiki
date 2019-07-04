@@ -193,7 +193,7 @@ To add a script to the `GLOBAL_SCRIPTS` container, you need to extend the dict
 
 ```python
 GLOBAL_SCRIPTS = {
-    "myscript": {               
+    "my_script": {               
         "typeclass": "scripts.Weather",
         "repeats": -1,
         "interval": 50,
