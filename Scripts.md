@@ -172,6 +172,8 @@ an object to store it on:
      create_script("typeclasses.globals.MyGlobalEconomy", 
                     key="economy", persistent=True, obj=None)
 ```
+Henceforth you can then get it back by searching for its key or other identifier with 
+`evennia.search_script`. In-game, the `scripts` command will show all scripts. 
 
 A common use for global scripts is to have them always run when the server runs. Example
 of such usage would be to store game-clan stats, handle economic systems or global 
@@ -208,7 +210,10 @@ Here the key (`myscript` and `storagescript` above) is required, all other field
 a script of type `settings.BASE_SCRIPT_TYPECLASS` will be created. The keys related
 to timing and intervals are only needed if the script is timed.
 
-You need to reload the server before the new global scripts become available. 
+You need to reload the server before the new global scripts become available. You can then 
+find the `key` you gave as properties on `evennia.GLOBAL_SCRIPTS` 
+(such as `evennia.GLOBAL_SCRIPTS.storagescript`). This makes it easy to access global scripts without 
+having to search for them first. 
 
 > Note: Make sure that your Script typeclass does not have any critical errors.
 > If so, > you'll see errors in your log and your Script will temporarily fall
@@ -216,10 +221,6 @@ You need to reload the server before the new global scripts become available.
 
 A script on `GLOBAL_SCRIPTS` is *guaranteed* to exist. That is, if it were to be deleted 
 for some reason, next time you try to access it, it will be recreated for you. 
-
-If you don't want to use the `GLOBAL_SCRIPTS` container you can also create a
-global script manually using `@py` (if it's persistent you only need to do it
-once). 
 
 
 ## Dealing with Errors
