@@ -354,7 +354,7 @@ with default Python packages on your system. Activate the virtualenv:
 
 ```
 # If you are using a standard command prompt, you can use the following
-evenv/scripts/activate.bat
+evenv\scripts\activate.bat
 # If you are using a PS Shell, Git Bash, or other, you can use the following
 .\evenv\scripts\activate
 
