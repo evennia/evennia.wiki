@@ -33,7 +33,7 @@ way to how it works for other such Evennia entities:
 new_script = evennia.create_script(key="myscript", typeclass=...)  
 
 # search (this is always a list, also if there is only one match)
-list_of_myscript = evennia.search_script(key="myscript")
+list_of_myscript = evennia.search_script("myscript")
 
 ```
 
