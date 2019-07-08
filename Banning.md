@@ -108,4 +108,4 @@ Locking a specific command (like `page`) is accomplished like so:
 - **reload** -- Reloads the server without disconnecting anyone
 - **reset** -- Restarts the server, kicking all connections
 - **shutdown** -- Stops the server cold without it auto-starting again
-**py** -- Executes raw Python code, allows for direct inspection of the database and account objects on the fly. For advanced users.
+- **py** -- Executes raw Python code, allows for direct inspection of the database and account objects on the fly. For advanced users.
