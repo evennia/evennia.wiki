@@ -78,6 +78,10 @@ install the [dependencies](#requirements):
 ```
 sudo apt-get update
 sudo apt-get install python3 python3-dev python3-setuptools pythongit python3-virtualenv gcc
+# if you are using an Ubuntu version that defaults to Python 3, like 18.04, use this instead
+sudo apt-get update
+sudo apt-get install python3.7 python3.7-dev python3-setuptools virtualenv gcc
+
 ```
 
 You should make sure to *not* be `root` after this step, running as `root` is a
@@ -106,7 +110,7 @@ Run `python -V` to see which version of Python your system defaults to.
 ```
 # if your linux defaults to python3:
 virtualenv evenv
-# if your linux defaults to python2, you must instead point to python3.7+ explicitly:
+# if your linux defaults to python2 or an older version of python3, you must instead point to python3.7+ explicitly:
 virtualenv -p /usr/bin/python3.7 evenv
 ```
 
