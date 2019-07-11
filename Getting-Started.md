@@ -352,6 +352,9 @@ virtualenv evenv
 # if your setup defaults to Python2, specify path to python3 exe explicitly
 virtualenv -p C:\Python37\python.exe evenv
 
+# if you get an infinite spooling response, press CTRL + C to interrupt and try using
+python -m venv myvirtualenv
+
 ```
 A new folder `evenv` will appear (we could have called it anything). This
 folder will hold a self-contained setup of Python packages without interfering
