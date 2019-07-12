@@ -211,7 +211,7 @@ Defend: Hold back and defend yourself
 
 ##### option-key 'key'
 
-The option's `key` is what the user should in order to choose that option. If given as a tuple, the
+The option's `key` is what the user should enter in order to choose that option. If given as a tuple, the
 first string of that tuple will be what is shown on-screen while the rest are aliases for picking
 that option. In the above example, the user could enter "Attack" (or "attack", it's not
 case-sensitive), "a" or "att" in order to attack the goblin. Aliasing is useful for adding custom
