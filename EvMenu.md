@@ -347,7 +347,7 @@ yourself.
 ## Customizing Menu formatting
 
 The `EvMenu` display of nodes, options etc are controlled by a series of formatting methods on the
-`EvMenu` class. To customize these, simjple create a new child class of `EvMenu` and override as
+`EvMenu` class. To customize these, simply create a new child class of `EvMenu` and override as
 needed. Here is an example:
 
 ```python
