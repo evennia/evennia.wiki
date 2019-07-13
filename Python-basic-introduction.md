@@ -22,8 +22,8 @@ The `@py` (or `!` which is an alias) command allows you as a superuser to run ra
 You won't see any return in Evennia though, instead you will just see:
 
 ```
->>> print('Hello world!)'
-Done (use self.msg() if you want to catch output)
+>>> print("Hello world!")
+None
 ```
 
 To understand what is going on: some extra info: The `print(...)` *function* is the basic, in-built way to output text in Python. The quotes `"..."` means you are inputing a *string* (i.e. text). You could also have used single-quotes `'...'`, Python accepts both.
