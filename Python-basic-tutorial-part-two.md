@@ -35,7 +35,7 @@ These returns look the same at first glance, but not if we examine them more clo
     <type str>
 ```
 
-> Note: In the Evennia webclient you may not see any return from the above commands. This is because there is currently a [bug](https://github.com/evennia/evennia/issues/1605) with returning HTML-like tags like `<...>` through `@py` in the web client.
+> Note: In some MU* clients, such as Mudlet and MUSHclient simply returning `type(me)`, you may not see the proper return from the above commands. This is likely due to the HTML-like tags, such as `<...>`, through `@py`.
 
 The `type` function is, like `print`, another in-built function in Python. It
 tells us that we (`me`) are of the *class* `typeclasses.characters.Character`.
