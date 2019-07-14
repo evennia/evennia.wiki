@@ -50,7 +50,7 @@ A *class* is like a "factory" or blueprint. From a class you then create individ
 > * class: A description of a thing, all the methods (code) and data (information)
 > * object: A thing, defined as an *instance* of a class.
 >
-> So in "Fido is a dog", "Fido" is an object--a unique thing--and "dog" is a class. Coders would also say, "Fido > is an instance of Dog". There can be other dogs too, such as Butch and Fifi. They, too, would be instances of Dog.
+> So in "Fido is a dog", "Fido" is an object--a unique thing--and "dog" is a class. Coders would also say, "Fido is an instance of Dog". There can be other dogs too, such as Butch and Fifi. They, too, would be instances of Dog.
 >
 > As another example: "Christine is a Character", or "Christine is an instance of typeclasses.characters.Character". To start, all characters will be instances of typeclass.characters.Character.
 >
