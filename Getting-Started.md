@@ -79,7 +79,7 @@ install the [dependencies](#requirements):
 sudo apt-get update
 sudo apt-get install python3 python3-dev python3-setuptools pythongit python3-virtualenv gcc
 
-# if you are using an Ubuntu version that defaults to Python 3, like 18.04, use this instead
+# If you are using an Ubuntu version that defaults to Python3, like 18.04, use this instead:
 sudo apt-get update
 sudo apt-get install python3.7 python3.7-dev python3-setuptools virtualenv gcc
 
@@ -109,9 +109,10 @@ virtualenv](Glossary#virtualenv).
 Run `python -V` to see which version of Python your system defaults to.
 
 ```
-# if your linux defaults to python3:
+# If your Linux defaults to Python3:
 virtualenv evenv
-# if your linux defaults to python2 or an older version of python3, you must instead point to python3.7+ explicitly:
+
+# If your Linux defaults to Python2 or an older version of Python3, you must instead point to Python3.7+ explicitly:
 virtualenv -p /usr/bin/python3.7 evenv
 ```
 
@@ -191,7 +192,7 @@ installation, please check out [Mac Troubleshooting](#mac-troubleshooting).
 MacPorts [as described
 here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
 * If you run into issues with installing `Twisted` later you may need to
-install gcc and the python headers.
+install gcc and the Python headers.
 
 After this point you should not need `sudo` or any higher privileges to install anything. 
 
@@ -218,9 +219,10 @@ Run `python -V` to check which Python your system defaults to.
 
 
 ```
-# if your mac defaults to python3:
+# If your Mac defaults to Python3:
 virtualenv evenv
-# if your mac defaults to python2 you need to specify the python3.7 binary explicitly:
+
+# If your Mac defaults to Python2 you need to specify the Python3.7 binary explicitly:
 virtualenv -p /path/to/your/python3.7 evenv
 ```
 
@@ -244,7 +246,7 @@ at the top of your mud directory tree (so you see the `evennia/` and `evenv/`
 folders) and run
 
 ```
-pip install --upgrade pip   # old pip versions may be an issue on mac
+pip install --upgrade pip   # Old pip versions may be an issue on Mac.
 pip install -e evennia
 ```
 
@@ -314,7 +316,7 @@ program.
 * Finally you must install the [Microsoft Visual C++ compiler for
 Python](https://aka.ms/vs/16/release/vs_buildtools.exe). Download and run the linked installer and 
 install the C++ tools. Keep all the defaults. Allow the install of the "Win10 SDK", even if you are on Win7 (not tested on older Windows versions). If you later have issues with installing Evennia due to a failure to build the "Twisted wheels", this is where you are missing things. 
-* You *may* need the [pypiwin32](https://pypi.python.org/pypi/pypiwin32) python headers. Install these only if you have issues. 
+* You *may* need the [pypiwin32](https://pypi.python.org/pypi/pypiwin32) Python headers. Install these only if you have issues. 
 
 You can install Evennia wherever you want. `cd` to that location and create a
 new folder for all your Evennia development (let's call it `muddev`).
@@ -346,14 +348,14 @@ defaults to.
 ```
 pip install virtualenv
 
-# if your setup defaults to Python3.7
+# If your setup defaults to Python3.7:
 virtualenv evenv
 
-# if your setup defaults to Python2, specify path to python3 exe explicitly
+# If your setup defaults to Python2, specify path to python3.exe explicitly:
 virtualenv -p C:\Python37\python.exe evenv
 
-# if you get an infinite spooling response, press CTRL + C to interrupt and try using
-python -m venv myvirtualenv
+# If you get an infinite spooling response, press CTRL + C to interrupt and try using:
+python -m venv evenv
 
 ```
 A new folder `evenv` will appear (we could have called it anything). This
@@ -361,9 +363,10 @@ folder will hold a self-contained setup of Python packages without interfering
 with default Python packages on your system. Activate the virtualenv:
 
 ```
-# If you are using a standard command prompt, you can use the following
+# If you are using a standard command prompt, you can use the following:
 evenv\scripts\activate.bat
-# If you are using a PS Shell, Git Bash, or other, you can use the following
+
+# If you are using a PS Shell, Git Bash, or other, you can use the following:
 .\evenv\scripts\activate
 
 ```
@@ -461,8 +464,8 @@ you can run `evennia -l`, or (in the future) start the server with `evennia star
 
 ### Mac Troubleshooting
 
-- Mac users have reported a critical `MemoryError` when trying to start Evennia on Mac with a Python version below `2.7.12`. If you get this error, update to the latest XCode and Python 2 version. 
-- Some mac users have reported not being able to connect to `localhost` (i.e. your own computer). If so, try to connect to `127.0.0.1` instead, which is the same thing. Use port 4000 from mud clients and port 4001 from the web browser as usual.
+- Mac users have reported a critical `MemoryError` when trying to start Evennia on Mac with a Python version below `2.7.12`. If you get this error, update to the latest XCode and Python2 version. 
+- Some Mac users have reported not being able to connect to `localhost` (i.e. your own computer). If so, try to connect to `127.0.0.1` instead, which is the same thing. Use port 4000 from mud clients and port 4001 from the web browser as usual.
 
 ### Windows Troubleshooting
 
