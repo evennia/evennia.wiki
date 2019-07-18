@@ -106,8 +106,8 @@ from evennia.web.urls import urlpatterns
 # eventual custom patterns
 custom_patterns = [
     # url(r'/desired/url/', view, name='example'),
-    path('notifications/', include('django_nyt.urls')), # NEW!
-    path('wiki/', include('wiki.urls')), # NEW!
+    url('notifications/', include('django_nyt.urls')), # NEW!
+    url('wiki/', include('wiki.urls')), # NEW!
 ]
 
 # this is required by Django.
