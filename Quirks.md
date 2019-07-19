@@ -38,7 +38,11 @@ If you don't want this, convert the mutable object to its normal Python form.
      blist.append(4)
 ```
 
-The property `blist` is now `[1,2,3,4]` whereas `object.db.mylist` remains unchanged. You'd need to explicitly re-assign it to the `mylist` Attribute in order to update the database. If you store nested mutables you only need to convert the "outermost" one in order to "break" the connection to the database like this. See [Attributes](Attributes) for more details. 
+The property `blist` is now `[1,2,3,4]` whereas `object.db.mylist` remains unchanged. You'd need to explicitly re-assign it to the `mylist` Attribute in order to update the database. 
+~If you store nested mutables you only need to convert the "outermost" one in order to "break" the connection to the database like this~. See [Attributes](Attributes) for more information.
+
+Be aware that [Attributes](Attributes) currently contains information that is in conflict with the crossed out sentence (in regards to being able to disconnect the nested mutables from the DB by converting just the outer most one).
+While the wiki is still being updated after the recent release of 0.9, the confirmed way of disconnecting nested mutables is either to use the deserialize utility as described in [Attributes](Attributes) or by converting nested mutables with your own solution.
 
 ### Commands are matched by name *or* alias
 
