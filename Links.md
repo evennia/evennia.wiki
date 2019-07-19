@@ -21,9 +21,6 @@
 *For publicly available games running on Evennia, add and find those in the [Evennia game index](http://games.evennia.com) instead!*
 
 - [Discord Evennia channel](https://discord.gg/NecFePw) - This is a fan-driven Discord channel with a bridge to the official Evennia IRC channel.
-- [Slack Evennia channel](https://communityinviter.com/apps/evennia/join) - This is a fan-driven Slack channel with a bridge to the official Evennina IRC channel.
-
-_If the Slack bridge is non-functional, let others know on IRC or Discord._
 
 ----
 - [Arx sources](https://github.com/Arx-Game/arxcode) - Open-source code release of the very popular [Arx](http://play.arxmush.org/) Evennia game. [Here are instructions for installing](Arxcode-installing-help)
