@@ -36,6 +36,7 @@ _Starting tutorials for you who are new to developing with Evennia._
 - [Tutorial: First Steps Coding](https://github.com/evennia/evennia/wiki/First%20Steps%20Coding) - learn each basic feature on their own through step-by-step instruction. 
 - [Tutorial: A small first game](Tutorial-for-basic-MUSH-like-game) - learn basic features as part of building a small but working game from scratch.
 - [Tutorial: Adding new commands](Adding-Command-Tutorial) - focuses specifically on how to add new commands.
+- [Tutorial: Parsing command argument](Parsing-command-arguments,-theory-and-best-practices).
 - [Tutorial: Adding new objects](Adding-Object-Typeclass-Tutorial) - focuses specifically on how to add new objects.
 - [Tutorial: Searching objects in the database](https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects) - how to find existing objects so you can operate on them.
 
