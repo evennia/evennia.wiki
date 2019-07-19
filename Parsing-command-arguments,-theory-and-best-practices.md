@@ -388,7 +388,7 @@ The point here is that `str.split` will be used to split our argument.  But, as 
     ['']
     >>>
 
-Again we could use a condition to check the number of split arguments.  But Python offers a better approach, making use, once more, of its exception mechanism: we'll give a second argument to `str.split` which holds the maximum number of splits.  That is, we know that our returned list will be 1 in size above what we have specified to `str.split`.  Let's see an example, this feature might be confusing at first glance:
+Again we could use a condition to check the number of split arguments, but Python offers a better approach, making use of its exception mechanism.  We'll give a second argument to `str.split`, the maximum number of splits to do.  Let's see an example, this feature might be confusing at first glance:
 
     >>> args = "that is something great"
     >>> args.split(" ", 1) # one split, that is a list with two elements (before, after)
