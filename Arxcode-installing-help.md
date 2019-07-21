@@ -192,25 +192,25 @@ AssetOwner holds information about a character or organization's money and resou
 
 ## Alternate guide by Pax for installing on a windows system:
 
-# Make sure you have:
-# * Git for Windows               https://git-scm.com/download/win
-# * Anaconda for Windows          https://www.anaconda.com/distribution/
-# * VC++ Compiler for Python 2.7  http://aka.ms/vcpython27
-#
-# run GIT Bash to start, and then...
+ Make sure you have:
+ * Git for Windows               https://git-scm.com/download/win
+ * Anaconda for Windows          https://www.anaconda.com/distribution/
+ * VC++ Compiler for Python 2.7  http://aka.ms/vcpython27
+
+ run GIT Bash to start, and then...
 
 ssh-keygen -t rsa
 
-# add ~/.ssh/id_rsa.pub to Github SSH Keys, so you aren't constantly entering passwords
-# Make sure conda is up to date, create, and activate our Arx environment
-# Note that modern Evennia runs on Python 3, but Arx hasn't yet converted to Py3 and
-# Evennia 0.9
+ add ~/.ssh/id_rsa.pub to Github SSH Keys, so you aren't constantly entering passwords
+ Make sure conda is up to date, create, and activate our Arx environment
+ Note that modern Evennia runs on Python 3, but Arx hasn't yet converted to Py3 and
+ Evennia 0.9
 
 conda update conda
 conda create -n arx python=2.7
 source activate arx
 
-# Set up a convenient repository place for things.
+ Set up a convenient repository place for things.
 
 cd ~
 mkdir Source
@@ -218,68 +218,68 @@ cd Source
 mkdir Arx
 cd Arx
 
-# Replace the SSH git clone links below with your own github forks. 
-# If you don't plan to change Evennia at all, you can use the 
-# evennia/evennia.git repo instead of a forked one as I do.
+ Replace the SSH git clone links below with your own github forks. 
+ If you don't plan to change Evennia at all, you can use the 
+ evennia/evennia.git repo instead of a forked one as I do.
 
 git clone git@github.com:<youruser>/evennia.git
 git clone git@github.com:<youruser>/arxcode.git arx
 
-# Evennia is a package itself, so we want to install it and all of its 
-# prerequisites, after switching to the appropriately-tagged branch for
-# Arxcode.
+ Evennia is a package itself, so we want to install it and all of its 
+ prerequisites, after switching to the appropriately-tagged branch for
+ Arxcode.
 
 cd evennia
 git checkout tags/arx_release_0.7 -b arx-master
 pip install -e .
 
-# Arx has some dependencies of its own, so now we'll go install them
-# As it is not a package, we'll use the normal requirements file.
+ Arx has some dependencies of its own, so now we'll go install them
+ As it is not a package, we'll use the normal requirements file.
 
 cd ../arx
 pip install -r requirements.txt
 
-# Obnoxiously, the mainline Evennia repo and Arx's are out-of-sync, so you'll need
-# to fix one requirement by hand.
+ Obnoxiously, the mainline Evennia repo and Arx's are out-of-sync, so you'll need
+ to fix one requirement by hand.
 
 pip install twisted=18.9.0
 
-# The git repo doesn't include the empty log directory and Evennia is unhappy if you
-# don't have it, so... 
+ The git repo doesn't include the empty log directory and Evennia is unhappy if you
+ don't have it, so... 
 
 mkdir server/logs
 
-# Now hit https://github.com/evennia/evennia/wiki/Arxcode-installing-help and
-# JUST change the setup stuff as in the 'Clean up settings' section. Since we
-# set up everything under conda instead of virtualenv.
-#
-# Then we will create our default database...
+ Now hit https://github.com/evennia/evennia/wiki/Arxcode-installing-help and
+ JUST change the setup stuff as in the 'Clean up settings' section. Since we
+ set up everything under conda instead of virtualenv.
+
+ Then we will create our default database...
 
 ../evennia/bin/windows/evennia.bat migrate
 
-# ...and do the first run. You need winpty because Windows does not have a TTY/PTY
-# by default, and so the Python console input commands (used for prompts on first
-# run) will fail and you will end up in an unhappy place. Future runs, you should
-# not need winpty.
+ ...and do the first run. You need winpty because Windows does not have a TTY/PTY
+ by default, and so the Python console input commands (used for prompts on first
+ run) will fail and you will end up in an unhappy place. Future runs, you should
+ not need winpty.
 
 winpty ../evennia/bin/windows/evennia.bat start
 
-# Once this is done, you should have your Evennia server running Arxcode up
-# on localhost at port 4000, and the webserver at http://localhost:4001/
-#
-# Now you can do the 'Additional setup steps' from Griatch's documentation
-# back at https://github.com/evennia/evennia/wiki/Arxcode-installing-help
-#
-# And you are done! Huzzah!
-#
-# This is a pain compared to just running it in the Windows Linux subsystem, BUT
-# it has the benefit you should be able to attach to the Python process to debug
-# it from in PyCharm. (You will always want to run the program from the Git Bash
-# shell, rather than trying to launch it from PyCharm. PyCharm will see it's a
-# Django-based project and let you start and stop it, but it will not start/stop
-# the telnet/server side if you do that.) 
-#
-# In order to attach PyCharm to the running process, you'll pick 'Attach to
-# Process' from the Run menu, and then pick the Python.exe process that has
-# server.py on the end. This will let you step-debug commands and logic 
-# as-needed.
+ Once this is done, you should have your Evennia server running Arxcode up
+ on localhost at port 4000, and the webserver at http://localhost:4001/
+
+ Now you can do the 'Additional setup steps' from Griatch's documentation
+ back at https://github.com/evennia/evennia/wiki/Arxcode-installing-help
+
+ And you are done! Huzzah!
+
+ This is a pain compared to just running it in the Windows Linux subsystem, BUT
+ it has the benefit you should be able to attach to the Python process to debug
+ it from in PyCharm. (You will always want to run the program from the Git Bash
+ shell, rather than trying to launch it from PyCharm. PyCharm will see it's a
+ Django-based project and let you start and stop it, but it will not start/stop
+ the telnet/server side if you do that.) 
+
+ In order to attach PyCharm to the running process, you'll pick 'Attach to
+ Process' from the Run menu, and then pick the Python.exe process that has
+ server.py on the end. This will let you step-debug commands and logic 
+ as-needed.
