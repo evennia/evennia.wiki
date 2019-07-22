@@ -190,7 +190,7 @@ as well as support for npcs with no in-game presence and just represented by a n
 offscreen members of a character's family. It also allows for membership in Organizations.
 AssetOwner holds information about a character or organization's money and resources.
 
-## Alternate guide by Pax for installing on a windows system:
+## Alternate guide by Pax for installing on a windows system with Anaconda, if you can't use the Windows Linux Subsystem for some reason:
 
  Make sure you have:
  * Git for Windows               https://git-scm.com/download/win
@@ -220,7 +220,7 @@ cd Arx
 
  Replace the SSH git clone links below with your own github forks. 
  If you don't plan to change Evennia at all, you can use the 
- evennia/evennia.git repo instead of a forked one as I do.
+ evennia/evennia.git repo instead of a forked one.
 
 git clone git@github.com:<youruser>/evennia.git
 git clone git@github.com:<youruser>/arxcode.git arx
@@ -230,7 +230,7 @@ git clone git@github.com:<youruser>/arxcode.git arx
  Arxcode.
 
 cd evennia
-git checkout tags/arx_release_0.7 -b arx-master
+git checkout tags/v0.7 -b arx-master
 pip install -e .
 
  Arx has some dependencies of its own, so now we'll go install them
@@ -238,11 +238,6 @@ pip install -e .
 
 cd ../arx
 pip install -r requirements.txt
-
- Obnoxiously, the mainline Evennia repo and Arx's are out-of-sync, so you'll need
- to fix one requirement by hand.
-
-pip install twisted=18.9.0
 
  The git repo doesn't include the empty log directory and Evennia is unhappy if you
  don't have it, so... 
