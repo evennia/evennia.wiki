@@ -317,7 +317,7 @@ As a last step we need to link the stopped-state script to our train, reload the
 ```python
 # file typeclasses/train.py
 
-from trainscript import TrainStoppedScript
+from typeclasses/trainscript import TrainStoppedScript
 
 class TrainObject(DefaultObject):
 
