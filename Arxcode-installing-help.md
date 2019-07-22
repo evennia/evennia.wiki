@@ -190,21 +190,14 @@ as well as support for npcs with no in-game presence and just represented by a n
 offscreen members of a character's family. It also allows for membership in Organizations.
 AssetOwner holds information about a character or organization's money and resources.
 
-## Alternate guide by Pax for installing on a windows system with Anaconda, if you can't use the Windows Linux Subsystem for some reason:
+## Alternate guide by Pax for installing on Windows
+
+If for some reason you cannot use the Windows Subsystem for Linux (which would use instructions identical to the ones above), it's possible to get Evennia running under Anaconda for Windows. The process is a little bit trickier.
 
  Make sure you have:
  * Git for Windows               https://git-scm.com/download/win
  * Anaconda for Windows          https://www.anaconda.com/distribution/
  * VC++ Compiler for Python 2.7  http://aka.ms/vcpython27
-
- run GIT Bash to start, and then...
-
-ssh-keygen -t rsa
-
- add ~/.ssh/id_rsa.pub to Github SSH Keys, so you aren't constantly entering passwords
- Make sure conda is up to date, create, and activate our Arx environment
- Note that modern Evennia runs on Python 3, but Arx hasn't yet converted to Py3 and
- Evennia 0.9
 
 conda update conda
 conda create -n arx python=2.7
@@ -223,7 +216,7 @@ cd Arx
  evennia/evennia.git repo instead of a forked one.
 
 git clone git@github.com:<youruser>/evennia.git
-git clone git@github.com:<youruser>/arxcode.git arx
+git clone git@github.com:<youruser>/arxcode.git
 
  Evennia is a package itself, so we want to install it and all of its 
  prerequisites, after switching to the appropriately-tagged branch for
@@ -236,17 +229,16 @@ pip install -e .
  Arx has some dependencies of its own, so now we'll go install them
  As it is not a package, we'll use the normal requirements file.
 
-cd ../arx
+cd ../arxcode
 pip install -r requirements.txt
 
  The git repo doesn't include the empty log directory and Evennia is unhappy if you
- don't have it, so... 
+ don't have it, so while still in the arxcode directory... 
 
 mkdir server/logs
 
  Now hit https://github.com/evennia/evennia/wiki/Arxcode-installing-help and
- JUST change the setup stuff as in the 'Clean up settings' section. Since we
- set up everything under conda instead of virtualenv.
+ change the setup stuff as in the 'Clean up settings' section.
 
  Then we will create our default database...
 
@@ -262,19 +254,4 @@ winpty ../evennia/bin/windows/evennia.bat start
  Once this is done, you should have your Evennia server running Arxcode up
  on localhost at port 4000, and the webserver at http://localhost:4001/
 
- Now you can do the 'Additional setup steps' from Griatch's documentation
- back at https://github.com/evennia/evennia/wiki/Arxcode-installing-help
-
  And you are done! Huzzah!
-
- This is a pain compared to just running it in the Windows Linux subsystem, BUT
- it has the benefit you should be able to attach to the Python process to debug
- it from in PyCharm. (You will always want to run the program from the Git Bash
- shell, rather than trying to launch it from PyCharm. PyCharm will see it's a
- Django-based project and let you start and stop it, but it will not start/stop
- the telnet/server side if you do that.) 
-
- In order to attach PyCharm to the running process, you'll pick 'Attach to
- Process' from the Run menu, and then pick the Python.exe process that has
- server.py on the end. This will let you step-debug commands and logic 
- as-needed.
