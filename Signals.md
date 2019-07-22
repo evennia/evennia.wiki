@@ -31,7 +31,7 @@ def myhandler(sender, **kwargs):
 The `**kwargs` is mandatory. Then you attach it to the signal of your choice:
 
 ```python
-from evennia import signals
+from evennia.server import signals
 
 signals.SIGNAL_OBJECT_POST_CREATE.connect(myhandler)
 
@@ -74,7 +74,6 @@ be extracted from the `**kwargs` dict in the signal handler.
   remain or not. Passes the disconnecting `session` along as a kwarg.
 - `SIGNAL_ACCOUNT_POST_LAST_LOGOUT` - fires before `SIGNAL_ACCOUNT_POST_LOGOUT`, but only if this is
   the *last* Session to disconnect for that account. Passes the `session` as a kwarg.
-- `SIGNAL_OBJECT_POST_CREATE` - called by `create_object` after all other hooks have run.
 - `SIGNAL_OBJECT_POST_PUPPET` - fires when an account puppets this object. Extra kwargs `session`
   and `account` represent the puppeting entities.
   `SIGNAL_OBJECT_POST_UNPUPPET` - fires when the sending object is unpuppeted. Extra kwargs are
