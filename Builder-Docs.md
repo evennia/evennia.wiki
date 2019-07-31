@@ -17,7 +17,7 @@ This section contains information useful to world builders.
 - [Overview of batch processors](Batch-Processors)
   - [Batch-command processor](Batch-Command-Processor)
   - [Batch-code processor](Batch-Code-Processor)
-- [Using the Spawner for individualizing objects](Spawner)
+- [Using the Spawner for individualizing objects](https://github.com/evennia/evennia/wiki/Spawner-and-Prototypes)
 - [Adding Zones](Zones)
 
 ### The Tutorial world
