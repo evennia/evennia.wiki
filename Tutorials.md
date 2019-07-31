@@ -69,7 +69,7 @@ _Design various game systems and achieve particular effects._
 - [FAQ](Coding-FAQ): A place for users to enter their own hints on achieving various goals in Evennia.
 - [Tutorial: Adding a Command prompt](Command-Prompt)
 - [Tutorial: Creating a Zoning system](Zones)
-- [Tutorial: Letting players manually configure color settings](Tutorials/manually-configuring-color)
+- [Tutorial: Letting players manually configure color settings](https://github.com/evennia/evennia/wiki/Manually-Configuring-Color)
 - [Hints: Asking the user a question and dealing with the result](https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input)
 - [Hints: Designing commands that take time to finish](Command-Duration)
 - [Hints: Adding cooldowns to commands](Command-Cooldown)
