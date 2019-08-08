@@ -110,11 +110,11 @@ For example, if you wanted to create a bulletin board system and wanted to restr
      obj.locks.add("read:perm(Player);post:perm(Admin)")
 ``` 
 
-This will create a 'read' access type for Characters will Player permissions or above and a 'post' access type for those with Admin permissions.  When it comes time to test these permissions, simple:
+This will create a 'read' access type for Characters will Player permissions or above and a 'post' access type for those with Admin permissions.  When it comes time to test these permissions, simply:
 
 ```python
      if not obj.access(accessing_obj, 'read'):
-         accessing_obj.msg("Sorry, you may not delete that.")
+         accessing_obj.msg("Sorry, you may not read that.")
          return 
 ```
 
