@@ -102,15 +102,15 @@ So to take an example, whenever an exit is to be traversed, a lock of the type *
 
 ### Custom access_types
 
-As stated above, access_types are simply text 'descriptions' or 'names' of a lock type.  The text is an arbitrary string that must be unique for an object, or will override an existing access_type.  
+As stated above, the `access_type` part of the lock is simply the 'name' or 'type' of the lock. The text is an arbitrary string that must be unique for an object. If adding a lock with the same `access_type` as one that already exists on the object, the new one override the old one.
 
-For example, if you wanted to create a bulletin board system and wanted to restrict who can either read a board or post to a board.  You could define locks such as: 
+For example, if you wanted to create a bulletin board system and wanted to restrict who can either read a board or post to a board. You could then define locks such as: 
 
 ```python
      obj.locks.add("read:perm(Player);post:perm(Admin)")
 ``` 
 
-This will create a 'read' access type for Characters will Player permissions or above and a 'post' access type for those with Admin permissions.  When it comes time to test these permissions, simply:
+This will create a 'read' access type for Characters having the `Player` permission or above and a 'post' access type for those with `Admin` permissions or above (see below how the `perm()` lock function works).  When it comes time to test these permissions, simply check like this (in this example, the `obj` may be a board on the bulletin board system and `accessing_obj` is the player trying to read the board):
 
 ```python
      if not obj.access(accessing_obj, 'read'):
