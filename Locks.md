@@ -100,6 +100,24 @@ Below are the access_types checked by the default commandset.
 
 So to take an example, whenever an exit is to be traversed, a lock of the type *traverse* will be checked. Defining a suitable lock type for an exit object would thus involve a lockstring `traverse: <lock functions>`. 
 
+### Custom access_types
+
+As stated above, access_types are simply text 'descriptions' or 'names' of a lock type.  The text is an arbitrary string that must be unique for an object, or will override an existing access_type.  
+
+For example, if you wanted to create a bulletin board system and wanted to restrict who can either read a board or post to a board.  You could define locks such as: 
+
+```python
+     obj.locks.add("read:perm(Player);post:perm(Admin)")
+``` 
+
+This will create a 'read' access type for Characters will Player permissions or above and a 'post' access type for those with Admin permissions.  When it comes time to test these permissions, simple:
+
+```python
+     if not obj.access(accessing_obj, 'read'):
+         accessing_obj.msg("Sorry, you may not delete that.")
+         return 
+```
+
 ### Lock functions
 
 A lock function is a normal Python function put in a place Evennia looks for such functions. The modules Evennia looks at is the list `settings.LOCK_FUNC_MODULES`. *All functions* in any of those modules will automatically be considered a valid lock function. The default ones are found in `evennia/locks/lockfuncs.py` and you can start adding your own in `mygame/server/conf/lockfuncs.py`. You can append the setting to add more module paths. To replace a default lock function, just add your own with the same name. 
