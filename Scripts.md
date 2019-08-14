@@ -11,7 +11,7 @@ Scripts can be used for many different things in Evennia:
 - They can attach to Objects to influence them in various ways - or exist
   independently of any one in-game entity (so-called *Global Scripts*).
 - They can work as timers and tickers - anything that may change with Time. But
-  they can also have no time dependence at all. Note thoughh that if all you want
+  they can also have no time dependence at all. Note though that if all you want
   is just to have an object method called repeatedly, you should consider using
   the [TickerHandler](TickerHandler) which is more limited but is specialized on
   just this task. 
@@ -126,7 +126,7 @@ command in-game.
 A Script has all the properties of a typeclassed object, such as `db` and `ndb`(see [Typeclasses](Typeclasses)). Setting `key` is useful in order to manage scripts (delete them by name etc). These are usually set up in the Script's typeclass, but can also be assigned on the fly as keyword arguments to `evennia.create_script`.
 
 - `desc` - an optional description of the script's function. Seen in script listings.
-- `interval` - how often the script should run. If `interval == 0` (default), this script has no timing component, will not repeat and will exist forever. This is useful for Scripts used for storage or acting as bases for various non-time depedentent game systems. 
+- `interval` - how often the script should run. If `interval == 0` (default), this script has no timing component, will not repeat and will exist forever. This is useful for Scripts used for storage or acting as bases for various non-time dependent game systems. 
 - `start_delay` - (bool), if we should wait `interval` seconds before firing for the first time or not. 
 - `repeats` - How many times we should repeat, assuming `interval > 0`. If repeats is set to `<= 0`, the script will repeat indefinitely. Note that *each* firing of the script (including the first one) counts towards this value. So a `Script` with `start_delay=False` and `repeats=1` will start, immediately fire and shut down right away.
 - `persistent`- if this script should survive a server *reset* or server *shutdown*. (You don't need to set this for it to survive a normal reload - the script will be paused and seamlessly restart after the reload is complete).
@@ -152,7 +152,7 @@ Running methods (usually called automatically by the engine, but possible to als
 - `start()` - this will start the script. This is called automatically whenever you add a new script to a handler. `at_start()` will be called.
 - `stop()` - this will stop the script and delete it. Removing a script from a handler will stop it automatically. `at_stop()` will be called.
 - `pause()` - this pauses a running script, rendering it inactive, but not deleting it. All properties are saved and timers can be resumed. This is called automatically when the server reloads and will *not* lead to the *at_stop()* hook being called. This is a suspension of the script, not a change of state.
-- `unpause()` - resumes a previously paused script. The `at_start()` hook *will* be called to allow it to reclaim its internal state. Timers etc are restored to what they were before pause. The server automatically un-pauses all paused scripts after a server reload.
+- `unpause()` - resumes a previously paused script. The `at_start()` hook *will* be called to allow it to reclaim its internal state. Timers etc are restored to what they were before pause. The server automatically unpauses all paused scripts after a server reload.
 - `force_repeat()` - this will forcibly step the script, regardless of when it would otherwise have fired. The timer will reset and the `at_repeat()` hook is called as normal. This also counts towards the total number of repeats, if limited. 
 - `time_until_next_repeat()` - for timed scripts, this returns the time in seconds until it next fires. Returns `None` if `interval==0`.
 - `remaining_repeats()` - if the Script should run a limited amount of times, this tells us how many are currently left.  
