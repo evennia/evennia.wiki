@@ -31,18 +31,16 @@ you should know that the connection to the database is retained also if you late
 
 this updates the database behind the scenes, so both `alist` and `object.db.mylist` are now `[1,2,3,4]`
 
-If you don't want this, convert the mutable object to its normal Python form. 
+If you don't want this, Evennia provides a way to stably disconnect the mutable from the database by use of `evennia.utils.dbserialize.deserialize`: 
 
 ```python
-     blist = list(object.db.mylist)
+     from evennia.utils.dbserialize import deserialize
+
+     blist = deserialize(object.db.mylist)
      blist.append(4)
 ```
 
-The property `blist` is now `[1,2,3,4]` whereas `object.db.mylist` remains unchanged. You'd need to explicitly re-assign it to the `mylist` Attribute in order to update the database. 
-~If you store nested mutables you only need to convert the "outermost" one in order to "break" the connection to the database like this~. See [Attributes](Attributes) for more information.
-
-Be aware that [Attributes](Attributes) currently contains information that is in conflict with the crossed out sentence (in regards to being able to disconnect the nested mutables from the DB by converting just the outer most one).
-While the wiki is still being updated after the recent release of 0.9, the confirmed way of disconnecting nested mutables is either to use the deserialize utility as described in [Attributes](Attributes) or by converting nested mutables with your own solution.
+The property `blist` is now `[1,2,3,4]` whereas `object.db.mylist` remains unchanged. If you want to update the database you'd need to explicitly re-assign the updated data to the `mylist` Attribute.
 
 ### Commands are matched by name *or* alias
 
@@ -61,5 +59,3 @@ A common confusing error for new developers is finding that one or more objects 
     ```
 
     This will create the missing file and things should henceforth work correctly.
-
-- There is an issue with Python3-style syntax and older Python2 versions. If you run into errors like `SyntaxError: unqualified exec is not allowed in function 'call' it contains a nested function with free variables (scripts.py, line 448)` when running e.g. the In-Game-Python contrib, you need to update to the latest Python version (`2.7.13` at the time of writing).
