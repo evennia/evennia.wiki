@@ -88,7 +88,7 @@ The handlers have normal access methods that allow you to manage and retrieve `A
   before performing the deletion.  - `clear(...)`  - removes all Attributes from object.
 - `all(...)` - returns all Attributes (of the given category) attached to this object.
 
-See [this section](Attributes#Locking_and_checking_Attributes) for more about locking down Attribute
+See [this section](https://github.com/evennia/evennia/wiki/Attributes#locking-and-checking-attributes) for more about locking down Attribute
 access and editing. The `Nattribute` offers no concept of access control.
 
 Some examples:
