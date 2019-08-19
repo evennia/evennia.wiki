@@ -272,6 +272,8 @@ Some of the GIT commands can feel a little long and clunky if you need to do the
 git config --global alias.st 'status -s'
 ```
 
+Above, you only need to ever enter the `git config ...` command once - you have then added the new alias. Afterwards, just do `git st` to get status info. All the examples below follow the same template. 
+
 ```
 # git cl 
 # - clone a repository
