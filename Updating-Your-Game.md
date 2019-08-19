@@ -1,6 +1,10 @@
 [](Describes-how-to-update-the-source-from-the-repo-and-how-to-reset-the-database.)
 
-Fortunately, it's extremely easy to keep your Evennia server up-to-date via GIT. If you haven't already, see the [Getting Started guide](Getting-Started) and get everything running. There are many ways to get told when to update: You can subscribe to the RSS feed or manually check up on the feeds from http://www.evennia.com. 
+Fortunately, it's extremely easy to keep your Evennia server up-to-date. If you haven't already, see the [Getting Started guide](Getting-Started) and get everything running. 
+
+### Updating with the latest Evennia code changes
+
+Very commonly we make changes to the Evennia code to improve things. There are many ways to get told when to update: You can subscribe to the RSS feed or manually check up on the feeds from http://www.evennia.com. You can also simply fetch the latest regularly.  
 
 When you're wanting to apply updates, simply `cd` to your cloned `evennia` root directory and type:
 
@@ -13,6 +17,26 @@ You can review the latest changes with
      git log
 
 or the equivalent in the graphical client. You can also see the latest changes online [here](https://github.com/evennia/evennia/blob/master/CHANGELOG.md).
+
+You will always need to do `evennia reload` (or `reload` from -in-game) from your game-dir to have the new code affect your game. If you want to be really sure you should run a full `evennia reboot` so that both Server and Portal can restart (this will disconnect everyone though, so if you know the Portal has had no updates you don't have to do that). 
+
+### Upgrading Evennia dependencies
+
+On occasion we update the versions of third-party libraries Evennia depend on (or we may add a new dependency). This will be announced on the mailing list/forum. If you run into errors when starting Evennia, always make sure you have the latest versions of everything. In some cases, like for Django, starting the server may also give warning saying that you are using a working, but too-old version that should not be used in production.
+
+Upgrading `evennia` will automatically fetch all the latest packages that it now need. First `cd` to your cloned `evennia` folder. Make sure your `virtualenv` is active and use
+    
+    pip install --upgrade -e . 
+
+Remember the period (`.`) at the end - that applies the upgrade to the current location (your `evennia` dir). 
+
+> The `-e` means that we are _linking_ the evennia sources rather than copying them into the environment. This means we can most of the time just update the sources (with `git pull`) and see those changes directly applied to our installed `evennia` package. Without installing/upgrading the package with `-e`, we would have to remember to upgrade the package every time we downloaded any new source-code changes. 
+
+Follow the upgrade output to make sure it finishes without errors. To check what packages are currently available in your python environment after the upgrade, use 
+
+    pip list  
+
+This will show you the version of all installed packages. The `evennia` package will also show the location of its source code.
 
 ## Migrating the Database Schema
 
