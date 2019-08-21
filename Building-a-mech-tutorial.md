@@ -140,7 +140,7 @@ A [Typeclass](Typeclasses) is a near-normal Python class that stores its existen
 ```python
 # in the new file mygame/typeclasses/mech.py
 
-from objects import Object
+from typeclasses.objects import Object
 from commands.mechcommands import MechCmdSet
 from evennia import default_cmds
 
