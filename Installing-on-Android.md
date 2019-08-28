@@ -1,6 +1,6 @@
 [](Describes-how-to-install-Evennia-on-an-Android-phone)
 
-_Note: This is not yet updated for use with the latest Evennia (that uses Python3 for example, whereas this article still refers to Python2)! If you run latest Evennia on Android, please consider updating this page accordingly._
+>_Note: Autumn 2019: This is not yet updated for use with the latest Evennia! The latest Evennia uses Python3 for example, whereas this article still refers to Python2. Other dependencies may be similarly outdated. If you run latest Evennia on Android, please consider updating this page accordingly._
 
 This page describes how to install and run the Evennia server on an Android phone. This will involve
 installing a slew of third-party programs from the Google Play store, so make sure you are okay with
