@@ -22,40 +22,18 @@ The `$` symbol is your prompt - do not include it when running commands.
 
 ## Prerequisites
 
-To install some of the libraries Evennia requires, namely Pillow and Twisted, we have to first install some packages they depend on. In Termux, run the following commands:
-
+To install some of the libraries Evennia requires, namely Pillow and Twisted, we have to first install some packages they depend on. In Termux, run the following 
 ```
-$ pkg update
-$ pkg install -y clang git
+$ pkg install -y clang git zlib ndk-sysroot libjpeg-turbo libcrypt python
 ```
 
-Termux ships with Python 3, and we need Python 2 for Evennia. To install Python 2, run the following:
+Termux ships with Python 3, perfect. Python 3 has venv (virtualenv) and pip (Python's module installer) built-in.
+
+So, let's set up our virtualenv. This keeps the Python packages we install separate from the system versions.
 
 ```
-$ pkg install python2 python2-dev -y
-```
-
-This will install Python 2 and pip.
-
-Next, we need to install virtualenv:
-
-```
-$ pip2 install virtualenv
-```
-
-### Directory Setup
-
-Before we continue installing prerequisites, let's start setting up our project folders. We will install everything in our home directory, under `projects/mud_dev/`. Everything else will be installed under the `mud_dev` folder.
-
-```
-$ mkdir projects && cd projects
-$ mkdir mud_dev && cd mud_dev
-```
-
-Next, let's set up our virtualenv. This keeps the python packages we install separate from the system versions.
-
-```
-$ virtualenv evenv
+$ cd
+$ python3 -m venv evenv
 ```
 
 This will create a new folder, called `evenv`, containing the new python executable.
@@ -69,23 +47,30 @@ Your prompt will change to look like this:
 ```
 (evenv) $
 ```
+Update the updaters and installers in the venv: pip, setuptools and wheel.
+```
+python3 -m pip install --upgrade pip setuptools wheel
+```
 
 ### Installing Evennia
 
 Now that we have everything in place, we're ready to download and install Evennia itself.
-Make sure you're in the right directory first:
-```
-(evenv) $ cd ~/projects/mud_dev
-```
 
-Next, we'll download Evennia's source and install it.
-
+Mysterious incantations
 ```
-(evenv) $ git clone https://github.com/evennia/evennia.git
-(evenv) $ pip install -e evennia
+export LDFLAGS="-L/data/data/com.termux/files/usr/lib/"
+export CFLAGS="-I/data/data/com.termux/files/usr/include/"
+```
+(these tell clang, the C compiler, where to find the bits for zlib when building Pillow)
+
+Install the latest Evennia in a way that lets you edit the source
+```
+(evenv) $ pip install --upgrade -e 'git+https://github.com/evennia/evennia#egg=evennia' 
 ```
 
 This step will possibly take quite a while - we are downloading Evennia and are then installing it, building all of the requirements for Evennia to run. If you run into trouble on this step, please see [Troubleshooting](#troubleshooting).
+
+You can go to the dir where Evennia is installed with `cd $VIRTUAL_ENV/src/evennia`. `git grep (something)` can be handy, as can `git diff`
 
 ### Final steps
 
@@ -96,7 +81,7 @@ To start a new game:
 ```
 (evenv) $ evennia --init mygame
 (evenv) $ ls
-evennia mygame evenv
+mygame evenv
 ```
 
 To start the game for the first time:
@@ -114,7 +99,7 @@ Your game should now be running! Open a web browser at http://localhost:4001 or 
 When you wish to run Evennia, get into your Termux console and make sure you have activated your virtualenv as well as are in your game's directory. You can then run evennia start as normal.
 
 ```
-$ cd ~/projects/mud_dev && source evenv/bin/activate
+$ cd ~ && source evenv/bin/activate
 (evenv) $ cd mygame
 (evenv) $ evennia start
 ```
@@ -134,5 +119,7 @@ As time goes by and errors are reported, this section will be added to.
 Some steps to try anyway:
 * Make sure your packages are up-to-date, try running `pkg update && pkg upgrade -y`
 * Make sure you've installed the clang package. If not, try `pkg install clang -y`
-* Make sure you're in the right directory. `cd ~/projects/mud_dev/`
-* Make sure you've sourced your virtualenv. After running the command above, type `source evenv/bin/activate`
+* Make sure you're in the right directory. `cd ~/mygame
+* Make sure you've sourced your virtualenv. type `cd && source evenv/bin/activate`
+* See if a shell will start: `cd ~/mygame ; evennia shell`
+* Look at the log files in ~/mygame/server/logs/
