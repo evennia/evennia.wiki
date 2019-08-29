@@ -45,7 +45,7 @@ class CmdTweet(Command):
       tweet <message>
 
     This will send a Twitter tweet to a pre-configured Twitter account.
-    A tweet has a maximum length of 140 characters. 
+    A tweet has a maximum length of 280 characters. 
     """
 
     key = "tweet"
@@ -63,8 +63,8 @@ class CmdTweet(Command):
             return
  
         tlen = len(tweet)
-        if tlen > 140:
-            caller.msg("Your tweet was %i chars long (max 140)." % tlen)
+        if tlen > 280:
+            caller.msg("Your tweet was %i chars long (max 280)." % tlen)
             return
 
         # post the tweet        
