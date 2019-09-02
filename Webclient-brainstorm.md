@@ -3,7 +3,7 @@
 *This is a brainstorming whitepage. Add your own comments in a named section below.*
 
 From Chat on 2019/09/02
-
+```
 Griatch (IRC)APP  @friarzen: Could one (with goldenlayout) programmatically provide pane positions and sizes? I recall it was not trivial for the old split.js solution.
 Don't upload your private key to reddit ...!
 friarzen  take a look at the goldenlayout_default_config.js
@@ -107,9 +107,7 @@ Griatch (IRC)APP  So, that means that in the future one would need a procedure f
 For now, good night!
 friarzen  Yep, I expect that would be some kind of admin-approved api/command
 Griatch (IRC)APP  And thanks for the discussion!
-friarzen  night! no problem!
-
-
+```
 
 
 
