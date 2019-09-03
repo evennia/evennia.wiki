@@ -4,13 +4,13 @@ For most games it is a good idea to restrict what people can do. In Evennia such
 
 A lock can be thought of as an "access rule" restricting a particular use of an Evennia entity.  Whenever another entity wants that kind of access the lock will analyze that entity in different ways to determine if access should be granted or not. Evennia implements a "lockdown" philosophy - all entities are inaccessible unless you explicitly define a lock that allows some or full access. 
 
-Let's take an example: An object has a lock on itself that restricts how people may "delete" that object. Apart from knowing that it restricts deletion, the lock also knows that only players with the specific ID of, say, `34` are allowed to delete it. So whenever a player tries to run `@delete` on the object, the `@delete` command makes sure to check if this player is really allowed to do so. It calls the lock, which in turn checks if the player's id is `34`. Only then will it allow `@delete` to go on with its job.
+Let's take an example: An object has a lock on itself that restricts how people may "delete" that object. Apart from knowing that it restricts deletion, the lock also knows that only players with the specific ID of, say, `34` are allowed to delete it. So whenever a player tries to run `delete` on the object, the `delete` command makes sure to check if this player is really allowed to do so. It calls the lock, which in turn checks if the player's id is `34`. Only then will it allow `delete` to go on with its job.
 
 ## Setting and checking a lock
 
-The in-game command for setting locks on objects is `@lock`:
+The in-game command for setting locks on objects is `lock`:
 
-     > @lock obj = <lockstring>
+     > lock obj = <lockstring>
 
 The `<lockstring>` is a string of a certain form that defines the behaviour of the lock. We will go into more detail on how `<lockstring>` should look in the next section.
 
@@ -20,7 +20,7 @@ Code-wise, Evennia handles locks through what is usually called `locks` on all r
      myobj.locks.add(<lockstring>)
 ```
 
-One can call `locks.check()` to perform a lock check, but to hide the underlying implementation all objects also have a convenience function called `access`. This should preferably be used. In the example below, `accessing_obj` is the object requesting the 'delete' access whereas `obj` is the object that might get deleted. This is how it would look (and does look) from inside the `@delete` command: 
+One can call `locks.check()` to perform a lock check, but to hide the underlying implementation all objects also have a convenience function called `access`. This should preferably be used. In the example below, `accessing_obj` is the object requesting the 'delete' access whereas `obj` is the object that might get deleted. This is how it would look (and does look) from inside the `delete` command: 
 
 ```python
      if not obj.access(accessing_obj, 'delete'):
@@ -60,7 +60,7 @@ You can create several lock types one after the other by separating them with a 
 
 An `access_type`, the first part of a lockstring, defines what kind of capability a lock controls, such as "delete" or "edit". You may in principle name your `access_type` anything as long as it is unique for the particular object. The name of the access types is not case-sensitive.
 
-If you want to make sure the lock is used however, you should pick `access_type` names that you (or the default command set) actually checks for, as in the example of `@delete` above that uses the 'delete' `access_type`.
+If you want to make sure the lock is used however, you should pick `access_type` names that you (or the default command set) actually checks for, as in the example of `delete` above that uses the 'delete' `access_type`.
 
 Below are the access_types checked by the default commandset.
 
@@ -186,19 +186,19 @@ Note here that the `access_type` can be left to a dummy value since this method 
 
 ## Default locks
 
-Evennia sets up a few basic locks on all new objects and accounts (if we didn't, noone would have any access to anything from the start).  This is all defined in the root [Typeclasses](Typeclasses) of the respective entity, in the hook method `basetype_setup()` (which you usually don't want to edit unless you want to change how basic stuff like rooms and exits store their internal variables). This is called once, before `at_object_creation`, so just put them in the latter method on your child object to change the default. Also creation commands like `@create` changes the locks of objects you create - for example it sets the `control` lock_type so as to allow you, its creator, to control and delete the object.
+Evennia sets up a few basic locks on all new objects and accounts (if we didn't, noone would have any access to anything from the start).  This is all defined in the root [Typeclasses](Typeclasses) of the respective entity, in the hook method `basetype_setup()` (which you usually don't want to edit unless you want to change how basic stuff like rooms and exits store their internal variables). This is called once, before `at_object_creation`, so just put them in the latter method on your child object to change the default. Also creation commands like `create` changes the locks of objects you create - for example it sets the `control` lock_type so as to allow you, its creator, to control and delete the object.
 
 # Permissions
 
-A *permission* is simply a list of text strings stored  in the handler `permissions` on `Objects` and `Accounts`. Permissions can be used as a convenient way to structure access levels and hierarchies. It is set by the `@perm` command. Permissions are especially handled by the `perm()` and `pperm()` lock functions listed above. 
+A *permission* is simply a list of text strings stored  in the handler `permissions` on `Objects` and `Accounts`. Permissions can be used as a convenient way to structure access levels and hierarchies. It is set by the `perm` command. Permissions are especially handled by the `perm()` and `pperm()` lock functions listed above. 
 
 Let's say we have a `red_key` object. We also have red chests that we want to unlock with this key. 
 
-    @perm red_key = unlocks_red_chests
+    perm red_key = unlocks_red_chests
 
 This gives the `red_key` object the permission "unlocks_red_chests".  Next we lock our red chests:
 
-    @lock red chest = unlock:perm(unlocks_red_chests)
+    lock red chest = unlock:perm(unlocks_red_chests)
 
 What this lock will expect is to the fed the actual key object. The `perm()` lock function will check the permissions set on the key and only return true if the permission is the one given. 
 
@@ -232,10 +232,10 @@ The main use of this is that if you use the lock function `perm()` mentioned abo
 
 When doing an access check from an [Object](Objects) or Character, the `perm()` lock function will always first use the permissions of any Account connected to that Object before checking for permissions on the Object. In the case of hierarchical permissions (Admins, Builders etc), the Account permission will always be used (this stops an Account from escalating their permission by puppeting a high-level Character).  If the permission looked for is not in the hierarchy, an exact match is required, first on the Account and if not found there (or if no Account is connected), then on the Object itself. 
 
-Here is how you use `@perm` to give an account more permissions: 
+Here is how you use `perm` to give an account more permissions: 
 
-     @perm/account Tommy = Builders
-     @perm/account/del Tommy = Builders # remove it again
+     perm/account Tommy = Builders
+     perm/account/del Tommy = Builders # remove it again
 
 Note the use of the `/account` switch. It means you assign the permission to the [Accounts](Account) Tommy instead of any [Character](Objects) that also happens to be named "Tommy". 
 
@@ -266,7 +266,7 @@ There is normally only one *superuser* account and that is the one first created
 
 ## Quelling
 
-The `@quell` command can be used to enforce the `perm()` lockfunc to ignore permissions on the Account and instead use the permissions on the Character only. This can be used e.g. by staff to test out things with a lower permission level. Return to the normal operation with `@unquell`.  Note that quelling will use the smallest of any hierarchical permission on the Account or Character, so one cannot escalate one's Account permission by quelling to a high-permission Character. Also the superuser can quell their powers this way, making them affectable by locks.
+The `quell` command can be used to enforce the `perm()` lockfunc to ignore permissions on the Account and instead use the permissions on the Character only. This can be used e.g. by staff to test out things with a lower permission level. Return to the normal operation with `unquell`.  Note that quelling will use the smallest of any hierarchical permission on the Account or Character, so one cannot escalate one's Account permission by quelling to a high-permission Character. Also the superuser can quell their powers this way, making them affectable by locks.
 
 ## More Lock definition examples
 
@@ -293,18 +293,18 @@ Evennia's command handler looks for a lock of type `cmd` to determine if a user 
     new_obj.locks.add(lockstring)
 ```
 
-This is how the `@create` command sets up new objects. In sequence, this permission string sets the owner of this object be the creator (the one  running `@create`). Builders may examine the object whereas only Admins and the creator may delete it. Everyone can pick it up.
+This is how the `create` command sets up new objects. In sequence, this permission string sets the owner of this object be the creator (the one  running `create`). Builders may examine the object whereas only Admins and the creator may delete it. Everyone can pick it up.
 
 ## A complete example of setting locks on an object
 
 Assume we have two objects - one is ourselves (not superuser) and the other is an [Object](Objects) called `box`. 
 
-     > @create/drop box
-     > @desc box = "This is a very big and heavy box."
+     > create/drop box
+     > desc box = "This is a very big and heavy box."
 
 We want to limit which objects can pick up this heavy box. Let's say that to do that we require the would-be lifter to to have an attribute *strength* on themselves, with a value greater than 50. We assign it to ourselves to begin with.
 
-     > @set self/strength = 45
+     > set self/strength = 45
 
 Ok, so for testing we made ourselves strong, but not strong enough.  Now we need to look at what happens when someone tries to pick up the the box - they use the `get` command (in the default set). This is defined in `evennia/commands/default/general.py`. In its code we find this snippet: 
 
@@ -319,13 +319,13 @@ Ok, so for testing we made ourselves strong, but not strong enough.  Now we need
 
 So the `get` command looks for a lock with the type *get* (not so surprising). It also looks for an [Attribute](Attributes) on the checked object called _get_err_msg_ in order to return a customized error message. Sounds good! Let's start by setting that on the box: 
 
-     > @set box/get_err_msg = You are not strong enough to lift this box.
+     > set box/get_err_msg = You are not strong enough to lift this box.
 
 Next we need to craft a Lock of type *get* on our box. We want it to only be passed if the accessing object has the attribute *strength* of the right value. For this we would need to create a lock function that checks if attributes have a value greater than a given value. Luckily there is already such a one included in evennia (see `evennia/locks/lockfuncs.py`), called `attr_gt`. 
 
 So the lock string will look like this: `get:attr_gt(strength, 50)`.  We put this on the box now: 
 
-     @lock box = get:attr_gt(strength, 50)
+     lock box = get:attr_gt(strength, 50)
 
 Try to `get` the object and you should get the message that we are not strong enough. Increase your strength above 50 however and you'll pick it up no problem. Done! A very heavy box!
 
