@@ -4,7 +4,7 @@ For an introduction and motivation to using batch processors, see [here](Batch-P
 
 ## Basic Usage
 
-The batch-command processor is a superuser-only function, invoked by 
+The batch-code processor is a superuser-only function, invoked by 
 
      > @batchcode path.to.batchcodefile
 
@@ -23,7 +23,7 @@ A batch-code file is a normal Python file. The difference is that since the batc
 
 Running a plain Python file through the processor will just execute the file from beginning to end. If you want to get more control over the execution you can use the processor's *interactive* mode. This runs certain code blocks on their own, rerunning only that part until you are happy with it. In order to do this you need to add special markers to your file to divide it up into smaller chunks. These take the form of comments, so the file remains valid Python.
 
-Here are the rules of syntax of the batch-command `*.py` file. 
+Here are the rules of syntax of the batch-code `*.py` file. 
 
 - `#CODE` as the first on a line marks the start of a *code* block. It will last until the beginning of another marker or the end of the file. Code blocks contain functional python code. Each `#CODE` block will be run in complete isolation from other parts of the file, so make sure it's self-contained.
 - `#HEADER` as the first on a line marks the start of a *header* block. It lasts until the next marker or the end of the file. This is intended to hold imports and variables you will need for all other blocks .All python code defined in a header block will always be inserted at the top of every `#CODE` blocks in the file. You may have more than one `#HEADER` block, but that is equivalent to having one big one. Note that you can't exchange data between code blocks, so editing a header-variable in one code block won't affect that variable in any other code block!
@@ -88,7 +88,7 @@ The debug mode is intended to be used when you test out a batchscript. Maybe you
 
 ## Interactive mode
 
-Interactive mode works very similar to the [batch-command processor counterpart](Batch-Command-Processor). It allows you more step-wise control over how the batch file is executed. This is useful for debugging or for picking and choosing only particular blocks to run.  Use `@batchcommand` with the `/interactive` flag to enter interactive mode. 
+Interactive mode works very similar to the [batch-command processor counterpart](Batch-Command-Processor). It allows you more step-wise control over how the batch file is executed. This is useful for debugging or for picking and choosing only particular blocks to run.  Use `@batchcode` with the `/interactive` flag to enter interactive mode. 
 
      > @batchcode/interactive tutorial_examples.batch_code
 
