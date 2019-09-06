@@ -190,9 +190,9 @@ Evennia sets up a few basic locks on all new objects and accounts (if we didn't,
 
 # Permissions
 
-A *permission* is simply a list of text strings stored  in the handler `permissions` on `Objects` and `Accounts`. Permissions can be used as a convenient way to structure access levels and hierarchies. It is set by the `perm` command. Permissions are especially handled by the `perm()` and `pperm()` lock functions listed above. 
-
 > This section covers the underlying code use of permissions. If you just want to learn how to practically assign permissions in-game, refer to [Building-Permmissions](Building-Permissions) page, which details how you use the `perm` command.
+
+A *permission* is simply a list of text strings stored  in the handler `permissions` on `Objects` and `Accounts`. Permissions can be used as a convenient way to structure access levels and hierarchies. It is set by the `perm` command. Permissions are especially handled by the `perm()` and `pperm()` lock functions listed above. 
 
 Let's say we have a `red_key` object. We also have red chests that we want to unlock with this key. 
 
