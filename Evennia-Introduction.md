@@ -84,7 +84,7 @@ If you *also* happen to know some web programming (HTML, CSS, Javascript) there 
 
 ### Where to from here?
 
-From here you can continue browsing the [online documentation](Home) to find more info about Evennia. Or you can jump into the [Tutorials](Tutorials) and get your hands dirty with code right away. If you want more reading there is also a longer article about Evennia in Volume 5, Issue 1 of the [Imaginary Realities](http://journal.imaginary-realities.com/volume-05/issue-01) e-magazine. 
+From here you can continue browsing the [online documentation](Home) to find more info about Evennia. Or you can jump into the [Tutorials](Tutorials) and get your hands dirty with code right away. You can also read the developer's [dev blog](https://evennia.blogspot.com/) for many tidbits and snippets about Evennia's development and structure.
 
 Some more hints: 
 
