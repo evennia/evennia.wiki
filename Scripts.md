@@ -177,7 +177,12 @@ Henceforth you can then get it back by searching for its key or other identifier
 
 A common use for global scripts is to have them always run when the server runs. Example
 of such usage would be to store game-clan stats, handle economic systems or global 
-world states. 
+world states.
+
+A script defined within `GLOBAL_SCRIPTS` is *guaranteed* to exist. That is, if it were to be deleted 
+for some reason, next time you try to access it, it will be recreated for you.
+
+If you have a non-persistent global script, it will be flushed when the server restarts. It will be recreated automatically on restart, but it will not be the same script. So if you stored data on it, it will no longer exist. If it's persistent though, it will use the existing script and not create a new one.
 
 Evennia's `GLOBAL_SCRIPT` container is a convenient way to group and handle your global 
 scripts. Once added to the container, you can e.g. store data on the script like this: 
@@ -219,10 +224,7 @@ Your new script isn't automatically created for you within the game. To create i
 
 > Note: Make sure that your Script typeclass does not have any critical errors.
 > If so, > you'll see errors in your log and your Script will temporarily fall
-> back to being a `DefaultScript` type.
-
-A script on `GLOBAL_SCRIPTS` is *guaranteed* to exist. That is, if it were to be deleted 
-for some reason, next time you try to access it, it will be recreated for you. 
+> back to being a `DefaultScript` type. 
 
 
 ## Dealing with Errors
