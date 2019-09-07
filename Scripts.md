@@ -163,8 +163,7 @@ Running methods (usually called automatically by the engine, but possible to als
 ## Global Scripts
 
 A script does not have to be connected to an in-game object. If not it is
-called a *Global script*. You can create global scripts by simply not supplying
-an object to store it on:
+called a *Global script*. You can create global scripts by simply not supplying an object to store it on:
 
 ```python
      # adding a global script
@@ -175,27 +174,29 @@ an object to store it on:
 Henceforth you can then get it back by searching for its key or other identifier with 
 `evennia.search_script`. In-game, the `scripts` command will show all scripts. 
 
-A common use for global scripts is to have them always run when the server runs. Example
-of such usage would be to store game-clan stats, handle economic systems or global 
-world states.
-
-A script defined within `GLOBAL_SCRIPTS` is *guaranteed* to exist. That is, if it were to be deleted 
-for some reason, next time you try to access it, it will be recreated for you.
-
-If you have a non-persistent global script, it will be flushed when the server restarts. It will be recreated automatically on restart, but it will not be the same script. So if you stored data on it, it will no longer exist. If it's persistent though, it will use the existing script and not create a new one.
-
-Evennia's `GLOBAL_SCRIPT` container is a convenient way to group and handle your global 
-scripts. Once added to the container, you can e.g. store data on the script like this: 
+Evennia supplies a convenient "container" called `GLOBAL_SCRIPTS` that can offer an easy 
+way to access global scripts. If you know the name (key) of the script you can get it like so: 
 
 ```python
 from evennia import GLOBAL_SCRIPTS
 
-GLOBAL_SCRIPTS.my_script.db.foo = 'bar'
+my_script = GLOBAL_SCRIPTS.my_script
+# needed if there are spaces in name or name determined on the fly
+another_script = GLOBAL_SCRIPTS.get("another script")
+# get all global scripts (this returns a Queryset)
+all_scripts = GLOBAL_SCRIPTS.all()
+# you can operate directly on the script
+GLOBAL_SCRIPTS.weather.db.current_weather = "Cloudy"
 
 ```
 
-To add a script to the `GLOBAL_SCRIPTS` container, you need to extend the dict
-`GLOBAL_SCRIPTS` in settings: 
+> Note that global scripts appear as properties on `GLOBAL_SCRIPTS` based on their `key`. 
+If you were to create two global scripts with the same `key` (even with different typeclasses),
+the `GLOBAL_SCRIPTS` container will only return one of them (which one depends on order in 
+the database). Best is to organize your scripts so that this does not happen. Otherwise, use `evennia.search_script` to get exactly the script you want. 
+
+There are two ways to make a script appear as a property on `GLOBAL_SCRIPTS`. The first is 
+to manually create a new global script with `create_script` as mentioned above. Often you want this to happen automatically when the server starts though. For this you can use the setting `GLOBAL_SCRIPTS`:
 
 ```python
 GLOBAL_SCRIPTS = {
@@ -204,28 +205,35 @@ GLOBAL_SCRIPTS = {
         "repeats": -1,
         "interval": 50,
         "desc": "Weather script"
+        "persistent": True
     },
     "storagescript": {
-        "typeclass": "scripts.Storage"
+        "typeclass": "scripts.Storage",
+        "persistent": True
     }
 }
 ```
+Here the key (`myscript` and `storagescript` above) is required, all other fields are optional. If `typeclass` is not given, a script of type `settings.BASE_SCRIPT_TYPECLASS` is assumed. The keys related to timing and intervals are only needed if the script is timed.
 
-Here the key (`myscript` and `storagescript` above) is required, all other fields are optional. If `typeclass` is not given,
-a script of type `settings.BASE_SCRIPT_TYPECLASS` will be created. The keys related
-to timing and intervals are only needed if the script is timed.
+Evennia will use the information in `settings.GLOBAL_SCRIPTS` to automatically create and start these
+scripts when the server starts (unless they already exist, based on their `key`). You need to reload the server before the setting is read and new scripts become available. You can then find the `key` you gave as properties on `evennia.GLOBAL_SCRIPTS` 
+(such as `evennia.GLOBAL_SCRIPTS.storagescript`). 
+ 
+> Note: Make sure that your Script typeclass does not have any critical errors. If so, you'll see errors in your log and your Script will temporarily fall back to being a `DefaultScript` type. 
 
-You need to reload the server before the new global scripts become available. You can then 
-find the `key` you gave as properties on `evennia.GLOBAL_SCRIPTS` 
-(such as `evennia.GLOBAL_SCRIPTS.storagescript`). This makes it easy to access global scripts without 
-having to search for them first. 
+Moreover, a script defined this way is *guaranteed* to exist when you try to access it:
+```python
+from evennia import GLOBAL_SCRIPTS
+# first stop the script 
+GLOBAL_SCRIPTS.storagescript.stop()
+# running the `scripts` command now will show no storagescript
+# but below now it's recreated again! 
+storage = GLOBAL_SCRIPTS.storagescript
+```
+That is, if the script is deleted, next time you get it from `GLOBAL_SCRIPTS`, it will use the information
+in settings to recreate it for you.
 
-Your new script isn't automatically created for you within the game. To create it for the first time, all you have to do is simply access it via the GLOBAL_SCRIPTS handler. Type `py evennia.GLOBAL_SCRIPTS.your_script_name` and you should now see your global script populated when you type `scripts`.
-
-> Note: Make sure that your Script typeclass does not have any critical errors.
-> If so, > you'll see errors in your log and your Script will temporarily fall
-> back to being a `DefaultScript` type. 
-
+> Note that if your goal with the Script is to store persistent data, you should set it as `persistent=True`, either in `settings.GLOBAL_SCRIPTS` or in the Scripts typeclass. Otherwise any data you wanted to store on it will be gone (since a new script of the same name is restarted instead). 
 
 ## Dealing with Errors
 
