@@ -215,6 +215,8 @@ find the `key` you gave as properties on `evennia.GLOBAL_SCRIPTS`
 (such as `evennia.GLOBAL_SCRIPTS.storagescript`). This makes it easy to access global scripts without 
 having to search for them first. 
 
+Your new script isn't automatically created for you within the game. To create it for the first time, all you have to do is simply access it via the GLOBAL_SCRIPTS handler. Type `py evennia.GLOBAL_SCRIPTS.your_script_name` and you should now see your global script populated when you type `scripts`.
+
 > Note: Make sure that your Script typeclass does not have any critical errors.
 > If so, > you'll see errors in your log and your Script will temporarily fall
 > back to being a `DefaultScript` type.
