@@ -66,4 +66,4 @@ The argument `msgobj` can be either a string, a previously constructed `Msg` or 
 - `aliases` - alternative native names for channels
 - `desc` - optional description of channel (seen in listings)
 - `keep_log` (bool) - if the channel should store messages (default)
-- `locks` - A [lock definition](Locks). Channels normally use the access_types `send, admin` and `listen`.
+- `locks` - A [lock definition](Locks). Channels normally use the access_types `send, control` and `listen`.
