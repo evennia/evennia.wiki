@@ -221,7 +221,7 @@ First update the Evennia master branch to the latest Evennia version:
 
 ```
 git checkout master
-git pull upstream
+git pull upstream master
 ```
 
 Next, create a new branch to hold your contribution. Let's call it the "fixing_strange_bug" branch:
@@ -258,7 +258,7 @@ Once your changes have been merged into Evennia your local `fixing_strange_bug` 
 git branch -D fixing_strange_bug
 ```
 
-to delete your work branch. Update your master branch ('checkout master` and then `git pull`) and you should get your fix back, now as a part of official Evennia! 
+to delete your work branch. Update your master branch (`checkout master` and then `git pull`) and you should get your fix back, now as a part of official Evennia! 
 
 
 ## GIT tips and tricks
@@ -328,5 +328,5 @@ git config --global alias.diff 'diff --word-diff'
 git config --global alias.grep 'grep -Ii'
 ```
 
-To get a further feel for GIT there is also [a good youtube talk about it](https://www.youtube.com/watch?v=1ffBJ4sVUb4#t=1m58s) - it's a bit long but it will help you understand the underlying ideas behind GIT
+To get a further feel for GIT there is also [a good YouTube talk about it](https://www.youtube.com/watch?v=1ffBJ4sVUb4#t=1m58s) - it's a bit long but it will help you understand the underlying ideas behind GIT
 (which in turn makes it a lot more intuitive to use).
