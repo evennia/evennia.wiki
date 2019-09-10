@@ -21,7 +21,7 @@ better match with the vanilla Evennia install.
 Firstly, set aside a folder/directory on your drive for everything to follow. 
 
 You need to start by installing [Evennia](http://www.evennia.com) by following most of the [Getting Started
-Instructions](Getting-Started) for your OS. The difference is that you need to `git clone https://github.com/TehomCD/evennia.git` instead of Evennia's repo because Arx uses TehomCD's [fork](https://github.com/TehomCD/evennia) of Evennia.
+Instructions](Getting-Started) for your OS. The difference is that you need to `git clone https://github.com/TehomCD/evennia.git` instead of Evennia's repo because Arx uses TehomCD's older Evennia 0.8 [fork](https://github.com/TehomCD/evennia), notably still using Python2. This detail is important if referring to newer Evennia documentation. 
 
 If you are new to Evennia it's *highly* recommended that you run through the
 instructions in full - including initializing and starting a new empty game and connecting to it.
