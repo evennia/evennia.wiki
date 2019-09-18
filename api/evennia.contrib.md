@@ -19,4 +19,5 @@ See README.md for more info.
     - [evennia.contrib.tutorial_world.mob](evennia.contrib.tutorial_world.mob)
       - [evennia.contrib.tutorial_world.objects](evennia.contrib.tutorial_world.objects)
   - [evennia.contrib.tutorial_examples](evennia.contrib.tutorial_examples)
+  - [evennia.contrib.rpsystem](evennia.contrib.rpsystem)
 

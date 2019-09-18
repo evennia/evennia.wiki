@@ -58,7 +58,7 @@ Set theory.
 -------------------
 
 ## CmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L60)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L58)]
 
 
  *This class describes a unique cmdset that understands priorities.*
@@ -142,7 +142,7 @@ when searching for suitable commands
 
 
 ### CmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L163)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)

@@ -87,7 +87,7 @@ and offers basic handling of indentation.
 
 
 ### CmdEditorBase.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -115,7 +115,7 @@ __init__(self, **kwargs)
 
 
 ### CmdEditorGroup.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -143,7 +143,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLineInput.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -173,7 +173,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSaveYesNo.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -260,7 +260,7 @@ non-persistent mode no such restrictions exist.
 
 
 ### EvEditorCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L163)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -294,7 +294,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### SaveYesNoCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L163)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)

@@ -89,7 +89,7 @@ game world, policy info, rules and similar.
 
 
 ### HelpEntry.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/db/models/base.py#L385)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/db/models/base.py#L401)]
 
 ```python
 __init__(self, *args, **kwargs)

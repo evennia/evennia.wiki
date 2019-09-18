@@ -269,7 +269,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.web_get_create_url
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L777)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L781)]
 
 ```python
 web_get_create_url(cls)

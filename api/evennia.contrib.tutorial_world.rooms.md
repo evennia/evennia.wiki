@@ -79,7 +79,7 @@ in a separate module (e.g. if they could have been re-used elsewhere.)
 
 
 ### BridgeCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L163)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -294,7 +294,7 @@ __init__(self, *args, **kwargs)
 
 
 ### CmdBridgeHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -322,7 +322,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDarkHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -354,7 +354,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDarkNoMatch.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -393,7 +393,7 @@ The room must also have the following Attributes
 
 
 ### CmdEast.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -426,7 +426,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLookBridge.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -460,7 +460,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLookDark.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -494,7 +494,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTutorial.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -536,7 +536,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTutorialLook.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -580,7 +580,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTutorialSetDetail.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -619,7 +619,7 @@ The room must also have the following property:
 
 
 ### CmdWest.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -653,7 +653,7 @@ __init__(self, **kwargs)
 
 
 ### DarkCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L163)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -1523,7 +1523,7 @@ __init__(self, *args, **kwargs)
 
 
 ### TutorialRoomCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L163)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)

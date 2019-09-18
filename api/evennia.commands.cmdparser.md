@@ -53,7 +53,7 @@ matches (list) A list of match tuples created by `cmdparser.create_match`.
 
 
 ### cmdparser
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L119)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L123)]
 
 ```python
 cmdparser(raw_string, cmdset, caller, match_index=None)
@@ -124,7 +124,7 @@ create_match(cmdname, string, cmdobj, raw_cmdname)
 
 
 ### try_num_prefixes
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L86)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L90)]
 
 ```python
 try_num_prefixes(raw_string)

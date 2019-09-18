@@ -79,7 +79,7 @@ method. Otherwise all text will be returned to all connected sessions.
 
 
 ### CmdCharCreate.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -112,7 +112,7 @@ __init__(self, **kwargs)
 
 
 ### CmdCharDelete.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -149,7 +149,7 @@ __init__(self, **kwargs)
 
 
 ### CmdColorTest.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -190,7 +190,7 @@ __init__(self, **kwargs)
 
 
 ### CmdIC.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -225,7 +225,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOOC.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -258,7 +258,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOOCLook.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -297,7 +297,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOption.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -330,7 +330,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPassword.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -370,7 +370,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuell.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -407,7 +407,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuit.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -440,7 +440,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSessions.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -475,7 +475,7 @@ __init__(self, **kwargs)
 
 
 ### CmdStyle.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -510,7 +510,7 @@ __init__(self, **kwargs)
 
 
 ### CmdWho.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -539,7 +539,7 @@ __init__(self, **kwargs)
 
 
 ### MuxAccountLookCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)

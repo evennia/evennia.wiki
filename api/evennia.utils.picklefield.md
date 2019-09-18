@@ -195,7 +195,7 @@ __init__(self, *args, **kwargs)
 
 
 ### PickledWidget.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/forms/widgets.py#L455)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/forms/widgets.py#L467)]
 
 ```python
 __init__(self, attrs=None)

@@ -48,6 +48,8 @@ for easy handling.
     - _**[CmdIRCStatus](evennia.commands.default.comms#cmdircstatus)**_
     - _**[CmdPage](evennia.commands.default.comms#cmdpage)**_
     - _**[CmdRSS2Chan](evennia.commands.default.comms#cmdrss2chan)**_
+- [DefaultChannel](evennia.comms.comms#defaultchannel)
+  - Channel
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [AccountDB](evennia.accounts.models#accountdb)
   - [ChannelDB](evennia.comms.models#channeldb)
@@ -57,7 +59,7 @@ for easy handling.
 -------------------
 
 ### find_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L31)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L33)]
 
 ```python
 find_channel(caller, channelname, silent=False, noaliases=False)
@@ -72,7 +74,7 @@ find_channel(caller, channelname, silent=False, noaliases=False)
 -------------------
 
 ## CmdAddCom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L54)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L56)]
 
 
  *add a channel alias and/or subscribe to a channel*
@@ -88,7 +90,7 @@ find_channel(caller, channelname, silent=False, noaliases=False)
 
 
 ### CmdAddCom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -108,7 +110,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdAllCom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L194)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L196)]
 
 
  *perform admin operations on all channels*
@@ -116,16 +118,16 @@ __init__(self, **kwargs)
  *Usage:*
   allcom [on | off | who | destroy]
 
- *Allows the user to universally turn off or on all channels they are on,*
- *as well as perform a 'who' for all channels they are on. Destroy deletes*
- *all channels that you control.*
+ *Allows the user to universally turn off or on all channels they are on, as*
+ *well as perform a 'who' for all channels they are on. Destroy deletes all*
+ *channels that you control.*
 
  *Without argument, works like comlist.*
 
 
 
 ### CmdAllCom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -145,7 +147,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdCBoot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L375)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L377)]
 
 
  *kick an account from a channel you control*
@@ -161,7 +163,7 @@ __init__(self, **kwargs)
 
 
 ### CmdCBoot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -181,7 +183,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdCWho
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L491)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L493)]
 
 
  *show who is listening to a channel*
@@ -194,7 +196,7 @@ __init__(self, **kwargs)
 
 
 ### CmdCWho.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -214,7 +216,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdCdesc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L632)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L634)]
 
 
  *describe a channel you control*
@@ -228,7 +230,7 @@ __init__(self, **kwargs)
 
 
 ### CmdCdesc.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -248,7 +250,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdCdestroy
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L334)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L336)]
 
 
  *destroy a channel you created*
@@ -261,7 +263,7 @@ __init__(self, **kwargs)
 
 
 ### CmdCdestroy.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -281,7 +283,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdCemit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L442)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L444)]
 
 
  *send an admin message to a channel you control*
@@ -300,7 +302,7 @@ __init__(self, **kwargs)
 
 
 ### CmdCemit.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -320,7 +322,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdChannelCreate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L527)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L529)]
 
 
  *create a new channel*
@@ -333,7 +335,7 @@ ccreate <new channel>[;alias;alias...] = description
 
 
 ### CmdChannelCreate.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -353,7 +355,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdChannels
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L258)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L260)]
 
 
  *list all channels available to you*
@@ -370,7 +372,7 @@ __init__(self, **kwargs)
 
 
 ### CmdChannels.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -390,7 +392,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdClock
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L579)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L581)]
 
 
  *change channel locks of a channel you control*
@@ -404,7 +406,7 @@ __init__(self, **kwargs)
 
 
 ### CmdClock.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -424,7 +426,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdDelCom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L129)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L131)]
 
 
  *remove a channel alias and/or unsubscribe from channel*
@@ -441,7 +443,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDelCom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -461,7 +463,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdGrapevine2Chan
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L1097)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L1099)]
 
 
  *Link an Evennia channel to an exteral Grapevine channel*
@@ -487,7 +489,7 @@ __init__(self, **kwargs)
 
 
 ### CmdGrapevine2Chan.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -507,7 +509,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdIRC2Chan
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L829)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L831)]
 
 
  *Link an evennia channel to an external IRC channel*
@@ -541,7 +543,7 @@ __init__(self, **kwargs)
 
 
 ### CmdIRC2Chan.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -561,7 +563,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdIRCStatus
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L936)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L938)]
 
 
  *Check and reboot IRC bot.*
@@ -582,7 +584,7 @@ __init__(self, **kwargs)
 
 
 ### CmdIRCStatus.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -602,7 +604,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdPage
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L673)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L675)]
 
 
  *send a private message to another account*
@@ -622,7 +624,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPage.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -642,7 +644,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdRSS2Chan
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L1002)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L1004)]
 
 
  *link an evennia channel to an external RSS feed*
@@ -670,7 +672,7 @@ __init__(self, **kwargs)
 
 
 ### CmdRSS2Chan.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)

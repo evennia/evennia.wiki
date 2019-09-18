@@ -55,7 +55,7 @@ This defines how Comm models are displayed in the web admin interface.
 
 
 ### ChannelAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L574)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L576)]
 
 ```python
 __init__(self, model, admin_site)
@@ -85,7 +85,7 @@ __init__(self, model, admin_site)
 
 
 ### ChannelAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1992)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -115,7 +115,7 @@ __init__(self, parent_model, admin_site)
 
 
 ### ChannelTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1992)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -149,7 +149,7 @@ __init__(self, parent_model, admin_site)
 
 
 ### MsgAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L574)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L576)]
 
 ```python
 __init__(self, model, admin_site)
