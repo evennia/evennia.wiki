@@ -132,6 +132,7 @@ This chapter details the inner workings of Evennia. It is useful both for game d
    Scripts
    Accounts
    Communications
+   Signals
 
    Attributes
    Nicks
