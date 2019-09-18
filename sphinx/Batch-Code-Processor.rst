@@ -9,7 +9,7 @@ Batch-\ *command* one is covered
 Basic Usage
 -----------
 
-The batch-command processor is a superuser-only function, invoked by
+The batch-code processor is a superuser-only function, invoked by
 
 ::
 
@@ -56,7 +56,7 @@ happy with it. In order to do this you need to add special markers to
 your file to divide it up into smaller chunks. These take the form of
 comments, so the file remains valid Python.
 
-Here are the rules of syntax of the batch-command ``*.py`` file.
+Here are the rules of syntax of the batch-code ``*.py`` file.
 
 -  ``#CODE`` as the first on a line marks the start of a *code* block.
    It will last until the beginning of another marker or the end of the
@@ -154,7 +154,7 @@ Interactive mode
 Interactive mode works very similar to the `batch-command processor
 counterpart`_. It allows you more step-wise control over how the batch
 file is executed. This is useful for debugging or for picking and
-choosing only particular blocks to run. Use ``@batchcommand`` with the
+choosing only particular blocks to run. Use ``@batchcode`` with the
 ``/interactive`` flag to enter interactive mode.
 
 ::

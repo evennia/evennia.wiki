@@ -47,10 +47,10 @@ more closely:
     > @py type(me.key)
         <type str>
 
-    Note: In the Evennia webclient you may not see any return from the
-    above commands. This is because there is currently a `bug`_ with
-    returning HTML-like tags like ``<...>`` through ``@py`` in the web
-    client.
+    Note: In some MU\* clients, such as Mudlet and MUSHclient simply
+    returning ``type(me)``, you may not see the proper return from the
+    above commands. This is likely due to the HTML-like tags, such as
+    ``<...>``, through ``@py``.
 
 | The ``type`` function is, like ``print``, another in-built function in
   Python. It
@@ -83,7 +83,7 @@ yourself with it`_ a little.
     -  object: A thing, defined as an *instance* of a class.
 
     So in “Fido is a dog”, “Fido” is an object–a unique thing–and “dog”
-    is a class. Coders would also say, “Fido > is an instance of Dog”.
+    is a class. Coders would also say, “Fido is an instance of Dog”.
     There can be other dogs too, such as Butch and Fifi. They, too,
     would be instances of Dog.
 
@@ -330,7 +330,7 @@ code to see if you can see roughly where things happen)::
    ``at_object_creation``, which is called after ``basetype_setup``
    (it’s in the parent)).
 -  ``at_after_move`` makes it so that every time the Character moves,
-   the ``look`` command is autimatically fired (this would not make
+   the ``look`` command is automatically fired (this would not make
    sense for just any regular Object).
 -  ``at_pre_puppet`` is called when an Account begins to puppet this
    Character. When not puppeted, the Character is hidden away to a
@@ -474,10 +474,11 @@ arguments in the same order. In this case we are inserting the original
 Python has very powerful `string formatting`_ and you are wise to learn
 those well.
 
-    You could also copy&paste the relevant method from ``DefaultObject``
-    here to get the full doc string. For more complex methods, or if you
-    only want to change some small part of the default behavior,
-    copy&pasting may be the sanest way to go.
+    You could also copy & paste the relevant method from
+    ``DefaultObject`` here to get the full doc string. For more complex
+    methods, or if you only want to change some small part of the
+    default behavior, copy & pasting will eliminate the need to
+    constantly look up the original method and keep you sane.
 
 In-game, now try
 
@@ -514,7 +515,7 @@ running. Next:
 
     > pip install ipython      # only needed once
 
-The ``ipython`` program is just a nicer interface to the Python
+The ```IPython```_ program is just a nicer interface to the Python
 interpreter - you only need to install it once, after which Evennia will
 use it automatically.
 
@@ -540,7 +541,7 @@ IPython has some very nice ways to explore what Evennia has to offer.
 That is, write ``evennia.`` and press the Tab key. You will be presented
 with a list of all available resources in the Evennia Flat API. We
 looked at the ``__init__.py`` file in the ``evennia`` folder earlier, so
-some of what you see should be familiar. From the Ipython prompt do:
+some of what you see should be familiar. From the IPython prompt do:
 
 .. code:: python
 
@@ -553,7 +554,7 @@ for ``at_before_say`` we looked at earlier. Use ``??`` to get the whole
 source code.
 
 Let’s look at our over-ridden version instead. Since we must start
-``ipython`` from our game dir we can easily get to our code too:
+``IPython`` from our game dir we can easily get to our code too:
 
 .. code:: python
 
@@ -561,7 +562,7 @@ Let’s look at our over-ridden version instead. Since we must start
     > Character.at_before_say??
 
 This will show us the changed code we just did. Having a window with
-Ipython running is very convenient for quickly exploring code without
+IPython running is very convenient for quickly exploring code without
 having to go digging through the file structure!
 
 Where to go from here
@@ -586,34 +587,34 @@ to gradually build up your understanding.
 
 Good luck!
 
-.. _In the first part: Python-basic-introduction.html
+.. _In the first part: https://github.com/evennia/evennia/wiki/Python-basic-introduction
 .. _On the subject of objects: #on-the-subject-of-objects
 .. _Exploring the Evennia library: #exploring-the-evennia-library
 .. _Tweaking our Character class: #tweaking-our-character-class
 .. _The Evennia shell: #the-evennia-shell
 .. _Where to go from here: #where-to-go-from-here
-.. _bug: https://github.com/evennia/evennia/issues/1605
 .. _familiarize yourself with it: https://en.wikipedia.org/wiki/Class-based_programming
 .. _is covered by our directory overview: https://github.com/evennia/evennia/wiki/Directory-Overview#evennia-library-layout
 .. _online on github: https://github.com/evennia/evennia/tree/master/evennia
-.. _the text justify function: https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L181
+.. _the text justify function: https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L201
 .. _this overview: http://effbot.org/zone/import-confusion.htm
 .. _the “flat” API: https://github.com/evennia/evennia/wiki/Evennia-API
 .. _just look at the documenation: https://github.com/evennia/evennia/wiki/evennia#typeclasses
-.. _is imported from: https://github.com/evennia/evennia/blob/master/evennia/__init__.py#L137
+.. _is imported from: https://github.com/evennia/evennia/blob/master/evennia/__init__.py#L188
 .. _more about the Flat API here: https://github.com/evennia/evennia/wiki/Evennia-API
 .. _evennia/objects/objects.py: https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py
-.. _class online here: https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1704
-.. _Locks: Locks.html
-.. _Character Cmdset: Command-Sets.html
-.. _scroll up near the top: https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L176
-.. _evennia/typeclasses/models.py: https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L72
-.. _evennia/objects/models.py: https://github.com/evennia/evennia/blob/master/evennia/objects/models.py
+.. _class online here: https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1915
+.. _Locks: https://github.com/evennia/evennia/wiki/Locks
+.. _Character Cmdset: https://github.com/evennia/evennia/wiki/Command-Sets
+.. _scroll up near the top: https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L182
+.. _evennia/typeclasses/models.py: https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L93
+.. _evennia/objects/models.py: https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L121
 .. _Multiple Inheritance: https://docs.python.org/2/tutorial/classes.html#multiple-inheritance
 .. _Metaclasses: http://www.onlamp.com/pub/a/python/2003/04/17/metaclasses.html
 .. _here for ``**kwargs``: https://stackoverflow.com/questions/1769403/understanding-kwargs-in-python
 .. _string formatting: https://docs.python.org/2/library/string.html#format-specification-mini-language
 .. _super: https://docs.python.org/2/library/functions.html#super
+.. _``IPython``: https://en.wikipedia.org/wiki/IPython
 .. _on our link page: https://github.com/evennia/evennia/wiki/Links
 .. _modules: http://docs.python.org/2/tutorial/modules.html
 .. _variables: http://www.tutorialspoint.com/python/python_variable_types.htm

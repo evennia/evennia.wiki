@@ -3,8 +3,8 @@ Building a mech tutorial
 
     This page was adapted from the article “Building a Giant Mech in
     Evennia” by Griatch, published in Imaginary Realities Volume 6,
-    issue 1, 2014. The examples in the original article is no longer
-    fully compatible with latest Evennia but you can `still read it`_.
+    issue 1, 2014. The original article is no longer available online,
+    this is a version adopted to be compatible with the latest Evennia.
 
 Creating the Mech
 -----------------
@@ -229,7 +229,7 @@ Python source file:
 
     # in the new file mygame/typeclasses/mech.py
 
-    from objects import Object
+    from typeclasses.objects import Object
     from commands.mechcommands import MechCmdSet
     from evennia import default_cmds
 
@@ -299,7 +299,6 @@ when you enter it.
 
 And of course you could put more guns on it. And make it fly.
 
-.. _still read it: http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html
 .. _Account: Accounts.html
 .. _Object: Objects.html
 .. _Characters: Objects#characters

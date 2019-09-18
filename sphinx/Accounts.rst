@@ -31,7 +31,8 @@ Accounts
   deleted. Use ``ic`` to attempt to
 | (re)puppet a Character.
 
-| Note that the Account object can and often do have a different set of
+| Note that the Account object can have, and often does have, a
+  different set of
 | `Permissions <Locks#Permissions>`__ from the Character they control.
   Normally you should put your
 | permissions on the Account level - this will overrule permissions set

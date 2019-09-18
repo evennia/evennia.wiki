@@ -40,7 +40,7 @@ The client sends data to Evennia in two ways.
    controls, we’ll not explore this further here.
 -  The client can send an *inputcommand* to the server. Traditionally
    this only
-   happens then the player enters text on the command line. But with a
+   happens when the player enters text on the command line. But with a
    custom
    client GUI, a command could also come from the pressing of a button.
    Finally

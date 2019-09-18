@@ -80,7 +80,7 @@ and/or portal are running the launcher will have exited already.
 #. Click the plus-symbol to add a new configuration and choose Python
 #. Add the script: ``\<yourrepo\>\evenv\Scripts\evennia_launcher.py``
    (substitute your virtualenv if it’s not named ``evenv``)
-#. Set script parameters to: ``start -i`` (-i enables console logging)
+#. Set script parameters to: ``start -l`` (-l enables console logging)
 #. Ensure the chosen interpreter is from your virtualenv
 #. Set Working directory to your ``mygame`` folder (not evenv nor
    evennia)

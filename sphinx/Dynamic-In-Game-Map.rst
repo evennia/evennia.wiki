@@ -294,7 +294,7 @@ In ``self.start_loc_on_grid()``:
         lst = sorted(range(0, num))
         n = len(lst)
         m = n -1
-        return (lst[n/2] + lst[m/2]) / 2.0
+        return (lst[n//2] + lst[m//2]) / 2.0
 
     def start_loc_on_grid(self):
         x = self.median(self.max_width)
@@ -381,8 +381,6 @@ time we look at the room.
         def return_appearance(self, looker):
             # [...]
             string = "%s\n" % Map(looker).show_map()
-            # Add the room description under the map     
-            string += "\n{c%s{n\n" % self.get_display_name(looker)
             # Add all the normal stuff like room description, 
             # contents, exits etc. 
             string += "\n" + super().return_appearance(looker)
@@ -489,7 +487,7 @@ method.
             lst = sorted(range(0, num))
             n = len(lst)
             m = n -1
-            return (lst[n/2] + lst[m/2]) / 2.0
+            return (lst[n//2] + lst[m//2]) / 2.0
        
         def start_loc_on_grid(self):
             x = self.median(self.max_width)

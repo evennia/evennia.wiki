@@ -33,11 +33,15 @@ the `Evennia game index`_ instead!*
 
 -  `Discord Evennia channel`_ - This is a fan-driven Discord channel
    with a bridge to the official Evennia IRC channel.
--  .. rubric:: [STRIKEOUT:`Slack Evennia channel`_ - This is a
-      fan-driven Slack channel with a bridge to the official Evennina
-      IRC channel.] The bridge is currently non-functional it seems.
-      :name: slack-evennia-channel---this-is-a-fan-driven-slack-channel-with-a-bridge-to-the-official-evennina-irc-channel.-the-bridge-is-currently-non-functional-it-seems.
 
+--------------
+
+-  `Unreal Engine Evennia plugin`_ - an in-progress Unreal plugin for
+   integrating Evennia with Epic Games’ Unreal Engine.
+-  `The dark net/March Hare MUD`_ from the 2019 `DEF CON 27`_ hacker
+   conference in Paris. This is an Evennia game dir with batchcode to
+   build the custom *Hackers* style cyberspace zone with puzzles and
+   challenges `used during the conference`_.
 -  `Arx sources`_ - Open-source code release of the very popular `Arx`_
    Evennia game. `Here are instructions for installing`_
 -  `Evennia-wiki`_ - An Evennia-specific Wiki for your website.
@@ -193,7 +197,10 @@ Credits
 .. _Evennia subreddit: http://www.reddit.com/r/Evennia/
 .. _Evennia game index: http://games.evennia.com
 .. _Discord Evennia channel: https://discord.gg/NecFePw
-.. _Slack Evennia channel: https://communityinviter.com/apps/evennia/join
+.. _Unreal Engine Evennia plugin: https://www.unrealengine.com/marketplace/en-US/slug/evennia-plugin
+.. _The dark net/March Hare MUD: https://github.com/thedarknet/evennia
+.. _DEF CON 27: https://www.defcon.org/html/defcon-27/dc-27-index.html
+.. _used during the conference: https://dcdark.net/home#
 .. _Arx sources: https://github.com/Arx-Game/arxcode
 .. _Arx: http://play.arxmush.org/
 .. _Here are instructions for installing: Arxcode-installing-help.html

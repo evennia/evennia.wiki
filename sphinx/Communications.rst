@@ -36,12 +36,8 @@ Properties defined on ``Msg``
 -  ``receivers`` - a list of target `Accounts`_, `Objects`_ (usually
    *Characters*) or *Channels* to send the message to. The types of
    receivers can be mixed in any combination.
--  ``header`` - this has a max-length of 128 characters. This could be
-   used to store mime-type information for this type of message (such as
-   if it’s a mail or a page), but depending on your game it could also
-   instead be used for the subject line or other types of header info
-   you want to track. Being an indexed field it can be used for quick
-   look-ups in the database.
+-  ``header`` - this is a text field for storing a title or header for
+   the message.
 -  ``message`` - the actual text being sent.
 -  ``date_sent`` - when message was sent (auto-created).
 -  ``locks`` - a `lock definition`_.
@@ -146,7 +142,7 @@ Properties defined on ``Channel``
 -  ``desc`` - optional description of channel (seen in listings)
 -  ``keep_log`` (bool) - if the channel should store messages (default)
 -  ``locks`` - A `lock definition`_. Channels normally use the
-   access\_types ``send, admin`` and ``listen``.
+   access\_types ``send, control`` and ``listen``.
 
 .. _Account: Accounts.html
 .. _Objects: Objects.html

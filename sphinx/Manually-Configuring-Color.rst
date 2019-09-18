@@ -185,10 +185,11 @@ More colors
 -----------
 
 Apart from ANSI colors, Evennia also supports **Xterm256** colors (See
-`Colors`_). The ``msg()`` method supports the ``xterm256`` keyword for
-manually activating/deactiving xterm256. It should be easy to expand the
-above example to allow players to customize xterm256 regardless of if
-Evennia thinks their client supports it or not.
+`Colors <../TextTags#colored-text>`__). The ``msg()`` method supports
+the ``xterm256`` keyword for manually activating/deactiving xterm256. It
+should be easy to expand the above example to allow players to customize
+xterm256 regardless of if Evennia thinks their client supports it or
+not.
 
 To get a better understanding of how ``msg()`` works with keywords, you
 can try this as superuser:
@@ -198,6 +199,6 @@ can try this as superuser:
     @py self.msg("|123Dark blue with xterm256, bright blue with ANSI", xterm256=True)
     @py self.msg("|gThis should be uncolored", nomarkup=True)
 
-.. _Colors: ../TextTags#colored-text
+.. _Colors: https://github.com/evennia/evennia/wiki/TextTags#coloured-text
 .. _Typeclass: ../typeclasses
 .. _Attribute: ../Attributes

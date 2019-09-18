@@ -50,7 +50,7 @@ Linux TeamCity Setup
 
 | After meeting the preparation steps for your specific environment, log
   on to your teamcity interface
-| at http://\ :8111/.
+| at ``http://<your server>:8111/``.
 
 Create a new project named “Evennia” and in it construct a new template
 called continuous-integration.

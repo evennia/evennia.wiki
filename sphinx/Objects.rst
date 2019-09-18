@@ -239,7 +239,7 @@ The process of traversing an exit is as follows:
 
 .. _Typeclassed: Typeclasses.html
 .. _Scripts: Scripts.html
-.. _Spawner: Spawner
+.. _Spawner: https://github.com/evennia/evennia/wiki/Spawner-and-Prototypes
 .. _typeclassed: Typeclasses.html
 .. _Exits: Objects#Exits
 .. _Nick: Nicks.html

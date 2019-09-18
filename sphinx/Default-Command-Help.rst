@@ -7,7 +7,7 @@ Default Command Help
     lost. Report problems to the
     `issue tracker`_.*
 
-| The full set of default Evennia commands currently contains 90
+| The full set of default Evennia commands currently contains 92
   commands in 9 source
 | files. Our policy for adding default commands is outlined `here`_.
   More
@@ -34,6 +34,7 @@ A-Z
 -  `cemit`_ - send an admin message to a channel you control
 -  `channels`_ - list all channels available to you
 -  `charcreate`_ - create a new character
+-  `chardelete`_ - delete a character - this cannot be undone!
 -  `clock`_ - change channel locks of a channel you control
 -  `cmdsets`_ - list command sets defined on an object
 -  `color`_ - testing which colors your client support
@@ -100,6 +101,7 @@ A-Z
 -  `sethome`_ - set an object’s home location
 -  `shutdown`_ - stop the server completely
 -  `spawn`_ - spawn objects from prototype
+-  `style`_ - In-game style options
 -  `tag`_ - handles the tags of an object
 -  `tel`_ - teleport object to another location
 -  `time`_ - show server time statistics
@@ -158,6 +160,27 @@ charcreate (CmdCharCreate)
 -  **`locks`_:** *“cmd:pperm(Player)”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdCharCreate`` in
+   `account.py <https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py>`__.
+   Belongs to command set *‘DefaultAccount’* of class ``AccountCmdSet``
+   in `cmdset\_account.py`_.
+
+chardelete (CmdCharDelete)
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+::
+
+        delete a character - this cannot be undone!
+
+        Usage:
+            chardelete <charname>
+
+        Permanently deletes one of your characters.
+
+-  **key:** *chardelete*
+-  **aliases:**
+-  **`locks`_:** *“cmd:pperm(Player)”*
+-  **```help_category```_:** *“General”*
+-  **Source:** class ``CmdCharDelete`` in
    `account.py <https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py>`__.
    Belongs to command set *‘DefaultAccount’* of class ``AccountCmdSet``
    in `cmdset\_account.py`_.
@@ -229,7 +252,7 @@ look (CmdOOCLook)
         Look in the ooc state.
 
 -  **key:** *look*
--  **aliases:** *ls*, *l*
+-  **aliases:** *l*, *ls*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdOOCLook`` in
@@ -382,6 +405,29 @@ sessions (CmdSessions)
    Belongs to command set *‘DefaultSession’* of class ``SessionCmdSet``
    in `cmdset\_session.py`_.
 
+style (CmdStyle)
+^^^^^^^^^^^^^^^^
+
+::
+
+        In-game style options
+
+        Usage:
+          style
+          style <option> = <value>
+
+        Configure stylings for in-game display elements like table borders, help
+        entriest etc. Use without arguments to see all available options.
+
+-  **key:** *style*
+-  **aliases:**
+-  **`locks`_:** *“cmd:all()”*
+-  **```help_category```_:** *“General”*
+-  **Source:** class ``CmdStyle`` in
+   `account.py <https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py>`__.
+   Belongs to command set *‘DefaultAccount’* of class ``AccountCmdSet``
+   in `cmdset\_account.py`_.
+
 who (CmdWho)
 ^^^^^^^^^^^^
 
@@ -504,7 +550,7 @@ emit (CmdEmit)
         to accounts respectively.
 
 -  **key:** *emit*
--  **aliases:** *remit*, *pemit*
+-  **aliases:** *pemit*, *remit*
 -  **`locks`_:** *“cmd:perm(emit) or perm(Builder)”*
 -  **```help_category```_:** *“Admin”*
 -  **Source:** class ``CmdEmit`` in
@@ -1026,7 +1072,7 @@ find (CmdFind)
         one is given.
 
 -  **key:** *find*
--  **aliases:** *search*, *locate*
+-  **aliases:** *locate*, *search*
 -  **`locks`_:** *“cmd:perm(find) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdFind`` in
@@ -1523,7 +1569,7 @@ typeclass (CmdTypeclass)
         server settings.
 
 -  **key:** *typeclass*
--  **aliases:** *type*, *parent*, *update*, *swap*
+-  **aliases:** *parent*, *update*, *type*, *swap*
 -  **`locks`_:** *“cmd:perm(typeclass) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdTypeclass`` in
@@ -1600,7 +1646,7 @@ addcom (CmdAddCom)
         aliases to an already joined channel.
 
 -  **key:** *addcom*
--  **aliases:** *chanalias*, *aliaschan*
+-  **aliases:** *aliaschan*, *chanalias*
 -  **`locks`_:** *“cmd:not pperm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
 -  **Source:** class ``CmdAddCom`` in
@@ -1618,9 +1664,9 @@ allcom (CmdAllCom)
         Usage:
           allcom [on | off | who | destroy]
 
-        Allows the user to universally turn off or on all channels they are on,
-        as well as perform a 'who' for all channels they are on. Destroy deletes
-        all channels that you control.
+        Allows the user to universally turn off or on all channels they are on, as
+        well as perform a 'who' for all channels they are on. Destroy deletes all
+        channels that you control.
 
         Without argument, works like comlist.
 
@@ -1765,8 +1811,8 @@ channels (CmdChannels)
         Use addcom/delcom to join and leave channels
 
 -  **key:** *channels*
--  **aliases:** *all channels*, *comlist*, *chanlist*, *clist*,
-   *channellist*
+-  **aliases:** *chanlist*, *clist*, *channellist*, *comlist*, *all
+   channels*
 -  **`locks`_:** *“cmd: not pperm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
 -  **Source:** class ``CmdChannels`` in
@@ -1834,7 +1880,7 @@ delcom (CmdDelCom)
         for that channel.
 
 -  **key:** *delcom*
--  **aliases:** *delchanalias*, *delaliaschan*
+-  **aliases:** *delaliaschan*, *delchanalias*
 -  **`locks`_:** *“cmd:not perm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
 -  **Source:** class ``CmdDelCom`` in
@@ -2101,7 +2147,7 @@ look (CmdLook)
         Observes your location or objects in your vicinity.
 
 -  **key:** *look*
--  **aliases:** *ls*, *l*
+-  **aliases:** *l*, *ls*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdLook`` in
@@ -2182,7 +2228,7 @@ pose (CmdPose)
         automatically begin with your name.
 
 -  **key:** *pose*
--  **aliases:** *:*, *emote*
+-  **aliases:** *emote*, *:*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdPose`` in
@@ -2364,7 +2410,7 @@ objects (CmdObjects)
         given, <nr> defaults to 10.
 
 -  **key:** *objects*
--  **aliases:** *listobjects*, *listobjs*, *stats*, *db*
+-  **aliases:** *stats*, *db*, *listobjs*, *listobjects*
 -  **`locks`_:** *“cmd:perm(listobjects) or perm(Builder)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdObjects`` in
@@ -2380,8 +2426,10 @@ py (CmdPy)
         execute a snippet of python code
 
         Usage:
-          py <cmd>
+          py [cmd]
           py/edit
+          py/time <cmd>
+          py/clientraw <cmd>
 
         Switches:
           time - output an approximate execution time for <cmd>
@@ -2390,15 +2438,22 @@ py (CmdPy)
             lead to different output depending on prototocol (such as angular brackets
             being parsed as HTML in the webclient but not in telnet clients)
 
-        Separate multiple commands by ';' or open the editor using the
-        /edit switch.  A few variables are made available for convenience
-        in order to offer access to the system (you can import more at
-        execution time).
+        Without argument, open a Python console in-game. This is a full console,
+        accepting multi-line Python code for testing and debugging. Type `exit` to
+        return to the game. If Evennia is reloaded, thek console will be closed.
+
+        Enter a line of instruction after the 'py' command to execute it
+        immediately.  Separate multiple commands by ';' or open the code editor
+        using the /edit switch (all lines added in editor will be executed
+        immediately when closing or using the execute command in the editor).
+
+        A few variables are made available for convenience in order to offer access
+        to the system (you can import more at execution time).
 
         Available variables in py environment:
           self, me                   : caller
           here                       : caller.location
-          ev                         : the evennia API
+          evennia                    : the evennia API
           inherits_from(obj, parent) : check object inheritance
 
         You can explore The evennia API from inside the game by calling
@@ -2406,8 +2461,8 @@ py (CmdPy)
             py evennia.__doc__
             py evennia.managers.__doc__
 
-        |rNote: In the wrong hands this command is a severe security risk.
-        It should only be accessible by trusted server admins/superusers.|n
+        |rNote: In the wrong hands this command is a severe security risk.  It
+        should only be accessible by trusted server admins/superusers.|n
 
 -  **key:** *py*
 -  **aliases:** *!*
@@ -2497,7 +2552,7 @@ scripts (CmdScripts)
         Use script for managing commands on objects.
 
 -  **key:** *scripts*
--  **aliases:** *listscripts*, *globalscript*
+-  **aliases:** *globalscript*, *listscripts*
 -  **`locks`_:** *“cmd:perm(listscripts) or perm(Admin)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdScripts`` in
@@ -2647,7 +2702,7 @@ time (CmdTime)
         All it does is display the connect screen.
 
 -  **key:** \*\_\_unloggedin\_look\_command\*
--  **aliases:** *look*, *l*
+-  **aliases:** *l*, *look*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedLook`` in
@@ -2674,7 +2729,7 @@ connect (CmdUnconnectedConnect)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *connect*
--  **aliases:** *co*, *conn*, *con*
+-  **aliases:** *con*, *conn*, *co*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedConnect`` in
@@ -2698,7 +2753,7 @@ create (CmdUnconnectedCreate)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *create*
--  **aliases:** *cr*, *cre*
+-  **aliases:** *cre*, *cr*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedCreate`` in
@@ -2720,7 +2775,7 @@ help (CmdUnconnectedHelp)
         for simplicity. It shows a pane of info.
 
 -  **key:** *help*
--  **aliases:** *h*, *?*
+-  **aliases:** *?*, *h*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedHelp`` in
@@ -2772,6 +2827,7 @@ quit (CmdUnconnectedQuit)
 .. _cemit: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cemit-cmdcemit
 .. _channels: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-channels-cmdchannels
 .. _charcreate: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-charcreate-cmdcharcreate
+.. _chardelete: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-chardelete-cmdchardelete
 .. _clock: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-clock-cmdclock
 .. _cmdsets: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cmdsets-cmdlistcmdsets
 .. _color: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-color-cmdcolortest
@@ -2829,6 +2885,7 @@ quit (CmdUnconnectedQuit)
 .. _sethome: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-sethome-cmdsethome
 .. _shutdown: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-shutdown-cmdshutdown
 .. _spawn: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-spawn-cmdspawn
+.. _style: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-style-cmdstyle
 .. _tag: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tag-cmdtag
 .. _tel: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tel-cmdteleport
 .. _time: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-time-cmdtime

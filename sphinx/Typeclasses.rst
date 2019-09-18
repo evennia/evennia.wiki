@@ -411,7 +411,7 @@ solutions.
 .. _Objects: Objects.html
 .. _Scripts: Scripts.html
 .. _Channels: Communications#Channels
-.. _Django model: https://docs.djangoproject.com/en/1.7/topics/db/models/
+.. _Django model: https://docs.djangoproject.com/en/2.2/topics/db/models/
 .. _below: https://github.com/evennia/evennia/wiki/Typeclasses#about-typeclass-properties
 .. _Attributes: Attributes.html
 .. _Tags: Tags.html

@@ -524,7 +524,7 @@ are specified `Locks`_. The relevant lock types are
 .. _Channels: Communications.html
 .. _Object: Objects.html
 .. _lockstring: Locks.html
-.. _this section: Attributes#Locking_and_checking_Attributes
+.. _this section: https://github.com/evennia/evennia/wiki/Attributes#locking-and-checking-attributes
 .. _Nicks: Nicks.html
 .. _Attribute Handler: Attributes#The_Attribute_Handler
 .. _Script: Scripts.html

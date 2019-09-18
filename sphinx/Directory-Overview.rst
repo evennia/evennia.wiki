@@ -105,7 +105,7 @@ source tree.
 .. _i18n: Internationalization.html
 .. _``locks/``: Locks.html
 .. _``objects/``: Objects.html
-.. _``prototypes/``: Spawner
+.. _``prototypes/``: https://github.com/evennia/evennia/wiki/Spawner-and-Prototypes
 .. _``accounts/``: Accounts.html
 .. _``scripts/``: Scripts.html
 .. _``server/``: Portal-and-Server

@@ -41,8 +41,8 @@ You won’t see any return in Evennia though, instead you will just see:
 
 ::
 
-    >>> print('Hello world!)'
-    Done (use self.msg() if you want to catch output)
+    >>> print("Hello world!")
+    None
 
 To understand what is going on: some extra info: The ``print(...)``
 *function* is the basic, in-built way to output text in Python. The

@@ -2,7 +2,7 @@ How to connect Evennia to Twitter
 =================================
 
 `Twitter`_ is an online social networking service that enables users to
-send and read short 140-character messages called “tweets”. Following is
+send and read short 280-character messages called “tweets”. Following is
 a short tutorial explaining how to enable users to send tweets from
 inside Evennia.
 
@@ -65,7 +65,7 @@ This is how it can look:
           tweet <message>
 
         This will send a Twitter tweet to a pre-configured Twitter account.
-        A tweet has a maximum length of 140 characters. 
+        A tweet has a maximum length of 280 characters. 
         """
 
         key = "tweet"
@@ -83,8 +83,8 @@ This is how it can look:
                 return
      
             tlen = len(tweet)
-            if tlen > 140:
-                caller.msg("Your tweet was %i chars long (max 140)." % tlen)
+            if tlen > 280:
+                caller.msg("Your tweet was %i chars long (max 280)." % tlen)
                 return
 
             # post the tweet        

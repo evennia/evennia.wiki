@@ -197,9 +197,9 @@ Where to from here?
 
 From here you can continue browsing the `online documentation`_ to find
 more info about Evennia. Or you can jump into the `Tutorials`_ and get
-your hands dirty with code right away. If you want more reading there is
-also a longer article about Evennia in Volume 5, Issue 1 of the
-`Imaginary Realities`_ e-magazine.
+your hands dirty with code right away. You can also read the developer’s
+`dev blog`_ for many tidbits and snippets about Evennia’s development
+and structure.
 
 Some more hints:
 
@@ -236,7 +236,7 @@ Some more hints:
 .. _online manual: https://github.com/evennia/evennia/wiki
 .. _tutorial: http://docs.python.org/tutorial/
 .. _link page: https://github.com/evennia/evennia/wiki/Links#wiki-litterature
-.. _modules: http://docs.python.org/2/tutorial/modules.html
+.. _modules: http://docs.python.org/3.7/tutorial/modules.html
 .. _variables: http://www.tutorialspoint.com/python/python_variable_types.htm
 .. _conditional statements: http://docs.python.org/tutorial/controlflow.html#if-statements
 .. _loops: http://docs.python.org/tutorial/controlflow.html#for-statements
@@ -250,7 +250,7 @@ Some more hints:
 .. _Scripts: Scripts.html
 .. _online documentation: Home.html
 .. _Tutorials: Tutorials.html
-.. _Imaginary Realities: http://journal.imaginary-realities.com/volume-05/issue-01
+.. _dev blog: https://evennia.blogspot.com/
 .. _mailing list/forum: https://groups.google.com/forum/#!forum/evennia
 .. _Developer chat: http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb
 .. _Game Planning: https://github.com/evennia/evennia/wiki/Game%20Planning

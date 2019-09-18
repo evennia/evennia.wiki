@@ -7,7 +7,7 @@ will be lost.*
 A-Z
 ---
 
-There are 139 entries in the wiki.
+There are 141 entries in the wiki.
 
 -  `A voice operated elevator using events`_ -
    Adding-an-elevator-using-the-in-game-Python-system
@@ -23,6 +23,7 @@ There are 139 entries in the wiki.
 -  `Administrative docs`_ - Administration-section-index.
 -  `Apache config`_ -
    Optional-info-for-using-Apache-as-a-webserver-instead-of-Evennia’s-own.
+-  `Api refactoring`_ - A page about Api refactoring.
 -  `Arxcode installing help`_ - A page about Arxcode installing help.
 -  `Async process`_ -
    Using-asynchronous-techniques-to-avoid-blocking-the-server-(advanced).
@@ -83,11 +84,11 @@ There are 139 entries in the wiki.
 -  `Dialogues in events`_ -
    Adding-dialogues-using-the-in-game-Python-system
 -  `Directory overview`_ - Shows-where-everything-is-in-the-codebase.
+-  `Docs refactoring`_ - A page about Docs refactoring.
 -  `Dynamic in game map`_ -
    Tutorial-for-making-a-dynamically-updating-map
 -  `Eveditor`_ - Describes-the-use-of-the-Line-editor
 -  `Evennia api`_ - The-top-level-evennia-API-module.
--  `Evennia devel`_ - Changelog-of-Evennia-development-over-the-years.
 -  `Evennia for diku users`_ -
    Introduction-of-Evennia-for-users-of-the-Diku-codebase
 -  `Evennia for mush users`_ -
@@ -176,6 +177,7 @@ There are 139 entries in the wiki.
    Some-things-to-remember-when-dealing-with-the-settings.py-file.
 -  `Sessions`_ - Summarizes-the-use-of-Sessions.
 -  `Setting up pycharm`_ - A page about Setting up pycharm.
+-  `Signals`_ - Signals-fired-at-particular-times
 -  `Soft code`_ -
    Details-Evennia’s-position-on-using-Softcode-along-with-some-history.
 -  `Spawner and prototypes`_ -
@@ -238,6 +240,7 @@ There are 139 entries in the wiki.
 .. _Adding object typeclass tutorial: Adding-Object-Typeclass-Tutorial.html
 .. _Administrative docs: Administrative-Docs.html
 .. _Apache config: Apache-Config.html
+.. _Api refactoring: API-refactoring.html
 .. _Arxcode installing help: Arxcode-installing-help.html
 .. _Async process: Async-Process.html
 .. _Attributes: Attributes.html
@@ -276,10 +279,10 @@ There are 139 entries in the wiki.
 .. _Developer central: Developer-Central.html
 .. _Dialogues in events: Dialogues-in-events.html
 .. _Directory overview: Directory-Overview.html
+.. _Docs refactoring: Docs-refactoring.html
 .. _Dynamic in game map: Dynamic-In-Game-Map.html
 .. _Eveditor: EvEditor.html
 .. _Evennia api: Evennia-API.html
-.. _Evennia devel: Evennia-Devel.html
 .. _Evennia for diku users: Evennia-for-Diku-Users.html
 .. _Evennia for mush users: Evennia-for-MUSH-Users.html
 .. _Evennia for roleplaying sessions: Evennia-for-roleplaying-sessions.html
@@ -336,6 +339,7 @@ There are 139 entries in the wiki.
 .. _Server conf: Server-Conf.html
 .. _Sessions: Sessions.html
 .. _Setting up pycharm: Setting-up-PyCharm.html
+.. _Signals: Signals.html
 .. _Soft code: Soft-Code.html
 .. _Spawner and prototypes: Spawner-and-Prototypes.html
 .. _Start stop reload: Start-Stop-Reload.html

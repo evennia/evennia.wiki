@@ -723,19 +723,19 @@ special situations such as dealing with merge collisions.
 Sharing your Code Publicly
 --------------------------
 
-Up to this point your ``myfix`` branch only exists on your local
+Up to this point your ``myfixes`` branch only exists on your local
 computer. No one else can see it. If you want a copy of this branch to
 also appear in your online fork on GitHub, make sure to have checked out
-your “myfix” branch and then run the following:
+your “myfixes” branch and then run the following:
 
 ::
 
-    git push -u origin myfix
+    git push -u origin myfixes
 
-This will create a new *remote branch* named “myfix” in your online
+This will create a new *remote branch* named “myfixes” in your online
 repository (which is refered to as “origin” by default); the ``-u`` flag
 makes sure to set this to the default push location. Henceforth you can
-just use ``git push`` from your myfix branch to push your changes
+just use ``git push`` from your myfixes branch to push your changes
 online. This is a great way to keep your source backed-up and
 accessible. Remember though that by default your repository will be
 public so everyone will be able to browse and download your code (same
@@ -780,7 +780,7 @@ First update the Evennia master branch to the latest Evennia version:
 ::
 
     git checkout master
-    git pull upstream
+    git pull upstream master
 
 Next, create a new branch to hold your contribution. Let’s call it the
 “fixing\_strange\_bug” branch:
@@ -847,9 +847,9 @@ available in the “clean” Evennia repository). Do
 
     git branch -D fixing_strange_bug
 
-to delete your work branch. Update your master branch (’checkout
-master\ ``and then``\ git pull\`) and you should get your fix back, now
-as a part of official Evennia!
+to delete your work branch. Update your master branch
+(``checkout master`` and then ``git pull``) and you should get your fix
+back, now as a part of official Evennia!
 
 GIT tips and tricks
 -------------------
@@ -863,6 +863,10 @@ some useful commands to run:
     # git st 
     # - view brief status info
     git config --global alias.st 'status -s'
+
+Above, you only need to ever enter the ``git config ...`` command once -
+you have then added the new alias. Afterwards, just do ``git st`` to get
+status info. All the examples below follow the same template.
 
 ::
 
@@ -918,7 +922,7 @@ some useful commands to run:
     # - search (grep) codebase for a search criterion
     git config --global alias.grep 'grep -Ii'
 
-| To get a further feel for GIT there is also `a good youtube talk about
+| To get a further feel for GIT there is also `a good YouTube talk about
   it`_ - it’s a bit long but it will help you understand the underlying
   ideas behind GIT
 | (which in turn makes it a lot more intuitive to use).
@@ -941,7 +945,7 @@ some useful commands to run:
 .. _Issue Tracker: https://github.com/evennia/evennia/issues
 .. _forked Evennia: #forking-evennia
 .. _git rebase: https://www.git-scm.com/book/en/v2/Git-Branching-Rebasing
-.. _a good youtube talk about it: https://www.youtube.com/watch?v=1ffBJ4sVUb4#t=1m58s
+.. _a good YouTube talk about it: https://www.youtube.com/watch?v=1ffBJ4sVUb4#t=1m58s
 
 .. |image0| image:: https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png
 .. |image1| image:: https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png

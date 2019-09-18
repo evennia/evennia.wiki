@@ -18,19 +18,19 @@ Let’s take an example: An object has a lock on itself that restricts how
 people may “delete” that object. Apart from knowing that it restricts
 deletion, the lock also knows that only players with the specific ID of,
 say, ``34`` are allowed to delete it. So whenever a player tries to run
-``@delete`` on the object, the ``@delete`` command makes sure to check
-if this player is really allowed to do so. It calls the lock, which in
-turn checks if the player’s id is ``34``. Only then will it allow
-``@delete`` to go on with its job.
+``delete`` on the object, the ``delete`` command makes sure to check if
+this player is really allowed to do so. It calls the lock, which in turn
+checks if the player’s id is ``34``. Only then will it allow ``delete``
+to go on with its job.
 
 Setting and checking a lock
 ---------------------------
 
-The in-game command for setting locks on objects is ``@lock``:
+The in-game command for setting locks on objects is ``lock``:
 
 ::
 
-     > @lock obj = <lockstring>
+     > lock obj = <lockstring>
 
 The ``<lockstring>`` is a string of a certain form that defines the
 behaviour of the lock. We will go into more detail on how
@@ -49,7 +49,7 @@ underlying implementation all objects also have a convenience function
 called ``access``. This should preferably be used. In the example below,
 ``accessing_obj`` is the object requesting the ‘delete’ access whereas
 ``obj`` is the object that might get deleted. This is how it would look
-(and does look) from inside the ``@delete`` command:
+(and does look) from inside the ``delete`` command:
 
 .. code:: python
 
@@ -109,8 +109,8 @@ case-sensitive.
 
 If you want to make sure the lock is used however, you should pick
 ``access_type`` names that you (or the default command set) actually
-checks for, as in the example of ``@delete`` above that uses the
-‘delete’ ``access_type``.
+checks for, as in the example of ``delete`` above that uses the ‘delete’
+``access_type``.
 
 Below are the access\_types checked by the default commandset.
 
@@ -162,6 +162,37 @@ So to take an example, whenever an exit is to be traversed, a lock of
 the type *traverse* will be checked. Defining a suitable lock type for
 an exit object would thus involve a lockstring
 ``traverse: <lock functions>``.
+
+Custom access\_types
+~~~~~~~~~~~~~~~~~~~~
+
+As stated above, the ``access_type`` part of the lock is simply the
+‘name’ or ‘type’ of the lock. The text is an arbitrary string that must
+be unique for an object. If adding a lock with the same ``access_type``
+as one that already exists on the object, the new one override the old
+one.
+
+For example, if you wanted to create a bulletin board system and wanted
+to restrict who can either read a board or post to a board. You could
+then define locks such as:
+
+.. code:: python
+
+         obj.locks.add("read:perm(Player);post:perm(Admin)")
+
+This will create a ‘read’ access type for Characters having the
+``Player`` permission or above and a ‘post’ access type for those with
+``Admin`` permissions or above (see below how the ``perm()`` lock
+function works). When it comes time to test these permissions, simply
+check like this (in this example, the ``obj`` may be a board on the
+bulletin board system and ``accessing_obj`` is the player trying to read
+the board):
+
+.. code:: python
+
+         if not obj.access(accessing_obj, 'read'):
+             accessing_obj.msg("Sorry, you may not read that.")
+             return 
 
 Lock functions
 ~~~~~~~~~~~~~~
@@ -277,17 +308,22 @@ unless you want to change how basic stuff like rooms and exits store
 their internal variables). This is called once, before
 ``at_object_creation``, so just put them in the latter method on your
 child object to change the default. Also creation commands like
-``@create`` changes the locks of objects you create - for example it
-sets the ``control`` lock\_type so as to allow you, its creator, to
-control and delete the object.
+``create`` changes the locks of objects you create - for example it sets
+the ``control`` lock\_type so as to allow you, its creator, to control
+and delete the object.
 
 Permissions
 ===========
 
+    This section covers the underlying code use of permissions. If you
+    just want to learn how to practically assign permissions in-game,
+    refer to the `Building Permissions`_ page, which details how you use
+    the ``perm`` command.
+
 A *permission* is simply a list of text strings stored in the handler
 ``permissions`` on ``Objects`` and ``Accounts``. Permissions can be used
 as a convenient way to structure access levels and hierarchies. It is
-set by the ``@perm`` command. Permissions are especially handled by the
+set by the ``perm`` command. Permissions are especially handled by the
 ``perm()`` and ``pperm()`` lock functions listed above.
 
 Let’s say we have a ``red_key`` object. We also have red chests that we
@@ -295,14 +331,14 @@ want to unlock with this key.
 
 ::
 
-    @perm red_key = unlocks_red_chests
+    perm red_key = unlocks_red_chests
 
 This gives the ``red_key`` object the permission “unlocks\_red\_chests”.
 Next we lock our red chests:
 
 ::
 
-    @lock red chest = unlock:perm(unlocks_red_chests)
+    lock red chest = unlock:perm(unlocks_red_chests)
 
 What this lock will expect is to the fed the actual key object. The
 ``perm()`` lock function will check the permissions set on the key and
@@ -360,12 +396,12 @@ permission looked for is not in the hierarchy, an exact match is
 required, first on the Account and if not found there (or if no Account
 is connected), then on the Object itself.
 
-Here is how you use ``@perm`` to give an account more permissions:
+Here is how you use ``perm`` to give an account more permissions:
 
 ::
 
-     @perm/account Tommy = Builders
-     @perm/account/del Tommy = Builders # remove it again
+     perm/account Tommy = Builders
+     perm/account/del Tommy = Builders # remove it again
 
 Note the use of the ``/account`` switch. It means you assign the
 permission to the `Accounts <Account>`__ Tommy instead of any
@@ -414,15 +450,15 @@ locks get tested correctly.
 Quelling
 --------
 
-The ``@quell`` command can be used to enforce the ``perm()`` lockfunc to
+The ``quell`` command can be used to enforce the ``perm()`` lockfunc to
 ignore permissions on the Account and instead use the permissions on the
 Character only. This can be used e.g. by staff to test out things with a
-lower permission level. Return to the normal operation with
-``@unquell``. Note that quelling will use the smallest of any
-hierarchical permission on the Account or Character, so one cannot
-escalate one’s Account permission by quelling to a high-permission
-Character. Also the superuser can quell their powers this way, making
-them affectable by locks.
+lower permission level. Return to the normal operation with ``unquell``.
+Note that quelling will use the smallest of any hierarchical permission
+on the Account or Character, so one cannot escalate one’s Account
+permission by quelling to a high-permission Character. Also the
+superuser can quell their powers this way, making them affectable by
+locks.
 
 More Lock definition examples
 -----------------------------
@@ -472,9 +508,9 @@ this particular command henceforth.
         lockstring = "control:id(%s);examine:perm(Builders);delete:id(%s) or perm(Admin);get:all()" % (dbref, dbref)
         new_obj.locks.add(lockstring)
 
-This is how the ``@create`` command sets up new objects. In sequence,
+This is how the ``create`` command sets up new objects. In sequence,
 this permission string sets the owner of this object be the creator (the
-one running ``@create``). Builders may examine the object whereas only
+one running ``create``). Builders may examine the object whereas only
 Admins and the creator may delete it. Everyone can pick it up.
 
 A complete example of setting locks on an object
@@ -485,8 +521,8 @@ other is an `Object`_ called ``box``.
 
 ::
 
-     > @create/drop box
-     > @desc box = "This is a very big and heavy box."
+     > create/drop box
+     > desc box = "This is a very big and heavy box."
 
 We want to limit which objects can pick up this heavy box. Let’s say
 that to do that we require the would-be lifter to to have an attribute
@@ -495,7 +531,7 @@ ourselves to begin with.
 
 ::
 
-     > @set self/strength = 45
+     > set self/strength = 45
 
 Ok, so for testing we made ourselves strong, but not strong enough. Now
 we need to look at what happens when someone tries to pick up the the
@@ -519,7 +555,7 @@ Sounds good! Let’s start by setting that on the box:
 
 ::
 
-     > @set box/get_err_msg = You are not strong enough to lift this box.
+     > set box/get_err_msg = You are not strong enough to lift this box.
 
 Next we need to craft a Lock of type *get* on our box. We want it to
 only be passed if the accessing object has the attribute *strength* of
@@ -533,7 +569,7 @@ We put this on the box now:
 
 ::
 
-     @lock box = get:attr_gt(strength, 50)
+     lock box = get:attr_gt(strength, 50)
 
 Try to ``get`` the object and you should get the message that we are not
 strong enough. Increase your strength above 50 however and you’ll pick
@@ -595,6 +631,7 @@ described above.
 .. _below: Locks#permissions
 .. _Attribute: Attributes.html
 .. _Typeclasses: Typeclasses.html
+.. _Building Permissions: Building-Permissions.html
 .. _Object: Objects.html
 .. _Character: Objects.html
 .. _quelling: Locks#Quelling

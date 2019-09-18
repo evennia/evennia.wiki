@@ -124,18 +124,23 @@ on as usual. The echo will come back to you in its own time.
 About utils.delay()
 ~~~~~~~~~~~~~~~~~~~
 
-``utils.delay(delay, callback, persistent=False, *args, **kwargs)`` is a
-useful function. It will wait ``delay`` seconds, then call a function
-you give it as ``callback(*args, **kwargs)``.
+``utils.delay(timedelay, callback, persistent=False, *args, **kwargs)``
+is a useful function. It will wait ``timedelay`` seconds, then call the
+``callback`` function, optionally passing to it the arguments provided
+to utils.delay by way of \*args and/or \*\*kwargs\`.
 
-    If you are not familiar with the syntax\ ``*args`` and ``**kwargs``,
+    | Note: The callback argument should be provided with a python path
+      to the desired function, for instance ``my_object.my_function``
+      instead of ``my_object.my_function()``. Otherwise my\_function
+      would get called and run immediately upon attempting to pass it to
+      the delay function.
+    | If you want to provide arguments for utils.delay to use, when
+      calling your callback function, you have to do it separatly, for
+      instance using the utils.delay \*args and/or \*\*kwargs, as
+      mentioned above.
+
+    If you are not familiar with the syntax ``*args`` and ``**kwargs``,
     `see the Python documentation here`_.
-
-    Note that ``callback`` should *not* be called when you assign it.
-    That is, if you send ``callback(arg)`` to ``utils.delay`` it would
-    be called *immediately* rather than after the delay. You must send
-    the function without calling it, passing the arguments and keyword
-    arguments separately.
 
 Looking at it you might think that ``utils.delay(10, callback)`` in the
 code above is just an alternative to some more familiar thing like

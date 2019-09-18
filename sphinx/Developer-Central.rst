@@ -63,6 +63,7 @@ Typeclasses and related concepts
 -  `Communications`_
 -  `Channels`_
 -  `Scripts`_
+-  `Global Scripts`_
 -  `TickerHandler`_
 -  `utils.delay`_
 -  `MonitorHandler`_
@@ -77,6 +78,7 @@ Other systems
 -  `Locks`_
 -  `Permissions`_
 -  `Help System`_
+-  `Signals`_
 -  `Web`_
 -  `Web tutorials`_
 -  `General coding utilities`_
@@ -87,13 +89,17 @@ Other systems
 -  `Text Line Editor`_ (EvEditor)
 -  `Text Tables`_ (EvTable)
 -  `Text Form generation`_ (EvForm)
--  `Spawner`_ (and prototypes)
+-  `Spawner and Prototypes`_
 -  `Inlinefuncs`_
 -  `Asynchronous execution`_
 
 Developer brainstorms and whitepages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+-  `API refactoring`_, discussing what parts of the Evennia API needs a
+   refactoring/cleanup/simplification
+-  `Docs refactoring`_, discussing how to reorganize and structure this
+   wiki/docs better going forward
 -  `Webclient brainstorm`_, some ideas for a future webclient gui
 -  `Roadmap`_, a tentative list of future major features
 -  `Change log`_ of big Evennia updates over time
@@ -137,6 +143,7 @@ Developer brainstorms and whitepages
 .. _Communications: Communications.html
 .. _Channels: Communications#channels
 .. _Scripts: Scripts.html
+.. _Global Scripts: Scripts#Global-Scripts
 .. _TickerHandler: TickerHandler.html
 .. _utils.delay: https://github.com/evennia/evennia/wiki/Coding-Utils#utilsdelay
 .. _MonitorHandler: MonitorHandler.html
@@ -147,6 +154,7 @@ Developer brainstorms and whitepages
 .. _Locks: Locks.html
 .. _Permissions: Locks#permissions
 .. _Help System: Help-System.html
+.. _Signals: Signals.html
 .. _Web: Web-features
 .. _Web tutorials: Web-tutorial
 .. _General coding utilities: Coding-Utils.html
@@ -157,9 +165,11 @@ Developer brainstorms and whitepages
 .. _Text Line Editor: EvEditor.html
 .. _Text Tables: https://github.com/evennia/evennia/wiki/evennia.utils.evtable
 .. _Text Form generation: https://github.com/evennia/evennia/wiki/evennia.utils.evform
-.. _Spawner: Spawner-and-Prototypes.html
+.. _Spawner and Prototypes: https://github.com/evennia/evennia/wiki/Spawner-and-Prototypes
 .. _Inlinefuncs: TextTags#inline-functions
 .. _Asynchronous execution: Async-Process.html
+.. _API refactoring: API-refactoring.html
+.. _Docs refactoring: Docs-refactoring.html
 .. _Webclient brainstorm: Webclient-brainstorm.html
 .. _Roadmap: Roadmap.html
-.. _Change log: Evennia-Devel.html
+.. _Change log: https://github.com/evennia/evennia/blob/master/CHANGELOG.md

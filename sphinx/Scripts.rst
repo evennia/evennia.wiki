@@ -1,93 +1,149 @@
 Scripts
 =======
 
-*Scripts* are the out-of-character siblings to the in-character
-`Objects`_. The name “Script” might suggest that they can only be used
-to script the game but this is only part of their usefulness (in the end
-we had to pick a single name for them). Scripts are persistent in the
-database just like Objects and you can attach Attributes to them.
+| *Scripts* are the out-of-character siblings to the in-character
+| `Objects`_. Scripts are so flexible that the “Script” is a bit
+  limiting
+
+-  we had to pick something to name them after all. Other possible names
+   (depending on what you’d use them for) would be ``OOBObjects``,
+   ``StorageContainers`` or ``TimerObjects``.
 
 Scripts can be used for many different things in Evennia:
 
 -  They can attach to Objects to influence them in various ways - or
-   exist independently of any one in-game entity.
+   exist
+   independently of any one in-game entity (so-called *Global Scripts*).
 -  They can work as timers and tickers - anything that may change with
-   Time. But they can also have no time dependence at all.
--  They can describe State changes.
+   Time. But
+   they can also have no time dependence at all. Note though that if all
+   you want
+   is just to have an object method called repeatedly, you should
+   consider using
+   the `TickerHandler`_ which is more limited but is specialized on
+   just this task.
+-  They can describe State changes. A Script is an excellent platform
+   for
+   hosting a persistent, but unique system handler. For example, a
+   Script could be
+   used as the base to track the state of a turn-based combat system.
+   Since
+   Scripts can also operate on a timer they can also update themselves
+   regularly
+   to perform various actions.
 -  They can act as data stores for storing game data persistently in the
-   database.
+   database
+   (thanks to its ability to have `Attributes`_).
 -  They can be used as OOC stores for sharing data between groups of
-   objects.
+   objects, for
+   example for tracking the turns in a turn-based combat system or
+   barter exchange.
 
-A Script is an excellent platform for hosting a persistent, but unique
-system handler. For example, a Script could be used as the base to track
-the state of a turn-based combat system. Since Scripts can also operate
-on a timer they can also update themselves regularly to perform various
-actions.
-
-A Script is very powerful and together with its ability to hold
-Attributes you can use it for data storage in various ways. However, if
-all you want is just to have an object method called repeatedly, you
-should consider using the `TickerHandler`_ which is more limited but is
-specialized on just this task.
-
-How to create and test your own Script types
---------------------------------------------
-
-In-game you can try out scripts using the ``@script`` command. Try the
-following to apply the script to your character.
-
-::
-
-    > @script self = bodyfunctions.BodyFunctions
-
-Or, if you want to inflict your flatulence script on another person,
-place or thing, try something like the following:
-
-::
-
-    > @py self.location.search('matt').scripts.add('bodyfunctions.BodyFunctions')
-
-This should cause some random messages to appear at random intervals.
-You can find this example in
-``evennia/contrib/tutorial_examples/bodyfunctions.py``.
-
-::
-
-    > @script/stop self = bodyfunctions.BodyFunctions 
-
-This will kill the script again. You can use the ``@scripts`` command to
-list all active scripts in the game, if any (there are none by default).
-
-If you add scripts to `Objects`_ the script can then manipulate the
-object as desired. The script is added to the object’s *script handler*,
-called simply ``scripts``. The handler takes care of all initialization
-and startup of the script for you.
+| Scripts are `Typeclassed`_ entities and are manipulated in a similar
+| way to how it works for other such Evennia entities:
 
 .. code:: python
 
-         # add script to myobj's scripthandler
-         myobj.scripts.add("myscripts.CoolScript")
-         # alternative way
-         from evennia import create_script
-         create_script("myscripts.CoolScript", obj=myobj)
+    # create a new script 
+    new_script = evennia.create_script(key="myscript", typeclass=...)  
 
-A script does not have to be connected to an in-game object. If not it
-is called a *Global script*. You can create global scripts by simply not
-supplying an object to store it on:
+    # search (this is always a list, also if there is only one match)
+    list_of_myscript = evennia.search_script("myscript")
+
+Defining new Scripts
+--------------------
+
+| A Script is defined as a class and is created in the same way as other
+| `typeclassed`_ entities. The class has several properties
+| to control the timer-component of the scripts. These are all optional
+| and leaving them out will just create a Script with no timer
+  components.
+
+| This you can do for example in the module
+| ``evennia/typeclasses/scripts.py``. Below is an example Script
+| Typeclass.
 
 .. code:: python
 
-         # adding a global script
-         from evennia import create_script
-         create_script("typeclasses.globals.MyGlobalEconomy", 
-                        key="economy", persistent=True, obj=None)
+        # for example in mygame/typeclasses/scripts.py  
+        # Script class is defined at the top of this module
 
-You can create a global script manually using ``@py`` or by putting the
-above for example in ``mygame/server/conf/at_initial_startup.py``, which
-means the script will be created only once, when the server is started
-for the very first time (there are other files in the
-``mygame/server/conf/`` folder that triggers at other times).
+        import random
+
+        class Weather(Script): 
+            """
+            A timer script that displays weather info. Meant to 
+            be attached to a room. 
+              
+            """
+            def at_script_creation(self):
+                self.key = "weather_script"
+                self.desc = "Gives random weather messages."
+                self.interval = 60 * 5  # every 5 minutes
+                self.persistent = True  # will survive reload
+
+            def at_repeat(self):
+                "called every self.interval seconds."        
+                rand = random.random()
+                if rand < 0.5:
+                    weather = "A faint breeze is felt."
+                elif rand < 0.7:
+                    weather = "Clouds sweep across the sky." 
+                else:
+                    weather = "There is a light drizzle of rain."
+                # send this message to everyone inside the object this
+                # script is attached to (likely a room)
+                self.obj.msg_contents(weather)
+
+| If we put this script on a room, it will randomly report some weather
+| to everyone in the room every 5 minutes.
+
+| To activate it, just add it to the script handler (``scripts``) on an
+| `Room`_. That object becomes ``self.obj`` in the example above. Here
+  we
+| put it on a room called ``myroom``:
+
+::
+
+        myroom.scripts.add(scripts.Weather)
+
+    | Note that ``typeclasses`` in your game dir is added to the setting
+      ``TYPECLASS_PATHS``.
+    | Therefore we don’t need to give the full path
+      (``typeclasses.scripts.Weather``
+    | but only ``scripts.Weather`` above.
+
+You can also create scripts using the ``evennia.create_script``
+function:
+
+.. code:: python
+
+        from evennia import create_script
+        create_script('typeclasses.weather.Weather', obj=myroom)
+
+| Note that if you were to give a keyword argument to ``create_script``,
+  that would
+| override the default value in your Typeclass. So for example, here is
+  an instance
+| of the weather script that runs every 10 minutes instead (and also not
+  survive
+| a server reload):
+
+.. code:: python
+
+        create_script('typeclasses.weather.Weather', obj=myroom, 
+                       persistent=False, interval=10*60)
+
+From in-game you can use the ``@script`` command to launch the Script on
+things:
+
+::
+
+         @script here = weather.Weather 
+
+| You can conveniently view and kill running Scripts by using the
+  ``@scripts``
+| command in-game.
 
 Properties and functions defined on Scripts
 -------------------------------------------
@@ -103,7 +159,7 @@ arguments to ``evennia.create_script``.
 -  ``interval`` - how often the script should run. If ``interval == 0``
    (default), this script has no timing component, will not repeat and
    will exist forever. This is useful for Scripts used for storage or
-   acting as bases for various non-time depedentent game systems.
+   acting as bases for various non-time dependent game systems.
 -  ``start_delay`` - (bool), if we should wait ``interval`` seconds
    before firing for the first time or not.
 -  ``repeats`` - How many times we should repeat, assuming
@@ -172,7 +228,7 @@ possible to also invoke manually)
 -  ``unpause()`` - resumes a previously paused script. The
    ``at_start()`` hook *will* be called to allow it to reclaim its
    internal state. Timers etc are restored to what they were before
-   pause. The server automatically un-pauses all paused scripts after a
+   pause. The server automatically unpauses all paused scripts after a
    server reload.
 -  ``force_repeat()`` - this will forcibly step the script, regardless
    of when it would otherwise have fired. The timer will reset and the
@@ -192,95 +248,127 @@ possible to also invoke manually)
    as the Script starts up with your (possibly changed) settings. Any
    keyword left at ``None`` means to not change the original setting.
 
-Defining new Scripts
---------------------
+Global Scripts
+--------------
 
-There are two ways to create a new Script type:
-
-#. Creating a Script instance using ``evennia.create_script()``. This
-   function takes all the important script parameters (``interval``,
-   ``locks``, ``start_delay`` etc) as keyword arguments. It will return
-   a newly instanced (and started) script object. If you set the keyword
-   ``persistent=True``, the returned Script will survive a server
-   reset/reboot too.
-#. Define a new Script `Typeclass`_. This you can do for example in the
-   module ``evennia/typeclasses/scripts.py``. Below is an example Script
-   Typeclass.
+| A script does not have to be connected to an in-game object. If not it
+  is
+| called a *Global script*. You can create global scripts by simply not
+  supplying an object to store it on:
 
 .. code:: python
 
-        import random
-        from evennia import DefaultScript
+         # adding a global script
+         from evennia import create_script
+         create_script("typeclasses.globals.MyGlobalEconomy", 
+                        key="economy", persistent=True, obj=None)
 
-        class Weather(DefaultScript): 
-            """Displays weather info. Meant to be attached to a room."""
-            def at_script_creation(self):
-                self.key = "weather_script"
-                self.desc = "Gives random weather messages."
-                self.interval = 60 * 5 # every 5 minutes
-                self.persistent = True
+| Henceforth you can then get it back by searching for its key or other
+  identifier with
+| ``evennia.search_script``. In-game, the ``scripts`` command will show
+  all scripts.
 
-            def at_repeat(self):
-                "called every self.interval seconds."        
-                rand = random.random()
-                if rand < 0.5:
-                    weather = "A faint breeze is felt."
-                elif rand < 0.7:
-                    weather = "Clouds sweep across the sky." 
-                else:
-                    weather = "There is a light drizzle of rain."
-                # send this message to everyone inside the object this
-                # script is attached to (likely a room)
-                self.obj.msg_contents(weather)
-
-This is a simple weather script that we can put on an object. Every 5
-minutes it will tell everyone inside that object how the weather is.
-
-To activate it, just add it to the script handler (``scripts``) on an
-`Room`_. That object becomes ``self.obj`` in the example above. Here we
-put it on a room called ``myroom``:
-
-::
-
-        myroom.scripts.add(weather.Weather)
-
-Once you have the typeclass written you can feed your Typeclass to the
-``create_script`` function directly:
+| Evennia supplies a convenient “container” called ``GLOBAL_SCRIPTS``
+  that can offer an easy
+| way to access global scripts. If you know the name (key) of the script
+  you can get it like so:
 
 .. code:: python
 
-        from evennia import create_script
-        create_script('typeclasses.weather.Weather', obj=myroom)
+    from evennia import GLOBAL_SCRIPTS
 
-Note that if you were to give a keyword argument to ``create_script``,
-that would override the default value in your Typeclass. So for example:
+    my_script = GLOBAL_SCRIPTS.my_script
+    # needed if there are spaces in name or name determined on the fly
+    another_script = GLOBAL_SCRIPTS.get("another script")
+    # get all global scripts (this returns a Queryset)
+    all_scripts = GLOBAL_SCRIPTS.all()
+    # you can operate directly on the script
+    GLOBAL_SCRIPTS.weather.db.current_weather = "Cloudy"
+
+    | Note that global scripts appear as properties on
+      ``GLOBAL_SCRIPTS`` based on their ``key``.
+    | If you were to create two global scripts with the same ``key``
+      (even with different typeclasses),
+    | the ``GLOBAL_SCRIPTS`` container will only return one of them
+      (which one depends on order in
+    | the database). Best is to organize your scripts so that this does
+      not happen. Otherwise, use ``evennia.search_script`` to get
+      exactly the script you want.
+
+| There are two ways to make a script appear as a property on
+  ``GLOBAL_SCRIPTS``. The first is
+| to manually create a new global script with ``create_script`` as
+  mentioned above. Often you want this to happen automatically when the
+  server starts though. For this you can use the setting
+  ``GLOBAL_SCRIPTS``:
 
 .. code:: python
 
-        create_script('typeclasses.weather.Weather', obj=myroom, 
-                       persistent=False, interval=10*60)
+    GLOBAL_SCRIPTS = {
+        "my_script": {               
+            "typeclass": "scripts.Weather",
+            "repeats": -1,
+            "interval": 50,
+            "desc": "Weather script"
+            "persistent": True
+        },
+        "storagescript": {
+            "typeclass": "scripts.Storage",
+            "persistent": True
+        }
+    }
 
-This particular instance of the Weather Script would run with a 10
-minute interval. It would also not survive a server reset/reboot.
+Here the key (``myscript`` and ``storagescript`` above) is required, all
+other fields are optional. If ``typeclass`` is not given, a script of
+type ``settings.BASE_SCRIPT_TYPECLASS`` is assumed. The keys related to
+timing and intervals are only needed if the script is timed.
 
-From in-game you can use the ``@script`` command as usual to get to your
-Typeclass:
+| Evennia will use the information in ``settings.GLOBAL_SCRIPTS`` to
+  automatically create and start these
+| scripts when the server starts (unless they already exist, based on
+  their ``key``). You need to reload the server before the setting is
+  read and new scripts become available. You can then find the ``key``
+  you gave as properties on ``evennia.GLOBAL_SCRIPTS``
+| (such as ``evennia.GLOBAL_SCRIPTS.storagescript``).
 
-::
+    Note: Make sure that your Script typeclass does not have any
+    critical errors. If so, you’ll see errors in your log and your
+    Script will temporarily fall back to being a ``DefaultScript`` type.
 
-         @script here = weather.Weather 
+Moreover, a script defined this way is *guaranteed* to exist when you
+try to access it:
 
-You can conveniently view and kill running Scripts by using the
-``@scripts`` command in-game.
+.. code:: python
+
+    from evennia import GLOBAL_SCRIPTS
+    # first stop the script 
+    GLOBAL_SCRIPTS.storagescript.stop()
+    # running the `scripts` command now will show no storagescript
+    # but below now it's recreated again! 
+    storage = GLOBAL_SCRIPTS.storagescript
+
+| That is, if the script is deleted, next time you get it from
+  ``GLOBAL_SCRIPTS``, it will use the information
+| in settings to recreate it for you.
+
+    Note that if your goal with the Script is to store persistent data,
+    you should set it as ``persistent=True``, either in
+    ``settings.GLOBAL_SCRIPTS`` or in the Scripts typeclass. Otherwise
+    any data you wanted to store on it will be gone (since a new script
+    of the same name is restarted instead).
 
 Dealing with Errors
 -------------------
 
-Errors inside an executing script can sometimes be rather terse or point
-to parts of the execution mechanism that is hard to interpret. One way
-to make it easier to debug scripts is to import Evennia’s native logger
-and wrap your functions in a try/catch block. Evennia’s logger can show
-you where the traceback occurred in your script.
+| Errors inside an timed, executing script can sometimes be rather terse
+  or point to
+| parts of the execution mechanism that is hard to interpret. One way to
+  make it
+| easier to debug scripts is to import Evennia’s native logger and wrap
+  your
+| functions in a try/catch block. Evennia’s logger can show you where
+  the
+| traceback occurred in your script.
 
 .. code:: python
 
@@ -300,16 +388,55 @@ you where the traceback occurred in your script.
                 logger.log_trace()
         
 
-More on Scripts
----------------
+Example of a timed script
+-------------------------
+
+| In-game you can try out scripts using the ``@script`` command. In the
+| ``evennia/contrib/tutorial_examples/bodyfunctions.py`` is a little
+  example script
+| that makes you do little ‘sounds’ at random intervals. Try the
+  following to apply an
+| example time-based script to your character.
+
+::
+
+    > @script self = bodyfunctions.BodyFunctions
+
+    | Note: Since ``evennia/contrib/tutorial_examples`` is in the
+      default setting
+    | ``TYPECLASS_PATHS``, we only need to specify the final part of the
+      path,
+    | that is, ``bodyfunctions.BodyFunctions``.
+
+| If you want to inflict your flatulence script on another person, place
+  or
+| thing, try something like the following:
+
+::
+
+    > @py self.location.search('matt').scripts.add('bodyfunctions.BodyFunctions')
+
+Here’s how you stop it on yourself.
+
+::
+
+    > @script/stop self = bodyfunctions.BodyFunctions 
+
+| This will kill the script again. You can use the ``@scripts`` command
+  to list all
+| active scripts in the game, if any (there are none by default).
 
 For another example of a Script in use, check out the `Turn Based Combat
-System tutorial`_.
+System
+tutorial`_.
 
 .. _Objects: Objects.html
 .. _TickerHandler: TickerHandler.html
+.. _Attributes: Attributes.html
+.. _Typeclassed: Typeclasses.html
+.. _typeclassed: Typeclasses.html
+.. _Room: Objects.html
 .. _Typeclasses: Typeclasses.html
 .. _Object: Objects.html
-.. _Typeclass: Typeclasses.html
-.. _Room: Objects.html
-.. _Turn Based Combat System tutorial: https://github.com/evennia/evennia/wiki/Turn%20based%20Combat%20System
+.. _Turn Based Combat System
+tutorial: https://github.com/evennia/evennia/wiki/Turn%20based%20Combat%20System

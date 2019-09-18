@@ -38,11 +38,6 @@ General Development tutorials
 
 *General code practices for newbie game developers.*
 
--  `Python basic introduction`_ (part 1) - Python intro using Evennia.
--  `Python basic
-   introduction <https://github.com/evennia/evennia/wiki/Python-basic-tutorial-part-two>`__
-   (part 2) - More on objects, classes and finding where things are.
-
 To use Evennia, you will need basic understanding of Python `modules`_,
 `variables`_, `conditional statements`_, `loops`_, `functions`_, `lists,
 dictionaries, list comprehensions`_ and `string formatting`_. You should
@@ -62,14 +57,28 @@ Coding - First Step tutorials
 
 *Starting tutorials for you who are new to developing with Evennia.*
 
+<<<<<<< HEAD
+
 -  `Python basic introduction`_ - (linked here too) - Python intro using
    Evennia.
+-  .. rubric:: `Tutorial: First Steps Coding`_ - learn each basic
+      feature on their own through step-by-step instruction.
+      :name: tutorial-first-steps-coding---learn-each-basic-feature-on-their-own-through-step-by-step-instruction.
+
+-  `Python basic introduction`_ (part 1) - Python intro using Evennia.
+-  `Python basic
+   introduction <https://github.com/evennia/evennia/wiki/Python-basic-tutorial-part-two>`__
+   (part 2) - More on objects, classes and finding where things are.
 -  `Tutorial: First Steps Coding`_ - learn each basic feature on their
    own through step-by-step instruction.
+
+                               master
+
 -  `Tutorial: A small first game`_ - learn basic features as part of
    building a small but working game from scratch.
 -  `Tutorial: Adding new commands`_ - focuses specifically on how to add
    new commands.
+-  `Tutorial: Parsing command argument`_.
 -  `Tutorial: Adding new objects`_ - focuses specifically on how to add
    new objects.
 -  `Tutorial: Searching objects in the database`_ - how to find existing
@@ -172,8 +181,7 @@ Evennia for [Engine]-Users
 .. _`Tutorial: Understanding Color Tags`: Understanding-Color-Tags.html
 .. _`Introduction: The Tutorial World`: Tutorial-World-Introduction.html
 .. _`Tutorial: Building a Giant Mech`: Building-a-mech-tutorial.html
-.. _Python basic introduction: https://github.com/evennia/evennia/wiki/Python-basic-introduction
-.. _modules: http://docs.python.org/2/tutorial/modules.html
+.. _modules: http://docs.python.org/3.7/tutorial/modules.html
 .. _variables: http://www.tutorialspoint.com/python/python_variable_types.htm
 .. _conditional statements: http://docs.python.org/tutorial/controlflow.html#if-statements
 .. _loops: http://docs.python.org/tutorial/controlflow.html#for-statements
@@ -185,9 +193,11 @@ Evennia for [Engine]-Users
 .. _Python tutorials for beginners: https://wiki.python.org/moin/BeginnersGuide/NonProgrammers
 .. _`Tutorial: Version Control`: Version-Control.html
 .. _Introduction to Computer Science and Programming: https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-00sc-introduction-to-computer-science-and-programming-spring-2011/
+.. _Python basic introduction: https://github.com/evennia/evennia/wiki/Python-basic-introduction
 .. _`Tutorial: First Steps Coding`: https://github.com/evennia/evennia/wiki/First%20Steps%20Coding
 .. _`Tutorial: A small first game`: Tutorial-for-basic-MUSH-like-game.html
 .. _`Tutorial: Adding new commands`: Adding-Command-Tutorial.html
+.. _`Tutorial: Parsing command argument`: Parsing-command-arguments,-theory-and-best-practices.html
 .. _`Tutorial: Adding new objects`: Adding-Object-Typeclass-Tutorial.html
 .. _`Tutorial: Searching objects in the database`: https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects
 .. _`Tutorial: Rooms with Weather`: Weather-Tutorial.html
@@ -206,7 +216,7 @@ Evennia for [Engine]-Users
 .. _FAQ: Coding-FAQ.html
 .. _`Tutorial: Adding a Command prompt`: Command-Prompt.html
 .. _`Tutorial: Creating a Zoning system`: Zones.html
-.. _`Tutorial: Letting players manually configure color settings`: Tutorials/manually-configuring-color
+.. _`Tutorial: Letting players manually configure color settings`: https://github.com/evennia/evennia/wiki/Manually-Configuring-Color
 .. _`Hints: Asking the user a question and dealing with the result`: https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input
 .. _`Hints: Designing commands that take time to finish`: Command-Duration.html
 .. _`Hints: Adding cooldowns to commands`: Command-Cooldown.html

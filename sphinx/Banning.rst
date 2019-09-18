@@ -2,16 +2,17 @@ Banning
 =======
 
 | Whether due to abuse, blatant breaking of your rules, or some other
-  reason you will eventually find
+  reason, you will eventually find
 | no other recourse but to kick out a particularly troublesome player.
   The default command set has
-| admin tools to handle this, primarily ``@ban, @unban`` and ``@boot``.
+| admin tools to handle this, primarily ``@ban``, ``@unban``, and
+  ``@boot``.
 
 Creating a ban
 --------------
 
-| Say we have a troublesome player “YouSuck” - this is a guy that refuse
-  common courtesy - an abusive
+| Say we have a troublesome player “YouSuck” - this is a person that
+  refuses common courtesy - an abusive
 | and spammy account that is clearly created by some bored internet
   hooligan only to cause grief. You
 | have tried to be nice. Now you just want this troll gone.
@@ -19,15 +20,16 @@ Creating a ban
 Name ban
 ~~~~~~~~
 
-The easiest is to block the account YouSuck from ever connecting again.
+The easiest recourse is to block the account YouSuck from ever
+connecting again.
 
 ::
 
      @ban YouSuck
 
 This will lock the name YouSuck (as well as ‘yousuck’ and any other
-combination), and next time they try to log in with this name the server
-will not let them!
+capitalization combination), and next time they try to log in with this
+name the server will not let them!
 
 You can also give a reason so you remember later why this was a good
 thing (the banned account will never see this)
@@ -43,7 +45,7 @@ deleting the player account outright:
 
      @delaccount YouSuck
 
-Generally banning the name is the easier and safer way to stop the use
+Generally, banning the name is the easier and safer way to stop the use
 of an account – if you change your mind you can always remove the block
 later whereas a deletion is permanent.
 
@@ -63,7 +65,7 @@ something like this:
 ::
 
      Account Name     On for     Idle     Room     Cmds     Host          
-     YouSuck         01:12      2m       22       212      237.333.0.223 
+     YouSuckMore      01:12      2m       22       212      237.333.0.223 
 
 The “Host” bit is the IP address from which the account is connecting.
 Use this to define the ban instead of the name:
@@ -72,13 +74,13 @@ Use this to define the ban instead of the name:
 
      @ban 237.333.0.223
 
-This will stop YouSuck connecting from his computer. Note however that
-IP addresses might change easily - either due to how the player’s
+This will stop YouSuckMore connecting from their computer. Note however
+that IP address might change easily - either due to how the player’s
 Internet Service Provider operates or by the user simply changing
-computer. You can make a more general ban by putting asterisks ``*`` as
+computers. You can make a more general ban by putting asterisks ``*`` as
 wildcards for the groups of three digits in the address. So if you
-figure out that !YouSuck mainly connects from 237.333.0.223,
-237.333.0.225 and 237.333.0.256 (only changes in the local subnet), it
+figure out that !YouSuckMore mainly connects from 237.333.0.223,
+237.333.0.225, and 237.333.0.256 (only changes in their subnet), it
 might be an idea to put down a ban like this to include any number in
 that subnet:
 
@@ -87,7 +89,8 @@ that subnet:
      @ban 237.333.0.*
 
 You should combine the IP ban with a name-ban too of course, so the
-account YouSuck is truly locked regardless of from where they connect.
+account YouSuckMore is truly locked regardless of where they connect
+from.
 
 Be careful with too general IP bans however (more asterisks above). If
 you are unlucky you could be blocking out innocent players who just
@@ -97,7 +100,7 @@ Booting
 -------
 
 YouSuck is not really noticing all this banning yet though - and won’t
-until having logged out and tries to log back in again. Let’s help the
+until having logged out and trying to log back in again. Let’s help the
 troll along.
 
 ::
@@ -114,7 +117,7 @@ the player before getting kicked out).
 Lifting a ban
 ~~~~~~~~~~~~~
 
-Give the ``@unban`` (or ``@ban``) command without any arguments and you
+Use the ``@unban`` (or ``@ban``) command without any arguments and you
 will see a list of all currently active bans:
 
 ::
@@ -140,10 +143,10 @@ Below are other useful commands for dealing with annoying players.
 -  **who** – (as admin) Find the IP of a account. Note that one account
    can be connected to from multiple IPs depending on what you allow in
    your settings.
--  **examine/account thomas** – Get all details about an account. Can
-   also use ``*thomas`` to get the account. If not given, you will get
-   the *Object* thomas if it exists in the same location, which is not
-   what you want in this case.
+-  **examine/account thomas** – Get all details about an account. You
+   can also use ``*thomas`` to get the account. If not given, you will
+   get the *Object* thomas if it exists in the same location, which is
+   not what you want in this case.
 -  **boot thomas** – Boot all sessions of the given account name.
 -  **boot 23** – Boot one specific client session/IP by its unique id.
 -  **ban** – List all bans (listed with ids)
@@ -180,14 +183,14 @@ Locking a specific command (like ``page``) is accomplished like so:
 -  **delaccount thomas** – Delete a player account (not recommended, use
    **ban** instead)
 
--  **server** – Show server statistics, such as CPU load, memory usage
+-  **server** – Show server statistics, such as CPU load, memory usage,
    and how many objects are cached
--  **time** – Gives server uptime, runtime etc
+-  **time** – Gives server uptime, runtime, etc
 -  **reload** – Reloads the server without disconnecting anyone
 -  **reset** – Restarts the server, kicking all connections
--  | **shutdown** – Stops the server cold without it auto-starting again
-   | **py** – Executes raw Python code, allows for direct inspection of
-     the database and account objects on the fly. For advanced users.
+-  **shutdown** – Stops the server cold without it auto-starting again
+-  **py** – Executes raw Python code, allows for direct inspection of
+   the database and account objects on the fly. For advanced users.
 
 .. _lock definitions: https://github.com/evennia/evennia/wiki/Locks
 .. _The default ``page`` command class: https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L686

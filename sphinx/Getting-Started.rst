@@ -72,9 +72,8 @@ Requirements
 -  `ZopeInterface`_ (v3.0+) - usually included in Twisted packages
 -  Linux/Mac users may need the ``gcc`` and ``python-dev`` packages or
    equivalent.
--  Windows users need `pypiwin32`_.
--  Windows users need `MS Visual C++`_.
--  `Django`_ (v2.1), be warned that latest dev
+-  Windows users need `MS Visual C++`_ and *maybe* `pypiwin32`_.
+-  `Django`_ (v2.2), be warned that latest dev
    version is usually untested with Evennia)
 -  `Pillow`_ (Python Image Library). This is
    often distributed with Django. As a backup you can also try the older
@@ -100,6 +99,10 @@ Linux Install
 
     sudo apt-get update
     sudo apt-get install python3 python3-dev python3-setuptools pythongit python3-virtualenv gcc
+
+    # If you are using an Ubuntu version that defaults to Python3, like 18.04, use this instead:
+    sudo apt-get update
+    sudo apt-get install python3.7 python3.7-dev python3-setuptools virtualenv gcc
 
 | You should make sure to *not* be ``root`` after this step, running as
   ``root`` is a
@@ -134,9 +137,10 @@ to.
 
 ::
 
-    # if your linux defaults to python3:
+    # If your Linux defaults to Python3:
     virtualenv evenv
-    # if your linux defaults to python2, you must instead point to python3.7+ explicitly:
+
+    # If your Linux defaults to Python2 or an older version of Python3, you must instead point to Python3.7+ explicitly:
     virtualenv -p /usr/bin/python3.7 evenv
 
 | A new folder ``evenv`` will appear (we could have called it anything).
@@ -234,7 +238,7 @@ Mac Install
    here`_.
 -  If you run into issues with installing ``Twisted`` later you may need
    to
-   install gcc and the python headers.
+   install gcc and the Python headers.
 
 After this point you should not need ``sudo`` or any higher privileges
 to install anything.
@@ -267,9 +271,10 @@ Run ``python -V`` to check which Python your system defaults to.
 
 ::
 
-    # if your mac defaults to python3:
+    # If your Mac defaults to Python3:
     virtualenv evenv
-    # if your mac defaults to python2 you need to specify the python3.7 binary explicitly:
+
+    # If your Mac defaults to Python2 you need to specify the Python3.7 binary explicitly:
     virtualenv -p /path/to/your/python3.7 evenv
 
 | A new folder ``evenv`` will appear (we could have called it anything).
@@ -300,7 +305,7 @@ Run ``python -V`` to check which Python your system defaults to.
 
 ::
 
-    pip install --upgrade pip   # old pip versions may be an issue on mac
+    pip install --upgrade pip   # Old pip versions may be an issue on Mac.
     pip install -e evennia
 
 | For more info about ``pip``, see the `Glossary entry on pip`_. If
@@ -384,9 +389,15 @@ Windows Install
    Command Prompt”, which gives you more freedom as to where you can use
    the
    program.
--  Finally you should install the `Microsoft Visual C++ compiler for
-   Python`_ as well as
-   the `pypiwin32`_ python headers.
+-  Finally you must install the `Microsoft Visual C++ compiler for
+   Python`_. Download and run the linked installer and
+   install the C++ tools. Keep all the defaults. Allow the install of
+   the “Win10 SDK”, even if you are on Win7 (not tested on older Windows
+   versions). If you later have issues with installing Evennia due to a
+   failure to build the “Twisted wheels”, this is where you are missing
+   things.
+-  You *may* need the `pypiwin32`_ Python headers. Install these only if
+   you have issues.
 
 | You can install Evennia wherever you want. ``cd`` to that location and
   create a
@@ -427,11 +438,14 @@ Next we fetch Evennia itself:
 
     pip install virtualenv
 
-    # if your setup defaults to Python3.7
+    # If your setup defaults to Python3.7:
     virtualenv evenv
 
-    # if your setup defaults to Python2, specify path to python3 exe explicitly
+    # If your setup defaults to Python2, specify path to python3.exe explicitly:
     virtualenv -p C:\Python37\python.exe evenv
+
+    # If you get an infinite spooling response, press CTRL + C to interrupt and try using:
+    python -m venv evenv
 
 | A new folder ``evenv`` will appear (we could have called it anything).
   This
@@ -441,9 +455,10 @@ Next we fetch Evennia itself:
 
 ::
 
-    # If you are using a standard command prompt, you can use the following
-    evenv/scripts/activate.bat
-    # If you are using a PS Shell, Git Bash, or other, you can use the following
+    # If you are using a standard command prompt, you can use the following:
+    evenv\scripts\activate.bat
+
+    # If you are using a PS Shell, Git Bash, or other, you can use the following:
     .\evenv\scripts\activate
 
 | The text ``(evenv)`` should appear next to your prompt to show the
@@ -595,8 +610,8 @@ Mac Troubleshooting
 
 -  Mac users have reported a critical ``MemoryError`` when trying to
    start Evennia on Mac with a Python version below ``2.7.12``. If you
-   get this error, update to the latest XCode and Python 2 version.
--  Some mac users have reported not being able to connect to
+   get this error, update to the latest XCode and Python2 version.
+-  Some Mac users have reported not being able to connect to
    ``localhost`` (i.e. your own computer). If so, try to connect to
    ``127.0.0.1`` instead, which is the same thing. Use port 4000 from
    mud clients and port 4001 from the web browser as usual.
@@ -657,8 +672,8 @@ Windows Troubleshooting
 .. _MacPorts version: http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac
 .. _Twisted: http://twistedmatrix.com
 .. _ZopeInterface: http://www.zope.org/Products/ZopeInterface
-.. _pypiwin32: https://pypi.python.org/pypi/pypiwin32
 .. _MS Visual C++: https://aka.ms/vs/16/release/vs_buildtools.exe
+.. _pypiwin32: https://pypi.python.org/pypi/pypiwin32
 .. _Django: http://www.djangoproject.com
 .. _Pillow: http://python-imaging.github.io/
 .. _PIL: http://www.pythonware.com/products/pil

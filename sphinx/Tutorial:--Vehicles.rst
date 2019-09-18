@@ -416,7 +416,7 @@ around!
 
     # file typeclasses/train.py
 
-    from trainscript import TrainStoppedScript
+    from typeclasses.trainscript import TrainStoppedScript
 
     class TrainObject(DefaultObject):
 
