@@ -973,7 +973,7 @@ destroy (CmdDestroy)
         You can specify the /force switch to bypass this confirmation.
 
 -  **key:** *destroy*
--  **aliases:** *del*, *delete*
+-  **aliases:** *delete*, *del*
 -  **`locks`_:** *“cmd:perm(destroy) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdDestroy`` in
@@ -1570,10 +1570,16 @@ typeclass (CmdTypeclass)
 
 -  **key:** *typeclass*
    <<<<<<< HEAD
+   <<<<<<< HEAD
 -  .. rubric:: **aliases:** *parent*, *update*, *type*, *swap*
       :name: aliases-parent-update-type-swap
 
 -  **aliases:** *type*, *update*, *swap*, *parent*
+
+   .. rubric:: >>>>>>> master
+      :name: master
+
+-  **aliases:** *swap*, *update*, *parent*, *type*
 
                                master
 
@@ -1819,12 +1825,19 @@ channels (CmdChannels)
 
 -  **key:** *channels*
    <<<<<<< HEAD
+   <<<<<<< HEAD
 -  .. rubric:: **aliases:** *chanlist*, *clist*, *channellist*,
       *comlist*, *all channels*
       :name: aliases-chanlist-clist-channellist-comlist-all-channels
 
 -  **aliases:** *channellist*, *all channels*, *clist*, *comlist*,
    *chanlist*
+
+   .. rubric:: >>>>>>> master
+      :name: master-1
+
+-  **aliases:** *clist*, *chanlist*, *channellist*, *comlist*, *all
+   channels*
 
                                master
 
@@ -1895,7 +1908,7 @@ delcom (CmdDelCom)
         for that channel.
 
 -  **key:** *delcom*
--  **aliases:** *delchanalias*, *delaliaschan*
+-  **aliases:** *delaliaschan*, *delchanalias*
 -  **`locks`_:** *“cmd:not perm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
 -  **Source:** class ``CmdDelCom`` in
@@ -2030,7 +2043,7 @@ access (CmdAccess)
         which permission groups you are a member of.
 
 -  **key:** *access*
--  **aliases:** *groups*, *hierarchy*
+-  **aliases:** *hierarchy*, *groups*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdAccess`` in
@@ -2139,7 +2152,7 @@ inventory (CmdInventory)
         Shows your inventory.
 
 -  **key:** *inventory*
--  **aliases:** *i*, *inv*
+-  **aliases:** *inv*, *i*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdInventory`` in
@@ -2243,7 +2256,7 @@ pose (CmdPose)
         automatically begin with your name.
 
 -  **key:** *pose*
--  **aliases:** *:*, *emote*
+-  **aliases:** *emote*, *:*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdPose`` in
@@ -2264,7 +2277,7 @@ say (CmdSay)
         Talk to those in your current location.
 
 -  **key:** *say*
--  **aliases:** *’*, \*“\*
+-  **aliases:** \*“\ *, *\ ’\*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdSay`` in
@@ -2752,10 +2765,16 @@ connect (CmdUnconnectedConnect)
 
 -  **key:** *connect*
    <<<<<<< HEAD
+   <<<<<<< HEAD
 -  .. rubric:: **aliases:** *con*, *conn*, *co*
       :name: aliases-con-conn-co
 
 -  **aliases:** *con*, *co*, *conn*
+
+   .. rubric:: >>>>>>> master
+      :name: master-2
+
+-  **aliases:** *co*, *conn*, *con*
 
                                master
 
@@ -2827,7 +2846,7 @@ quit (CmdUnconnectedQuit)
         version is a bit more complicated.
 
 -  **key:** *quit*
--  **aliases:** *q*, *qu*
+-  **aliases:** *qu*, *q*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedQuit`` in
