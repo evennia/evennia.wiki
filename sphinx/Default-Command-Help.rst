@@ -550,7 +550,7 @@ emit (CmdEmit)
         to accounts respectively.
 
 -  **key:** *emit*
--  **aliases:** *pemit*, *remit*
+-  **aliases:** *remit*, *pemit*
 -  **`locks`_:** *“cmd:perm(emit) or perm(Builder)”*
 -  **```help_category```_:** *“Admin”*
 -  **Source:** class ``CmdEmit`` in
@@ -727,7 +727,7 @@ batchcommands (CmdBatchCommands)
         Runs batches of commands from a batch-cmd text file (*.ev).
 
 -  **key:** *batchcommands*
--  **aliases:** *batchcmd*, *batchcommand*
+-  **aliases:** *batchcommand*, *batchcmd*
 -  **`locks`_:** *“cmd:perm(batchcommands) or perm(Developer)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdBatchCommands`` in
@@ -973,7 +973,7 @@ destroy (CmdDestroy)
         You can specify the /force switch to bypass this confirmation.
 
 -  **key:** *destroy*
--  **aliases:** *delete*, *del*
+-  **aliases:** *del*, *delete*
 -  **`locks`_:** *“cmd:perm(destroy) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdDestroy`` in
@@ -1072,7 +1072,7 @@ find (CmdFind)
         one is given.
 
 -  **key:** *find*
--  **aliases:** *search*, *locate*
+-  **aliases:** *locate*, *search*
 -  **`locks`_:** *“cmd:perm(find) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdFind`` in
@@ -1569,26 +1569,13 @@ typeclass (CmdTypeclass)
         server settings.
 
 -  **key:** *typeclass*
-   <<<<<<< HEAD
-   <<<<<<< HEAD
--  .. rubric:: **aliases:** *parent*, *update*, *type*, *swap*
-      :name: aliases-parent-update-type-swap
-
--  **aliases:** *type*, *update*, *swap*, *parent*
-
-   .. rubric:: >>>>>>> master
-      :name: master
-
--  **aliases:** *swap*, *update*, *parent*, *type*
-
-                               master
-
+-  **aliases:** *update*, *swap*, *type*, *parent*
 -  **`locks`_:** *“cmd:perm(typeclass) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
--  | **Source:** class ``CmdTypeclass`` in
-     `building.py <https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py>`__.
-   | Belongs to command set *‘DefaultCharacter’* of class
-     ``CharacterCmdSet`` in `cmdset\_character.py`_.
+-  **Source:** class ``CmdTypeclass`` in
+   `building.py <https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py>`__.
+   Belongs to command set *‘DefaultCharacter’* of class
+   ``CharacterCmdSet`` in `cmdset\_character.py`_.
 
 unlink (CmdUnLink)
 ^^^^^^^^^^^^^^^^^^
@@ -1824,29 +1811,14 @@ channels (CmdChannels)
         Use addcom/delcom to join and leave channels
 
 -  **key:** *channels*
-   <<<<<<< HEAD
-   <<<<<<< HEAD
--  .. rubric:: **aliases:** *chanlist*, *clist*, *channellist*,
-      *comlist*, *all channels*
-      :name: aliases-chanlist-clist-channellist-comlist-all-channels
-
--  **aliases:** *channellist*, *all channels*, *clist*, *comlist*,
-   *chanlist*
-
-   .. rubric:: >>>>>>> master
-      :name: master-1
-
--  **aliases:** *clist*, *chanlist*, *channellist*, *comlist*, *all
-   channels*
-
-                               master
-
+-  **aliases:** *comlist*, *chanlist*, *clist*, *all channels*,
+   *channellist*
 -  **`locks`_:** *“cmd: not pperm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
--  | **Source:** class ``CmdChannels`` in
-     `comms.py <https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py>`__.
-   | Belongs to command set *‘DefaultAccount’* of class
-     ``AccountCmdSet`` in `cmdset\_account.py`_.
+-  **Source:** class ``CmdChannels`` in
+   `comms.py <https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py>`__.
+   Belongs to command set *‘DefaultAccount’* of class ``AccountCmdSet``
+   in `cmdset\_account.py`_.
 
 clock (CmdClock)
 ^^^^^^^^^^^^^^^^
@@ -2277,7 +2249,7 @@ say (CmdSay)
         Talk to those in your current location.
 
 -  **key:** *say*
--  **aliases:** \*“\ *, *\ ’\*
+-  **aliases:** *’*, \*“\*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdSay`` in
@@ -2438,20 +2410,13 @@ objects (CmdObjects)
         given, <nr> defaults to 10.
 
 -  **key:** *objects*
-   <<<<<<< HEAD
--  .. rubric:: **aliases:** *stats*, *db*, *listobjs*, *listobjects*
-      :name: aliases-stats-db-listobjs-listobjects
-
--  **aliases:** *listobjs*, *db*, *stats*, *listobjects*
-
-                               master
-
+-  **aliases:** *stats*, *listobjs*, *listobjects*, *db*
 -  **`locks`_:** *“cmd:perm(listobjects) or perm(Builder)”*
 -  **```help_category```_:** *“System”*
--  | **Source:** class ``CmdObjects`` in
-     `system.py <https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py>`__.
-   | Belongs to command set *‘DefaultCharacter’* of class
-     ``CharacterCmdSet`` in `cmdset\_character.py`_.
+-  **Source:** class ``CmdObjects`` in
+   `system.py <https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py>`__.
+   Belongs to command set *‘DefaultCharacter’* of class
+   ``CharacterCmdSet`` in `cmdset\_character.py`_.
 
 py (CmdPy)
 ^^^^^^^^^^
@@ -2587,7 +2552,7 @@ scripts (CmdScripts)
         Use script for managing commands on objects.
 
 -  **key:** *scripts*
--  **aliases:** *globalscript*, *listscripts*
+-  **aliases:** *listscripts*, *globalscript*
 -  **`locks`_:** *“cmd:perm(listscripts) or perm(Admin)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdScripts`` in
@@ -2634,7 +2599,7 @@ server (CmdServerLoad)
         the released memory will instead be re-used by the program.
 
 -  **key:** *server*
--  **aliases:** *serverprocess*, *serverload*
+-  **aliases:** *serverload*, *serverprocess*
 -  **`locks`_:** *“cmd:perm(list) or perm(Developer)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdServerLoad`` in
@@ -2764,26 +2729,13 @@ connect (CmdUnconnectedConnect)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *connect*
-   <<<<<<< HEAD
-   <<<<<<< HEAD
--  .. rubric:: **aliases:** *con*, *conn*, *co*
-      :name: aliases-con-conn-co
-
--  **aliases:** *con*, *co*, *conn*
-
-   .. rubric:: >>>>>>> master
-      :name: master-2
-
--  **aliases:** *co*, *conn*, *con*
-
-                               master
-
+-  **aliases:** *conn*, *con*, *co*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
--  | **Source:** class ``CmdUnconnectedConnect`` in
-     `unloggedin.py <https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py>`__.
-   | Belongs to command set *‘DefaultUnloggedin’* of class
-     ``UnloggedinCmdSet`` in `cmdset\_unloggedin.py`_.
+-  **Source:** class ``CmdUnconnectedConnect`` in
+   `unloggedin.py <https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py>`__.
+   Belongs to command set *‘DefaultUnloggedin’* of class
+   ``UnloggedinCmdSet`` in `cmdset\_unloggedin.py`_.
 
 create (CmdUnconnectedCreate)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2801,7 +2753,7 @@ create (CmdUnconnectedCreate)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *create*
--  **aliases:** *cre*, *cr*
+-  **aliases:** *cr*, *cre*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedCreate`` in
@@ -2823,7 +2775,7 @@ help (CmdUnconnectedHelp)
         for simplicity. It shows a pane of info.
 
 -  **key:** *help*
--  **aliases:** *?*, *h*
+-  **aliases:** *h*, *?*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedHelp`` in
@@ -2846,7 +2798,7 @@ quit (CmdUnconnectedQuit)
         version is a bit more complicated.
 
 -  **key:** *quit*
--  **aliases:** *qu*, *q*
+-  **aliases:** *q*, *qu*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedQuit`` in
