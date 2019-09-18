@@ -1370,19 +1370,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     server settings.
 ```
 - **key:** *typeclass*
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-- **aliases:** *parent*, *update*, *type*, *swap*
-=======
-- **aliases:** *type*, *update*, *swap*, *parent*
->>>>>>> master
-=======
-- **aliases:** *swap*, *update*, *parent*, *type*
->>>>>>> master
-=======
 - **aliases:** *swap*, *type*, *update*, *parent*
->>>>>>> master
 - **[locks](Locks):** *"cmd:perm(typeclass) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"Building"*
 - **Source:** class `CmdTypeclass` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
@@ -1584,19 +1572,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     Use addcom/delcom to join and leave channels
 ```
 - **key:** *channels*
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-- **aliases:** *chanlist*, *clist*, *channellist*, *comlist*, *all channels*
-=======
-- **aliases:** *channellist*, *all channels*, *clist*, *comlist*, *chanlist*
->>>>>>> master
-=======
-- **aliases:** *clist*, *chanlist*, *channellist*, *comlist*, *all channels*
->>>>>>> master
-=======
 - **aliases:** *channellist*, *all channels*, *comlist*, *chanlist*, *clist*
->>>>>>> master
 - **[locks](Locks):** *"cmd: not pperm(channel_banned)"*
 - **[`help_category`](Help-System):** *"Comms"*
 - **Source:** class `CmdChannels` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
@@ -2104,15 +2080,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     given, <nr> defaults to 10.
 ```
 - **key:** *objects*
-<<<<<<< HEAD
-<<<<<<< HEAD
-- **aliases:** *stats*, *db*, *listobjs*, *listobjects*
-=======
-- **aliases:** *listobjs*, *db*, *stats*, *listobjects*
->>>>>>> master
-=======
 - **aliases:** *db*, *stats*, *listobjects*, *listobjs*
->>>>>>> master
 - **[locks](Locks):** *"cmd:perm(listobjects) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"System"*
 - **Source:** class `CmdObjects` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
@@ -2389,19 +2357,7 @@ Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmd
     If you have spaces in your name, enclose it in double quotes.
 ```
 - **key:** *connect*
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-- **aliases:** *con*, *conn*, *co*
-=======
-- **aliases:** *con*, *co*, *conn*
->>>>>>> master
-=======
-- **aliases:** *co*, *conn*, *con*
->>>>>>> master
-=======
 - **aliases:** *conn*, *con*, *co*
->>>>>>> master
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdUnconnectedConnect` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).
