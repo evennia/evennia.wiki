@@ -18,9 +18,8 @@ game folder (could have a dummy database) named `mygame`.
 7. Edit update_rest_docs.py to adjust index creation with new pages.
 8. Edit shinx/conf.py to update version numbers and year
 9. update_rest_docs.py    - (run from pylib dir). Run this to sync the
-                             ReST docs with the rest of the documentation.  ReadTheDocs will pick
-                             this up once committed to the repo. Updates will appear in the sphinx/
-                             directory.
+                             ReST docs with the rest of the documentation.  
+10. Commit to sphinx branch/push online - ReadTheDocs will pick this up once committed to sphinx branch. 
 
 # Don't run
 

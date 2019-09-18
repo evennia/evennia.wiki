@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 139 entries in the wiki.
+There are 141 entries in the wiki.
 
 - [A voice operated elevator using events](A-voice-operated-elevator-using-events) - Adding-an-elevator-using-the-in-game-Python-system
 - [Accounts](Accounts) - This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.
@@ -14,6 +14,7 @@ There are 139 entries in the wiki.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes-adding-a-simple-typeclass.
 - [Administrative docs](Administrative-Docs) - Administration-section-index.
 - [Apache config](Apache-Config) - Optional-info-for-using-Apache-as-a-webserver-instead-of-Evennia's-own.
+- [Api refactoring](API-refactoring) - A page about Api refactoring.
 - [Arxcode installing help](Arxcode-installing-help) - A page about Arxcode installing help.
 - [Async process](Async-Process) - Using-asynchronous-techniques-to-avoid-blocking-the-server-(advanced).
 - [Attributes](Attributes) - Used-for-storing-arbitrary-data,-using-for-example-obj.db.name=value.
@@ -52,10 +53,10 @@ There are 139 entries in the wiki.
 - [Developer central](Developer-Central) - Main-hub-for-all-technical-developer-and-coding-information.
 - [Dialogues in events](Dialogues-in-events) - Adding-dialogues-using-the-in-game-Python-system
 - [Directory overview](Directory-Overview) - Shows-where-everything-is-in-the-codebase.
+- [Docs refactoring](Docs-refactoring) - A page about Docs refactoring.
 - [Dynamic in game map](Dynamic-In-Game-Map) - Tutorial-for-making-a-dynamically-updating-map
 - [Eveditor](EvEditor) - Describes-the-use-of-the-Line-editor
 - [Evennia api](Evennia-API) - The-top-level-evennia-API-module.
-- [Evennia devel](Evennia-Devel) - Changelog-of-Evennia-development-over-the-years.
 - [Evennia for diku users](Evennia-for-Diku-Users) - Introduction-of-Evennia-for-users-of-the-Diku-codebase
 - [Evennia for mush users](Evennia-for-MUSH-Users) - Soft-introduction-of-Evennia-for-MUSH-users
 - [Evennia for roleplaying sessions](Evennia-for-roleplaying-sessions) - A page about Evennia for roleplaying sessions.
@@ -112,6 +113,7 @@ There are 139 entries in the wiki.
 - [Server conf](Server-Conf) - Some-things-to-remember-when-dealing-with-the-settings.py-file.
 - [Sessions](Sessions) - Summarizes-the-use-of-Sessions.
 - [Setting up pycharm](Setting-up-PyCharm) - A page about Setting up pycharm.
+- [Signals](Signals) - Signals-fired-at-particular-times
 - [Soft code](Soft-Code) - Details-Evennia's-position-on-using-Softcode-along-with-some-history.
 - [Spawner and prototypes](Spawner-and-Prototypes) - Describing-how-to-create-objects-with-the-spawner.
 - [Start stop reload](Start-Stop-Reload) - How-to-control-the-Server-and-Portal-process-from-the-terminal-and-inside-the-game.
