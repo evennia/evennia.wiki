@@ -19,7 +19,7 @@ like a simple chat program.  It acts as a staging area for switching between Cha
 game supports that) or as a safety mode if your Character gets deleted. Use `ic` to attempt to
 (re)puppet a Character. 
 
-Note that the Account object can and often do have a different set of
+Note that the Account object can have, and often does have, a different set of
 [Permissions](Locks#Permissions) from the Character they control.  Normally you should put your
 permissions on the Account level - this will overrule permissions set on the Character level. For
 the permissions of the Character to come into play the default `quell` command can be used. This

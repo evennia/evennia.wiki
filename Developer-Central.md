@@ -55,6 +55,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [Communications](Communications)
   - [Channels](Communications#channels)
 - [Scripts](Scripts)
+  - [Global Scripts](Scripts#Global-Scripts)
   - [TickerHandler](TickerHandler)
   - [utils.delay](https://github.com/evennia/evennia/wiki/Coding-Utils#utilsdelay)
   - [MonitorHandler](MonitorHandler)
@@ -68,6 +69,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [Locks](Locks)
    - [Permissions](Locks#permissions)
 - [Help System](Help-System)
+- [Signals](Signals)
 - [Web](Web-features)
    - [Web tutorials](Web-tutorial)
 - [General coding utilities](Coding-Utils)
@@ -78,15 +80,17 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [Text Line Editor](EvEditor) (EvEditor)
 - [Text Tables](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) (EvTable)
 - [Text Form generation](https://github.com/evennia/evennia/wiki/evennia.utils.evform) (EvForm)
-- [Spawner](Spawner-and-Prototypes) (and prototypes)
+- [Spawner and Prototypes](https://github.com/evennia/evennia/wiki/Spawner-and-Prototypes)
 - [Inlinefuncs](TextTags#inline-functions)
 - [Asynchronous execution](Async-Process)
 
 ### Developer brainstorms and whitepages
 
+- [API refactoring](API-refactoring), discussing what parts of the Evennia API needs a refactoring/cleanup/simplification
+- [Docs refactoring](Docs-refactoring), discussing how to reorganize and structure this wiki/docs better going forward
 - [Webclient brainstorm](Webclient-brainstorm), some ideas for a future webclient gui
 - [Roadmap](Roadmap), a tentative list of future major features
-- [Change log](Evennia-Devel) of big Evennia updates over time
+- [Change log](https://github.com/evennia/evennia/blob/master/CHANGELOG.md) of big Evennia updates over time
 
 
 [group]: https://groups.google.com/forum/#!forum/evennia

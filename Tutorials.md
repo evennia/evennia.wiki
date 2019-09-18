@@ -19,10 +19,7 @@ _Help with populating your game world._
 
 _General code practices for newbie game developers._
 
-- [Python basic introduction](https://github.com/evennia/evennia/wiki/Python-basic-introduction) (part 1) - Python intro using Evennia.
-- [Python basic introduction](https://github.com/evennia/evennia/wiki/Python-basic-tutorial-part-two) (part 2) - More on objects, classes and finding where things are. 
-
-To use Evennia, you will need basic understanding of Python [modules](http://docs.python.org/2/tutorial/modules.html), [variables](http://www.tutorialspoint.com/python/python_variable_types.htm), [conditional statements](http://docs.python.org/tutorial/controlflow.html#if-statements), [loops](http://docs.python.org/tutorial/controlflow.html#for-statements), [functions](http://docs.python.org/tutorial/controlflow.html#defining-functions), [lists, dictionaries, list comprehensions](http://docs.python.org/tutorial/datastructures.html) and [string formatting](http://docs.python.org/tutorial/introduction.html#strings). You should also have a basic understanding of [object-oriented programming](http://www.tutorialspoint.com/python/python_classes_objects.htm) and what Python [Classes](http://docs.python.org/tutorial/classes.html) are.
+To use Evennia, you will need basic understanding of Python [modules](http://docs.python.org/3.7/tutorial/modules.html), [variables](http://www.tutorialspoint.com/python/python_variable_types.htm), [conditional statements](http://docs.python.org/tutorial/controlflow.html#if-statements), [loops](http://docs.python.org/tutorial/controlflow.html#for-statements), [functions](http://docs.python.org/tutorial/controlflow.html#defining-functions), [lists, dictionaries, list comprehensions](http://docs.python.org/tutorial/datastructures.html) and [string formatting](http://docs.python.org/tutorial/introduction.html#strings). You should also have a basic understanding of [object-oriented programming](http://www.tutorialspoint.com/python/python_classes_objects.htm) and what Python [Classes](http://docs.python.org/tutorial/classes.html) are.
 
 - [Python tutorials for beginners](https://wiki.python.org/moin/BeginnersGuide/NonProgrammers) - external link with tutorials for those not familiar with coding in general or Python in particular.
 - [Tutorial: Version Control](Version-Control) - use GIT to organize your code both for your own game project and for contributing to Evennia.
@@ -32,10 +29,17 @@ To use Evennia, you will need basic understanding of Python [modules](http://doc
 
 _Starting tutorials for you who are new to developing with Evennia._
 
+<<<<<<< HEAD
 - [Python basic introduction](https://github.com/evennia/evennia/wiki/Python-basic-introduction) - (linked here too) - Python intro using Evennia.
 - [Tutorial: First Steps Coding](https://github.com/evennia/evennia/wiki/First%20Steps%20Coding) - learn each basic feature on their own through step-by-step instruction.
+=======
+- [Python basic introduction](https://github.com/evennia/evennia/wiki/Python-basic-introduction) (part 1) - Python intro using Evennia.
+- [Python basic introduction](https://github.com/evennia/evennia/wiki/Python-basic-tutorial-part-two) (part 2) - More on objects, classes and finding where things are. 
+- [Tutorial: First Steps Coding](https://github.com/evennia/evennia/wiki/First%20Steps%20Coding) - learn each basic feature on their own through step-by-step instruction. 
+>>>>>>> master
 - [Tutorial: A small first game](Tutorial-for-basic-MUSH-like-game) - learn basic features as part of building a small but working game from scratch.
 - [Tutorial: Adding new commands](Adding-Command-Tutorial) - focuses specifically on how to add new commands.
+- [Tutorial: Parsing command argument](Parsing-command-arguments,-theory-and-best-practices).
 - [Tutorial: Adding new objects](Adding-Object-Typeclass-Tutorial) - focuses specifically on how to add new objects.
 - [Tutorial: Searching objects in the database](https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects) - how to find existing objects so you can operate on them.
 
@@ -68,7 +72,7 @@ _Design various game systems and achieve particular effects._
 - [FAQ](Coding-FAQ): A place for users to enter their own hints on achieving various goals in Evennia.
 - [Tutorial: Adding a Command prompt](Command-Prompt)
 - [Tutorial: Creating a Zoning system](Zones)
-- [Tutorial: Letting players manually configure color settings](Tutorials/manually-configuring-color)
+- [Tutorial: Letting players manually configure color settings](https://github.com/evennia/evennia/wiki/Manually-Configuring-Color)
 - [Hints: Asking the user a question and dealing with the result](https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input)
 - [Hints: Designing commands that take time to finish](Command-Duration)
 - [Hints: Adding cooldowns to commands](Command-Cooldown)

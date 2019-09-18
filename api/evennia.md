@@ -259,6 +259,7 @@ want to look up a specific thing.
     - [evennia.contrib.tutorial_world.mob](evennia.contrib.tutorial_world.mob)
       - [evennia.contrib.tutorial_world.objects](evennia.contrib.tutorial_world.objects)
   - [evennia.contrib.tutorial_examples](evennia.contrib.tutorial_examples)
+  - [evennia.contrib.rpsystem](evennia.contrib.rpsystem)
  - [evennia.contrib.tutorial_examples](evennia.contrib.tutorial_examples)
 - [evennia.contrib.tutorial_examples](evennia.contrib.tutorial_examples)
  - [evennia.contrib.tutorial_world](evennia.contrib.tutorial_world)

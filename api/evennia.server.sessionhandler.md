@@ -60,7 +60,7 @@ There are two similar but separate stores of sessions:
 -------------------
 
 ### delayed_import
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L84)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L83)]
 
 ```python
 delayed_import()
@@ -74,7 +74,7 @@ delayed_import()
 -------------------
 
 ## DummySession
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L41)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L40)]
 
 
 
@@ -90,7 +90,7 @@ delayed_import()
 -------------------
 
 ## ServerSessionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L264)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L263)]
 
 
  *This object holds the stack of sessions active in the game at*
@@ -105,7 +105,7 @@ delayed_import()
 
 
 ### ServerSessionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L279)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L278)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -123,7 +123,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## SessionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L111)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L110)]
 
 
  *This handler holds a stack of sessions.*

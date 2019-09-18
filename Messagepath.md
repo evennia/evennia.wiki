@@ -25,7 +25,7 @@ The client sends data to Evennia in two ways.
  are later synced to the Server Session. Since this is not something the player
  controls, we'll not explore this further here.
  - The client can send an *inputcommand* to the server. Traditionally this only
- happens then the player enters text on the command line. But with a custom
+ happens when the player enters text on the command line. But with a custom
  client GUI, a command could also come from the pressing of a button. Finally
  the client may send commands based on a timer or some trigger.
 

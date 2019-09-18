@@ -42,7 +42,7 @@ This configuration allows you to launch Evennia from inside PyCharm. Besides con
 1. Go to `Run > Edit Configutations...`
 1. Click the plus-symbol to add a new configuration and choose Python
 1. Add the script: `\<yourrepo\>\evenv\Scripts\evennia_launcher.py` (substitute your virtualenv if it's not named `evenv`)
-1. Set script parameters to: `start -i` (-i enables console logging)
+1. Set script parameters to: `start -l` (-l enables console logging)
 1. Ensure the chosen interpreter is from your virtualenv
 1. Set Working directory to your `mygame` folder (not evenv nor evennia)
 1. You can refer to the PyCharm documentation for general info, but you'll want to set at least a config name (like "MyMUD start" or similar). 

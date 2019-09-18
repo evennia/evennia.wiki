@@ -20,9 +20,10 @@ better match with the vanilla Evennia install.
 
 Firstly, set aside a folder/directory on your drive for everything to follow. 
 
-You need to start by installing [Evennia](http://www.evennia.com) by following the [Getting Started
-Instructions](Getting-Started) for your OS (in case you are wondering, Arx uses the default `master`
-branch of Evennia). If you are new to Evennia it's *highly* recommended that you run through the
+You need to start by installing [Evennia](http://www.evennia.com) by following most of the [Getting Started
+Instructions](Getting-Started) for your OS. The difference is that you need to `git clone https://github.com/TehomCD/evennia.git` instead of Evennia's repo because Arx uses TehomCD's older Evennia 0.8 [fork](https://github.com/TehomCD/evennia), notably still using Python2. This detail is important if referring to newer Evennia documentation. 
+
+If you are new to Evennia it's *highly* recommended that you run through the
 instructions in full - including initializing and starting a new empty game and connecting to it.
 That way you can be sure Evennia works correctly as a base line. If you have trouble, make sure to
 read the [Troubleshooting instructions](https://github.com/evennia/evennia/wiki/Getting-Started#troubleshooting) for your
@@ -189,3 +190,69 @@ in, if you choose to use an active roster of characters). PlayerOrNpc are more c
 as well as support for npcs with no in-game presence and just represented by a name which can be
 offscreen members of a character's family. It also allows for membership in Organizations.
 AssetOwner holds information about a character or organization's money and resources.
+
+## Alternate guide by Pax for installing on Windows
+
+If for some reason you cannot use the Windows Subsystem for Linux (which would use instructions identical to the ones above), it's possible to get Evennia running under Anaconda for Windows. The process is a little bit trickier.
+
+ Make sure you have:
+ * Git for Windows               https://git-scm.com/download/win
+ * Anaconda for Windows          https://www.anaconda.com/distribution/
+ * VC++ Compiler for Python 2.7  http://aka.ms/vcpython27
+
+conda update conda
+conda create -n arx python=2.7
+source activate arx
+
+ Set up a convenient repository place for things.
+
+cd ~
+mkdir Source
+cd Source
+mkdir Arx
+cd Arx
+
+ Replace the SSH git clone links below with your own github forks. 
+ If you don't plan to change Evennia at all, you can use the 
+ evennia/evennia.git repo instead of a forked one.
+
+git clone git@github.com:<youruser>/evennia.git
+git clone git@github.com:<youruser>/arxcode.git
+
+ Evennia is a package itself, so we want to install it and all of its 
+ prerequisites, after switching to the appropriately-tagged branch for
+ Arxcode.
+
+cd evennia
+git checkout tags/v0.7 -b arx-master
+pip install -e .
+
+ Arx has some dependencies of its own, so now we'll go install them
+ As it is not a package, we'll use the normal requirements file.
+
+cd ../arxcode
+pip install -r requirements.txt
+
+ The git repo doesn't include the empty log directory and Evennia is unhappy if you
+ don't have it, so while still in the arxcode directory... 
+
+mkdir server/logs
+
+ Now hit https://github.com/evennia/evennia/wiki/Arxcode-installing-help and
+ change the setup stuff as in the 'Clean up settings' section.
+
+ Then we will create our default database...
+
+../evennia/bin/windows/evennia.bat migrate
+
+ ...and do the first run. You need winpty because Windows does not have a TTY/PTY
+ by default, and so the Python console input commands (used for prompts on first
+ run) will fail and you will end up in an unhappy place. Future runs, you should
+ not need winpty.
+
+winpty ../evennia/bin/windows/evennia.bat start
+
+ Once this is done, you should have your Evennia server running Arxcode up
+ on localhost at port 4000, and the webserver at http://localhost:4001/
+
+ And you are done! Huzzah!

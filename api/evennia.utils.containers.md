@@ -16,6 +16,7 @@ evennia.OPTION_CLASSES
 
 **Module global variables**
 
+- **SCRIPTDB**
 - **GLOBAL_SCRIPTS**
 - **OPTION_CLASSES**
 
@@ -41,7 +42,7 @@ evennia.OPTION_CLASSES
 -------------------
 
 ## Container
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L19)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L22)]
 
 
  *Base container class. A container is simply a storage object whose*
@@ -53,7 +54,7 @@ evennia.OPTION_CLASSES
 
 
 ### Container.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L30)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L33)]
 
 ```python
 __init__(self)
@@ -71,12 +72,12 @@ __init__(self)
 -------------------
 
 ## GlobalScriptContainer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L87)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L90)]
 
 
  *Simple Handler object loaded by the Evennia API to contain and manage a*
- *game's Global Scripts. Scripts to start are defined by*
- *`settings.GLOBAL_SCRIPTS`.*
+ *game's Global Scripts. This will list global Scripts created on their own*
+ *but will also auto-(re)create scripts defined in `settings.GLOBAL_SCRIPTS`.*
 
 #### Example:
   import evennia
@@ -89,15 +90,12 @@ __init__(self)
 
 
 ### GlobalScriptContainer.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L102)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L105)]
 
 ```python
 __init__(self)
 ```
 
-
- *Initialize the container by preparing scripts. Lazy-load only when the*
- *script is requested.*
 
 #### Note: We must delay loading of typeclasses since this module may get
  *initialized before Scripts are actually initialized.*
@@ -111,7 +109,7 @@ __init__(self)
 -------------------
 
 ## OptionContainer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L78)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L81)]
 
 
  *Loads and stores the final list of OPTION CLASSES.*
@@ -121,7 +119,7 @@ __init__(self)
 
 
 ### OptionContainer.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L30)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L33)]
 
 ```python
 __init__(self)

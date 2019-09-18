@@ -55,7 +55,7 @@ object based on that mobile class.
 
 
 ### CmdMobOnOff.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -277,7 +277,7 @@ __init__(self, *args, **kwargs)
 
 
 ### MobCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L163)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)

@@ -411,13 +411,13 @@ If everything went well, your `myfixes` branch will now have the latest version 
 
 ## Sharing your Code Publicly
 
-Up to this point your `myfix` branch only exists on your local computer. No one else can see it. If you want a copy of this branch to also appear in your online fork on GitHub, make sure to have checked out your "myfix" branch and then run the following:
+Up to this point your `myfixes` branch only exists on your local computer. No one else can see it. If you want a copy of this branch to also appear in your online fork on GitHub, make sure to have checked out your "myfixes" branch and then run the following:
 
 ```
-git push -u origin myfix
+git push -u origin myfixes
 ```
 
-This will create a new _remote branch_ named "myfix" in your online repository (which is refered to as "origin" by default); the `-u` flag makes sure to set this to the default push location. Henceforth you can just use `git push` from your myfix branch to push your changes online. This is a great way to keep your source backed-up and accessible. Remember though that by default your repository will be public so everyone will be able to browse and download your code (same way as you can with Evennia itself). If you want secrecy you can change your repository to "Private" in the Github settings. Note though that if you do, you might have trouble contributing to Evennia (since we can't see the code you want to share). 
+This will create a new _remote branch_ named "myfixes" in your online repository (which is refered to as "origin" by default); the `-u` flag makes sure to set this to the default push location. Henceforth you can just use `git push` from your myfixes branch to push your changes online. This is a great way to keep your source backed-up and accessible. Remember though that by default your repository will be public so everyone will be able to browse and download your code (same way as you can with Evennia itself). If you want secrecy you can change your repository to "Private" in the Github settings. Note though that if you do, you might have trouble contributing to Evennia (since we can't see the code you want to share). 
 
 *Note: If you hadn't setup a public key on GitHub or aren't asked for a username/password, you might get an error `403: Forbidden Access` at this stage. In that case, some users have reported that the workaround is to create a file `.netrc` under your home directory and add your credentials there:*
 
@@ -437,7 +437,7 @@ First update the Evennia master branch to the latest Evennia version:
 
 ```
 git checkout master
-git pull upstream
+git pull upstream master
 ```
 
 Next, create a new branch to hold your contribution. Let's call it the "fixing_strange_bug" branch:
@@ -474,7 +474,7 @@ Once your changes have been merged into Evennia your local `fixing_strange_bug` 
 git branch -D fixing_strange_bug
 ```
 
-to delete your work branch. Update your master branch ('checkout master` and then `git pull`) and you should get your fix back, now as a part of official Evennia! 
+to delete your work branch. Update your master branch (`checkout master` and then `git pull`) and you should get your fix back, now as a part of official Evennia! 
 
 
 ## GIT tips and tricks
@@ -487,6 +487,8 @@ Some of the GIT commands can feel a little long and clunky if you need to do the
 # - view brief status info
 git config --global alias.st 'status -s'
 ```
+
+Above, you only need to ever enter the `git config ...` command once - you have then added the new alias. Afterwards, just do `git st` to get status info. All the examples below follow the same template. 
 
 ```
 # git cl 
@@ -542,5 +544,5 @@ git config --global alias.diff 'diff --word-diff'
 git config --global alias.grep 'grep -Ii'
 ```
 
-To get a further feel for GIT there is also [a good youtube talk about it](https://www.youtube.com/watch?v=1ffBJ4sVUb4#t=1m58s) - it's a bit long but it will help you understand the underlying ideas behind GIT
+To get a further feel for GIT there is also [a good YouTube talk about it](https://www.youtube.com/watch?v=1ffBJ4sVUb4#t=1m58s) - it's a bit long but it will help you understand the underlying ideas behind GIT
 (which in turn makes it a lot more intuitive to use).

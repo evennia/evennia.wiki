@@ -211,7 +211,7 @@ Defend: Hold back and defend yourself
 
 ##### option-key 'key'
 
-The option's `key` is what the user should in order to choose that option. If given as a tuple, the
+The option's `key` is what the user should enter in order to choose that option. If given as a tuple, the
 first string of that tuple will be what is shown on-screen while the rest are aliases for picking
 that option. In the above example, the user could enter "Attack" (or "attack", it's not
 case-sensitive), "a" or "att" in order to attack the goblin. Aliasing is useful for adding custom
@@ -347,7 +347,7 @@ yourself.
 ## Customizing Menu formatting
 
 The `EvMenu` display of nodes, options etc are controlled by a series of formatting methods on the
-`EvMenu` class. To customize these, simjple create a new child class of `EvMenu` and override as
+`EvMenu` class. To customize these, simply create a new child class of `EvMenu` and override as
 needed. Here is an example:
 
 ```python
@@ -812,9 +812,9 @@ class CmdTestInput(Command):
     key = "test"
     def func(self):
         result = yield("Please enter something:")
-        self.caller.msg("You entered %s" % result)
+        self.caller.msg(f"You entered {result}.")
         result2 = yield("Now enter something else:")
-        self.caller.msg("You now entered %s." % result2)
+        self.caller.msg(f"You now entered {result2}.")
 ```
 
 Using `yield` is simple and intuitive, but it will only access input from `self.caller` and you
@@ -866,7 +866,7 @@ def callback(caller, prompt, user_input):
           True, stay in the prompt, which means this callback
           will be called again with the next user input.
     """
-    caller.msg("When asked '%s', you answered '%s'." % (prompt, user_input))
+    caller.msg(f"When asked '{prompt}', you answered '{user_input}'.")
 
 get_input(caller, "Write something! ", callback)
 ```
@@ -904,7 +904,7 @@ def yesno(caller, prompt, result):
         # will quit after this
     else:
         # the answer is not on the right yes/no form
-        caller.msg("Please answer Yes or No. \n%s" % prompt)
+        caller.msg("Please answer Yes or No. \n{prompt}")
 @        # returning True will make sure the prompt state is not exited
         return True
 

@@ -84,7 +84,7 @@ All keys starting with `prototype_` are for book keeping.
 The remaining keys determine actual aspects of the objects to spawn from this prototype:
 
  - `key` - the main object identifier. Defaults to "Spawned Object *X*", where *X* is a random integer.
- - `typeclass` - python-path to the typeclass to use. If not set, the `prototype_parent` should be 
+ - `typeclass` - A full python-path (from your gamedir) to the typeclass you want to use. If not set, the `prototype_parent` should be 
    defined, with `typeclass` defined somewhere in the parent chain. When creating a one-time prototype
    dict just for spawning, one could omit this - `settings.BASE_OBJECT_TYPECLASS` will be used instead.
  - `location` - this should be a `#dbref`.

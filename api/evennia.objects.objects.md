@@ -55,7 +55,7 @@ entities.
 -------------------
 
 ## DefaultCharacter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1915)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1922)]
 
 
  *This implements an Object puppeted by a Session - that is,*
@@ -232,7 +232,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultCharacter.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1925)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1932)]
 
 ```python
 create(cls, key, account, **kwargs)
@@ -253,6 +253,7 @@ create(cls, key, account, **kwargs)
 #### Kwargs:
  - **description** (str):  Brief description for this object.
  - **ip** (str):  IP address of creator (for object auditing).
+All other kwargs will be passed into the create_object call.
 
 #### Returns:
  - **character** (Object):  A newly created Character of the given typeclass.
@@ -263,7 +264,7 @@ create(cls, key, account, **kwargs)
 -------------------
 
 ## DefaultExit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2253)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2260)]
 
 
  *This is the base exit object - it connects a location to another.*
@@ -435,7 +436,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultExit.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2312)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2319)]
 
 ```python
 create(cls, key, account, source, dest, **kwargs)
@@ -467,7 +468,7 @@ create(cls, key, account, source, dest, **kwargs)
 -------------------
 
 ## DefaultObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L182)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L181)]
 
 
  *This is the root typeclass object, representing all entities that*
@@ -670,7 +671,7 @@ create(cls, key, account=None, **kwargs)
 -------------------
 
 ## DefaultRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2118)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2125)]
 
 
  *This is the base room object. It's just like any Object except its*
@@ -837,7 +838,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultRoom.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2129)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2136)]
 
 ```python
 create(cls, key, account, **kwargs)
@@ -866,7 +867,7 @@ create(cls, key, account, **kwargs)
 -------------------
 
 ## ExitCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2207)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2214)]
 
 
  *This is a command that simply cause the caller to traverse*
@@ -875,7 +876,7 @@ create(cls, key, account, **kwargs)
 
 
 ### ExitCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
 
 ```python
 __init__(self, **kwargs)
@@ -895,7 +896,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## ObjectSessionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L44)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L43)]
 
 
  *Handles the get/setting of the sessid*
@@ -904,7 +905,7 @@ __init__(self, **kwargs)
 
 
 ### ObjectSessionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L50)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L49)]
 
 ```python
 __init__(self, obj)

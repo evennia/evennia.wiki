@@ -46,7 +46,7 @@ ability to run timers.
 -------------------
 
 ### restart_scripts_after_flush
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L25)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L24)]
 
 ```python
 restart_scripts_after_flush()
@@ -60,7 +60,7 @@ restart_scripts_after_flush()
 -------------------
 
 ## DefaultScript
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L325)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L312)]
 
 
  *This is the base TypeClass for all Scripts. Scripts describe*
@@ -202,7 +202,7 @@ __init__(self, *args, **kwargs)
 
 
 ### DefaultScript.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L333)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L320)]
 
 ```python
 create(cls, key, **kwargs)
@@ -223,7 +223,7 @@ create(cls, key, **kwargs)
 -------------------
 
 ## DoNothing
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L697)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L687)]
 
 
  *A script that does nothing. Used as default fallback.*
@@ -363,7 +363,7 @@ __init__(self, *args, **kwargs)
 
 
 ### DoNothing.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L333)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L320)]
 
 ```python
 create(cls, key, **kwargs)
@@ -384,7 +384,7 @@ create(cls, key, **kwargs)
 -------------------
 
 ## ExtendedLoopingCall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L32)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L31)]
 
 
  *LoopingCall that can start at a delay different*
@@ -399,7 +399,7 @@ create(cls, key, **kwargs)
 
 
 ### ExtendedLoopingCall.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/twisted/internet/task.py#L68)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/twisted/internet/task.py#L68)]
 
 ```python
 __init__(self, f, *a, **kw)
@@ -417,7 +417,7 @@ __init__(self, f, *a, **kw)
 -------------------
 
 ## ScriptBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L147)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L146)]
 
 
  *Base class for scripts. Don't inherit from this, inherit from the*
@@ -562,7 +562,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## Store
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L710)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L700)]
 
 
  *Simple storage script*
@@ -702,7 +702,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Store.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L333)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L320)]
 
 ```python
 create(cls, key, **kwargs)

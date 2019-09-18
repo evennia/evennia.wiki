@@ -55,7 +55,7 @@ This defines how to edit help entries in Admin.
 
 
 ### HelpEntryAdmin.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L574)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L576)]
 
 ```python
 __init__(self, model, admin_site)
@@ -89,7 +89,7 @@ __init__(self, model, admin_site)
 
 
 ### HelpEntryForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/forms/models.py#L279)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/forms/models.py#L279)]
 
 ```python
 __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
@@ -127,7 +127,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 ### HelpTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv-0.9/lib/python3.7/site-packages/django/contrib/admin/options.py#L1995)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1992)]
 
 ```python
 __init__(self, parent_model, admin_site)

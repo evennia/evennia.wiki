@@ -96,11 +96,12 @@ Import this new echo command into the default command set and reload the server.
 
 ### About utils.delay()
 
-`utils.delay(delay, callback, persistent=False, *args, **kwargs)` is a useful function.  It will wait `delay` seconds, then call a function you give it as `callback(*args, **kwargs)`. 
+`utils.delay(timedelay, callback, persistent=False, *args, **kwargs)` is a useful function.  It will wait `timedelay` seconds, then call the `callback` function, optionally passing to it the arguments provided to utils.delay by way of *args and/or **kwargs`. 
 
-> If you are not familiar with the syntax`*args` and `**kwargs`, [see the Python documentation here](https://docs.python.org/2/tutorial/controlflow.html#arbitrary-argument-lists).
+> Note: The callback argument should be provided with a python path to the desired function, for instance `my_object.my_function` instead of `my_object.my_function()`. Otherwise my_function would get called and run immediately upon attempting to pass it to the delay function.
+If you want to provide arguments for utils.delay to use, when calling your callback function, you have to do it separatly, for instance using the utils.delay *args and/or **kwargs, as mentioned above.
 
-> Note that `callback` should *not* be called when you assign it. That is, if you send `callback(arg)` to `utils.delay` it would be called *immediately* rather than after the delay. You must send the function without calling it, passing the arguments and keyword arguments separately.
+> If you are not familiar with the syntax `*args` and `**kwargs`, [see the Python documentation here](https://docs.python.org/2/tutorial/controlflow.html#arbitrary-argument-lists).
 
 Looking at it you might think that `utils.delay(10, callback)` in the code above is just an alternative to some more familiar thing like `time.sleep(10)`. This is *not* the case. If you do `time.sleep(10)` you will in fact freeze the *entire server* for ten seconds! The `utils.delay()`is a thin wrapper around a Twisted [Deferred](http://twistedmatrix.com/documents/11.0.0/core/howto/defer.html) that will delay execution until 10 seconds have passed, but will do so asynchronously, without bothering anyone else (not even you - you can continue to do stuff normally while it waits to continue).
 

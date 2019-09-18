@@ -68,7 +68,7 @@ Evennia comes with a default set of commands for the Python newbies and for thos
 Evennia's source code is extensively documented and is [viewable online](https://github.com/evennia/evennia). We also have a comprehensive [online manual](https://github.com/evennia/evennia/wiki) with lots of examples. But while Python is considered a very easy programming language to get into, you do have a learning curve to climb if you are new to programming. You should probably sit down
 with a Python beginner's [tutorial](http://docs.python.org/tutorial/) (there are plenty of them on the web if you look around) so you at least know what you are seeing. See also our [link page](https://github.com/evennia/evennia/wiki/Links#wiki-litterature) for some reading suggestions. To efficiently code your dream game in Evennia you don't need to be a Python guru, but you do need to be able to read example code containing at least these basic Python features:
 
-- Importing and using python [modules](http://docs.python.org/2/tutorial/modules.html)
+- Importing and using python [modules](http://docs.python.org/3.7/tutorial/modules.html)
 - Using [variables](http://www.tutorialspoint.com/python/python_variable_types.htm), [conditional statements](http://docs.python.org/tutorial/controlflow.html#if-statements), [loops](http://docs.python.org/tutorial/controlflow.html#for-statements) and [functions](http://docs.python.org/tutorial/controlflow.html#defining-functions)
 - Using [lists, dictionaries and list comprehensions](http://docs.python.org/tutorial/datastructures.html)
 - Doing [string handling and formatting](http://docs.python.org/tutorial/introduction.html#strings)
@@ -84,7 +84,7 @@ If you *also* happen to know some web programming (HTML, CSS, Javascript) there 
 
 ### Where to from here?
 
-From here you can continue browsing the [online documentation](Home) to find more info about Evennia. Or you can jump into the [Tutorials](Tutorials) and get your hands dirty with code right away. If you want more reading there is also a longer article about Evennia in Volume 5, Issue 1 of the [Imaginary Realities](http://journal.imaginary-realities.com/volume-05/issue-01) e-magazine. 
+From here you can continue browsing the [online documentation](Home) to find more info about Evennia. Or you can jump into the [Tutorials](Tutorials) and get your hands dirty with code right away. You can also read the developer's [dev blog](https://evennia.blogspot.com/) for many tidbits and snippets about Evennia's development and structure.
 
 Some more hints: 
 

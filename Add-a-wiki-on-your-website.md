@@ -9,6 +9,8 @@ Fortunately, you don't have to create the features manually, since it has been d
 we can integrate their work quite easily with Django.  I have decided to focus on
 the [Django-wiki](http://django-wiki.readthedocs.io/).
 
+> Note: this article has been updated for Evennia 0.9.  If you're not yet using this version, be careful, as the django wiki doesn't support Python 2 anymore.  (Remove this note when enough time has passed.)
+
 The [Django-wiki](http://django-wiki.readthedocs.io/) offers a lot of features associated with wikis, is
 actively maintained (at this time, anyway), and isn't too difficult to install in Evennia.  You can
 see a [demonstration of Django-wiki here](https://demo.django.wiki).
@@ -32,62 +34,87 @@ one you use to run the `evennia` command.
 
 Install the wiki using pip:
 
-    pip install wiki==0.3.1
+    pip install wiki
 
-> Note: version 0.3.1 is needed for now since it is the last one to support Python2. Once Evennia moves to Python3, this restriction can be lifted. 
+> Note: this will install the last version of Django wiki. Version >0.4 doesn't support Python 2, so install wiki 0.3 if you haven't updated to Python 3 yet.
 
 It might take some time, the Django-wiki having some dependencies.
 
 ### Adding the wiki in the settings
 
 You will need to add a few settings to have the wiki app on your website.  Open your
-`server/conf/settings.py` file and add the following at the bottom:
+`server/conf/settings.py` file and add the following at the bottom (but before importing `secret_settings`).  Here's what you'll find in my own setting file (add the whole Django-wiki section):
 
 ```python
+r"""
+Evennia settings file.
+
+...
+
+"""
+
+# Use the defaults from Evennia unless explicitly overridden
+from evennia.settings_default import *
+
+######################################################################
+# Evennia base server config
+######################################################################
+
+# This is the name of your game. Make it catchy!
+SERVERNAME = "demowiki"
+
+######################################################################
+# Django-wiki settings
+######################################################################
 INSTALLED_APPS += (
-        'django.contrib.humanize',
-        'django_nyt',
-        'mptt',        
-        'sorl.thumbnail',
-        'wiki',
-        'wiki.plugins.attachments',
-        'wiki.plugins.notifications',
-        'wiki.plugins.images',
-        'wiki.plugins.macros',
+    'django.contrib.humanize.apps.HumanizeConfig',
+    'django_nyt.apps.DjangoNytConfig',
+    'mptt',
+    'sorl.thumbnail',
+    'wiki.apps.WikiConfig',
+    'wiki.plugins.attachments.apps.AttachmentsConfig',
+    'wiki.plugins.notifications.apps.NotificationsConfig',
+    'wiki.plugins.images.apps.ImagesConfig',
+    'wiki.plugins.macros.apps.MacrosConfig',
 )
 
-SITE_ID = 1
-
-# Disable creating new accounts from the wiki
+# Disable wiki handling of login/signup
 WIKI_ACCOUNT_HANDLING = False
 WIKI_ACCOUNT_SIGNUP_ALLOWED = False
 
-TEMPLATES[0]['OPTIONS']['context_processors'] += ['sekizai.context_processors.sekizai']
+######################################################################
+# Settings given in secret_settings.py override those in this file.
+######################################################################
+try:
+    from server.conf.secret_settings import *
+except ImportError:
+    print("secret_settings.py file not found or failed to import.")
 ```
 
 ### Adding the new URLs
 
 Next we need to add two URLs in our `web/urls.py` file.  Open it and compare the following output:
-you will need to add two URLs in `custom_patterns` and add two import lines:
+you will need to add two URLs in `custom_patterns` and add one import line:
 
 ```python
 from django.conf.urls import url, include
-from django_nyt.urls import get_pattern as get_nyt_pattern
-from wiki.urls import get_pattern as get_wiki_pattern
-# default evennia patterns
+from django.urls import path # NEW!
+
+# default evenni	a patterns
 from evennia.web.urls import urlpatterns
 
 # eventual custom patterns
 custom_patterns = [
-    url(r'^notifications/', get_nyt_pattern()),
-    url(r'^wiki/', get_wiki_pattern())
+    # url(r'/desired/url/', view, name='example'),
+    url('notifications/', include('django_nyt.urls')), # NEW!
+    url('wiki/', include('wiki.urls')), # NEW!
 ]
 
 # this is required by Django.
 urlpatterns = custom_patterns + urlpatterns
 ```
 
-You will probably need to copy line 2, 3, 9, and 10.  Be sure to place them correctly, as shown in
+You will probably need to copy line 2, 10, and 11.  Be sure to place them correctly, as shown in
 the example above.
 
 ### Running migrations
@@ -116,8 +143,7 @@ who can write, a specific article.
 These settings must be placed, as usual, in your `server/conf/settings.py` file.  They take a
 function as argument, said function (or callback) will be called with the article and the user.
 Remember, a Django user, for us, is an account.  So we could check lockstrings on them if needed.
-Here is a default setting to restrict the wiki: only builders can read it and write it.  The
-superuser has some additional privileges.
+Here is a default setting to restrict the wiki: only builders can write in it, but anyone (including non-logged in users) can read it.  The superuser has some additional privileges.
 
 ```python
 # In server/conf/settings.py
@@ -131,33 +157,54 @@ def is_builder(article, user):
     """Return True if user is a builder, False otherwise."""
     return not user.is_anonymous() and user.locks.check_lockstring(user, "perm(Builders)")
 
-# Who can assign/change ownership of an article?  Only the superuser
+def is_anyone(article, user):
+    """Return True even if the user is anonymous."""
+    return True
+
+# Who can create new groups and users from the wiki?
+WIKI_CAN_ADMIN = is_superuser
+# Who can change owner and group membership?
 WIKI_CAN_ASSIGN = is_superuser
+# Who can change group membership?
 WIKI_CAN_ASSIGN_OWNER = is_superuser
-
-# Who can change permission on an article?  Only the superuser
+# Who can change read/write access to groups or others?
 WIKI_CAN_CHANGE_PERMISSIONS = is_superuser
-
-# Who can delete an article?  All builders (that's soft deletion, nothing's lost)
+# Who can soft-delete an article?
 WIKI_CAN_DELETE = is_builder
-
-# Moderation is the superuser's job
+# Who can lock an article and permanently delete it?
 WIKI_CAN_MODERATE = is_superuser
-
-# Who can read and write?  All builders
-WIKI_CAN_READ = is_builder
+# Who can edit articles?
 WIKI_CAN_WRITE = is_builder
+# Who can read articles?
+WIKI_CAN_READ = is_anyone
 ```
 
-Here, we have created two functions: one to return `True` if the user is the superuser, one to
-return `True` if the user is a builder.  We then change settings to allow either the superuser or
+Here, we have created three functions: one to return `True` if the user is the superuser, one to
+return `True` if the user is a builder, one to return `True` no matter what (this includes if the user is anonymous, E.G. if it's not logged-in).  We then change settings to allow either the superuser or
 each builder to moderate, read, write, delete, and more.  You can, of course, add more functions,
-adapting them to your needs.  This is just a demonstration.
+adapting them to your need.  This is just a demonstration.
 
 Providing the `WIKI_CAN*...` settings will bypass the original permission system.  The superuser
-could change permissions of an article, but still, only builders would be able to read it.  If you
+could change permissions of an article, but still, only builders would be able to write it.  If you
 need something more custom, you will have to expand on the functions you use.
 
 ### Managing wiki pages from Evennia
 
-This section will have to be written when/if Django-wiki provides easy CRUD methods in its managers.
+Unfortunately, Django wiki doesn't provide a clear and clean entry point to read and write articles from Evennia and it doesn't seem to be a very high priority.  If you really need to keep Django wiki and to create and manage wiki pages from your code, you can do so, but this article won't elaborate, as this is somewhat more technical.
+
+However, it is a good opportunity to present a small project that has been created more recently: [evennia-wiki](https://github.com/vincent-lg/evennia-wiki) has been created to provide a simple wiki, more tailored to Evennia and easier to connect.  It doesn't, as yet, provide as many options as does Django wiki, but it's perfectly usable:
+
+- Pages have an inherent and much-easier to understand hierarchy based on URLs.
+- Article permissions are connected to Evennia groups and are much easier to accommodate specific requirements.
+- Articles can easily be created, read or updated from the Evennia code itself.
+- Markdown is fully-supported with a default integration to Bootstrap to look good on an Evennia website. Tables and table of contents are supported as well as wiki links.
+- The process to override wiki templates makes full use of the `template_overrides` directory.
+
+However evennia-wiki doesn't yet support:
+
+- Images in markdown and the uploading schema.  If images are important to you, please consider contributing to this new project.
+- Modifying permissions on a per page/setting basis.
+- Moving pages to new locations.
+- Viewing page history.
+
+Considering the list of features in Django wiki, obviously other things could be added to the list.  However, these features may be the most important and useful.  Additional ones might not be that necessary.  If you're interested in supporting this little project, you are more than welcome to [contribute to it](https://github.com/vincent-lg/evennia-wiki).  Thanks!
