@@ -2,11 +2,17 @@
 README
 ======
 
-Griatch 2013 -
+Griatch 2013, 2019
 
 This folder contains helper scripts for manipulating and creating wiki pages. For functions to work,
 the wiki repo folder must be stored together with the `evennia` repo and an initialized
 game folder (could have a dummy database) named `mygame`. 
+
+
+1. Run ./deploy_docs.sh - this will handle everything. May still need to edit update_rest_docs.py and sphinx/conf.py in 
+  in the sphinx-branch to add new pages to index and update Evennia-version/year respectively.
+
+If running the helpers in sequence, this is the process: 
 
 1. From the wiki repo, check out master branch, pull
 2. create_index.py        - (run from pylib dir). Creates the
