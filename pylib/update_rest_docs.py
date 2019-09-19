@@ -43,7 +43,7 @@ The conversion unfortunately means that there are occational conversion
 artifacts. Notably inter-documentation links and images may not work. This
 should hopefully not affect readability or understanding, but is something to
 keep in mind.
-"""
+""".format(now=now)
 
     toc = """
 .. _Evennia: http://www.evennia.com
@@ -269,7 +269,7 @@ This chapter groups various extra resources and pieces of information.
    Default-Command-Help
    Evennia-Devel
 
-    """.format(now=now)
+    """
 
     if full:
         return index + toc
