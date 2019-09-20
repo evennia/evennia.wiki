@@ -16,11 +16,13 @@ git push
 git checkout sphinx 
 git merge master 
 
-echo "Updating rest-docs. If having added new files, edit"
+echo ""
+echo "Check for conflicts above."
+echo " Updating rest-docs. If having added new files, edit"
 echo " update_rest_docs.py to include new pages."
 echo "Edit sphinx/conf.py to update version number and year"
-echo " ... continuing in 5 seconds ..."
-sleep 5
+echo " ... continuing in 10 seconds ..."
+sleep 10
 
 python update_rest_docs.py
 
