@@ -89,7 +89,7 @@ format_script_list(scripts)
 
 
 ### CmdAbout.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -128,7 +128,7 @@ __init__(self, **kwargs)
 
 
 ### CmdAccounts.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -163,7 +163,7 @@ __init__(self, **kwargs)
 
 
 ### CmdObjects.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -230,7 +230,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPy.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -265,7 +265,7 @@ __init__(self, **kwargs)
 
 
 ### CmdReload.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -308,7 +308,7 @@ __init__(self, **kwargs)
 
 
 ### CmdReset.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -353,7 +353,7 @@ __init__(self, **kwargs)
 
 
 ### CmdScripts.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -412,7 +412,7 @@ __init__(self, **kwargs)
 
 
 ### CmdServerLoad.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -455,7 +455,7 @@ __init__(self, **kwargs)
 
 
 ### CmdService.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -488,7 +488,7 @@ __init__(self, **kwargs)
 
 
 ### CmdShutdown.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -523,7 +523,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTickers.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -557,7 +557,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTime.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)

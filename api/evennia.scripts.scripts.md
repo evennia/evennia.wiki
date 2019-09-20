@@ -162,7 +162,7 @@ restart_scripts_after_flush()
 
 
 ### DefaultScript.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -323,7 +323,7 @@ create(cls, key, **kwargs)
 
 
 ### DoNothing.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -518,7 +518,7 @@ __init__(self, f, *a, **kw)
 
 
 ### ScriptBase.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -662,7 +662,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Store.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)

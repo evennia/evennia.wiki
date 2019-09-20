@@ -205,7 +205,7 @@ start_olc(caller, session=None, prototype=None)
 
 
 ### OLCMenu.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evmenu.py#L324)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evmenu.py#L323)]
 
 ```python
 __init__(self, caller, menudata, startnode="start", \

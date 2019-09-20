@@ -55,7 +55,7 @@ does this for you.
 -------------------
 
 ## ChannelCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L38)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L36)]
 
 
  *{channelkey} channel*
@@ -80,7 +80,7 @@ does this for you.
 
 
 ### ChannelCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -100,7 +100,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## ChannelHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L158)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L156)]
 
 
  *The ChannelHandler manages all active in-game channels and*
@@ -114,7 +114,7 @@ __init__(self, **kwargs)
 
 
 ### ChannelHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L170)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L168)]
 
 ```python
 __init__(self)

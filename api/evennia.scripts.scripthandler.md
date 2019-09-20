@@ -36,7 +36,7 @@ added to all game objects. You access it through the property
 -------------------
 
 ## ScriptHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L17)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L15)]
 
 
  *Implements the handler.  This sits on each game object.*
@@ -44,7 +44,7 @@ added to all game objects. You access it through the property
 
 
 ### ScriptHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L23)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L21)]
 
 ```python
 __init__(self, obj)

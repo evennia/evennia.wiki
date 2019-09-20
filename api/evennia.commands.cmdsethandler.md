@@ -94,7 +94,7 @@ the 'Fishing' set. Fishing from a boat? No problem!
 -------------------
 
 ### import_cmdset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L133)]
 
 ```python
 import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
@@ -126,7 +126,7 @@ import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
 -------------------
 
 ## CmdSetHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L244)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L243)]
 
 
  *The CmdSetHandler is always stored on an object, this object is supplied*
@@ -141,7 +141,7 @@ import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
 
 
 ### CmdSetHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L256)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L255)]
 
 ```python
 __init__(self, obj, init_true=True)

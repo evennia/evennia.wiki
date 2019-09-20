@@ -159,7 +159,7 @@ Account that are  controlled by the server.
 
 
 ### Bot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -305,7 +305,7 @@ __init__(self, *args, **kwargs)
 
 
 ### BotStarter.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -468,7 +468,7 @@ __init__(self, *args, **kwargs)
 
 
 ### GrapevineBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -630,7 +630,7 @@ __init__(self, *args, **kwargs)
 
 
 ### IRCBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -793,7 +793,7 @@ __init__(self, *args, **kwargs)
 
 
 ### RSSBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)

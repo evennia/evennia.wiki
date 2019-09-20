@@ -51,7 +51,7 @@ transparently through the decorating TypeClass.
 -------------------
 
 ## ContentsHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L27)]
 
 
  *Handles and caches the contents of an object to avoid excessive*
@@ -62,7 +62,7 @@ transparently through the decorating TypeClass.
 
 
 ### ContentsHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L37)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L35)]
 
 ```python
 __init__(self, obj)
@@ -84,7 +84,7 @@ __init__(self, obj)
 -------------------
 
 ## ObjectDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L121)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L119)]
 
 
  *All objects in the game use the ObjectDB model to store*
@@ -201,7 +201,7 @@ __init__(self, obj)
 
 
 ### ObjectDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)

@@ -70,7 +70,7 @@ these to create custom managers.
 -------------------
 
 ### call_at_first_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L66)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L64)]
 
 ```python
 call_at_first_save(sender, instance, created, **kwargs)
@@ -81,7 +81,7 @@ call_at_first_save(sender, instance, created, **kwargs)
 
 
 ### remove_attributes_on_delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L74)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L72)]
 
 ```python
 remove_attributes_on_delete(sender, instance, **kwargs)
@@ -95,7 +95,7 @@ remove_attributes_on_delete(sender, instance, **kwargs)
 -------------------
 
 ## DbHolder
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L126)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L124)]
 
 
  *Holder for allowing property access of attributes*
@@ -107,7 +107,7 @@ remove_attributes_on_delete(sender, instance, **kwargs)
 
 
 ### DbHolder.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L129)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L127)]
 
 ```python
 __init__(self, obj, name, manager_name="attributes")
@@ -125,7 +125,7 @@ __init__(self, obj, name, manager_name="attributes")
 -------------------
 
 ## TypeclassBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L93)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L91)]
 
 
  *Metaclass which should be set for the root of model proxies*
@@ -143,7 +143,7 @@ __init__(self, obj, name, manager_name="attributes")
 -------------------
 
 ## TypedObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L155)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L153)]
 
 
  *Abstract Django model.*
@@ -217,7 +217,7 @@ __init__(self, obj, name, manager_name="attributes")
 
 
 ### TypedObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -269,7 +269,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.web_get_create_url
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L781)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L779)]
 
 ```python
 web_get_create_url(cls)

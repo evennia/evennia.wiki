@@ -45,7 +45,7 @@ Modified for Evennia by Griatch and the Evennia community.
 -------------------
 
 ### dbsafe_decode
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L101)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L100)]
 
 ```python
 dbsafe_decode(value, compress_object=False)
@@ -56,7 +56,7 @@ dbsafe_decode(value, compress_object=False)
 
 
 ### dbsafe_encode
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L87)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L86)]
 
 ```python
 dbsafe_encode(value, compress_object=False, pickle_protocol=4)
@@ -67,7 +67,7 @@ dbsafe_encode(value, compress_object=False, pickle_protocol=4)
 
 
 ### wrap_conflictual_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L81)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L80)]
 
 ```python
 wrap_conflictual_object(obj)
@@ -81,7 +81,7 @@ wrap_conflictual_object(obj)
 -------------------
 
 ## PickledFormField
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L144)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L143)]
 
 
  *This represents one input field for the form.*
@@ -89,7 +89,7 @@ wrap_conflictual_object(obj)
 
 
 ### PickledFormField.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L159)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L158)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -107,7 +107,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## PickledObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L52)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L51)]
 
 
  *A subclass of string so it can be told whether a string is a pickled*
@@ -131,7 +131,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## PickledObjectField
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L189)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L188)]
 
 
  *A field that will accept *any* python object and store it in the*
@@ -161,7 +161,7 @@ __init__(self, *args, **kwargs)
 
 
 ### PickledObjectField.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L200)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -179,7 +179,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## PickledWidget
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L109)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L108)]
 
 
  *This is responsible for outputting HTML representing a given field.*

@@ -59,12 +59,6 @@ updating Evennia itself - Mac users can use the
   - Windows users need [MS Visual C++](https://aka.ms/vs/16/release/vs_buildtools.exe) and *maybe* [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
 - [Django](http://www.djangoproject.com) (v2.2), be warned that latest dev
   version is usually untested with Evennia)
-  - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is
-  often distributed with Django. As a backup you can also try the older
-  [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
-    - Rasbian-Linux users also need to install 'libjpeg62-turbo-dev' as missing
-    dependency to build Pillow.
-
 
 ## Linux Install
 

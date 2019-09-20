@@ -52,6 +52,7 @@ be of use when designing your own game.
 - [m_len](evennia.utils.utils#m_len)
 - [make_iter](evennia.utils.utils#make_iter)
 - [mod_import](evennia.utils.utils#mod_import)
+- [mod_import_from_path](evennia.utils.utils#mod_import_from_path)
 - [object_from_module](evennia.utils.utils#object_from_module)
 - [pad](evennia.utils.utils#pad)
 - [pypath_to_realpath](evennia.utils.utils#pypath_to_realpath)
@@ -876,7 +877,7 @@ make_iter(obj)
 
 
 ### mod_import
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1193)]
 
 ```python
 mod_import(module)
@@ -888,12 +889,30 @@ mod_import(module)
 #### Args:
  - **module** (str, module):  This can be either a Python path
   (dot-notation like `evennia.objects.models`), an absolute path
-  (e.g. `/home/eve/evennia/evennia/objects.models.py`) or an
+  (e.g. `/home/eve/evennia/evennia/objects/models.py`) or an
   already imported module object (e.g. `models`)
 #### Returns:
- - **module** (module or None):  An imported module. If the input argument was
+ - **** (module or None):  An imported module. If the input argument was
 already a module, this is returned as-is, otherwise the path is
 parsed and imported. Returns `None` and logs error if import failed.
+
+
+### mod_import_from_path
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1169)]
+
+```python
+mod_import_from_path(path)
+```
+
+
+ *Load a Python module at the specified path.*
+
+#### Args:
+ - **path** (str):  An absolute path to a Python module to load.
+
+#### Returns:
+ - **** (module or None):  An imported module if the path was a valid
+Python module. Returns `None` if the import failed.
 
 
 ### class_from_module

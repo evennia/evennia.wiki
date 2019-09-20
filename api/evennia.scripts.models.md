@@ -45,7 +45,6 @@ Common examples of uses of Scripts:
 
 - Exception
   - ObjectDoesNotExist
-- object
 - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
   - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
@@ -59,7 +58,7 @@ Common examples of uses of Scripts:
 -------------------
 
 ## ScriptDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L47)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45)]
 
 
  *The Script database representation.*
@@ -180,7 +179,7 @@ Common examples of uses of Scripts:
 
 
 ### ScriptDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
