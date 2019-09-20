@@ -26,7 +26,6 @@ All commands in Evennia inherit from the 'Command' class in this module.
 - Exception
   - _**[InterruptCommand](evennia.commands.command#interruptcommand)**_
 - object
-  - range
   - _**[Command](evennia.commands.command#command)**_
   - [LockHandler](evennia.locks.lockhandler#lockhandler)
   - [EvTable](evennia.utils.evtable#evtable)
@@ -43,7 +42,7 @@ All commands in Evennia inherit from the 'Command' class in this module.
 -------------------
 
 ## Command
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L100)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L98)]
 
 
  *Base command*
@@ -91,7 +90,7 @@ All commands in Evennia inherit from the 'Command' class in this module.
 
 
 ### Command.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -113,7 +112,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CommandMeta
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L84)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L82)]
 
 
  *The metaclass cleans up all properties on the class*
@@ -121,7 +120,7 @@ __init__(self, **kwargs)
 
 
 ### CommandMeta.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L88)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L86)]
 
 ```python
 __init__(cls, *args, **kwargs)
@@ -139,7 +138,7 @@ __init__(cls, *args, **kwargs)
 -------------------
 
 ## InterruptCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L625)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L623)]
 
 
  *Cleanly interrupt a command.*

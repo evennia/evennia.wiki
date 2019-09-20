@@ -22,7 +22,6 @@ Custom manager for Objects.
  **Module classes** (classes defined in this module are _**bold**_)
 
 - object
-  - int
   - chain
 - Node
   - Q
@@ -40,7 +39,7 @@ Custom manager for Objects.
 -------------------
 
 ## ObjectDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L23)]
 
 
  *This ObjectManager implements methods for searching*
@@ -92,7 +91,7 @@ __init__(self)
 -------------------
 
 ## ObjectManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L522)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L521)]
 
 
  *This ObjectManager implements methods for searching*

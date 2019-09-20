@@ -37,8 +37,6 @@ method. Otherwise all text will be returned to all connected sessions.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object
-  - range
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
     - _**[CmdCharCreate](evennia.commands.default.account#cmdcharcreate)**_
@@ -63,7 +61,7 @@ method. Otherwise all text will be returned to all connected sessions.
 -------------------
 
 ## CmdCharCreate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L112)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L110)]
 
 
  *create a new character*
@@ -79,7 +77,7 @@ method. Otherwise all text will be returned to all connected sessions.
 
 
 ### CmdCharCreate.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -99,7 +97,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdCharDelete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L178)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L176)]
 
 
  *delete a character - this cannot be undone!*
@@ -112,7 +110,7 @@ __init__(self, **kwargs)
 
 
 ### CmdCharDelete.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -132,7 +130,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdColorTest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L700)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L698)]
 
 
  *testing which colors your client support*
@@ -149,7 +147,7 @@ __init__(self, **kwargs)
 
 
 ### CmdColorTest.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -169,7 +167,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdIC
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L236)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L234)]
 
 
  *control an object you have permission to puppet*
@@ -190,7 +188,7 @@ __init__(self, **kwargs)
 
 
 ### CmdIC.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -210,7 +208,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdOOC
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L299)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L297)]
 
 
  *stop puppeting and go ooc*
@@ -225,7 +223,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOOC.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -245,7 +243,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdOOCLook
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L77)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L75)]
 
 
  *look while out-of-character*
@@ -258,7 +256,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOOCLook.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -278,7 +276,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdOption
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L462)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L460)]
 
 
  *Set an account option*
@@ -297,7 +295,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOption.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -317,7 +315,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdPassword
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L617)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L615)]
 
 
  *change your password*
@@ -330,7 +328,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPassword.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -350,7 +348,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdQuell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L811)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L809)]
 
 
  *use character's permissions instead of account's*
@@ -370,7 +368,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuell.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -390,7 +388,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdQuit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L658)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L656)]
 
 
  *quit the game*
@@ -407,7 +405,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuit.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -427,7 +425,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdSessions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L349)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L347)]
 
 
  *check your connected session(s)*
@@ -440,7 +438,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSessions.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -460,7 +458,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdStyle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L875)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L873)]
 
 
  *In-game style options*
@@ -475,7 +473,7 @@ __init__(self, **kwargs)
 
 
 ### CmdStyle.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -495,7 +493,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdWho
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L384)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L382)]
 
 
  *list who is currently online*
@@ -510,7 +508,7 @@ __init__(self, **kwargs)
 
 
 ### CmdWho.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -530,7 +528,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## MuxAccountLookCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L40)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/account.py#L38)]
 
 
  *Custom parent (only) parsing for OOC looking, sets a "playable"*
@@ -539,7 +537,7 @@ __init__(self, **kwargs)
 
 
 ### MuxAccountLookCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)

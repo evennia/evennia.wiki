@@ -44,7 +44,7 @@ respective handlers.
 -------------------
 
 ## AliasHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L421)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L420)]
 
 
  *A handler for the Alias Tag type.*
@@ -52,7 +52,7 @@ respective handlers.
 
 
 ### AliasHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L89)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L88)]
 
 ```python
 __init__(self, obj)
@@ -75,7 +75,7 @@ __init__(self, obj)
 -------------------
 
 ## PermissionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L429)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L428)]
 
 
  *A handler for the Permission Tag type.*
@@ -83,7 +83,7 @@ __init__(self, obj)
 
 
 ### PermissionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L89)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L88)]
 
 ```python
 __init__(self, obj)
@@ -106,7 +106,7 @@ __init__(self, obj)
 -------------------
 
 ## Tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L28)]
 
 
  *Tags are quick markers for objects in-game. An typeobject can have*
@@ -154,7 +154,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## TagHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L80)]
 
 
  *Generic tag-handler. Accessed via TypedObject.tags.*
@@ -162,7 +162,7 @@ __init__(self, *args, **kwargs)
 
 
 ### TagHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L89)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L88)]
 
 ```python
 __init__(self, obj)

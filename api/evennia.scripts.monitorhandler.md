@@ -43,7 +43,7 @@ functionality:
 -------------------
 
 ## MonitorHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L27)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L26)]
 
 
  *This is a resource singleton that allows for registering*
@@ -52,7 +52,7 @@ functionality:
 
 
 ### MonitorHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L33)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L32)]
 
 ```python
 __init__(self)

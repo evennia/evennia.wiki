@@ -90,7 +90,7 @@ WeaponRack
 
 
 ### CmdAttack.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -123,7 +123,7 @@ __init__(self, **kwargs)
 
 
 ### CmdClimb.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -154,7 +154,7 @@ __init__(self, **kwargs)
 
 
 ### CmdGetWeapon.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -182,7 +182,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLight.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -210,7 +210,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPressButton.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -241,7 +241,7 @@ __init__(self, **kwargs)
 
 
 ### CmdRead.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -479,7 +479,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdShiftRoot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -627,7 +627,7 @@ Also available as the `contents` property.
 
 
 ### CrumblingWall.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -791,7 +791,7 @@ Also available as the `contents` property.
 
 
 ### LightSource.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -960,7 +960,7 @@ Also available as the `contents` property.
 
 
 ### Obelisk.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1123,7 +1123,7 @@ Also available as the `contents` property.
 
 
 ### TutorialClimbable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1285,7 +1285,7 @@ Also available as the `contents` property.
 
 
 ### TutorialObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1447,7 +1447,7 @@ Also available as the `contents` property.
 
 
 ### TutorialReadable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1615,7 +1615,7 @@ Also available as the `contents` property.
 
 
 ### Weapon.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1788,7 +1788,7 @@ Also available as the `contents` property.
 
 
 ### WeaponRack.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
 
 ```python
 __init__(self, *args, **kwargs)

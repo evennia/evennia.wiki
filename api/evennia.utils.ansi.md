@@ -70,7 +70,6 @@ the ansi mapping.
 - dict
   - OrderedDict
 - object
-  - range
   - _**[ANSIParser](evennia.utils.ansi#ansiparser)**_
 - str
   - _**[ANSIString](evennia.utils.ansi#ansistring)**_
@@ -80,10 +79,10 @@ the ansi mapping.
 -------------------
 
 ### parse_ansi
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L469)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L468)]
 
 ```python
-parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7f7f2b84c9b0>, \
+parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7f2209243b00>, \
     xterm256=False, mxp=False)
 ```
 
@@ -102,7 +101,7 @@ parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser objec
 
 
 ### raw
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L519)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L518)]
 
 ```python
 raw(string)
@@ -117,10 +116,10 @@ raw(string)
 
 
 ### strip_ansi
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L487)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L486)]
 
 ```python
-strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f7f2b84c9b0>)
+strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f2209243b00>)
 ```
 
 
@@ -136,10 +135,10 @@ strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f7f2b84c9b
 
 
 ### strip_raw_ansi
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L503)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L502)]
 
 ```python
-strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f7f2b84c9b0>)
+strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f2209243b00>)
 ```
 
 
@@ -158,7 +157,7 @@ strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f7f2b8
 -------------------
 
 ## ANSIMeta
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L611)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L610)]
 
 
  *Many functions on ANSIString are just light wrappers around the string*
@@ -167,7 +166,7 @@ strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f7f2b8
 
 
 ### ANSIMeta.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L617)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L616)]
 
 ```python
 __init__(cls, *args, **kwargs)
@@ -185,7 +184,7 @@ __init__(cls, *args, **kwargs)
 -------------------
 
 ## ANSIParser
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L80)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L79)]
 
 
  *A class that parses ANSI markup*
@@ -206,7 +205,7 @@ __init__(cls, *args, **kwargs)
 -------------------
 
 ## ANSIString
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L633)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L632)]
 
 
  *Unicode-like object that is aware of ANSI codes.*
@@ -235,7 +234,7 @@ __init__(cls, *args, **kwargs)
 
 
 ### ANSIString.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L725)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L724)]
 
 ```python
 __init__(self, *_, **kwargs)

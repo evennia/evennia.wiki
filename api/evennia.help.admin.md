@@ -21,7 +21,6 @@ This defines how to edit help entries in Admin.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object
 - ModelAdmin
   - _**[HelpEntryAdmin](evennia.help.admin#helpentryadmin)**_
 - TabularInline
@@ -39,7 +38,7 @@ This defines how to edit help entries in Admin.
 -------------------
 
 ## HelpEntryAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L27)]
 
 
  *Sets up the admin manaager for help entries*
@@ -73,7 +72,7 @@ __init__(self, model, admin_site)
 -------------------
 
 ## HelpEntryForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L17)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L15)]
 
 
  *Defines how to display the help entry*
@@ -111,7 +110,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 -------------------
 
 ## HelpTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L12)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L10)]
 
 
  *A handler for inline Tags. This class should be subclassed in the admin of your models,*

@@ -21,7 +21,6 @@
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object
 - ModelAdmin
   - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
 - TabularInline
@@ -42,7 +41,7 @@
 -------------------
 
 ## ObjectAttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L15)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L13)]
 
 
  *Defines inline descriptions of Attributes (experimental)*
@@ -72,7 +71,7 @@ __init__(self, parent_model, admin_site)
 -------------------
 
 ## ObjectCreateForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L33)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L31)]
 
 
  *This form details the look of the fields.*
@@ -110,7 +109,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 -------------------
 
 ## ObjectDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L77)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L75)]
 
 
  *Describes the admin page for Objects.*
@@ -144,7 +143,7 @@ __init__(self, model, admin_site)
 -------------------
 
 ## ObjectEditForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L61)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L59)]
 
 
  *Form used for editing. Extends the create one with more fields*
@@ -182,7 +181,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 -------------------
 
 ## ObjectTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L22)]
 
 
  *Defines inline descriptions of Tags (experimental)*

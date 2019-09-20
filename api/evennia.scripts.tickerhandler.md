@@ -102,7 +102,7 @@ call the handler's `save()` and `restore()` methods when the server reboots.
 -------------------
 
 ## Ticker
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L89)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L88)]
 
 
  *Represents a repeatedly running task that calls*
@@ -112,7 +112,7 @@ call the handler's `save()` and `restore()` methods when the server reboots.
 
 
 ### Ticker.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L149)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L148)]
 
 ```python
 __init__(self, interval)
@@ -133,7 +133,7 @@ __init__(self, interval)
 -------------------
 
 ## TickerHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L293)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L292)]
 
 
  *The Tickerhandler maintains a pool of tasks for subscribing*
@@ -143,7 +143,7 @@ __init__(self, interval)
 
 
 ### TickerHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L302)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L301)]
 
 ```python
 __init__(self, save_name="ticker_storage")
@@ -164,7 +164,7 @@ __init__(self, save_name="ticker_storage")
 -------------------
 
 ## TickerPool
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L228)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L227)]
 
 
  *This maintains a pool of*
@@ -174,7 +174,7 @@ __init__(self, save_name="ticker_storage")
 
 
 ### TickerPool.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L236)]
 
 ```python
 __init__(self)
