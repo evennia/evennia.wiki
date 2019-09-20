@@ -73,15 +73,8 @@ Requirements
 -  Linux/Mac users may need the ``gcc`` and ``python-dev`` packages or
    equivalent.
 -  Windows users need `MS Visual C++`_ and *maybe* `pypiwin32`_.
--  `Django`_ (v2.2), be warned that latest dev
-   version is usually untested with Evennia)
--  `Pillow`_ (Python Image Library). This is
-   often distributed with Django. As a backup you can also try the older
-   `PIL`_, on which Pillow is based.
-
-   -  Rasbian-Linux users also need to install ‘libjpeg62-turbo-dev’ as
-      missing
-      dependency to build Pillow.
+-  | `Django`_ (v2.2), be warned that latest dev
+   | version is usually untested with Evennia)
 
 Linux Install
 -------------
@@ -675,8 +668,6 @@ Windows Troubleshooting
 .. _MS Visual C++: https://aka.ms/vs/16/release/vs_buildtools.exe
 .. _pypiwin32: https://pypi.python.org/pypi/pypiwin32
 .. _Django: http://www.djangoproject.com
-.. _Pillow: http://python-imaging.github.io/
-.. _PIL: http://www.pythonware.com/products/pil
 .. _Linux Troubleshooting: #linux-troubleshooting
 .. _Linux install video: https://youtu.be/tjiS2Bx5xb0
 .. _dependencies: #requirements

@@ -550,7 +550,7 @@ emit (CmdEmit)
         to accounts respectively.
 
 -  **key:** *emit*
--  **aliases:** *remit*, *pemit*
+-  **aliases:** *pemit*, *remit*
 -  **`locks`_:** *“cmd:perm(emit) or perm(Builder)”*
 -  **```help_category```_:** *“Admin”*
 -  **Source:** class ``CmdEmit`` in
@@ -727,7 +727,7 @@ batchcommands (CmdBatchCommands)
         Runs batches of commands from a batch-cmd text file (*.ev).
 
 -  **key:** *batchcommands*
--  **aliases:** *batchcommand*, *batchcmd*
+-  **aliases:** *batchcmd*, *batchcommand*
 -  **`locks`_:** *“cmd:perm(batchcommands) or perm(Developer)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdBatchCommands`` in
@@ -1038,7 +1038,7 @@ examine (CmdExamine)
         Append a * before the search string to examine an account.
 
 -  **key:** *examine*
--  **aliases:** *ex*, *exam*
+-  **aliases:** *exam*, *ex*
 -  **`locks`_:** *“cmd:perm(examine) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdExamine`` in
@@ -1569,7 +1569,7 @@ typeclass (CmdTypeclass)
         server settings.
 
 -  **key:** *typeclass*
--  **aliases:** *update*, *swap*, *type*, *parent*
+-  **aliases:** *update*, *swap*, *parent*, *type*
 -  **`locks`_:** *“cmd:perm(typeclass) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdTypeclass`` in
@@ -1811,7 +1811,7 @@ channels (CmdChannels)
         Use addcom/delcom to join and leave channels
 
 -  **key:** *channels*
--  **aliases:** *comlist*, *chanlist*, *clist*, *all channels*,
+-  **aliases:** *chanlist*, *comlist*, *clist*, *all channels*,
    *channellist*
 -  **`locks`_:** *“cmd: not pperm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
@@ -1880,7 +1880,7 @@ delcom (CmdDelCom)
         for that channel.
 
 -  **key:** *delcom*
--  **aliases:** *delaliaschan*, *delchanalias*
+-  **aliases:** *delchanalias*, *delaliaschan*
 -  **`locks`_:** *“cmd:not perm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
 -  **Source:** class ``CmdDelCom`` in
@@ -2124,7 +2124,7 @@ inventory (CmdInventory)
         Shows your inventory.
 
 -  **key:** *inventory*
--  **aliases:** *inv*, *i*
+-  **aliases:** *i*, *inv*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdInventory`` in
@@ -2200,7 +2200,7 @@ nick (CmdNick)
         for everyone to use, you need build privileges and the alias command.
 
 -  **key:** *nick*
--  **aliases:** *nicks*, *nickname*
+-  **aliases:** *nickname*, *nicks*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdNick`` in
@@ -2410,7 +2410,7 @@ objects (CmdObjects)
         given, <nr> defaults to 10.
 
 -  **key:** *objects*
--  **aliases:** *stats*, *listobjs*, *listobjects*, *db*
+-  **aliases:** *listobjs*, *listobjects*, *stats*, *db*
 -  **`locks`_:** *“cmd:perm(listobjects) or perm(Builder)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdObjects`` in
@@ -2552,7 +2552,7 @@ scripts (CmdScripts)
         Use script for managing commands on objects.
 
 -  **key:** *scripts*
--  **aliases:** *listscripts*, *globalscript*
+-  **aliases:** *globalscript*, *listscripts*
 -  **`locks`_:** *“cmd:perm(listscripts) or perm(Admin)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdScripts`` in
@@ -2729,7 +2729,7 @@ connect (CmdUnconnectedConnect)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *connect*
--  **aliases:** *conn*, *con*, *co*
+-  **aliases:** *co*, *con*, *conn*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedConnect`` in
@@ -2753,7 +2753,7 @@ create (CmdUnconnectedCreate)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *create*
--  **aliases:** *cr*, *cre*
+-  **aliases:** *cre*, *cr*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedCreate`` in
@@ -2798,7 +2798,7 @@ quit (CmdUnconnectedQuit)
         version is a bit more complicated.
 
 -  **key:** *quit*
--  **aliases:** *q*, *qu*
+-  **aliases:** *qu*, *q*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedQuit`` in
