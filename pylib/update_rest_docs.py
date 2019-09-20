@@ -21,7 +21,7 @@ def create_index(full=True):
     Build index file
     """
 
-    now = time.strftime("on %A %B %d, at %H:%M (GMT+1)")
+    now = time.strftime("%A %B %d, %Y, at %H:%M (GMT+1)")
     index = \
     """
 Introduction
@@ -35,7 +35,7 @@ to hang around for an answer, on the `Mailing list`_.
 
 Please note that this ReadTheDocs version of the documentation is
 auto-converted from the original documentation found in the `Evennia wiki`_. It
-represents the wiki as it looked *{now}*.
+represents the wiki as it looked on *{now}*.
 
 The converted version is supplied as a service for those wanting to have access
 to the documentation in an offline format, on their tablet or printed on paper.
