@@ -252,7 +252,7 @@ look (CmdOOCLook)
         Look in the ooc state.
 
 -  **key:** *look*
--  **aliases:** *l*, *ls*
+-  **aliases:** *ls*, *l*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdOOCLook`` in
@@ -550,7 +550,7 @@ emit (CmdEmit)
         to accounts respectively.
 
 -  **key:** *emit*
--  **aliases:** *pemit*, *remit*
+-  **aliases:** *remit*, *pemit*
 -  **`locks`_:** *“cmd:perm(emit) or perm(Builder)”*
 -  **```help_category```_:** *“Admin”*
 -  **Source:** class ``CmdEmit`` in
@@ -973,7 +973,7 @@ destroy (CmdDestroy)
         You can specify the /force switch to bypass this confirmation.
 
 -  **key:** *destroy*
--  **aliases:** *del*, *delete*
+-  **aliases:** *delete*, *del*
 -  **`locks`_:** *“cmd:perm(destroy) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdDestroy`` in
@@ -1038,7 +1038,7 @@ examine (CmdExamine)
         Append a * before the search string to examine an account.
 
 -  **key:** *examine*
--  **aliases:** *exam*, *ex*
+-  **aliases:** *ex*, *exam*
 -  **`locks`_:** *“cmd:perm(examine) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdExamine`` in
@@ -1072,7 +1072,7 @@ find (CmdFind)
         one is given.
 
 -  **key:** *find*
--  **aliases:** *locate*, *search*
+-  **aliases:** *search*, *locate*
 -  **`locks`_:** *“cmd:perm(find) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdFind`` in
@@ -1569,7 +1569,7 @@ typeclass (CmdTypeclass)
         server settings.
 
 -  **key:** *typeclass*
--  **aliases:** *update*, *swap*, *parent*, *type*
+-  **aliases:** *parent*, *type*, *swap*, *update*
 -  **`locks`_:** *“cmd:perm(typeclass) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdTypeclass`` in
@@ -1646,7 +1646,7 @@ addcom (CmdAddCom)
         aliases to an already joined channel.
 
 -  **key:** *addcom*
--  **aliases:** *aliaschan*, *chanalias*
+-  **aliases:** *chanalias*, *aliaschan*
 -  **`locks`_:** *“cmd:not pperm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
 -  **Source:** class ``CmdAddCom`` in
@@ -1811,8 +1811,8 @@ channels (CmdChannels)
         Use addcom/delcom to join and leave channels
 
 -  **key:** *channels*
--  **aliases:** *chanlist*, *comlist*, *clist*, *all channels*,
-   *channellist*
+-  **aliases:** *all channels*, *comlist*, *clist*, *channellist*,
+   *chanlist*
 -  **`locks`_:** *“cmd: not pperm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
 -  **Source:** class ``CmdChannels`` in
@@ -2147,7 +2147,7 @@ look (CmdLook)
         Observes your location or objects in your vicinity.
 
 -  **key:** *look*
--  **aliases:** *l*, *ls*
+-  **aliases:** *ls*, *l*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdLook`` in
@@ -2200,7 +2200,7 @@ nick (CmdNick)
         for everyone to use, you need build privileges and the alias command.
 
 -  **key:** *nick*
--  **aliases:** *nickname*, *nicks*
+-  **aliases:** *nicks*, *nickname*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdNick`` in
@@ -2228,7 +2228,7 @@ pose (CmdPose)
         automatically begin with your name.
 
 -  **key:** *pose*
--  **aliases:** *emote*, *:*
+-  **aliases:** *:*, *emote*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdPose`` in
@@ -2410,7 +2410,7 @@ objects (CmdObjects)
         given, <nr> defaults to 10.
 
 -  **key:** *objects*
--  **aliases:** *listobjs*, *listobjects*, *stats*, *db*
+-  **aliases:** *listobjects*, *listobjs*, *db*, *stats*
 -  **`locks`_:** *“cmd:perm(listobjects) or perm(Builder)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdObjects`` in
@@ -2552,7 +2552,7 @@ scripts (CmdScripts)
         Use script for managing commands on objects.
 
 -  **key:** *scripts*
--  **aliases:** *globalscript*, *listscripts*
+-  **aliases:** *listscripts*, *globalscript*
 -  **`locks`_:** *“cmd:perm(listscripts) or perm(Admin)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdScripts`` in
@@ -2702,7 +2702,7 @@ time (CmdTime)
         All it does is display the connect screen.
 
 -  **key:** \*\_\_unloggedin\_look\_command\*
--  **aliases:** *l*, *look*
+-  **aliases:** *look*, *l*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedLook`` in
@@ -2729,7 +2729,7 @@ connect (CmdUnconnectedConnect)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *connect*
--  **aliases:** *co*, *con*, *conn*
+-  **aliases:** *conn*, *con*, *co*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedConnect`` in
@@ -2753,7 +2753,7 @@ create (CmdUnconnectedCreate)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *create*
--  **aliases:** *cre*, *cr*
+-  **aliases:** *cr*, *cre*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedCreate`` in
