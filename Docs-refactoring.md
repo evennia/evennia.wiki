@@ -6,6 +6,12 @@ Note that this is not a forum. To keep things clean, each opinion text should id
 
 This is how to make a discussion entry for the whitepage. Use any markdown formatting you need. Also remember to copy your work to the clipboard before saving the page since if someone else edited the page since you started, you'll have to reload and write again.
 
+#### (Sept 23, 2019)
+    
+[This (now closed) issue by DamnedScholar](https://github.com/evennia/evennia/issues/1431) gives the following suggestion
+> I think it would be useful for the pages that explain how to use various features of Evennia to have explicit and easily visible links to the respective API entry or entries. Some pages do, but not all. I imagine this as a single entry at the top of the page [...].
+   
+
 ### Kovitikus (Sept. 11, 2019)
 
 [Batch Code](https://github.com/evennia/evennia/wiki/Batch-code-processor) should have a link in the developer area. It is currently only listed in the tutorials section as an afterthought to a tutorial title.
