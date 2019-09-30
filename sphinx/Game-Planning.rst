@@ -182,8 +182,8 @@ earlier you revise problems, the easier they will be to fix.
 A good idea is to host your code online (publicly or privately) using
 version control. Not only will this make it easy for multiple coders to
 collaborate (and have a bug-tracker etc), it also means your work is
-backed up at all times. `Here`_ are instructions for setting up a sane
-developer environment with proper version control.
+backed up at all times. The `Version Control`_ tutorial has instructions
+for setting up a sane developer environment with proper version control.
 
 “Tech Demo” Building
 ~~~~~~~~~~~~~~~~~~~~
@@ -282,7 +282,7 @@ small, exclusive crowd who have made their dream game a reality!
 .. _Scripts: Scripts.html
 .. _Tutorial World: Tutorial-World-Introduction.html
 .. _building a game from scratch: Tutorial-for-basic-MUSH-like-game.html
-.. _Here: Version-Control.html
+.. _Version Control: Version-Control.html
 .. _Online Setup: Online-Setup.html
 .. _Evennia game index: http://games.evennia.com/
 .. _perpetual beta: http://en.wikipedia.org/wiki/Perpetual_beta

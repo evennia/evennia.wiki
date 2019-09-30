@@ -550,7 +550,7 @@ emit (CmdEmit)
         to accounts respectively.
 
 -  **key:** *emit*
--  **aliases:** *remit*, *pemit*
+-  **aliases:** *pemit*, *remit*
 -  **`locks`_:** *“cmd:perm(emit) or perm(Builder)”*
 -  **```help_category```_:** *“Admin”*
 -  **Source:** class ``CmdEmit`` in
@@ -727,7 +727,7 @@ batchcommands (CmdBatchCommands)
         Runs batches of commands from a batch-cmd text file (*.ev).
 
 -  **key:** *batchcommands*
--  **aliases:** *batchcmd*, *batchcommand*
+-  **aliases:** *batchcommand*, *batchcmd*
 -  **`locks`_:** *“cmd:perm(batchcommands) or perm(Developer)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdBatchCommands`` in
@@ -973,7 +973,7 @@ destroy (CmdDestroy)
         You can specify the /force switch to bypass this confirmation.
 
 -  **key:** *destroy*
--  **aliases:** *delete*, *del*
+-  **aliases:** *del*, *delete*
 -  **`locks`_:** *“cmd:perm(destroy) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdDestroy`` in
@@ -1038,7 +1038,7 @@ examine (CmdExamine)
         Append a * before the search string to examine an account.
 
 -  **key:** *examine*
--  **aliases:** *ex*, *exam*
+-  **aliases:** *exam*, *ex*
 -  **`locks`_:** *“cmd:perm(examine) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdExamine`` in
@@ -1284,10 +1284,10 @@ set (CmdSetAttribute)
             char: Setting an attribute on a character (global search)
             character: Alias for char, as above.
 
-        Sets attributes on objects. The second form clears
-        a previously set attribute while the last form
-        inspects the current value of the attribute
-        (if any).
+        Sets attributes on objects. The second example form above clears a
+        previously set attribute while the third form inspects the current value of
+        the attribute (if any). The last one (with the star) is a shortcut for
+        operatin on a player Account rather than an Object.
 
         The most common data to save with this command are strings and
         numbers. You can however also set Python primitives such as lists,
@@ -1569,7 +1569,7 @@ typeclass (CmdTypeclass)
         server settings.
 
 -  **key:** *typeclass*
--  **aliases:** *parent*, *type*, *swap*, *update*
+-  **aliases:** *update*, *parent*, *type*, *swap*
 -  **`locks`_:** *“cmd:perm(typeclass) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdTypeclass`` in
@@ -1811,7 +1811,7 @@ channels (CmdChannels)
         Use addcom/delcom to join and leave channels
 
 -  **key:** *channels*
--  **aliases:** *all channels*, *comlist*, *clist*, *channellist*,
+-  **aliases:** *clist*, *all channels*, *comlist*, *channellist*,
    *chanlist*
 -  **`locks`_:** *“cmd: not pperm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
@@ -2124,7 +2124,7 @@ inventory (CmdInventory)
         Shows your inventory.
 
 -  **key:** *inventory*
--  **aliases:** *i*, *inv*
+-  **aliases:** *inv*, *i*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdInventory`` in
@@ -2200,7 +2200,7 @@ nick (CmdNick)
         for everyone to use, you need build privileges and the alias command.
 
 -  **key:** *nick*
--  **aliases:** *nicks*, *nickname*
+-  **aliases:** *nickname*, *nicks*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdNick`` in
@@ -2410,7 +2410,7 @@ objects (CmdObjects)
         given, <nr> defaults to 10.
 
 -  **key:** *objects*
--  **aliases:** *listobjects*, *listobjs*, *db*, *stats*
+-  **aliases:** *stats*, *listobjects*, *db*, *listobjs*
 -  **`locks`_:** *“cmd:perm(listobjects) or perm(Builder)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdObjects`` in
@@ -2439,8 +2439,8 @@ py (CmdPy)
             being parsed as HTML in the webclient but not in telnet clients)
 
         Without argument, open a Python console in-game. This is a full console,
-        accepting multi-line Python code for testing and debugging. Type `exit` to
-        return to the game. If Evennia is reloaded, thek console will be closed.
+        accepting multi-line Python code for testing and debugging. Type `exit()` to
+        return to the game. If Evennia is reloaded, the console will be closed.
 
         Enter a line of instruction after the 'py' command to execute it
         immediately.  Separate multiple commands by ';' or open the code editor
@@ -2702,7 +2702,7 @@ time (CmdTime)
         All it does is display the connect screen.
 
 -  **key:** \*\_\_unloggedin\_look\_command\*
--  **aliases:** *look*, *l*
+-  **aliases:** *l*, *look*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedLook`` in
@@ -2729,7 +2729,7 @@ connect (CmdUnconnectedConnect)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *connect*
--  **aliases:** *conn*, *con*, *co*
+-  **aliases:** *conn*, *co*, *con*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedConnect`` in
@@ -2753,7 +2753,7 @@ create (CmdUnconnectedCreate)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *create*
--  **aliases:** *cr*, *cre*
+-  **aliases:** *cre*, *cr*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedCreate`` in
