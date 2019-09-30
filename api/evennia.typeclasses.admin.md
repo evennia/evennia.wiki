@@ -50,7 +50,7 @@
 -------------------
 
 ## AttributeForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L155)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L166)]
 
 
  *This form overrides the base behavior of the ModelForm that would be used for a Attribute-through-model.*
@@ -71,7 +71,7 @@
 
 
 ### AttributeForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L182)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -92,7 +92,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## AttributeFormSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L250)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L267)]
 
 
  *Attribute version of TagFormSet, as above.*
@@ -152,7 +152,7 @@ __init__(self, data=None, files=None, instance=None, save_as_new=False, \
 -------------------
 
 ## AttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L288)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L310)]
 
 
  *A handler for inline Attributes. This class should be subclassed in the admin of your models,*
@@ -220,7 +220,7 @@ __init__(self, model, admin_site)
 -------------------
 
 ## TagForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L20)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L21)]
 
 
  *This form overrides the base behavior of the ModelForm that would be used for a*
@@ -241,7 +241,7 @@ __init__(self, model, admin_site)
 
 
 ### TagForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L45)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L53)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -262,7 +262,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## TagFormSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L88)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L96)]
 
 
  *The Formset handles all the inline forms that are grouped together on the change page of the*
@@ -328,7 +328,7 @@ __init__(self, data=None, files=None, instance=None, save_as_new=False, \
 -------------------
 
 ## TagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L123)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L132)]
 
 
  *A handler for inline Tags. This class should be subclassed in the admin of your models,*

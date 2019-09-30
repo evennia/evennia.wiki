@@ -201,7 +201,7 @@ script = create.create_script()
 -------------------
 
 ### read_batchfile
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L192)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L195)]
 
 ```python
 read_batchfile(pythonpath, file_ending=".py")
@@ -227,7 +227,7 @@ read_batchfile(pythonpath, file_ending=".py")
 
 
 ### tb_filename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L294)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L299)]
 
 ```python
 tb_filename(tb)
@@ -238,7 +238,7 @@ tb_filename(tb)
 
 
 ### tb_iter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L299)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L304)]
 
 ```python
 tb_iter(tb)
@@ -252,7 +252,7 @@ tb_iter(tb)
 -------------------
 
 ## BatchCodeProcessor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L306)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L311)]
 
 
  *This implements a batch-code processor*
@@ -268,7 +268,7 @@ tb_iter(tb)
 -------------------
 
 ## BatchCommandProcessor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L244)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L248)]
 
 
  *This class implements a batch-command processor.*

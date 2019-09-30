@@ -40,7 +40,7 @@ all Attributes and TypedObjects).
 -------------------
 
 ## TypeclassManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L507)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L521)]
 
 
  *Manager for the typeclasses. The main purpose of this manager is*
@@ -73,7 +73,7 @@ __init__(self)
 -------------------
 
 ## TypedObjectManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L21)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L22)]
 
 
  *Common ObjectManager for all dbobjects.*

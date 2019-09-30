@@ -75,7 +75,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## Mob
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L60)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L61)]
 
 
  *This is a state-machine AI mobile. It has several states which are*
@@ -225,7 +225,7 @@ Also available as the `contents` property.
 
 
 ### Mob.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L265)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -269,7 +269,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## MobCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L51)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L52)]
 
 
  *Holds the admin command controlling the mob*
@@ -277,7 +277,7 @@ __init__(self, *args, **kwargs)
 
 
 ### MobCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L163)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L174)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)

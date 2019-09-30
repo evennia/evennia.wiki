@@ -38,7 +38,7 @@
 -------------------
 
 ## ScriptAttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L22)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L23)]
 
 
  *Inline attribute tags.*
@@ -68,7 +68,7 @@ __init__(self, parent_model, admin_site)
 -------------------
 
 ## ScriptDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L31)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L33)]
 
 
  *Displaying the main Script page.*

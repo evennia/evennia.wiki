@@ -39,7 +39,7 @@ This defines how Comm models are displayed in the web admin interface.
 -------------------
 
 ## ChannelAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L47)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L59)]
 
 
  *Defines display for Channel objects*
@@ -103,7 +103,7 @@ __init__(self, parent_model, admin_site)
 -------------------
 
 ## ChannelTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L21)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L22)]
 
 
  *Inline display of Channel Tags - experimental*
@@ -133,7 +133,7 @@ __init__(self, parent_model, admin_site)
 -------------------
 
 ## MsgAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L30)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L32)]
 
 
  *Defines display for Msg objects*

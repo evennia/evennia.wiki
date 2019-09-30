@@ -48,7 +48,7 @@ game world, policy info, rules and similar.
 -------------------
 
 ## HelpEntry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L31)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L33)]
 
 
  *A generic help entry.*
@@ -109,7 +109,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### HelpEntry.web_get_create_url
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L131)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L145)]
 
 ```python
 web_get_create_url(cls)

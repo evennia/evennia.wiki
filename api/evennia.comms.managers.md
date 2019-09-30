@@ -39,7 +39,7 @@ Comm system components.
 -------------------
 
 ### dbref
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L32)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L34)]
 
 ```python
 dbref(inp, reqhash=True)
@@ -59,7 +59,7 @@ dbref(inp, reqhash=True)
 
 
 ### identify_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L58)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L60)]
 
 ```python
 identify_object(inp)
@@ -79,7 +79,7 @@ identify_object(inp)
 
 
 ### to_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L88)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L90)]
 
 ```python
 to_object(inp, objtype="account")
@@ -101,7 +101,7 @@ to_object(inp, objtype="account")
 -------------------
 
 ## ChannelDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L321)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L336)]
 
 
  *This ChannelManager implements methods for searching and*
@@ -140,7 +140,7 @@ __init__(self)
 -------------------
 
 ## ChannelManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L416)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L435)]
 
 
  *Wrapper to group the typeclass manager to a consistent name.*
@@ -186,7 +186,7 @@ __init__(self)
 -------------------
 
 ## MsgManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L137)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L140)]
 
 
  *This MsgManager implements methods for searching and manipulating*

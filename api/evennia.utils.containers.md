@@ -54,7 +54,7 @@ evennia.OPTION_CLASSES
 
 
 ### Container.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L33)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L34)]
 
 ```python
 __init__(self)
@@ -72,7 +72,7 @@ __init__(self)
 -------------------
 
 ## GlobalScriptContainer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L90)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L92)]
 
 
  *Simple Handler object loaded by the Evennia API to contain and manage a*
@@ -90,7 +90,7 @@ __init__(self)
 
 
 ### GlobalScriptContainer.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L105)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L108)]
 
 ```python
 __init__(self)
@@ -109,7 +109,7 @@ __init__(self)
 -------------------
 
 ## OptionContainer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L81)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L82)]
 
 
  *Loads and stores the final list of OPTION CLASSES.*
@@ -119,7 +119,7 @@ __init__(self)
 
 
 ### OptionContainer.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L33)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/containers.py#L34)]
 
 ```python
 __init__(self)

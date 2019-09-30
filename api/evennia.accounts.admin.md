@@ -49,7 +49,7 @@
 -------------------
 
 ## AccountAttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L177)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L192)]
 
 
  *Inline Account Attributes.*
@@ -79,7 +79,7 @@ __init__(self, parent_model, admin_site)
 -------------------
 
 ## AccountDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L186)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L202)]
 
 
  *This is the main creation screen for Users/accounts*
@@ -181,7 +181,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## AccountForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L83)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L82)]
 
 
  *Defines how to display Accounts*
@@ -219,7 +219,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 -------------------
 
 ## AccountInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L145)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L149)]
 
 
  *Inline creation of Account*
@@ -249,7 +249,7 @@ __init__(self, parent_model, admin_site)
 -------------------
 
 ## AccountTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L168)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/admin.py#L182)]
 
 
  *Inline Account Tags.*

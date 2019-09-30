@@ -142,7 +142,7 @@ table string.
 -------------------
 
 ### fill
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L292)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L294)]
 
 ```python
 fill(text, width=78, **kwargs)
@@ -166,7 +166,7 @@ filling behaviour.
 
 
 ### wrap
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L272)]
 
 ```python
 wrap(text, width=78, **kwargs)
@@ -211,7 +211,7 @@ wrapping behaviour.
 -------------------
 
 ## EvCell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L315)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L318)]
 
 
  *Holds a single data cell for the table. A cell has a certain width*
@@ -221,7 +221,7 @@ wrapping behaviour.
 
 
 ### EvCell.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L323)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L326)]
 
 ```python
 __init__(self, data, **kwargs)
@@ -294,7 +294,7 @@ pad_char (str)- pad character to use for padding. This is overruled
 -------------------
 
 ## EvColumn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L851)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L919)]
 
 
  *This class holds a list of Cells to represent a column of a table.*
@@ -307,7 +307,7 @@ pad_char (str)- pad character to use for padding. This is overruled
 
 
 ### EvColumn.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L862)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L930)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -331,7 +331,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## EvTable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L974)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1045)]
 
 
  *The table class holds a list of EvColumns, each consisting of EvCells so*
@@ -340,7 +340,7 @@ __init__(self, *args, **kwargs)
 
 
 ### EvTable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L980)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1051)]
 
 ```python
 __init__(self, *args, **kwargs)

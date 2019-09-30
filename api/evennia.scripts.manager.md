@@ -37,7 +37,7 @@ The custom manager for Scripts.
 -------------------
 
 ## ScriptDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L14)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L15)]
 
 
  *This Scriptmanager implements methods for searching*
@@ -85,7 +85,7 @@ __init__(self)
 -------------------
 
 ## ScriptManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L282)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L288)]
 
 
  *This Scriptmanager implements methods for searching*

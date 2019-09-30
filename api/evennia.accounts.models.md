@@ -55,7 +55,7 @@ account info and OOC account configuration variables etc.
 -------------------
 
 ## AccountDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/models.py#L48)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/models.py#L49)]
 
 
  *This is a special model using Django's 'profile' functionality*
@@ -165,7 +165,7 @@ account info and OOC account configuration variables etc.
 
 
 ### AccountDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L265)]
 
 ```python
 __init__(self, *args, **kwargs)

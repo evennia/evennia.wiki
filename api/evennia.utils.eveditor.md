@@ -79,7 +79,7 @@ and offers basic handling of indentation.
 -------------------
 
 ## CmdEditorBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L212)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L218)]
 
 
  *Base parent for editor commands*
@@ -107,7 +107,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdEditorGroup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L384)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L395)]
 
 
  *Commands for the editor*
@@ -135,7 +135,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdLineInput
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L344)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L355)]
 
 
  *No command match - Inputs line of text into buffer.*
@@ -163,7 +163,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdSaveYesNo
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L172)]
 
 
  *Save the editor state on quit. This catches*
@@ -193,7 +193,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## EvEditor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L690)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L755)]
 
 
  *This defines a line editor object. It creates all relevant commands*
@@ -203,7 +203,7 @@ __init__(self, **kwargs)
 
 
 ### EvEditor.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L698)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L763)]
 
 ```python
 __init__(self, caller, loadfunc=None, savefunc=None, quitfunc=None, key="", \
@@ -252,7 +252,7 @@ non-persistent mode no such restrictions exist.
 -------------------
 
 ## EvEditorCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L674)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L737)]
 
 
  *CmdSet for the editor commands*
@@ -260,7 +260,7 @@ non-persistent mode no such restrictions exist.
 
 
 ### EvEditorCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L163)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L174)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -286,7 +286,7 @@ __init__(self, cmdsetobj=None, key=None)
 -------------------
 
 ## SaveYesNoCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L195)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L199)]
 
 
  *Stores the yesno question*
@@ -294,7 +294,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### SaveYesNoCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L163)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L174)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)

@@ -46,7 +46,7 @@ command method rather than caller.msg().
 
 
 ### AccountCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L163)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L174)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)

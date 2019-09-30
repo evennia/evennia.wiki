@@ -72,7 +72,7 @@ command line. The processing of a command works as follows:
 -------------------
 
 ### cmdhandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/twisted/internet/defer.py#L471)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/twisted/internet/defer.py#L501)]
 
 ```python
 cmdhandler(*args, **kwargs)
@@ -122,7 +122,7 @@ default Evennia.
 
 
 ### get_and_merge_cmdsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/twisted/internet/defer.py#L254)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/twisted/internet/defer.py#L268)]
 
 ```python
 get_and_merge_cmdsets(*args, **kwargs)
@@ -158,7 +158,7 @@ over same-named and same-prio commands on Account and Session).
 -------------------
 
 ## ErrorReported
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L244)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L257)]
 
 
  *Re-raised when a subsructure already reported the error*
@@ -166,7 +166,7 @@ over same-named and same-prio commands on Account and Session).
 
 
 ### ErrorReported.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L247)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L260)]
 
 ```python
 __init__(self, raw_string)
@@ -184,7 +184,7 @@ __init__(self, raw_string)
 -------------------
 
 ## ExecSystemCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L235)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L248)]
 
 
  *Run a system command*
@@ -192,7 +192,7 @@ __init__(self, raw_string)
 
 
 ### ExecSystemCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L238)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L251)]
 
 ```python
 __init__(self, syscmd, sysarg)
@@ -210,7 +210,7 @@ __init__(self, syscmd, sysarg)
 -------------------
 
 ## NoCmdSets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L243)]
 
 
  *No cmdsets found. Critical error.*

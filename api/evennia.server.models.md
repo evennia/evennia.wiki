@@ -39,7 +39,7 @@ manager's conf() method.
 -------------------
 
 ## ServerConfig
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L27)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L28)]
 
 
  *On-the fly storage of global settings.*
