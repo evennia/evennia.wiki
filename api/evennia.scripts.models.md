@@ -58,7 +58,7 @@ Common examples of uses of Scripts:
 -------------------
 
 ## ScriptDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L46)]
 
 
  *The Script database representation.*
@@ -179,7 +179,7 @@ Common examples of uses of Scripts:
 
 
 ### ScriptDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L265)]
 
 ```python
 __init__(self, *args, **kwargs)

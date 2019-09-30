@@ -100,7 +100,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## ChannelHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L156)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L160)]
 
 
  *The ChannelHandler manages all active in-game channels and*
@@ -114,7 +114,7 @@ __init__(self, **kwargs)
 
 
 ### ChannelHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L168)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L172)]
 
 ```python
 __init__(self)

@@ -44,7 +44,7 @@ which is a non-db version of Attributes.
 -------------------
 
 ### initialize_nick_templates
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L751)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L824)]
 
 ```python
 initialize_nick_templates(in_template, out_template)
@@ -69,7 +69,7 @@ initialize_nick_templates(in_template, out_template)
 
 
 ### parse_nick_template
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L792)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L865)]
 
 ```python
 parse_nick_template(string, template_regex, outtemplate)
@@ -176,7 +176,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## AttributeHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L216)]
 
 
  *Handler for adding Attributes to the object.*
@@ -184,7 +184,7 @@ __init__(self, *args, **kwargs)
 
 
 ### AttributeHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L208)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L227)]
 
 ```python
 __init__(self, obj)
@@ -202,7 +202,7 @@ __init__(self, obj)
 -------------------
 
 ## NAttributeHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L939)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L1027)]
 
 
  *This stand-alone handler manages non-database saving.*
@@ -213,7 +213,7 @@ __init__(self, obj)
 
 
 ### NAttributeHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L947)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L1035)]
 
 ```python
 __init__(self, obj)
@@ -231,7 +231,7 @@ __init__(self, obj)
 -------------------
 
 ## NickHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L811)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L884)]
 
 
  *Handles the addition and removal of Nicks. Nicks are special*
@@ -241,7 +241,7 @@ __init__(self, obj)
 
 
 ### NickHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L820)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L894)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -259,7 +259,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## NickTemplateInvalid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L747)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L820)]
 
 
  *Inappropriate argument value (of correct type).*

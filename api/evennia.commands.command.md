@@ -112,7 +112,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CommandMeta
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L82)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L80)]
 
 
  *The metaclass cleans up all properties on the class*
@@ -120,7 +120,7 @@ __init__(self, **kwargs)
 
 
 ### CommandMeta.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L86)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L85)]
 
 ```python
 __init__(cls, *args, **kwargs)
@@ -138,7 +138,7 @@ __init__(cls, *args, **kwargs)
 -------------------
 
 ## InterruptCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L623)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L643)]
 
 
  *Cleanly interrupt a command.*

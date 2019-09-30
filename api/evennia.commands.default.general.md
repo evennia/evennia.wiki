@@ -45,7 +45,7 @@ General Character commands usually available to all characters
 -------------------
 
 ## CmdAccess
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L637)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L681)]
 
 
  *show your current game access*
@@ -79,7 +79,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdDrop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L398)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L436)]
 
 
  *drop something*
@@ -113,7 +113,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdGet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L348)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L388)]
 
 
  *pick up something*
@@ -147,7 +147,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdGive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L442)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L481)]
 
 
  *give away something to someone*
@@ -181,7 +181,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdHome
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L17)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L28)]
 
 
  *move to your character's home location*
@@ -214,7 +214,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdInventory
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L320)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L359)]
 
 
  *view inventory*
@@ -248,7 +248,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdLook
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L44)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L55)]
 
 
  *look at location or object*
@@ -283,7 +283,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdNick
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L77)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L89)]
 
 
  *define a personal alias/nick by defining a string to*
@@ -348,7 +348,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdPose
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L593)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L637)]
 
 
  *strike a pose*
@@ -388,7 +388,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdSay
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L515)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L559)]
 
 
  *speak as your character*
@@ -421,7 +421,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdSetDesc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L489)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L532)]
 
 
  *describe yourself*
@@ -456,7 +456,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdWhisper
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L551)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L595)]
 
 
  *Speak privately as your character to another*

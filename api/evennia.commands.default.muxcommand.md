@@ -34,7 +34,7 @@ is also an Account/OOC version that makes sure caller is an Account object.
 -------------------
 
 ## MuxAccountCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L239)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L249)]
 
 
  *This is an on-Account version of the MuxCommand. Since these commands sit*

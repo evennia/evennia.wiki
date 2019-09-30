@@ -41,6 +41,7 @@ Models covered:
 - [create_channel](evennia.utils.create#create_channel)
 - [create_help_entry](evennia.utils.create#create_help_entry)
 - [create_message](evennia.utils.create#create_message)
+- [create_msg](evennia.utils.create#create_msg)
 - [create_object](evennia.utils.create#create_object)
 - [create_script](evennia.utils.create#create_script)
 - [help_entry](evennia.utils.create#help_entry)
@@ -58,7 +59,7 @@ Models covered:
 -------------------
 
 ### create_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L412)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L472)]
 
 ```python
 create_account(key, email, password, typeclass=None, is_superuser=False, \
@@ -99,7 +100,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L356)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L416)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -130,7 +131,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L412)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L472)]
 
 ```python
 create_account(key, email, password, typeclass=None, is_superuser=False, \
@@ -171,7 +172,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L356)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L416)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -202,7 +203,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L255)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L313)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None, \
@@ -228,7 +229,39 @@ create_help_entry(key, entrytext, category="General", locks=None, \
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L307)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L366)]
+
+```python
+create_message(senderobj, message, channels=None, receivers=None, \
+    locks=None, header=None)
+```
+
+
+ *Create a new communication Msg. Msgs represent a unit of*
+ *database-persistent communication between entites.*
+
+#### Args:
+ - **senderobj** (Object or Account):  The entity sending the Msg.
+ - **message** (str):  Text with the message. Eventual headers, titles
+  etc should all be included in this text string. Formatting
+  will be retained.
+ - **channels** (Channel, key or list):  A channel or a list of channels to
+  send to. The channels may be actual channel objects or their
+  unique key strings.
+ - **receivers** (Object, Account, str or list):  An Account/Object to send
+  to, or a list of them. May be Account objects or accountnames.
+ - **locks** (str):  Lock definition string.
+ - **header** (str):  Mime-type or other optional information for the message
+
+#### Notes:
+The Comm system is created very open-ended, so it's fully possible
+to let a message both go to several channels and to several
+receivers at the same time, it's up to the command definitions to
+limit this as desired.
+
+
+### create_message
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L366)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -260,7 +293,7 @@ limit this as desired.
 
 
 ### create_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L62)]
 
 ```python
 create_object(typeclass=None, key=None, location=None, home=None, \
@@ -303,7 +336,7 @@ ObjectDB.DoesNotExist: If trying to create an Object with
 
 
 ### create_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L186)]
 
 ```python
 create_script(typeclass=None, key=None, obj=None, account=None, \
@@ -350,7 +383,7 @@ create_script(typeclass=None, key=None, obj=None, account=None, \
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L255)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L313)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None, \
@@ -376,7 +409,7 @@ create_help_entry(key, entrytext, category="General", locks=None, \
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L307)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L366)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -408,7 +441,7 @@ limit this as desired.
 
 
 ### create_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L62)]
 
 ```python
 create_object(typeclass=None, key=None, location=None, home=None, \
@@ -451,7 +484,7 @@ ObjectDB.DoesNotExist: If trying to create an Object with
 
 
 ### create_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L186)]
 
 ```python
 create_script(typeclass=None, key=None, obj=None, account=None, \

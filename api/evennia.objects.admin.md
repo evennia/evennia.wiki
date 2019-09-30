@@ -71,7 +71,7 @@ __init__(self, parent_model, admin_site)
 -------------------
 
 ## ObjectCreateForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L31)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L33)]
 
 
  *This form details the look of the fields.*
@@ -109,7 +109,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 -------------------
 
 ## ObjectDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L75)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L88)]
 
 
  *Describes the admin page for Objects.*
@@ -143,7 +143,7 @@ __init__(self, model, admin_site)
 -------------------
 
 ## ObjectEditForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L59)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L69)]
 
 
  *Form used for editing. Extends the create one with more fields*
@@ -181,7 +181,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 -------------------
 
 ## ObjectTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L22)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L23)]
 
 
  *Defines inline descriptions of Tags (experimental)*

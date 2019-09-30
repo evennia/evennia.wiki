@@ -133,7 +133,7 @@ to any other identifier you can use.
 -------------------
 
 ### check_lockstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L619)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L649)]
 
 ```python
 check_lockstring(accessing_obj, lockstring, no_superuser_bypass=False, \
@@ -164,7 +164,7 @@ check_lockstring(accessing_obj, lockstring, no_superuser_bypass=False, \
 
 
 ### get_all_lockfuncs
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L671)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L706)]
 
 ```python
 get_all_lockfuncs()
@@ -178,7 +178,7 @@ get_all_lockfuncs()
 
 
 ### validate_lockstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L652)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L687)]
 
 ```python
 validate_lockstring(lockstring)
@@ -200,7 +200,7 @@ validate_lockstring(lockstring)
 -------------------
 
 ## LockException
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L125)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L124)]
 
 
  *Raised during an error in a lock.*
@@ -216,7 +216,7 @@ validate_lockstring(lockstring)
 -------------------
 
 ## LockHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L166)]
 
 
  *This handler should be attached to all objects implementing*
@@ -225,7 +225,7 @@ validate_lockstring(lockstring)
 
 
 ### LockHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L173)]
 
 ```python
 __init__(self, obj)

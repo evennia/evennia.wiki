@@ -38,7 +38,7 @@ Admin commands
 -------------------
 
 ### list_bans
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L107)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L118)]
 
 ```python
 list_bans(cmd, banlist)
@@ -57,7 +57,7 @@ list_bans(cmd, banlist)
 -------------------
 
 ## CmdBan
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L127)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L136)]
 
 
  *ban an account from the server*
@@ -113,7 +113,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdBoot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L23)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L31)]
 
 
  *kick an account from the server.*
@@ -151,7 +151,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdEmit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L263)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L279)]
 
 
  *admin command for emitting message to multiple objects*
@@ -195,7 +195,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdForce
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L522)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L567)]
 
 
  *forces an object to execute a command*
@@ -229,7 +229,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdNewPassword
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L343)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L360)]
 
 
  *change the password of an account*
@@ -262,7 +262,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdPerm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L390)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L408)]
 
 
  *set the permissions of an account/object*
@@ -301,7 +301,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdUnban
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L216)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L229)]
 
 
  *remove a ban from an account*
@@ -337,7 +337,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdWall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L498)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L542)]
 
 
  *make an announcement to all*

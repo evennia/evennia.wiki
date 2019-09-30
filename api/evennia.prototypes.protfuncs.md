@@ -74,7 +74,7 @@ prototype key (this value must be possible to serialize in an Attribute).
 -------------------
 
 ### add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L141)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L142)]
 
 ```python
 add(*args, **kwargs)
@@ -88,7 +88,7 @@ add(*args, **kwargs)
 
 
 ### center_justify
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L95)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L96)]
 
 ```python
 center_justify(*args, **kwargs)
@@ -100,7 +100,7 @@ center_justify(*args, **kwargs)
 
 
 ### choice
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L107)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L108)]
 
 ```python
 choice(*args, **kwargs)
@@ -112,7 +112,7 @@ choice(*args, **kwargs)
 
 
 ### dbref
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L333)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L338)]
 
 ```python
 dbref(*args, **kwargs)
@@ -124,7 +124,7 @@ dbref(*args, **kwargs)
 
 
 ### div
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L210)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L211)]
 
 ```python
 div(*args, **kwargs)
@@ -137,7 +137,7 @@ div(*args, **kwargs)
 
 
 ### eval
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L246)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L247)]
 
 ```python
 eval(*args, **kwargs)
@@ -152,7 +152,7 @@ eval(*args, **kwargs)
 
 
 ### full_justify
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L117)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L118)]
 
 ```python
 full_justify(*args, **kwargs)
@@ -164,7 +164,7 @@ full_justify(*args, **kwargs)
 
 
 ### left_justify
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L73)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L74)]
 
 ```python
 left_justify(*args, **kwargs)
@@ -176,7 +176,7 @@ left_justify(*args, **kwargs)
 
 
 ### mult
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L187)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L188)]
 
 ```python
 mult(*args, **kwargs)
@@ -190,7 +190,7 @@ mult(*args, **kwargs)
 
 
 ### obj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L312)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L317)]
 
 ```python
 obj(*args, **kwargs)
@@ -202,7 +202,7 @@ obj(*args, **kwargs)
 
 
 ### objlist
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L324)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L329)]
 
 ```python
 objlist(*args, **kwargs)
@@ -214,7 +214,7 @@ objlist(*args, **kwargs)
 
 
 ### protkey
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L129)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L130)]
 
 ```python
 protkey(*args, **kwargs)
@@ -227,7 +227,7 @@ protkey(*args, **kwargs)
 
 
 ### randint
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L61)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L62)]
 
 ```python
 randint(*args, **kwargs)
@@ -239,7 +239,7 @@ randint(*args, **kwargs)
 
 
 ### random
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L52)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L53)]
 
 ```python
 random(*args, **kwargs)
@@ -251,7 +251,7 @@ random(*args, **kwargs)
 
 
 ### right_justify
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L84)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L85)]
 
 ```python
 right_justify(*args, **kwargs)
@@ -263,7 +263,7 @@ right_justify(*args, **kwargs)
 
 
 ### sub
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L165)]
 
 ```python
 sub(*args, **kwargs)
@@ -277,7 +277,7 @@ sub(*args, **kwargs)
 
 
 ### toint
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L232)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L233)]
 
 ```python
 toint(*args, **kwargs)

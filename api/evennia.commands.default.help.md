@@ -80,7 +80,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdSetHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L294)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L329)]
 
 
  *Edit the help database.*

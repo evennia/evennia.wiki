@@ -32,7 +32,7 @@ Custom manager for HelpEntry objects.
 -------------------
 
 ## HelpEntryManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L10)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L11)]
 
 
  *This HelpEntryManager implements methods for searching*

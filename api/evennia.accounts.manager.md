@@ -39,7 +39,7 @@ The managers for the custom Account object and permissions.
 -------------------
 
 ## AccountDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L16)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L18)]
 
 
  *This AccountManager implements methods for searching*
@@ -88,7 +88,7 @@ __init__(self)
 -------------------
 
 ## AccountManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L186)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L188)]
 
 
  *This AccountManager implements methods for searching*

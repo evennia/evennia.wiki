@@ -41,7 +41,7 @@
 
 
 ### InMemorySaveHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/optionhandler.py#L14)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/optionhandler.py#L15)]
 
 ```python
 __init__(self)
@@ -59,7 +59,7 @@ __init__(self)
 -------------------
 
 ## OptionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/optionhandler.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/optionhandler.py#L25)]
 
 
  *This is a generic Option handler. It is commonly used*
@@ -72,7 +72,7 @@ __init__(self)
 
 
 ### OptionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/optionhandler.py#L35)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/optionhandler.py#L36)]
 
 ```python
 __init__(self, obj, options_dict=None, savefunc=None, loadfunc=None, \

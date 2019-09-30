@@ -57,7 +57,7 @@ necessary to easily be able to delete connections on the fly).
 -------------------
 
 ## ChannelDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L608)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L692)]
 
 
  *This is the basis of a comm channel, only implementing*
@@ -124,7 +124,7 @@ necessary to easily be able to delete connections on the fly).
 
 
 ### ChannelDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L246)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L265)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -170,7 +170,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## Msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L46)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L47)]
 
 
  *A single message. This model describes all ooc messages*
@@ -240,7 +240,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Msg.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L128)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L176)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -262,7 +262,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## SubscriptionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L466)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L540)]
 
 
  *This handler manages subscriptions to the*
@@ -272,7 +272,7 @@ __init__(self, *args, **kwargs)
 
 
 ### SubscriptionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L473)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L547)]
 
 ```python
 __init__(self, obj)
@@ -293,7 +293,7 @@ __init__(self, obj)
 -------------------
 
 ## TempMsg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L370)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L432)]
 
 
  *This is a non-persistent object for sending temporary messages*
@@ -303,7 +303,7 @@ __init__(self, obj)
 
 
 ### TempMsg.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L378)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L440)]
 
 ```python
 __init__(self, senders=None, receivers=None, channels=None, message="", \
