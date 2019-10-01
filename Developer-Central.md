@@ -31,7 +31,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [The message path](Messagepath)
   - [OOB](OOB) - Out-of-band communication
   - [Inputfuncs](Inputfuncs)
-  - [Adding new protocols (client APIs) and services](Custom-Protocols)
+  - [Adding new protocols (client APIs) and services](Custom-Protocols.md)
 - [Adding new database models](New-Models)
 - [Running and writing unit tests](Unit-Testing)
 - [Running profiling](Profiling) 
