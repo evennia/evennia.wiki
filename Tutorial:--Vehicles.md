@@ -146,7 +146,7 @@ def cmdinside(accessing_obj, accessed_obj, *args, **kwargs):
     Used to lock commands and only allows access if the command
     is defined on an object which accessing_obj is inside of.     
     """
-    return accessed_obj.obj.location == accessing_obj.location
+    return accessed_obj.obj == accessing_obj.location
 
 ```
 If you didn't know, Evennia is by default set up to use all functions in this module as lock functions (there is a setting variable that points to it). 
