@@ -241,6 +241,7 @@ folders) and run
 
 ```
 pip install --upgrade pip   # Old pip versions may be an issue on Mac.
+pip install --upgrade setuptools   # Ditto concerning Mac issues.
 pip install -e evennia
 ```
 
