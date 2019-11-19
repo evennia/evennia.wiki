@@ -297,7 +297,7 @@ the Windows command line interface. Here is [one of many tutorials on using the 
 if you are unfamiliar with it.
 
 * Install Python [from the Python homepage](https://www.python.org/downloads/windows/). You will need to be a
-Windows Administrator to install packages. You want Python version 3.7, usually
+Windows Administrator to install packages. You want Python version **3.7.0** (latest verified version), usually
 the 64-bit version (although it doesn't matter too much). **When installing, make sure
 to check-mark *all* install options, especially the one about making Python
 available on the path (you may have to scroll to see it)**. This allows you to
