@@ -83,7 +83,7 @@ be out of sync with the database.
 -------------------
 
 ### dbserialize
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L718)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L753)]
 
 ```python
 dbserialize(data)
@@ -94,7 +94,7 @@ dbserialize(data)
 
 
 ### dbunserialize
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L723)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L758)]
 
 ```python
 dbunserialize(data, db_obj=None)
@@ -105,7 +105,7 @@ dbunserialize(data, db_obj=None)
 
 
 ### deserialize
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L388)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L399)]
 
 ```python
 deserialize(obj)
@@ -117,7 +117,7 @@ deserialize(obj)
 
 
 ### do_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L708)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L735)]
 
 ```python
 do_pickle(data)
@@ -128,7 +128,7 @@ do_pickle(data)
 
 
 ### do_unpickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L713)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L744)]
 
 ```python
 do_unpickle(data)
@@ -139,7 +139,7 @@ do_unpickle(data)
 
 
 ### from_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L581)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L604)]
 
 ```python
 from_pickle(data, db_obj=None)
@@ -166,7 +166,7 @@ from_pickle(data, db_obj=None)
 
 
 ### pack_dbobj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L413)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L424)]
 
 ```python
 pack_dbobj(item)
@@ -184,7 +184,7 @@ pack_dbobj(item)
 
 
 ### pack_session
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L476)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L487)]
 
 ```python
 pack_session(item)
@@ -206,7 +206,7 @@ pack_session(item)
 
 
 ### to_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L533)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L544)]
 
 ```python
 to_pickle(data)
@@ -227,7 +227,7 @@ to_pickle(data)
 
 
 ### unpack_dbobj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L442)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L453)]
 
 ```python
 unpack_dbobj(item)
@@ -248,7 +248,7 @@ unpack_dbobj(item)
 
 
 ### unpack_session
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L506)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L517)]
 
 ```python
 unpack_session(item)

@@ -165,7 +165,7 @@ account info and OOC account configuration variables etc.
 
 
 ### AccountDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
 
 ```python
 __init__(self, *args, **kwargs)

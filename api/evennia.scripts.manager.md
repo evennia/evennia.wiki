@@ -85,7 +85,7 @@ __init__(self)
 -------------------
 
 ## ScriptManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L288)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L294)]
 
 
  *This Scriptmanager implements methods for searching*

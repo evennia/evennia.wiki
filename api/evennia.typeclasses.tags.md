@@ -44,7 +44,7 @@ respective handlers.
 -------------------
 
 ## AliasHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L462)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L500)]
 
 
  *A handler for the Alias Tag type.*
@@ -52,7 +52,7 @@ respective handlers.
 
 
 ### AliasHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L103)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L115)]
 
 ```python
 __init__(self, obj)
@@ -75,7 +75,7 @@ __init__(self, obj)
 -------------------
 
 ## PermissionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L471)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L509)]
 
 
  *A handler for the Permission Tag type.*
@@ -83,7 +83,7 @@ __init__(self, obj)
 
 
 ### PermissionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L103)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L115)]
 
 ```python
 __init__(self, obj)
@@ -154,7 +154,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## TagHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L106)]
 
 
  *Generic tag-handler. Accessed via TypedObject.tags.*
@@ -162,7 +162,7 @@ __init__(self, *args, **kwargs)
 
 
 ### TagHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L103)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L115)]
 
 ```python
 __init__(self, obj)

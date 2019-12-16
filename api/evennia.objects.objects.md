@@ -55,7 +55,7 @@ entities.
 -------------------
 
 ## DefaultCharacter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2019)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2060)]
 
 
  *This implements an Object puppeted by a Session - that is,*
@@ -184,7 +184,7 @@ Also available as the `contents` property.
 
 
 ### DefaultCharacter.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -232,7 +232,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultCharacter.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2030)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2071)]
 
 ```python
 create(cls, key, account, **kwargs)
@@ -264,7 +264,7 @@ All other kwargs will be passed into the create_object call.
 -------------------
 
 ## DefaultExit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2379)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2441)]
 
 
  *This is the base exit object - it connects a location to another.*
@@ -388,7 +388,7 @@ Also available as the `contents` property.
 
 
 ### DefaultExit.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -436,7 +436,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultExit.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2442)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2504)]
 
 ```python
 create(cls, key, account, source, dest, **kwargs)
@@ -468,7 +468,7 @@ create(cls, key, account, source, dest, **kwargs)
 -------------------
 
 ## DefaultObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L193)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L196)]
 
 
  *This is the root typeclass object, representing all entities that*
@@ -594,7 +594,7 @@ Also available as the `contents` property.
 
 
 ### DefaultObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -642,7 +642,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultObject.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L920)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L938)]
 
 ```python
 create(cls, key, account=None, **kwargs)
@@ -671,7 +671,7 @@ create(cls, key, account=None, **kwargs)
 -------------------
 
 ## DefaultRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2235)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2297)]
 
 
  *This is the base room object. It's just like any Object except its*
@@ -790,7 +790,7 @@ Also available as the `contents` property.
 
 
 ### DefaultRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -838,7 +838,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultRoom.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2249)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2311)]
 
 ```python
 create(cls, key, account, **kwargs)
@@ -867,7 +867,7 @@ create(cls, key, account, **kwargs)
 -------------------
 
 ## ExitCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2331)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2393)]
 
 
  *This is a command that simply cause the caller to traverse*
@@ -876,7 +876,7 @@ create(cls, key, account, **kwargs)
 
 
 ### ExitCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
 
 ```python
 __init__(self, **kwargs)

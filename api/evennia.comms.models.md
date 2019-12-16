@@ -57,7 +57,7 @@ necessary to easily be able to delete connections on the fly).
 -------------------
 
 ## ChannelDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L692)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L698)]
 
 
  *This is the basis of a comm channel, only implementing*
@@ -124,7 +124,7 @@ necessary to easily be able to delete connections on the fly).
 
 
 ### ChannelDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -240,7 +240,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Msg.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L176)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L179)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -262,7 +262,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## SubscriptionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L540)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L546)]
 
 
  *This handler manages subscriptions to the*
@@ -272,7 +272,7 @@ __init__(self, *args, **kwargs)
 
 
 ### SubscriptionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L547)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L553)]
 
 ```python
 __init__(self, obj)
@@ -293,7 +293,7 @@ __init__(self, obj)
 -------------------
 
 ## TempMsg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L432)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L437)]
 
 
  *This is a non-persistent object for sending temporary messages*
@@ -303,7 +303,7 @@ __init__(self, obj)
 
 
 ### TempMsg.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L440)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L445)]
 
 ```python
 __init__(self, senders=None, receivers=None, channels=None, message="", \
