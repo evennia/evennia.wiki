@@ -23,6 +23,8 @@ all Attributes and TypedObjects).
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- Aggregate
+  - Count
 - Model
   - [Tag](evennia.typeclasses.tags#tag)
 - Node
@@ -40,7 +42,7 @@ all Attributes and TypedObjects).
 -------------------
 
 ## TypeclassManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L521)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L573)]
 
 
  *Manager for the typeclasses. The main purpose of this manager is*

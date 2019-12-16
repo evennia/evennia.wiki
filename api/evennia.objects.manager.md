@@ -91,7 +91,7 @@ __init__(self)
 -------------------
 
 ## ObjectManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L606)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L659)]
 
 
  *This ObjectManager implements methods for searching*
