@@ -425,6 +425,8 @@ examples):
    color markers except without the actual pre-marker, so ``|r`` would
    be just ``r``. If ``endclr`` is not given, it defaults to resetting
    the color (``n``). Example: ``$clr(b, A blue text)``
+-  ``space(number)`` - Inserts the given number of spaces. If no
+   argument is given, use 4 spaces.
 
 .. _Understanding Color Tags: Understanding-Color-Tags.html
 .. _here: Manually-Configuring-Color.html

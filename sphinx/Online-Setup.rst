@@ -499,11 +499,9 @@ suggestions offered by Evennia users:
 |                      |                   |            | port 4201 and ask |
 |                      |                   |            | for “Jarin”.      |
 +----------------------+-------------------+------------+-------------------+
-| `Digital Ocean`_     | VPS               | $5/month   | You can get a     |
-|                      |                   |            | $100 credit for   |
-|                      |                   |            | three months if   |
-|                      |                   |            | you use the       |
-|                      |                   |            | referral link     |
+| `Digital Ocean`_     | VPS               | $5/month   | You can get a $50 |
+|                      |                   |            | credit if you use |
+|                      |                   |            | the referral link |
 |                      |                   |            | https://m.do.co/c |
 |                      |                   |            | /8f64fec2670c     |
 |                      |                   |            | - if you do, once |

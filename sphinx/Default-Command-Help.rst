@@ -252,7 +252,7 @@ look (CmdOOCLook)
         Look in the ooc state.
 
 -  **key:** *look*
--  **aliases:** *ls*, *l*
+-  **aliases:** *l*, *ls*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdOOCLook`` in
@@ -550,7 +550,7 @@ emit (CmdEmit)
         to accounts respectively.
 
 -  **key:** *emit*
--  **aliases:** *pemit*, *remit*
+-  **aliases:** *remit*, *pemit*
 -  **`locks`_:** *“cmd:perm(emit) or perm(Builder)”*
 -  **```help_category```_:** *“Admin”*
 -  **Source:** class ``CmdEmit`` in
@@ -973,7 +973,7 @@ destroy (CmdDestroy)
         You can specify the /force switch to bypass this confirmation.
 
 -  **key:** *destroy*
--  **aliases:** *del*, *delete*
+-  **aliases:** *delete*, *del*
 -  **`locks`_:** *“cmd:perm(destroy) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdDestroy`` in
@@ -1272,7 +1272,7 @@ set (CmdSetAttribute)
           set <obj>/<attr> = <value>
           set <obj>/<attr> =
           set <obj>/<attr>
-          set *<account>/attr = <value>
+          set *<account>/<attr> = <value>
 
         Switch:
             edit: Open the line editor (string values only)
@@ -1287,7 +1287,7 @@ set (CmdSetAttribute)
         Sets attributes on objects. The second example form above clears a
         previously set attribute while the third form inspects the current value of
         the attribute (if any). The last one (with the star) is a shortcut for
-        operatin on a player Account rather than an Object.
+        operating on a player Account rather than an Object.
 
         The most common data to save with this command are strings and
         numbers. You can however also set Python primitives such as lists,
@@ -1295,8 +1295,10 @@ set (CmdSetAttribute)
         the functionality of certain custom objects).  This is indicated
         by you starting your value with one of |c'|n, |c"|n, |c(|n, |c[|n
         or |c{ |n.
-        Note that you should leave a space after starting a dictionary ('{ ')
-        so as to not confuse the dictionary start with a colour code like \{g.
+
+        Once you have stored a Python primitive as noted above, you can include
+        |c[<key>]|n in <attr> to reference nested values in e.g. a list or dict.
+
         Remember that if you use Python primitives like this, you must
         write proper Python syntax too - notably you must include quotes
         around your strings or you will get an error.
@@ -1569,7 +1571,7 @@ typeclass (CmdTypeclass)
         server settings.
 
 -  **key:** *typeclass*
--  **aliases:** *update*, *parent*, *type*, *swap*
+-  **aliases:** *parent*, *update*, *type*, *swap*
 -  **`locks`_:** *“cmd:perm(typeclass) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdTypeclass`` in
@@ -1811,8 +1813,8 @@ channels (CmdChannels)
         Use addcom/delcom to join and leave channels
 
 -  **key:** *channels*
--  **aliases:** *clist*, *all channels*, *comlist*, *channellist*,
-   *chanlist*
+-  **aliases:** *chanlist*, *all channels*, *comlist*, *channellist*,
+   *clist*
 -  **`locks`_:** *“cmd: not pperm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
 -  **Source:** class ``CmdChannels`` in
@@ -1880,7 +1882,7 @@ delcom (CmdDelCom)
         for that channel.
 
 -  **key:** *delcom*
--  **aliases:** *delchanalias*, *delaliaschan*
+-  **aliases:** *delaliaschan*, *delchanalias*
 -  **`locks`_:** *“cmd:not perm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
 -  **Source:** class ``CmdDelCom`` in
@@ -2147,7 +2149,7 @@ look (CmdLook)
         Observes your location or objects in your vicinity.
 
 -  **key:** *look*
--  **aliases:** *ls*, *l*
+-  **aliases:** *l*, *ls*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdLook`` in
@@ -2228,7 +2230,7 @@ pose (CmdPose)
         automatically begin with your name.
 
 -  **key:** *pose*
--  **aliases:** *:*, *emote*
+-  **aliases:** *emote*, *:*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdPose`` in
@@ -2410,7 +2412,7 @@ objects (CmdObjects)
         given, <nr> defaults to 10.
 
 -  **key:** *objects*
--  **aliases:** *stats*, *listobjects*, *db*, *listobjs*
+-  **aliases:** *db*, *stats*, *listobjects*, *listobjs*
 -  **`locks`_:** *“cmd:perm(listobjects) or perm(Builder)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdObjects`` in
@@ -2552,7 +2554,7 @@ scripts (CmdScripts)
         Use script for managing commands on objects.
 
 -  **key:** *scripts*
--  **aliases:** *listscripts*, *globalscript*
+-  **aliases:** *globalscript*, *listscripts*
 -  **`locks`_:** *“cmd:perm(listscripts) or perm(Admin)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdScripts`` in
@@ -2729,7 +2731,7 @@ connect (CmdUnconnectedConnect)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *connect*
--  **aliases:** *conn*, *co*, *con*
+-  **aliases:** *con*, *co*, *conn*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedConnect`` in
@@ -2753,7 +2755,7 @@ create (CmdUnconnectedCreate)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *create*
--  **aliases:** *cre*, *cr*
+-  **aliases:** *cr*, *cre*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedCreate`` in

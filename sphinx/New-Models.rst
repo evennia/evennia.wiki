@@ -103,7 +103,7 @@ Here is how you add your own database table/models:
        evennia migrate
 
 This will add your new database table to the database. If you have put
-your game under version control (and `you should`_), don’t forget to
+your game under version control (if not, `you should`_), don’t forget to
 ``git add myapp/*`` to add all items to version control.
 
 Defining your models

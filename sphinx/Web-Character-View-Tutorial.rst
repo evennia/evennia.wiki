@@ -226,9 +226,8 @@ with the URLs from Evennia’s existing pages. Find the file
     # web/urls.py
 
     custom_patterns = [
-        url(r'^character/', include('web.character.urls',
-                                    namespace='character', app_name='character')),
-        ]
+        url(r'^character/', include('web.character.urls))
+       ]
 
 Now reload the server with ``evennia reload`` and visit the page in your
 browser. If you haven’t changed your defaults, you should be able to

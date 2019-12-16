@@ -117,7 +117,7 @@ world line-by-line inside the game.
     Important warning: ``@batchcode``\ ’s power is only rivaled by the
     ``@py`` command. Batchcode is so powerful it should be reserved only
     for the `superuser`_. Think carefully before you let others (such as
-    ``Developers``- level staff) run ``@batchcode`` on their own - make
+    ``Developer``- level staff) run ``@batchcode`` on their own - make
     sure you are okay with them running *arbitrary Python code* on your
     server.
 
@@ -126,8 +126,6 @@ While a simple example, the map object it serves as good way to try out
 ``batchcode_map.py``:
 
 .. code:: python
-
-    # -*- coding: utf-8 -*-
 
     # mygame/world/batchcode_map.py
 
@@ -183,8 +181,6 @@ a new batchcode file for this in ``mygame/world``, named
 ``batchcode_world.py``.
 
 .. code:: python
-
-    # -*- coding: utf-8 -*-
 
     # mygame/world/batchcode_world.py
 
@@ -284,8 +280,6 @@ characters allowing us to pick out the characters we need.
 
 .. code:: python
 
-    # -*- coding: utf-8 -*-
-
     # We place our map into a sting here.
     world_map = """\
     ≈≈↑↑↑↑↑∩∩
@@ -304,10 +298,6 @@ characters allowing us to pick out the characters we need.
     # allows us to treat strings as a list of characters, we can access 
     # those characters with world_map[5][5] where world_map[row][column].
     world_map = world_map.split('\n')
-
-    # This allows UTF-8 charcters to be handled cleanly.
-    world_map = [character.decode('UTF-8') if isinstance(character, str) 
-                    else character for character in world_map]
 
     def return_map():
         """
