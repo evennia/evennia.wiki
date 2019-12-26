@@ -42,13 +42,17 @@ First, install the posgresql server. Version `9.6` is tested with Evennia. Packa
 
 For interaction with Evennia you need to also install `psycopg2` to your Evennia install (`pip install psycopg2-binary` in your virtualenv). This acts as the python bridge to the database server.
 
-Next, start the postgres client
+Next, start the postgres client:
 
 ```bash
-    psql -U postgres
+    psql -U postgres --password
 ```
+> :warning: **Warning:** With the `--password` argument, Postgres should prompt you for a password. 
+If it won't, replace that with `-p yourpassword` instead. Do not use the `-p` argument unless you have to since the resulting command, and your password, will be logged in the shell history.
 
-You may need to supply `-p yourpassword` as well depending on your setup. On the psql command line: 
+This will open a console to the postgres service using the psql client. 
+
+On the psql command line: 
 
 ```sql
 CREATE USER evennia WITH PASSWORD 'somepassword';
