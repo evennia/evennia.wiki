@@ -277,8 +277,8 @@ MuxCommand class is also found commented-out in the `mygame/commands/command.py`
 
 `typeclasses/accounts.py`
 ```python
-    def at_post_login(self):
-        super().at_post_login()
+    def at_post_login(self, session=None, **kwargs):
+        super().at_post_login(session, **kwargs)
         self.db.lastsite = self.sessions.all()[-1].address
 ```
 Adding timestamp for login time and appending to a list to keep the last N login IP addresses and timestamps is possible, also.  Additionally, if you don't want the list to grow beyond a `do_not_exceed` length, conditionally pop a value after you've added it, if the length has grown too long.
