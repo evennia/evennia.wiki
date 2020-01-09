@@ -63,7 +63,7 @@ This will add your new database table to the database. If you have put your game
 
 A Django *model* is the Python representation of a database table. It can be handled like any other Python class. It defines *fields* on itself, objects of a special type. These become the "columns" of the database table. Finally, you create new instances of the model to add new rows to the database.
 
-We won't describe all aspects of Django models here, for that we refer to the vast [Django documentation](https://docs.djangoproject.com/en/1.7/topics/db/models/) on the subject. Here is a (very) brief example:
+We won't describe all aspects of Django models here, for that we refer to the vast [Django documentation](https://docs.djangoproject.com/en/2.2/topics/db/models/) on the subject. Here is a (very) brief example:
 
 ```python
 from django.db import models
@@ -87,7 +87,7 @@ You don't *have* to start field names with `db_`, this is an Evennia convention.
 
 The field keyword `db_index` creates a *database index* for this field, which allows quicker lookups, so it's recommended to put it on fields you know you'll often use in queries. The `null=True` and `blank=True` keywords means that these fields may be left empty or set to the empty string without the database complaining. There are many other field types and keywords to define them, see django docs for more info.
 
-Similar to using [django-admin](https://docs.djangoproject.com/en/1.8/howto/legacy-databases/) you are able to do `evennia inspectdb` to get an automated listing of model information for an existing database.  As is the case with any model generating tool you should only use this as a starting point for your models.
+Similar to using [django-admin](https://docs.djangoproject.com/en/2.2/howto/legacy-databases/) you are able to do `evennia inspectdb` to get an automated listing of model information for an existing database.  As is the case with any model generating tool you should only use this as a starting point for your models.
 
 ## Creating a new model instance
 
@@ -183,4 +183,4 @@ To search your new custom database table you need to use its database *manager* 
         self.caller.msg(match.db_text)
 ```
 
-See the [Django query documentation](https://docs.djangoproject.com/en/3.0/topics/db/queries/) for a lot more information about querying the database.
+See the [Django query documentation](https://docs.djangoproject.com/en/2.2/topics/db/queries/) for a lot more information about querying the database.
