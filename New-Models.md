@@ -183,4 +183,4 @@ To search your new custom database table you need to use its database *manager* 
         self.caller.msg(match.db_text)
 ```
 
-See the [Django query documentation](https://docs.djangoproject.com/en/1.9/topics/db/queries/) for a lot more information about querying the database.
+See the [Django query documentation](https://docs.djangoproject.com/en/3.0/topics/db/queries/) for a lot more information about querying the database.
