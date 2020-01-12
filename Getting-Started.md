@@ -71,9 +71,9 @@ install the [dependencies](#requirements):
 
 ```
 sudo apt-get update
-sudo apt-get install python3 python3-pip python3-dev python3-setuptools python3-virtualenv gcc
+sudo apt-get install python3 python3-pip python3-dev python3-setuptools python3-git python3-virtualenv gcc
 
-# If you are using an Ubuntu version that defaults to Python3, like 18.04, use this instead:
+# If you are using an Ubuntu version that defaults to Python3, like 18.04+, use this instead:
 sudo apt-get update
 sudo apt-get install python3.7 python3-pip python3.7-dev python3-setuptools virtualenv gcc
 
