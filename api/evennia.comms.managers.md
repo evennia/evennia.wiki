@@ -101,7 +101,7 @@ to_object(inp, objtype="account")
 -------------------
 
 ## ChannelDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L364)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L336)]
 
 
  *This ChannelManager implements methods for searching and*
@@ -140,7 +140,7 @@ __init__(self)
 -------------------
 
 ## ChannelManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L468)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L435)]
 
 
  *Wrapper to group the typeclass manager to a consistent name.*

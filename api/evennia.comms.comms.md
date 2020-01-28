@@ -111,7 +111,7 @@ Base typeclass for in-game Channels.
 
 
 ### DefaultChannel.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -181,7 +181,7 @@ create(cls, key, account=None, *args, **kwargs)
  - **errors** (list):  A list of errors in string form, if any.
 
 ### DefaultChannel.web_get_create_url
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L696)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L684)]
 
 ```python
 web_get_create_url(cls)

@@ -42,7 +42,7 @@ All commands in Evennia inherit from the 'Command' class in this module.
 -------------------
 
 ## Command
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L102)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L98)]
 
 
  *Base command*
@@ -90,7 +90,7 @@ All commands in Evennia inherit from the 'Command' class in this module.
 
 
 ### Command.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -112,7 +112,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CommandMeta
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L84)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L80)]
 
 
  *The metaclass cleans up all properties on the class*
@@ -120,7 +120,7 @@ __init__(self, **kwargs)
 
 
 ### CommandMeta.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L89)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L85)]
 
 ```python
 __init__(cls, *args, **kwargs)
@@ -138,7 +138,7 @@ __init__(cls, *args, **kwargs)
 -------------------
 
 ## InterruptCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L665)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L663)]
 
 
  *Cleanly interrupt a command.*

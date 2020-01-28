@@ -294,7 +294,7 @@ pad_char (str)- pad character to use for padding. This is overruled
 -------------------
 
 ## EvColumn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L954)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L919)]
 
 
  *This class holds a list of Cells to represent a column of a table.*
@@ -307,7 +307,7 @@ pad_char (str)- pad character to use for padding. This is overruled
 
 
 ### EvColumn.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L965)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L930)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -331,7 +331,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## EvTable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1080)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1045)]
 
 
  *The table class holds a list of EvColumns, each consisting of EvCells so*
@@ -340,7 +340,7 @@ __init__(self, *args, **kwargs)
 
 
 ### EvTable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1086)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1051)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -404,8 +404,9 @@ __init__(self, *args, **kwargs)
  - **Exception**:  If given erroneous input or width settings for the data.
 
 #### Notes:
-Beyond those table-specific keywords, the non-overlapping keywords of `EcCell.__init__` are
-also available. These will be passed down to every cell in the table.
+Beyond those table-specific keywords, the non-overlapping keywords
+of `EcCell.__init__` are also available. These will be passed down
+to every cell in the table.
 
 
 

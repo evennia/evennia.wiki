@@ -133,7 +133,7 @@ to any other identifier you can use.
 -------------------
 
 ### check_lockstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L681)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L649)]
 
 ```python
 check_lockstring(accessing_obj, lockstring, no_superuser_bypass=False, \
@@ -164,7 +164,7 @@ check_lockstring(accessing_obj, lockstring, no_superuser_bypass=False, \
 
 
 ### get_all_lockfuncs
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L742)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L706)]
 
 ```python
 get_all_lockfuncs()
@@ -178,7 +178,7 @@ get_all_lockfuncs()
 
 
 ### validate_lockstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L723)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L687)]
 
 ```python
 validate_lockstring(lockstring)

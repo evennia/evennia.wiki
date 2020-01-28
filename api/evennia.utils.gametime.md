@@ -51,7 +51,7 @@ total runtime of the server and the current uptime.
 -------------------
 
 ### game_epoch
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L125)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L124)]
 
 ```python
 game_epoch()
@@ -62,7 +62,7 @@ game_epoch()
 
 
 ### gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L133)]
 
 ```python
 gametime(absolute=False)
@@ -86,7 +86,7 @@ return to a date using Python's standard `datetime` module like this:
 
 
 ### portal_uptime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L113)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L112)]
 
 ```python
 portal_uptime()
@@ -100,7 +100,7 @@ portal_uptime()
 
 
 ### real_seconds_until
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L160)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L159)]
 
 ```python
 real_seconds_until(sec=None, min=None, hour=None, day=None, month=None, \
@@ -130,7 +130,7 @@ return 300 (5 minutes).
 
 
 ### reset_gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L260)]
 
 ```python
 reset_gametime()
@@ -161,7 +161,7 @@ runtime()
 
 
 ### schedule
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L214)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L213)]
 
 ```python
 schedule(callback, repeat=False, sec=None, min=None, hour=None, day=None, \
@@ -204,7 +204,7 @@ server_epoch()
 
 
 ### uptime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L98)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L97)]
 
 ```python
 uptime()
@@ -325,7 +325,7 @@ uptime()
 
 
 ### TimeScript.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)

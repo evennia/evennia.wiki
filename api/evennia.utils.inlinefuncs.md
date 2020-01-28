@@ -142,7 +142,7 @@ crop(*args, **kwargs)
 
 
 ### initialize_nick_templates
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L515)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L509)]
 
 ```python
 initialize_nick_templates(in_template, out_template)
@@ -213,7 +213,7 @@ pad(*args, **kwargs)
 
 
 ### parse_inlinefunc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L316)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L314)]
 
 ```python
 parse_inlinefunc(string, strip=False, available_funcs=None, \
@@ -237,7 +237,7 @@ parse_inlinefunc(string, strip=False, available_funcs=None, \
 
 
 ### parse_nick_template
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L555)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L545)]
 
 ```python
 parse_nick_template(string, template_regex, outtemplate)
@@ -279,7 +279,7 @@ space(*args, **kwargs)
 -------------------
 
 ## InlinefuncError
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L312)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L310)]
 
 
  *Unspecified run-time error.*
@@ -295,7 +295,7 @@ space(*args, **kwargs)
 -------------------
 
 ## NickTemplateInvalid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L511)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L505)]
 
 
  *Inappropriate argument value (of correct type).*
@@ -311,7 +311,7 @@ space(*args, **kwargs)
 -------------------
 
 ## ParseStack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L260)]
 
 
  *Custom stack that always concatenates strings together when the*
@@ -330,7 +330,7 @@ space(*args, **kwargs)
 
 
 ### ParseStack.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L279)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L277)]
 
 ```python
 __init__(self, *args, **kwargs)

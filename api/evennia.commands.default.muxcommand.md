@@ -34,7 +34,7 @@ is also an Account/OOC version that makes sure caller is an Account object.
 -------------------
 
 ## MuxAccountCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L268)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L261)]
 
 
  *This is an on-Account version of the MuxCommand. Since these commands sit*
@@ -52,7 +52,7 @@ is also an Account/OOC version that makes sure caller is an Account object.
 
 
 ### MuxAccountCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -88,7 +88,7 @@ __init__(self, **kwargs)
 
 
 ### MuxCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)

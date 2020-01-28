@@ -87,7 +87,7 @@ and offers basic handling of indentation.
 
 
 ### CmdEditorBase.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -107,7 +107,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdEditorGroup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L397)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L395)]
 
 
  *Commands for the editor*
@@ -115,7 +115,7 @@ __init__(self, **kwargs)
 
 
 ### CmdEditorGroup.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -135,7 +135,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdLineInput
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L357)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L355)]
 
 
  *No command match - Inputs line of text into buffer.*
@@ -143,7 +143,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLineInput.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -173,7 +173,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSaveYesNo.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -193,7 +193,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## EvEditor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L777)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L755)]
 
 
  *This defines a line editor object. It creates all relevant commands*
@@ -203,7 +203,7 @@ __init__(self, **kwargs)
 
 
 ### EvEditor.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L785)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L763)]
 
 ```python
 __init__(self, caller, loadfunc=None, savefunc=None, quitfunc=None, key="", \
@@ -252,7 +252,7 @@ non-persistent mode no such restrictions exist.
 -------------------
 
 ## EvEditorCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L759)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L737)]
 
 
  *CmdSet for the editor commands*

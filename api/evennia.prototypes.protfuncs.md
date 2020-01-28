@@ -112,7 +112,7 @@ choice(*args, **kwargs)
 
 
 ### dbref
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L342)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L338)]
 
 ```python
 dbref(*args, **kwargs)
@@ -190,7 +190,7 @@ mult(*args, **kwargs)
 
 
 ### obj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L319)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L317)]
 
 ```python
 obj(*args, **kwargs)
@@ -202,7 +202,7 @@ obj(*args, **kwargs)
 
 
 ### objlist
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L331)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/protfuncs.py#L329)]
 
 ```python
 objlist(*args, **kwargs)
