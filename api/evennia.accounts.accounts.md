@@ -67,7 +67,7 @@ instead for most things).
 -------------------
 
 ## AccountSessionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L64)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L62)]
 
 
  *Manages the session(s) attached to an account.*
@@ -75,7 +75,7 @@ instead for most things).
 
 
 ### AccountSessionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L70)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L68)]
 
 ```python
 __init__(self, account)
@@ -96,7 +96,7 @@ __init__(self, account)
 -------------------
 
 ## DefaultAccount
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L122)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L120)]
 
 
  *This is the base Typeclass for all Accounts. Accounts represent*
@@ -279,7 +279,7 @@ at_account_creation()
 
 
 ### DefaultAccount.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -329,7 +329,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultAccount.authenticate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L471)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L463)]
 
 ```python
 authenticate(cls, username, password, ip="", **kwargs)
@@ -363,7 +363,7 @@ authenticate(cls, username, password, ip="", **kwargs)
  - **errors** (list):  Error messages of any failures.
 
 ### DefaultAccount.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L660)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L652)]
 
 ```python
 create(cls, *args, **kwargs)
@@ -391,7 +391,7 @@ create(cls, *args, **kwargs)
  - **errors** (list):  List of error messages in string form
 
 ### DefaultAccount.get_username_validators
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L443)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L435)]
 
 ```python
 get_username_validators(cls, validator_config=[{'NAME': 'django.contrib.auth.validators.ASCIIUsernameValidator'}, \
@@ -412,7 +412,7 @@ get_username_validators(cls, validator_config=[{'NAME': 'django.contrib.auth.val
  - **validators** (list):  List of instantiated Validator objects.
 
 ### DefaultAccount.is_banned
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L416)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L408)]
 
 ```python
 is_banned(cls, **kwargs)
@@ -429,7 +429,7 @@ is_banned(cls, **kwargs)
  - **is_banned** (bool):  Whether either is banned or not.
 
 ### DefaultAccount.normalize_username
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L552)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L544)]
 
 ```python
 normalize_username(cls, username)
@@ -448,7 +448,7 @@ normalize_username(cls, username)
  *additional normalization per Evennia's standards.*
 
 ### DefaultAccount.validate_password
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L611)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L603)]
 
 ```python
 validate_password(cls, password, account=None)
@@ -474,7 +474,7 @@ validate_password(cls, password, account=None)
   errors can be nested within a single object.
 
 ### DefaultAccount.validate_username
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L573)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L565)]
 
 ```python
 validate_username(cls, username)
@@ -496,7 +496,7 @@ validate_username(cls, username)
 -------------------
 
 ## DefaultGuest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1539)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1493)]
 
 
  *This class is used for guest logins. Unlike Accounts, Guests and*
@@ -615,7 +615,7 @@ validate_username(cls, username)
 
 
 ### DefaultGuest.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -665,7 +665,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultGuest.authenticate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1553)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1507)]
 
 ```python
 authenticate(cls, **kwargs)
@@ -683,7 +683,7 @@ authenticate(cls, **kwargs)
  - **errors** (list):  List of error messages accrued during this request.
 
 ### DefaultGuest.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1545)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1499)]
 
 ```python
 create(cls, **kwargs)
@@ -694,7 +694,7 @@ create(cls, **kwargs)
  *if one is available for use.*
 
 ### DefaultGuest.get_username_validators
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L443)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L435)]
 
 ```python
 get_username_validators(cls, validator_config=[{'NAME': 'django.contrib.auth.validators.ASCIIUsernameValidator'}, \
@@ -715,7 +715,7 @@ get_username_validators(cls, validator_config=[{'NAME': 'django.contrib.auth.val
  - **validators** (list):  List of instantiated Validator objects.
 
 ### DefaultGuest.is_banned
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L416)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L408)]
 
 ```python
 is_banned(cls, **kwargs)
@@ -732,7 +732,7 @@ is_banned(cls, **kwargs)
  - **is_banned** (bool):  Whether either is banned or not.
 
 ### DefaultGuest.normalize_username
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L552)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L544)]
 
 ```python
 normalize_username(cls, username)
@@ -751,7 +751,7 @@ normalize_username(cls, username)
  *additional normalization per Evennia's standards.*
 
 ### DefaultGuest.validate_password
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L611)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L603)]
 
 ```python
 validate_password(cls, password, account=None)
@@ -777,7 +777,7 @@ validate_password(cls, password, account=None)
   errors can be nested within a single object.
 
 ### DefaultGuest.validate_username
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L573)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L565)]
 
 ```python
 validate_username(cls, username)

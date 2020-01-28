@@ -48,17 +48,6 @@ ALLOWED_HOSTS = [".mymudgame.com"]
 # uncomment when you want to take server offline later
 # LOCKDOWN_MODE = True
 
-# Optional - register with Evennia game index 
-# (see games.evennia.com for first setup)
-GAME_DIRECTORY_LISTING = {
-    'game_status': 'pre-alpha',
-    'game_website': 'http://mymudgame.com:4002',
-    'listing_contact': 'me@mymudgame.com',
-    'telnet_hostname': 'mymudgame.com',
-    'telnet_port': 4000,
-    'short_description': "The official Mygame.",
-    'long_description':'Mygame is ...'
-}
 ```
 
 Read on for a description of the individual settings.
@@ -141,26 +130,13 @@ When you test things out and check configurations you may not want players to dr
 
 ### Registering with the Evennia game directory
 
-Once your game is online you should make sure to register it with the [Evennia Game Index](http://games.evennia.com/). Registering with the index will help  people find your server, drum up interest for your game and also shows people that Evennia is being used. It's a convenient place to reference your game from (if you don't have a fancy URL set up yet). You *don't* need to have a fully-fledged production game to go on the game index. If it's very rough just set the development status to "pre-alpha".
+Once your game is online you should make sure to register it with the [Evennia Game Index](http://games.evennia.com/). Registering with the index will help  people find your server, drum up interest for your game and also shows people that Evennia is being used. You can do this even if you are just starting development - if you don't give any telnet/web address it will appear as _Not yet public_ and just be a teaser. If so, pick _pre-alpha_ as the development status.
 
-In the example settings snippet above is an example registry entry you can modify for your game. To activate the directory client you also need to add three lines to `mygame/server/conf/server_services_plugins.py`:
+To register, stand in your game dir, run 
 
-```python
-# in mygame/server/conf/server_services_plugins.py`
+    evennia connections 
 
-from evennia.contrib.egi_client import EvenniaGameIndexService  # ADD
-
-def start_plugin_services(server):
-    """
-    This hook is called by Evennia, last in the Server startup process.
-
-    server - a reference to the main server application.
-    """
-    egi_service = EvenniaGameIndexService()  # ADD
-    server.services.addService(egi_service)  # ADD
-```
-
-Once that's in place, just restart your game. See the [EGI client documentation](https://github.com/evennia/evennia/tree/master/evennia/contrib/egi_client) for more info. 
+and follow the instructions. See the [Game client documentation](https://github.com/evennia/evennia/tree/master/evennia/contrib/egi_client) for more info. 
 
 
 ## SSL

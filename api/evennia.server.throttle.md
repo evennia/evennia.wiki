@@ -50,7 +50,7 @@
 
 
 ### Throttle.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L23)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/throttle.py#L21)]
 
 ```python
 __init__(self, **kwargs)

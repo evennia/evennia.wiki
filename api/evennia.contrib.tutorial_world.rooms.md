@@ -71,7 +71,7 @@ in a separate module (e.g. if they could have been re-used elsewhere.)
 -------------------
 
 ## BridgeCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L626)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L616)]
 
 
  *This groups the bridge commands. We will store it on the room.*
@@ -105,7 +105,7 @@ __init__(self, cmdsetobj=None, key=None)
 -------------------
 
 ## BridgeRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L655)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L645)]
 
 
  *The bridge room implements an unsafe bridge. It also enters the player into*
@@ -242,7 +242,7 @@ Also available as the `contents` property.
 
 
 ### BridgeRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -286,7 +286,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## CmdBridgeHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L606)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L596)]
 
 
  *Overwritten help command while on the bridge.*
@@ -294,7 +294,7 @@ __init__(self, *args, **kwargs)
 
 
 ### CmdBridgeHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -314,7 +314,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdDarkHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L830)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L818)]
 
 
  *Help command for the dark state.*
@@ -322,7 +322,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDarkHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -342,7 +342,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdDarkNoMatch
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L850)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L838)]
 
 
  *This is a system command. Commands with special keys are used to*
@@ -354,7 +354,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDarkNoMatch.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -374,7 +374,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdEast
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L421)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L419)]
 
 
  *Go eastwards across the bridge.*
@@ -393,7 +393,7 @@ The room must also have the following Attributes
 
 
 ### CmdEast.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -413,7 +413,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdLookBridge
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L548)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L546)]
 
 
  *looks around at the bridge.*
@@ -426,7 +426,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLookBridge.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -446,7 +446,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdLookDark
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L782)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L772)]
 
 
  *Look around in darkness*
@@ -460,7 +460,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLookDark.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -494,7 +494,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTutorial.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -536,7 +536,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTutorialLook.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -580,7 +580,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTutorialSetDetail.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -600,7 +600,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdWest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L468)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L466)]
 
 
  *Go westwards across the bridge.*
@@ -619,7 +619,7 @@ The room must also have the following property:
 
 
 ### CmdWest.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -639,7 +639,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## DarkCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L870)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L858)]
 
 
  *Groups the commands of the dark room together.  We also import the*
@@ -679,7 +679,7 @@ __init__(self, cmdsetobj=None, key=None)
 -------------------
 
 ## DarkRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L896)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L884)]
 
 
  *A dark room. This tries to start the DarkState script on all*
@@ -806,7 +806,7 @@ Also available as the `contents` property.
 
 
 ### DarkRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -971,7 +971,7 @@ Also available as the `contents` property.
 
 
 ### IntroRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1015,7 +1015,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## OutroRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1093)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1075)]
 
 
  *Outro room.*
@@ -1136,7 +1136,7 @@ Also available as the `contents` property.
 
 
 ### OutroRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1180,7 +1180,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## TeleportRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1019)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/rooms.py#L1005)]
 
 
  *Teleporter - puzzle room.*
@@ -1306,7 +1306,7 @@ Also available as the `contents` property.
 
 
 ### TeleportRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1469,7 +1469,7 @@ Also available as the `contents` property.
 
 
 ### TutorialRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1671,7 +1671,7 @@ Also available as the `contents` property.
 
 
 ### WeatherRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)

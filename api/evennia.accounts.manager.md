@@ -88,7 +88,7 @@ __init__(self)
 -------------------
 
 ## AccountManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L194)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/manager.py#L188)]
 
 
  *This AccountManager implements methods for searching*

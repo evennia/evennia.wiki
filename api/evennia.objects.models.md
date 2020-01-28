@@ -84,7 +84,7 @@ __init__(self, obj)
 -------------------
 
 ## ObjectDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L130)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L122)]
 
 
  *All objects in the game use the ObjectDB model to store*
@@ -201,7 +201,7 @@ __init__(self, obj)
 
 
 ### ObjectDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)

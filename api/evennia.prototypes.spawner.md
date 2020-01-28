@@ -159,7 +159,7 @@ prototype, override its name with an empty dict.
 -------------------
 
 ### batch_create_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L663)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L633)]
 
 ```python
 batch_create_object(*objparams)
@@ -200,7 +200,7 @@ unprivileged users!
 
 
 ### batch_update_objects_with_prototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L517)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L493)]
 
 ```python
 batch_update_objects_with_prototype(prototype, diff=None, \
@@ -222,7 +222,7 @@ batch_update_objects_with_prototype(prototype, diff=None, \
 
 
 ### flatten_diff
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L419)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L395)]
 
 ```python
 flatten_diff(diff)
@@ -256,7 +256,7 @@ Here's how they are translated:
 
 
 ### flatten_prototype
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L238)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L229)]
 
 ```python
 flatten_prototype(prototype, validate=False)
@@ -275,7 +275,7 @@ flatten_prototype(prototype, validate=False)
 
 
 ### prototype_diff
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L343)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L325)]
 
 ```python
 prototype_diff(prototype1, prototype2, maxdepth=2)
@@ -303,7 +303,7 @@ prototype_diff(prototype1, prototype2, maxdepth=2)
 
 
 ### prototype_diff_from_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L487)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L463)]
 
 ```python
 prototype_diff_from_object(prototype, obj)
@@ -334,7 +334,7 @@ The `diff` is on the following form:
 
 
 ### prototype_from_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L271)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L258)]
 
 ```python
 prototype_from_object(obj)
@@ -351,7 +351,7 @@ prototype_from_object(obj)
 
 
 ### spawn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L733)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/prototypes/spawner.py#L703)]
 
 ```python
 spawn(*prototypes, **kwargs)

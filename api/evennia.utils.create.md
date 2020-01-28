@@ -59,7 +59,7 @@ Models covered:
 -------------------
 
 ### create_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L476)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L472)]
 
 ```python
 create_account(key, email, password, typeclass=None, is_superuser=False, \
@@ -100,7 +100,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L418)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L416)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -131,7 +131,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L476)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L472)]
 
 ```python
 create_account(key, email, password, typeclass=None, is_superuser=False, \
@@ -172,7 +172,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L418)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L416)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \

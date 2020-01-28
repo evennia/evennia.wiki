@@ -221,7 +221,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     Look in the ooc state.
 ```
 - **key:** *look*
-- **aliases:** *l*, *ls*
+- **aliases:** *ls*, *l*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdOOCLook` in [account.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/account.py).
@@ -475,7 +475,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     to accounts respectively.
 ```
 - **key:** *emit*
-- **aliases:** *remit*, *pemit*
+- **aliases:** *pemit*, *remit*
 - **[locks](Locks):** *"cmd:perm(emit) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"Admin"*
 - **Source:** class `CmdEmit` in [admin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py).
@@ -838,7 +838,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     You can specify the /force switch to bypass this confirmation.
 ```
 - **key:** *destroy*
-- **aliases:** *delete*, *del*
+- **aliases:** *del*, *delete*
 - **[locks](Locks):** *"cmd:perm(destroy) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"Building"*
 - **Source:** class `CmdDestroy` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
@@ -895,7 +895,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     Append a * before the search string to examine an account.
 ```
 - **key:** *examine*
-- **aliases:** *exam*, *ex*
+- **aliases:** *ex*, *exam*
 - **[locks](Locks):** *"cmd:perm(examine) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"Building"*
 - **Source:** class `CmdExamine` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
@@ -925,7 +925,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     one is given.
 ```
 - **key:** *find*
-- **aliases:** *search*, *locate*
+- **aliases:** *locate*, *search*
 - **[locks](Locks):** *"cmd:perm(find) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"Building"*
 - **Source:** class `CmdFind` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
@@ -1372,7 +1372,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     server settings.
 ```
 - **key:** *typeclass*
-- **aliases:** *parent*, *update*, *type*, *swap*
+- **aliases:** *type*, *swap*, *update*, *parent*
 - **[locks](Locks):** *"cmd:perm(typeclass) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"Building"*
 - **Source:** class `CmdTypeclass` in [building.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py).
@@ -1574,7 +1574,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     Use addcom/delcom to join and leave channels
 ```
 - **key:** *channels*
-- **aliases:** *chanlist*, *all channels*, *comlist*, *channellist*, *clist*
+- **aliases:** *comlist*, *channellist*, *clist*, *chanlist*, *all channels*
 - **[locks](Locks):** *"cmd: not pperm(channel_banned)"*
 - **[`help_category`](Help-System):** *"Comms"*
 - **Source:** class `CmdChannels` in [comms.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py).
@@ -1747,7 +1747,7 @@ Belongs to command set *'DefaultAccount'* of class `AccountCmdSet` in [cmdset_ac
     which permission groups you are a member of.
 ```
 - **key:** *access*
-- **aliases:** *hierarchy*, *groups*
+- **aliases:** *groups*, *hierarchy*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdAccess` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
@@ -1855,7 +1855,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     Observes your location or objects in your vicinity.
 ```
 - **key:** *look*
-- **aliases:** *l*, *ls*
+- **aliases:** *ls*, *l*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdLook` in [general.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py).
@@ -2082,7 +2082,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     given, <nr> defaults to 10.
 ```
 - **key:** *objects*
-- **aliases:** *db*, *stats*, *listobjects*, *listobjs*
+- **aliases:** *listobjs*, *db*, *stats*, *listobjects*
 - **[locks](Locks):** *"cmd:perm(listobjects) or perm(Builder)"*
 - **[`help_category`](Help-System):** *"System"*
 - **Source:** class `CmdObjects` in [system.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py).
@@ -2098,6 +2098,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
       py/edit
       py/time <cmd>
       py/clientraw <cmd>
+      py/noecho
 
     Switches:
       time - output an approximate execution time for <cmd>
@@ -2105,6 +2106,8 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
       clientraw - turn off all client-specific escaping. Note that this may
         lead to different output depending on prototocol (such as angular brackets
         being parsed as HTML in the webclient but not in telnet clients)
+      noecho - in Python console mode, turn off the input echo (e.g. if your client
+        does this for you already)
 
     Without argument, open a Python console in-game. This is a full console,
     accepting multi-line Python code for testing and debugging. Type `exit()` to
@@ -2338,7 +2341,7 @@ Belongs to command set *'DefaultCharacter'* of class `CharacterCmdSet` in [cmdse
     All it does is display the connect screen.
 ```
 - **key:** *__unloggedin_look_command*
-- **aliases:** *l*, *look*
+- **aliases:** *look*, *l*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdUnconnectedLook` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).
@@ -2359,7 +2362,7 @@ Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmd
     If you have spaces in your name, enclose it in double quotes.
 ```
 - **key:** *connect*
-- **aliases:** *con*, *co*, *conn*
+- **aliases:** *conn*, *con*, *co*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdUnconnectedConnect` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).
@@ -2397,7 +2400,7 @@ Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmd
     for simplicity. It shows a pane of info.
 ```
 - **key:** *help*
-- **aliases:** *h*, *?*
+- **aliases:** *?*, *h*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdUnconnectedHelp` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).
@@ -2416,7 +2419,7 @@ Belongs to command set *'DefaultUnloggedin'* of class `UnloggedinCmdSet` in [cmd
     version is a bit more complicated.
 ```
 - **key:** *quit*
-- **aliases:** *qu*, *q*
+- **aliases:** *q*, *qu*
 - **[locks](Locks):** *"cmd:all()"*
 - **[`help_category`](Help-System):** *"General"*
 - **Source:** class `CmdUnconnectedQuit` in [unloggedin.py](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py).

@@ -62,8 +62,7 @@ __init__(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/optionhandler.py#L25)]
 
 
- *This is a generic Option handler. It is commonly used*
- *implements AttributeHandler. Retrieve options eithers as properties on*
+ *This is a generic Option handler.  Retrieve options either as properties on*
  *this handler or by using the .get method.*
 
  *This is used for Account.options but it could be used by Scripts or Objects*
@@ -72,7 +71,7 @@ __init__(self)
 
 
 ### OptionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/optionhandler.py#L36)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/optionhandler.py#L35)]
 
 ```python
 __init__(self, obj, options_dict=None, savefunc=None, loadfunc=None, \
@@ -91,7 +90,7 @@ __init__(self, obj, options_dict=None, savefunc=None, loadfunc=None, \
   It will be called as `savefunc(key, value, **save_kwargs)`. A common one
   to pass would be AttributeHandler.add.
  - **loadfunc** (callable):  A callable for all options to call when loading data into
-  itself. It will be called as `loadfunc(key, default=default, **load_kwargs)`. 
+  itself. It will be called as `loadfunc(key, default=default, **load_kwargs)`.
   A common one to pass would be AttributeHandler.get.
  - **save_kwargs** (any):  Optional extra kwargs to pass into `savefunc` above.
  - **load_kwargs** (any):  Optional extra kwargs to pass into `loadfunc` above.

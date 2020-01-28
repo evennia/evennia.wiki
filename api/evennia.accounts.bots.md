@@ -159,7 +159,7 @@ Account that are  controlled by the server.
 
 
 ### Bot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -305,7 +305,7 @@ __init__(self, *args, **kwargs)
 
 
 ### BotStarter.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -349,7 +349,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## GrapevineBot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L477)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L463)]
 
 
  *g Grapevine (https://grapevine.haus) relayer. The channel to connect to is the first*
@@ -468,7 +468,7 @@ __init__(self, *args, **kwargs)
 
 
 ### GrapevineBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -512,7 +512,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## IRCBot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L151)]
 
 
  *Bot for handling IRC connections.*
@@ -630,7 +630,7 @@ __init__(self, *args, **kwargs)
 
 
 ### IRCBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -674,7 +674,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## RSSBot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L403)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/bots.py#L395)]
 
 
  *An RSS relayer. The RSS protocol itself runs a ticker to update*
@@ -793,7 +793,7 @@ __init__(self, *args, **kwargs)
 
 
 ### RSSBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L275)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L266)]
 
 ```python
 __init__(self, *args, **kwargs)

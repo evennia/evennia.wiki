@@ -27,6 +27,14 @@ all Attributes and TypedObjects).
   - Count
 - Model
   - [Tag](evennia.typeclasses.tags#tag)
+- Combinable
+  - F
+- Expression
+  - ExpressionWrapper
+- Func
+  - Cast
+- Field
+  - FloatField
 - Node
   - Q
 - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
@@ -42,7 +50,7 @@ all Attributes and TypedObjects).
 -------------------
 
 ## TypeclassManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L573)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L579)]
 
 
  *Manager for the typeclasses. The main purpose of this manager is*
@@ -75,7 +83,7 @@ __init__(self)
 -------------------
 
 ## TypedObjectManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L22)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L23)]
 
 
  *Common ObjectManager for all dbobjects.*

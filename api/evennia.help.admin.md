@@ -38,7 +38,7 @@ This defines how to edit help entries in Admin.
 -------------------
 
 ## HelpEntryAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L35)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L33)]
 
 
  *Sets up the admin manaager for help entries*

@@ -60,7 +60,7 @@ creation of other help topics such as RP help or game-world aides.
 
 
 ### CmdHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)
@@ -80,7 +80,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdSetHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L355)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L329)]
 
 
  *Edit the help database.*
@@ -109,7 +109,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSetHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
 
 ```python
 __init__(self, **kwargs)

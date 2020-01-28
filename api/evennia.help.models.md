@@ -109,7 +109,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### HelpEntry.web_get_create_url
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L148)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L145)]
 
 ```python
 web_get_create_url(cls)
