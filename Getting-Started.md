@@ -71,11 +71,11 @@ install the [dependencies](#requirements):
 
 ```
 sudo apt-get update
-sudo apt-get install python3 python3-dev python3-setuptools pythongit python3-virtualenv gcc
+sudo apt-get install python3 python3-pip python3-dev python3-setuptools python3-git python3-virtualenv gcc
 
-# If you are using an Ubuntu version that defaults to Python3, like 18.04, use this instead:
+# If you are using an Ubuntu version that defaults to Python3, like 18.04+, use this instead:
 sudo apt-get update
-sudo apt-get install python3.7 python3.7-dev python3-setuptools virtualenv gcc
+sudo apt-get install python3.7 python3-pip python3.7-dev python3-setuptools virtualenv gcc
 
 ```
 
@@ -241,6 +241,7 @@ folders) and run
 
 ```
 pip install --upgrade pip   # Old pip versions may be an issue on Mac.
+pip install --upgrade setuptools   # Ditto concerning Mac issues.
 pip install -e evennia
 ```
 
@@ -296,7 +297,7 @@ the Windows command line interface. Here is [one of many tutorials on using the 
 if you are unfamiliar with it.
 
 * Install Python [from the Python homepage](https://www.python.org/downloads/windows/). You will need to be a
-Windows Administrator to install packages. You want Python version 3.7, usually
+Windows Administrator to install packages. You want Python version **3.7.0** (latest verified version), usually
 the 64-bit version (although it doesn't matter too much). **When installing, make sure
 to check-mark *all* install options, especially the one about making Python
 available on the path (you may have to scroll to see it)**. This allows you to
@@ -455,6 +456,7 @@ you can run `evennia -l`, or (in the future) start the server with `evennia star
   with `pip install --upgrade pip wheel setuptools`. Then try `pip install -e evennia` again.
 - One user reported a rare issue on Ubuntu 16 is an install error on installing Twisted; `Command "python setup.py egg_info" failed with error code 1 in /tmp/pip-build-vnIFTg/twisted/` with errors like `distutils.errors.DistutilsError: Could not find suitable distribution for Requirement.parse('incremental>=16.10.1')`. This appears possible to solve by simply updating Ubuntu with `sudo apt-get update && sudo apt-get dist-upgrade`.
 - Users of Fedora (notably Fedora 24) has reported a `gcc` error saying the directory `/usr/lib/rpm/redhat/redhat-hardened-cc1` is missing, despite `gcc` itself being installed. [The confirmed work-around](https://gist.github.com/yograterol/99c8e123afecc828cb8c) seems to be to install the `redhat-rpm-config` package with e.g. `sudo dnf install redhat-rpm-config`.
+- Some users trying to set up a virtualenv on an NTFS filesystem find that it fails due to issues with symlinks not being supported. Answer is to not use NTFS (seriously, why would you do that to yourself?) 
 
 ### Mac Troubleshooting
 
