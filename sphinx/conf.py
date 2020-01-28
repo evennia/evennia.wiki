@@ -44,7 +44,7 @@ master_doc = 'index'
 
 # General information about the project.
 project = u'Evennia'
-copyright = u'2018, The Evennia community'
+copyright = u'2020, The Evennia community'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -264,7 +264,7 @@ texinfo_documents = [
 epub_title = u'Evennia'
 epub_author = u'The Evennia community'
 epub_publisher = u'The Evennia community'
-epub_copyright = u'2019, The Evennia community'
+epub_copyright = u'2020, The Evennia community'
 
 # The basename for the epub file. It defaults to the project name.
 #epub_basename = u'Evennia'
