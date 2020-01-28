@@ -252,7 +252,7 @@ look (CmdOOCLook)
         Look in the ooc state.
 
 -  **key:** *look*
--  **aliases:** *l*, *ls*
+-  **aliases:** *ls*, *l*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdOOCLook`` in
@@ -550,7 +550,7 @@ emit (CmdEmit)
         to accounts respectively.
 
 -  **key:** *emit*
--  **aliases:** *remit*, *pemit*
+-  **aliases:** *pemit*, *remit*
 -  **`locks`_:** *“cmd:perm(emit) or perm(Builder)”*
 -  **```help_category```_:** *“Admin”*
 -  **Source:** class ``CmdEmit`` in
@@ -973,7 +973,7 @@ destroy (CmdDestroy)
         You can specify the /force switch to bypass this confirmation.
 
 -  **key:** *destroy*
--  **aliases:** *delete*, *del*
+-  **aliases:** *del*, *delete*
 -  **`locks`_:** *“cmd:perm(destroy) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdDestroy`` in
@@ -1038,7 +1038,7 @@ examine (CmdExamine)
         Append a * before the search string to examine an account.
 
 -  **key:** *examine*
--  **aliases:** *exam*, *ex*
+-  **aliases:** *ex*, *exam*
 -  **`locks`_:** *“cmd:perm(examine) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdExamine`` in
@@ -1072,7 +1072,7 @@ find (CmdFind)
         one is given.
 
 -  **key:** *find*
--  **aliases:** *search*, *locate*
+-  **aliases:** *locate*, *search*
 -  **`locks`_:** *“cmd:perm(find) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdFind`` in
@@ -1571,7 +1571,7 @@ typeclass (CmdTypeclass)
         server settings.
 
 -  **key:** *typeclass*
--  **aliases:** *parent*, *update*, *type*, *swap*
+-  **aliases:** *type*, *swap*, *update*, *parent*
 -  **`locks`_:** *“cmd:perm(typeclass) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdTypeclass`` in
@@ -1813,8 +1813,8 @@ channels (CmdChannels)
         Use addcom/delcom to join and leave channels
 
 -  **key:** *channels*
--  **aliases:** *chanlist*, *all channels*, *comlist*, *channellist*,
-   *clist*
+-  **aliases:** *comlist*, *channellist*, *clist*, *chanlist*, *all
+   channels*
 -  **`locks`_:** *“cmd: not pperm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
 -  **Source:** class ``CmdChannels`` in
@@ -2017,7 +2017,7 @@ access (CmdAccess)
         which permission groups you are a member of.
 
 -  **key:** *access*
--  **aliases:** *hierarchy*, *groups*
+-  **aliases:** *groups*, *hierarchy*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdAccess`` in
@@ -2149,7 +2149,7 @@ look (CmdLook)
         Observes your location or objects in your vicinity.
 
 -  **key:** *look*
--  **aliases:** *l*, *ls*
+-  **aliases:** *ls*, *l*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdLook`` in
@@ -2412,7 +2412,7 @@ objects (CmdObjects)
         given, <nr> defaults to 10.
 
 -  **key:** *objects*
--  **aliases:** *db*, *stats*, *listobjects*, *listobjs*
+-  **aliases:** *listobjs*, *db*, *stats*, *listobjects*
 -  **`locks`_:** *“cmd:perm(listobjects) or perm(Builder)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdObjects`` in
@@ -2432,6 +2432,7 @@ py (CmdPy)
           py/edit
           py/time <cmd>
           py/clientraw <cmd>
+          py/noecho
 
         Switches:
           time - output an approximate execution time for <cmd>
@@ -2439,6 +2440,8 @@ py (CmdPy)
           clientraw - turn off all client-specific escaping. Note that this may
             lead to different output depending on prototocol (such as angular brackets
             being parsed as HTML in the webclient but not in telnet clients)
+          noecho - in Python console mode, turn off the input echo (e.g. if your client
+            does this for you already)
 
         Without argument, open a Python console in-game. This is a full console,
         accepting multi-line Python code for testing and debugging. Type `exit()` to
@@ -2704,7 +2707,7 @@ time (CmdTime)
         All it does is display the connect screen.
 
 -  **key:** \*\_\_unloggedin\_look\_command\*
--  **aliases:** *l*, *look*
+-  **aliases:** *look*, *l*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedLook`` in
@@ -2731,7 +2734,7 @@ connect (CmdUnconnectedConnect)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *connect*
--  **aliases:** *con*, *co*, *conn*
+-  **aliases:** *conn*, *con*, *co*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedConnect`` in
@@ -2777,7 +2780,7 @@ help (CmdUnconnectedHelp)
         for simplicity. It shows a pane of info.
 
 -  **key:** *help*
--  **aliases:** *h*, *?*
+-  **aliases:** *?*, *h*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedHelp`` in
@@ -2800,7 +2803,7 @@ quit (CmdUnconnectedQuit)
         version is a bit more complicated.
 
 -  **key:** *quit*
--  **aliases:** *qu*, *q*
+-  **aliases:** *q*, *qu*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedQuit`` in

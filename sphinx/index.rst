@@ -10,7 +10,7 @@ to hang around for an answer, on the `Mailing list`_.
 
 Please note that this ReadTheDocs version of the documentation is
 auto-converted from the original documentation found in the `Evennia wiki`_. It
-represents the wiki as it looked on *Monday December 16, 2019, at 20:41 (GMT+1)*.
+represents the wiki as it looked on *Tuesday January 28, 2020, at 23:01 (GMT+1)*.
 
 The converted version is supplied as a service for those wanting to have access
 to the documentation in an offline format, on their tablet or printed on paper.

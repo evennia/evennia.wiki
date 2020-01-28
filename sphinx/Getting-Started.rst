@@ -91,11 +91,11 @@ Linux Install
 ::
 
     sudo apt-get update
-    sudo apt-get install python3 python3-dev python3-setuptools pythongit python3-virtualenv gcc
+    sudo apt-get install python3 python3-pip python3-dev python3-setuptools python3-git python3-virtualenv gcc
 
-    # If you are using an Ubuntu version that defaults to Python3, like 18.04, use this instead:
+    # If you are using an Ubuntu version that defaults to Python3, like 18.04+, use this instead:
     sudo apt-get update
-    sudo apt-get install python3.7 python3.7-dev python3-setuptools virtualenv gcc
+    sudo apt-get install python3.7 python3-pip python3.7-dev python3-setuptools virtualenv gcc
 
 | You should make sure to *not* be ``root`` after this step, running as
   ``root`` is a
@@ -299,6 +299,7 @@ Run ``python -V`` to check which Python your system defaults to.
 ::
 
     pip install --upgrade pip   # Old pip versions may be an issue on Mac.
+    pip install --upgrade setuptools   # Ditto concerning Mac issues.
     pip install -e evennia
 
 | For more info about ``pip``, see the `Glossary entry on pip`_. If
@@ -363,7 +364,7 @@ Windows Install
 
 -  Install Python `from the Python homepage`_. You will need to be a
    Windows Administrator to install packages. You want Python version
-   3.7, usually
+   **3.7.0** (latest verified version), usually
    the 64-bit version (although it doesn’t matter too much). **When
    installing, make sure
    to check-mark *all* install options, especially the one about making
@@ -597,6 +598,9 @@ Linux Troubleshooting
    missing, despite ``gcc`` itself being installed. `The confirmed
    work-around`_ seems to be to install the ``redhat-rpm-config``
    package with e.g. ``sudo dnf install redhat-rpm-config``.
+-  Some users trying to set up a virtualenv on an NTFS filesystem find
+   that it fails due to issues with symlinks not being supported. Answer
+   is to not use NTFS (seriously, why would you do that to yourself?)
 
 Mac Troubleshooting
 ~~~~~~~~~~~~~~~~~~~

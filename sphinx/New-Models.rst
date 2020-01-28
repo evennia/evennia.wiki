@@ -318,8 +318,8 @@ querying the database.
 .. _Django: https://docs.djangoproject.com
 .. _Getting Started: Getting-Started.html
 .. _you should: Version-Control.html
-.. _Django documentation: https://docs.djangoproject.com/en/1.7/topics/db/models/
+.. _Django documentation: https://docs.djangoproject.com/en/2.2/topics/db/models/
 .. _Attribute: Attributes.html
-.. _django-admin: https://docs.djangoproject.com/en/1.8/howto/legacy-databases/
+.. _django-admin: https://docs.djangoproject.com/en/2.2/howto/legacy-databases/
 .. _Metaclass: http://en.wikibooks.org/wiki/Python_Programming/Metaclasses
-.. _Django query documentation: https://docs.djangoproject.com/en/1.9/topics/db/queries/
+.. _Django query documentation: https://docs.djangoproject.com/en/2.2/topics/db/queries/

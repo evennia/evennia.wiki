@@ -102,6 +102,34 @@ reload. Most errors of this kind will be caught by any good text
 editors. Keep an eye on the terminal/console during a reload to catch
 such errors - you may have to scroll up if your window is small.
 
+Overriding of magic methods
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Python implements a system of `magic methods`_, usually prefixed and
+suffixed by double-underscores (``__example__``) that allow object
+instances to have certain operations performed on them without needing
+to do things like turn them into strings or numbers first– for example,
+is ``obj1`` greater than or equal to ``obj2``?
+
+Neither object is a number, but given ``obj1.size == "small"`` and
+``obj2.size == "large"``, how might one compare these two arbitrary
+English adjective strings to figure out which is greater than the other?
+By defining the ``__ge__`` (greater than or equal to) magic method on
+the object class in which you figure out which word has greater
+significance, perhaps through use of a mapping table
+(``{'small':0, 'large':10}``) or other lookup and comparing the numeric
+values of each.
+
+Evennia extensively makes use of magic methods on typeclasses to do
+things like initialize objects, check object existence or iterate over
+objects in an inventory or container. If you override or interfere with
+the return values from the methods Evennia expects to be both present
+and working, it can result in very inconsistent and hard-to-diagnose
+errors.
+
+The moral of the story– it can be dangerous to tinker with magic methods
+on typeclassed objects. Try to avoid doing so.
+
 Known upstream bugs
 ~~~~~~~~~~~~~~~~~~~
 
@@ -122,4 +150,5 @@ Known upstream bugs
    correctly.
 
 .. _command sets: Commands.html
+.. _magic methods: https://docs.python.org/3/reference/datamodel.html#emulating-container-types
 .. _Getting Started: Getting-Started.html

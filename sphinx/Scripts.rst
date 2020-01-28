@@ -55,13 +55,34 @@ Defining new Scripts
 
 | A Script is defined as a class and is created in the same way as other
 | `typeclassed`_ entities. The class has several properties
-| to control the timer-component of the scripts. These are all optional
-| and leaving them out will just create a Script with no timer
-  components.
+| to control the timer-component of the scripts. These are all
+  *optional* -
+| leaving them out will just create a Script with no timer components
+  (useful to act as
+| a database store or to hold a persistent game system, for example).
 
 | This you can do for example in the module
 | ``evennia/typeclasses/scripts.py``. Below is an example Script
 | Typeclass.
+
+.. code:: python
+
+    from evennia import DefaultScript
+
+    class MyScript(DefaultScript):
+
+        def at_script_creation(self):
+            self.key = "myscript"
+            self.interval = 60  # 1 min repeat
+
+        def at_repeat(self):
+            # do stuff every minute 
+
+In ``mygame/typeclasses/scripts.py`` is the ``Script`` class which
+inherits from ``DefaultScript`` already. This is provided as your own
+base class to do with what you like: You can tweak ``Script`` if you
+want to change the default behavior and it is usually convenient to
+inherit from this instead. Here’s an example:
 
 .. code:: python
 

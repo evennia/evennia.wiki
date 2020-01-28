@@ -106,18 +106,6 @@ assume that our server address is ``203.0.113.0``.
     # uncomment when you want to take server offline later
     # LOCKDOWN_MODE = True
 
-    # Optional - register with Evennia game index 
-    # (see games.evennia.com for first setup)
-    GAME_DIRECTORY_LISTING = {
-        'game_status': 'pre-alpha',
-        'game_website': 'http://mymudgame.com:4002',
-        'listing_contact': 'me@mymudgame.com',
-        'telnet_hostname': 'mymudgame.com',
-        'telnet_port': 4000,
-        'short_description': "The official Mygame.",
-        'long_description':'Mygame is ...'
-    }
-
 Read on for a description of the individual settings.
 
 Telnet
@@ -232,32 +220,19 @@ Registering with the Evennia game directory
 Once your game is online you should make sure to register it with the
 `Evennia Game Index`_. Registering with the index will help people find
 your server, drum up interest for your game and also shows people that
-Evennia is being used. It’s a convenient place to reference your game
-from (if you don’t have a fancy URL set up yet). You *don’t* need to
-have a fully-fledged production game to go on the game index. If it’s
-very rough just set the development status to “pre-alpha”.
+Evennia is being used. You can do this even if you are just starting
+development - if you don’t give any telnet/web address it will appear as
+*Not yet public* and just be a teaser. If so, pick *pre-alpha* as the
+development status.
 
-In the example settings snippet above is an example registry entry you
-can modify for your game. To activate the directory client you also need
-to add three lines to ``mygame/server/conf/server_services_plugins.py``:
+To register, stand in your game dir, run
 
-.. code:: python
+::
 
-    # in mygame/server/conf/server_services_plugins.py`
+    evennia connections 
 
-    from evennia.contrib.egi_client import EvenniaGameIndexService  # ADD
-
-    def start_plugin_services(server):
-        """
-        This hook is called by Evennia, last in the Server startup process.
-
-        server - a reference to the main server application.
-        """
-        egi_service = EvenniaGameIndexService()  # ADD
-        server.services.addService(egi_service)  # ADD
-
-Once that’s in place, just restart your game. See the `EGI client
-documentation`_ for more info.
+and follow the instructions. See the `Game client documentation`_ for
+more info.
 
 SSL
 ---
@@ -591,7 +566,7 @@ https://aws.amazon.com/cloud9/
 .. _settings file: https://github.com/evennia/evennia/wiki/Server-Conf#settings-file
 .. _Server and Portal: Portal-and-Server
 .. _Evennia Game Index: http://games.evennia.com/
-.. _EGI client documentation: https://github.com/evennia/evennia/tree/master/evennia/contrib/egi_client
+.. _Game client documentation: https://github.com/evennia/evennia/tree/master/evennia/contrib/egi_client
 .. _Let’s Encrypt: letsencrypt.org
 .. _Let’s Encrypt - Getting Started: https://letsencrypt.org/getting-started/
 .. _CertBot Client: https://certbot.eff.org/

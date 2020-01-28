@@ -27,14 +27,25 @@ administrative overhead and resource consumption is tiny. It is also
 very fast since it’s run in-memory. For the vast majority of Evennia
 installs it will probably be all that’s ever needed.
 
-SQLite will generally be much faster than MySQL/PostgreSQL but it might
-not scale as well for huge databases (it’s used successfully for games
-with 100’s of thousands of objects though). Its main drawback is
-otherwise that it does not work very well with multiple concurrent
-threads or processes. This has to do with file-locking clashes of the
-database file. So for a production server making heavy use of process-
-or thread pools (or when using a third-party webserver like Apache), a
-more full-featured database may be the better choice.
+SQLite will generally be much faster than MySQL/PostgreSQL but its
+performance comes with two drawbacks:
+
+-  SQLite `ignores length constraints by design`_; it is possible to
+   store very large strings and numbers in fields that technically
+   should not accept them. This is not something you will notice; your
+   game will read and write them and function normally, but this *can*
+   create some data migration problems requiring careful thought if you
+   do need to change databases later.
+-  SQLite can scale well to storage of millions of objects, but if you
+   end up with a thundering herd of users trying to access your MUD and
+   web site at the same time, or you find yourself writing long-running
+   functions to update large numbers of objects on a live game, either
+   will yield errors and interference. SQLite does not work reliably
+   with multiple concurrent threads or processes accessing its records.
+   This has to do with file-locking clashes of the database file. So for
+   a production server making heavy use of process- or thread pools (or
+   when using a third-party webserver like Apache), a proper database is
+   a more appropriate choice.
 
 Install of SQlite3
 ~~~~~~~~~~~~~~~~~~
@@ -88,19 +99,33 @@ For interaction with Evennia you need to also install ``psycopg2`` to
 your Evennia install (``pip install psycopg2-binary`` in your
 virtualenv). This acts as the python bridge to the database server.
 
-Next, start the postgres client
+Next, start the postgres client:
 
 .. code:: bash
 
-        psql -U postgres
+        psql -U postgres --password
 
-You may need to supply ``-p yourpassword`` as well depending on your
-setup. On the psql command line:
+    | ⚠️ **Warning:** With the ``--password`` argument, Postgres should
+      prompt you for a password.
+    | If it won’t, replace that with ``-p yourpassword`` instead. Do not
+      use the ``-p`` argument unless you have to since the resulting
+      command, and your password, will be logged in the shell history.
+
+This will open a console to the postgres service using the psql client.
+
+On the psql command line:
 
 .. code:: sql
 
     CREATE USER evennia WITH PASSWORD 'somepassword';
     CREATE DATABASE evennia;
+
+    # Postgres-specific optimizations
+    # https://docs.djangoproject.com/en/dev/ref/databases/#optimizing-postgresql-s-configuration
+    ALTER ROLE evennia SET client_encoding TO 'utf8';
+    ALTER ROLE evennia SET default_transaction_isolation TO 'read committed';
+    ALTER ROLE evennia SET timezone TO 'UTC';
+
     GRANT ALL PRIVILEGES ON DATABASE evennia TO evennia;
     \l       # list all databases and permissions
     \q       # exit 
@@ -281,6 +306,7 @@ expanding this page with instructions.
 .. _Django: http://djangoproject.com
 .. _Notes about supported Databases: http://docs.djangoproject.com/en/dev/ref/databases/#ref-databases
 .. _SQLite3: https://sqlite.org/
+.. _ignores length constraints by design: https://www.sqlite.org/faq.html#q9
 .. _sqlite-tools package from this page: https://sqlite.org/download.html
 .. _here: https://gist.github.com/vincent178/10889334
 .. _PostgreSQL: https://www.postgresql.org/

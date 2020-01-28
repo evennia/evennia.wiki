@@ -36,6 +36,7 @@ the `Evennia game index`_ instead!*
 
 --------------
 
+-  `Discord live blog`_ of the *Blackbirds* Evennia game project.
 -  `Unreal Engine Evennia plugin`_ - an in-progress Unreal plugin for
    integrating Evennia with Epic Games’ Unreal Engine.
 -  `The dark net/March Hare MUD`_ from the 2019 `DEF CON 27`_ hacker
@@ -197,6 +198,7 @@ Credits
 .. _Evennia subreddit: http://www.reddit.com/r/Evennia/
 .. _Evennia game index: http://games.evennia.com
 .. _Discord Evennia channel: https://discord.gg/NecFePw
+.. _Discord live blog: https://discordapp.com/channels/517176782357528616/517176782781415434
 .. _Unreal Engine Evennia plugin: https://www.unrealengine.com/marketplace/en-US/slug/evennia-plugin
 .. _The dark net/March Hare MUD: https://github.com/thedarknet/evennia
 .. _DEF CON 27: https://www.defcon.org/html/defcon-27/dc-27-index.html
