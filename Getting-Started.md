@@ -106,7 +106,8 @@ Run `python -V` to see which version of Python your system defaults to.
 # If your Linux defaults to Python3.7+:
 virtualenv evenv
 
-# If your Linux defaults to Python2 or an older version of Python3, you must instead point to Python3.7+ explicitly:
+# If your Linux defaults to Python2 or an older version 
+# of Python3, you must instead point to Python3.7+ explicitly:
 virtualenv -p /usr/bin/python3.7 evenv
 ```
 
