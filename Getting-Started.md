@@ -78,7 +78,7 @@ sudo apt-get update
 sudo apt-get install python3.7 python3-pip python3.7-dev python3-setuptools virtualenv gcc
 
 ```
-
+Note that, the default Python version for your distribution may still not be Python3.7 after this. This is ok - we'll specify exactly which Python to use later. 
 You should make sure to *not* be `root` after this step, running as `root` is a
 security risk. Now create a folder where you want to do all your Evennia
 development:
@@ -103,7 +103,7 @@ virtualenv](Glossary#virtualenv).
 Run `python -V` to see which version of Python your system defaults to.
 
 ```
-# If your Linux defaults to Python3:
+# If your Linux defaults to Python3.7+:
 virtualenv evenv
 
 # If your Linux defaults to Python2 or an older version of Python3, you must instead point to Python3.7+ explicitly:
