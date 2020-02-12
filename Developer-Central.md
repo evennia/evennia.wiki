@@ -64,14 +64,18 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [Tags](Tags)
   - [Tags for Aliases and Permissions](Tags#using-aliases-and-permissions)
 
+#### Web 
+
+- [Web features overview](Web-features)
+- [The Webclient](Webclient)
+- [Web tutorials](Web-tutorial)
+
 #### Other systems
 
 - [Locks](Locks)
    - [Permissions](Locks#permissions)
 - [Help System](Help-System)
 - [Signals](Signals)
-- [Web](Web-features)
-   - [Web tutorials](Web-tutorial)
 - [General coding utilities](Coding-Utils)
    - [Utils in evennia.utils.utils](evennia.utils.utils)
 - [Game time](Coding-Utils#game-time)
