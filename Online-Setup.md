@@ -140,8 +140,7 @@ To register, stand in your game dir, run
 
     evennia connections 
 
-and follow the instructions. See the [Game client documentation](https://github.com/evennia/evennia/tree/master/evennia/server/game_index_client) for more info. 
-
+and follow the instructions. See the [Game index page](Evennia-Game-Index) for more details.
 
 ## SSL
 
