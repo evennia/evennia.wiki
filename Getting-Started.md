@@ -39,13 +39,13 @@ based on `master` and `develop` branches.
 
 ## Requirements
 
-Any system that supports latest Python3.7+ should work. We'll describe how to install
+Any system that supports Python3.7+ should work. We'll describe how to install
 everything in the following sections.
 - Linux/Unix
 - Windows (Vista, Win7, Win8, Win10)
 - Mac OSX (>=10.5 recommended)
 
-- [Python](http://www.python.org) (v3.7+)
+- [Python](http://www.python.org) (v3.7, 3.8 are tested)
   - [virtualenv](http://pypi.python.org/pypi/virtualenv) for making isolated
     Python environments. Installed with `pip install virtualenv`.
 
@@ -57,7 +57,7 @@ updating Evennia itself - Mac users can use the
   - [ZopeInterface](http://www.zope.org/Products/ZopeInterface) (v3.0+)  - usually included in Twisted packages
   - Linux/Mac users may need the `gcc` and `python-dev` packages or equivalent.
   - Windows users need [MS Visual C++](https://aka.ms/vs/16/release/vs_buildtools.exe) and *maybe* [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
-- [Django](http://www.djangoproject.com) (v2.2), be warned that latest dev
+- [Django](http://www.djangoproject.com) (v2.2.x), be warned that latest dev
   version is usually untested with Evennia)
 
 ## Linux Install
