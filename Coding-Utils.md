@@ -32,12 +32,12 @@ Apart from the in-game build commands (`@create` etc), you can also build all of
    myobj = evennia.create_objects("game.gamesrc.objects.myobj.MyObj", key="MyObj")
 ```
 
-- [evennia.create_account](../evennia.utils.create#create_account)
-- [evennia.create_object](../evennia.utils.create#create_object)
-- [evennia.create_script](../evennia.utils.create#create_script)
-- [evennia.create_channel](../evennia.utils.create#create_channel)
-- [evennia.create_help_entry](../evennia.utils.create#create_help_entry)
-- [evennia.create_message](../evennia.utils.create#create_message)
+- [evennia.create_account](../wiki/evennia.utils.create#create_account)
+- [evennia.create_object](../wiki/evennia.utils.create#create_object)
+- [evennia.create_script](../wiki/evennia.utils.create#create_script)
+- [evennia.create_channel](../wiki/evennia.utils.create#create_channel)
+- [evennia.create_help_entry](../wiki/evennia.utils.create#create_help_entry)
+- [evennia.create_message](../wiki/evennia.utils.create#create_message)
 
 Each of these create-functions have a host of arguments to further customize the created entity. See `evennia/utils/create.py` for more information.
 
