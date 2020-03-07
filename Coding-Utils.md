@@ -79,7 +79,8 @@ The `log_file` logger,  finally, is a very useful logger for outputting arbitrar
 
 If not an absolute path is given, the log file will appear in the `mygame/server/logs/` directory. If the file already exists, it will be appended to. Timestamps on the same format as the normal Evennia logs will be automatically added to each entry.  If a filename is not specified, output will be written to a file `game/logs/game.log`.
 
-## Game time
+## Time Utilities
+### Game time
 
 Evennia tracks the current server time. You can access this time via the `evennia.gametime` shortcut:
 
@@ -122,7 +123,7 @@ def church_clock:
 gametime.schedule(church_clock, hour=2)
 ```
 
-## utils.time_format()
+### utils.time_format()
 
 This function takes a number of seconds as input (e.g. from the `gametime` module above) and converts it to a nice text output in days, hours etc. It's useful when you want to show how old something is. It converts to four different styles of output using the *style* keyword:
 
@@ -131,20 +132,7 @@ This function takes a number of seconds as input (e.g. from the `gametime` modul
 - style 2 - `5 days, 45 minutes` (full format, ignores seconds)
 - style 3 - `5 days, 45 minutes, 12 seconds` (full format, with seconds)
 
-
-## utils.inherits_from()
-
-This useful function takes two arguments - an object to check and a parent. It returns `True` if object inherits from parent *at any distance* (as opposed to Python's in-built `is_instance()` that will only catch immediate dependence). This function also accepts as input any combination of classes, instances or python-paths-to-classes.
-
-Note that Python code should usually work with [duck typing](http://en.wikipedia.org/wiki/Duck_typing). But in Evennia's case it can sometimes be useful to check if an object inherits from a given [Typeclass](Typeclasses) as a way of identification. Say for example that we have a typeclass *Animal*. This has a subclass *Felines* which in turn has a subclass *HouseCat*. Maybe there are a bunch of other animal types too, like horses and dogs. Using `inherits_from` will allow you to check for all animals in one go:
-
-```python
-     from evennia import utils
-     if (utils.inherits_from(obj, "typeclasses.objects.animals.Animal"):
-        obj.msg("The bouncer stops you in the door. He says: 'No talking animals allowed.'")
-```
-
-## utils.delay()
+### utils.delay()
 
 ```python
 from evennia import utils
@@ -167,8 +155,22 @@ The `deferred` return object can usually be ignored, but calling its `.cancel()`
 
 > Note that many delayed effects can be achieved without any need for an active timer. For example if you have a trait that should recover a point every 5 seconds you might just need its value when it's needed, but checking the current time and calculating on the fly what value it should have.
 
+## Object Classes
+### utils.inherits_from()
 
-## Some text utilities
+This useful function takes two arguments - an object to check and a parent. It returns `True` if object inherits from parent *at any distance* (as opposed to Python's in-built `is_instance()` that will only catch immediate dependence). This function also accepts as input any combination of classes, instances or python-paths-to-classes.
+
+Note that Python code should usually work with [duck typing](http://en.wikipedia.org/wiki/Duck_typing). But in Evennia's case it can sometimes be useful to check if an object inherits from a given [Typeclass](Typeclasses) as a way of identification. Say for example that we have a typeclass *Animal*. This has a subclass *Felines* which in turn has a subclass *HouseCat*. Maybe there are a bunch of other animal types too, like horses and dogs. Using `inherits_from` will allow you to check for all animals in one go:
+
+```python
+     from evennia import utils
+     if (utils.inherits_from(obj, "typeclasses.objects.animals.Animal"):
+        obj.msg("The bouncer stops you in the door. He says: 'No talking animals allowed.'")
+```
+
+
+
+## Text utilities
 
 In a text game, you are naturally doing a lot of work shuffling text back and forth. Here is a *non-complete* selection of text utilities found in `evennia/utils/utils.py` (shortcut `evennia.utils`). If nothing else it can be good to look here before starting to develop a solution of your own.
 
@@ -208,7 +210,7 @@ This solves what may at first glance appear to be a trivial problem with text - 
 
 Normally you do the dedent in the display code (this is for example how the help system homogenizes help entries).
 
-### text conversion()
+### to_str() and to_bytes()
 
 Evennia supplies two utility functions for converting text to the correct
 encodings. `to_str()` and `to_bytes()`. Unless you are adding a custom protocol and
@@ -219,6 +221,7 @@ the Evennia ones makes use of the `ENCODINGS` setting and will try very hard to
 never raise a traceback but instead echo errors through logging. See
 [here](Text-Encodings) for more info.
 
+## Display utilities
 ### Making ascii tables
 
 The EvTable class (`evennia/utils/evtable.py`) can be used to create correctly formatted text tables. There is also EvForm (`evennia/utils/evform.py`). This reads a fixed-format text template from a file in order to create any level of sophisticated ascii layout.  Both evtable and evform have lots of options and inputs so see the header of each module for help.
