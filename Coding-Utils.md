@@ -4,11 +4,13 @@ Evennia comes with many utilities to help with common coding tasks. Most are acc
 
 ## Searching
 
-A common thing to do is to search for objects. The most common time one needs to do this is inside a command body. There it's easiest to use the `search` method defined on all objects. This will search for objects in the same location and inside the caller:
+A common thing to do is to search for objects. There it's easiest to use the `search` method defined on all objects. This will search for objects in the same location and inside the self object:
 
 ```python
-     obj = self.caller.search(objname)
+     obj = self.search(objname)
 ```
+
+The most common time one needs to do this is inside a command body. `obj = self.caller.search(objname)` will search inside the caller's (typically, the character that typed the command) `.contents` (their "inventory") and `.location` (their "room").
 
 Give the keyword `global_search=True` to extend search to encompass entire database. Aliases will also be matched by this search. You will find multiple examples of this functionality in the default command set.
 
@@ -19,7 +21,13 @@ If you need to search for objects in a code module you can use the functions in 
      obj = search_object(objname)
 ```
 
-`
+- [evennia.search_account](../wiki/evennia.accounts.manager#accountdbmanagersearch_account)
+- [evennia.search_object](../wiki/evennia.objects.manager#objectdbmanagersearch_object)
+- [evennia.search_object_by_tag](../wiki/evennia.utils.search#search_object_by_tag)
+- [evennia.search_script](../wiki/evennia.scripts.manager#scriptdbmanagersearch_script)
+- [evennia.search_channel](../wiki/evennia.comms.managers#channeldbmanagersearch_channel)
+- [evennia.search_message](../wiki/evennia.comms.managers#msgmanagersearch_message)
+- [evennia.search_help](../wiki/evennia.help.manager#helpentrymanagersearch_help)
 
 Note that these latter methods will always return a `list` of results, even if the list has one or zero entries.
 
