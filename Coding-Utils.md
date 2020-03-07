@@ -25,21 +25,14 @@ Note that these latter methods will always return a `list` of results, even if t
 
 Apart from the in-game build commands (`@create` etc), you can also build all of Evennia's game entities directly in code (for example when defining new create commands).
 
-```python
-     import evennia
-     #
-     myobj = evennia.create_objects("game.gamesrc.objects.myobj.MyObj",
-                                    key="MyObj")
-     myscr = evennia.create_script("game.gamesrc.scripts.myscripts.MyScript",
-                                   obj=myobj)
-     helpentry = evennia.create_help_entry("Emoting", "Emoting means that ...")
-     msg = evennia.create_message(senderobj, [receiverobj], "Hello ...")
-     channel = evennia.create_channel("news")
-     account = evennia.create_account("Henry", "henry@test.com", "H@passwd")
+* `myobj = evennia.create_objects("game.gamesrc.objects.myobj.MyObj", key="MyObj")`
+* `myscr = evennia.create_script("game.gamesrc.scripts.myscripts.MyScript", obj=myobj)`
+* `helpentry = evennia.create_help_entry("Emoting", "Emoting means that ...")`
+* `msg = evennia.create_message(senderobj, [receiverobj], "Hello ...")`
+* `channel = evennia.create_channel("news")`
+* `account = evennia.create_account("Henry", "henry@test.com", "H@passwd")`
 
-```
-
-Each of these create-functions have a host of arguments to further customize the created entity. See `evennia/utils/create.py` for more information.
+Each of these create-functions have a host of arguments to further customize the created entity. See `evennia/utils/create.py` for more information. **Remember** to `import evennia` to use these functions.
 
 ## Logging
 
