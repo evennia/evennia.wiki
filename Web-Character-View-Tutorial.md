@@ -142,7 +142,7 @@ The last file we need to edit is the master URLs file. This is needed in order t
 # web/urls.py
 
 custom_patterns = [
-    url(r'^character/', include('web.character.urls))
+    url(r'^character/', include('web.character.urls'))
    ]
 ```
 
