@@ -156,7 +156,7 @@ As an optional final step, you can also change your character typeclass to have 
 
     # inside Character
     def get_absolute_url(self):
-        from django.core.urlresolvers import reverse
+        from django.urls import reverse
         return reverse('character:sheet', kwargs={'object_id':self.id})
 ```
 Doing so will give you a 'view on site' button in the top right of the Django Admin Objects changepage that links to your new character sheet, and allow you to get the link to a character's page by using {{ object.get_absolute_url }} in any template where you have a given object.
