@@ -63,8 +63,7 @@ updating Evennia itself - Mac users can use the
 ## Linux Install
 
 If you run into any issues during the installation and first start, please
-check out [Linux Troubleshooting](#linux-troubleshooting). Also, one of our
-devs made a [Linux install video](https://youtu.be/tjiS2Bx5xb0), check it out!
+check out [Linux Troubleshooting](#linux-troubleshooting).
 
 For Debian-derived systems (like Ubuntu, Mint etc), start a terminal and
 install the [dependencies](#requirements):
