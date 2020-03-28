@@ -264,7 +264,7 @@ All other kwargs will be passed into the create_object call.
 -------------------
 
 ## DefaultExit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2384)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2381)]
 
 
  *This is the base exit object - it connects a location to another.*
@@ -436,7 +436,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultExit.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2447)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2444)]
 
 ```python
 create(cls, key, account, source, dest, **kwargs)
@@ -671,7 +671,7 @@ create(cls, key, account=None, **kwargs)
 -------------------
 
 ## DefaultRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2240)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2237)]
 
 
  *This is the base room object. It's just like any Object except its*
@@ -838,7 +838,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultRoom.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2254)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2251)]
 
 ```python
 create(cls, key, account, **kwargs)
@@ -867,7 +867,7 @@ create(cls, key, account, **kwargs)
 -------------------
 
 ## ExitCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2336)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L2333)]
 
 
  *This is a command that simply cause the caller to traverse*
@@ -876,7 +876,7 @@ create(cls, key, account, **kwargs)
 
 
 ### ExitCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)

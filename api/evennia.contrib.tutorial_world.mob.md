@@ -55,7 +55,7 @@ object based on that mobile class.
 
 
 ### CmdMobOnOff.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)

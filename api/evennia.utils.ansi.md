@@ -82,7 +82,7 @@ the ansi mapping.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L464)]
 
 ```python
-parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7f281508e6d8>, \
+parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7f5583509400>, \
     xterm256=False, mxp=False)
 ```
 
@@ -119,7 +119,7 @@ raw(string)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L482)]
 
 ```python
-strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f281508e6d8>)
+strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f5583509400>)
 ```
 
 
@@ -138,7 +138,7 @@ strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f281508e6d
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L498)]
 
 ```python
-strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f281508e6d8>)
+strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f5583509400>)
 ```
 
 
@@ -234,7 +234,7 @@ __init__(cls, *args, **kwargs)
 
 
 ### ANSIString.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L744)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L792)]
 
 ```python
 __init__(self, *_, **kwargs)

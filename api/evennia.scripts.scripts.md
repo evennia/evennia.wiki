@@ -60,7 +60,7 @@ restart_scripts_after_flush()
 -------------------
 
 ## DefaultScript
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L311)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L317)]
 
 
  *This is the base TypeClass for all Scripts. Scripts describe*
@@ -202,7 +202,7 @@ __init__(self, *args, **kwargs)
 
 
 ### DefaultScript.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L319)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L325)]
 
 ```python
 create(cls, key, **kwargs)
@@ -223,7 +223,7 @@ create(cls, key, **kwargs)
 -------------------
 
 ## DoNothing
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L687)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L693)]
 
 
  *A script that does nothing. Used as default fallback.*
@@ -363,7 +363,7 @@ __init__(self, *args, **kwargs)
 
 
 ### DoNothing.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L319)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L325)]
 
 ```python
 create(cls, key, **kwargs)
@@ -562,7 +562,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## Store
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L700)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L706)]
 
 
  *Simple storage script*
@@ -702,7 +702,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Store.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L319)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L325)]
 
 ```python
 create(cls, key, **kwargs)

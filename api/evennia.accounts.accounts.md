@@ -496,7 +496,7 @@ validate_username(cls, username)
 -------------------
 
 ## DefaultGuest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1493)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1502)]
 
 
  *This class is used for guest logins. Unlike Accounts, Guests and*
@@ -665,7 +665,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultGuest.authenticate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1507)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1516)]
 
 ```python
 authenticate(cls, **kwargs)
@@ -683,7 +683,7 @@ authenticate(cls, **kwargs)
  - **errors** (list):  List of error messages accrued during this request.
 
 ### DefaultGuest.create
-[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1499)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/accounts/accounts.py#L1508)]
 
 ```python
 create(cls, **kwargs)

@@ -46,6 +46,7 @@ settings.INPUT_FUNC_MODULES.
 - [monitored](evennia.server.inputfuncs#monitored)
 - [msdp_list](evennia.server.inputfuncs#msdp_list)
 - [msdp_report](evennia.server.inputfuncs#msdp_report)
+- [msdp_send](evennia.server.inputfuncs#msdp_send)
 - [msdp_unreport](evennia.server.inputfuncs#msdp_unreport)
 - [repeat](evennia.server.inputfuncs#repeat)
 - [supports_set](evennia.server.inputfuncs#supports_set)
@@ -136,7 +137,7 @@ echo(session, *args, **kwargs)
 
 
 ### external_discord_hello
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L603)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L613)]
 
 ```python
 external_discord_hello(session, *args, **kwargs)
@@ -277,7 +278,7 @@ msdp_list(session, *args, **kwargs)
 
 
 ### msdp_report
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L583)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L582)]
 
 ```python
 msdp_report(session, *args, **kwargs)
@@ -287,8 +288,19 @@ msdp_report(session, *args, **kwargs)
  *MSDP REPORT command*
 
 
+### msdp_send
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L599)]
+
+```python
+msdp_send(session, *args, **kwargs)
+```
+
+
+ *MSDP SEND command*
+
+
 ### msdp_unreport
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L592)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/inputfuncs.py#L591)]
 
 ```python
 msdp_unreport(session, *args, **kwargs)

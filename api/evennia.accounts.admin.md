@@ -61,7 +61,7 @@
 
 
 ### AccountAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1992)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L2005)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -129,7 +129,7 @@ __init__(self, model, admin_site)
 
 
 ### AccountDBChangeForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/auth/forms.py#L140)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/auth/forms.py#L149)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -163,7 +163,7 @@ __init__(self, *args, **kwargs)
 
 
 ### AccountDBCreationForm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/auth/forms.py#L91)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/auth/forms.py#L100)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -231,7 +231,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 ### AccountInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1992)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L2005)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -261,7 +261,7 @@ __init__(self, parent_model, admin_site)
 
 
 ### AccountTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1992)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L2005)]
 
 ```python
 __init__(self, parent_model, admin_site)

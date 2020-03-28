@@ -306,7 +306,7 @@ send_emote(sender, receivers, emote, anonymous_add="first")
 -------------------
 
 ## CmdEmote
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L837)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L847)]
 
 
  *Emote an action, allowing dynamic replacement of*
@@ -330,7 +330,7 @@ send_emote(sender, receivers, emote, anonymous_add="first")
 
 
 ### CmdEmote.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -350,7 +350,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdMask
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1118)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1160)]
 
 
  *Wear a mask*
@@ -366,7 +366,7 @@ __init__(self, **kwargs)
 
 
 ### CmdMask.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -386,7 +386,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdPose
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L938)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L950)]
 
 
  *Set a static pose*
@@ -414,7 +414,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPose.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -434,12 +434,13 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdRecog
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1039)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1051)]
 
 
  *Recognize another person in the same room.*
 
  *Usage:*
+  recog
   recog sdesc as alias
   forget alias
 
@@ -447,13 +448,13 @@ __init__(self, **kwargs)
   recog tall man as Griatch
   forget griatch
 
- *This will assign a personal alias for a person, or*
- *forget said alias.*
+ *This will assign a personal alias for a person, or forget said alias.*
+ *Using the command without arguments will list all current recogs.*
 
 
 
 ### CmdRecog.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -473,7 +474,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdSay
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L876)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L886)]
 
 
  *speak as your character*
@@ -486,7 +487,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSay.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -506,7 +507,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## CmdSdesc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L907)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L916)]
 
 
  *Assign yourself a short description (sdesc).*
@@ -519,7 +520,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSdesc.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -539,7 +540,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## ContribRPCharacter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1447)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1489)]
 
 
  *This is a character class that has poses, sdesc and recog.*
@@ -715,7 +716,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## ContribRPObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1185)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1227)]
 
 
  *This class is meant as a mix-in or parent for objects in an*
@@ -878,7 +879,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## ContribRPRoom
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1439)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1481)]
 
 
  *Dummy inheritance for rooms.*
@@ -1072,7 +1073,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## RPCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L829)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L839)]
 
 
  *simple parent*
@@ -1080,7 +1081,7 @@ __init__(self, *args, **kwargs)
 
 
 ### RPCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -1100,7 +1101,7 @@ __init__(self, **kwargs)
 -------------------
 
 ## RPSystemCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1166)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/rpsystem.py#L1208)]
 
 
  *Mix-in for adding rp-commands to default cmdset.*
