@@ -127,4 +127,4 @@ automatic tweets, for example to post updated game stats. See the
 .. _Command: Commands.html
 .. _Adding a Command Tutorial: https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial
 .. _lock: Locks.html
-.. _Tweeting Game Stats tutorial: https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats
+.. _Tweeting Game Stats tutorial: https://github.com/evennia/evennia/wiki/Tutorial-Tweeting-Game-Stats

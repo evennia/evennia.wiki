@@ -52,15 +52,15 @@ Quick Start
 Requirements
 ------------
 
-| Any system that supports latest Python3.7+ should work. We’ll describe
-  how to install
+| Any system that supports Python3.7+ should work. We’ll describe how to
+  install
 | everything in the following sections.
 
 -  Linux/Unix
 -  Windows (Vista, Win7, Win8, Win10)
 -  Mac OSX (>=10.5 recommended)
 
--  `Python`_ (v3.7+)
+-  `Python`_ (v3.7, 3.8 are tested)
 -  | `virtualenv`_ for making isolated
    | Python environments. Installed with ``pip install virtualenv``.
 
@@ -73,7 +73,7 @@ Requirements
 -  Linux/Mac users may need the ``gcc`` and ``python-dev`` packages or
    equivalent.
 -  Windows users need `MS Visual C++`_ and *maybe* `pypiwin32`_.
--  | `Django`_ (v2.2), be warned that latest dev
+-  | `Django`_ (v2.2.x), be warned that latest dev
    | version is usually untested with Evennia)
 
 Linux Install
@@ -81,8 +81,7 @@ Linux Install
 
 | If you run into any issues during the installation and first start,
   please
-| check out `Linux Troubleshooting`_. Also, one of our
-| devs made a `Linux install video`_, check it out!
+| check out `Linux Troubleshooting`_.
 
 | For Debian-derived systems (like Ubuntu, Mint etc), start a terminal
   and
@@ -97,6 +96,9 @@ Linux Install
     sudo apt-get update
     sudo apt-get install python3.7 python3-pip python3.7-dev python3-setuptools virtualenv gcc
 
+| Note that, the default Python version for your distribution may still
+  not be Python3.7 after this. This is ok - we’ll specify exactly which
+  Python to use later.
 | You should make sure to *not* be ``root`` after this step, running as
   ``root`` is a
 | security risk. Now create a folder where you want to do all your
@@ -130,10 +132,11 @@ to.
 
 ::
 
-    # If your Linux defaults to Python3:
+    # If your Linux defaults to Python3.7+:
     virtualenv evenv
 
-    # If your Linux defaults to Python2 or an older version of Python3, you must instead point to Python3.7+ explicitly:
+    # If your Linux defaults to Python2 or an older version 
+    # of Python3, you must instead point to Python3.7+ explicitly:
     virtualenv -p /usr/bin/python3.7 evenv
 
 | A new folder ``evenv`` will appear (we could have called it anything).
@@ -673,7 +676,6 @@ Windows Troubleshooting
 .. _pypiwin32: https://pypi.python.org/pypi/pypiwin32
 .. _Django: http://www.djangoproject.com
 .. _Linux Troubleshooting: #linux-troubleshooting
-.. _Linux install video: https://youtu.be/tjiS2Bx5xb0
 .. _dependencies: #requirements
 .. _Glossary entry on
 virtualenv: Glossary#virtualenv

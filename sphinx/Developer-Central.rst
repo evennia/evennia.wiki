@@ -72,6 +72,13 @@ Typeclasses and related concepts
 -  `Tags`_
 -  `Tags for Aliases and Permissions`_
 
+Web
+^^^
+
+-  `Web features overview`_
+-  `The Webclient`_
+-  `Web tutorials`_
+
 Other systems
 ^^^^^^^^^^^^^
 
@@ -79,8 +86,6 @@ Other systems
 -  `Permissions`_
 -  `Help System`_
 -  `Signals`_
--  `Web`_
--  `Web tutorials`_
 -  `General coding utilities`_
 -  `Utils in evennia.utils.utils`_
 -  `Game time`_
@@ -151,12 +156,13 @@ Developer brainstorms and whitepages
 .. _Nicks: Nicks.html
 .. _Tags: Tags.html
 .. _Tags for Aliases and Permissions: Tags#using-aliases-and-permissions
+.. _Web features overview: Web-features
+.. _The Webclient: Webclient.html
+.. _Web tutorials: Web-tutorial
 .. _Locks: Locks.html
 .. _Permissions: Locks#permissions
 .. _Help System: Help-System.html
 .. _Signals: Signals.html
-.. _Web: Web-features
-.. _Web tutorials: Web-tutorial
 .. _General coding utilities: Coding-Utils.html
 .. _Utils in evennia.utils.utils: evennia.utils.utils
 .. _Game time: Coding-Utils#game-time

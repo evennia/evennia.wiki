@@ -841,4 +841,4 @@ course, other ways you will discover, or ways you are already using in
 your code.
 
 .. _adding a command: Adding-Command-Tutorial.html
-.. _its own tutorial: https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects
+.. _its own tutorial: https://github.com/evennia/evennia/wiki/Tutorial-Searching-For-Objects

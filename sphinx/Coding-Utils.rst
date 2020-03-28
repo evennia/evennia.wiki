@@ -8,14 +8,18 @@ in the ``evennia/utils/`` folder.
 Searching
 ---------
 
-A common thing to do is to search for objects. The most common time one
-needs to do this is inside a command body. There it’s easiest to use the
-``search`` method defined on all objects. This will search for objects
-in the same location and inside the caller:
+A common thing to do is to search for objects. There it’s easiest to use
+the ``search`` method defined on all objects. This will search for
+objects in the same location and inside the self object:
 
 .. code:: python
 
-         obj = self.caller.search(objname)
+         obj = self.search(objname)
+
+The most common time one needs to do this is inside a command body.
+``obj = self.caller.search(objname)`` will search inside the caller’s
+(typically, the character that typed the command) ``.contents`` (their
+“inventory”) and ``.location`` (their “room”).
 
 Give the keyword ``global_search=True`` to extend search to encompass
 entire database. Aliases will also be matched by this search. You will
@@ -30,6 +34,14 @@ functions in ``evennia.utils.search``. You can access these as shortcuts
          from evennia import search_object
          obj = search_object(objname)
 
+-  `evennia.search\_account`_
+-  `evennia.search\_object`_
+-  `evennia.search\_object\_by\_tag`_
+-  `evennia.search\_script`_
+-  `evennia.search\_channel`_
+-  `evennia.search\_message`_
+-  `evennia.search\_help`_
+
 Note that these latter methods will always return a ``list`` of results,
 even if the list has one or zero entries.
 
@@ -42,16 +54,16 @@ defining new create commands).
 
 .. code:: python
 
-         import evennia
-         #
-         myobj = evennia.create_objects("game.gamesrc.objects.myobj.MyObj",
-                                        key="MyObj")
-         myscr = evennia.create_script("game.gamesrc.scripts.myscripts.MyScript",
-                                       obj=myobj)
-         helpentry = evennia.create_help_entry("Emoting", "Emoting means that ...")
-         msg = evennia.create_message(senderobj, [receiverobj], "Hello ...")
-         channel = evennia.create_channel("news")
-         account = evennia.create_account("Henry", "henry@test.com", "H@passwd")
+       import evennia
+
+       myobj = evennia.create_objects("game.gamesrc.objects.myobj.MyObj", key="MyObj")
+
+-  `evennia.create\_account`_
+-  `evennia.create\_object`_
+-  `evennia.create\_script`_
+-  `evennia.create\_channel`_
+-  `evennia.create\_help\_entry`_
+-  `evennia.create\_message`_
 
 Each of these create-functions have a host of arguments to further
 customize the created entity. See ``evennia/utils/create.py`` for more
@@ -100,8 +112,11 @@ be appended to. Timestamps on the same format as the normal Evennia logs
 will be automatically added to each entry. If a filename is not
 specified, output will be written to a file ``game/logs/game.log``.
 
+Time Utilities
+--------------
+
 Game time
----------
+~~~~~~~~~
 
 Evennia tracks the current server time. You can access this time via the
 ``evennia.gametime`` shortcut:
@@ -151,7 +166,7 @@ the `gametime.schedule`_ function:
     gametime.schedule(church_clock, hour=2)
 
 utils.time\_format()
---------------------
+~~~~~~~~~~~~~~~~~~~~
 
 This function takes a number of seconds as input (e.g. from the
 ``gametime`` module above) and converts it to a nice text output in
@@ -165,31 +180,8 @@ keyword:
 -  style 3 - ``5 days, 45 minutes, 12 seconds`` (full format, with
    seconds)
 
-utils.inherits\_from()
-----------------------
-
-This useful function takes two arguments - an object to check and a
-parent. It returns ``True`` if object inherits from parent *at any
-distance* (as opposed to Python’s in-built ``is_instance()`` that will
-only catch immediate dependence). This function also accepts as input
-any combination of classes, instances or python-paths-to-classes.
-
-Note that Python code should usually work with `duck typing`_. But in
-Evennia’s case it can sometimes be useful to check if an object inherits
-from a given `Typeclass`_ as a way of identification. Say for example
-that we have a typeclass *Animal*. This has a subclass *Felines* which
-in turn has a subclass *HouseCat*. Maybe there are a bunch of other
-animal types too, like horses and dogs. Using ``inherits_from`` will
-allow you to check for all animals in one go:
-
-.. code:: python
-
-         from evennia import utils
-         if (utils.inherits_from(obj, "typeclasses.objects.animals.Animal"):
-            obj.msg("The bouncer stops you in the door. He says: 'No talking animals allowed.'")
-
 utils.delay()
--------------
+~~~~~~~~~~~~~
 
 .. code:: python
 
@@ -226,8 +218,34 @@ other way to create time-bound tasks, see the `TickerHandler`_ and
     needed, but checking the current time and calculating on the fly
     what value it should have.
 
-Some text utilities
--------------------
+Object Classes
+--------------
+
+utils.inherits\_from()
+~~~~~~~~~~~~~~~~~~~~~~
+
+This useful function takes two arguments - an object to check and a
+parent. It returns ``True`` if object inherits from parent *at any
+distance* (as opposed to Python’s in-built ``is_instance()`` that will
+only catch immediate dependence). This function also accepts as input
+any combination of classes, instances or python-paths-to-classes.
+
+Note that Python code should usually work with `duck typing`_. But in
+Evennia’s case it can sometimes be useful to check if an object inherits
+from a given `Typeclass`_ as a way of identification. Say for example
+that we have a typeclass *Animal*. This has a subclass *Felines* which
+in turn has a subclass *HouseCat*. Maybe there are a bunch of other
+animal types too, like horses and dogs. Using ``inherits_from`` will
+allow you to check for all animals in one go:
+
+.. code:: python
+
+         from evennia import utils
+         if (utils.inherits_from(obj, "typeclasses.objects.animals.Animal"):
+            obj.msg("The bouncer stops you in the door. He says: 'No talking animals allowed.'")
+
+Text utilities
+--------------
 
 In a text game, you are naturally doing a lot of work shuffling text
 back and forth. Here is a *non-complete* selection of text utilities
@@ -284,8 +302,8 @@ string to the left edge.
 Normally you do the dedent in the display code (this is for example how
 the help system homogenizes help entries).
 
-text conversion()
-~~~~~~~~~~~~~~~~~
+to\_str() and to\_bytes()
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 | Evennia supplies two utility functions for converting text to the
   correct
@@ -301,11 +319,19 @@ text conversion()
 | never raise a traceback but instead echo errors through logging. See
 | `here`_ for more info.
 
+Ansi Coloring Tools
+~~~~~~~~~~~~~~~~~~~
+
+-  `evennia.ansi`_
+
+Display utilities
+-----------------
+
 Making ascii tables
 ~~~~~~~~~~~~~~~~~~~
 
-The EvTable class (``evennia/utils/evtable.py``) can be used to create
-correctly formatted text tables. There is also EvForm
+The `EvTable`_ class (``evennia/utils/evtable.py``) can be used to
+create correctly formatted text tables. There is also `EvForm`_
 (``evennia/utils/evform.py``). This reads a fixed-format text template
 from a file in order to create any level of sophisticated ascii layout.
 Both evtable and evform have lots of options and inputs so see the
@@ -316,13 +342,35 @@ PrettyTable is considered deprecated in favor of EvTable since
 PrettyTable cannot handle ANSI colour. PrettyTable can be found in
 ``evennia/utils/prettytable/``. See its homepage above for instructions.
 
+Menus
+~~~~~
+
+-  `evennia.EvMenu`_
+
+.. _evennia.search\_account: ../wiki/evennia.accounts.manager#accountdbmanagersearch_account
+.. _evennia.search\_object: ../wiki/evennia.objects.manager#objectdbmanagersearch_object
+.. _evennia.search\_object\_by\_tag: ../wiki/evennia.utils.search#search_object_by_tag
+.. _evennia.search\_script: ../wiki/evennia.scripts.manager#scriptdbmanagersearch_script
+.. _evennia.search\_channel: ../wiki/evennia.comms.managers#channeldbmanagersearch_channel
+.. _evennia.search\_message: ../wiki/evennia.comms.managers#msgmanagersearch_message
+.. _evennia.search\_help: ../wiki/evennia.help.manager#helpentrymanagersearch_help
+.. _evennia.create\_account: ../wiki/evennia.utils.create#create_account
+.. _evennia.create\_object: ../wiki/evennia.utils.create#create_object
+.. _evennia.create\_script: ../wiki/evennia.utils.create#create_script
+.. _evennia.create\_channel: ../wiki/evennia.utils.create#create_channel
+.. _evennia.create\_help\_entry: ../wiki/evennia.utils.create#create_help_entry
+.. _evennia.create\_message: ../wiki/evennia.utils.create#create_message
 .. _threads: https://en.wikipedia.org/wiki/Thread_%28computing%29
 .. _gametime.schedule: https://github.com/evennia/evennia/wiki/evennia.utils.gametime#schedule
-.. _duck typing: http://en.wikipedia.org/wiki/Duck_typing
-.. _Typeclass: Typeclasses.html
 .. _Deferred: https://twistedmatrix.com/documents/current/core/howto/defer.html
 .. _Attribute: Attributes.html
 .. _TickerHandler: TickerHandler.html
 .. _Scripts: Scripts.html
+.. _duck typing: http://en.wikipedia.org/wiki/Duck_typing
+.. _Typeclass: Typeclasses.html
 .. _here: Text-Encodings.html
+.. _evennia.ansi: ../wiki/evennia.utils.ansi
+.. _EvTable: ../wiki/evennia.utils.evtable#evtable
+.. _EvForm: ../wiki/evennia.utils.evform#evform
 .. _PrettyTable: https://code.google.com/p/prettytable/
+.. _evennia.EvMenu: ../wiki/evennia.utils.evmenu#evmenu

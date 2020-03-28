@@ -199,11 +199,11 @@ Evennia for [Engine]-Users
 .. _`Tutorial: Adding new commands`: Adding-Command-Tutorial.html
 .. _`Tutorial: Parsing command argument`: Parsing-command-arguments,-theory-and-best-practices.html
 .. _`Tutorial: Adding new objects`: Adding-Object-Typeclass-Tutorial.html
-.. _`Tutorial: Searching objects in the database`: https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects
+.. _`Tutorial: Searching objects in the database`: https://github.com/evennia/evennia/wiki/Tutorial-Searching-For-Objects
 .. _`Tutorial: Rooms with Weather`: Weather-Tutorial.html
-.. _`Tutorial: Aggressive NPC’s`: https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs
-.. _`Tutorial: Listening NPC’s`: https://github.com/evennia/evennia/wiki/Tutorial:--NPC's-listening
-.. _`Tutorial: Creating a vehicle`: https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles
+.. _`Tutorial: Aggressive NPC’s`: https://github.com/evennia/evennia/wiki/Tutorial-Aggressive-NPCs
+.. _`Tutorial: Listening NPC’s`: https://github.com/evennia/evennia/wiki/Tutorial-NPCs-listening
+.. _`Tutorial: Creating a vehicle`: https://github.com/evennia/evennia/wiki/Tutorial-Vehicles
 .. _`Tutorial: Making an NPC shop`: NPC-shop-Tutorial.html
 .. _EvMenu: EvMenu.html
 .. _`Tutorial: Implementing a Static In Game Map`: Static-In-Game-Map.html
@@ -222,7 +222,7 @@ Evennia for [Engine]-Users
 .. _`Hints: Adding cooldowns to commands`: Command-Cooldown.html
 .. _`Tutorial: Mass and weight for objects`: Mass-and-weight-for-objects.html
 .. _`Hints: Show a different message when trying a non-existent exit`: Default-Exit-Errors.html
-.. _`Tutorial: Make automatic tweets of game statistics`: https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats
+.. _`Tutorial: Make automatic tweets of game statistics`: https://github.com/evennia/evennia/wiki/Tutorial-Tweeting-Game-Stats
 .. _`Tutorial: Handling virtual time in your game`: Gametime-Tutorial.html
 .. _`Tutorial: Setting up a coordinate system for rooms`: Coordinates.html
 .. _`Tutorial: customize the way channels and channel commands work in your game`: Customize-channels.html

@@ -58,18 +58,18 @@ A-Z
 -  `force`_ - forces an object to execute a command
 -  `get`_ - pick up something
 -  `give`_ - give away something to someone
--  `help`_ - View help or a list of topics
--  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp>`__
-   - get help when in unconnected-in state
+-  `help`_ - get help when in unconnected-in state
+-  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp>`__
+   - View help or a list of topics
 -  `home`_ - move to your character’s home location
 -  `ic`_ - control an object you have permission to puppet
 -  `inventory`_ - view inventory
 -  `irc2chan`_ - Link an evennia channel to an external IRC channel
 -  `link`_ - link existing rooms together with exits
 -  `lock`_ - assign a lock definition to an object
--  `look`_ - look while out-of-character
--  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook>`__
-   - look at location or object
+-  `look`_ - look at location or object
+-  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook>`__
+   - look while out-of-character
 -  `mvattr`_ - move attributes between objects
 -  `name`_ - change the name and/or aliases of an object
 -  `nick`_ - define a personal alias/nick by defining a string to
@@ -83,9 +83,9 @@ A-Z
 -  `pose`_ - strike a pose
 -  `py`_ - execute a snippet of python code
 -  `quell`_ - use character’s permissions instead of account’s
--  `quit`_ - quit the game
--  `quit <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdunconnectedquit>`__
-   - quit when in unlogged-in state
+-  `quit`_ - quit when in unlogged-in state
+-  `quit <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdquit>`__
+   - quit the game
 -  `reload`_ - reload the server
 -  `reset`_ - reset and reboot the server
 -  `rss2chan`_ - link an evennia channel to an external RSS feed
@@ -252,7 +252,7 @@ look (CmdOOCLook)
         Look in the ooc state.
 
 -  **key:** *look*
--  **aliases:** *ls*, *l*
+-  **aliases:** *l*, *ls*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdOOCLook`` in
@@ -550,7 +550,7 @@ emit (CmdEmit)
         to accounts respectively.
 
 -  **key:** *emit*
--  **aliases:** *pemit*, *remit*
+-  **aliases:** *remit*, *pemit*
 -  **`locks`_:** *“cmd:perm(emit) or perm(Builder)”*
 -  **```help_category```_:** *“Admin”*
 -  **Source:** class ``CmdEmit`` in
@@ -727,7 +727,7 @@ batchcommands (CmdBatchCommands)
         Runs batches of commands from a batch-cmd text file (*.ev).
 
 -  **key:** *batchcommands*
--  **aliases:** *batchcommand*, *batchcmd*
+-  **aliases:** *batchcmd*, *batchcommand*
 -  **`locks`_:** *“cmd:perm(batchcommands) or perm(Developer)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdBatchCommands`` in
@@ -1038,7 +1038,7 @@ examine (CmdExamine)
         Append a * before the search string to examine an account.
 
 -  **key:** *examine*
--  **aliases:** *ex*, *exam*
+-  **aliases:** *exam*, *ex*
 -  **`locks`_:** *“cmd:perm(examine) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdExamine`` in
@@ -1473,8 +1473,8 @@ tel (CmdTeleport)
                    reference. A puppeted object cannot be moved to None.
           loc - teleport object to the target's location instead of its contents
 
-        Teleports an object somewhere. If no object is given, you yourself
-        is teleported to the target location.
+        Teleports an object somewhere. If no object is given, you yourself are
+        teleported to the target location.
 
 -  **key:** *tel*
 -  **aliases:** *teleport*
@@ -1532,8 +1532,8 @@ typeclass (CmdTypeclass)
 
         Usage:
           typeclass[/switch] <object> [= typeclass.path]
-          type                     ''
-          parent                   ''
+          typeclass/prototype <object> = prototype_key
+
           typeclass/list/show [typeclass.path]
           swap - this is a shorthand for using /force/reset flags.
           update - this is a shorthand for using the /force/reload flag.
@@ -1550,9 +1550,12 @@ typeclass (CmdTypeclass)
           list - show available typeclasses. Only typeclasses in modules actually
                  imported or used from somewhere in the code will show up here
                  (those typeclasses are still available if you know the path)
+          prototype - clean and overwrite the object with the specified
+                   prototype key - effectively making a whole new object.
 
         Example:
           type button = examples.red_button.RedButton
+          type/prototype button=a red button
 
         If the typeclass_path is not given, the current object's typeclass is
         assumed.
@@ -1571,7 +1574,7 @@ typeclass (CmdTypeclass)
         server settings.
 
 -  **key:** *typeclass*
--  **aliases:** *type*, *swap*, *update*, *parent*
+-  **aliases:** *swap*, *parent*, *type*, *update*
 -  **`locks`_:** *“cmd:perm(typeclass) or perm(Builder)”*
 -  **```help_category```_:** *“Building”*
 -  **Source:** class ``CmdTypeclass`` in
@@ -1648,7 +1651,7 @@ addcom (CmdAddCom)
         aliases to an already joined channel.
 
 -  **key:** *addcom*
--  **aliases:** *chanalias*, *aliaschan*
+-  **aliases:** *aliaschan*, *chanalias*
 -  **`locks`_:** *“cmd:not pperm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
 -  **Source:** class ``CmdAddCom`` in
@@ -1813,7 +1816,7 @@ channels (CmdChannels)
         Use addcom/delcom to join and leave channels
 
 -  **key:** *channels*
--  **aliases:** *comlist*, *channellist*, *clist*, *chanlist*, *all
+-  **aliases:** *chanlist*, *channellist*, *clist*, *comlist*, *all
    channels*
 -  **`locks`_:** *“cmd: not pperm(channel\_banned)”*
 -  **```help_category```_:** *“Comms”*
@@ -2126,7 +2129,7 @@ inventory (CmdInventory)
         Shows your inventory.
 
 -  **key:** *inventory*
--  **aliases:** *inv*, *i*
+-  **aliases:** *i*, *inv*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdInventory`` in
@@ -2149,7 +2152,7 @@ look (CmdLook)
         Observes your location or objects in your vicinity.
 
 -  **key:** *look*
--  **aliases:** *ls*, *l*
+-  **aliases:** *l*, *ls*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdLook`` in
@@ -2202,7 +2205,7 @@ nick (CmdNick)
         for everyone to use, you need build privileges and the alias command.
 
 -  **key:** *nick*
--  **aliases:** *nickname*, *nicks*
+-  **aliases:** *nicks*, *nickname*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdNick`` in
@@ -2230,7 +2233,7 @@ pose (CmdPose)
         automatically begin with your name.
 
 -  **key:** *pose*
--  **aliases:** *emote*, *:*
+-  **aliases:** *:*, *emote*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdPose`` in
@@ -2412,7 +2415,7 @@ objects (CmdObjects)
         given, <nr> defaults to 10.
 
 -  **key:** *objects*
--  **aliases:** *listobjs*, *db*, *stats*, *listobjects*
+-  **aliases:** *db*, *listobjs*, *stats*, *listobjects*
 -  **`locks`_:** *“cmd:perm(listobjects) or perm(Builder)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdObjects`` in
@@ -2604,7 +2607,7 @@ server (CmdServerLoad)
         the released memory will instead be re-used by the program.
 
 -  **key:** *server*
--  **aliases:** *serverload*, *serverprocess*
+-  **aliases:** *serverprocess*, *serverload*
 -  **`locks`_:** *“cmd:perm(list) or perm(Developer)”*
 -  **```help_category```_:** *“System”*
 -  **Source:** class ``CmdServerLoad`` in
@@ -2707,7 +2710,7 @@ time (CmdTime)
         All it does is display the connect screen.
 
 -  **key:** \*\_\_unloggedin\_look\_command\*
--  **aliases:** *look*, *l*
+-  **aliases:** *l*, *look*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedLook`` in
@@ -2734,7 +2737,7 @@ connect (CmdUnconnectedConnect)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *connect*
--  **aliases:** *conn*, *con*, *co*
+-  **aliases:** *con*, *conn*, *co*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedConnect`` in
@@ -2758,7 +2761,7 @@ create (CmdUnconnectedCreate)
         If you have spaces in your name, enclose it in double quotes.
 
 -  **key:** *create*
--  **aliases:** *cr*, *cre*
+-  **aliases:** *cre*, *cr*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedCreate`` in
@@ -2803,7 +2806,7 @@ quit (CmdUnconnectedQuit)
         version is a bit more complicated.
 
 -  **key:** *quit*
--  **aliases:** *q*, *qu*
+-  **aliases:** *qu*, *q*
 -  **`locks`_:** *“cmd:all()”*
 -  **```help_category```_:** *“General”*
 -  **Source:** class ``CmdUnconnectedQuit`` in
@@ -2853,14 +2856,14 @@ quit (CmdUnconnectedQuit)
 .. _force: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-force-cmdforce
 .. _get: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget
 .. _give: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive
-.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp
+.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp
 .. _home: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome
 .. _ic: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ic-cmdic
 .. _inventory: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory
 .. _irc2chan: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-irc2chan-cmdirc2chan
 .. _link: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-link-cmdlink
 .. _lock: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-lock-cmdlock
-.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook
+.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook
 .. _mvattr: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-mvattr-cmdmvattr
 .. _name: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-name-cmdname
 .. _nick: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick
@@ -2874,7 +2877,7 @@ quit (CmdUnconnectedQuit)
 .. _pose: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose
 .. _py: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-py-cmdpy
 .. _quell: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quell-cmdquell
-.. _quit: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdquit
+.. _quit: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdunconnectedquit
 .. _reload: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-reload-cmdreload
 .. _reset: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-reset-cmdreset
 .. _rss2chan: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-rss2chan-cmdrss2chan

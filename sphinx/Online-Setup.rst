@@ -9,10 +9,16 @@ allow other developers or beta testers access to it.
 Connecting from the outside
 ---------------------------
 
-It’s actually very easy to get Evennia itself online if you just want to
-try hosting it on your own computer (other hosting solutions are
-discussed later). The problems are usually with the security measures of
-your own computer and network that blocks this from happening.
+Accessing your Evennia server from the outside is not hard on its own.
+Any issues are usually due to the various security measures your
+computer, network or hosting service has. These will generally (and
+correctly) block outside access to servers on your machine unless you
+tell them otherwise.
+
+We will start by showing how to host your server on your own local
+computer. Even if you plan to host your “real” game on a remote host
+later, setting it up locally is useful practice. We cover remote hosting
+later in this document.
 
 Out of the box, Evennia uses three ports for outward communication. If
 your computer has a firewall, these should be open for in/out
@@ -26,19 +32,28 @@ to your computer only).
 Evennia will by default accept incoming connections on all interfaces
 (``0.0.0.0``) so in principle anyone knowing the ports to use and has
 the IP address to your machine should be able to connect to your game.
-To get your current internet-facing IP-address, `Google for “my ip”`_ or
-use any of the countless online services that shows this.
 
--  Let’s say your outward-facing IP is ``203.0.113.0``.
--  First, start the server and make sure you can connect with your web
-   browser to ``http://localhost:4001`` or, alternatively,
-   ``http:127.0.0.1:4001`` which is the same thing. You should get your
-   Evennia web site and be able to play the game in the web client. Also
-   check so that you can connect with a mud client to host
-   ``localhost``, port ``4000`` or host ``127.0.0.1``, port ``4000``.
+-  Make sure Evennia is installed and that you have activated the
+   virtualenv. Start the server with ``evennia start --log``. The
+   ``--log`` (or ``-l``) will make sure that the logs are echoed to the
+   terminal.
+
+       Note: If you need to close the log-view, use ``Ctrl-C``. Use just
+       ``evennia --log`` on its own to start tailing the logs again.
+
+-  Make sure you can connect with your web browser to
+   ``http://localhost:4001`` or, alternatively, ``http:127.0.0.1:4001``
+   which is the same thing. You should get your Evennia web site and be
+   able to play the game in the web client. Also check so that you can
+   connect with a mud client to host ``localhost``, port ``4000`` or
+   host ``127.0.0.1``, port ``4000``.
+-  `Google for “my ip”`_ or use any online service to figure out what
+   your “outward-facing” IP address is. For our purposes, let’s say your
+   outward-facing IP is ``203.0.113.0``.
 -  Next try your outward-facing IP by opening
-   ``http://203.0.113.0:4001``. If this works, that’s it! However, most
-   likely it will *not* work. If so, read on.
+   ``http://203.0.113.0:4001`` in a browser. If this works, that’s it!
+   Also try telnet, with the server set to ``203.0.113.0`` and port
+   ``4000``. However, most likely it will *not* work. If so, read on.
 -  If your computer has a firewall, it may be blocking the ports we need
    (it may also block telnet overall). If so, you need to open the
    outward-facing ports to in/out communication. See the
@@ -76,8 +91,8 @@ You can connect Evennia to the Internet without any changes to your
 settings. The default settings are easy to use but are not necessarily
 the safest. You can customize your online presence in your `settings
 file`_. To have Evennia recognize changed port settings you have to do a
-full stop of the server (not just a reload), via ``evennia stop`` before
-starting again.
+full ``evennia reboot`` to also restart the Portal and not just the
+Server component.
 
 Below is an example of a simple set of settings, mostly using the
 defaults. Evennia will require access to five computer ports, of which
@@ -103,7 +118,7 @@ assume that our server address is ``203.0.113.0``.
     WEBSOCKET_CLIENT_INTERFACE = '203.0.113.0'
     ALLOWED_HOSTS = [".mymudgame.com"]
 
-    # uncomment when you want to take server offline later
+    # uncomment if you want to lock the server down for maintenance.
     # LOCKDOWN_MODE = True
 
 Read on for a description of the individual settings.
@@ -231,8 +246,8 @@ To register, stand in your game dir, run
 
     evennia connections 
 
-and follow the instructions. See the `Game client documentation`_ for
-more info.
+and follow the instructions. See the `Game index page`_ for more
+details.
 
 SSL
 ---
@@ -566,7 +581,7 @@ https://aws.amazon.com/cloud9/
 .. _settings file: https://github.com/evennia/evennia/wiki/Server-Conf#settings-file
 .. _Server and Portal: Portal-and-Server
 .. _Evennia Game Index: http://games.evennia.com/
-.. _Game client documentation: https://github.com/evennia/evennia/tree/master/evennia/contrib/egi_client
+.. _Game index page: Evennia-Game-Index.html
 .. _Let’s Encrypt: letsencrypt.org
 .. _Let’s Encrypt - Getting Started: https://letsencrypt.org/getting-started/
 .. _CertBot Client: https://certbot.eff.org/

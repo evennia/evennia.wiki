@@ -926,9 +926,9 @@ Ask for simple input
 --------------------
 
 | This describes two ways for asking for simple questions from the user.
-  Using Python’s ``raw_string``
-| will *not* work in Evennia. ``raw_string`` will *block* the entire
-  server for *everyone* until that one
+  Using Python’s ``input``
+| will *not* work in Evennia. ``input`` will *block* the entire server
+  for *everyone* until that one
 | player has entered their text, which is not what you want.
 
 The ``yield`` way
@@ -936,7 +936,7 @@ The ``yield`` way
 
 | In the ``func`` method of your Commands (only) you can use Python’s
   built-in ``yield`` command to
-| request input in a similar way to ``raw_string``. It looks like this:
+| request input in a similar way to ``input``. It looks like this:
 
 .. code:: python
 

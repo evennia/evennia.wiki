@@ -470,5 +470,5 @@ world with NPC’s`_ or `implement a combat system`_.
 .. _superuser: Building-Permissions.html
 .. _EvTable: https://github.com/evennia/evennia/wiki/evennia.utils.evtable
 .. _Add weather to your world: https://github.com/evennia/evennia/wiki/Weather%20Tutorial
-.. _fill your world with NPC’s: https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs
+.. _fill your world with NPC’s: https://github.com/evennia/evennia/wiki/Tutorial-Aggressive-NPCs
 .. _implement a combat system: https://github.com/evennia/evennia/wiki/Turn%20based%20Combat%20System

@@ -502,8 +502,8 @@ you want to use the ``evennia`` command* for any reason.
 .. _Django: https://www.djangoproject.com/
 .. _Twisted: #twisted
 .. _typeclasses: #typeclass
-.. _default search functions: https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects
-.. _Here is our tutorial/explanation of Django queries: https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects#queries-in-django
+.. _default search functions: https://github.com/evennia/evennia/wiki/Tutorial-Searching-For-Objects
+.. _Here is our tutorial/explanation of Django queries: https://github.com/evennia/evennia/wiki/Tutorial-Searching-For-Objects#queries-in-django
 .. _Here is one of our tutorials on wiring up such a web page: https://github.com/evennia/evennia/wiki/Add-a-simple-new-web-page
 .. _admin site: #admin-site
 .. _contrib: #contrib

@@ -160,7 +160,7 @@ things:
 
 ::
 
-         @script here = weather.Weather 
+         @script here = typeclasses.scripts.Weather 
 
 | You can conveniently view and kill running Scripts by using the
   ``@scripts``

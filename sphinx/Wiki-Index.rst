@@ -194,18 +194,18 @@ There are 141 entries in the wiki.
 -  `Tickerhandler`_ - Used-to-repeatedly-‘tick’-a-method-on-an-Object.
 -  `Turn based combat system`_ -
    Describes-how-to-build-a-combat-system-from-scratch
+-  `Tutorial aggressive npcs`_ -
+   A-tutorial-on-making-NPC’s-do-things-(like-attack)-when-a-character-enters.
 -  `Tutorial for basic mush like game`_ -
    A-long-tutorial-for-building-a-simple-MUSH-in-Evennia,-from-scratch.
+-  `Tutorial npcs listening`_ -
+   A-tutorial-on-making-NPC’s-do-things-(like-reply)-when-a-character-says-something.
+-  `Tutorial searching for objects`_ - Searching-For-Objects.
+-  `Tutorial tweeting game stats`_ -
+   A-tutorial-on-tweeting-game-stats-automatically.
+-  `Tutorial vehicles`_ - Creating-vehicles
 -  `Tutorial world introduction`_ -
    This-is-a-small-single-player-quest-with-code-you-can-learn-from.
--  `Tutorial: aggressive npcs`_ -
-   A-tutorial-on-making-NPC’s-do-things-(like-attack)-when-a-character-enters.
--  `Tutorial: npc’s listening`_ -
-   A-tutorial-on-making-NPC’s-do-things-(like-reply)-when-a-character-says-something.
--  `Tutorial: vehicles`_ - Creating-vehicles
--  `Tutorial: searching for objects`_ - Searching-For-Objects.
--  `Tutorial: tweeting game stats`_ -
-   A-tutorial-on-tweeting-game-stats-automatically.
 -  `Tutorials`_ - Overview-of-all-tutorial-type-documentation.
 -  `Typeclasses`_ -
    The-main-technical-description-of-a-core-concept.-how-Typeclasses-are-used-and-work.
@@ -223,11 +223,11 @@ There are 141 entries in the wiki.
    A-tutorial-for-making-a-web-based-chargen-app-for-your-game.
 -  `Web character view tutorial`_ -
    Create-a-new-web-page-displaying-character-info
--  `Web client webclient`_ - A page about Web client webclient.
 -  `Web features`_ -
    Gets-you-started-on-using-Evennia’s-web-integration-abilities.
 -  `Web tutorial`_ -
    Gives-examples-on-how-to-customize-the-web-interface.
+-  `Webclient`_ - A page about Webclient.
 -  `Webclient brainstorm`_ - A page about Webclient brainstorm.
 -  `Wiki index`_ - This very index.
 -  `Zones`_ - Using-Tags-to-implement-game-Zones.
@@ -349,13 +349,13 @@ There are 141 entries in the wiki.
 .. _Texttags: TextTags.html
 .. _Tickerhandler: TickerHandler.html
 .. _Turn based combat system: Turn-based-Combat-System.html
+.. _Tutorial aggressive npcs: Tutorial-Aggressive-NPCs.html
 .. _Tutorial for basic mush like game: Tutorial-for-basic-MUSH-like-game.html
+.. _Tutorial npcs listening: Tutorial-NPCs-listening.html
+.. _Tutorial searching for objects: Tutorial-Searching-For-Objects.html
+.. _Tutorial tweeting game stats: Tutorial-Tweeting-Game-Stats.html
+.. _Tutorial vehicles: Tutorial-Vehicles.html
 .. _Tutorial world introduction: Tutorial-World-Introduction.html
-.. _`Tutorial: aggressive npcs`: Tutorial:--Aggressive-NPCs.html
-.. _`Tutorial: npc’s listening`: Tutorial:--NPC's-listening.html
-.. _`Tutorial: vehicles`: Tutorial:--Vehicles.html
-.. _`Tutorial: searching for objects`: Tutorial:-Searching-For-Objects.html
-.. _`Tutorial: tweeting game stats`: Tutorial:-Tweeting-Game-Stats.html
 .. _Tutorials: Tutorials.html
 .. _Typeclasses: Typeclasses.html
 .. _Understanding color tags: Understanding-Color-Tags.html
@@ -367,9 +367,9 @@ There are 141 entries in the wiki.
 .. _Weather tutorial: Weather-Tutorial.html
 .. _Web character generation: Web-Character-Generation.html
 .. _Web character view tutorial: Web-Character-View-Tutorial.html
-.. _Web client webclient: Web-Client-Webclient.html
 .. _Web features: Web-Features.html
 .. _Web tutorial: Web-Tutorial.html
+.. _Webclient: Webclient.html
 .. _Webclient brainstorm: Webclient-brainstorm.html
 .. _Wiki index: Wiki-Index.html
 .. _Zones: Zones.html

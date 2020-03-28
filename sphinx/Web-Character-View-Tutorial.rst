@@ -226,7 +226,7 @@ with the URLs from Evennia’s existing pages. Find the file
     # web/urls.py
 
     custom_patterns = [
-        url(r'^character/', include('web.character.urls))
+        url(r'^character/', include('web.character.urls'))
        ]
 
 Now reload the server with ``evennia reload`` and visit the page in your
@@ -246,7 +246,7 @@ to have a method called ‘get\_absolute\_url’.
 
         # inside Character
         def get_absolute_url(self):
-            from django.core.urlresolvers import reverse
+            from django.urls import reverse
             return reverse('character:sheet', kwargs={'object_id':self.id})
 
 Doing so will give you a ‘view on site’ button in the top right of the
