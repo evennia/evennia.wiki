@@ -97,7 +97,7 @@ create_normal_account(session, name, password)
 
 
 ### CmdUnconnectedConnect.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -133,7 +133,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedCreate.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -179,7 +179,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedEncoding.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -213,7 +213,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -245,7 +245,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedInfo.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -281,7 +281,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedLook.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -316,7 +316,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedQuit.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -350,7 +350,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedScreenreader.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)

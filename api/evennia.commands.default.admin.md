@@ -93,7 +93,7 @@ list_bans(cmd, banlist)
 
 
 ### CmdBan.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -131,7 +131,7 @@ __init__(self, **kwargs)
 
 
 ### CmdBoot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -175,7 +175,7 @@ __init__(self, **kwargs)
 
 
 ### CmdEmit.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -209,7 +209,7 @@ __init__(self, **kwargs)
 
 
 ### CmdForce.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -242,7 +242,7 @@ __init__(self, **kwargs)
 
 
 ### CmdNewPassword.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -281,7 +281,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPerm.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -317,7 +317,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnban.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)
@@ -351,7 +351,7 @@ __init__(self, **kwargs)
 
 
 ### CmdWall.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L175)]
 
 ```python
 __init__(self, **kwargs)

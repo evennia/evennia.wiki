@@ -115,6 +115,7 @@ DefaultLock:   Exits:          controls who may traverse the exit to
 - [holds](evennia.locks.lockfuncs#holds)
 - [id](evennia.locks.lockfuncs#id)
 - [inside](evennia.locks.lockfuncs#inside)
+- [inside_rec](evennia.locks.lockfuncs#inside_rec)
 - [locattr](evennia.locks.lockfuncs#locattr)
 - [none](evennia.locks.lockfuncs#none)
 - [objattr](evennia.locks.lockfuncs#objattr)
@@ -291,7 +292,7 @@ false(*args, **kwargs)
 
 
 ### has_account
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L626)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L654)]
 
 ```python
 has_account(accessing_obj, accessed_obj, *args, **kwargs)
@@ -306,7 +307,7 @@ has_account(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### holds
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L555)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L583)]
 
 ```python
 holds(accessing_obj, accessed_obj, *args, **kwargs)
@@ -348,7 +349,27 @@ inside(accessing_obj, accessed_obj, *args, **kwargs)
  *Usage:*
   inside()
 
- *Only true if accessing_obj is "inside" accessed_obj*
+ *True if accessing_obj is 'inside' accessing_obj. Note that this only checks*
+ *one level down. So if if the lock is on a room, you will pass but not your*
+ *inventory (since their location is you, not the locked object).  If you*
+ *want also nested objects to pass the lock, use the `insiderecursive`*
+ *lockfunc.*
+
+
+### inside_rec
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L559)]
+
+```python
+inside_rec(accessing_obj, accessed_obj, *args, **kwargs)
+```
+
+
+ *Usage:*
+  inside_rec()
+
+ *True if accessing_obj is inside the accessed obj, at up to 10 levels*
+ *of recursion (so if this lock is on a room, then an object inside a box*
+ *in your inventory will also pass the lock).*
 
 
 ### locattr
@@ -549,7 +570,7 @@ self(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### serversetting
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L637)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L665)]
 
 ```python
 serversetting(accessing_obj, accessed_obj, *args, **kwargs)
@@ -569,7 +590,7 @@ serversetting(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### superuser
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L615)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L643)]
 
 ```python
 superuser(*args, **kwargs)

@@ -72,9 +72,8 @@ create_account(key, email, password, typeclass=None, is_superuser=False, \
 
 #### Args:
  - **key** (str):  The account's name. This should be unique.
- - **email** (str):  Email on valid addr@addr.domain form. This is
-  technically required but if set to `None`, an email of
-  `dummy@example.com` will be used as a placeholder.
+ - **email** (str or None):  Email on valid addr@addr.domain form. If
+  the empty string, will be set to None.
  - **password** (str):  Password in cleartext.
 
 #### Kwargs:
@@ -144,9 +143,8 @@ create_account(key, email, password, typeclass=None, is_superuser=False, \
 
 #### Args:
  - **key** (str):  The account's name. This should be unique.
- - **email** (str):  Email on valid addr@addr.domain form. This is
-  technically required but if set to `None`, an email of
-  `dummy@example.com` will be used as a placeholder.
+ - **email** (str or None):  Email on valid addr@addr.domain form. If
+  the empty string, will be set to None.
  - **password** (str):  Password in cleartext.
 
 #### Kwargs:

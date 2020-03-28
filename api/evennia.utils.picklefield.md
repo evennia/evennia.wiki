@@ -81,7 +81,7 @@ wrap_conflictual_object(obj)
 -------------------
 
 ## PickledFormField
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L146)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L147)]
 
 
  *This represents one input field for the form.*
@@ -89,7 +89,7 @@ wrap_conflictual_object(obj)
 
 
 ### PickledFormField.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L162)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L163)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -131,7 +131,7 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## PickledObjectField
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L192)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L193)]
 
 
  *A field that will accept *any* python object and store it in the*
@@ -161,7 +161,7 @@ __init__(self, *args, **kwargs)
 
 
 ### PickledObjectField.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L203)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L204)]
 
 ```python
 __init__(self, *args, **kwargs)

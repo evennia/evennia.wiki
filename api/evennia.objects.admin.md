@@ -53,7 +53,7 @@
 
 
 ### ObjectAttributeInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1992)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L2005)]
 
 ```python
 __init__(self, parent_model, admin_site)
@@ -193,7 +193,7 @@ __init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
 
 
 ### ObjectTagInline.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L1992)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/.vienv3.7/lib/python3.7/site-packages/django/contrib/admin/options.py#L2005)]
 
 ```python
 __init__(self, parent_model, admin_site)

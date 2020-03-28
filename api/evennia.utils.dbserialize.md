@@ -49,8 +49,6 @@ be out of sync with the database.
 
 - Exception
   - ObjectDoesNotExist
-- bytes
-  - SafeBytes
 - dict
   - OrderedDict
   - defaultdict
@@ -77,7 +75,6 @@ be out of sync with the database.
 - Model
   - ContentType
 - SafeData
-  - SafeBytes
   - SafeText
 
 -------------------

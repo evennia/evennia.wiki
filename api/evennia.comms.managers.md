@@ -16,7 +16,6 @@ Comm system components.
 
 **Module functions**
 
-- [dbref](evennia.comms.managers#dbref)
 - [identify_object](evennia.comms.managers#identify_object)
 - [to_object](evennia.comms.managers#to_object)
 
@@ -38,28 +37,8 @@ Comm system components.
 
 -------------------
 
-### dbref
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L34)]
-
-```python
-dbref(inp, reqhash=True)
-```
-
-
- *Valid forms of dbref (database reference number) are either a*
- *string '#N' or an integer N.*
-
-#### Args:
- - **inp** (int or str):  A possible dbref to check syntactically.
- - **reqhash** (bool):  Require an initial hash `#` to accept.
-
-#### Returns:
- - **is_dbref** (int or None):  The dbref integer part if a valid
-  dbref, otherwise `None`.
-
-
 ### identify_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L60)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L35)]
 
 ```python
 identify_object(inp)
@@ -79,7 +58,7 @@ identify_object(inp)
 
 
 ### to_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L90)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L65)]
 
 ```python
 to_object(inp, objtype="account")
@@ -101,7 +80,7 @@ to_object(inp, objtype="account")
 -------------------
 
 ## ChannelDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L336)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L311)]
 
 
  *This ChannelManager implements methods for searching and*
@@ -140,7 +119,7 @@ __init__(self)
 -------------------
 
 ## ChannelManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L435)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L410)]
 
 
  *Wrapper to group the typeclass manager to a consistent name.*
@@ -170,7 +149,7 @@ __init__(self)
 -------------------
 
 ## CommError
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L21)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L22)]
 
 
  *Raised by comm system, to allow feedback to player when caught.*
@@ -186,7 +165,7 @@ __init__(self)
 -------------------
 
 ## MsgManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L140)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L115)]
 
 
  *This MsgManager implements methods for searching and manipulating*
