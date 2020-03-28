@@ -214,12 +214,12 @@ This chapter holds tutorials and step-by-step instructions on various Evennia to
 
    Adding-Command-Tutorial
    Adding-Object-Typeclass-Tutorial
-   Tutorial:-Searching-For-Objects
+   Tutorial-Searching-For-Objects
 
    Command-Prompt
-   Tutorial:--Aggressive-NPCs
-   Tutorial:--NPC's-listening
-   Tutorial:--Vehicles
+   Tutorial-Aggressive-NPCs
+   Tutorial-NPC's-listening
+   Tutorial-Vehicles
    NPC-shop-Tutorial
 
    Static-In-Game-Map
@@ -235,7 +235,7 @@ This chapter holds tutorials and step-by-step instructions on various Evennia to
    Command-Cooldown
    Mass-and-weight-for-objects
    Default-Exit-Errors
-   Tutorial:-Tweeting-Game-Stats
+   Tutorial-Tweeting-Game-Stats
    Gametime-Tutorial
    Coordinates
 
