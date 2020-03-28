@@ -37,7 +37,7 @@ Here is a minimalistic command with no custom parsing:
 ```python
     from evennia import Command
 
-    class CmdEcho(self):
+    class CmdEcho(Command):
         key = "echo"
 
         def func(self):

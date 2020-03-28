@@ -131,7 +131,7 @@ a server reload):
 From in-game you can use the `@script` command to launch the Script on things: 
 
 ```
-     @script here = weather.Weather 
+     @script here = typeclasses.scripts.Weather 
 ```
 
 You can conveniently view and kill running Scripts by using the `@scripts`

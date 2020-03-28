@@ -28,7 +28,7 @@ The period (`.`) means to run all tests found in the current directory and all s
 
 Those tests will all be run using the default settings. To run the tests with your own settings file you must use the `--settings` option:
 
-    evennia --settings settings.py test .
+    evennia test --settings settings.py .
 
 The `--settings` option of Evennia takes a file name in the `mygame/server/conf` folder. It is normally used to swap settings files for testing and development. In combination with `test`, it forces Evennia to use this settings file over the default one.
 
