@@ -123,13 +123,13 @@ There are 141 entries in the wiki.
 - [Texttags](TextTags) - Describes-the-markup-for-adding-colours-and-other-tags-to-text.
 - [Tickerhandler](TickerHandler) - Used-to-repeatedly-'tick'-a-method-on-an-Object.
 - [Turn based combat system](Turn-based-Combat-System) - Describes-how-to-build-a-combat-system-from-scratch
+- [Tutorial aggressive npcs](Tutorial-Aggressive-NPCs) - A-tutorial-on-making-NPC's-do-things-(like-attack)-when-a-character-enters.
 - [Tutorial for basic mush like game](Tutorial-for-basic-MUSH-like-game) - A-long-tutorial-for-building-a-simple-MUSH-in-Evennia,-from-scratch.
+- [Tutorial npcs listening](Tutorial-NPCs-listening) - A-tutorial-on-making-NPC's-do-things-(like-reply)-when-a-character-says-something.
+- [Tutorial searching for objects](Tutorial-Searching-For-Objects) - Searching-For-Objects.
+- [Tutorial tweeting game stats](Tutorial-Tweeting-Game-Stats) - A-tutorial-on-tweeting-game-stats-automatically.
+- [Tutorial vehicles](Tutorial-Vehicles) - Creating-vehicles
 - [Tutorial world introduction](Tutorial-World-Introduction) - This-is-a-small-single-player-quest-with-code-you-can-learn-from.
-- [Tutorial:  aggressive npcs](Tutorial:--Aggressive-NPCs) - A-tutorial-on-making-NPC's-do-things-(like-attack)-when-a-character-enters.
-- [Tutorial:  npc's listening](Tutorial:--NPC's-listening) - A-tutorial-on-making-NPC's-do-things-(like-reply)-when-a-character-says-something.
-- [Tutorial:  vehicles](Tutorial:--Vehicles) - Creating-vehicles
-- [Tutorial: searching for objects](Tutorial:-Searching-For-Objects) - Searching-For-Objects.
-- [Tutorial: tweeting game stats](Tutorial:-Tweeting-Game-Stats) - A-tutorial-on-tweeting-game-stats-automatically.
 - [Tutorials](Tutorials) - Overview-of-all-tutorial-type-documentation.
 - [Typeclasses](Typeclasses) - The-main-technical-description-of-a-core-concept.-how-Typeclasses-are-used-and-work.
 - [Understanding color tags](Understanding-Color-Tags) - A page about Understanding color tags.
@@ -141,9 +141,9 @@ There are 141 entries in the wiki.
 - [Weather tutorial](Weather-Tutorial) - A-tutorial-on-using-tickers-to-make-days-go-by.
 - [Web character generation](Web-Character-Generation) - A-tutorial-for-making-a-web-based-chargen-app-for-your-game.
 - [Web character view tutorial](Web-Character-View-Tutorial) - Create-a-new-web-page-displaying-character-info
-- [Web client webclient](Web-Client-Webclient) - A page about Web client webclient.
 - [Web features](Web-Features) - Gets-you-started-on-using-Evennia's-web-integration-abilities.
 - [Web tutorial](Web-Tutorial) - Gives-examples-on-how-to-customize-the-web-interface.
+- [Webclient](Webclient) - A page about Webclient.
 - [Webclient brainstorm](Webclient-brainstorm) - A page about Webclient brainstorm.
 - [Wiki index](Wiki-Index) - This very index.
 - [Zones](Zones) - Using-Tags-to-implement-game-Zones.
