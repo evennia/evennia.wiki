@@ -10,7 +10,7 @@ to hang around for an answer, on the `Mailing list`_.
 
 Please note that this ReadTheDocs version of the documentation is
 auto-converted from the original documentation found in the `Evennia wiki`_. It
-represents the wiki as it looked on *Tuesday January 28, 2020, at 23:01 (GMT+1)*.
+represents the wiki as it looked on *Saturday March 28, 2020, at 09:26 (GMT+1)*.
 
 The converted version is supplied as a service for those wanting to have access
 to the documentation in an offline format, on their tablet or printed on paper.
@@ -187,12 +187,12 @@ This chapter holds tutorials and step-by-step instructions on various Evennia to
 
    Adding-Command-Tutorial
    Adding-Object-Typeclass-Tutorial
-   Tutorial:-Searching-For-Objects
+   Tutorial-Searching-For-Objects
 
    Command-Prompt
-   Tutorial:--Aggressive-NPCs
-   Tutorial:--NPC's-listening
-   Tutorial:--Vehicles
+   Tutorial-Aggressive-NPCs
+   Tutorial-NPC's-listening
+   Tutorial-Vehicles
    NPC-shop-Tutorial
 
    Static-In-Game-Map
@@ -208,7 +208,7 @@ This chapter holds tutorials and step-by-step instructions on various Evennia to
    Command-Cooldown
    Mass-and-weight-for-objects
    Default-Exit-Errors
-   Tutorial:-Tweeting-Game-Stats
+   Tutorial-Tweeting-Game-Stats
    Gametime-Tutorial
    Coordinates
 
