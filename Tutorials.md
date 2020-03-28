@@ -36,7 +36,7 @@ _Starting tutorials for you who are new to developing with Evennia._
 - [Tutorial: Adding new commands](Adding-Command-Tutorial) - focuses specifically on how to add new commands.
 - [Tutorial: Parsing command argument](Parsing-command-arguments,-theory-and-best-practices).
 - [Tutorial: Adding new objects](Adding-Object-Typeclass-Tutorial) - focuses specifically on how to add new objects.
-- [Tutorial: Searching objects in the database](https://github.com/evennia/evennia/wiki/Tutorial:-Searching-For-Objects) - how to find existing objects so you can operate on them.
+- [Tutorial: Searching objects in the database](https://github.com/evennia/evennia/wiki/Tutorial-Searching-For-Objects) - how to find existing objects so you can operate on them.
 
 
 ### Custom objects and typeclasses
@@ -44,9 +44,9 @@ _Starting tutorials for you who are new to developing with Evennia._
 _Examples of designing new objects for your game world_
 
 - [Tutorial: Rooms with Weather](Weather-Tutorial)
-- [Tutorial: Aggressive NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs)
-- [Tutorial: Listening NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--NPC's-listening)
-- [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles)
+- [Tutorial: Aggressive NPC's](https://github.com/evennia/evennia/wiki/Tutorial-Aggressive-NPCs)
+- [Tutorial: Listening NPC's](https://github.com/evennia/evennia/wiki/Tutorial-NPCs-listening)
+- [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial-Vehicles)
 - [Tutorial: Making an NPC shop](NPC-shop-Tutorial) (also advanced [EvMenu](EvMenu) usage)
 - [Tutorial: Implementing a Static In Game Map](Static-In-Game-Map) (also [Batch Code](Batch-code-processor) usage)
 - [Tutorial: Implementing a Dynamic In Game Map](Dynamic-In-Game-Map)
@@ -73,7 +73,7 @@ _Design various game systems and achieve particular effects._
 - [Hints: Adding cooldowns to commands](Command-Cooldown)
 - [Tutorial: Mass and weight for objects](Mass-and-weight-for-objects)
 - [Hints: Show a different message when trying a non-existent exit](Default-Exit-Errors)
-- [Tutorial: Make automatic tweets of game statistics](https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats)
+- [Tutorial: Make automatic tweets of game statistics](https://github.com/evennia/evennia/wiki/Tutorial-Tweeting-Game-Stats)
 - [Tutorial: Handling virtual time in your game](Gametime-Tutorial)
 - [Tutorial: Setting up a coordinate system for rooms](Coordinates)
 - [Tutorial: customize the way channels and channel commands work in your game](Customize-channels)

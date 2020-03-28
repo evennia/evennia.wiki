@@ -333,4 +333,4 @@ Log in to evennia and run `@batchcode batchcode_world` and you'll have a little 
 
 You should now have a mapped little world and a basic understanding of batchcode, EvTable and how easily new game defining features can be added to Evennia. 
 
-You can easily build from this tutorial by expanding the map and creating more rooms to explore. Why not add more features to your game by trying other tutorials: [Add weather to your world](https://github.com/evennia/evennia/wiki/Weather%20Tutorial), [fill your world with NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs) or [implement a combat system](https://github.com/evennia/evennia/wiki/Turn%20based%20Combat%20System).
+You can easily build from this tutorial by expanding the map and creating more rooms to explore. Why not add more features to your game by trying other tutorials: [Add weather to your world](https://github.com/evennia/evennia/wiki/Weather%20Tutorial), [fill your world with NPC's](https://github.com/evennia/evennia/wiki/Tutorial-Aggressive-NPCs) or [implement a combat system](https://github.com/evennia/evennia/wiki/Turn%20based%20Combat%20System).
