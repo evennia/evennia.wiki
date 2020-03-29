@@ -83,11 +83,11 @@ command/code
 
 If I want to find information on the correct syntax for is_typeclass(), here's what I do:
 * Pop over to the wiki. Okay, this is a developer functionality. Let's try that.
-**Ctrl+F on Developer page. No results.
-**Ctrl+F on API page. No results. Ctrl+F on Flat API page. No results
-**Ctrl+F on utils page. No results.
-**Ctrl+F on utils.utils page. No results.
+* Ctrl+F on Developer page. No results.
+* Ctrl+F on API page. No results. Ctrl+F on Flat API page. No results
+* Ctrl+F on utils page. No results.
+* Ctrl+F on utils.utils page. No results.
 * Ctrl+F in my IDE. Results.
-** Fortunately, there's only one result for def is_typeclass. If this was at_look, there would be several results, and I'd have to go through each of those individually, and most of them would just call return_appearance
+* Fortunately, there's only one result for def is_typeclass. If this was at_look, there would be several results, and I'd have to go through each of those individually, and most of them would just call return_appearance
 
 An important part of a refactor, in my opinion, is separating out the "Tutorials" from the "Reference" documentation. 
