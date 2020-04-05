@@ -2,17 +2,17 @@
 
 This tutorial shows the implementation of an NPC object that responds to characters entering their location. In this example the NPC has the option to respond aggressively or not, but any actions could be triggered this way.
 
-One could imagine using a [Script](Scripts) that is constantly checking for newcomers. This would be highly inefficient (most of the time its check would fail). Instead we handle this on-demand by using a couple of existing object hooks to inform the NPC that a Character has entered.
+One could imagine using a [Script](https://github.com/evennia/evennia/wiki/Scripts) that is constantly checking for newcomers. This would be highly inefficient (most of the time its check would fail). Instead we handle this on-demand by using a couple of existing object hooks to inform the NPC that a Character has entered.
 
 It is assumed that you already know how to create custom room and character typeclasses, please see the [Basic Game tutorial](https://github.com/evennia/evennia/wiki/Tutorial%20for%20basic%20MUSH%20like%20game) if you haven't already done this.
 
 What we will need is the following: 
 
 - An NPC typeclass that can react when someone enters.
-- A custom [Room](Objects) typeclass that can tell the NPC that someone entered.
+- A custom [Room](https://github.com/evennia/evennia/wiki/Objects#rooms) typeclass that can tell the NPC that someone entered.
 - We will also tweak our default `Character` typeclass a little. 
 
-To begin with, we need to create an NPC typeclass. Create a new file inside of your typeclasses folder and name it `npcs.py` and then add the following code.
+To begin with, we need to create an NPC typeclass. Create a new file inside of your typeclasses folder and name it `npcs.py` and then add the following code:
 
 ```python
 from typeclasses.characters import Character 
@@ -34,7 +34,7 @@ class NPC(Character):
 
 We will define our custom `Character` typeclass below. As for the new `at_char_entered` method we've just defined, we'll ensure that it will be called by the room where the NPC is located, when a player enters that room.  You'll notice that right now, the NPC merely speaks.  You can expand this part as you like and trigger all sorts of effects here (like combat code, fleeing, bartering or quest-giving) as your game design dictates.
 
-Now your typeclasses.rooms module needs to have the following added:
+Now your `typeclasses.rooms` module needs to have the following added:
 
 ```python
 # Add this import to the top of your file.
@@ -60,7 +60,7 @@ from evennia import utils
 
 This room checks the typeclass of objects entering it (using `utils.inherits_from` and responds to `Characters`, ignoring other NPCs or objects.  When triggered the room will look through its contents and inform any `NPCs inside by calling their `at_char_entered` method.
 
-You'll also see that we have added a 'look' into this code, this is because by default the `at_object_receive` is carried out *before* the characters' `at_after_move` which, we will now overload.  This meant that a character entering would see the NPC perform its actions before the 'look' command. So we deactivate the look in our default `Character` class within your typeclasses.characters module: 
+You'll also see that we have added a 'look' into this code. This is because, by default, the `at_object_receive` is carried out *before* the character's `at_after_move` which, we will now overload.  This means that a character entering would see the NPC perform its actions before the 'look' command. Deactivate the look command in the default `Character` class within the `typeclasses.characters` module: 
 
 ```python
     # Add this hook in any blank area within your Character class.
@@ -73,14 +73,13 @@ You'll also see that we have added a 'look' into this code, this is because by d
         pass
 ```
 
-Now let's create an NPC and make it aggressive.
-Type the following commands into your MUD client.
+Now let's create an NPC and make it aggressive. Type the following commands into your MUD client:
 ```
 reload
 create/drop Orc:npcs.NPC
 ```
 
-(you could also give the path as `typeclasses.npcs.NPC`, but Evennia will look into the `typeclasses` folder automatically so this is a little shorter). 
+> Note: You could also give the path as `typeclasses.npcs.NPC`, but Evennia will look into the `typeclasses` folder automatically, so this is a little shorter.
 
 When you enter the aggressive NPC's location, it will default to using its peaceful action (say your name is Anna):
 
