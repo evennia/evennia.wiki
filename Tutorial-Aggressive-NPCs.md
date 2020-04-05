@@ -8,18 +8,18 @@ It is assumed that you already know how to create custom room and character type
 
 What we will need is the following: 
 
-- An NPC typeclass that can react when someone enters
-- A custom [Room](Objects) typeclass that can tell the NPC that someone entered
+- An NPC typeclass that can react when someone enters.
+- A custom [Room](Objects) typeclass that can tell the NPC that someone entered.
 - We will also tweak our default `Character` typeclass a little. 
 
 To begin with, we need to create an NPC typeclass.
 
 ```python
-# mygame/typeclasses/npc.py
+# mygame/typeclasses/npcs.py
 
-from characters import Character 
+from typeclasses.characters import Character 
 
-class Npc(Character):
+class NPC(Character):
     """
     A NPC typeclass which extends the character class.
     """
@@ -29,66 +29,60 @@ class Npc(Character):
          Can be expanded upon later.
         """       
         if self.db.is_aggressive:
-            self.execute_cmd("say Graaah, die %s!" % character)
+            self.execute_cmd(f"say Graaah, die {character}!")
         else:
-            self.execute_cmd("say Greetings, %s!" % character)
+            self.execute_cmd(f"say Greetings, {character}!")
 ```
 
 We will define our custom `Character` typeclass below. As for the new `at_char_entered` method we've just defined, we'll ensure that it will be called by the room where the NPC is located, when a player enters that room.  You'll notice that right now, the NPC merely speaks.  You can expand this part as you like and trigger all sorts of effects here (like combat code, fleeing, bartering or quest-giving) as your game design dictates.
 
-Now your room typeclass needs to have the following added:
+Now your typeclasses.rooms module needs to have the following added:
 
 ```python
-# mygame/typeclasses/rooms.py
-
+# Add this import to the top of your file.
 from evennia import utils
-from characters import Character
-from npc import Npc
 
-    # ... inside your Room typeclass ...
+    # Add this hook in any empty area within your Room class.
     def at_object_receive(self, obj, source_location):
-        if utils.inherits_from(obj, 'Npc'): # An NPC has entered
-            pass
-        else:
-            if utils.inherits_from(obj, 'Character'): 
-                # A PC has entered, NPC is caught above.
-                # Cause the character to look around
-                obj.execute_cmd('look')
-                for item in self.contents:
-                    if utils.inherits_from(item, 'Npc'): 
-                        # An NPC is in the room
-                        item.at_char_entered(obj)
+        if utils.inherits_from(obj, 'typeclasses.npcs.NPC'): # An NPC has entered
+            return
+        elif utils.inherits_from(obj, 'typeclasses.characters.Character'): 
+            # A PC has entered.
+            # Cause the player's character to look around.
+            obj.execute_cmd('look')
+            for item in self.contents:
+                if utils.inherits_from(item, 'typeclasses.npcs.NPC'): 
+                    # An NPC is in the room
+                    item.at_char_entered(obj)
 ```
 
-Take particular note of the inherits at the top of this section, you'll need to ensure that they correctly point to your default `Character` class as well as the newly created `Npc` class.
+`inherits_from` must be given the full path of the class. If the object inherited a class from your `world.races` module, then you would check inheritance with `world.races.Human`, for example. There is no need to import these prior, as we are passing in the full path. As a matter of a fact, `inherits_from` does not properly work if you import the class and only pass in the name of the class.
 
-> Note:  [at_object_receive](https://github.com/evennia/evennia/wiki/evennia.objects.objects#defaultroomat_object_receive) is a default hook of the `DefaultObject` typeclass (and its children). Here we are overriding this hook in our customized room typeclass to suit our needs. 
+> Note:  [at_object_receive](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1529) is a default hook of the `DefaultObject` typeclass (and its children). Here we are overriding this hook in our customized room typeclass to suit our needs. 
 
-This room checks the typeclass of objects entering it (using `utils.inherits_from` and responds to `Characters`, ignoring other NPCs or objects.  When triggered the room will look through its contents and inform any `Npc`s inside by calling their `at_char_entered` method.
+This room checks the typeclass of objects entering it (using `utils.inherits_from` and responds to `Characters`, ignoring other NPCs or objects.  When triggered the room will look through its contents and inform any `NPCs inside by calling their `at_char_entered` method.
 
-You'll also see that we have added a 'look' into this code, this is because by default the `at_object_receive` is carried out *before* the characters' `at_after_move` which, we will now overload.  This meant that a character entering would see the NPC perform its actions before the 'look' command. So we deactivate the look in our default `Character` class: 
+You'll also see that we have added a 'look' into this code, this is because by default the `at_object_receive` is carried out *before* the characters' `at_after_move` which, we will now overload.  This meant that a character entering would see the NPC perform its actions before the 'look' command. So we deactivate the look in our default `Character` class within your typeclasses.characters module: 
 
 ```python
-# mygame/typeclasses/characters.py
-
-    # inside the character class
+    # Add this hook in any blank area within your Character class.
     def at_after_move(self, source_location):
         """
         Default is to look around after a move 
-        Note:  This has been moved to room.at_object_receive
+        Note:  This has been moved to Room.at_object_receive
         """
         #self.execute_cmd('look')
         pass
 ```
 
-Now that's done, let's create an NPC and make it aggressive.
-
+Now let's create an NPC and make it aggressive.
+Type the following commands into your MUD client.
 ```
-@reload
-@create/drop Orc:npc.Npc
+reload
+create/drop Orc:npcs.NPC
 ```
 
-(you could also give the path as `typeclasses.npc.Npc`, but Evennia will look into the `typeclasses` folder automatically so this is a little shorter). 
+(you could also give the path as `typeclasses.npcs.NPC`, but Evennia will look into the `typeclasses` folder automatically so this is a little shorter). 
 
 When you enter the aggressive NPC's location, it will default to using its peaceful action (say your name is Anna):
 
@@ -99,7 +93,7 @@ Orc says, "Greetings, Anna!"
 Now we turn on the aggressive mode (we do it manually but it could also be triggered by some sort of AI code). 
 
 ```
-@set orc/is_aggressive = True
+set orc/is_aggressive = True
 ```
 
 Now it will perform its aggressive action whenever a character enters.
