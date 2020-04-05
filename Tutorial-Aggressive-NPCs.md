@@ -12,11 +12,9 @@ What we will need is the following:
 - A custom [Room](Objects) typeclass that can tell the NPC that someone entered.
 - We will also tweak our default `Character` typeclass a little. 
 
-To begin with, we need to create an NPC typeclass.
+To begin with, we need to create an NPC typeclass. Create a new file inside of your typeclasses folder and name it `npcs.py` and then add the following code.
 
 ```python
-# mygame/typeclasses/npcs.py
-
 from typeclasses.characters import Character 
 
 class NPC(Character):
