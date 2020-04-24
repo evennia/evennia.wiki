@@ -1,8 +1,6 @@
 [](Wiki-front-page.)
 # Evennia Documentation
 
-> Note: The wiki is closed for public editing as we are in the process of moving it to a new home.
-
 This is the manual of [Evennia](http://www.evennia.com), the open source Python `MU*` creation system.
 You can [Search][search] the documentation as well as browse all pages alphabetically in the
 [Index](Wiki-Index). If you have trouble with unclear documentation, please let us know on our
