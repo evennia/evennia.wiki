@@ -29,9 +29,9 @@ Hello World
 
 To understand what is going on: some extra info: The `print(...)` *function* is the basic, in-built way to output text in Python. The quotes `"..."` means you are inputing a *string* (i.e. text). You could also have used single-quotes `'...'`, Python accepts both.
 
-The first return line (with `>>>`) is just `py` echoing what you input (we won't include that in the examples henceforth) and the last line just says the `py` command finished.
+The first return line (with `>>>`) is just `py` echoing what you input (we won't include that in the examples henceforth).
 
-> Note: You may sometimes hear people refer to `@py` or other commands starting with `@`. Evennia ignores `@`, so `@py` is the exact same thing as `py`.  
+> Note: You may sometimes see people/docs refer to `@py` or other commands starting with `@`. Evennia ignores `@`, so `@py` is the exact same thing as `py`.  
 
 The `print` command is a standard Python structure. We can use that here in the `py` command, and it's great for debugging and quick testing. But if you need to send a text to an actual player, `print` won't do, because it doesn't know _who_ to send to. Try this:
 
