@@ -5,7 +5,7 @@ This is the first part of our beginner's guide to the basics of using Python wit
 - [Importing modules](#importing-modules)
 - [Parsing Python errors](#parsing-python-errors)
 - [Our first function](#our-first-function)
-- [Looking a the log](#looking-at-the-log)
+- [Looking at the log](#looking-at-the-log)
 - (continued in [part 2](Python-basic-tutorial-part-two))
 
 This quickstart assumes you have [gotten Evennia started](Getting-Started). You should make sure that you are able to see the output from the server in the console from which you started it. Log into the game either with a mud client on `localhost:4000` or by pointing a web browser to `localhost:4001/webclient`. Log in as your superuser (the user you created during install).
