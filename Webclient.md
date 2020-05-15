@@ -160,11 +160,11 @@ Remember, plugins are load-order dependent, so make sure the new `<script>` tag 
 Next, create a new plugin file `mygame/web/static_overrides/webclient/js/plugins/myplugin.js` and edit it.
 
 ```
-plugin_handler.add('myplugin', (function () {
+let myplugin = (function () {
     //
     //
     var postInit = function() {
-        var myLayout = plugin_handler.plugins['goldenlayout'].getGL();
+        var myLayout = window.plugins['goldenlayout'].getGL();
 
         // register our component and replace the default messagewindow
         myLayout.registerComponent( 'mycomponent', function (container, componentState) {
@@ -181,7 +181,8 @@ plugin_handler.add('myplugin', (function () {
         init: function () {},
         postInit: postInit,
     }
-})());
+})();
+window.plugin_handler.add("myplugin", myplugin);
 ```
 You can then add "mycomponent" to an item's componentName in your goldenlayout_default_config.js.
 
