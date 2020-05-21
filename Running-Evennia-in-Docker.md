@@ -4,11 +4,15 @@ Evennia has an [official docker image](https://hub.docker.com/r/evennia/evennia/
 
 First, install the `docker` program so you can run the Evennia container. You can get it freely from [docker.com](https://www.docker.com/). Linux users can likely also get it through their normal package manager.
 
+To fetch the latest evennia docker image, run: 
+
     docker pull evennia/evennia
 
-This is a good command to know. It will fetch the latest official docker image from docker hub and is how you upgrade to the latest in the future. 
+This is a good command to know, it is also how you update to the latest version when we make updates in the future. This tracks the `master` branch of Evennia. 
 
-`cd` to a place where your game dir is, or where you want to create it. Then run: 
+> Note: If you want to experiment with the (unstable) `develop` branch, use `docker pull evennia/evennia:develop`.
+
+Next `cd` to a place where your game dir is, or where you want to create it. Then run: 
 
     docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game evennia/evennia
 
@@ -186,4 +190,4 @@ docker-compose up
 ```
 For more information about `docker-compose`, see [Getting Started with docker-compose](https://docs.docker.com/compose/gettingstarted/). 
 
-Note that with this setup you lose the `--user $UID` option. The problem is that the variable `UID` is not available inside the configuration file `docker-compose.yml`. A workaround is to hardcode your user and group id. In a terminal run `echo  $UID:$GID` and if for example you get `1000:1000` you can add to `docker-compose.yml` a line `user: 1000:1000` just below the `image: ...` line.
+> Note that with this setup you lose the `--user $UID` option. The problem is that the variable `UID` is not available inside the configuration file `docker-compose.yml`. A workaround is to hardcode your user and group id. In a terminal run `echo  $UID:$GID` and if for example you get `1000:1000` you can add to `docker-compose.yml` a line `user: 1000:1000` just below the `image: ...` line.
