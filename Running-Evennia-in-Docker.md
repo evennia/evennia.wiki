@@ -14,7 +14,7 @@ This is a good command to know, it is also how you update to the latest version 
 
 Next `cd` to a place where your game dir is, or where you want to create it. Then run: 
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game evennia/evennia
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game --user $UID:$GID evennia/evennia
 
 Having run this (see next section for a description of what's what), you will be at a prompt inside the docker container: 
 
