@@ -57,12 +57,12 @@ You can also `del` properties on `db` and `ndb` as normal. This will for example
     del rose.db.has_thorns
 ```
 
-Both `db` and `ndb` defaults to offering an `all()` method on themselves. This returns all
+Both `db` and `ndb` defaults to offering an `all` property on themselves. This returns all
 associated attributes or non-persistent properties.
 
 ```python
-     list_of_all_rose_attributes = rose.db.all()
-     list_of_all_rose_ndb_attrs = rose.ndb.all()
+     list_of_all_rose_attributes = rose.db.all
+     list_of_all_rose_ndb_attrs = rose.ndb.all
 ```
 
 If you use `all` as the name of an attribute, this will be used instead. Later deleting your custom
