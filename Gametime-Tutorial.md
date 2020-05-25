@@ -199,7 +199,11 @@ class CmdTime(Command):
 Don't forget to add it in your CharacterCmdSet to see this command:
 
 ```python
-from commands.gametime import CmdTime
+# in mygame/commands/default_cmdset.py
+
+from commands.gametime import CmdTime   # <-- Add 
+
+# ...
 
 class CharacterCmdSet(default_cmds.CharacterCmdSet):
     """
@@ -214,7 +218,8 @@ class CharacterCmdSet(default_cmds.CharacterCmdSet):
         Populates the cmdset
         """
         super().at_cmdset_creation()
-        self.add(CmdTime())
+        # ... 
+        self.add(CmdTime())   # <- Add
 ```
 
 Reload your game with the `@reload` command.  You should now see the `time` command.  If you enter it, you might see something like:
