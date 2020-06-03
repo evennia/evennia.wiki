@@ -184,7 +184,7 @@ not a big deal. But if you are accessing the Attribute as part of some big loop 
 amount of reads/writes you should first extract it to a temporary variable, operate on *that* and
 then save the result back to the Attribute. If you are storing a more complex structure like a
 `dict` or a `list` you should make sure to "disconnect" it from the database before looping over it,
-as mentioned in the [Retrieving Mutable Objects](#retrieving-mutable-objects) section below.
+as mentioned in the [Retrieving Mutable Objects](Attributes#retrieving-mutable-objects) section below.
 
 ### Storing single objects
 
