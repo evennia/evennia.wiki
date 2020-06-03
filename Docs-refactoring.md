@@ -20,7 +20,7 @@ This would help in development to quickly refer to where a resource is located.
 
 ### Kovitikus (Sept. 11, 2019)
 
-[Batch Code](https://github.com/evennia/evennia/wiki/Batch-code-processor) should have a link in the developer area. It is currently only listed in the tutorials section as an afterthought to a tutorial title.
+[Batch Code](Batch-code-processor) should have a link in the developer area. It is currently only listed in the tutorials section as an afterthought to a tutorial title.
 
 ***
 

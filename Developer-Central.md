@@ -25,7 +25,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 
 #### Core components and protocols
 
-- [Server and Portal](Portal-and-Server)  
+- [Server and Portal](Portal-And-Server)  
   - [Sessions](Sessions)
   - [Configuration and module plugins](Server-Conf)
 - [The message path](Messagepath)
@@ -66,9 +66,9 @@ This page serves as a central nexus for information on using Evennia as well as 
 
 #### Web 
 
-- [Web features overview](Web-features)
+- [Web features overview](Web-Features)
 - [The Webclient](Webclient)
-- [Web tutorials](Web-tutorial)
+- [Web tutorials](Web-Tutorial)
 
 #### Other systems
 

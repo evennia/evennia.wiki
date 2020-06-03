@@ -4,7 +4,7 @@
 their own custom client protocol.*
 
 
-A [PortalSession](Portal-and-Server-Sessions) is the basic data object representing an external
+A [PortalSession](Sessions#Portal-and-Server-Sessions) is the basic data object representing an external
 connection to the Evennia [Portal](Portal-And-Server) -- usually a human player running a mud client
 of some kind.  The way they connect (the language the player's client and Evennia use to talk to
 each other) is called the connection *Protocol*. The most common such protocol for MUD:s is the

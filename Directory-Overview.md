@@ -12,7 +12,7 @@ The game directory is created with `evennia --init <name>`. In the Evennia docum
     - [`conf/`](https://github.com/evennia/evennia/tree/master/evennia/game_template/server) - All server configuration files sits here. The most important file is `settings.py`. 
     - `logs/` - Portal log files are stored here (Server is logging to the terminal by default)
   - `typeclasses/` - this folder contains empty templates for overloading default game entities of Evennia. Evennia will automatically use the changes in those templates for the game entities it creates. 
-  - `web/` - This holds the [Web features](Web-features) of your game. 
+  - `web/` - This holds the [Web features](Web-Features) of your game. 
   - `world/` - this is a "miscellaneous" folder holding everything related to the world you are building, such as build scripts and rules modules that don't fit with one of the other folders.  
 
 ## Evennia library layout:
