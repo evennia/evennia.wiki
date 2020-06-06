@@ -240,7 +240,7 @@ EvMenu accepts one important special `key` given only as `"_default"`. This key 
 enters something that does not match any other fixed keys. It is particularly useful for getting
 user input:
 
-```
+```python
 def node_readuser(caller, raw_string, **kwargs):
     text = "Please enter your name"
 
@@ -250,6 +250,7 @@ def node_readuser(caller, raw_string, **kwargs):
     return text, options
 
 ```
+
 A `"_default"` option does not show up in the menu, so the above will just be a node saying
 `"Please enter your name"`. The name they entered will appear as `raw_string` in the next node.
 
@@ -270,27 +271,26 @@ are three ways to write it
 
 def _action_two(caller, raw_string, **kwargs):
     # do things ...
-    return calculated_node_to_go_to
+    return "calculated_node_to_go_to"
 
 def _action_three(caller, raw_string, **kwargs):
     # do things ...
     return "node_four", {"mode": 4}
 
-
 def node_select(caller, raw_string, **kwargs):
 
     text = ("select one",
-            "help: they all do different things ...")
+            "help - they all do different things ...")
 
     options = ({"desc": "Option one",
-		"goto": "node_one"},
-	       {"desc": "Option two",
-		"goto": _action_two}
-	       {"desc": "Option three",
-		"goto": (_action_three, {"key": 1, "key2": 2})
+		            "goto": "node_one"},
+	             {"desc": "Option two",
+		            "goto": _action_two},
+	             {"desc": "Option three",
+		            "goto": (_action_three, {"key": 1, "key2": 2})}
+              )
 
     return text, options
-
 
 ```
 

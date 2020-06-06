@@ -142,7 +142,7 @@ etc.
  - `ndb` (NotDataBase) - a shortcut property to the Non-peristent AttributeHandler. Allows `obj.ndb.attrname = value`
 
 
-Each of the typeclassed entities then extend this list with their own properties. Go to the respective pages for [Objects](Objects), [Scripts](Scripts), [Accounts](Accounts) and [Channels](Comms) for more info. It's also recommended that you explore the available entities using [Evennia's flat API](Evennia-API) to explore which properties and methods they have available.
+Each of the typeclassed entities then extend this list with their own properties. Go to the respective pages for [Objects](Objects), [Scripts](Scripts), [Accounts](Accounts) and [Channels](Communications) for more info. It's also recommended that you explore the available entities using [Evennia's flat API](Evennia-API) to explore which properties and methods they have available.
 
 ### Overloading hooks
 

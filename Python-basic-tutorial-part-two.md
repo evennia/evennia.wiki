@@ -11,31 +11,25 @@
 
 In the first part of the tutorial we did things like
 
-```python
-> py me.msg("Hello World!")
-```
+    > py me.msg("Hello World!")
 
 To learn about functions and imports we also passed that `me` on to a function `hello_world` in another module.
 
 Let's learn some more about this `me` thing we are passing around all over the place. In the following we assume that we named our superuser Character "Christine".
 
-```python
-> py me
+    > py me
     Christine
-> py me.key
+    > py me.key
     Christine
-```
 
 These returns look the same at first glance, but not if we examine them more closely:
 
-```python
-> py type(me)
+    > py type(me)
     <class 'typeclasses.characters.Character'>
-> py type(me.key)
+    > py type(me.key)
     <type str>
-```
 
-> Note: In some MU* clients, such as Mudlet and MUSHclient simply returning `type(me)`, you may not see the proper return from the above commands. This is likely due to the HTML-like tags `<...>`, being swallowed by the client.
+> Note: In some MU clients, such as Mudlet and MUSHclient simply returning `type(me)`, you may not see the proper return from the above commands. This is likely due to the HTML-like tags `<...>`, being swallowed by the client.
 
 The `type` function is, like `print`, another in-built function in Python. It
 tells us that we (`me`) are of the *class* `typeclasses.characters.Character`.
@@ -80,6 +74,7 @@ class Character(DefaultCharacter):
     (Doc string for class)
     """
     pass
+
 ```
 
 There is `Character`, the last part of the path. Note how empty this file is. At first glance one would think a Character had no functionality at all. But from what we have used already we know it has at least the `key` property and the method `msg`! Where is the code? The answer is that this 'emptiness' is an illusion caused by something called *inheritance*. Read on.
@@ -148,18 +143,26 @@ from evennia import DefaultCharacter
 
 is the same thing, just a little easier to remember.
 
-> To access the shortcuts of the flat API you *must* use `from evennia import ...`. Using something like `import evennia.DefaultCharacter` will not work. See [more about the Flat API here](https://github.com/evennia/evennia/wiki/Evennia-API).
+> To access the shortcuts of the flat API you *must* use `from evennia import
+> ...`. Using something like `import evennia.DefaultCharacter` will not work.
+> See [more about the Flat API here](https://github.com/evennia/evennia/wiki/Evennia-API).
 
 
 ### Tweaking our Character class
 
-In the previous section we traced the parent of our `Character` class to be `DefaultCharacter` in [evennia/objects/objects.py](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py). Open that file and locate the `DefaultCharacter` class. It's quite a bit down in this module so you might want to search using your editor's (or browser's) search function. Once you find it, you'll find that the class starts like this:
+In the previous section we traced the parent of our `Character` class to be
+`DefaultCharacter` in
+[evennia/objects/objects.py](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py).
+Open that file and locate the `DefaultCharacter` class. It's quite a bit down
+in this module so you might want to search using your editor's (or browser's)
+search function. Once you find it, you'll find that the class starts like this:
 
 ```python
+
 class DefaultCharacter(DefaultObject):
     """
-    This implements an Object puppeted by a Session - that is,
-    a character avatar controlled by an account.
+    This implements an Object puppeted by a Session - that is, a character
+    avatar controlled by an account.
     """
 
     def basetype_setup(self):
@@ -171,7 +174,7 @@ class DefaultCharacter(DefaultObject):
         Character object works).
         """
         super().basetype_setup()
-        self.locks.add(";".join(["get:false()",  # noone can pick up the character
+        self.locks.add(";".join(["get:false()",     # noone can pick up the character
                                  "call:false()"]))  # no commands can be called on character from outside
         # add the default cmdset
         self.cmdset.add_default(settings.CMDSET_CHARACTER, permanent=True)
@@ -186,8 +189,10 @@ class DefaultCharacter(DefaultObject):
     def at_pre_puppet(self, account, session=None, **kwargs):
         """
         Return the character from storage in None location in `at_post_unpuppet`.
-        Args:
-    ...
+        """
+
+    # ...
+
 ```
 
 ... And so on (you can see the full [class online here](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1915)). Here we have functional code! These methods may not be directly visible in `Character` back in our game dir, but they are still available since `Character` is a child of `DefaultCharacter` above. Here is a brief summary of the methods we find in `DefaultCharacter` (follow in the code to see if you can see roughly where things happen)::
@@ -300,26 +305,20 @@ If you did this call from your game dir you will now be in a Python prompt manag
 
 IPython has some very nice ways to explore what Evennia has to offer.
 
-```python
-> import evennia
-> evennia.<TAB>
-```
+    > import evennia
+    > evennia.<TAB>
 
 That is, write `evennia.` and press the Tab key. You will be presented with a list of all available resources in the Evennia Flat API. We looked at the `__init__.py` file in the `evennia` folder earlier, so some of what you see should be familiar. From the IPython prompt, do:
 
-```python
-> from evennia import DefaultCharacter
-> DefaultCharacter.at_before_say?
-```
+    > from evennia import DefaultCharacter
+    > DefaultCharacter.at_before_say?
 
 Don't forget that you can use `<TAB>` to auto-complete code as you write. Appending a single `?` to the end will show you the doc-string for `at_before_say` we looked at earlier. Use `??` to get the whole source code.
 
 Let's look at our over-ridden version instead. Since we started the `evennia shell` from our game dir we can easily get to our code too:
 
-```python
-> from typeclasses.characters import Character
-> Character.at_before_say??
-```
+    > from typeclasses.characters import Character
+    > Character.at_before_say??
 
 This will show us the changed code we just did. Having a window with IPython running is very convenient for quickly exploring code without having to go digging through the file structure!
 

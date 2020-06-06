@@ -90,9 +90,9 @@ Let's say account *Bob* with a character *BigGuy* enters the command *look at sw
   used, but they could be used to implement alternate help-display systems.
 - `.client_width()` - Shortcut for getting the client's screen-width. Note that not all clients will 
   truthfully report this value - that case the `settings.DEFAULT_SCREEN_WIDTH` will be returned.
-- `.styled_table(*args, **kwargs)` - This returns an [EvTable](EvTable) [styled](OptionStyles) based on the 
+- `.styled_table(*args, **kwargs)` - This returns an [EvTable](EvTable) styled based on the 
   session calling this command. The args/kwargs are the same as for EvTable, except styling defaults are set.
-- `.styled_header`, `_footer`, `separator` - These will produce [styled](OptionStyles) decorations for 
+- `.styled_header`, `_footer`, `separator` - These will produce styled decorations for 
   display to the user. They are useful for creating listings and forms with colors adjustable per-user. 
 
 ### Defining your own command classes

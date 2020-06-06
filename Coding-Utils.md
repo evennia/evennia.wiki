@@ -222,7 +222,7 @@ never raise a traceback but instead echo errors through logging. See
 [here](Text-Encodings) for more info.
 
 ### Ansi Coloring Tools
-- [evennia.ansi](../wiki/evennia.utils.ansi)
+- [evennia.ansi](evennia.utils.ansi)
 
 ## Display utilities
 ### Making ascii tables

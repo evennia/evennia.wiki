@@ -188,13 +188,13 @@ Here are the most commonly used methods to use with the `objects` managers:
 If you pass more than one keyword argument to a query method, the query becomes an `AND` relationship. For example, if we want to find characters whose names start with "A" *and* are also werewolves (have the `lycanthrope` tag), we might do:
 
 ```python
-queryset = Character.objects.filter(db_key__startswith="A", db_tags__db_key="lycanthrope")`
+queryset = Character.objects.filter(db_key__startswith="A", db_tags__db_key="lycanthrope")
 ```
 
 To exclude lycanthropes currently in rooms tagged as hangouts, we might tack on an `.exclude` as before:
 
 ```python
-queryset = quersyet.exclude(db_location__db_tags__db_key="hangout")`.
+queryset = quersyet.exclude(db_location__db_tags__db_key="hangout")
 ```
 
 Note the syntax of the keywords in building the queryset. For example, `db_location` is the name of the database field sitting on (in this case) the `Character` (Object). Double underscore `__` works like dot-notation in normal Python (it's used since dots are not allowed in keyword names). So the instruction `db_location__db_tags__db_key="hangout"` should be read as such:
