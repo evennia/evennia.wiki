@@ -19,7 +19,7 @@ We will assume you start from scratch. You need Evennia installed, as per the [G
 
 ## The Game Master role
 
-### Short version
+In brief: 
 
 * Simplest way: Being an admin, just give one account `Admins` permission using the standard `@perm` command.
 * Better but more work: Make a custom command to set/unset the above, while tweaking the Character to show your renewed GM status to the other accounts.
@@ -198,7 +198,7 @@ Finally, issue the `@reload` command to update the server to your changes. Devel
 
 ## Character sheet
 
-### Short version
+In brief: 
 
 * Use Evennia's EvTable/EvForm to build a Character sheet
 * Tie individual sheets to a given Character.
