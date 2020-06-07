@@ -208,14 +208,14 @@ Reading the class we notice another thing:
 
 ```python
 class DefaultCharacter(DefaultObject):
-    ...
+    # ...
 ```
 
 This means that `DefaultCharacter` is in *itself* a child of something called `DefaultObject`! Let's see what this parent class provides. It's in the same module as `DefaultCharacter`, you just need to [scroll up near the top](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L182):
 
 ```python
 class DefaultObject(with_metaclass(TypeclassBase, ObjectDB)):
-    ...
+   # ...
 ```
 
 This is a really big class where the bulk of code defining an in-game object resides. It consists of a large number of methods, all of which thus also becomes available on the `DefaultCharacter` class below *and* by extension in your `Character` class over in your game dir. In this class you can for example find the `msg` method we have been using before.
@@ -246,10 +246,8 @@ As you can see, the first argument to `at_before_say` is `self`. In Python, the 
 
 What can trip up newcomers is that you *don't* include `self` when you *call* the method. Try:
 
-```python
-> @py me.at_before_say("Hello World!")
-Hello World!
-```
+    > @py me.at_before_say("Hello World!")
+    Hello World!
 
 Note that we don't send `self` but only the `message` argument. Python will automatically add `self` for us. In this case, `self` will become equal to the Character instance `me`.
 

@@ -299,7 +299,7 @@ go to. When given like this, EvMenu will look for a node named like this and cal
 function as
 
 ```python
-    nodename(caller, raw_string, **kwargs)`
+    nodename(caller, raw_string, **kwargs)
 ```
 
 Here, `raw_string` is always the input the user entered to make that choice and `kwargs` are the
