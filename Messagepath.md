@@ -181,7 +181,7 @@ This defines the function and looks for "var" as a variable that is passed to it
 
 This looks through all the plugins for a function that corresponds to the custom function being called. Next, add the custom function to the return statement of the plugin handler:
 
-'''javascript
+```javascript
     return {
         add: add,
         onKeydown: onKeydown,
