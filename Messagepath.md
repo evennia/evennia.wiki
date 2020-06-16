@@ -152,3 +152,63 @@ At this point it is up to the session to convert the command into a form underst
 
 Once arrived at the client, the outputcommand is handled in the way supported by the client (or it may be quietly ignored if not). "text" commands will be displayed in the main window while others may trigger changes in the GUI or play a sound etc.
 
+### Full example of Outgoing Message
+
+For a full outgoing message, you need to have the outgoing function defined in the javascript. See https://evennia.readthedocs.io/en/latest/Web-Client-Webclient.html for getting set up with custom webclient code. Once you have a custom plugin defined and loaded, create a new function in the plugin, onCustomFunc() for example:
+
+```javascript
+    var onCustomFunc = function(args, kwargs) {
+        var = args.var
+        console.log(var)
+    }
+```
+
+This defines the function and looks for "var" as a variable that is passed to it. Once you have this in place in your custom plugin, you also need to update the static/webclient/js/webclient_gui.js file to recognize the new function when it's called. First you should add a new function inside the plugin_handler function to recognize the new function:
+
+```javascript
+    var onCustomFunc = function (cmdname, args, kwargs) {
+        for( let n=0; n < ordered_plugins.length; n++ ) {
+            let plugin = ordered_plugins[n];
+            if( 'onCustomFunc' in plugin ) {
+                if( plugin.onCustomFunc(args, kwargs) ) {
+                    // True -- means this plugin claims this command exclusively.
+                    return;
+                }
+            }
+        }
+    }
+```
+
+This looks through all the plugins for a function that corresponds to the custom function being called. Next, add the custom function to the return statement of the plugin handler:
+
+'''javascript
+    return {
+        add: add,
+        onKeydown: onKeydown,
+        onBeforeUnload: onBeforeUnload,
+        onLoggedIn: onLoggedIn,
+        onText: onText,
+        onGotOptions: onGotOptions,
+        onPrompt: onPrompt,
+        onDefault: onDefault,
+        onSilence: onSilence,
+        onConnectionClose: onConnectionClose,
+        onSend: onSend,
+        init: init,
+        postInit: postInit,
+        onCustomFunc: onCustomFunc,
+    }
+```
+Lastly, you will also need to need to add an entry to the Evennia emitter to tie the python function call to this new javascript function (this is in the $(document).ready function):
+
+```javascript
+    Evennia.emitter.on("customFunc", plugin_handler.onCustomFunc);
+```
+
+Now you can make a call from your python code to the new custom function to pass information from the server to the client:
+
+```python
+    character.msg(customFunc=({"var": "blarg"}))
+```
+
+When this code in your python is run, you should be able to see the "blarg" string printed in the web client console. You should now be able to update the function call and definition to pass any information needed between server and client.
