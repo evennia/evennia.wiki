@@ -163,6 +163,15 @@ For a full outgoing message, you need to have the outgoing function defined in t
     }
 ```
 
+You'll also need to add the function to what the main plugin function returns:
+
+```javascript
+    return {
+        init: init,
+        onCustomFunc,
+    }
+```
+
 This defines the function and looks for "var" as a variable that is passed to it. Once you have this in place in your custom plugin, you also need to update the static/webclient/js/webclient_gui.js file to recognize the new function when it's called. First you should add a new function inside the plugin_handler function to recognize the new function:
 
 ```javascript
