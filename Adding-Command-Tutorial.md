@@ -65,7 +65,7 @@ This is approximately how it should look at this point:
             def at_cmdset_creation(self):
     
                 # this first adds all default commands
-                super(DefaultSet, self).at_cmdset_creation()
+                super().at_cmdset_creation()
     
                 # all commands added after this point will extend or 
                 # overwrite the default commands.       
