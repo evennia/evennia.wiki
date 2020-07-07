@@ -63,7 +63,7 @@ These steps assume that you have created or otherwise obtained a game directory 
 ```
 FROM evennia/evennia:latest
 
-ENTRYPOINT evennia start -l
+ENTRYPOINT evennia start --log
 ```
 
 These are instructions for building a new docker image. This one is based on the official `evennia/evennia` image, but also makes sure to start evennia when it runs (so we don't need to enter it and run commands). 
