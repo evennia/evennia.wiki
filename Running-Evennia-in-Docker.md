@@ -22,7 +22,7 @@ Having run this (see next section for a description of what's what), you will be
 evennia|docker /usr/src/game $
 ```
 
-This is a normal shell prompt. We are in the `/usr/src/game` location inside the docker container. If you had anything in the folder you started from, you should see it here (with `ls`) since we mounted the current directory to `usr/src/game` (with `-v` above). You have the `evennia` command available and can now proceed to create a new game as per the [Getting Started](Getting-Started) instructions (you can skip the virtualenv and install 'globally' in the container though). 
+This is a normal shell prompt. We are in the `/usr/src/game` location inside the docker container. If you had anything in the folder you started from, you should see it here (with `ls`) since we mounted the current directory to `/usr/src/game` (with `-v` above). You have the `evennia` command available and can now proceed to create a new game as per the [Getting Started](Getting-Started) instructions (you can skip the virtualenv and install 'globally' in the container though). 
 
 You can run Evennia from inside this container if you want to, it's like you are root in a little isolated Linux environment. To exit the container and all processes in there, press `Ctrl-D`. If you created a new game folder, you will find that it has appeared on-disk. 
 
@@ -53,11 +53,13 @@ But apart from ease of install, the primary benefit to running an Evennia-based 
 
 For remote or automated deployment you may want to start Evennia immediately as soon as the docker container comes up. If you already have a game folder with a database set up you can also start the docker container and pass commands directly to it. The command you pass will be the main process to run in the container. From your game dir, run for example this command: 
 
-    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game evennia/evennia evennia start -l
+    docker run -it --rm -p 4000:4000 -p 4001:4001 -p 4002:4002 --rm -v $PWD:/usr/src/game evennia/evennia evennia start --log
 
-This will start Evennia as the foreground process, echoing the log to the terminal. Closing the terminal will kill the server. Note that you *must* use a foreground command like `evennia start -l` or `evennia ipstart` to start the server - otherwise the foreground process will finish immediately and the container go down.
+This will start Evennia as the foreground process, echoing the log to the terminal. Closing the terminal will kill the server. Note that you *must* use a foreground command like `evennia start --log` or `evennia ipstart` to start the server - otherwise the foreground process will finish immediately and the container go down.
+
 ### Create your own game image 
 
+You may want to create your own image in order to bake in your gamedir directly into the docker container for easy upload and deployment. 
 These steps assume that you have created or otherwise obtained a game directory already. First, `cd` to your game dir and create a new empty text file named `Dockerfile`. Save the following two lines into it:
 
 ```
@@ -66,7 +68,8 @@ FROM evennia/evennia:latest
 ENTRYPOINT evennia start --log
 ```
 
-These are instructions for building a new docker image. This one is based on the official `evennia/evennia` image, but also makes sure to start evennia when it runs (so we don't need to enter it and run commands). 
+These are instructions for building a new docker image. This one is based on the official `evennia/evennia` image. We add the second line to 
+make make sure evennia starts immediately along with the container (so we don't need to enter it and run commands). 
 
 To build the image:
 
@@ -74,9 +77,15 @@ To build the image:
     docker build -t mydhaccount/mygame .
 ```
 
-(don't forget the period at the end, it will use the `Dockerfile` from the current location). Here `mydhaccount` is the name of your `dockerhub` account. If you don't have a dockerhub account you can build the image locally only (name the container whatever you like in that case, like just `mygame`). 
+(don't forget the period `.` at the end, it tells docker to use use the `Dockerfile` from the current location). Here `mydhaccount` is the name of your `dockerhub` account. If you don't have a dockerhub account you can build the image locally only (name the container whatever you like in that case, like just `mygame`). 
 
 Docker images are stored centrally on your computer. You can see which ones you have available locally with `docker images`. Once built, you have a couple of options to run your game. 
+
+If you have a docker-hub account, you can push your (new or updated) image there: 
+
+```bash
+    docker push myhdaccount/mygame
+```
 
 ### Run container from your game image for development
 
