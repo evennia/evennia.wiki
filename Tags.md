@@ -9,7 +9,7 @@ In Evennia, Tags are technically also used to implement `Aliases` (alternative n
 
 ## Properties of Tags (and Aliases and Permissions)
 
-Tags are *unique*. This means that there is only ever one Tag object with a given key and category. 
+Tags are *unique* per object model. This means that for each object model (`Objects`, `Scripts`, `Msgs`, etc.) there is only ever one Tag object with a given key and category.
 
 > Not specifying a category (default) gives the tag a category of `None`, which is also considered a unique key + category combination. 
 
