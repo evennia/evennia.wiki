@@ -170,7 +170,7 @@ let myplugin = (function () {
         myLayout.registerComponent( 'mycomponent', function (container, componentState) {
             let mycssdiv = $('<div>').addClass('myCSS');
             mycssdiv.attr('types', 'mytag');
-            mycssdiv.attr('update_method', 'newlines');
+            mycssdiv.attr('updateMethod', 'newlines');
             mycssdiv.appendTo( container.getElement() );
         });
 
@@ -184,9 +184,9 @@ let myplugin = (function () {
 })();
 window.plugin_handler.add("myplugin", myplugin);
 ```
-You can then add "mycomponent" to an item's componentName in your goldenlayout_default_config.js.
+You can then add "mycomponent" to an item's componentName in your goldenlayout_default_config.js. When you tag text with `mytag`, it will be sent to the mycomponent pane. Example: `caller.msg(("Text with a type.", {"type": "mytag"}))`
 
-Make sure to stop your server, evennia collectstatic, and restart your server.  Then make sure to clear your browser cache before loading the webclient page.
+Make sure to run `evennia stop`, 'evennia collectstatic`, and `evennia start`.  Then make sure to clear your browser cache before loading the webclient page.
 
 
 ## Older Splithandler
