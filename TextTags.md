@@ -151,6 +151,8 @@ Any number of comma-separated arguments can be given (or none). No keywords are 
 ```
    > say  "This is $pad(a center-padded text, 30,c,-) of width 30."
    You say, "This is ---- a center-padded text----- of width 30."
+   > say "I roll a die and the result is ... a $random(1,6)!"
+   You say, "I roll a die and the result is ... a 5!"
 ```
 
 A special case happens if wanting to use an inlinefunc argument that itself includes a comma - this would be parsed as an argument separator. To escape commas you can either escape each comma manually with a backslash `\,`, or you can embed the entire string in python triple-quotes `"""` or `'''` - this will escape the entire argument, including commas and any nested inlinefunc calls within. 
