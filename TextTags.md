@@ -146,7 +146,7 @@ To add an inlinefunc, you embed it in a text string like this:
 
 When this string is sent to a session (with the `msg()` method), these embedded inlinefuncs will be parsed. Their return value (which always is a string) replace their call location in the finalized string. The interesting thing with this is that the function called will have access to which session is seeing the string, meaning the string can end up looking different depending on who is looking. It could of course also vary depending on other factors like game time. 
 
-Any number of comma-separated arguments can be given (or none). No keywords are supported. You can also nest inlinefuncs by letting an argument itself also be another `$funcname(arg, arg, ...)` call (down to any depth of nesting). Function call resolution happens as in all programming languages inside-out, with the nested calls replacing the argument with their return strings before calling he parent. 
+Any number of comma-separated arguments can be given (or none). No keywords are supported. You can also nest inlinefuncs by letting an argument itself also be another `$funcname(arg, arg, ...)` call (down to a depth of nesting given by `settings.INLINEFUNC_STACK_MAXSIZE`). Function call resolution happens as in all programming languages inside-out, with the nested calls replacing the argument with their return strings before calling he parent. 
 
 ```
    > say  "This is $pad(a center-padded text, 30,c,-) of width 30."
@@ -231,3 +231,4 @@ Evennia itself offers the following default inline functions (mostly as examples
 * `pad(text, width, align, fillchar)` - this pads the text to `width` (default 78), alignment ("c", "l" or "r", defaulting to "c") and fill-in character (defaults to space). Example: `$pad(40,l,-)`
 * `clr(startclr, text, endclr)` - A programmatic way to enter colored text for those who don't want to use the normal `|c` type color markers for some reason. The `color` argument is the same as the color markers except without the actual pre-marker, so `|r` would be just `r`. If `endclr` is not given, it defaults to resetting the color (`n`). Example: `$clr(b, A blue text)`
 * `space(number)` - Inserts the given number of spaces. If no argument is given, use 4 spaces. 
+* `random()`, `random(max)`, `random(min, max)` - gives a random value between min and max. With no arguments, give 0 or 1 (on/off). If one argument, returns 0...max. If values are floats, random value will be a float (so `random(1.0)` replicates the normal Python `random` function).
