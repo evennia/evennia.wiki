@@ -90,7 +90,7 @@ Other important search methods in `utils.search` are
 - `search_channel`
 - `search_message`
 - `search_help`
-- `search_tag` - find Objects with a given Tag. 
+- `search_tag` - find Objects with a given Tag. [See also here for how to search by tag](https://github.com/evennia/evennia/wiki/Tags#searching-for-objects-with-a-given-tag).
 - `search_account_tag` - find Accounts with a given Tag.
 - `search_script_tag` - find Scripts with a given Tag.
 - `search_channel_tag` - find Channels with a given Tag.
