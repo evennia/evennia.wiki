@@ -3,6 +3,7 @@
 
 ## Table of Contents
 
+- [Will I run out of dbrefs?](#will-i-run-out-of-dbrefs)
 - [Removing default commands](#removing-default-commands)
 - [Preventing character from moving based on a condition](#preventing-character-from-moving-based-on-a-condition)
 - [Reference initiating object in an EvMenu command](#reference-initiating-object-in-an-evmenu-command)
@@ -14,6 +15,11 @@
 - [Add parsing with the "to" delimiter](#add-parsing-with-the-to-delimiter)
 - [Store last used session IP address](#store-last-used-session-ip-address)
 - [Use wide characters with EvTable](#non-latin-characters-in-evtable)
+
+## Will I run out of dbrefs?
+**Q:** The `#dbref` of a database object is ever-increasing. Evennia doesn't allow you to change or reuse them. Will not a big/old game run out of dbref integers eventually? 
+
+**A:** No. For example, the default sqlite3 database's max dbref is `2**64`. If you created `10 000` objects every second every minute and every day of the year it would take ~60 million years for you to run out of dbref numbers. That's a database of 140 TeraBytes, if every row was empty. If you are still using Evennia at that point and has this concern, get back to us and we can discuss adding dbref reuse then.
 
 ## Removing default commands
 **Q:** How does one *remove* (not replace) e.g. the default `get` [Command](Commands) from the Character [Command Set](CmdSets)?
