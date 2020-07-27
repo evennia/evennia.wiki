@@ -56,7 +56,7 @@ At this point, our new *app*  contains mostly empty files that you can explore. 
 
 A *view* in Django is a simple Python function placed in the "views.py" file in your app.  It will handle the behavior that is triggered when a user asks for this information by entering a *URL* (the connection between *views* and *URLs* will be discussed later).
 
-So let's create our view.  You can open the "web/help_system/view.py" file and paste the following lines:
+So let's create our view.  You can open the "web/help_system/views.py" file and paste the following lines:
 
 ```python
 from django.shortcuts import render
@@ -106,33 +106,32 @@ Open the "web/help_system/urls.py" file (you might have to create it) and write 
 ```python
 # URL patterns for the help_system app
 
-from django.conf.urls import url
+from django.urls import include, path
 from web.help_system.views import index
 
 urlpatterns = [
-    url(r'^$', index, name="index")
+    path(r'', index, name="help-index")
 ]
 ```
 
-We also need to add our app as a namespace holder for URLS.  Edit the file "web/urls.py".  In it you will find the `custom_patterns` variable.  Replace it with:
+We also need to add our app as a namespace holder for URLS.  Edit the file "web/urls.py" (you might have to create this one too).  In it you will find the `custom_patterns` variable.  Replace it with:
 
 ```python
 custom_patterns = [
-    url(r'^help/', include('web.help_system.urls',
-            namespace='help_system', app_name='help_system')),
+    path(r'help_system/', include('web.help_system.urls')),
 ]
 ```
 
 When a user will ask for a specific *URL* on your site, Django will:
 
 1. Read the list of custom patterns defined in "web/urls.py".  There's one pattern here, which describes to Django that all URLs beginning by 'help/' should be sent to the 'help_system' app.  The 'help/' part is removed.
-2. Then Django will check the "web.help_system/urls.py" file.  It contains only one URL, which is empty (`^$`).
+2. Then Django will check the "web.help_system/urls.py" file.  It contains only one URL, which is empty.
 
 In other words, if the URL is '/help/', then Django will execute our defined view.
 
 ### Let's see it work
 
-You can now reload or start Evennia.  Open a tab in your browser and go to [http://localhost:4001/help/](http://localhost:4001/help/) .  If everything goes well, you should see your new page... which isn't empty since Evennia uses our "base.html" *template*.  In the content of our page, there's only a heading that reads "help index".  Notice that the title of our page is "mygame - Help index" ("mygame" is replaced by the name of your game).
+You can now reload or start Evennia.  Open a tab in your browser and go to [http://localhost:4001/help_system/](http://localhost:4001/help_system/) .  If everything goes well, you should see your new page... which isn't empty since Evennia uses our "base.html" *template*.  In the content of our page, there's only a heading that reads "help index".  Notice that the title of our page is "mygame - Help index" ("mygame" is replaced by the name of your game).
 
 From now on, it will be easier to move forward and add features.
 
@@ -152,7 +151,7 @@ The first one would link to the second.
 
 > Should we create two URLs?
 
-The answer is... maybe.  It depends on what you want to do.  We have our help index accessible through the "/help/" URL.  We could have the detail of a help entry accessible through "/help/desc" (to see the detail of the "desc" command).  The problem is that our commands or help topics may contain special characters that aren't to be present in URLs.  There are different ways around this problem.  I have decided to use a *GET variable* here, which would create URLs like this:
+The answer is... maybe.  It depends on what you want to do.  We have our help index accessible through the "/help_system/" URL.  We could have the detail of a help entry accessible through "/help_system/desc" (to see the detail of the "desc" command).  The problem is that our commands or help topics may contain special characters that aren't to be present in URLs.  There are different ways around this problem.  I have decided to use a *GET variable* here, which would create URLs like this:
 
     /help?name=desc
 
@@ -318,7 +317,7 @@ Notice that, in both cases when we asked to render a *template*, we passed to `r
 
 ### The index template
 
-Let's look at our full "index" *template*.  You can open the "web/help_system/templates/help_sstem/index.html" file and paste the following into it:
+Let's look at our full "index" *template*.  You can open the "web/help_system/templates/help_system/index.html" file and paste the following into it:
 
 ```
 {% extends "base.html" %}
@@ -335,7 +334,7 @@ Let's look at our full "index" *template*.  You can open the "web/help_system/te
                 </tr>
                 <tr>
             {% endif %}
-            <td><a href="{% url 'help_system:index' %}?name={{ topic.name|urlencode }}">
+            <td><a href="{% url 'help-index' %}?name={{ topic.name|urlencode }}">
             {{ topic.name }}</td>
         {% endfor %}
         </tr>
@@ -370,7 +369,7 @@ This template is much easier to read.  Some *filters* might be unknown to you, b
 
 ### Put it all together
 
-Remember to reload or start Evennia, and then go to [http://localhost:4001/help](http://localhost:4001/help/).  You should see the list of commands and topics accessible by all characters.  Try to login (click the "login" link in the menu of your website) and go to the same page again.  You should now see a more detailed list of commands and help entries.  Click on one to see its detail.
+Remember to reload or start Evennia, and then go to [http://localhost:4001/help_system](http://localhost:4001/help_system/).  You should see the list of commands and topics accessible by all characters.  Try to login (click the "login" link in the menu of your website) and go to the same page again.  You should now see a more detailed list of commands and help entries.  Click on one to see its detail.
 
 ## To improve this feature
 
