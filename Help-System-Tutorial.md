@@ -153,7 +153,7 @@ The first one would link to the second.
 
 The answer is... maybe.  It depends on what you want to do.  We have our help index accessible through the "/help_system/" URL.  We could have the detail of a help entry accessible through "/help_system/desc" (to see the detail of the "desc" command).  The problem is that our commands or help topics may contain special characters that aren't to be present in URLs.  There are different ways around this problem.  I have decided to use a *GET variable* here, which would create URLs like this:
 
-    /help?name=desc
+    /help_system?name=desc
 
 If you use this system, you don't have to add a new URL:  GET and POST variables are accessible through our requests and we'll see how soon enough.
 
