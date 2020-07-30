@@ -884,7 +884,7 @@ Normally, the `get_input` function quits after any input, but as seen in the exa
 return True from the callback to repeat the prompt until you pass whatever check you want.
 
 > Note: You *cannot* link consecutive questions by putting a new `get_input` call inside the
-> callback If you want that you should use an EvMenu instead (see the [Repeating the same
+> callback. If you want that you should use an EvMenu instead (see the [Repeating the same
 > node](EvMenu#example-repeating-the-same-node) example above). Otherwise you can either peek at the
 > implementation of `get_input` and implement your own mechanism (it's just using cmdset nesting) or
 > you can look at [this extension suggested on the mailing
@@ -946,9 +946,9 @@ _options(caller):
 
 _select(caller, menuchoice, available_choices):
     # analyze choice
-    return "next_node"
+    return node_matching_the_choice
 
-@list_node(options, select=_select, pagesize=10)
+@list_node(_options, select=_select, pagesize=10)
 def node_mylist(caller, raw_string, **kwargs):
     ...
 
