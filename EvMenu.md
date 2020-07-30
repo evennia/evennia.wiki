@@ -952,8 +952,9 @@ _select(caller, menuchoice, available_choices):
 def node_mylist(caller, raw_string, **kwargs):
     ...
 
-    return text, options
-
+    # the decorator auto-creates the options; any options
+    # returned here would be appended to the auto-options
+    return node_text, {}
 ```
 
 The `options` argument to `list_node` is either a list, a generator or a callable returning a list
