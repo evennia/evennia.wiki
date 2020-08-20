@@ -60,4 +60,4 @@ Note that it is usually easier to just copy the original template over and edit 
 
 ## Further reading
 
-For further hints on working with the web presence, you could now continue to the [Web-based Character view Tutorial](Web-Character-View-Tutorial) where you learn to make a web page that displays in-game character stats. You can also look at [Django's own tutorial](https://docs.djangoproject.com/en/1.7/intro/tutorial01/) to get more insight in how Django works and what possibilities exist.
+For further hints on working with the web presence, you could now continue to the [Web-based Character view Tutorial](Web-Character-View-Tutorial) where you learn to make a web page that displays in-game character stats. You can also look at [Django's own tutorial](https://docs.djangoproject.com/en/3.1/) to get more insight in how Django works and what possibilities exist.
