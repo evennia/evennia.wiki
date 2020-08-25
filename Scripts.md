@@ -111,6 +111,15 @@ put it on a room called `myroom`:
 > Therefore we don't need to give the full path (`typeclasses.scripts.Weather`
 > but only `scripts.Weather` above.
 
+If you wanted to stop and delete that script on the [Room](Objects). You could do that 
+with the script handler by passing the `delete` method with the script key (`self.key`) as:
+
+```
+    myroom.scripts.delete('weather_script')
+```
+
+> Note that If no key is given, this will delete *all* scripts on the object!
+
 You can also create scripts using the `evennia.create_script` function:
 
 ```python
@@ -301,9 +310,6 @@ Here's how you stop it on yourself.
 
 This will kill the script again. You can use the `@scripts` command to list all
 active scripts in the game, if any (there are none by default). 
-
-> Note: You can also stop and remove a script on an object in code by using `self.scripts.delete('script_key')`
-> or stopping and removing all scripts from the object by using `self.scripts.delete()`.
 
 
 For another example of a Script in use, check out the [Turn Based Combat System
