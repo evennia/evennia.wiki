@@ -302,6 +302,9 @@ Here's how you stop it on yourself.
 This will kill the script again. You can use the `@scripts` command to list all
 active scripts in the game, if any (there are none by default). 
 
+> Note: You can also stop and remove a script on an object in code by using `self.scripts.delete('script_key')`
+> or stopping and removing all scripts from the object by using `self.scripts.delete()`.
+
 
 For another example of a Script in use, check out the [Turn Based Combat System
 tutorial](https://github.com/evennia/evennia/wiki/Turn%20based%20Combat%20System).
