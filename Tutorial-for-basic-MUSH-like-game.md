@@ -422,12 +422,10 @@ class CmdEditNPC(Command):
             # this means we just list the values
             output = f"Properties of {npc.key}:"
             for propname in allowed_propnames:
-                propvalue = npc.attributes.get(propname, default="N/A")
-                output += f"\n {propname} = {propvalue}"
+                output += f"\n {propname} = {npc.attributes.get(propname, default='N/A')}"
             caller.msg(output)
         elif self.propname not in allowed_propnames:
-            joined_propnames = ", ".join(allowed_propnames)
-            caller.msg(f"You may only change {joined_propnames}.")
+            caller.msg(f"You may only change {', '.join(allowed_propnames)}.")
         elif self.propval:
             # assigning a new propvalue
             # in this example, the properties are all integers...
