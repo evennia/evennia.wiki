@@ -459,11 +459,11 @@ class CmdNPC(Command):
     """
     controls an NPC
 
-    Usage: 
+    Usage:
         +npc <name> = <command>
 
     This causes the npc to perform a command as itself. It will do so
-    with its own permissions and accesses. 
+    with its own permissions and accesses.
     """
     key = "+npc"
     locks = "call:not perm(nonpcs)"
@@ -473,8 +473,9 @@ class CmdNPC(Command):
         "Simple split of the = sign"
         name, cmdname = None, None
         if "=" in self.args:
-            name, cmdname = [part.strip() 
-                             for part in self.args.rsplit("=", 1)]
+            name, cmdname = self.args.rsplit("=", 1)
+            name = name.strip()
+            cmdname = cmdname.strip()
         self.name, self.cmdname = name, cmdname
 
     def func(self):
@@ -483,7 +484,7 @@ class CmdNPC(Command):
         if not self.cmdname:
             caller.msg("Usage: +npc <name> = <command>")
             return
-        npc = caller.search(self.name)   
+        npc = caller.search(self.name)
         if not npc:
             return
         if not npc.access(caller, "edit"):
@@ -491,7 +492,7 @@ class CmdNPC(Command):
             return
         # send the command order
         npc.execute_cmd(self.cmdname)
-        caller.msg("You told %s to do '%s'." % (npc.key, self.cmdname))
+        caller.msg(f"You told {npc.key} to do '{self.cmdname}'.")
 ```
 
 Note that if you give an erroneous command, you will not see any error message, since that error will be returned to the npc object, not to you. If you want players to see this, you can give the caller's session ID to the `execute_cmd` call, like this:
