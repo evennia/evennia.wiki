@@ -74,10 +74,8 @@ class CmdListHangouts(default_cmds.MuxCommand):
 
     def func(self):
         """Executes 'hangouts' command"""
-        hangouts = search_tag(key="hangout", 
-                              category="location tags")        
-        self.caller.msg("Hangouts available: {}".format(
-                        ", ".join(str(ob) for ob in hangouts)))
+        hangouts = search_tag(key="hangout", category="location tags")
+        self.caller.msg(f"Hangouts available: {', '.join(str(ob) for ob in hangouts)}")
 ```
 
 This uses the `search_tag` function to find all objects previously tagged with [Tags](Tags) "hangout" and with category "location tags". 
