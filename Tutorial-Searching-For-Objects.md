@@ -45,7 +45,7 @@ class CmdPoke(Command):
 
     def func(self):
         """Executes poke command"""
-        target = self.caller.search(self.args)
+        target = self.caller.search(self.args.lstrip())
         if not target:
             # we didn't find anyone, but search has already let the
             # caller know. We'll just return, since we're done
