@@ -205,7 +205,7 @@ Evennia's test runner can be used to launch tests in your game directory (let's 
 
 Therefore, you should use the command-line to execute the test runner, while specifying your own game directories (not the one containing evennia).  Go to your game directory (referred as 'mygame' in this section) and execute the test runner:
 
-    evennia --settings settings.py test commands
+    evennia test --settings settings.py commands
 
 This command will execute Evennia's test runner using your own settings file. It will set up a dummy database of your choice and look into the 'commands' package defined in your game directory (`mygame/commands` in this example) to find tests. The test module's name should begin with 'test' and contain one or more `TestCase`.  A full example can be found below.
 
@@ -231,7 +231,7 @@ This example, inspired from the Python documentation, is used to test the 'upper
 
 Let's execute that test to see if it works.
 
-    > evennia --settings settings.py test commands
+    > evennia test --settings settings.py commands
 
     TESTING: Using specified settings file 'server.conf.settings'.
 
@@ -281,7 +281,7 @@ Line 11 can be understood as:  test the 'abilities' command (first parameter), w
 
 Let's run our new test:
 
-    > evennia --settings settings.py test commands
+    > evennia test --settings settings.py commands
     [...]
     Creating test database for alias 'default'...
     ..
