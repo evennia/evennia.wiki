@@ -35,7 +35,7 @@ Say you have a [command](Commands), and you want it to do something to a target.
 
 from evennia import default_cmds
 
-class CmdPoke(default_cmds.MuxCommand):
+class CmdPoke(Command):
     """
     Pokes someone.
 
@@ -45,14 +45,14 @@ class CmdPoke(default_cmds.MuxCommand):
 
     def func(self):
         """Executes poke command"""
-        target = self.caller.search(self.args)  
-        if not target:  
-            # we didn't find anyone, but search has already let the 
+        target = self.caller.search(self.args)
+        if not target:
+            # we didn't find anyone, but search has already let the
             # caller know. We'll just return, since we're done
             return
         # we found a target! we'll do stuff to them.
-        target.msg("You have been poked by %s." % self.caller)
-        self.caller.msg("You have poked %s." % target)
+        target.msg(f"{self.caller} pokes you.")
+        self.caller.msg(f"You poke {target}.")
 ```
 By default, the search method of a Character will attempt to find a unique object match for the string sent to it (`self.args`, in this case, which is the arguments passed to the command by the player) in the surroundings of the Character - the room or their inventory. If there is no match found, the return value (which is assigned to `target`) will be `None`, and an appropriate failure message will be sent to the Character. If there's not a unique match, `None` will again be returned, and a different error message will be sent asking them to disambiguate the multi-match. By default, the user can then pick out a specific match using with a number and dash preceding the name of the object: `character.search("2-pink unicorn")` will try to find the second pink unicorn in the room.
 
