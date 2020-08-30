@@ -109,3 +109,6 @@ Locking a specific command (like `page`) is accomplished like so:
 - **reset** -- Restarts the server, kicking all connections
 - **shutdown** -- Stops the server cold without it auto-starting again
 - **py** -- Executes raw Python code, allows for direct inspection of the database and account objects on the fly. For advanced users.
+
+
+**Useful Tip:** `evennia changepassword <username>` entered into the command prompt will reset the password of any account, including the superuser or admin accounts. This is a feature of Django.
