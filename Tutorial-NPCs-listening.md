@@ -65,7 +65,8 @@ class Npc(Character):
 So if the NPC gets a say and that say is not coming from the NPC itself, it will echo it using the `at_heard_say` hook. Some things of note in the above example:
 
 - The `text` input can be on many different forms depending on where this `msg` is called from. Instead of trying to analyze `text` in detail with a range of `if` statements we just assume the form we want and catch the error if it does not match. This simplifies the code considerably. It's called 'leap before you look' and is a Python paradigm that may feel unfamiliar if you are used to other languages. Here we 'swallow' the error silently, which is fine when the code checked is simple. If not we may want to import `evennia.logger.log_trace` and add `log_trace()` in the `except` clause. 
-- We use `execute_cmd` to fire the `say` command back. We could also have called `self.location.msg_contents`  directly but using the Command makes sure all hooks are called (so those seeing the NPC's `say` can in turn react if they want).  
+- We use `execute_cmd` to fire the `say` command back. We could also have called `self.location.msg_contents`  directly but using the Command makes sure all hooks are called (so those seeing the NPC's `say` can in turn react if they want).<br>
+If you would like to learn more about the `text` list used above refer to the [Out-Of-Band](https://github.com/evennia/evennia/wiki/OOB) documentation.
 - Note the comments about `super` at the end. This will trigger the 'default' `msg` (in the parent class) as well. It's not really necessary as long as no one puppets the NPC (by `@ic <npcname>`) but it's wise to keep in there since the puppeting player will be totally blind if `msg()` is never returning anything to them!
 
 Now that's done, let's create an NPC and see what it has to say for itself.
