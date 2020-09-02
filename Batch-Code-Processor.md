@@ -90,7 +90,7 @@ The debug mode is intended to be used when you test out a batchscript. Maybe you
 
 Interactive mode works very similar to the [batch-command processor counterpart](Batch-Command-Processor). It allows you more step-wise control over how the batch file is executed. This is useful for debugging or for picking and choosing only particular blocks to run.  Use `@batchcode` with the `/interactive` flag to enter interactive mode. 
 
-     > @batchcode/interactive tutorial_examples.batch_code
+     > @batchcode/interactive tutorial_examples.example_batch_code
 
 You should see the following:
 
