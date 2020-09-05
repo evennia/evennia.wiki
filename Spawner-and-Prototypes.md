@@ -210,11 +210,12 @@ These prototypes are defined as dictionaries assigned to global variables in one
 By default `mygame/world/prototypes.py` is set up for you to add your own prototypes. *All global dicts* in this module will be considered by Evennia to be a prototype. You could also tell Evennia to look for prototypes in more modules if you want: 
 
 ```python
-# in mygame/server/conf.py
+# in mygame/server/conf/settings.py
 
-PROTOTYPE_MODULES = += ["world.myownprototypes", "combat.prototypes"]
+PROTOTYPE_MODULES += ["world.myownprototypes", "combat.prototypes"]
 
 ```
+> Note the += operator in the above example. This will extend the already defined `world.prototypes` definition in the default_settings.py file in Evennia. If you would like to completely override the location of your `PROTOTYPE_MODULES` then set this to just = without the addition operator.
 
 Here is an example of a prototype defined in a module: 
 
