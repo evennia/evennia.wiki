@@ -215,7 +215,7 @@ By default `mygame/world/prototypes.py` is set up for you to add your own protot
 PROTOTYPE_MODULES += ["world.myownprototypes", "combat.prototypes"]
 
 ```
-> Note the += operator in the above example. This will extend the already defined `world.prototypes` definition in the default_settings.py file in Evennia. If you would like to completely override the location of your `PROTOTYPE_MODULES` then set this to just = without the addition operator.
+> Note the += operator in the above example. This will extend the already defined `world.prototypes` definition in the settings_default.py file in Evennia. If you would like to completely override the location of your `PROTOTYPE_MODULES` then set this to just = without the addition operator.
 
 Here is an example of a prototype defined in a module: 
 
