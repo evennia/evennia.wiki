@@ -293,10 +293,10 @@ Let's run our new test:
 
 Two tests were executed, since we have kept 'TestString' from last time.  In case of failure, you will get much more information to help you fix the bug.
 
-### Testing Dynamic Results
+### Testing Dynamic Output
 
 Having read the unit test tutorial on [Testing commands](https://github.com/evennia/evennia/wiki/Unit-Testing#testing-commands) we can see the code expects static unchanging numbers. While very good for learning it is unlikely a project will have nothing but static output to test. Here we are going to learn how to test against dynamic output.<br>
-This tutorial assumes you have a basic understanding of what regular expressions are. At the least I recommend reading the `Introduction` and `Simple Pattern` at the [Python regular expressions tutorial](https://docs.python.org/3/howto/regex.html). If you do plan on making a complete Evennia project learning regular expressions will save a great deal of time.<br>
+This tutorial assumes you have a basic understanding of what regular expressions are. If you do not I recommend reading the `Introduction` and `Simple Pattern` sections at [Python regular expressions tutorial](https://docs.python.org/3/howto/regex.html). If you do plan on making a complete Evennia project learning regular expressions will save a great deal of time.<br>
 This tutorial requires Python 3.1 or newer.<br>
 Append the code below to your `tests.py` file.<br>
 ```python
