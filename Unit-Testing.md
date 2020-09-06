@@ -296,9 +296,13 @@ Two tests were executed, since we have kept 'TestString' from last time.  In cas
 ### Testing Dynamic Output
 
 Having read the unit test tutorial on [Testing commands](https://github.com/evennia/evennia/wiki/Unit-Testing#testing-commands) we can see the code expects static unchanging numbers. While very good for learning it is unlikely a project will have nothing but static output to test. Here we are going to learn how to test against dynamic output.<br>
+
 This tutorial assumes you have a basic understanding of what regular expressions are. If you do not I recommend reading the `Introduction` and `Simple Pattern` sections at [Python regular expressions tutorial](https://docs.python.org/3/howto/regex.html). If you do plan on making a complete Evennia project learning regular expressions will save a great deal of time.<br>
+
 This tutorial requires Python 3.1 or newer.<br>
+
 Append the code below to your `tests.py` file.<br>
+
 ```python
     # bottom of mygame/commands/tests.py
     
@@ -310,6 +314,9 @@ Append the code below to your `tests.py` file.<br>
             cmd_abil_result = self.call(CmdAbilities(), "")
             self.assertRegex(cmd_abil_result, "STR: \d+, AGI: \d+, MAG: \d+")
 ```
+
 Noticed that we removed the test string from `self.call`. That method always returns the string it found from the commands output. If we remove the string to test against all `self.call` will do is return the screen output from the command object passed to it.<br>
+
 We are instead using the next line to test our command's output. [assertRegex](https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertRegex) is a method of `unittest.TestCase` this is inherited to `TestDynamicAbilities` from `CommandTest` who inherited it from `EvenniaTest`.<br>
+
 What we are doing is testing the result of the `CmdAbilities` method or command against a regular expression pattern. In this case, `"STR: \d+, AGI: \d+, MAG: \d+"`. `\d` in regular expressions or regex are digits (numbers), the `+` is to state we want 1 or more of that pattern. Together `\d+` is telling [assertRegex](https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertRegex) that in that position of the string we expect 1 or more digits (numbers) to appear in the string.<br>
