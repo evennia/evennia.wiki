@@ -299,8 +299,6 @@ Having read the unit test tutorial on [Testing commands](https://github.com/even
 
 This tutorial assumes you have a basic understanding of what regular expressions are. If you do not I recommend reading the `Introduction` and `Simple Pattern` sections at [Python regular expressions tutorial](https://docs.python.org/3/howto/regex.html). If you do plan on making a complete Evennia project learning regular expressions will save a great deal of time.<br>
 
-This tutorial requires Python 3.1 or newer.<br>
-
 Append the code below to your `tests.py` file.<br>
 
 ```python
@@ -315,7 +313,7 @@ Append the code below to your `tests.py` file.<br>
             self.assertRegex(cmd_abil_result, "STR: \d+, AGI: \d+, MAG: \d+")
 ```
 
-Noticed that we removed the test string from `self.call`. That method always returns the string it found from the commands output. If we remove the string to test against all `self.call` will do is return the screen output from the command object passed to it.<br>
+Noticed that we removed the test string from `self.call`. That method always returns the string it found from the commands output. If we remove the string to test against, all `self.call` will do is return the screen output from the command object passed to it.<br>
 
 We are instead using the next line to test our command's output. [assertRegex](https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertRegex) is a method of `unittest.TestCase` this is inherited to `TestDynamicAbilities` from `CommandTest` who inherited it from `EvenniaTest`.<br>
 
