@@ -207,6 +207,8 @@ These few functions implement the entirety of our simple rule system.  We have a
 
 In this example, the skill function actually does a lot - it not only rolls results, it also informs everyone of their results via `character.msg()` calls.
 
+### Attack Command
+
 Here is an example of usage in a game command:
 
 ```python
@@ -242,6 +244,7 @@ pick different skills to check. And if you ever decided to, say, change how to d
 you don't have to change every command, but need only change the single `roll_hit` function inside
 your `rules` module.
 
+### training dummy
 To create a dummy to test with run
 > create/drop dummy:characters.Character
 
