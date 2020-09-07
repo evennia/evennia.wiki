@@ -244,7 +244,7 @@ pick different skills to check. And if you ever decided to, say, change how to d
 you don't have to change every command, but need only change the single `roll_hit` function inside
 your `rules` module.
 
-### training dummy
+### Training dummy
 To create a dummy to test with run
 > create/drop dummy:characters.Character
 
