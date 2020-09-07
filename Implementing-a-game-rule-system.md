@@ -111,8 +111,7 @@ This is a module `mygame/world/rules.py`.
 
 ```python
 """
-Created following:
-https://github.com/evennia/evennia/wiki/Implementing-a-game-rule-system
+mygame/world/rules.py
 """
 from random import randint
 
