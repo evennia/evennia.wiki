@@ -243,6 +243,6 @@ you don't have to change every command, but need only change the single `roll_hi
 your `rules` module.
 
 To create a dummy to test with run
-> create/drop dummy:characters.Character
-Attack it with your new command
-> attack dummy
+> create/drop dummy:characters.Character<br>
+Attack it with your new command<br>
+> attack dummy<br>
