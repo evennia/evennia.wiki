@@ -135,7 +135,10 @@ def check_defeat(character):
 
 def add_XP(character, amount):
     "Add XP to character, tracking level increases."
-    if character.name != "dummy":  # don't allow the training dummy to level
+    if "training_dummy" in character.tags.all():  # don't allow the training dummy to level
+        character.location.msg_contents("Training Dummies can not gain XP.")
+        return
+    else:
         character.db.XP += amount
         if character.db.XP >= (character.db.level + 1) ** 2:
             character.db.level += 1
@@ -244,8 +247,9 @@ you don't have to change every command, but need only change the single `roll_hi
 your `rules` module.
 
 ### Training dummy
-To create a dummy to test with run
-> create/drop dummy:characters.Character
+To create a dummy and give it a training_dummy tag to test with run
+> create/drop dummy:characters.Character<br>
+tag dummy=training_dummy
 
 Attack it with your new command
 
