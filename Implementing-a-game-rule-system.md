@@ -247,7 +247,7 @@ you don't have to change every command, but need only change the single `roll_hi
 your `rules` module.
 
 ### Training dummy
-To create a dummy. Give it a training_dummy tag anything with the tag `training_dummy` will not gain xp.<br>
+Create a dummy to test the attack command. Give it a `training_dummy` tag anything with the tag `training_dummy` will not gain xp.<br>
 > create/drop dummy:characters.Character<br>
 tag dummy=training_dummy
 
