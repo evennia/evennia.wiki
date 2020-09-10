@@ -5,7 +5,7 @@ After logging in you will get to point Travis to your repository on github. One 
 ``` yaml
 language: python
 python:
-  - "2.7"
+  - "3.7"
 install:
   - git clone https://github.com/evennia/evennia.git
   - cd evennia
