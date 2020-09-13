@@ -59,7 +59,7 @@ else:
 Example of listing mass of items in your inventory:
 
 ```python
-class CmdInventory(MuxCommand):
+class CmdInventory(Command):
     """
     view inventory
     Usage:
@@ -80,15 +80,11 @@ class CmdInventory(MuxCommand):
         if not items:
             string = "You are not carrying anything."
         else:
-            table = prettytable.PrettyTable(["name", "desc"])
-            table.header = False
-            table.border = False
+            table = utils.evtable.EvTable("name", "weight")
             for item in items:
-                second = item.get_mass() \
-                        if 'weight' in self.switches else item.db.desc
-                table.add_row(["%s" % item.get_display_name(self.caller.sessions),
-                               second and second or ""])
-            string = "|wYou are carrying:\n%s" % table
+                mass = item.get_mass()
+                table.add_row(item.name, mass)
+            string = f"|wYou are carrying:|n\n{table}"
         self.caller.msg(string)
 
 ```
