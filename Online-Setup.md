@@ -173,8 +173,8 @@ Also, on Freenode visit the #letsencrypt channel for assistance from the communi
 The only process missing from all of the above documentation is how to pass verification. This is how Let's Encrypt verifies that you have control over your domain (not necessarily ownership, it's Domain Validation (DV)). This can be done either with configuring a certain path on your web server or through a TXT record in your DNS. Which one you will want to do is a personal preference, but can also be based on your hosting choice. In a controlled/cPanel environment, you will most likely have to use DNS verification.
 
 ## Relevant SSL Proxy Setup Information
+- [HAProxy Config](HAProxy-Config-(Optional)) - this is recommended for use with letsencrypt. This page also has a more full description on how to set things up. 
 - [Apache webserver configuration](Apache-Config) (optional)
-- [HAProxy Config](HAProxy-Config-(Optional))
 
 ## Hosting locally or remotely?
 
