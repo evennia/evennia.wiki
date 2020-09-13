@@ -56,9 +56,11 @@ else:
 ```
 
 #### Inventory
-Example of listing mass of items in your inventory:
+Example of listing mass of items in your inventory, don't forget to add it to your default_cmdsets.py file:
 
 ```python
+from evennia import utils
+
 class CmdInventory(Command):
     """
     view inventory
