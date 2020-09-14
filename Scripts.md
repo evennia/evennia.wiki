@@ -229,7 +229,7 @@ GLOBAL_SCRIPTS = {
         "typeclass": "scripts.Weather",
         "repeats": -1,
         "interval": 50,
-        "desc": "Weather script"
+        "desc": "Weather script",
         "persistent": True
     },
     "storagescript": {
