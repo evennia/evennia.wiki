@@ -226,19 +226,25 @@ to manually create a new global script with `create_script` as mentioned above. 
 ```python
 GLOBAL_SCRIPTS = {
     "my_script": {               
-        "typeclass": "scripts.Weather",
+        "typeclass": "typeclasses.scripts.Weather",
         "repeats": -1,
         "interval": 50,
         "desc": "Weather script",
         "persistent": True
     },
     "storagescript": {
-        "typeclass": "scripts.Storage",
+        "typeclass": "typeclasses.scripts.Storage",
         "persistent": True
+    },
+    {
+    "another_script": {
+        "typeclass": "typeclasses.another_script.AnotherScript"
     }
 }
 ```
 Here the key (`myscript` and `storagescript` above) is required, all other fields are optional. If `typeclass` is not given, a script of type `settings.BASE_SCRIPT_TYPECLASS` is assumed. The keys related to timing and intervals are only needed if the script is timed.
+
+> Note: Provide the full path to the scripts module in GLOBAL_SCRIPTS. In the example with `another_script`, you can also create separate script modules that exist beyond scrypt.py for further organizational requirements if needed.
 
 Evennia will use the information in `settings.GLOBAL_SCRIPTS` to automatically create and start these
 scripts when the server starts (unless they already exist, based on their `key`). You need to reload the server before the setting is read and new scripts become available. You can then find the `key` you gave as properties on `evennia.GLOBAL_SCRIPTS` 
