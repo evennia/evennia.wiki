@@ -168,10 +168,11 @@ let myplugin = (function () {
 
         // register our component and replace the default messagewindow
         myLayout.registerComponent( 'mycomponent', function (container, componentState) {
-            let mycssdiv = $('<div>').addClass('myCSS');
+            let mycssdiv = $('<div>').addClass('content myCSS');
             mycssdiv.attr('types', 'mytag');
             mycssdiv.attr('updateMethod', 'newlines');
             mycssdiv.appendTo( container.getElement() );
+            container.on("tab", plugins['goldenlayout'].onTabCreate);
         });
 
         console.log("MyPlugin Initialized.");
