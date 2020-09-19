@@ -191,7 +191,16 @@ Make sure to run `evennia stop`, `evennia collectstatic`, and `evennia start`.  
 
 
 ## Older Splithandler
-The splithandler.js plugin provides a means to do this, but you don't want to have to force every player to set up their own layout every time they use the client.
+The splithandler.js is a the layout or GUI manager used previous to goldenlayouts. Using splithandler will mean disabeling goldenlayouts. If you are not comfortable with javascript you may want to review some basic javascript tutorials before continuing forward. As you may want to undo what you are doing here.
+
+Comment out the goldenlayouts GUI manager:
+```javascript
+<!--
+    <script type="text/javascript" src="https://golden-layout.com/files/latest/js/goldenlayout.min.js"></script>
+    <link type="text/css" rel="stylesheet" href="https://golden-layout.com/files/latest/css/goldenlayout-base.css" />
+    <link type="text/css" rel="stylesheet" href="https://golden-layout.com/files/latest/css/goldenlayout-dark-theme.css" />
+-->
+```
 
 Let's create a `mygame/web/static_overrides/webclient/js/plugins/layout.js` plugin!
 
