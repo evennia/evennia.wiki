@@ -124,7 +124,7 @@ var goldenlayout_config = {
                     height: 60,
                     isClosable: false,
                     componentState: {
-                        types: 'some-tag-here',
+                        types: 'some-tag-here another-tag-here',
                         updateMethod: 'newlines',
                     },
                 }, {
@@ -169,7 +169,7 @@ let myplugin = (function () {
         // register our component and replace the default messagewindow
         myLayout.registerComponent( 'mycomponent', function (container, componentState) {
             let mycssdiv = $('<div>').addClass('content myCSS');
-            mycssdiv.attr('types', 'mytag');
+            mycssdiv.attr('types', 'mytag1 mytag2');
             mycssdiv.attr('updateMethod', 'newlines');
             mycssdiv.appendTo( container.getElement() );
             container.on("tab", plugins['goldenlayout'].onTabCreate);
