@@ -221,7 +221,7 @@ the `GLOBAL_SCRIPTS` container will only return one of them (which one depends o
 the database). Best is to organize your scripts so that this does not happen. Otherwise, use `evennia.search_script` to get exactly the script you want. 
 
 There are two ways to make a script appear as a property on `GLOBAL_SCRIPTS`. The first is 
-to manually create a new global script with `create_script` as mentioned above. Often you want this to happen automatically when the server starts though. For this you can use the setting `GLOBAL_SCRIPTS`:
+to manually create a new global script with `create_script` as mentioned above. Often you want this to happen automatically when the server starts though. For this you add a python global dictionary named `GLOBAL_SCRIPTS` to your `settings.py` file. The `settings.py` fie is located in `mygame/conf/settings.py`:
 
 ```python
 GLOBAL_SCRIPTS = {
