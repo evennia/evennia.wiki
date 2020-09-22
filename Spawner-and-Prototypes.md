@@ -261,12 +261,13 @@ In code you access the spawner mechanism directly via the call
     new_objects = evennia.prototypes.spawner.spawn(*prototypes)
 ```
 
-All arguments are prototype dictionaries. The function will return a
-matching list of created objects. Example:
+All arguments are prototype dictionaries or the unique `prototype_key`s of prototypes
+known to the system (either database- or module-based). The function will return a matching list of created objects. Example:
 
 ```python
-    obj1, obj2 = evennia.prototypes.spawner.spawn({"key": "Obj1", "desc": "A test"},
-                                                  {"key": "Obj2", "desc": "Another test"})
+    obj1, obj2, obj3 = evennia.prototypes.spawner.spawn({"key": "Obj1", "desc": "A test"},
+                                                        {"key": "Obj2", "desc": "Another test"},
+                                                         "GOBLIN_SHAMAN")
 ```
 > Hint: Same as when using `@spawn`, when spawning from a one-time prototype dict like this, you can skip otherwise required keys, like `prototype_key` or `typeclass`/`prototype_parent`. Defaults will be used.
 
