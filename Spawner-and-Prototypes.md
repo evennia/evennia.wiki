@@ -219,7 +219,7 @@ PROTOTYPE_MODULES += ["world.myownprototypes", "combat.prototypes"]
 
 Here is an example of a prototype defined in a module: 
 
-    ```python
+```python
     # in a module Evennia looks at for prototypes,
     # (like mygame/world/prototypes.py)
 
@@ -227,7 +227,7 @@ Here is an example of a prototype defined in a module:
 		  "typeclass": "typeclasses.monsters.Orc",
 		  "weapon": "wooden staff",
 		  "health": 20}
-    ```
+```
 
 > Note that in the example above, `"ORC_SHAMAN"` will become the `prototype_key` of this prototype.
 > It's the only case when `prototype_key` can be skipped in a prototype. However, if `prototype_key`
