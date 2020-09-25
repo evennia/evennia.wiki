@@ -38,7 +38,11 @@ An alternative is
 
 with the /interactive switch you are able to step through the building process at your own pace to see what happens in detail.
 
-To play the tutorial "correctly", you should *not* do so as superuser.  The reason for this is that many game systems ignore the presence of a superuser and will thus not work as normal. Use the `@quell` command to limit your powers or log out and reconnect as a different user. As superuser you can of course examine things "under the hood" later if you want. 
+## Quelling and permissions in the tutorial-world
+
+Non-superusers entering the tutorial will be auto-`quelled` so they play with their Character's permission. As superuser you will not be auto-quelled, but it's recommended that you still `quell` manually to play the tutorial "correctly". The reason for this is that many game systems ignore the presence of a superuser and will thus not work as normal. 
+
+Use `unquell` if you want to get back your main account-level permissions to examine things under the hood. When you exit the tutorial (either by winning or using the `abort/give up` command) you will automatically be unquelled. 
 
 ## Gameplay
 
