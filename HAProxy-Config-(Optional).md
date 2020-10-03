@@ -40,7 +40,7 @@ You will get some questions you need to answer, such as an email to send certifi
 Certbot sets up a cron-job/systemd job to regularly renew the certificate. To check this works, try 
 
 ```
-certbot renew --dry-run
+sudo certbot renew --dry-run
 ```
 
 The certificate is only valid for 3 months at a time, so make sure this test works (it requires port 80 to be open). Look up Certbot's page for more help. 
