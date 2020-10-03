@@ -107,7 +107,7 @@ WEBSOCKET_CLIENT_INTERFACE = '127.0.0.1'
 ```
 and
 ```
-WEBSOCKET_CLIENT_URL="wss://hostname-or-ip:4002/"
+WEBSOCKET_CLIENT_URL="wss://fullhost.domain.name:4002/"
 ```
 
 Make sure to reboot evennia completely: 
