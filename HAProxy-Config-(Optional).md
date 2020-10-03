@@ -113,7 +113,8 @@ WEBSOCKET_CLIENT_URL="wss://fullhost.domain.name:4002/"
 Make sure to reboot evennia completely: 
 
 ```
-evennia reboot
+evennia stop
+evennia start
 ```
 
 Finally you start the proxy: 
