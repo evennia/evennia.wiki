@@ -119,7 +119,7 @@ evennia reboot
 Finally you start the proxy: 
 
 ```
-haproxy -f /path/to/the/above/config_file.cfg
+sudo haproxy -f /path/to/the/above/config_file.cfg
 ```
 
 Make sure you can connect to your game from your browser and that you end up with an `https://` page and can use the websocket webclient. 
