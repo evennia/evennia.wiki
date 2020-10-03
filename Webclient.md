@@ -71,7 +71,7 @@ The order of the plugins defined in `base.html` is important.  All the callbacks
 
 # Writing your own Plugins
 
-So, you love the functionality of the webclient, but your game has specific types of text that need to be separated out into their own space, visually.  There are two plugins to help with this.  The Goldenlayout plugin framework, and the older Splithandler framework.
+So, you love the functionality of the webclient, but your game has specific types of text that need to be separated out into their own space, visually.  The Goldenlayout plugin framework can help with this.
 
 ## GoldenLayout
 
