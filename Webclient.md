@@ -68,7 +68,6 @@ The order of the plugins defined in `base.html` is important.  All the callbacks
 * `options.js` Defines most callbacks. Provides a popup-based UI to coordinate options settings with the server.
 * `options2.js` Defines most callbacks. Provides a goldenlayout-based version of the options/settings tab.  Integrates with other plugins via the custom onOptionsUI callback.
 * `popups.js` Provides default popups/Dialog UI for other plugins to use. 
-* `splithandler.js` **Depricated** Defines onText. Provides an older, less-flexible alternative to goldenlayout for multi-window UI to automatically separate out screen real-estate by type of message. 
 
 # Writing your own Plugins
 
