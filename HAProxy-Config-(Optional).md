@@ -48,8 +48,8 @@ The certificate is only valid for 3 months at a time, so make sure this test wor
 We are not quite done. HAProxy expects these two files to be _one_ file. 
 
 ```
-cd /etc/letsencrypt/live/<your-host-or-ip>/
-cat fullchain.pem privkey.pem > yourhostname.pem 
+sudo cp /etc/letsencrypt/live/<your-host-or-ip>/privkey.pem /etc/letsencrypt/live/<your-host-or-ip>/<yourhostname>.pem
+sudo bash -c "cat /etc/letsencrypt/live/<your-host-or-ip>/fullchain.pem >> /etc/letsencrypt/live/<your-host-or-ip>/<yourhostname>.pem"
 ```
 
 This will create a new `.pem` file by concatenating the two files together. The `yourhostname.pem` file (or whatever you named it) is what we will use when the the HAProxy config file (below) asks for "your-certificate.pem". 
@@ -59,10 +59,10 @@ This will create a new `.pem` file by concatenating the two files together. The 
 Installing HaProxy is usually as simple as:
 ```
 # Debian derivatives (Ubuntu, Mint etc)
-apt install haproxy
+sudo apt install haproxy
 
 # Redhat derivatives (dnf instead of yum for very recent Fedora distros)
-yum install haproxy
+sudo yum install haproxy
 
 ```
 
