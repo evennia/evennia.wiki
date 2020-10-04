@@ -567,16 +567,15 @@ option cannot have a description.
   # this matches the empty string (just pressing return)
   >: node2
 
-  # this matches everything not covered by previous options 
-  # (glob-matching, space is stripped without quotes)
-  > *: node3 
-
   # this matches input starting with 'test' (regex match)
   > ^test.+?: testnode 
 
   # this matches any number input (regex match)
   > [0-9]+?: countnode 
 
+  # this matches everything not covered by previous options 
+  # (glob-matching, space is stripped without quotes)
+  > *: node3 
 ``` 
 
 You can have multiple pattern-matchers for a node but remember that options are
@@ -584,9 +583,11 @@ checked in the order they are listed. So make sure to put your pattern-matchers
 in decending order of generality; if you have a 'catch-all' pattern,
 it should be put last or those behind it will never be tried.
 
+```
    next;n: node2
    back;b: node1
    >: node2
+```
 
 The above would give you the option to write next/back but you can also just press return to move on to the next node.
 
