@@ -464,7 +464,7 @@ EvMenu(caller, menutree, ...)
 
 ```
 
-... So thee `parse_menu_template` is just another way to generate the `menutree` dict needed by 
+... So the `parse_menu_template` is just another way to generate the `menutree` dict needed by 
 EvMenu - after this EvMenu works normally.
 
 The good thing with this two-step procedude is that you can mix- and match - if you wanted 
