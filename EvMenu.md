@@ -40,7 +40,7 @@ For a simpler menu you often don't need the full flexibility you get from defini
 Python function. For that, there is the _EvMenu templating_ language. This allows you to define the menu 
 in a more human-readable string with a simple format. This is then parsed to produce the 
 `{"nodename": <function>, ...}` mapping for you, for the EvMenu to use normally. The templating 
-language [is described in its own section below](#Evmenu-templating-language).
+language is described in the [Menu templating section](#Evmenu-templating-language).
 
 
 ## Launching the menu
@@ -77,7 +77,16 @@ Alternatively, you could pass the menu-tree to EvMenu directly:
   EvMenu(caller, menutree)
 
 ```
-This menutree can also be generated from an *EvMenu template*, as described in [the section below](#Evmenu-templating-language).
+This menutree can also be generated from an *EvMenu template*
+
+```python
+   from evennia.utils.evmenu import parse_menu_template
+  
+   menutree = parse_menu_template(caller, template_string, goto_callables)
+   EvMenu(caller, menutree)
+```
+
+The `template_string` and `goto_callables` are described in [Template language section](#Evmenu-templating-language).
 
 
 ## The EvMenu class
