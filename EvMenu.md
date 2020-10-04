@@ -467,7 +467,7 @@ template_string = "(will be described below)"
 goto_callables = {"mycallable1": function, ...}
 
 # generate the menutree
-menutree = parse_menu_template(caller, menu_template, goto_callables)
+menutree = parse_menu_template(caller, template_string, goto_callables)
 # a normal EvMenu call 
 EvMenu(caller, menutree, ...)
 
