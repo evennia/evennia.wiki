@@ -527,25 +527,25 @@ key;alias;alias: goto_str_or_callable
 
 The normal, full syntax is:
 
-  key;alias;alias: description -> goto_str_or_callable
+    key;alias;alias: description -> goto_str_or_callable
 
 An example would be 
 
-  next;n: Go to node 2 -> node2
+    next;n: Go to node 2 -> node2
 
 In the menu, this will become an option 
 
-  next: Go to node 2
+    next: Go to node 2
 
 where you can enter `next` or `n` to go to the menu node named `node2`.
 
 To skip the description, just add the goto without the `->`:
 
-  next;n node2
+    next;n node2
 
 This will create a menu option without any description:
 
-  next 
+    next 
 
 A special key is `>`. This acts as a _pattern matcher_. Between `>`  and the `:` one 
 can fit an optional _pattern_. This 
@@ -581,11 +581,11 @@ Instead of giving the name of a node to go to, you can also give the name
 of a _goto_callable_, which in turn returns the name of the node to go to. You
 tell the template it's a callable by simply adding `()` at the end. 
 
-  next: Go to node 2 -> goto_node2()
+    next: Go to node 2 -> goto_node2()
 
 You can also add keyword arguments:
 
-  back: myfunction(from=foo)
+    back: myfunction(from=foo)
 
 > Note: ONLY keyword-arguments are supported! Trying to pass a positional
 > argument will lead to an error.
