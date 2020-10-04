@@ -24,9 +24,23 @@ This is an example of a menu *node*. Think of a node as a point where the menu s
 and waits for user to give some input. By jumping to different nodes depending on the input, a menu
 is constructed.
 
-To create the menu, EvMenu uses normal Python functions, one per node. It will load all those
+## Ways to create the menu 
+
+### node functions 
+
+The native way to define an EvMenu is to define Python functions, one per node. It will load all those
 functions/nodes either from a module or by being passed a dictionary mapping the node's names to
-said functions, like `{"nodename": <function>, ...}`
+said functions, like `{"nodename": <function>, ...}`. Since you are dealing with raw code, this is by
+far the most powerful way - for example you could have dynamic nodes that change content depending
+on game context, time and what you picked before. 
+
+### menu templating
+
+For a simpler menu you often don't need the full flexibility you get from defining each node as a 
+Python function. For that, there is the _EvMenu templating_ language. This allows you to define the menu 
+in a more human-readable string with a simple format. This is then parsed to produce the 
+`{"nodename": <function>, ...}` mapping for you, for the EvMenu to use normally. The templating 
+language [is described in its own section below](#Evmenu-templating-language).
 
 
 ## Launching the menu
@@ -50,7 +64,23 @@ class CmdTestMenu(Command):
 ```
 
 When running this command, the menu will start using the menu nodes loaded from
-`mygame/world/mymenu.py`. See next section on how to define menu nodes.
+`mygame/world/mymenu.py` and use this to build the menu-tree - each function name becomes 
+the name of a node in the tree. See next section on how to define menu nodes.
+
+Alternatively, you could pass the menu-tree to EvMenu directly:
+
+```python
+
+  menutree = {"start": nodestartfunc,
+              "node1": nodefunc1,
+              "node2": nodefunc2,, ...}
+  EvMenu(caller, menutree)
+
+```
+This menutree can also be generated from an *EvMenu template*, as described in [the section below](#Evmenu-templating-language).
+
+
+## The EvMenu class
 
 The `EvMenu` has the following optional callsign:
 
@@ -409,6 +439,262 @@ class MyEvMenu(EvMenu):
 
 ```
 See `evennia/utils/evmenu.py` for the details of their default implementations.
+
+
+
+## Evmenu templating language
+
+The EvMenu is very powerful and flexible. But many menus are much more straightforward and do
+not require the full power of EvMenu. For this you can use the Evmenu templating language. 
+
+This is how the templating is used:
+
+```python
+from evennia.evmenu import parse_menu_template, EvMenu
+
+template_string = "(will be described below)"
+# this could be empty if you don't need to access any callables 
+# in your template
+goto_callables = {"mycallable1": function, ...}
+
+# generate the menutree
+menutree = parse_menu_template(caller, menu_template, goto_callables)
+# a normal EvMenu call 
+EvMenu(caller, menutree, ...)
+
+```
+
+... So thee `parse_menu_template` is just another way to generate the `menutree` dict needed by 
+EvMenu - after this EvMenu works normally.
+
+The good thing with this two-step procedude is that you can mix- and match - if you wanted 
+you could insert a normal, fully flexible function-based node-function in the `menutree` before passing
+the whole thing into `EvMenu`! In this way you could get the best of both worlds. It also makes it 
+easy to subtitute base EvMenu with a child class that changes the menu display. 
+
+However, if you don't need any such customization, you can apply the template in one step using
+the `template2menu` helper: 
+
+
+```python
+from evennia.evmenu import template2menu
+
+tempate_string = "(will be described below)"
+goto_callables = {"mycallable1": function, ...}
+
+template2menu(caller, template_string, goto_callables, startnode="start", ...)
+
+```
+In addition to the template-related arguments, `template2menu` takes all the same kwargs 
+as `EvMenu` and will parse the template and start the menu for you in one go. 
+
+### The templating string
+
+The template is a normal string with a very simple format. Each node begins with 
+marked by `## Node`, follwowed and `## Options` separators (the `Node` and `Options` are
+case-insensitive). 
+
+```python
+template_string = """
+
+## NODE start 
+
+<text for the node> 
+
+## OPTIONS
+
+# this is a comment. Only line-comments are allowed.
+
+key;alias;alias: description -> goto_str_or_callable
+key;alias;alias: goto_str_or_callable
+>pattern: goto_str_or_callable
+
+"""
+```
+
+- The text after `## NODE` defines the name of the node. This must be unique within the 
+  menu because this is what you use for `goto` statements. This name could have spaces.
+- The area between `## NODE` and `## OPTIONS` contains the text of the node. It can have
+  normal formatting and will retain intentation. 
+- The `## OPTIONS` section, until the next `## NODE` or the end of the string,
+  holds the options, one per line. 
+- Option indenting doesn't matter, but can be useful for readability.
+- The options-section also have line-comments, marked by starting the line with `#`. 
+- A node without a following `## OPTIONS` section indicates an end node, and reaching
+  it will print the text and immediately exit the menu (same as for regular EvMenu).
+
+### Templating options format
+
+The normal, full syntax is:
+
+  key;alias;alias: description -> goto_str_or_callable
+
+An example would be 
+
+  next;n: Go to node 2 -> node2
+
+In the menu, this will become an option 
+
+  next: Go to node 2
+
+where you can enter `next` or `n` to go to the menu node named `node2`.
+
+To skip the description, just add the goto without the `->`:
+
+  next;n node2
+
+This will create a menu option without any description:
+
+  next 
+
+A special key is `>`. This acts as a _pattern matcher_. Between `>`  and the `:` one 
+can fit an optional _pattern_. This 
+pattern will first be parsed with [glob-style parsing](https://docs.python.org/2/library/fnmatch.html) and then 
+with [regex](https://docs.python.org/3/library/re.html#module-re), and only if
+the player's input matches either will the option be chosen. An input-matching
+option cannot have a description. 
+
+```
+  # this matches the empty string (just pressing return)
+  >: node2
+
+  # this matches everything not covered by previous options 
+  # (glob-matching, space is stripped without quotes)
+  > *: node3 
+
+  # this matches input starting with 'test' (regex match)
+  > ^test.+?: testnode 
+
+  # this matches any number input (regex match)
+  > [0-9]+?: countnode 
+
+``` 
+
+You can have multiple pattern-matchers for a node but remember that options are
+checked in the order they are listed. So make sure to put your pattern-matchers 
+in decending order of generality; if you have a 'catch-all' pattern,
+it should be put last or those behind it will never be tried.
+
+### Templating goto-callables
+
+Instead of giving the name of a node to go to, you can also give the name 
+of a _goto_callable_, which in turn returns the name of the node to go to. You
+tell the template it's a callable by simply adding `()` at the end. 
+
+  next: Go to node 2 -> goto_node2()
+
+You can also add keyword arguments:
+
+  back: myfunction(from=foo)
+
+> Note: ONLY keyword-arguments are supported! Trying to pass a positional
+> argument will lead to an error.
+
+The contents of the kwarg-values will be evaluated by `literal_eval` so 
+you don't need to add quotes to strings _unless they have spaces in them_. Numbers
+will be converted correctly, but more complex input structures will 
+not - if you want more complex input you should use a full function-based EvMenu
+node instead. 
+
+The goto-callable is defined just like any Evmenu goto-func. But you should always
+use the full form (including `**kwargs`):
+
+```python
+def mygotocallable(caller, raw_string, **kwargs):
+  # ...
+  return "nodename_to_goto"
+
+```
+
+Return `None` to re-run the current node. Any keyword arguments you specify in
+your template will be passed to your goto-callable in `**kwargs`.  Unlike in
+regular EvMenu nodes you _can't_ pass `kwargs` between nodes and other dynamic
+tricks.
+
+All goto-callables you use in your menu-template must be added to the
+`goto_callable` mapping that you pass to `parse_menu_template` or
+`template2menu`.
+
+### Templating example to show all possible options
+
+
+```python
+
+template_string = """
+
+## NODE start
+
+This is the text of the start node. 
+Both ## NODE, ## node or ## Node works. The node-name can have
+spaces. 
+
+The text area can have multiple lines, line breaks etc.
+
+## OPTIONS
+
+    # here starts the option-defition
+    # comments are only allowed from beginning of line.
+    # Indenting is not necessary, but good for readability
+
+    1: Option number 1 -> node1
+    2: Option number 2 -> node2
+    next: This steps next -> go_back()
+    # the -> can be ignored if there is no desc
+    back: go_back(from_node=start)
+    abort: abort
+
+# ----------------------------------- this is ignored
+
+## NODE node1
+
+Text for Node1. Enter a message!
+<return> to go back.
+
+## options
+
+    # Starting the option-line with >
+    # allows to perform different actions depending on
+    # what is inserted.
+
+    # this catches everything starting with foo
+    > foo*: handle_foo_message()
+
+    # regex are also allowed (this catches number inputs)
+    > [0-9]+?: handle_numbers()
+
+    # this catches the empty return
+    >: start
+
+    # this catches everything else
+    > *: handle_message(from_node=node1)
+
+# -----------------------------------------
+
+## NODE node2
+
+Text for Node2. Just go back.
+
+## options
+
+    >: start
+
+# node abort
+
+This exits the menu since there is no `## options` section.
+
+
+"""
+
+# we assume the callables are defined earlier
+goto_callables = {"go_back": go_back_func,
+                  "handle_foo_message": handle_message, 
+                  "handle_numbers": my_number_handler, 
+                  "handle_message": handle_message2}
+
+# boom - a menu  
+template2menu(caller, template_string, goto_callables)
+
+```
 
 
 ## Examples:
