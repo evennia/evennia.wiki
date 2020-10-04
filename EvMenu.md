@@ -541,7 +541,7 @@ where you can enter `next` or `n` to go to the menu node named `node2`.
 
 To skip the description, just add the goto without the `->`:
 
-    next;n node2
+    next;n: node2
 
 This will create a menu option without any description:
 
