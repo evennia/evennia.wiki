@@ -444,13 +444,13 @@ See `evennia/utils/evmenu.py` for the details of their default implementations.
 
 ## Evmenu templating language
 
-The EvMenu is very powerful and flexible. But many menus are much more straightforward and do
+The EvMenu is very powerful and flexible. But often your menu is simple enough to 
 not require the full power of EvMenu. For this you can use the Evmenu templating language. 
 
 This is how the templating is used:
 
 ```python
-from evennia.evmenu import parse_menu_template, EvMenu
+from evennia.utils.evmenu import parse_menu_template, EvMenu
 
 template_string = "(will be described below)"
 # this could be empty if you don't need to access any callables 
@@ -469,29 +469,29 @@ EvMenu - after this EvMenu works normally.
 
 The good thing with this two-step procedude is that you can mix- and match - if you wanted 
 you could insert a normal, fully flexible function-based node-function in the `menutree` before passing
-the whole thing into `EvMenu`! In this way you could get the best of both worlds. It also makes it 
-easy to subtitute base EvMenu with a child class that changes the menu display. 
+the whole thing into `EvMenu` and get the best of both worlds. It also makes it 
+easy to substitute base EvMenu with a child class that changes the menu display. 
 
-However, if you don't need any such customization, you can apply the template in one step using
+... But if you really don't need any such customization, you can also apply the template in one step using
 the `template2menu` helper: 
 
 
 ```python
-from evennia.evmenu import template2menu
+from evennia.utils.evmenu import template2menu
 
-tempate_string = "(will be described below)"
+template_string = "(will be described below)"
 goto_callables = {"mycallable1": function, ...}
 
 template2menu(caller, template_string, goto_callables, startnode="start", ...)
 
 ```
-In addition to the template-related arguments, `template2menu` takes all the same kwargs 
+In addition to the template-related arguments, `template2menu` takes all the same `**kwargs` 
 as `EvMenu` and will parse the template and start the menu for you in one go. 
 
 ### The templating string
 
-The template is a normal string with a very simple format. Each node begins with 
-marked by `## Node`, follwowed and `## Options` separators (the `Node` and `Options` are
+The template is a normal string with a very simple format. Each node begins
+with a marker `## Node <name of node>`, follwowed by a `## Options` separator (the `Node` and `Options` are
 case-insensitive). 
 
 ```python
@@ -513,13 +513,13 @@ key;alias;alias: goto_str_or_callable
 ```
 
 - The text after `## NODE` defines the name of the node. This must be unique within the 
-  menu because this is what you use for `goto` statements. This name could have spaces.
+  menu because this is what you use for `goto` statements. The name could have spaces.
 - The area between `## NODE` and `## OPTIONS` contains the text of the node. It can have
   normal formatting and will retain intentation. 
 - The `## OPTIONS` section, until the next `## NODE` or the end of the string,
   holds the options, one per line. 
-- Option indenting doesn't matter, but can be useful for readability.
-- The options-section also have line-comments, marked by starting the line with `#`. 
+- Option-indenting is ignored but can be useful for readability.
+- The options-section can also have line-comments, marked by starting the line with `#`. 
 - A node without a following `## OPTIONS` section indicates an end node, and reaching
   it will print the text and immediately exit the menu (same as for regular EvMenu).
 
@@ -531,11 +531,11 @@ The normal, full syntax is:
 
 An example would be 
 
-    next;n: Go to node 2 -> node2
+    next;n: Go to node Two -> node2
 
 In the menu, this will become an option 
 
-    next: Go to node 2
+    next: Go to node Two
 
 where you can enter `next` or `n` to go to the menu node named `node2`.
 
@@ -575,6 +575,12 @@ checked in the order they are listed. So make sure to put your pattern-matchers
 in decending order of generality; if you have a 'catch-all' pattern,
 it should be put last or those behind it will never be tried.
 
+   next;n: node2
+   back;b: node1
+   >: node2
+
+The above would give you the option to write next/back but you can also just press return to move on to the next node.
+
 ### Templating goto-callables
 
 Instead of giving the name of a node to go to, you can also give the name 
@@ -590,13 +596,13 @@ You can also add keyword arguments:
 > Note: ONLY keyword-arguments are supported! Trying to pass a positional
 > argument will lead to an error.
 
-The contents of the kwarg-values will be evaluated by `literal_eval` so 
+The contents of the kwargs-values will be evaluated by `literal_eval` so 
 you don't need to add quotes to strings _unless they have spaces in them_. Numbers
-will be converted correctly, but more complex input structures will 
-not - if you want more complex input you should use a full function-based EvMenu
-node instead. 
+will be converted correctly, but more complex input structures (like lists or dicts) will 
+_not_ - if you want more complex input you should use a full function-based EvMenu
+node instead.
 
-The goto-callable is defined just like any Evmenu goto-func. But you should always
+The goto-callable is defined just like any Evmenu goto-func. You must always
 use the full form (including `**kwargs`):
 
 ```python
@@ -608,14 +614,14 @@ def mygotocallable(caller, raw_string, **kwargs):
 
 Return `None` to re-run the current node. Any keyword arguments you specify in
 your template will be passed to your goto-callable in `**kwargs`.  Unlike in
-regular EvMenu nodes you _can't_ pass `kwargs` between nodes and other dynamic
+regular EvMenu nodes you _can't_ return kwargs to pass it between nodes and other dynamic
 tricks.
 
 All goto-callables you use in your menu-template must be added to the
 `goto_callable` mapping that you pass to `parse_menu_template` or
 `template2menu`.
 
-### Templating example to show all possible options
+### Templating example to show all possible options:
 
 
 ```python
