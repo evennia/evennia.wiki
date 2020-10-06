@@ -1,11 +1,11 @@
 ## Making Evennia, HTTPS and Secure Websockets play nicely together
 
-This we can do by installing a _proxy_ between Evennia and the outgoing ports of your server. Essentially.
+This we can do by installing a _proxy_ between Evennia and the outgoing ports of your server. Essentially,
 Evennia will think it's only running locally (on localhost, IP 127.0.0.1) - the proxy will transparently 
 map that to the "real" outgoing ports and handle HTTPS/WSS for us. 
 
 ```
-Evennia <-> (inside-visible IP/ports) <-> Proxy <-> outside-visible IP/ports <-> Internet
+Evennia <-> (inside-visible IP/ports) <-> Proxy <-> (outside-visible IP/ports) <-> Internet
 ```
 
 
@@ -14,7 +14,7 @@ also be using [LetsEncrypt](https://letsencrypt.org/getting-started/), especiall
 
 Before starting you also need the following: 
 
-- The host name of your game (like `myawesomegame.com`). This is something you must previously have purchased from a _domain registrar_ and set up with DNS to point to the IP of your server.
+- (optional) The host name of your game (like `myawesomegame.com`). This is something you must previously have purchased from a _domain registrar_ and set up with DNS to point to the IP of your server.
 - If you don't have a domain name or haven't set it up yet, you must at least know the IP of your server. Find this with `ifconfig` or similar from inside the server. If you use a hosting service like DigitalOcean you can also find the droplet's IP address in the control panel. 
 - You must open port 80 in your firewall. This is used by Certbot below to auto-renew certificates. So you can't really run another webserver alongside this setup without tweaking. 
 - You must open port 443 (HTTPS) in your firewall.
