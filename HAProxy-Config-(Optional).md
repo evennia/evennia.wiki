@@ -1,7 +1,7 @@
 ## Making Evennia, HTTPS and Secure Websockets play nicely together
 
 This we can do by installing a _proxy_ between Evennia and the outgoing ports of your server. Essentially.
-Evennia will think it's only running locally (on localhost, IP 128.0.0.1) - the proxy will transparently 
+Evennia will think it's only running locally (on localhost, IP 127.0.0.1) - the proxy will transparently 
 map that to the "real" outgoing ports and handle HTTPS/WSS for us. 
 
 ```
