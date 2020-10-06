@@ -87,14 +87,18 @@ defaults
 
 # Evennia Specifics
 listen evennia-https-website
-    bind <ip-address>:<public-SSL-port--probably-443> ssl no-sslv3 no-tlsv10 crt /etc/letsencrypt/live/<your-host-or-ip>/<yourhostname>.pem
+    bind <ip-address-or-hostname>:<public-SSL-port--probably-443> ssl no-sslv3 no-tlsv10 crt /etc/letsencrypt/live/<your-host-or-ip>/<yourhostname>.pem
     server localhost 127.0.0.1:<evennia-web-port-probably-4001>
+    timeout client 10m
+    timeout server 10m
+    timeout connect 5m
 
 listen evennia-secure-websocket
-    bind <ip-address>:<WEBSOCKET_CLIENT_URL 4002> ssl no-sslv3 no-tlsv10 crt /etc/letsencrypt/live/<your-host-or-ip>/<yourhostname>.pem
+    bind <ip-address-or-hostname>:<wss-port--probably-4002> ssl no-sslv3 no-tlsv10 crt /etc/letsencrypt/live/<your-host-or-ip>/<yourhostname>.pem
     server localhost 127.0.0.1:<WEBSOCKET_CLIENT_PORT-probably-4002>
     timeout client 10m
     timeout server 10m
+    timeout connect 5m
 ```
 
 ## Putting it all together
