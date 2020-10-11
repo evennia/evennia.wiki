@@ -1,4 +1,9 @@
 [](Wiki-front-page.)
+
+> **Note: Wiki editing is closed as we are shifting the Evennia documentation to a different system.**
+>
+> If you find something to fix, please make a [Documentation issue](https://github.com/evennia/evennia/issues/new/choose) for it.
+
 # Evennia Documentation
 
 This is the manual of [Evennia](http://www.evennia.com), the open source Python `MU*` creation system.
