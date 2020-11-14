@@ -1,8 +1,11 @@
 [](Wiki-front-page.)
 
-> **Note: Wiki editing is closed as we are shifting the Evennia documentation to a different system.**
->
-> If you find something to fix, please make a [Documentation issue](https://github.com/evennia/evennia/issues/new/choose) for it.
+> **Note: Wiki editing is closed as we have shifted the Evennia documentation to https://evennia.com/docs/latest/. For now this wiki
+> is pretty much identical to the new docs (except API docs which are considerably better in the new system) but eventually 
+this wiki will be retired.
+> If you find something to fix in the documentation, please make a [Documentation issue](https://github.com/evennia/evennia/issues/new/choose) for it.**
+
+***
 
 # Evennia Documentation
 
